@@ -610,3 +610,217 @@ impl = "content/647/scripts/areas/area_wizard_tower/scripts/wizard_mizgog.rs2:11
 sources = ["void-WizardMizgog", "rec-pwZp0zd82QI", "rec-d1_wE03EGF0", "rec-53ESXPMNMfg"]
 note = "rec-pwZp0zd82QI 156s (OCR 1.00, font read); rec-d1_wE03EGF0 150s (OCR 1.00, ocr read); rec-53ESXPMNMfg 129s (OCR 0.83, ocr read)"
 status = "settled"
+
+[[sources]]
+id = "wiki-imp"
+kind = "wiki"
+ref = "Imp, revid 537779"
+date = "2011-05-21"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=537779"
+
+[[sources]]
+id = "wiki-black-bead"
+kind = "wiki"
+ref = "Black bead, revid 521777"
+date = "2011-04-17"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=521777"
+
+[[sources]]
+id = "wiki-amulet-accuracy"
+kind = "wiki"
+ref = "Amulet of accuracy, revid 518697"
+date = "2011-04-27"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=518697"
+
+[[sources]]
+id = "wiki-wizard-mizgog"
+kind = "wiki"
+ref = "Wizard Mizgog, revid 561737"
+date = "2011-05-18"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=561737"
+
+[[sources]]
+id = "cache-obj-black_bead"
+kind = "cache"
+ref = "obj:black_bead"
+
+[[sources]]
+id = "cache-obj-impious_ashes"
+kind = "cache"
+ref = "obj:impious_ashes"
+
+[[sources]]
+id = "cache-npc-imp"
+kind = "cache"
+ref = "npc:imp"
+
+[[interactions]]
+id = "imp-click-1"
+element = "npc:wizard_mizgog"
+action = "op3 Trade"
+when = "quest not complete (imp varp 0 or 1)"
+outcome = "unknown"
+status = "unknown"
+note = "Our handler does nothing before the quest is complete."
+needs = "a 2011 source showing Trade on Wizard Mizgog before the quest"
+impl = "content/647/scripts/areas/area_wizard_tower/scripts/wizard_mizgog.rs2:98"
+sources = []
+
+[[interactions]]
+id = "imp-click-2"
+element = "npc:wizard_mizgog"
+action = "op3 Trade"
+when = "quest complete (imp varp 2)"
+outcome = "The shop opens; Mizgog sells amulets of accuracy for 5000 coins (2011 wiki: 'it can now be bought for 5000 coins from Wizard Mizgog', since 18 Oct 2010)."
+status = "settled"
+note = "The Imp Catcher wiki page (revid 537783) gives the limit as 30 amulets per day."
+impl = "content/647/scripts/areas/area_wizard_tower/scripts/wizard_mizgog.rs2:98"
+sources = ["wiki-amulet-accuracy", "wiki-wizard-mizgog", "cache-npc-wizard_mizgog"]
+
+[[interactions]]
+id = "imp-click-3"
+element = "npc:wizard_mizgog"
+action = "op1 Talk-to (hand in the beads)"
+when = "quest started and the player holds a black, white, yellow and red bead"
+outcome = "Chat 'I've got all four beads...', Mizgog 'Give them here and I'll check that they really are MY beads...', box 'You give four coloured beads to Wizard Mizgog.'; camera cutscene; the four beads are removed; game message 'The Wizard hands you an amulet.'; amulet of accuracy added; 875 Magic xp; 1 quest point; chat 'Congratulations! Quest complete!' then the level-up lines."
+status = "settled"
+note = "Recordings: pwZp0zd82QI 156s box and 172-180s chat lines (also 'You've just advanced 7 Magic levels! You have reached level 8.'); d1_wE03EGF0 149s box and 157s chat lines; 53ESXPMNMfg ~145s chat lines. The 875 xp and the amulet are also in the wiki quest page."
+impl = "content/647/scripts/areas/area_wizard_tower/scripts/wizard_mizgog.rs2:113"
+sources = ["rec-pwZp0zd82QI", "rec-d1_wE03EGF0", "rec-53ESXPMNMfg"]
+
+[[interactions]]
+id = "imp-click-4"
+element = "npc:wizard_mizgog"
+action = "op1 Talk-to (hand in the beads)"
+when = "quest started, player holds all four beads, inventory full"
+outcome = "unknown"
+status = "unknown"
+note = "Our script adds the amulet with inv_add; whether it lands on the floor or blocks the hand-in is not shown by any 2011 source."
+needs = "a 2011 recording of the hand-in with a full inventory, or a wiki line on it"
+impl = "content/647/scripts/areas/area_wizard_tower/scripts/wizard_mizgog.rs2:113"
+sources = []
+
+[[interactions]]
+id = "imp-click-5"
+element = "npc:wizard_mizgog"
+action = "op1 Talk-to"
+when = "quest started, player holds some but not all beads"
+outcome = "Mizgog: 'Come back when you have them all. The colour of the four beads that I need are red, yellow, black, and white. Go chase some imps!'"
+status = "unknown"
+note = "Dialogue text is in [[dialogue]] d028-d029 (void only)."
+needs = "a 2011 recording of Talk-to holding only some beads"
+impl = "content/647/scripts/areas/area_wizard_tower/scripts/wizard_mizgog.rs2:71"
+sources = []
+
+[[interactions]]
+id = "imp-click-6"
+element = "npc:wizard_mizgog"
+action = "op1 Talk-to (start with all four beads in the pack)"
+when = "quest not started, player holds all four beads, accepts 'I'll try.'"
+outcome = "Chat d013-d018, then the same hand-in cutscene as imp-click-3 right away (no second visit)."
+status = "unknown"
+note = "Branch lines are void-634 text (dialogue d013-d018 are gap)."
+needs = "a 2011 recording of starting the quest while carrying all four beads"
+impl = "content/647/scripts/areas/area_wizard_tower/scripts/wizard_mizgog.rs2:43"
+sources = []
+
+[[interactions]]
+id = "imp-click-7"
+element = "npc:imp"
+action = "op2 Attack"
+when = "any quest stage"
+outcome = "The player attacks the imp; the imp may defend by disappearing in a puff of smoke and teleporting to a random nearby place (2011 wiki Imp)."
+status = "settled"
+note = "IMPL BUG: the teleport is wired for the God Wars imp 6211 only; the comment at imp.rs2:1-8 says the level 2 imp (the quest imp) is 'Not yet' hooked up, so [ai_timer,imp] does not bind and the quest imp never teleports."
+impl = "content/647/scripts/npc/scripts/imp.rs2:29"
+sources = ["wiki-imp", "cache-npc-imp"]
+
+[[interactions]]
+id = "imp-click-8"
+element = "npc:imp"
+action = "death drop: beads"
+when = "imp (level 2 or 7) killed, any quest stage"
+outcome = "Each of the white, yellow, black and red beads is an Uncommon drop, one at a time, quantity 1; no quest stage is required (2011 wiki Black bead and Imp pages)."
+status = "single"
+needs = "a second 2011 source (recording of an imp drop, or a Wayback page) and the drop rate; the wiki says only 'Uncommon'"
+impl = "content/647/scripts/drop tables/scripts/imp.rs2:20"
+sources = ["wiki-imp", "wiki-black-bead"]
+
+[[interactions]]
+id = "imp-click-9"
+element = "npc:imp"
+action = "death drop: bones"
+when = "imp killed"
+outcome = "Always drops Impious ashes, quantity 1 (2011 wiki Imp infobox and drop table)."
+status = "settled"
+note = "IMPL BUG: the imp's death_drop param is 'ashes' (npc config), not impious_ashes; the 2011 cache has obj impious_ashes (name 'Impious ashes')."
+impl = "content/647/scripts/drop tables/scripts/imp.rs2:16"
+sources = ["wiki-imp", "cache-obj-impious_ashes"]
+
+[[interactions]]
+id = "imp-click-10"
+element = "obj:black_bead"
+action = "op3 Take (ground item; same for red, yellow, white)"
+when = "bead on the ground (an imp's drop), inventory has space"
+outcome = "The bead goes into the inventory (cache ground op Take)."
+status = "settled"
+note = "The cache gives cursor1=3,cursor_take; the bead drops are not quest-gated in 2011 (wiki)."
+impl = "content/647/scripts/player/scripts/pickup.rs2:6"
+sources = ["cache-obj-black_bead"]
+
+[[interactions]]
+id = "imp-click-11"
+element = "obj:black_bead"
+action = "op3 Take (ground item)"
+when = "bead on the ground, inventory full"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 recording of the full-inventory message for a bead"
+impl = "content/647/scripts/player/scripts/pickup.rs2:6"
+sources = []
+
+[[interactions]]
+id = "imp-click-12"
+element = "journal"
+action = "quest list click"
+when = "imp varp 0 (not started)"
+outcome = "unknown"
+status = "unknown"
+note = "Our text: 'I can start this quest by talking to Wizard Mizgog in the Wizards' Tower.' The code comment cites 289 and manpaint, neither a 2011 source."
+needs = "a 2011 recording or page showing the Imp Catcher journal before starting"
+impl = "content/647/scripts/quests/quest_imp/scripts/imp_journal.rs2:6"
+sources = []
+
+[[interactions]]
+id = "imp-click-13"
+element = "journal"
+action = "quest list click"
+when = "imp varp 1 (started)"
+outcome = "unknown"
+status = "unknown"
+note = "Our text lists each bead in red until held, struck through when held, and a combined line once all four are held; source is 289 / manpaint."
+needs = "a 2011 recording of the journal while collecting beads"
+impl = "content/647/scripts/quests/quest_imp/scripts/imp_journal.rs2:8"
+sources = []
+
+[[interactions]]
+id = "imp-click-14"
+element = "journal"
+action = "quest list click"
+when = "imp varp 2 (complete)"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 recording of the completed Imp Catcher journal"
+impl = "content/647/scripts/quests/quest_imp/scripts/imp_journal.rs2:40"
+sources = []
+
+[[interactions]]
+id = "imp-click-15"
+element = "scroll"
+action = "quest complete scroll"
+when = "after the hand-in"
+outcome = "Reward lines: 1 quest point, 875 Magic XP, Amulet of Accuracy (wiki quest page); the chat lines 'The Wizard hands you an amulet.' and 'Congratulations! Quest complete!' are in recordings."
+status = "settled"
+note = "The scroll's own title line ('You have completed the Imp Catcher Quest!') is not visible in the OCR crops (chat box only), so it is not cited."
+impl = "content/647/scripts/quests/quest_imp/scripts/quest_imp.rs2:4"
+sources = ["rec-pwZp0zd82QI", "rec-d1_wE03EGF0", "wiki-quest"]
