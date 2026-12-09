@@ -46,6 +46,11 @@ id = "cache-npc-generalassistant1"
 kind = "cache"
 ref = "npc:generalassistant1"
 
+[[sources]]
+id = "cs2-shop-update"
+kind = "cache"
+ref = "cs2:shop_main_interface_update"
+
 [[facts]]
 id = "inv"
 section = "identity"
@@ -57,10 +62,9 @@ note = "cache: content/647/scripts/_unpack/all.inv:52"
 [[facts]]
 id = "general"
 section = "identity"
-claim = "General store: buys any tradeable item (2011 wiki infobox general=yes)."
-sources = ["wiki-lumbridgegeneralstore-541251"]
-status = "single"
-needs = "a second dated source (RuneHQ via Wayback, a 2011 recording of selling an unstocked item here)"
+claim = "General store: buys any tradeable item (2011 wiki infobox general=yes; KB Controls - Shops: general stores 'will buy and sell almost anything')."
+sources = ["wiki-lumbridgegeneralstore-541251", "kb-controls-shops"]
+status = "settled"
 note = "647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:52 allstock=yes agrees."
 
 [[facts]]
@@ -68,7 +72,7 @@ id = "restock"
 section = "identity"
 claim = "How fast the stock refills after a player buys or sells."
 status = "unknown"
-needs = "a dated 2011 recording timing a restock, or a 2011 page giving the rate"
+needs = "searched: wiki Lumbridge General Store 541251, Shop 553252, KB Controls - Shops: none give a refill rate. A dated recording timing a restock."
 note = "647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:52 restock=yes."
 sources = []
 
@@ -293,78 +297,72 @@ note = "Handler [opnpc3,_shop_keeper] opens the shop."
 id = "generalshop1-value-stock"
 element = "if:shop_template:main"
 action = "op1 Info (stock slot)"
-outcome = "Shows the item's current price in the chat box."
-status = "unknown"
+outcome = "Left-click Info on a stock item opens the item information box in the side interface (KB Controls - Shops: 'Left-clicking will always select the Info option. Selecting Info will bring up the Item information box in your side interface')."
+status = "single"
+note = "Ours prints the price in chat (content/647/scripts/shop/scripts/shop.rs2:133) instead of opening obj_info: impl_bug, the item information panel is not ported."
+needs = "a second dated source (a 2011 recording of the shop window)"
+sources = ["kb-controls-shops"]
 impl = "content/647/scripts/shop/scripts/shop.rs2:133"
-note = "Ours: mes(\"<item>: currently costs <n>gp.\"). 2011 opened the item information panel (obj_info), not ported."
-needs = "a dated recording of this shop's window (video id + timestamp) or a 2011 wiki/RuneHQ page naming the message"
-sources = []
 
 [[interactions]]
 id = "generalshop1-buy-1"
 element = "if:shop_template:main"
 action = "op2 Buy 1"
-outcome = "Buys 1 of the slot's item at the shop's price, one at a time, while coins, stock and space last."
-status = "unknown"
+outcome = "Buy 1: buys 1 of the slot's item at the shop's price; if the shop holds fewer, it sells and charges for only what it has (KB Controls - Shops: 'the store will only charge for and sell five of that item to you'). The op exists in the shop window (clientscript shop_main_interface_update: cc_setop Buy 1, Buy 5, Buy 10, Buy 50, Buy 500)."
+status = "settled"
 impl = "content/647/scripts/shop/scripts/shop.rs2:258"
 note = "Ours: @shop_request(%shop, slot, 1) then @buy_item (line 137)."
-needs = "a dated recording of this shop's window (video id + timestamp) or a 2011 wiki/RuneHQ page naming the message"
-sources = []
+sources = ["cs2-shop-update", "kb-controls-shops"]
 
 [[interactions]]
 id = "generalshop1-buy-5"
 element = "if:shop_template:main"
 action = "op3 Buy 5"
-outcome = "Buys 5 of the slot's item at the shop's price, one at a time, while coins, stock and space last."
-status = "unknown"
+outcome = "Buy 5: buys 5 of the slot's item at the shop's price; if the shop holds fewer, it sells and charges for only what it has (KB Controls - Shops: 'the store will only charge for and sell five of that item to you'). The op exists in the shop window (clientscript shop_main_interface_update: cc_setop Buy 1, Buy 5, Buy 10, Buy 50, Buy 500)."
+status = "settled"
 impl = "content/647/scripts/shop/scripts/shop.rs2:259"
 note = "Ours: @shop_request(%shop, slot, 5) then @buy_item (line 137)."
-needs = "a dated recording of this shop's window (video id + timestamp) or a 2011 wiki/RuneHQ page naming the message"
-sources = []
+sources = ["cs2-shop-update", "kb-controls-shops"]
 
 [[interactions]]
 id = "generalshop1-buy-10"
 element = "if:shop_template:main"
 action = "op4 Buy 10"
-outcome = "Buys 10 of the slot's item at the shop's price, one at a time, while coins, stock and space last."
-status = "unknown"
+outcome = "Buy 10: buys 10 of the slot's item at the shop's price; if the shop holds fewer, it sells and charges for only what it has (KB Controls - Shops: 'the store will only charge for and sell five of that item to you'). The op exists in the shop window (clientscript shop_main_interface_update: cc_setop Buy 1, Buy 5, Buy 10, Buy 50, Buy 500)."
+status = "settled"
 impl = "content/647/scripts/shop/scripts/shop.rs2:260"
 note = "Ours: @shop_request(%shop, slot, 10) then @buy_item (line 137)."
-needs = "a dated recording of this shop's window (video id + timestamp) or a 2011 wiki/RuneHQ page naming the message"
-sources = []
+sources = ["cs2-shop-update", "kb-controls-shops"]
 
 [[interactions]]
 id = "generalshop1-buy-50"
 element = "if:shop_template:main"
 action = "op5 Buy 50"
-outcome = "Buys 50 of the slot's item at the shop's price, one at a time, while coins, stock and space last."
-status = "unknown"
+outcome = "Buy 50: buys 50 of the slot's item at the shop's price; if the shop holds fewer, it sells and charges for only what it has (KB Controls - Shops: 'the store will only charge for and sell five of that item to you'). The op exists in the shop window (clientscript shop_main_interface_update: cc_setop Buy 1, Buy 5, Buy 10, Buy 50, Buy 500)."
+status = "settled"
 impl = "content/647/scripts/shop/scripts/shop.rs2:261"
 note = "Ours: @shop_request(%shop, slot, 50) then @buy_item (line 137)."
-needs = "a dated recording of this shop's window (video id + timestamp) or a 2011 wiki/RuneHQ page naming the message"
-sources = []
+sources = ["cs2-shop-update", "kb-controls-shops"]
 
 [[interactions]]
 id = "generalshop1-buy-500"
 element = "if:shop_template:main"
 action = "op6 Buy 500"
-outcome = "Buys 500 of the slot's item at the shop's price, one at a time, while coins, stock and space last."
-status = "unknown"
+outcome = "Buy 500: buys 500 of the slot's item at the shop's price; if the shop holds fewer, it sells and charges for only what it has (KB Controls - Shops: 'the store will only charge for and sell five of that item to you'). The op exists in the shop window (clientscript shop_main_interface_update: cc_setop Buy 1, Buy 5, Buy 10, Buy 50, Buy 500)."
+status = "settled"
 impl = "content/647/scripts/shop/scripts/shop.rs2:262"
 note = "Ours: @shop_request(%shop, slot, 500) then @buy_item (line 137)."
-needs = "a dated recording of this shop's window (video id + timestamp) or a 2011 wiki/RuneHQ page naming the message"
-sources = []
+sources = ["cs2-shop-update", "kb-controls-shops"]
 
 [[interactions]]
 id = "generalshop1-examine-stock"
 element = "if:shop_template:main"
 action = "op10 Examine (stock slot)"
-outcome = "Shows the item's examine text."
-status = "unknown"
+outcome = "Examine on a stock item shows the item's description in the chat window (KB: 'The Examine option will just display a description of an item in the chat window'; op10 Examine in clientscript shop_main_interface_update)."
+status = "settled"
 impl = "content/647/scripts/shop/scripts/shop.rs2:263"
 note = "Ours: mes(oc_desc(item))."
-needs = "a dated recording of this shop's window (video id + timestamp) or a 2011 wiki/RuneHQ page naming the message"
-sources = []
+sources = ["cs2-shop-update", "kb-controls-shops"]
 
 [[interactions]]
 id = "generalshop1-buy-no-coins"
@@ -403,12 +401,12 @@ sources = []
 id = "generalshop1-value-backpack"
 element = "if:shop_template_side:inventory_layer"
 action = "op1 Value (backpack slot)"
-outcome = "Shows what the shop would pay for the item, or says it cannot be sold here."
-status = "unknown"
+outcome = "Clicking an item in the backpack tells you how much the shop is prepared to pay, if anything (KB Controls - Shops)."
+status = "single"
 impl = "content/647/scripts/shop/scripts/shop.rs2:124"
 note = "Ours: mes(\"<item>: shop will buy for <n>gp.\") after can_sell_obj."
-needs = "a dated recording of this shop's window (video id + timestamp) or a 2011 wiki/RuneHQ page naming the message"
-sources = []
+needs = "a second dated source (a 2011 recording of the shop window)"
+sources = ["kb-controls-shops"]
 
 [[interactions]]
 id = "generalshop1-sell-1"
@@ -418,7 +416,7 @@ outcome = "Sells up to 1 of the backpack item to the shop for coins."
 status = "unknown"
 impl = "content/647/scripts/shop/scripts/shop.rs2:251"
 note = "Ours: @shop_request(inv, slot, 1) then @sell_item (line 178)."
-needs = "a dated recording of this shop's window (video id + timestamp) or a 2011 wiki/RuneHQ page naming the message"
+needs = "the 2011 sell option amounts: the KB says right-click offers amounts to sell but names none; our Sell 1/5/10/50 are void-634's (shop.rs2:250). A dated recording of the backpack menu in a shop."
 sources = []
 
 [[interactions]]
@@ -429,7 +427,7 @@ outcome = "Sells up to 5 of the backpack item to the shop for coins."
 status = "unknown"
 impl = "content/647/scripts/shop/scripts/shop.rs2:252"
 note = "Ours: @shop_request(inv, slot, 5) then @sell_item (line 178)."
-needs = "a dated recording of this shop's window (video id + timestamp) or a 2011 wiki/RuneHQ page naming the message"
+needs = "the 2011 sell option amounts: the KB says right-click offers amounts to sell but names none; our Sell 1/5/10/50 are void-634's (shop.rs2:250). A dated recording of the backpack menu in a shop."
 sources = []
 
 [[interactions]]
@@ -440,7 +438,7 @@ outcome = "Sells up to 10 of the backpack item to the shop for coins."
 status = "unknown"
 impl = "content/647/scripts/shop/scripts/shop.rs2:253"
 note = "Ours: @shop_request(inv, slot, 10) then @sell_item (line 178)."
-needs = "a dated recording of this shop's window (video id + timestamp) or a 2011 wiki/RuneHQ page naming the message"
+needs = "the 2011 sell option amounts: the KB says right-click offers amounts to sell but names none; our Sell 1/5/10/50 are void-634's (shop.rs2:250). A dated recording of the backpack menu in a shop."
 sources = []
 
 [[interactions]]
@@ -451,7 +449,7 @@ outcome = "Sells up to 50 of the backpack item to the shop for coins."
 status = "unknown"
 impl = "content/647/scripts/shop/scripts/shop.rs2:254"
 note = "Ours: @shop_request(inv, slot, 50) then @sell_item (line 178)."
-needs = "a dated recording of this shop's window (video id + timestamp) or a 2011 wiki/RuneHQ page naming the message"
+needs = "the 2011 sell option amounts: the KB says right-click offers amounts to sell but names none; our Sell 1/5/10/50 are void-634's (shop.rs2:250). A dated recording of the backpack menu in a shop."
 sources = []
 
 [[interactions]]
@@ -462,7 +460,7 @@ outcome = "Shows the item's examine text."
 status = "unknown"
 impl = "content/647/scripts/shop/scripts/shop.rs2:255"
 note = "Ours: ~inv_examine(last_slot)."
-needs = "a dated recording of this shop's window (video id + timestamp) or a 2011 wiki/RuneHQ page naming the message"
+needs = "the 2011 backpack-menu ops in a shop (KB names none); void-634 only. A dated recording of the shop's backpack menu."
 sources = []
 
 [[interactions]]
@@ -516,5 +514,6 @@ action = "use an item on the shopkeeper"
 outcome = "unknown"
 status = "unknown"
 impl_gap = "no [opnpcu,...] handler for shopkeepers: the default 'Nothing interesting happens.' runs"
-needs = "a 2011 recording of using an item on this shopkeeper"
+needs = "a 2011 source for using an item on the shopkeeper (searched wiki Shopkeeper 553258, Shop 553252, KB: none)"
 sources = []
+
