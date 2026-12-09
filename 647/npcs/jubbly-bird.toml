@@ -152,15 +152,23 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Jubbly bird after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "100_jubbly_bird-identity"
 section = "identity"
-claim = "name 'Jubbly bird'; examine 'A large boisterous bird, a delicacy for ogres.'; ops: 5=Attack; size 3"
+claim = "name 'Jubbly bird'; ops: 5=Attack; size 3"
 sources = ["c-100_jubbly_bird"]
 status = "settled"
+
+[[facts]]
+id = "100_jubbly_bird-examine"
+section = "identity"
+claim = "Examine text \"A large boisterous bird, a delicacy for ogres.\"."
+sources = ["wiki-jubbly-bird"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "100_jubbly_bird-anims"
@@ -168,7 +176,15 @@ section = "animations"
 claim = "bas bas_269"
 sources = ["c-100_jubbly_bird"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1536; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1536; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1536 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "100_jubbly_bird-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1536; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1536; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1536 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "100_jubbly_bird-spawns"
@@ -183,6 +199,15 @@ section = "identity"
 claim = "name 'Jubbly bird'; ops: 4=Pluck; size 3"
 sources = ["c-100_jubbly_bird_dead"]
 status = "settled"
+
+[[facts]]
+id = "100_jubbly_bird_dead-examine"
+section = "identity"
+claim = "Examine text \"A large boisterous bird, a delicacy for ogres.\"."
+sources = ["wiki-jubbly-bird"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "100_jubbly_bird_dead-spawns"

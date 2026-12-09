@@ -166,7 +166,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of King Black Dragon after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -183,46 +183,68 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "king_dragon-identity"
 section = "identity"
-claim = "name 'King Black Dragon'; examine 'The biggest meanest dragon around.'; ops: 2=Attack; size 5; wander 20; max range 20; respawn 150 ticks; huntmode king_dragon; huntrange 20"
+claim = "name 'King Black Dragon'; ops: 2=Attack; size 5"
 sources = ["c-king_dragon"]
 status = "settled"
+
+[[facts]]
+id = "king_dragon-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 20; max range 20; respawn 150 ticks; huntmode king_dragon; huntrange 20"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "king_dragon-examine"
+section = "identity"
+claim = "Examine text \"The biggest, meanest dragon around.\"."
+sources = ["wiki-king-black-dragon"]
+status = "single"
+note = "647 server desc (not a 2011 source) is \"The biggest meanest dragon around.\": the same words with different case or punctuation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "king_dragon-combat"
 section = "combat"
-claim = "level 276; hitpoints 2400; attack 240; defence 240; strength 240; magic 240; stabdefence 70; slashdefence 90; crushdefence 90; magicdefence 80; rangedefence 70; damagetype ^stab_style"
+claim = "level 276; stabdefence 70; slashdefence 90; crushdefence 90; magicdefence 80; rangedefence 70"
 sources = ["c-king_dragon"]
 status = "settled"
 
 [[facts]]
-id = "king_dragon-lp-conflict"
+id = "king_dragon-lp"
 section = "combat"
-claim = "life points of king_dragon"
-status = "conflict"
+claim = "Life points: one of 2, 400 (the wiki page covers several variants)."
+sources = ["wiki-king-black-dragon"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 2400; the 2011 wiki King Black Dragon lists LP 2, 400."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "king_dragon-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 240; defence 240; strength 240; magic 240; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 2400"
-sources = ["c-king_dragon"]
-[[facts.alternatives]]
-claim = "2011 wiki King Black Dragon lists LP 2, 400"
-sources = ["wiki-king-black-dragon"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 2400"
-sources = ["c-king_dragon"]
-
-[[facts.alternatives]]
-claim = "2011 wiki King Black Dragon lists LP 2, 400"
-sources = ["wiki-king-black-dragon"]
 
 [[facts]]
 id = "king_dragon-anims"
 section = "animations"
-claim = "bas bas_1403; attack_anim dragon_attack; defend_anim dragon_block; death_anim dragon_death; attack_sound dragon_attack; defend_sound dragon_hit; death_sound dragon_death"
+claim = "bas bas_1403"
 sources = ["c-king_dragon"]
 status = "settled"
-note = "IMPL BUG: attack_anim dragon_attack is on skeleton base 290; the npc model is base 1080; defend_anim dragon_block is on skeleton base 290; the npc model is base 1080; death_anim dragon_death is on skeleton base 290; the npc model is base 1080 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "king_dragon-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: attack_anim dragon_attack is on skeleton base 290; the npc model is base 1080; defend_anim dragon_block is on skeleton base 290; the npc model is base 1080; death_anim dragon_death is on skeleton base 290; the npc model is base 1080 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): attack_anim dragon_attack; defend_anim dragon_block; death_anim dragon_death; attack_sound dragon_attack; defend_sound dragon_hit; death_sound dragon_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "king_dragon-spawns"

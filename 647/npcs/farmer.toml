@@ -191,7 +191,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Farmer after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -208,23 +208,68 @@ gapkind = "wiki drop item missing from our table"
 [[facts]]
 id = "farmer1-identity"
 section = "identity"
-claim = "name 'Farmer'; examine 'He grows the crops in this area.'; ops: 2=Attack; size 1; wander 20; max range 22; respawn 50 ticks"
+claim = "name 'Farmer'; ops: 2=Attack; size 1"
 sources = ["c-farmer1"]
 status = "settled"
+
+[[facts]]
+id = "farmer1-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 20; max range 22; respawn 50 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "farmer1-examine"
+section = "identity"
+claim = "Examine text \"He grows crops in the area.\"."
+sources = ["wiki-farmer"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"He grows the crops in this area.\"; the 2011 wiki writes \"He grows crops in the area.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "farmer1-combat"
 section = "combat"
-claim = "level 7; hitpoints 120; attack 3; defence 8; strength 4; attackbonus 5; strengthbonus 6; damagetype ^stab_style; attackrate 6"
+claim = "level 7; attackbonus 5; strengthbonus 6"
 sources = ["c-farmer1"]
 status = "settled"
 
 [[facts]]
+id = "farmer1-lp"
+section = "combat"
+claim = "Life points 120."
+sources = ["wiki-farmer"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 120"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "farmer1-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 3; defence 8; strength 4; damagetype ^stab_style; attackrate 6"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "farmer1-anims"
 section = "animations"
-claim = "bas bas_4; attack_anim human_farmersfork_stab; defend_anim human_farmersfork_def; attack_sound farmersfork_stab"
+claim = "bas bas_4"
 sources = ["c-farmer1"]
 status = "settled"
+
+[[facts]]
+id = "farmer1-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_farmersfork_stab; defend_anim human_farmersfork_def; attack_sound farmersfork_stab"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "farmer1-spawns"
@@ -236,9 +281,18 @@ status = "settled"
 [[facts]]
 id = "misc_farmer-identity"
 section = "identity"
-claim = "name 'Farmer'; examine 'He's cutting the wheat.'; ops: none; size 1"
+claim = "name 'Farmer'; ops: none; size 1"
 sources = ["c-misc_farmer"]
 status = "settled"
+
+[[facts]]
+id = "misc_farmer-examine"
+section = "identity"
+claim = "Examine text \"He grows crops in the area.\"."
+sources = ["wiki-farmer"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"He's cutting the wheat.\"; the 2011 wiki writes \"He grows crops in the area.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "misc_farmer-spawns"
@@ -250,23 +304,68 @@ status = "settled"
 [[facts]]
 id = "farmer2-identity"
 section = "identity"
-claim = "name 'Farmer'; examine 'He grows the crops in this area.'; ops: 2=Attack; size 1; wander 20; max range 22; respawn 50 ticks"
+claim = "name 'Farmer'; ops: 2=Attack; size 1"
 sources = ["c-farmer2"]
 status = "settled"
+
+[[facts]]
+id = "farmer2-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 20; max range 22; respawn 50 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "farmer2-examine"
+section = "identity"
+claim = "Examine text \"He grows crops in the area.\"."
+sources = ["wiki-farmer"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"He grows the crops in this area.\"; the 2011 wiki writes \"He grows crops in the area.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "farmer2-combat"
 section = "combat"
-claim = "level 7; hitpoints 120; attack 3; defence 8; strength 4; attackbonus 5; strengthbonus 6; damagetype ^stab_style; attackrate 6"
+claim = "level 7; attackbonus 5; strengthbonus 6"
 sources = ["c-farmer2"]
 status = "settled"
 
 [[facts]]
+id = "farmer2-lp"
+section = "combat"
+claim = "Life points 120."
+sources = ["wiki-farmer"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 120"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "farmer2-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 3; defence 8; strength 4; damagetype ^stab_style; attackrate 6"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "farmer2-anims"
 section = "animations"
-claim = "bas bas_29; attack_anim human_farmersfork_stab; defend_anim human_farmersfork_def; death_anim human_death; attack_sound farmersfork_stab"
+claim = "bas bas_29"
 sources = ["c-farmer2"]
 status = "settled"
+
+[[facts]]
+id = "farmer2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_farmersfork_stab; defend_anim human_farmersfork_def; death_anim human_death; attack_sound farmersfork_stab"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "farmer2-spawns"
@@ -278,23 +377,68 @@ status = "settled"
 [[facts]]
 id = "farmer3-identity"
 section = "identity"
-claim = "name 'Farmer'; examine 'He grows the crops in this area.'; ops: 2=Attack; size 1; wander 20; max range 22; respawn 50 ticks"
+claim = "name 'Farmer'; ops: 2=Attack; size 1"
 sources = ["c-farmer3"]
 status = "settled"
+
+[[facts]]
+id = "farmer3-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 20; max range 22; respawn 50 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "farmer3-examine"
+section = "identity"
+claim = "Examine text \"He grows crops in the area.\"."
+sources = ["wiki-farmer"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"He grows the crops in this area.\"; the 2011 wiki writes \"He grows crops in the area.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "farmer3-combat"
 section = "combat"
-claim = "level 7; hitpoints 120; attack 3; defence 8; strength 4; attackbonus 5; strengthbonus 6; damagetype ^stab_style; attackrate 6"
+claim = "level 7; attackbonus 5; strengthbonus 6"
 sources = ["c-farmer3"]
 status = "settled"
 
 [[facts]]
+id = "farmer3-lp"
+section = "combat"
+claim = "Life points 120."
+sources = ["wiki-farmer"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 120"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "farmer3-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 3; defence 8; strength 4; damagetype ^stab_style; attackrate 6"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "farmer3-anims"
 section = "animations"
-claim = "bas bas_29; attack_anim human_farmersfork_stab; defend_anim human_farmersfork_def; attack_sound farmersfork_stab"
+claim = "bas bas_29"
 sources = ["c-farmer3"]
 status = "settled"
+
+[[facts]]
+id = "farmer3-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_farmersfork_stab; defend_anim human_farmersfork_def; attack_sound farmersfork_stab"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "farmer3-spawns"
@@ -306,9 +450,18 @@ status = "settled"
 [[facts]]
 id = "farmer_farming-identity"
 section = "identity"
-claim = "name 'Farmer'; examine 'Farming.'; ops: none; size 1"
+claim = "name 'Farmer'; ops: none; size 1"
 sources = ["c-farmer_farming"]
 status = "settled"
+
+[[facts]]
+id = "farmer_farming-examine"
+section = "identity"
+claim = "Examine text \"He grows crops in the area.\"."
+sources = ["wiki-farmer"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"Farming.\"; the 2011 wiki writes \"He grows crops in the area.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "farmer_farming-spawns"
@@ -325,6 +478,15 @@ sources = ["c-farmer_farming_on_49_51"]
 status = "settled"
 
 [[facts]]
+id = "farmer_farming_on_49_51-examine"
+section = "identity"
+claim = "Examine text \"He grows crops in the area.\"."
+sources = ["wiki-farmer"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "farmer_farming_on_49_51-spawns"
 section = "spawns"
 claim = "no spawn of farmer_farming_on_49_51 in maps/n*.jm2 (placed by script or not at all)"
@@ -334,9 +496,18 @@ status = "settled"
 [[facts]]
 id = "farmer_1761-identity"
 section = "identity"
-claim = "name 'Farmer'; examine 'Farming the wheat.'; ops: none; size 1"
+claim = "name 'Farmer'; ops: none; size 1"
 sources = ["c-farmer_1761"]
 status = "settled"
+
+[[facts]]
+id = "farmer_1761-examine"
+section = "identity"
+claim = "Examine text \"He grows crops in the area.\"."
+sources = ["wiki-farmer"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"Farming the wheat.\"; the 2011 wiki writes \"He grows crops in the area.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "farmer_1761-spawns"
@@ -348,9 +519,18 @@ status = "settled"
 [[facts]]
 id = "rabbit_npc_farmer01-identity"
 section = "identity"
-claim = "name 'Farmer'; examine 'A gnome farmer.'; ops: none; size 1"
+claim = "name 'Farmer'; ops: none; size 1"
 sources = ["c-rabbit_npc_farmer01"]
 status = "settled"
+
+[[facts]]
+id = "rabbit_npc_farmer01-examine"
+section = "identity"
+claim = "Examine text \"He grows crops in the area.\"."
+sources = ["wiki-farmer"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A gnome farmer.\"; the 2011 wiki writes \"He grows crops in the area.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "rabbit_npc_farmer01-spawns"
@@ -362,9 +542,18 @@ status = "settled"
 [[facts]]
 id = "rabbit_npc_farmer02-identity"
 section = "identity"
-claim = "name 'Farmer'; examine 'A gnome farmer.'; ops: none; size 1"
+claim = "name 'Farmer'; ops: none; size 1"
 sources = ["c-rabbit_npc_farmer02"]
 status = "settled"
+
+[[facts]]
+id = "rabbit_npc_farmer02-examine"
+section = "identity"
+claim = "Examine text \"He grows crops in the area.\"."
+sources = ["wiki-farmer"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A gnome farmer.\"; the 2011 wiki writes \"He grows crops in the area.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "rabbit_npc_farmer02-spawns"
@@ -376,9 +565,18 @@ status = "settled"
 [[facts]]
 id = "rabbit_npc_farmer03-identity"
 section = "identity"
-claim = "name 'Farmer'; examine 'A gnome farmer.'; ops: none; size 1"
+claim = "name 'Farmer'; ops: none; size 1"
 sources = ["c-rabbit_npc_farmer03"]
 status = "settled"
+
+[[facts]]
+id = "rabbit_npc_farmer03-examine"
+section = "identity"
+claim = "Examine text \"He grows crops in the area.\"."
+sources = ["wiki-farmer"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A gnome farmer.\"; the 2011 wiki writes \"He grows crops in the area.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "rabbit_npc_farmer03-spawns"

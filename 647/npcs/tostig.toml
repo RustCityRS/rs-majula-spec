@@ -49,15 +49,33 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Tostig after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "death_barman-identity"
 section = "identity"
-claim = "name 'Tostig'; examine 'Barman of the Toad and Chicken.'; ops: 1=Talk-to, 3=Trade; size 1; category shop_keeper; wander 1; params owned_shop=death_pub, shop_sell_multiplier=1000, shop_buy_multiplier=0, shop_delta=10, shop_title=The Toad and Chicken"
+claim = "name 'Tostig'; ops: 1=Talk-to, 3=Trade; size 1"
 sources = ["c-death_barman"]
 status = "settled"
+
+[[facts]]
+id = "death_barman-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category shop_keeper; wander 1; params owned_shop=death_pub, shop_sell_multiplier=1000, shop_buy_multiplier=0, shop_delta=10, shop_title=The Toad and Chicken"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "death_barman-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"Barman of the Toad and Chicken.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "death_barman-spawns"

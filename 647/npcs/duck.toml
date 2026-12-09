@@ -156,7 +156,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Duck after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -173,24 +173,68 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "duck-identity"
 section = "identity"
-claim = "name 'Duck'; examine 'Quackers.'; ops: 2=Attack; size 1; category duck; wander 35; max range 40; respawn 100 ticks; moverestrict blocked"
+claim = "name 'Duck'; ops: 2=Attack; size 1"
 sources = ["c-duck"]
 status = "settled"
+
+[[facts]]
+id = "duck-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category duck; wander 35; max range 40; respawn 100 ticks; moverestrict blocked"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "duck-examine"
+section = "identity"
+claim = "Examine text \"Male - Quackers. Female - She quackers. Land - Waddle waddle waddle quack.\"."
+sources = ["wiki-duck"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"Quackers.\"; the 2011 wiki writes \"Male - Quackers. Female - She quackers. Land - Waddle waddle waddle quack.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "duck-combat"
 section = "combat"
-claim = "level 1; hitpoints 30; attackbonus -47; strengthbonus -42; stabdefence -42; slashdefence -42; crushdefence -42; magicdefence -42; rangedefence -42; damagetype ^stab_style"
+claim = "level 1; attackbonus -47; strengthbonus -42; stabdefence -42; slashdefence -42; crushdefence -42; magicdefence -42; rangedefence -42"
 sources = ["c-duck"]
 status = "settled"
 
 [[facts]]
+id = "duck-lp"
+section = "combat"
+claim = "Life points 30."
+sources = ["wiki-duck"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 30"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "duck-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "duck-anims"
 section = "animations"
-claim = "bas bas_742; defend_anim duck_defend; death_anim duck_death; attack_sound quack; defend_sound duck_hit; death_sound duck_death"
+claim = "bas bas_742"
 sources = ["c-duck"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1539 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "duck-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1539 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): defend_anim duck_defend; death_anim duck_death; attack_sound quack; defend_sound duck_hit; death_sound duck_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "duck-spawns"
@@ -202,24 +246,68 @@ status = "settled"
 [[facts]]
 id = "duck_female-identity"
 section = "identity"
-claim = "name 'Duck'; examine 'She quackers.'; ops: 2=Attack; size 1; category duck; wander 35; max range 40; respawn 100 ticks; moverestrict blocked"
+claim = "name 'Duck'; ops: 2=Attack; size 1"
 sources = ["c-duck_female"]
 status = "settled"
+
+[[facts]]
+id = "duck_female-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category duck; wander 35; max range 40; respawn 100 ticks; moverestrict blocked"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "duck_female-examine"
+section = "identity"
+claim = "Examine text \"Male - Quackers. Female - She quackers. Land - Waddle waddle waddle quack.\"."
+sources = ["wiki-duck"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"She quackers.\"; the 2011 wiki writes \"Male - Quackers. Female - She quackers. Land - Waddle waddle waddle quack.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "duck_female-combat"
 section = "combat"
-claim = "level 1; hitpoints 30; attackbonus -47; strengthbonus -42; stabdefence -42; slashdefence -42; crushdefence -42; magicdefence -42; rangedefence -42; damagetype ^stab_style"
+claim = "level 1; attackbonus -47; strengthbonus -42; stabdefence -42; slashdefence -42; crushdefence -42; magicdefence -42; rangedefence -42"
 sources = ["c-duck_female"]
 status = "settled"
 
 [[facts]]
+id = "duck_female-lp"
+section = "combat"
+claim = "Life points 30."
+sources = ["wiki-duck"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 30"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "duck_female-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "duck_female-anims"
 section = "animations"
-claim = "bas bas_742; defend_anim duck_defend; death_anim duck_death; attack_sound quack; defend_sound duck_hit; death_sound duck_death"
+claim = "bas bas_742"
 sources = ["c-duck_female"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1539 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "duck_female-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1539 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): defend_anim duck_defend; death_anim duck_death; attack_sound quack; defend_sound duck_hit; death_sound duck_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "duck_female-spawns"
@@ -231,9 +319,27 @@ status = "settled"
 [[facts]]
 id = "duck_update_on_land_duck-identity"
 section = "identity"
-claim = "name 'Duck'; examine 'Waddle waddle waddle quack.'; ops: 2=Attack; size 1; category duck"
+claim = "name 'Duck'; ops: 2=Attack; size 1"
 sources = ["c-duck_update_on_land_duck"]
 status = "settled"
+
+[[facts]]
+id = "duck_update_on_land_duck-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category duck"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "duck_update_on_land_duck-examine"
+section = "identity"
+claim = "Examine text \"Male - Quackers. Female - She quackers. Land - Waddle waddle waddle quack.\"."
+sources = ["wiki-duck"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"Waddle waddle waddle quack.\"; the 2011 wiki writes \"Male - Quackers. Female - She quackers. Land - Waddle waddle waddle quack.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "duck_update_on_land_duck-anims"
@@ -241,7 +347,15 @@ section = "animations"
 claim = "bas bas_1406"
 sources = ["c-duck_update_on_land_duck"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1539; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1539; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1539 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "duck_update_on_land_duck-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1539; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1539; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1539 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "duck_update_on_land_duck-spawns"

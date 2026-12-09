@@ -184,7 +184,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Zanik after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -270,7 +270,15 @@ section = "animations"
 claim = "bas bas_1449"
 sources = ["c-chosen_zanik_74_crossbow"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1383; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1383; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1383 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "chosen_zanik_74_crossbow-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1383; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1383; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1383 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "chosen_zanik_74_crossbow-spawns"
@@ -292,7 +300,15 @@ section = "animations"
 claim = "bas bas_1448"
 sources = ["c-chosen_zanik_74_dagger"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1383; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1383; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1383 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "chosen_zanik_74_dagger-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1383; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1383; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1383 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "chosen_zanik_74_dagger-spawns"
@@ -374,9 +390,18 @@ status = "settled"
 [[facts]]
 id = "chosen_invisible_zanik_npc-identity"
 section = "identity"
-claim = "name 'Zanik'; ops: 1=Talk-to; size 1; wander 0"
+claim = "name 'Zanik'; ops: 1=Talk-to; size 1"
 sources = ["c-chosen_invisible_zanik_npc"]
 status = "settled"
+
+[[facts]]
+id = "chosen_invisible_zanik_npc-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
 
 [[facts]]
 id = "chosen_invisible_zanik_npc-spawns"
@@ -556,9 +581,27 @@ status = "settled"
 [[facts]]
 id = "lotg_zanik_cutscene-identity"
 section = "identity"
-claim = "name 'Zanik'; examine 'The Chosen Commander?'; ops: none; size 1; wander 0"
+claim = "name 'Zanik'; ops: none; size 1"
 sources = ["c-lotg_zanik_cutscene"]
 status = "settled"
+
+[[facts]]
+id = "lotg_zanik_cutscene-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "lotg_zanik_cutscene-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"The Chosen Commander?\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "lotg_zanik_cutscene-spawns"

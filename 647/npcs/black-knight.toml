@@ -201,7 +201,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Black Knight after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -218,16 +218,51 @@ gapkind = "wiki drop item missing from our table"
 [[facts]]
 id = "black_knight-identity"
 section = "identity"
-claim = "name 'Black Knight'; examine 'A dark-hearted knight.'; ops: 2=Attack; size 1; wander 10; max range 12; respawn 50 ticks"
+claim = "name 'Black Knight'; ops: 2=Attack; size 1"
 sources = ["c-black_knight"]
 status = "settled"
 
 [[facts]]
+id = "black_knight-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 10; max range 12; respawn 50 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "black_knight-examine"
+section = "identity"
+claim = "Examine text \"A dark-hearted knight.\"."
+sources = ["wiki-black-knight"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "black_knight-combat"
 section = "combat"
-claim = "level 33; hitpoints 420; attack 25; defence 25; strength 25; attackbonus 18; strengthbonus 16; stabdefence 73; slashdefence 76; crushdefence 70; magicdefence -11; rangedefence 72; damagetype ^slash_style; attackrate 5"
+claim = "level 33; attackbonus 18; strengthbonus 16; stabdefence 73; slashdefence 76; crushdefence 70; magicdefence -11; rangedefence 72"
 sources = ["c-black_knight"]
 status = "settled"
+
+[[facts]]
+id = "black_knight-lp"
+section = "combat"
+claim = "Life points 420."
+sources = ["wiki-black-knight"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 420"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "black_knight-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 25; defence 25; strength 25; damagetype ^slash_style; attackrate 5"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "black_knight-void"
@@ -240,9 +275,18 @@ needs = "a May 2011 source; Void is 634"
 [[facts]]
 id = "black_knight-anims"
 section = "animations"
-claim = "bas bas_4; attack_anim human_sword_slash; defend_anim human_sword_def; death_anim human_death; attack_sound hacksword_slash; defend_sound steel; death_sound black_knight_death"
+claim = "bas bas_4"
 sources = ["c-black_knight"]
 status = "settled"
+
+[[facts]]
+id = "black_knight-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_sword_slash; defend_anim human_sword_def; death_anim human_death; attack_sound hacksword_slash; defend_sound steel; death_sound black_knight_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "black_knight-spawns"
@@ -254,23 +298,67 @@ status = "settled"
 [[facts]]
 id = "aggressive_black_knight-identity"
 section = "identity"
-claim = "name 'Black Knight'; examine 'A dark-hearted knight.'; ops: 2=Attack; size 1; wander 10; max range 12; respawn 50 ticks; huntmode cowardly; huntrange 5"
+claim = "name 'Black Knight'; ops: 2=Attack; size 1"
 sources = ["c-aggressive_black_knight"]
 status = "settled"
+
+[[facts]]
+id = "aggressive_black_knight-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 10; max range 12; respawn 50 ticks; huntmode cowardly; huntrange 5"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "aggressive_black_knight-examine"
+section = "identity"
+claim = "Examine text \"A dark-hearted knight.\"."
+sources = ["wiki-black-knight"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "aggressive_black_knight-combat"
 section = "combat"
-claim = "level 33; hitpoints 420; attack 25; defence 25; strength 25; attackbonus 18; strengthbonus 16; stabdefence 73; slashdefence 76; crushdefence 70; magicdefence -11; rangedefence 72; damagetype ^slash_style; attackrate 5"
+claim = "level 33; attackbonus 18; strengthbonus 16; stabdefence 73; slashdefence 76; crushdefence 70; magicdefence -11; rangedefence 72"
 sources = ["c-aggressive_black_knight"]
 status = "settled"
 
 [[facts]]
+id = "aggressive_black_knight-lp"
+section = "combat"
+claim = "Life points 420."
+sources = ["wiki-black-knight"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 420"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "aggressive_black_knight-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 25; defence 25; strength 25; damagetype ^slash_style; attackrate 5"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "aggressive_black_knight-anims"
 section = "animations"
-claim = "bas bas_4; attack_anim human_sword_slash; defend_anim human_sword_def; death_anim human_death; attack_sound 2H_slash; defend_sound steel; death_sound black_knight_death"
+claim = "bas bas_4"
 sources = ["c-aggressive_black_knight"]
 status = "settled"
+
+[[facts]]
+id = "aggressive_black_knight-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_sword_slash; defend_anim human_sword_def; death_anim human_death; attack_sound 2H_slash; defend_sound steel; death_sound black_knight_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "aggressive_black_knight-spawns"
@@ -287,6 +375,15 @@ sources = ["c-jail_black_knight"]
 status = "settled"
 
 [[facts]]
+id = "jail_black_knight-examine"
+section = "identity"
+claim = "Examine text \"A dark-hearted knight.\"."
+sources = ["wiki-black-knight"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "jail_black_knight-spawns"
 section = "spawns"
 claim = "no spawn of jail_black_knight in maps/n*.jm2 (placed by script or not at all)"
@@ -301,11 +398,29 @@ sources = ["c-wanted_summoned_black_knight"]
 status = "settled"
 
 [[facts]]
+id = "wanted_summoned_black_knight-examine"
+section = "identity"
+claim = "Examine text \"A dark-hearted knight.\"."
+sources = ["wiki-black-knight"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "wanted_summoned_black_knight-anims"
 section = "animations"
-claim = "bas bas_4; attack_anim human_sword_slash; defend_anim human_sword_def; death_anim human_death; defend_sound steel; death_sound black_knight_death"
+claim = "bas bas_4"
 sources = ["c-wanted_summoned_black_knight"]
 status = "settled"
+
+[[facts]]
+id = "wanted_summoned_black_knight-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_sword_slash; defend_anim human_sword_def; death_anim human_death; defend_sound steel; death_sound black_knight_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "wanted_summoned_black_knight-spawns"
@@ -322,18 +437,54 @@ sources = ["c-kr_aggressive_black_knight"]
 status = "settled"
 
 [[facts]]
+id = "kr_aggressive_black_knight-examine"
+section = "identity"
+claim = "Examine text \"A dark-hearted knight.\"."
+sources = ["wiki-black-knight"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "kr_aggressive_black_knight-combat"
 section = "combat"
-claim = "level 33; hitpoints 420; attack 25; defence 25; strength 25; attackbonus 18; strengthbonus 16; stabdefence 73; slashdefence 76; crushdefence 70; magicdefence -11; rangedefence 72; damagetype ^slash_style; attackrate 5"
+claim = "level 33; attackbonus 18; strengthbonus 16; stabdefence 73; slashdefence 76; crushdefence 70; magicdefence -11; rangedefence 72"
 sources = ["c-kr_aggressive_black_knight"]
 status = "settled"
 
 [[facts]]
+id = "kr_aggressive_black_knight-lp"
+section = "combat"
+claim = "Life points 420."
+sources = ["wiki-black-knight"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 420"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "kr_aggressive_black_knight-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 25; defence 25; strength 25; damagetype ^slash_style; attackrate 5"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "kr_aggressive_black_knight-anims"
 section = "animations"
-claim = "bas bas_4; attack_anim human_sword_slash; defend_anim human_sword_def; death_anim human_death; defend_sound steel; death_sound black_knight_death"
+claim = "bas bas_4"
 sources = ["c-kr_aggressive_black_knight"]
 status = "settled"
+
+[[facts]]
+id = "kr_aggressive_black_knight-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_sword_slash; defend_anim human_sword_def; death_anim human_death; defend_sound steel; death_sound black_knight_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "kr_aggressive_black_knight-spawns"
@@ -345,9 +496,18 @@ status = "settled"
 [[facts]]
 id = "vkq3_bk_lackey-identity"
 section = "identity"
-claim = "name 'Black Knight'; examine 'One of the Black Knights.'; ops: 1=Talk-to; size 1"
+claim = "name 'Black Knight'; ops: 1=Talk-to; size 1"
 sources = ["c-vkq3_bk_lackey"]
 status = "settled"
+
+[[facts]]
+id = "vkq3_bk_lackey-examine"
+section = "identity"
+claim = "Examine text \"A dark-hearted knight.\"."
+sources = ["wiki-black-knight"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"One of the Black Knights.\"; the 2011 wiki writes \"A dark-hearted knight.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "vkq3_bk_lackey-spawns"
@@ -362,6 +522,15 @@ section = "identity"
 claim = "name 'Black Knight'; ops: 1=Talk-to; size 1"
 sources = ["c-vkq3_bk_lackey_02"]
 status = "settled"
+
+[[facts]]
+id = "vkq3_bk_lackey_02-examine"
+section = "identity"
+claim = "Examine text \"A dark-hearted knight.\"."
+sources = ["wiki-black-knight"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "vkq3_bk_lackey_02-spawns"

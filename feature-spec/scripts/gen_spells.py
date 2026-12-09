@@ -546,7 +546,7 @@ def gen_prayers():
         else:
             w.fact(f"{base}-members", "requirements", "Members only." if members else "Free to play.", [cs], "settled")
         if ws and info.get("drain"):
-            w.fact(f"{base}-drain", "stats", f"Drain rate per the wiki: {info['drain'].strip()} (second figure {info.get('drain2', '').strip() or 'none'}); units as the wiki states them.", [ws], "single",
+            w.fact(f"{base}-drain", "stats", f"Wiki infobox drain figures: drain = {info['drain'].strip()}, drain2 = {info.get('drain2', '').strip() or 'none'}; the infobox states no unit.", [ws], "single",
                    needs="a second dated source (recording timing the point loss) and the unit of the wiki's figures")
         else:
             w.fact(f"{base}-drain", "stats", f"Drain rate of {name}.", [], "unknown", needs="a wiki revision before 2011-05-23 or a timed recording of the point loss")

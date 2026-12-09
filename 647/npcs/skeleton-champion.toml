@@ -146,15 +146,23 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Skeleton Champion after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "champions_skeleton-identity"
 section = "identity"
-claim = "name 'Skeleton Champion'; examine 'Champion of the skeletons.'; ops: 2=Attack; size 1"
+claim = "name 'Skeleton Champion'; ops: 2=Attack; size 1"
 sources = ["c-champions_skeleton"]
 status = "settled"
+
+[[facts]]
+id = "champions_skeleton-examine"
+section = "identity"
+claim = "Examine text \"Champion of the skeletons.\"."
+sources = ["wiki-skeleton-champion"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "champions_skeleton-anims"
@@ -162,7 +170,15 @@ section = "animations"
 claim = "bas bas_1266"
 sources = ["c-champions_skeleton"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1291; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1291; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1291 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "champions_skeleton-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1291; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1291; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1291 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "champions_skeleton-spawns"

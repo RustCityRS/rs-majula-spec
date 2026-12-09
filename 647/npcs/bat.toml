@@ -186,7 +186,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Bat after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -203,9 +203,26 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "small_bat-identity"
 section = "identity"
-claim = "name 'Bat'; examine 'An annoying flappy thing.'; ops: 2=Attack; size 1; wander 8"
+claim = "name 'Bat'; ops: 2=Attack; size 1"
 sources = ["c-small_bat"]
 status = "settled"
+
+[[facts]]
+id = "small_bat-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 8"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "small_bat-examine"
+section = "identity"
+claim = "Examine text \"An annoying flappy thing.\"."
+sources = ["wiki-bat"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "small_bat-anims"
@@ -213,7 +230,15 @@ section = "animations"
 claim = "bas bas_389"
 sources = ["c-small_bat"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1153; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1153; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1153 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "small_bat-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1153; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1153; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1153 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "small_bat-spawns"
@@ -230,12 +255,29 @@ sources = ["c-bat_10906"]
 status = "settled"
 
 [[facts]]
+id = "bat_10906-examine"
+section = "identity"
+claim = "Examine text \"An annoying flappy thing.\"."
+sources = ["wiki-bat"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "bat_10906-anims"
 section = "animations"
 claim = "bas bas_389"
 sources = ["c-bat_10906"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1153; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1153; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1153 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "bat_10906-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1153; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1153; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1153 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "bat_10906-spawns"
@@ -252,12 +294,29 @@ sources = ["c-bat_10907"]
 status = "settled"
 
 [[facts]]
+id = "bat_10907-examine"
+section = "identity"
+claim = "Examine text \"An annoying flappy thing.\"."
+sources = ["wiki-bat"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "bat_10907-anims"
 section = "animations"
 claim = "bas bas_389"
 sources = ["c-bat_10907"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1153; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1153; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1153 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "bat_10907-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1153; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1153; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1153 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "bat_10907-spawns"
@@ -274,12 +333,29 @@ sources = ["c-bat_10908"]
 status = "settled"
 
 [[facts]]
+id = "bat_10908-examine"
+section = "identity"
+claim = "Examine text \"An annoying flappy thing.\"."
+sources = ["wiki-bat"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "bat_10908-anims"
 section = "animations"
 claim = "bas bas_389"
 sources = ["c-bat_10908"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1153; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1153; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1153 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "bat_10908-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1153; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1153; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1153 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "bat_10908-spawns"
@@ -296,12 +372,29 @@ sources = ["c-bat_10909"]
 status = "settled"
 
 [[facts]]
+id = "bat_10909-examine"
+section = "identity"
+claim = "Examine text \"An annoying flappy thing.\"."
+sources = ["wiki-bat"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "bat_10909-anims"
 section = "animations"
 claim = "bas bas_389"
 sources = ["c-bat_10909"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1153; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1153; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1153 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "bat_10909-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1153; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1153; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1153 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "bat_10909-spawns"

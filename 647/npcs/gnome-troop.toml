@@ -161,20 +161,37 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Gnome troop after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "gnomeknight-identity"
 section = "identity"
-claim = "name 'Gnome troop'; examine 'It's a tree gnome trooper.'; ops: 1=Talk-to, 2=Attack; size 1; category gnome_troop; respawn 60 ticks; params proj_launch=iron_arrow_launch, proj_travel=iron_arrow_travel, proj_height=48"
+claim = "name 'Gnome troop'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-gnomeknight"]
 status = "settled"
 
 [[facts]]
+id = "gnomeknight-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category gnome_troop; respawn 60 ticks; params proj_launch=iron_arrow_launch, proj_travel=iron_arrow_travel, proj_height=48"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "gnomeknight-examine"
+section = "identity"
+claim = "Examine text \"It's a tree gnome trooper.\"."
+sources = ["wiki-gnome-troop"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "gnomeknight-combat"
 section = "combat"
-claim = "level 1; hitpoints 30; attackbonus 2; strengthbonus 3; stabdefence 3; slashdefence 4; crushdefence 5; magicdefence 2; rangedefence 4; rangebonus 2; damagetype ^crush_style"
+claim = "level 1; attackbonus 2; strengthbonus 3; stabdefence 3; slashdefence 4; crushdefence 5; magicdefence 2; rangedefence 4; rangebonus 2"
 sources = ["c-gnomeknight"]
 status = "settled"
 
@@ -201,11 +218,38 @@ claim = "2011 wiki Gnome troop lists levels 3"
 sources = ["wiki-gnome-troop"]
 
 [[facts]]
+id = "gnomeknight-lp"
+section = "combat"
+claim = "Life points 30."
+sources = ["wiki-gnome-troop"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 30"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "gnomeknight-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "gnomeknight-anims"
 section = "animations"
-claim = "bas bas_108; attack_anim midget_attackbow; defend_anim seq_193; death_anim midget_death; defend_sound gnome_hit; death_sound gnome_death; rangeattack_sound arrowlaunch2"
+claim = "bas bas_108"
 sources = ["c-gnomeknight"]
 status = "settled"
+
+[[facts]]
+id = "gnomeknight-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim midget_attackbow; defend_anim seq_193; death_anim midget_death; defend_sound gnome_hit; death_sound gnome_death; rangeattack_sound arrowlaunch2"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "gnomeknight-spawns"
@@ -217,14 +261,31 @@ status = "settled"
 [[facts]]
 id = "d_skingnomeknight-identity"
 section = "identity"
-claim = "name 'Gnome troop'; examine 'It's a tree gnome trooper.'; ops: 1=Talk-to, 2=Attack; size 1; category gnome_troop; respawn 60 ticks; params proj_launch=iron_arrow_launch, proj_travel=iron_arrow_travel, proj_height=48"
+claim = "name 'Gnome troop'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-d_skingnomeknight"]
 status = "settled"
 
 [[facts]]
+id = "d_skingnomeknight-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category gnome_troop; respawn 60 ticks; params proj_launch=iron_arrow_launch, proj_travel=iron_arrow_travel, proj_height=48"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "d_skingnomeknight-examine"
+section = "identity"
+claim = "Examine text \"It's a tree gnome trooper.\"."
+sources = ["wiki-gnome-troop"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "d_skingnomeknight-combat"
 section = "combat"
-claim = "level 1; hitpoints 30; attackbonus 2; strengthbonus 3; stabdefence 3; slashdefence 4; crushdefence 5; magicdefence 2; rangedefence 4; rangebonus 2; damagetype ^crush_style"
+claim = "level 1; attackbonus 2; strengthbonus 3; stabdefence 3; slashdefence 4; crushdefence 5; magicdefence 2; rangedefence 4; rangebonus 2"
 sources = ["c-d_skingnomeknight"]
 status = "settled"
 
@@ -251,11 +312,38 @@ claim = "2011 wiki Gnome troop lists levels 3"
 sources = ["wiki-gnome-troop"]
 
 [[facts]]
+id = "d_skingnomeknight-lp"
+section = "combat"
+claim = "Life points 30."
+sources = ["wiki-gnome-troop"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 30"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "d_skingnomeknight-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "d_skingnomeknight-anims"
 section = "animations"
-claim = "bas bas_108; attack_anim midget_attackbow; defend_anim midget_block; death_anim midget_death; defend_sound gnome_hit; death_sound gnome_death; rangeattack_sound arrowlaunch2"
+claim = "bas bas_108"
 sources = ["c-d_skingnomeknight"]
 status = "settled"
+
+[[facts]]
+id = "d_skingnomeknight-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim midget_attackbow; defend_anim midget_block; death_anim midget_death; defend_sound gnome_hit; death_sound gnome_death; rangeattack_sound arrowlaunch2"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "d_skingnomeknight-spawns"
@@ -267,9 +355,18 @@ status = "settled"
 [[facts]]
 id = "battlefield_gnomeknight-identity"
 section = "identity"
-claim = "name 'Gnome troop'; examine 'Like a mini man!'; ops: 2=Attack; size 1"
+claim = "name 'Gnome troop'; ops: 2=Attack; size 1"
 sources = ["c-battlefield_gnomeknight"]
 status = "settled"
+
+[[facts]]
+id = "battlefield_gnomeknight-examine"
+section = "identity"
+claim = "Examine text \"It's a tree gnome trooper.\"."
+sources = ["wiki-gnome-troop"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"Like a mini man!\"; the 2011 wiki writes \"It's a tree gnome trooper.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "battlefield_gnomeknight-anims"
@@ -277,7 +374,15 @@ section = "animations"
 claim = "bas bas_108"
 sources = ["c-battlefield_gnomeknight"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2649; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2649; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2649 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "battlefield_gnomeknight-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2649; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2649; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2649 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "battlefield_gnomeknight-spawns"
@@ -294,12 +399,29 @@ sources = ["c-battlefield_d_skingnomeknight"]
 status = "settled"
 
 [[facts]]
+id = "battlefield_d_skingnomeknight-examine"
+section = "identity"
+claim = "Examine text \"It's a tree gnome trooper.\"."
+sources = ["wiki-gnome-troop"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "battlefield_d_skingnomeknight-anims"
 section = "animations"
 claim = "bas bas_108"
 sources = ["c-battlefield_d_skingnomeknight"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2649; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2649; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2649 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "battlefield_d_skingnomeknight-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2649; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2649; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2649 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "battlefield_d_skingnomeknight-spawns"

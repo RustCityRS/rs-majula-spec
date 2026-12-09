@@ -49,15 +49,33 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Baker after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "baker_merchant-identity"
 section = "identity"
-claim = "name 'Baker'; examine 'So where are the butcher and the candlestick-maker?'; ops: 1=Talk-to, 3=Trade; size 1; category shop_keeper; wander 2; params owned_shop=bakery, shop_sell_multiplier=1000, shop_buy_multiplier=800, shop_delta=20, shop_title=Ardougne Baker's Stall."
+claim = "name 'Baker'; ops: 1=Talk-to, 3=Trade; size 1"
 sources = ["c-baker_merchant"]
 status = "settled"
+
+[[facts]]
+id = "baker_merchant-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category shop_keeper; wander 2; params owned_shop=bakery, shop_sell_multiplier=1000, shop_buy_multiplier=800, shop_delta=20, shop_title=Ardougne Baker's Stall."
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "baker_merchant-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"So where are the butcher and the candlestick-maker?\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "baker_merchant-spawns"

@@ -283,7 +283,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Monkey after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -300,23 +300,67 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "monkey-identity"
 section = "identity"
-claim = "name 'Monkey'; examine 'Perhaps our oldest relatives?'; ops: 2=Attack; size 1; wander 11; max range 13; respawn 74 ticks"
+claim = "name 'Monkey'; ops: 2=Attack; size 1"
 sources = ["c-monkey"]
 status = "settled"
+
+[[facts]]
+id = "monkey-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 11; max range 13; respawn 74 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "monkey-examine"
+section = "identity"
+claim = "Examine text \"Perhaps our oldest relatives?\"."
+sources = ["wiki-monkey"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "monkey-combat"
 section = "combat"
-claim = "level 3; hitpoints 60; attack 2; defence 2; strength 3; damagetype ^crush_style"
+claim = "level 3"
 sources = ["c-monkey"]
 status = "settled"
 
 [[facts]]
+id = "monkey-lp"
+section = "combat"
+claim = "Life points 60."
+sources = ["wiki-monkey"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 60"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "monkey-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 2; defence 2; strength 3; damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "monkey-anims"
 section = "animations"
-claim = "bas bas_116; attack_anim monkey_attack; defend_anim monkey_block; death_anim monkey_death; attack_sound monkey_attack; defend_sound monkey_hit; death_sound monkey_death"
+claim = "bas bas_116"
 sources = ["c-monkey"]
 status = "settled"
+
+[[facts]]
+id = "monkey-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim monkey_attack; defend_anim monkey_block; death_anim monkey_death; attack_sound monkey_attack; defend_sound monkey_hit; death_sound monkey_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "monkey-spawns"
@@ -328,23 +372,68 @@ status = "settled"
 [[facts]]
 id = "mm_zoo_monkey-identity"
 section = "identity"
-claim = "name 'Monkey'; examine 'This monkey seems like it might want to talk!'; ops: 1=Talk-to; size 1; wander 11; max range 13; respawn 74 ticks"
+claim = "name 'Monkey'; ops: 1=Talk-to; size 1"
 sources = ["c-mm_zoo_monkey"]
 status = "settled"
+
+[[facts]]
+id = "mm_zoo_monkey-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 11; max range 13; respawn 74 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "mm_zoo_monkey-examine"
+section = "identity"
+claim = "Examine text \"Perhaps our oldest relatives?\"."
+sources = ["wiki-monkey"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"This monkey seems like it might want to talk!\"; the 2011 wiki writes \"Perhaps our oldest relatives?\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "mm_zoo_monkey-combat"
 section = "combat"
-claim = "level 3; hitpoints 60; attack 2; defence 2; strength 3; damagetype ^crush_style"
+claim = "level 3"
 sources = ["c-mm_zoo_monkey"]
 status = "settled"
 
 [[facts]]
+id = "mm_zoo_monkey-lp"
+section = "combat"
+claim = "Life points 60."
+sources = ["wiki-monkey"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 60"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "mm_zoo_monkey-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 2; defence 2; strength 3; damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "mm_zoo_monkey-anims"
 section = "animations"
-claim = "bas bas_116; attack_anim monkey_attack; defend_anim monkey_block; death_anim monkey_death; attack_sound monkey_attack; defend_sound monkey_hit; death_sound monkey_death"
+claim = "bas bas_116"
 sources = ["c-mm_zoo_monkey"]
 status = "settled"
+
+[[facts]]
+id = "mm_zoo_monkey-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim monkey_attack; defend_anim monkey_block; death_anim monkey_death; attack_sound monkey_attack; defend_sound monkey_hit; death_sound monkey_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "mm_zoo_monkey-spawns"
@@ -356,9 +445,18 @@ status = "settled"
 [[facts]]
 id = "mm_freed_zoo_monkey-identity"
 section = "identity"
-claim = "name 'Monkey'; examine 'This poor pet monkey looks very lost.'; ops: 1=Talk-to; size 1"
+claim = "name 'Monkey'; ops: 1=Talk-to; size 1"
 sources = ["c-mm_freed_zoo_monkey"]
 status = "settled"
+
+[[facts]]
+id = "mm_freed_zoo_monkey-examine"
+section = "identity"
+claim = "Examine text \"Perhaps our oldest relatives?\"."
+sources = ["wiki-monkey"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"This poor pet monkey looks very lost.\"; the 2011 wiki writes \"Perhaps our oldest relatives?\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "mm_freed_zoo_monkey-spawns"
@@ -370,9 +468,18 @@ status = "settled"
 [[facts]]
 id = "magic_carpet_monkey-identity"
 section = "identity"
-claim = "name 'Monkey'; examine 'Perhaps our oldest relatives.'; ops: 1=Talk-to; size 1"
+claim = "name 'Monkey'; ops: 1=Talk-to; size 1"
 sources = ["c-magic_carpet_monkey"]
 status = "settled"
+
+[[facts]]
+id = "magic_carpet_monkey-examine"
+section = "identity"
+claim = "Examine text \"Perhaps our oldest relatives?\"."
+sources = ["wiki-monkey"]
+status = "single"
+note = "647 server desc (not a 2011 source) is \"Perhaps our oldest relatives.\": the same words with different case or punctuation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "magic_carpet_monkey-spawns"
@@ -384,23 +491,68 @@ status = "settled"
 [[facts]]
 id = "harmless_island_monkey-identity"
 section = "identity"
-claim = "name 'Monkey'; ops: 1=Talk-To, 2=Attack; size 1; wander 11; max range 13; respawn 74 ticks"
+claim = "name 'Monkey'; ops: 1=Talk-To, 2=Attack; size 1"
 sources = ["c-harmless_island_monkey"]
 status = "settled"
+
+[[facts]]
+id = "harmless_island_monkey-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 11; max range 13; respawn 74 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "harmless_island_monkey-examine"
+section = "identity"
+claim = "Examine text \"Perhaps our oldest relatives?\"."
+sources = ["wiki-monkey"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "harmless_island_monkey-combat"
 section = "combat"
-claim = "level 3; hitpoints 60; attack 2; defence 2; strength 3; damagetype ^crush_style"
+claim = "level 3"
 sources = ["c-harmless_island_monkey"]
 status = "settled"
 
 [[facts]]
+id = "harmless_island_monkey-lp"
+section = "combat"
+claim = "Life points 60."
+sources = ["wiki-monkey"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 60"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "harmless_island_monkey-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 2; defence 2; strength 3; damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "harmless_island_monkey-anims"
 section = "animations"
-claim = "bas bas_116; attack_anim monkey_attack; defend_anim monkey_block; death_anim monkey_death; attack_sound monkey_attack; defend_sound monkey_hit; death_sound monkey_death"
+claim = "bas bas_116"
 sources = ["c-harmless_island_monkey"]
 status = "settled"
+
+[[facts]]
+id = "harmless_island_monkey-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim monkey_attack; defend_anim monkey_block; death_anim monkey_death; attack_sound monkey_attack; defend_sound monkey_hit; death_sound monkey_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "harmless_island_monkey-spawns"
@@ -417,6 +569,15 @@ sources = ["c-brew_monkey"]
 status = "settled"
 
 [[facts]]
+id = "brew_monkey-examine"
+section = "identity"
+claim = "Examine text \"Perhaps our oldest relatives?\"."
+sources = ["wiki-monkey"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "brew_monkey-spawns"
 section = "spawns"
 claim = "5 spawn(s) in maps/n*.jm2 (level x,z): L0 3785,2974; L0 3806,2975; L0 3810,2972; L0 3812,2976; L0 3832,2974"
@@ -429,6 +590,15 @@ section = "identity"
 claim = "name 'Monkey'; ops: 1=Pick-up, 3=Talk-to; size 1; params param_394=95"
 sources = ["c-lore_monkey_1"]
 status = "settled"
+
+[[facts]]
+id = "lore_monkey_1-examine"
+section = "identity"
+claim = "Examine text \"Perhaps our oldest relatives?\"."
+sources = ["wiki-monkey"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "lore_monkey_1-spawns"
@@ -445,6 +615,15 @@ sources = ["c-lore_monkey_2"]
 status = "settled"
 
 [[facts]]
+id = "lore_monkey_2-examine"
+section = "identity"
+claim = "Examine text \"Perhaps our oldest relatives?\"."
+sources = ["wiki-monkey"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "lore_monkey_2-spawns"
 section = "spawns"
 claim = "no spawn of lore_monkey_2 in maps/n*.jm2 (placed by script or not at all)"
@@ -457,6 +636,15 @@ section = "identity"
 claim = "name 'Monkey'; ops: 1=Pick-up, 3=Talk-to; size 1; params param_394=95"
 sources = ["c-lore_monkey_3"]
 status = "settled"
+
+[[facts]]
+id = "lore_monkey_3-examine"
+section = "identity"
+claim = "Examine text \"Perhaps our oldest relatives?\"."
+sources = ["wiki-monkey"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "lore_monkey_3-spawns"
@@ -473,6 +661,15 @@ sources = ["c-lore_monkey_4"]
 status = "settled"
 
 [[facts]]
+id = "lore_monkey_4-examine"
+section = "identity"
+claim = "Examine text \"Perhaps our oldest relatives?\"."
+sources = ["wiki-monkey"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "lore_monkey_4-spawns"
 section = "spawns"
 claim = "no spawn of lore_monkey_4 in maps/n*.jm2 (placed by script or not at all)"
@@ -485,6 +682,15 @@ section = "identity"
 claim = "name 'Monkey'; ops: 1=Pick-up, 3=Talk-to; size 1; params param_394=95"
 sources = ["c-lore_monkey_5"]
 status = "settled"
+
+[[facts]]
+id = "lore_monkey_5-examine"
+section = "identity"
+claim = "Examine text \"Perhaps our oldest relatives?\"."
+sources = ["wiki-monkey"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "lore_monkey_5-spawns"
@@ -501,6 +707,15 @@ sources = ["c-lore_monkey_6"]
 status = "settled"
 
 [[facts]]
+id = "lore_monkey_6-examine"
+section = "identity"
+claim = "Examine text \"Perhaps our oldest relatives?\"."
+sources = ["wiki-monkey"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "lore_monkey_6-spawns"
 section = "spawns"
 claim = "no spawn of lore_monkey_6 in maps/n*.jm2 (placed by script or not at all)"
@@ -513,6 +728,15 @@ section = "identity"
 claim = "name 'Monkey'; ops: 1=Pick-up, 3=Talk-to; size 1; params param_394=95"
 sources = ["c-lore_monkey_7"]
 status = "settled"
+
+[[facts]]
+id = "lore_monkey_7-examine"
+section = "identity"
+claim = "Examine text \"Perhaps our oldest relatives?\"."
+sources = ["wiki-monkey"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "lore_monkey_7-spawns"
@@ -529,6 +753,15 @@ sources = ["c-lore_monkey_8"]
 status = "settled"
 
 [[facts]]
+id = "lore_monkey_8-examine"
+section = "identity"
+claim = "Examine text \"Perhaps our oldest relatives?\"."
+sources = ["wiki-monkey"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "lore_monkey_8-spawns"
 section = "spawns"
 claim = "no spawn of lore_monkey_8 in maps/n*.jm2 (placed by script or not at all)"
@@ -541,6 +774,15 @@ section = "identity"
 claim = "name 'Monkey'; ops: 1=Pick-up, 3=Talk-to; size 1; params param_394=95"
 sources = ["c-lore_monkey_9"]
 status = "settled"
+
+[[facts]]
+id = "lore_monkey_9-examine"
+section = "identity"
+claim = "Examine text \"Perhaps our oldest relatives?\"."
+sources = ["wiki-monkey"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "lore_monkey_9-spawns"
@@ -557,6 +799,15 @@ sources = ["c-lore_monkey_10"]
 status = "settled"
 
 [[facts]]
+id = "lore_monkey_10-examine"
+section = "identity"
+claim = "Examine text \"Perhaps our oldest relatives?\"."
+sources = ["wiki-monkey"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "lore_monkey_10-spawns"
 section = "spawns"
 claim = "no spawn of lore_monkey_10 in maps/n*.jm2 (placed by script or not at all)"
@@ -569,6 +820,15 @@ section = "identity"
 claim = "name 'Monkey'; ops: 1=Interact; size 1"
 sources = ["c-poh_monkey_1"]
 status = "settled"
+
+[[facts]]
+id = "poh_monkey_1-examine"
+section = "identity"
+claim = "Examine text \"Perhaps our oldest relatives?\"."
+sources = ["wiki-monkey"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "poh_monkey_1-spawns"
@@ -585,6 +845,15 @@ sources = ["c-poh_monkey_2"]
 status = "settled"
 
 [[facts]]
+id = "poh_monkey_2-examine"
+section = "identity"
+claim = "Examine text \"Perhaps our oldest relatives?\"."
+sources = ["wiki-monkey"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "poh_monkey_2-spawns"
 section = "spawns"
 claim = "no spawn of poh_monkey_2 in maps/n*.jm2 (placed by script or not at all)"
@@ -597,6 +866,15 @@ section = "identity"
 claim = "name 'Monkey'; ops: 1=Interact; size 1"
 sources = ["c-poh_monkey_3"]
 status = "settled"
+
+[[facts]]
+id = "poh_monkey_3-examine"
+section = "identity"
+claim = "Examine text \"Perhaps our oldest relatives?\"."
+sources = ["wiki-monkey"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "poh_monkey_3-spawns"
@@ -613,6 +891,15 @@ sources = ["c-poh_monkey_4"]
 status = "settled"
 
 [[facts]]
+id = "poh_monkey_4-examine"
+section = "identity"
+claim = "Examine text \"Perhaps our oldest relatives?\"."
+sources = ["wiki-monkey"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "poh_monkey_4-spawns"
 section = "spawns"
 claim = "no spawn of poh_monkey_4 in maps/n*.jm2 (placed by script or not at all)"
@@ -625,6 +912,15 @@ section = "identity"
 claim = "name 'Monkey'; ops: 1=Interact; size 1"
 sources = ["c-poh_monkey_5"]
 status = "settled"
+
+[[facts]]
+id = "poh_monkey_5-examine"
+section = "identity"
+claim = "Examine text \"Perhaps our oldest relatives?\"."
+sources = ["wiki-monkey"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "poh_monkey_5-spawns"
@@ -641,6 +937,15 @@ sources = ["c-poh_monkey_6"]
 status = "settled"
 
 [[facts]]
+id = "poh_monkey_6-examine"
+section = "identity"
+claim = "Examine text \"Perhaps our oldest relatives?\"."
+sources = ["wiki-monkey"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "poh_monkey_6-spawns"
 section = "spawns"
 claim = "no spawn of poh_monkey_6 in maps/n*.jm2 (placed by script or not at all)"
@@ -653,6 +958,15 @@ section = "identity"
 claim = "name 'Monkey'; ops: 1=Interact; size 1"
 sources = ["c-poh_monkey_7"]
 status = "settled"
+
+[[facts]]
+id = "poh_monkey_7-examine"
+section = "identity"
+claim = "Examine text \"Perhaps our oldest relatives?\"."
+sources = ["wiki-monkey"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "poh_monkey_7-spawns"
@@ -669,6 +983,15 @@ sources = ["c-poh_monkey_8"]
 status = "settled"
 
 [[facts]]
+id = "poh_monkey_8-examine"
+section = "identity"
+claim = "Examine text \"Perhaps our oldest relatives?\"."
+sources = ["wiki-monkey"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "poh_monkey_8-spawns"
 section = "spawns"
 claim = "no spawn of poh_monkey_8 in maps/n*.jm2 (placed by script or not at all)"
@@ -683,6 +1006,15 @@ sources = ["c-poh_monkey_9"]
 status = "settled"
 
 [[facts]]
+id = "poh_monkey_9-examine"
+section = "identity"
+claim = "Examine text \"Perhaps our oldest relatives?\"."
+sources = ["wiki-monkey"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "poh_monkey_9-spawns"
 section = "spawns"
 claim = "no spawn of poh_monkey_9 in maps/n*.jm2 (placed by script or not at all)"
@@ -695,6 +1027,15 @@ section = "identity"
 claim = "name 'Monkey'; ops: 1=Interact; size 1"
 sources = ["c-poh_monkey_10"]
 status = "settled"
+
+[[facts]]
+id = "poh_monkey_10-examine"
+section = "identity"
+claim = "Examine text \"Perhaps our oldest relatives?\"."
+sources = ["wiki-monkey"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "poh_monkey_10-spawns"

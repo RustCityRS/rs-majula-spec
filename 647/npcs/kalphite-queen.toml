@@ -186,7 +186,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Kalphite Queen after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -203,38 +203,51 @@ gapkind = "wiki drop item missing from our table"
 [[facts]]
 id = "kalphite_queen-identity"
 section = "identity"
-claim = "name 'Kalphite Queen'; examine 'I don't think insect repellent will work...'; ops: 2=Attack; size 5; wander 20; max range 25; huntmode kalphite_queen; huntrange 15"
+claim = "name 'Kalphite Queen'; ops: 2=Attack; size 5"
 sources = ["c-kalphite_queen"]
 status = "settled"
+
+[[facts]]
+id = "kalphite_queen-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 20; max range 25; huntmode kalphite_queen; huntrange 15"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "kalphite_queen-examine"
+section = "identity"
+claim = "Examine text \"I don't think insect repellent will work...\"."
+sources = ["wiki-kalphite-queen"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "kalphite_queen-combat"
 section = "combat"
-claim = "level 333; hitpoints 2550; attack 300; defence 300; strength 300; magic 150; stabdefence 50; slashdefence 50; crushdefence 10; magicdefence 100; rangedefence 100"
+claim = "level 333; stabdefence 50; slashdefence 50; crushdefence 10; magicdefence 100; rangedefence 100"
 sources = ["c-kalphite_queen"]
 status = "settled"
 
 [[facts]]
-id = "kalphite_queen-lp-conflict"
+id = "kalphite_queen-lp"
 section = "combat"
-claim = "life points of kalphite_queen"
-status = "conflict"
+claim = "Life points: one of 2, 550 (the wiki page covers several variants)."
+sources = ["wiki-kalphite-queen"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 2550; the 2011 wiki Kalphite Queen lists LP 2, 550."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "kalphite_queen-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 300; defence 300; strength 300; magic 150"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 2550"
-sources = ["c-kalphite_queen"]
-[[facts.alternatives]]
-claim = "2011 wiki Kalphite Queen lists LP 2, 550"
-sources = ["wiki-kalphite-queen"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 2550"
-sources = ["c-kalphite_queen"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Kalphite Queen lists LP 2, 550"
-sources = ["wiki-kalphite-queen"]
 
 [[facts]]
 id = "kalphite_queen-void"
@@ -247,9 +260,18 @@ needs = "a May 2011 source; Void is 634"
 [[facts]]
 id = "kalphite_queen-anims"
 section = "animations"
-claim = "bas bas_260; attack_anim kalphite_update_queen_jaws_attack; defend_anim kalphite_update_queen_defend; death_anim kalphite_update_death; attack_sound mandibles; defend_sound kalthite_queen_hit; death_sound kalthite_queen_death"
+claim = "bas bas_260"
 sources = ["c-kalphite_queen"]
 status = "settled"
+
+[[facts]]
+id = "kalphite_queen-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim kalphite_update_queen_jaws_attack; defend_anim kalphite_update_queen_defend; death_anim kalphite_update_death; attack_sound mandibles; defend_sound kalthite_queen_hit; death_sound kalthite_queen_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "kalphite_queen-spawns"
@@ -261,45 +283,67 @@ status = "settled"
 [[facts]]
 id = "kalphite_flyingqueen-identity"
 section = "identity"
-claim = "name 'Kalphite Queen'; examine 'I don't think insect repellent will work...'; ops: 2=Attack; size 5; max range 25; huntmode kalphite_queen; huntrange 10"
+claim = "name 'Kalphite Queen'; ops: 2=Attack; size 5"
 sources = ["c-kalphite_flyingqueen"]
 status = "settled"
+
+[[facts]]
+id = "kalphite_flyingqueen-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): max range 25; huntmode kalphite_queen; huntrange 10"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "kalphite_flyingqueen-examine"
+section = "identity"
+claim = "Examine text \"I don't think insect repellent will work...\"."
+sources = ["wiki-kalphite-queen"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "kalphite_flyingqueen-combat"
 section = "combat"
-claim = "level 333; hitpoints 2550; attack 300; defence 300; strength 300; magic 150; stabdefence 100; slashdefence 100; crushdefence 100; magicdefence 10; rangedefence 10"
+claim = "level 333; stabdefence 100; slashdefence 100; crushdefence 100; magicdefence 10; rangedefence 10"
 sources = ["c-kalphite_flyingqueen"]
 status = "settled"
 
 [[facts]]
-id = "kalphite_flyingqueen-lp-conflict"
+id = "kalphite_flyingqueen-lp"
 section = "combat"
-claim = "life points of kalphite_flyingqueen"
-status = "conflict"
+claim = "Life points: one of 2, 550 (the wiki page covers several variants)."
+sources = ["wiki-kalphite-queen"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 2550; the 2011 wiki Kalphite Queen lists LP 2, 550."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "kalphite_flyingqueen-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 300; defence 300; strength 300; magic 150"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 2550"
-sources = ["c-kalphite_flyingqueen"]
-[[facts.alternatives]]
-claim = "2011 wiki Kalphite Queen lists LP 2, 550"
-sources = ["wiki-kalphite-queen"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 2550"
-sources = ["c-kalphite_flyingqueen"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Kalphite Queen lists LP 2, 550"
-sources = ["wiki-kalphite-queen"]
 
 [[facts]]
 id = "kalphite_flyingqueen-anims"
 section = "animations"
-claim = "bas bas_261; attack_anim kalphite_queen_lightning; defend_anim kalphite_update_flying_queen_defend; death_anim kalphite_update_flying_queen_death; attack_sound kalphite_flyingqueen_attack; defend_sound kalphite_flyingqueen_hit; death_sound kalphite_flyingqueen_death"
+claim = "bas bas_261"
 sources = ["c-kalphite_flyingqueen"]
 status = "settled"
+
+[[facts]]
+id = "kalphite_flyingqueen-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim kalphite_queen_lightning; defend_anim kalphite_update_flying_queen_defend; death_anim kalphite_update_flying_queen_death; attack_sound kalphite_flyingqueen_attack; defend_sound kalphite_flyingqueen_hit; death_sound kalphite_flyingqueen_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "kalphite_flyingqueen-spawns"
@@ -316,12 +360,29 @@ sources = ["c-swan_kalphite_1"]
 status = "settled"
 
 [[facts]]
+id = "swan_kalphite_1-examine"
+section = "identity"
+claim = "Examine text \"I don't think insect repellent will work...\"."
+sources = ["wiki-kalphite-queen"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "swan_kalphite_1-anims"
 section = "animations"
 claim = "bas bas_260"
 sources = ["c-swan_kalphite_1"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1422; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1422; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1422 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "swan_kalphite_1-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1422; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1422; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1422 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "swan_kalphite_1-spawns"
@@ -338,12 +399,29 @@ sources = ["c-swan_kalphite_2"]
 status = "settled"
 
 [[facts]]
+id = "swan_kalphite_2-examine"
+section = "identity"
+claim = "Examine text \"I don't think insect repellent will work...\"."
+sources = ["wiki-kalphite-queen"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "swan_kalphite_2-anims"
 section = "animations"
 claim = "bas bas_261"
 sources = ["c-swan_kalphite_2"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1425; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1425; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1425 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "swan_kalphite_2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1425; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1425; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1425 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "swan_kalphite_2-spawns"

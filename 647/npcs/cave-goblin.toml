@@ -271,7 +271,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Cave goblin after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -288,9 +288,18 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "cave_goblin-identity"
 section = "identity"
-claim = "name 'Cave goblin'; examine 'A goblin with big bulging eyes.'; ops: 1=Talk-to, 2=Attack; size 1"
+claim = "name 'Cave goblin'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-cave_goblin"]
 status = "settled"
+
+[[facts]]
+id = "cave_goblin-examine"
+section = "identity"
+claim = "Examine text \"One of the many citizens of Dorgesh-Kaan.\"."
+sources = ["wiki-cave-goblin"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A goblin with big bulging eyes.\"; the 2011 wiki writes \"One of the many citizens of Dorgesh-Kaan.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "cave_goblin-anims"
@@ -298,7 +307,15 @@ section = "animations"
 claim = "bas bas_214"
 sources = ["c-cave_goblin"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1383; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1383; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1383 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "cave_goblin-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1383; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1383; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1383 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "cave_goblin-spawns"
@@ -315,12 +332,29 @@ sources = ["c-cave_goblin2"]
 status = "settled"
 
 [[facts]]
+id = "cave_goblin2-examine"
+section = "identity"
+claim = "Examine text \"One of the many citizens of Dorgesh-Kaan.\"."
+sources = ["wiki-cave-goblin"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "cave_goblin2-anims"
 section = "animations"
 claim = "bas bas_214"
 sources = ["c-cave_goblin2"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1383; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1383; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1383 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "cave_goblin2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1383; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1383; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1383 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "cave_goblin2-spawns"
@@ -337,12 +371,29 @@ sources = ["c-cave_goblin3"]
 status = "settled"
 
 [[facts]]
+id = "cave_goblin3-examine"
+section = "identity"
+claim = "Examine text \"One of the many citizens of Dorgesh-Kaan.\"."
+sources = ["wiki-cave-goblin"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "cave_goblin3-anims"
 section = "animations"
 claim = "bas bas_214"
 sources = ["c-cave_goblin3"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1383; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1383; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1383 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "cave_goblin3-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1383; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1383; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1383 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "cave_goblin3-spawns"
@@ -359,12 +410,29 @@ sources = ["c-cave_goblin4"]
 status = "settled"
 
 [[facts]]
+id = "cave_goblin4-examine"
+section = "identity"
+claim = "Examine text \"One of the many citizens of Dorgesh-Kaan.\"."
+sources = ["wiki-cave-goblin"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "cave_goblin4-anims"
 section = "animations"
 claim = "bas bas_214"
 sources = ["c-cave_goblin4"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1383; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1383; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1383 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "cave_goblin4-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1383; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1383; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1383 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "cave_goblin4-spawns"
@@ -376,9 +444,17 @@ status = "settled"
 [[facts]]
 id = "dorgesh_male_1-identity"
 section = "identity"
-claim = "name 'Cave goblin'; examine 'One of the many citizens of Dorgesh-Kaan.'; ops: 1=Talk-to, 3=Pickpocket; size 1"
+claim = "name 'Cave goblin'; ops: 1=Talk-to, 3=Pickpocket; size 1"
 sources = ["c-dorgesh_male_1"]
 status = "settled"
+
+[[facts]]
+id = "dorgesh_male_1-examine"
+section = "identity"
+claim = "Examine text \"One of the many citizens of Dorgesh-Kaan.\"."
+sources = ["wiki-cave-goblin"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "dorgesh_male_1-spawns"
@@ -395,6 +471,15 @@ sources = ["c-dorgesh_male_2"]
 status = "settled"
 
 [[facts]]
+id = "dorgesh_male_2-examine"
+section = "identity"
+claim = "Examine text \"One of the many citizens of Dorgesh-Kaan.\"."
+sources = ["wiki-cave-goblin"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "dorgesh_male_2-spawns"
 section = "spawns"
 claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 2697,5332"
@@ -407,6 +492,15 @@ section = "identity"
 claim = "name 'Cave goblin'; ops: 1=Talk-to, 3=Pickpocket; size 1"
 sources = ["c-dorgesh_male_4"]
 status = "settled"
+
+[[facts]]
+id = "dorgesh_male_4-examine"
+section = "identity"
+claim = "Examine text \"One of the many citizens of Dorgesh-Kaan.\"."
+sources = ["wiki-cave-goblin"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "dorgesh_male_4-spawns"
@@ -423,6 +517,15 @@ sources = ["c-dorgesh_male_5"]
 status = "settled"
 
 [[facts]]
+id = "dorgesh_male_5-examine"
+section = "identity"
+claim = "Examine text \"One of the many citizens of Dorgesh-Kaan.\"."
+sources = ["wiki-cave-goblin"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "dorgesh_male_5-spawns"
 section = "spawns"
 claim = "2 spawn(s) in maps/n*.jm2 (level x,z): L0 2707,5286; L1 2702,5352"
@@ -435,6 +538,15 @@ section = "identity"
 claim = "name 'Cave goblin'; ops: 1=Talk-to, 3=Pickpocket; size 1"
 sources = ["c-dorgesh_male_6"]
 status = "settled"
+
+[[facts]]
+id = "dorgesh_male_6-examine"
+section = "identity"
+claim = "Examine text \"One of the many citizens of Dorgesh-Kaan.\"."
+sources = ["wiki-cave-goblin"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "dorgesh_male_6-spawns"
@@ -451,6 +563,15 @@ sources = ["c-dorgesh_male_7"]
 status = "settled"
 
 [[facts]]
+id = "dorgesh_male_7-examine"
+section = "identity"
+claim = "Examine text \"One of the many citizens of Dorgesh-Kaan.\"."
+sources = ["wiki-cave-goblin"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "dorgesh_male_7-spawns"
 section = "spawns"
 claim = "2 spawn(s) in maps/n*.jm2 (level x,z): L0 2693,5332; L0 2729,5329"
@@ -463,6 +584,15 @@ section = "identity"
 claim = "name 'Cave goblin'; ops: 1=Talk-to, 3=Pickpocket; size 1"
 sources = ["c-dorgesh_male_8"]
 status = "settled"
+
+[[facts]]
+id = "dorgesh_male_8-examine"
+section = "identity"
+claim = "Examine text \"One of the many citizens of Dorgesh-Kaan.\"."
+sources = ["wiki-cave-goblin"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "dorgesh_male_8-spawns"
@@ -479,6 +609,15 @@ sources = ["c-dorgesh_female_1"]
 status = "settled"
 
 [[facts]]
+id = "dorgesh_female_1-examine"
+section = "identity"
+claim = "Examine text \"One of the many citizens of Dorgesh-Kaan.\"."
+sources = ["wiki-cave-goblin"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "dorgesh_female_1-spawns"
 section = "spawns"
 claim = "2 spawn(s) in maps/n*.jm2 (level x,z): L0 2698,5264; L0 2725,5349"
@@ -491,6 +630,15 @@ section = "identity"
 claim = "name 'Cave goblin'; ops: 1=Talk-to, 3=Pickpocket; size 1"
 sources = ["c-dorgesh_female_4"]
 status = "settled"
+
+[[facts]]
+id = "dorgesh_female_4-examine"
+section = "identity"
+claim = "Examine text \"One of the many citizens of Dorgesh-Kaan.\"."
+sources = ["wiki-cave-goblin"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "dorgesh_female_4-spawns"
@@ -507,6 +655,15 @@ sources = ["c-dorgesh_female_5"]
 status = "settled"
 
 [[facts]]
+id = "dorgesh_female_5-examine"
+section = "identity"
+claim = "Examine text \"One of the many citizens of Dorgesh-Kaan.\"."
+sources = ["wiki-cave-goblin"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "dorgesh_female_5-spawns"
 section = "spawns"
 claim = "2 spawn(s) in maps/n*.jm2 (level x,z): L0 2694,5333; L0 2734,5275"
@@ -519,6 +676,15 @@ section = "identity"
 claim = "name 'Cave goblin'; ops: 1=Talk-to, 3=Pickpocket; size 1"
 sources = ["c-dorgesh_female_6"]
 status = "settled"
+
+[[facts]]
+id = "dorgesh_female_6-examine"
+section = "identity"
+claim = "Examine text \"One of the many citizens of Dorgesh-Kaan.\"."
+sources = ["wiki-cave-goblin"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "dorgesh_female_6-spawns"
@@ -535,6 +701,15 @@ sources = ["c-dorgesh_female_7"]
 status = "settled"
 
 [[facts]]
+id = "dorgesh_female_7-examine"
+section = "identity"
+claim = "Examine text \"One of the many citizens of Dorgesh-Kaan.\"."
+sources = ["wiki-cave-goblin"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "dorgesh_female_7-spawns"
 section = "spawns"
 claim = "2 spawn(s) in maps/n*.jm2 (level x,z): L0 2695,5331; L0 2719,5331"
@@ -549,6 +724,15 @@ sources = ["c-dorgesh_female_8"]
 status = "settled"
 
 [[facts]]
+id = "dorgesh_female_8-examine"
+section = "identity"
+claim = "Examine text \"One of the many citizens of Dorgesh-Kaan.\"."
+sources = ["wiki-cave-goblin"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "dorgesh_female_8-spawns"
 section = "spawns"
 claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 2713,5293"
@@ -558,9 +742,17 @@ status = "settled"
 [[facts]]
 id = "dorgesh_female_patrol1-identity"
 section = "identity"
-claim = "name 'Cave goblin'; examine 'One of the many citizens of Dorgesh-Kaan.'; ops: 1=Talk-to; size 1"
+claim = "name 'Cave goblin'; ops: 1=Talk-to; size 1"
 sources = ["c-dorgesh_female_patrol1"]
 status = "settled"
+
+[[facts]]
+id = "dorgesh_female_patrol1-examine"
+section = "identity"
+claim = "Examine text \"One of the many citizens of Dorgesh-Kaan.\"."
+sources = ["wiki-cave-goblin"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "dorgesh_female_patrol1-spawns"
@@ -572,9 +764,17 @@ status = "settled"
 [[facts]]
 id = "dorgesh_male_patrol2-identity"
 section = "identity"
-claim = "name 'Cave goblin'; examine 'One of the many citizens of Dorgesh-Kaan.'; ops: 1=Talk-to; size 1"
+claim = "name 'Cave goblin'; ops: 1=Talk-to; size 1"
 sources = ["c-dorgesh_male_patrol2"]
 status = "settled"
+
+[[facts]]
+id = "dorgesh_male_patrol2-examine"
+section = "identity"
+claim = "Examine text \"One of the many citizens of Dorgesh-Kaan.\"."
+sources = ["wiki-cave-goblin"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "dorgesh_male_patrol2-spawns"
@@ -591,6 +791,15 @@ sources = ["c-slice_cave_goblin1"]
 status = "settled"
 
 [[facts]]
+id = "slice_cave_goblin1-examine"
+section = "identity"
+claim = "Examine text \"One of the many citizens of Dorgesh-Kaan.\"."
+sources = ["wiki-cave-goblin"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "slice_cave_goblin1-spawns"
 section = "spawns"
 claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 2487,5519"
@@ -600,9 +809,18 @@ status = "settled"
 [[facts]]
 id = "slice_cave_goblin2-identity"
 section = "identity"
-claim = "name 'Cave goblin'; examine 'A goblin with big, bulging eyes.'; ops: 1=Talk-to; size 1"
+claim = "name 'Cave goblin'; ops: 1=Talk-to; size 1"
 sources = ["c-slice_cave_goblin2"]
 status = "settled"
+
+[[facts]]
+id = "slice_cave_goblin2-examine"
+section = "identity"
+claim = "Examine text \"One of the many citizens of Dorgesh-Kaan.\"."
+sources = ["wiki-cave-goblin"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A goblin with big, bulging eyes.\"; the 2011 wiki writes \"One of the many citizens of Dorgesh-Kaan.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "slice_cave_goblin2-spawns"
@@ -614,9 +832,18 @@ status = "settled"
 [[facts]]
 id = "slice_cave_goblin3-identity"
 section = "identity"
-claim = "name 'Cave goblin'; examine 'A goblin with big, bulging eyes.'; ops: 1=Talk-to; size 1"
+claim = "name 'Cave goblin'; ops: 1=Talk-to; size 1"
 sources = ["c-slice_cave_goblin3"]
 status = "settled"
+
+[[facts]]
+id = "slice_cave_goblin3-examine"
+section = "identity"
+claim = "Examine text \"One of the many citizens of Dorgesh-Kaan.\"."
+sources = ["wiki-cave-goblin"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A goblin with big, bulging eyes.\"; the 2011 wiki writes \"One of the many citizens of Dorgesh-Kaan.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "slice_cave_goblin3-spawns"
@@ -633,6 +860,15 @@ sources = ["c-slice_cave_goblin4"]
 status = "settled"
 
 [[facts]]
+id = "slice_cave_goblin4-examine"
+section = "identity"
+claim = "Examine text \"One of the many citizens of Dorgesh-Kaan.\"."
+sources = ["wiki-cave-goblin"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "slice_cave_goblin4-spawns"
 section = "spawns"
 claim = "3 spawn(s) in maps/n*.jm2 (level x,z): L0 2436,5553; L0 2439,5532; L0 2487,5530"
@@ -645,6 +881,15 @@ section = "identity"
 claim = "name 'Cave goblin'; ops: 1=Talk-to; size 1"
 sources = ["c-slice_cave_goblin5"]
 status = "settled"
+
+[[facts]]
+id = "slice_cave_goblin5-examine"
+section = "identity"
+claim = "Examine text \"One of the many citizens of Dorgesh-Kaan.\"."
+sources = ["wiki-cave-goblin"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "slice_cave_goblin5-spawns"
@@ -661,6 +906,15 @@ sources = ["c-slice_cave_goblin6"]
 status = "settled"
 
 [[facts]]
+id = "slice_cave_goblin6-examine"
+section = "identity"
+claim = "Examine text \"One of the many citizens of Dorgesh-Kaan.\"."
+sources = ["wiki-cave-goblin"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "slice_cave_goblin6-spawns"
 section = "spawns"
 claim = "2 spawn(s) in maps/n*.jm2 (level x,z): L0 2439,5549; L0 2484,5544"
@@ -673,6 +927,15 @@ section = "identity"
 claim = "name 'Cave goblin'; ops: 1=Talk-to; size 1"
 sources = ["c-luc2_cave_goblin_scared"]
 status = "settled"
+
+[[facts]]
+id = "luc2_cave_goblin_scared-examine"
+section = "identity"
+claim = "Examine text \"One of the many citizens of Dorgesh-Kaan.\"."
+sources = ["wiki-cave-goblin"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "luc2_cave_goblin_scared-spawns"

@@ -35,30 +35,65 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Echned Zekin after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "echned_zekin-identity"
 section = "identity"
-claim = "name 'Echned Zekin'; examine 'A spirit of the underworld.'; ops: 1=Talk-to; size 1"
+claim = "name 'Echned Zekin'; ops: 1=Talk-to; size 1"
 sources = ["c-echned_zekin"]
 status = "settled"
+
+[[facts]]
+id = "echned_zekin-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A spirit of the underworld.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "echned_zekin-combat"
 section = "combat"
-claim = "level 187; hitpoints 1500; attack 165; defence 167; strength 168; magic 0; ranged 0; undead ^true"
+claim = "level 187"
 sources = ["c-echned_zekin"]
 status = "settled"
 
 [[facts]]
+id = "echned_zekin-lp"
+section = "combat"
+claim = "Life points."
+status = "unknown"
+note = "647 server config (not a 2011 source): hitpoints 1500"
+needs = "a 2011 source for this npc's life points"
+sources = []
+
+[[facts]]
+id = "echned_zekin-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 165; defence 167; strength 168; magic 0; ranged 0; undead ^true"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "echned_zekin-anims"
 section = "animations"
-claim = "bas bas_73; death_anim ghost_death; death_sound ghost_death"
+claim = "bas bas_73"
 sources = ["c-echned_zekin"]
 status = "settled"
-note = "IMPL BUG: death_anim ghost_death is on skeleton base 301; the npc model is base 1290; no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1290; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1290 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "echned_zekin-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: death_anim ghost_death is on skeleton base 301; the npc model is base 1290; no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1290; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1290 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): death_anim ghost_death; death_sound ghost_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "echned_zekin-spawns"

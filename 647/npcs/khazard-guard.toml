@@ -253,51 +253,74 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Khazard Guard after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "arena_guard1-identity"
 section = "identity"
-claim = "name 'Khazard Guard'; examine 'He's guarding the door.'; ops: 1=Talk-to; size 1; wander 3; max range 5; respawn 100 ticks"
+claim = "name 'Khazard Guard'; ops: 1=Talk-to; size 1"
 sources = ["c-arena_guard1"]
 status = "settled"
+
+[[facts]]
+id = "arena_guard1-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 3; max range 5; respawn 100 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "arena_guard1-examine"
+section = "identity"
+claim = "Examine text \"It's one of General Khazard's guards.\"."
+sources = ["wiki-khazard-guard"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"He's guarding the door.\"; the 2011 wiki writes \"It's one of General Khazard's guards.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "arena_guard1-combat"
 section = "combat"
-claim = "level 0; hitpoints 250; attack 20; defence 20; strength 18; attackbonus 10; strengthbonus 14; stabdefence 44; slashdefence 38; crushdefence 30; damagetype ^slash_style"
+claim = "level 0; attackbonus 10; strengthbonus 14; stabdefence 44; slashdefence 38; crushdefence 30"
 sources = ["c-arena_guard1"]
 status = "settled"
 
 [[facts]]
-id = "arena_guard1-lp-conflict"
+id = "arena_guard1-lp"
 section = "combat"
-claim = "life points of arena_guard1"
-status = "conflict"
+claim = "Life points 220."
+sources = ["wiki-khazard-guard"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 250; the 2011 wiki Khazard Guard lists LP 220."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "arena_guard1-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 20; defence 20; strength 18; damagetype ^slash_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 250"
-sources = ["c-arena_guard1"]
-[[facts.alternatives]]
-claim = "2011 wiki Khazard Guard lists LP 220"
-sources = ["wiki-khazard-guard"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 250"
-sources = ["c-arena_guard1"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Khazard Guard lists LP 220"
-sources = ["wiki-khazard-guard"]
 
 [[facts]]
 id = "arena_guard1-anims"
 section = "animations"
-claim = "bas bas_4; attack_anim human_axe_hack; defend_anim human_axe_def; attack_sound baxe_slash; defend_sound blade3_mail"
+claim = "bas bas_4"
 sources = ["c-arena_guard1"]
 status = "settled"
+
+[[facts]]
+id = "arena_guard1-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_axe_hack; defend_anim human_axe_def; attack_sound baxe_slash; defend_sound blade3_mail"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "arena_guard1-spawns"
@@ -309,45 +332,68 @@ status = "settled"
 [[facts]]
 id = "arena_guard2-identity"
 section = "identity"
-claim = "name 'Khazard Guard'; examine 'He's been guarding the tavern for a bit too long.'; ops: 1=Talk-to; size 1; wander 4; max range 6; respawn 100 ticks"
+claim = "name 'Khazard Guard'; ops: 1=Talk-to; size 1"
 sources = ["c-arena_guard2"]
 status = "settled"
+
+[[facts]]
+id = "arena_guard2-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 4; max range 6; respawn 100 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "arena_guard2-examine"
+section = "identity"
+claim = "Examine text \"It's one of General Khazard's guards.\"."
+sources = ["wiki-khazard-guard"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"He's been guarding the tavern for a bit too long.\"; the 2011 wiki writes \"It's one of General Khazard's guards.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "arena_guard2-combat"
 section = "combat"
-claim = "level 0; hitpoints 250; attack 20; defence 20; strength 18; attackbonus 10; strengthbonus 14; stabdefence 44; slashdefence 38; crushdefence 30; damagetype ^slash_style"
+claim = "level 0; attackbonus 10; strengthbonus 14; stabdefence 44; slashdefence 38; crushdefence 30"
 sources = ["c-arena_guard2"]
 status = "settled"
 
 [[facts]]
-id = "arena_guard2-lp-conflict"
+id = "arena_guard2-lp"
 section = "combat"
-claim = "life points of arena_guard2"
-status = "conflict"
+claim = "Life points 220."
+sources = ["wiki-khazard-guard"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 250; the 2011 wiki Khazard Guard lists LP 220."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "arena_guard2-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 20; defence 20; strength 18; damagetype ^slash_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 250"
-sources = ["c-arena_guard2"]
-[[facts.alternatives]]
-claim = "2011 wiki Khazard Guard lists LP 220"
-sources = ["wiki-khazard-guard"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 250"
-sources = ["c-arena_guard2"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Khazard Guard lists LP 220"
-sources = ["wiki-khazard-guard"]
 
 [[facts]]
 id = "arena_guard2-anims"
 section = "animations"
-claim = "bas bas_4; attack_anim human_axe_hack; defend_anim human_axe_def; attack_sound baxe_slash; defend_sound blade3_mail"
+claim = "bas bas_4"
 sources = ["c-arena_guard2"]
 status = "settled"
+
+[[facts]]
+id = "arena_guard2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_axe_hack; defend_anim human_axe_def; attack_sound baxe_slash; defend_sound blade3_mail"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "arena_guard2-spawns"
@@ -359,45 +405,68 @@ status = "settled"
 [[facts]]
 id = "arena_guard3-identity"
 section = "identity"
-claim = "name 'Khazard Guard'; examine 'His armour indicates he's a Khazard Guard.'; ops: 1=Talk-to, 2=Attack; size 1; wander 4; max range 6; respawn 100 ticks"
+claim = "name 'Khazard Guard'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-arena_guard3"]
 status = "settled"
+
+[[facts]]
+id = "arena_guard3-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 4; max range 6; respawn 100 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "arena_guard3-examine"
+section = "identity"
+claim = "Examine text \"It's one of General Khazard's guards.\"."
+sources = ["wiki-khazard-guard"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"His armour indicates he's a Khazard Guard.\"; the 2011 wiki writes \"It's one of General Khazard's guards.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "arena_guard3-combat"
 section = "combat"
-claim = "level 23; hitpoints 250; attack 20; defence 20; strength 18; attackbonus 10; strengthbonus 14; stabdefence 35; slashdefence 29; crushdefence 21; damagetype ^slash_style"
+claim = "level 23; attackbonus 10; strengthbonus 14; stabdefence 35; slashdefence 29; crushdefence 21"
 sources = ["c-arena_guard3"]
 status = "settled"
 
 [[facts]]
-id = "arena_guard3-lp-conflict"
+id = "arena_guard3-lp"
 section = "combat"
-claim = "life points of arena_guard3"
-status = "conflict"
+claim = "Life points 220."
+sources = ["wiki-khazard-guard"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 250; the 2011 wiki Khazard Guard lists LP 220."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "arena_guard3-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 20; defence 20; strength 18; damagetype ^slash_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 250"
-sources = ["c-arena_guard3"]
-[[facts.alternatives]]
-claim = "2011 wiki Khazard Guard lists LP 220"
-sources = ["wiki-khazard-guard"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 250"
-sources = ["c-arena_guard3"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Khazard Guard lists LP 220"
-sources = ["wiki-khazard-guard"]
 
 [[facts]]
 id = "arena_guard3-anims"
 section = "animations"
-claim = "bas bas_4; attack_anim human_axe_hack; defend_anim human_axe_def; attack_sound baxe_slash; defend_sound blade3_mail"
+claim = "bas bas_4"
 sources = ["c-arena_guard3"]
 status = "settled"
+
+[[facts]]
+id = "arena_guard3-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_axe_hack; defend_anim human_axe_def; attack_sound baxe_slash; defend_sound blade3_mail"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "arena_guard3-spawns"
@@ -409,45 +478,67 @@ status = "settled"
 [[facts]]
 id = "arena_guard4-identity"
 section = "identity"
-claim = "name 'Khazard Guard'; examine 'It's one of General Khazard's guards.'; ops: 1=Talk-to, 2=Attack; size 1; wander 4; max range 6; respawn 100 ticks"
+claim = "name 'Khazard Guard'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-arena_guard4"]
 status = "settled"
+
+[[facts]]
+id = "arena_guard4-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 4; max range 6; respawn 100 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "arena_guard4-examine"
+section = "identity"
+claim = "Examine text \"It's one of General Khazard's guards.\"."
+sources = ["wiki-khazard-guard"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "arena_guard4-combat"
 section = "combat"
-claim = "level 23; hitpoints 250; attack 20; defence 20; strength 18; attackbonus 10; strengthbonus 14; stabdefence 35; slashdefence 29; crushdefence 21; damagetype ^slash_style"
+claim = "level 23; attackbonus 10; strengthbonus 14; stabdefence 35; slashdefence 29; crushdefence 21"
 sources = ["c-arena_guard4"]
 status = "settled"
 
 [[facts]]
-id = "arena_guard4-lp-conflict"
+id = "arena_guard4-lp"
 section = "combat"
-claim = "life points of arena_guard4"
-status = "conflict"
+claim = "Life points 220."
+sources = ["wiki-khazard-guard"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 250; the 2011 wiki Khazard Guard lists LP 220."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "arena_guard4-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 20; defence 20; strength 18; damagetype ^slash_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 250"
-sources = ["c-arena_guard4"]
-[[facts.alternatives]]
-claim = "2011 wiki Khazard Guard lists LP 220"
-sources = ["wiki-khazard-guard"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 250"
-sources = ["c-arena_guard4"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Khazard Guard lists LP 220"
-sources = ["wiki-khazard-guard"]
 
 [[facts]]
 id = "arena_guard4-anims"
 section = "animations"
-claim = "bas bas_4; attack_anim human_axe_hack; defend_anim human_axe_def; attack_sound baxe_slash; defend_sound blade3_mail"
+claim = "bas bas_4"
 sources = ["c-arena_guard4"]
 status = "settled"
+
+[[facts]]
+id = "arena_guard4-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_axe_hack; defend_anim human_axe_def; attack_sound baxe_slash; defend_sound blade3_mail"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "arena_guard4-spawns"
@@ -459,9 +550,27 @@ status = "settled"
 [[facts]]
 id = "fight_arena_chilling_guard_1-identity"
 section = "identity"
-claim = "name 'Khazard Guard'; examine 'He likes a good fight, as long as he's not part of it.'; ops: none; size 1; wander 0"
+claim = "name 'Khazard Guard'; ops: none; size 1"
 sources = ["c-fight_arena_chilling_guard_1"]
 status = "settled"
+
+[[facts]]
+id = "fight_arena_chilling_guard_1-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "fight_arena_chilling_guard_1-examine"
+section = "identity"
+claim = "Examine text \"It's one of General Khazard's guards.\"."
+sources = ["wiki-khazard-guard"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"He likes a good fight, as long as he's not part of it.\"; the 2011 wiki writes \"It's one of General Khazard's guards.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "fight_arena_chilling_guard_1-spawns"
@@ -473,9 +582,27 @@ status = "settled"
 [[facts]]
 id = "fight_arena_chilling_guard_2-identity"
 section = "identity"
-claim = "name 'Khazard Guard'; examine 'He likes a good fight, as long as he's not part of it.'; ops: none; size 1; wander 0"
+claim = "name 'Khazard Guard'; ops: none; size 1"
 sources = ["c-fight_arena_chilling_guard_2"]
 status = "settled"
+
+[[facts]]
+id = "fight_arena_chilling_guard_2-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "fight_arena_chilling_guard_2-examine"
+section = "identity"
+claim = "Examine text \"It's one of General Khazard's guards.\"."
+sources = ["wiki-khazard-guard"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"He likes a good fight, as long as he's not part of it.\"; the 2011 wiki writes \"It's one of General Khazard's guards.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "fight_arena_chilling_guard_2-spawns"
@@ -487,9 +614,27 @@ status = "settled"
 [[facts]]
 id = "fight_arena_cheering_guard_sitting_2-identity"
 section = "identity"
-claim = "name 'Khazard Guard'; examine 'His favourite must be winning.'; ops: none; size 1; wander 0"
+claim = "name 'Khazard Guard'; ops: none; size 1"
 sources = ["c-fight_arena_cheering_guard_sitting_2"]
 status = "settled"
+
+[[facts]]
+id = "fight_arena_cheering_guard_sitting_2-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "fight_arena_cheering_guard_sitting_2-examine"
+section = "identity"
+claim = "Examine text \"It's one of General Khazard's guards.\"."
+sources = ["wiki-khazard-guard"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"His favourite must be winning.\"; the 2011 wiki writes \"It's one of General Khazard's guards.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "fight_arena_cheering_guard_sitting_2-spawns"
@@ -501,9 +646,27 @@ status = "settled"
 [[facts]]
 id = "fight_arena_cheering_standing_guard_2-identity"
 section = "identity"
-claim = "name 'Khazard Guard'; examine 'Blood-thirsty and enthusiastic.'; ops: none; size 1; wander 0"
+claim = "name 'Khazard Guard'; ops: none; size 1"
 sources = ["c-fight_arena_cheering_standing_guard_2"]
 status = "settled"
+
+[[facts]]
+id = "fight_arena_cheering_standing_guard_2-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "fight_arena_cheering_standing_guard_2-examine"
+section = "identity"
+claim = "Examine text \"It's one of General Khazard's guards.\"."
+sources = ["wiki-khazard-guard"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"Blood-thirsty and enthusiastic.\"; the 2011 wiki writes \"It's one of General Khazard's guards.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "fight_arena_cheering_standing_guard_2-spawns"
@@ -515,9 +678,27 @@ status = "settled"
 [[facts]]
 id = "fight_arena_cheering_guard_chatting_rht-identity"
 section = "identity"
-claim = "name 'Khazard Guard'; examine 'Probably discussing the strengths and weaknesses of the fighting slaves.'; ops: none; size 1; wander 0"
+claim = "name 'Khazard Guard'; ops: none; size 1"
 sources = ["c-fight_arena_cheering_guard_chatting_rht"]
 status = "settled"
+
+[[facts]]
+id = "fight_arena_cheering_guard_chatting_rht-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "fight_arena_cheering_guard_chatting_rht-examine"
+section = "identity"
+claim = "Examine text \"It's one of General Khazard's guards.\"."
+sources = ["wiki-khazard-guard"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"Probably discussing the strengths and weaknesses of the fighting slaves.\"; the 2011 wiki writes \"It's one of General Khazard's guards.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "fight_arena_cheering_guard_chatting_rht-spawns"
@@ -529,9 +710,27 @@ status = "settled"
 [[facts]]
 id = "fight_arena_cheering_guard_depressed-identity"
 section = "identity"
-claim = "name 'Khazard Guard'; ops: none; size 1; wander 0"
+claim = "name 'Khazard Guard'; ops: none; size 1"
 sources = ["c-fight_arena_cheering_guard_depressed"]
 status = "settled"
+
+[[facts]]
+id = "fight_arena_cheering_guard_depressed-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "fight_arena_cheering_guard_depressed-examine"
+section = "identity"
+claim = "Examine text \"It's one of General Khazard's guards.\"."
+sources = ["wiki-khazard-guard"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "fight_arena_cheering_guard_depressed-spawns"
@@ -543,9 +742,27 @@ status = "settled"
 [[facts]]
 id = "fight_arena_cheering_guard_sitting_1_north-identity"
 section = "identity"
-claim = "name 'Khazard Guard'; examine 'His favourite must be winning.'; ops: none; size 1; wander 0"
+claim = "name 'Khazard Guard'; ops: none; size 1"
 sources = ["c-fight_arena_cheering_guard_sitting_1_north"]
 status = "settled"
+
+[[facts]]
+id = "fight_arena_cheering_guard_sitting_1_north-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "fight_arena_cheering_guard_sitting_1_north-examine"
+section = "identity"
+claim = "Examine text \"It's one of General Khazard's guards.\"."
+sources = ["wiki-khazard-guard"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"His favourite must be winning.\"; the 2011 wiki writes \"It's one of General Khazard's guards.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "fight_arena_cheering_guard_sitting_1_north-spawns"
@@ -557,9 +774,27 @@ status = "settled"
 [[facts]]
 id = "fight_arena_cheering_guard_sitting_2_north-identity"
 section = "identity"
-claim = "name 'Khazard Guard'; examine 'His favourite must be winning.'; ops: none; size 1; wander 0"
+claim = "name 'Khazard Guard'; ops: none; size 1"
 sources = ["c-fight_arena_cheering_guard_sitting_2_north"]
 status = "settled"
+
+[[facts]]
+id = "fight_arena_cheering_guard_sitting_2_north-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "fight_arena_cheering_guard_sitting_2_north-examine"
+section = "identity"
+claim = "Examine text \"It's one of General Khazard's guards.\"."
+sources = ["wiki-khazard-guard"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"His favourite must be winning.\"; the 2011 wiki writes \"It's one of General Khazard's guards.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "fight_arena_cheering_guard_sitting_2_north-spawns"
@@ -571,9 +806,27 @@ status = "settled"
 [[facts]]
 id = "fight_arena_cheering_guard_chatting_lft_north-identity"
 section = "identity"
-claim = "name 'Khazard Guard'; examine 'Probably discussing the strengths and weaknesses of the fighting slaves.'; ops: none; size 1; wander 0"
+claim = "name 'Khazard Guard'; ops: none; size 1"
 sources = ["c-fight_arena_cheering_guard_chatting_lft_north"]
 status = "settled"
+
+[[facts]]
+id = "fight_arena_cheering_guard_chatting_lft_north-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "fight_arena_cheering_guard_chatting_lft_north-examine"
+section = "identity"
+claim = "Examine text \"It's one of General Khazard's guards.\"."
+sources = ["wiki-khazard-guard"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"Probably discussing the strengths and weaknesses of the fighting slaves.\"; the 2011 wiki writes \"It's one of General Khazard's guards.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "fight_arena_cheering_guard_chatting_lft_north-spawns"
@@ -585,9 +838,27 @@ status = "settled"
 [[facts]]
 id = "fight_arena_cheering_guard_chatting_rht_north-identity"
 section = "identity"
-claim = "name 'Khazard Guard'; examine 'Probably discussing the strengths and weaknesses of the fighting slaves.'; ops: none; size 1; wander 0"
+claim = "name 'Khazard Guard'; ops: none; size 1"
 sources = ["c-fight_arena_cheering_guard_chatting_rht_north"]
 status = "settled"
+
+[[facts]]
+id = "fight_arena_cheering_guard_chatting_rht_north-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "fight_arena_cheering_guard_chatting_rht_north-examine"
+section = "identity"
+claim = "Examine text \"It's one of General Khazard's guards.\"."
+sources = ["wiki-khazard-guard"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"Probably discussing the strengths and weaknesses of the fighting slaves.\"; the 2011 wiki writes \"It's one of General Khazard's guards.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "fight_arena_cheering_guard_chatting_rht_north-spawns"
@@ -599,9 +870,27 @@ status = "settled"
 [[facts]]
 id = "fight_arena_cheering_guard_sitting_1_west-identity"
 section = "identity"
-claim = "name 'Khazard Guard'; examine 'Bloodthirsty and enthusiastic.'; ops: none; size 1; wander 0"
+claim = "name 'Khazard Guard'; ops: none; size 1"
 sources = ["c-fight_arena_cheering_guard_sitting_1_west"]
 status = "settled"
+
+[[facts]]
+id = "fight_arena_cheering_guard_sitting_1_west-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "fight_arena_cheering_guard_sitting_1_west-examine"
+section = "identity"
+claim = "Examine text \"It's one of General Khazard's guards.\"."
+sources = ["wiki-khazard-guard"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"Bloodthirsty and enthusiastic.\"; the 2011 wiki writes \"It's one of General Khazard's guards.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "fight_arena_cheering_guard_sitting_1_west-spawns"
@@ -613,9 +902,27 @@ status = "settled"
 [[facts]]
 id = "fight_arena_cheering_guard_sitting_2_west-identity"
 section = "identity"
-claim = "name 'Khazard Guard'; examine 'Bloodthirsty and enthusiastic.'; ops: none; size 1; wander 0"
+claim = "name 'Khazard Guard'; ops: none; size 1"
 sources = ["c-fight_arena_cheering_guard_sitting_2_west"]
 status = "settled"
+
+[[facts]]
+id = "fight_arena_cheering_guard_sitting_2_west-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "fight_arena_cheering_guard_sitting_2_west-examine"
+section = "identity"
+claim = "Examine text \"It's one of General Khazard's guards.\"."
+sources = ["wiki-khazard-guard"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"Bloodthirsty and enthusiastic.\"; the 2011 wiki writes \"It's one of General Khazard's guards.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "fight_arena_cheering_guard_sitting_2_west-spawns"
@@ -627,9 +934,27 @@ status = "settled"
 [[facts]]
 id = "fight_arena_guard_sleeping-identity"
 section = "identity"
-claim = "name 'Khazard Guard'; examine 'He's asleep.'; ops: 1=Talk-to; size 1; wander 0"
+claim = "name 'Khazard Guard'; ops: 1=Talk-to; size 1"
 sources = ["c-fight_arena_guard_sleeping"]
 status = "settled"
+
+[[facts]]
+id = "fight_arena_guard_sleeping-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "fight_arena_guard_sleeping-examine"
+section = "identity"
+claim = "Examine text \"It's one of General Khazard's guards.\"."
+sources = ["wiki-khazard-guard"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"He's asleep.\"; the 2011 wiki writes \"It's one of General Khazard's guards.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "fight_arena_guard_sleeping-spawns"
@@ -641,9 +966,27 @@ status = "settled"
 [[facts]]
 id = "fight_arena_drinker_1-identity"
 section = "identity"
-claim = "name 'Khazard Guard'; examine 'He's propping the bar up. Or is it the other way round?'; ops: 1=Talk-to; size 1; wander 0"
+claim = "name 'Khazard Guard'; ops: 1=Talk-to; size 1"
 sources = ["c-fight_arena_drinker_1"]
 status = "settled"
+
+[[facts]]
+id = "fight_arena_drinker_1-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "fight_arena_drinker_1-examine"
+section = "identity"
+claim = "Examine text \"It's one of General Khazard's guards.\"."
+sources = ["wiki-khazard-guard"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"He's propping the bar up. Or is it the other way round?\"; the 2011 wiki writes \"It's one of General Khazard's guards.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "fight_arena_drinker_1-spawns"
@@ -655,9 +998,27 @@ status = "settled"
 [[facts]]
 id = "fight_arena_pub_drinker_2-identity"
 section = "identity"
-claim = "name 'Khazard Guard'; examine 'He demands to have some booze.'; ops: 1=Talk-to; size 1; wander 0"
+claim = "name 'Khazard Guard'; ops: 1=Talk-to; size 1"
 sources = ["c-fight_arena_pub_drinker_2"]
 status = "settled"
+
+[[facts]]
+id = "fight_arena_pub_drinker_2-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "fight_arena_pub_drinker_2-examine"
+section = "identity"
+claim = "Examine text \"It's one of General Khazard's guards.\"."
+sources = ["wiki-khazard-guard"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"He demands to have some booze.\"; the 2011 wiki writes \"It's one of General Khazard's guards.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "fight_arena_pub_drinker_2-spawns"
@@ -669,45 +1030,68 @@ status = "settled"
 [[facts]]
 id = "arena_guard_attackable-identity"
 section = "identity"
-claim = "name 'Khazard Guard'; ops: 1=Talk-to, 2=Attack; size 1; wander 4; max range 6; respawn 100 ticks"
+claim = "name 'Khazard Guard'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-arena_guard_attackable"]
 status = "settled"
+
+[[facts]]
+id = "arena_guard_attackable-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 4; max range 6; respawn 100 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "arena_guard_attackable-examine"
+section = "identity"
+claim = "Examine text \"It's one of General Khazard's guards.\"."
+sources = ["wiki-khazard-guard"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "arena_guard_attackable-combat"
 section = "combat"
-claim = "level 23; hitpoints 250; attack 20; defence 20; strength 18; attackbonus 10; strengthbonus 14; stabdefence 35; slashdefence 29; crushdefence 21; damagetype ^slash_style"
+claim = "level 23; attackbonus 10; strengthbonus 14; stabdefence 35; slashdefence 29; crushdefence 21"
 sources = ["c-arena_guard_attackable"]
 status = "settled"
 
 [[facts]]
-id = "arena_guard_attackable-lp-conflict"
+id = "arena_guard_attackable-lp"
 section = "combat"
-claim = "life points of arena_guard_attackable"
-status = "conflict"
+claim = "Life points 220."
+sources = ["wiki-khazard-guard"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 250; the 2011 wiki Khazard Guard lists LP 220."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "arena_guard_attackable-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 20; defence 20; strength 18; damagetype ^slash_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 250"
-sources = ["c-arena_guard_attackable"]
-[[facts.alternatives]]
-claim = "2011 wiki Khazard Guard lists LP 220"
-sources = ["wiki-khazard-guard"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 250"
-sources = ["c-arena_guard_attackable"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Khazard Guard lists LP 220"
-sources = ["wiki-khazard-guard"]
 
 [[facts]]
 id = "arena_guard_attackable-anims"
 section = "animations"
-claim = "bas bas_4; attack_anim human_axe_hack; defend_anim human_axe_def; attack_sound baxe_slash; defend_sound blade3_mail"
+claim = "bas bas_4"
 sources = ["c-arena_guard_attackable"]
 status = "settled"
+
+[[facts]]
+id = "arena_guard_attackable-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_axe_hack; defend_anim human_axe_def; attack_sound baxe_slash; defend_sound blade3_mail"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "arena_guard_attackable-spawns"

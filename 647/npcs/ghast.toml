@@ -186,7 +186,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Ghast after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -203,23 +203,68 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "ghast_invis-identity"
 section = "identity"
-claim = "name 'Ghast'; examine 'Arrghhh... A Ghast.'; ops: none; size 2; wander 5; max range 7; huntmode aggressive_melee; huntrange 5; moverestrict blocked+normal"
+claim = "name 'Ghast'; ops: none; size 2"
 sources = ["c-ghast_invis"]
 status = "settled"
+
+[[facts]]
+id = "ghast_invis-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 5; max range 7; huntmode aggressive_melee; huntrange 5; moverestrict blocked+normal"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "ghast_invis-examine"
+section = "identity"
+claim = "Examine text \"Aaargh... a Ghast.\"."
+sources = ["wiki-ghast"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"Arrghhh... A Ghast.\"; the 2011 wiki writes \"Aaargh... a Ghast.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "ghast_invis-combat"
 section = "combat"
-claim = "level 0; hitpoints 450; attack 22; defence 18; strength 22; damagetype ^slash_style"
+claim = "level 0"
 sources = ["c-ghast_invis"]
 status = "settled"
 
 [[facts]]
+id = "ghast_invis-lp"
+section = "combat"
+claim = "Life points: one of 450, 1070 (the wiki page covers several variants)."
+sources = ["wiki-ghast"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 450"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "ghast_invis-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 22; defence 18; strength 22; damagetype ^slash_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "ghast_invis-anims"
 section = "animations"
-claim = "bas bas_167; attack_anim ghast_attack; defend_anim ghast_block; death_anim ghast_death; attack_sound ghast_attack; defend_sound ghast_hit; death_sound ghast_death"
+claim = "bas bas_167"
 sources = ["c-ghast_invis"]
 status = "settled"
+
+[[facts]]
+id = "ghast_invis-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim ghast_attack; defend_anim ghast_block; death_anim ghast_death; attack_sound ghast_attack; defend_sound ghast_hit; death_sound ghast_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "ghast_invis-spawns"
@@ -231,23 +276,68 @@ status = "settled"
 [[facts]]
 id = "ghast_vis-identity"
 section = "identity"
-claim = "name 'Ghast'; examine 'Arrghhh... A ghast!'; ops: 2=Attack; size 2; wander 5; max range 7; moverestrict blocked+normal"
+claim = "name 'Ghast'; ops: 2=Attack; size 2"
 sources = ["c-ghast_vis"]
 status = "settled"
+
+[[facts]]
+id = "ghast_vis-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 5; max range 7; moverestrict blocked+normal"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "ghast_vis-examine"
+section = "identity"
+claim = "Examine text \"Aaargh... a Ghast.\"."
+sources = ["wiki-ghast"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"Arrghhh... A ghast!\"; the 2011 wiki writes \"Aaargh... a Ghast.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "ghast_vis-combat"
 section = "combat"
-claim = "level 30; hitpoints 450; attack 22; defence 18; strength 22; damagetype ^slash_style"
+claim = "level 30"
 sources = ["c-ghast_vis"]
 status = "settled"
 
 [[facts]]
+id = "ghast_vis-lp"
+section = "combat"
+claim = "Life points: one of 450, 1070 (the wiki page covers several variants)."
+sources = ["wiki-ghast"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 450"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "ghast_vis-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 22; defence 18; strength 22; damagetype ^slash_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "ghast_vis-anims"
 section = "animations"
-claim = "bas bas_168; attack_anim ghast_attack; defend_anim ghast_block; death_anim ghast_death; attack_sound ghast_attack; defend_sound ghast_hit; death_sound ghast_death"
+claim = "bas bas_168"
 sources = ["c-ghast_vis"]
 status = "settled"
+
+[[facts]]
+id = "ghast_vis-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim ghast_attack; defend_anim ghast_block; death_anim ghast_death; attack_sound ghast_attack; defend_sound ghast_hit; death_sound ghast_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "ghast_vis-spawns"
@@ -259,16 +349,34 @@ status = "settled"
 [[facts]]
 id = "ghast_3609-identity"
 section = "identity"
-claim = "name 'Ghast'; examine 'Arrghhh... A ghast!'; ops: 2=Attack; size 2"
+claim = "name 'Ghast'; ops: 2=Attack; size 2"
 sources = ["c-ghast_3609"]
 status = "settled"
 
 [[facts]]
+id = "ghast_3609-examine"
+section = "identity"
+claim = "Examine text \"Aaargh... a Ghast.\"."
+sources = ["wiki-ghast"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"Arrghhh... A ghast!\"; the 2011 wiki writes \"Aaargh... a Ghast.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "ghast_3609-anims"
 section = "animations"
-claim = "bas bas_168; attack_anim ghast_attack; defend_anim ghast_block; death_anim ghast_death; attack_sound ghast_attack; defend_sound ghast_hit; death_sound ghast_death"
+claim = "bas bas_168"
 sources = ["c-ghast_3609"]
 status = "settled"
+
+[[facts]]
+id = "ghast_3609-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim ghast_attack; defend_anim ghast_block; death_anim ghast_death; attack_sound ghast_attack; defend_sound ghast_hit; death_sound ghast_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "ghast_3609-spawns"
@@ -280,16 +388,34 @@ status = "settled"
 [[facts]]
 id = "ghast_3610-identity"
 section = "identity"
-claim = "name 'Ghast'; examine 'Arrghhh... A ghast!'; ops: 2=Attack; size 2"
+claim = "name 'Ghast'; ops: 2=Attack; size 2"
 sources = ["c-ghast_3610"]
 status = "settled"
 
 [[facts]]
+id = "ghast_3610-examine"
+section = "identity"
+claim = "Examine text \"Aaargh... a Ghast.\"."
+sources = ["wiki-ghast"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"Arrghhh... A ghast!\"; the 2011 wiki writes \"Aaargh... a Ghast.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "ghast_3610-anims"
 section = "animations"
-claim = "bas bas_168; attack_anim ghast_attack; defend_anim ghast_block; death_anim ghast_death; attack_sound ghast_attack; defend_sound ghast_hit; death_sound ghast_death"
+claim = "bas bas_168"
 sources = ["c-ghast_3610"]
 status = "settled"
+
+[[facts]]
+id = "ghast_3610-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim ghast_attack; defend_anim ghast_block; death_anim ghast_death; attack_sound ghast_attack; defend_sound ghast_hit; death_sound ghast_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "ghast_3610-spawns"
@@ -301,16 +427,34 @@ status = "settled"
 [[facts]]
 id = "ghast_3611-identity"
 section = "identity"
-claim = "name 'Ghast'; examine 'Arrghhh... A ghast!'; ops: 2=Attack; size 2"
+claim = "name 'Ghast'; ops: 2=Attack; size 2"
 sources = ["c-ghast_3611"]
 status = "settled"
 
 [[facts]]
+id = "ghast_3611-examine"
+section = "identity"
+claim = "Examine text \"Aaargh... a Ghast.\"."
+sources = ["wiki-ghast"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"Arrghhh... A ghast!\"; the 2011 wiki writes \"Aaargh... a Ghast.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "ghast_3611-anims"
 section = "animations"
-claim = "bas bas_168; attack_anim ghast_attack; defend_anim ghast_block; death_anim ghast_death; attack_sound ghast_attack; defend_sound ghast_hit; death_sound ghast_death"
+claim = "bas bas_168"
 sources = ["c-ghast_3611"]
 status = "settled"
+
+[[facts]]
+id = "ghast_3611-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim ghast_attack; defend_anim ghast_block; death_anim ghast_death; attack_sound ghast_attack; defend_sound ghast_hit; death_sound ghast_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "ghast_3611-spawns"

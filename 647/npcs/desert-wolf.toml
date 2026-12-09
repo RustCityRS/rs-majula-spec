@@ -144,7 +144,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Desert Wolf after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -161,38 +161,51 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "desert_wolf-identity"
 section = "identity"
-claim = "name 'Desert Wolf'; examine 'A vicious desert wolf.'; ops: 2=Attack; size 2; respawn 100 ticks; huntmode cowardly; huntrange 1"
+claim = "name 'Desert Wolf'; ops: 2=Attack; size 2"
 sources = ["c-desert_wolf"]
 status = "settled"
+
+[[facts]]
+id = "desert_wolf-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): respawn 100 ticks; huntmode cowardly; huntrange 1"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "desert_wolf-examine"
+section = "identity"
+claim = "Examine text \"A vicious desert wolf.\"."
+sources = ["wiki-desert-wolf"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "desert_wolf-combat"
 section = "combat"
-claim = "level 27; hitpoints 340; attack 20; defence 22; strength 21; magic 0; ranged 0; damagetype ^slash_style"
+claim = "level 27"
 sources = ["c-desert_wolf"]
 status = "settled"
 
 [[facts]]
-id = "desert_wolf-lp-conflict"
+id = "desert_wolf-lp"
 section = "combat"
-claim = "life points of desert_wolf"
-status = "conflict"
+claim = "Life points 350."
+sources = ["wiki-desert-wolf"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 340; the 2011 wiki Desert Wolf lists LP 350."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "desert_wolf-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 20; defence 22; strength 21; magic 0; ranged 0; damagetype ^slash_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 340"
-sources = ["c-desert_wolf"]
-[[facts.alternatives]]
-claim = "2011 wiki Desert Wolf lists LP 350"
-sources = ["wiki-desert-wolf"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 340"
-sources = ["c-desert_wolf"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Desert Wolf lists LP 350"
-sources = ["wiki-desert-wolf"]
 
 [[facts]]
 id = "desert_wolf-void"
@@ -205,9 +218,18 @@ needs = "a May 2011 source; Void is 634"
 [[facts]]
 id = "desert_wolf-anims"
 section = "animations"
-claim = "bas bas_97; attack_anim dog_update_wolf_attack; defend_anim dog_update_wolf_defend; death_anim dog_update_wolf_death; attack_sound wolf_attack; defend_sound wolf_hit; death_sound wolf_death"
+claim = "bas bas_97"
 sources = ["c-desert_wolf"]
 status = "settled"
+
+[[facts]]
+id = "desert_wolf-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim dog_update_wolf_attack; defend_anim dog_update_wolf_defend; death_anim dog_update_wolf_death; attack_sound wolf_attack; defend_sound wolf_hit; death_sound wolf_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "desert_wolf-spawns"
@@ -219,45 +241,68 @@ status = "settled"
 [[facts]]
 id = "desert_wolf2-identity"
 section = "identity"
-claim = "name 'Desert Wolf'; ops: 2=Attack; size 2; respawn 100 ticks; huntmode cowardly; huntrange 1"
+claim = "name 'Desert Wolf'; ops: 2=Attack; size 2"
 sources = ["c-desert_wolf2"]
 status = "settled"
+
+[[facts]]
+id = "desert_wolf2-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): respawn 100 ticks; huntmode cowardly; huntrange 1"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "desert_wolf2-examine"
+section = "identity"
+claim = "Examine text \"A vicious desert wolf.\"."
+sources = ["wiki-desert-wolf"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "desert_wolf2-combat"
 section = "combat"
-claim = "level 27; hitpoints 340; attack 20; defence 22; strength 21; magic 0; ranged 0; damagetype ^slash_style"
+claim = "level 27"
 sources = ["c-desert_wolf2"]
 status = "settled"
 
 [[facts]]
-id = "desert_wolf2-lp-conflict"
+id = "desert_wolf2-lp"
 section = "combat"
-claim = "life points of desert_wolf2"
-status = "conflict"
+claim = "Life points 350."
+sources = ["wiki-desert-wolf"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 340; the 2011 wiki Desert Wolf lists LP 350."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "desert_wolf2-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 20; defence 22; strength 21; magic 0; ranged 0; damagetype ^slash_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 340"
-sources = ["c-desert_wolf2"]
-[[facts.alternatives]]
-claim = "2011 wiki Desert Wolf lists LP 350"
-sources = ["wiki-desert-wolf"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 340"
-sources = ["c-desert_wolf2"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Desert Wolf lists LP 350"
-sources = ["wiki-desert-wolf"]
 
 [[facts]]
 id = "desert_wolf2-anims"
 section = "animations"
-claim = "bas bas_97; attack_anim dog_update_wolf_attack; defend_anim dog_update_wolf_defend; death_anim dog_update_wolf_death; attack_sound wolf_attack; defend_sound wolf_hit; death_sound wolf_death"
+claim = "bas bas_97"
 sources = ["c-desert_wolf2"]
 status = "settled"
+
+[[facts]]
+id = "desert_wolf2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim dog_update_wolf_attack; defend_anim dog_update_wolf_defend; death_anim dog_update_wolf_death; attack_sound wolf_attack; defend_sound wolf_hit; death_sound wolf_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "desert_wolf2-spawns"
@@ -269,45 +314,68 @@ status = "settled"
 [[facts]]
 id = "desert_wolf3-identity"
 section = "identity"
-claim = "name 'Desert Wolf'; ops: 2=Attack; size 2; respawn 100 ticks; huntmode cowardly; huntrange 1"
+claim = "name 'Desert Wolf'; ops: 2=Attack; size 2"
 sources = ["c-desert_wolf3"]
 status = "settled"
+
+[[facts]]
+id = "desert_wolf3-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): respawn 100 ticks; huntmode cowardly; huntrange 1"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "desert_wolf3-examine"
+section = "identity"
+claim = "Examine text \"A vicious desert wolf.\"."
+sources = ["wiki-desert-wolf"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "desert_wolf3-combat"
 section = "combat"
-claim = "level 27; hitpoints 340; attack 20; defence 22; strength 21; magic 0; ranged 0; damagetype ^slash_style"
+claim = "level 27"
 sources = ["c-desert_wolf3"]
 status = "settled"
 
 [[facts]]
-id = "desert_wolf3-lp-conflict"
+id = "desert_wolf3-lp"
 section = "combat"
-claim = "life points of desert_wolf3"
-status = "conflict"
+claim = "Life points 350."
+sources = ["wiki-desert-wolf"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 340; the 2011 wiki Desert Wolf lists LP 350."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "desert_wolf3-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 20; defence 22; strength 21; magic 0; ranged 0; damagetype ^slash_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 340"
-sources = ["c-desert_wolf3"]
-[[facts.alternatives]]
-claim = "2011 wiki Desert Wolf lists LP 350"
-sources = ["wiki-desert-wolf"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 340"
-sources = ["c-desert_wolf3"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Desert Wolf lists LP 350"
-sources = ["wiki-desert-wolf"]
 
 [[facts]]
 id = "desert_wolf3-anims"
 section = "animations"
-claim = "bas bas_97; attack_anim dog_update_wolf_attack; defend_anim dog_update_wolf_defend; death_anim dog_update_wolf_death; attack_sound wolf_attack; defend_sound wolf_hit; death_sound wolf_death"
+claim = "bas bas_97"
 sources = ["c-desert_wolf3"]
 status = "settled"
+
+[[facts]]
+id = "desert_wolf3-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim dog_update_wolf_attack; defend_anim dog_update_wolf_defend; death_anim dog_update_wolf_death; attack_sound wolf_attack; defend_sound wolf_hit; death_sound wolf_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "desert_wolf3-spawns"

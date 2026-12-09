@@ -261,22 +261,58 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Ice spider after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "ice_spider-identity"
 section = "identity"
-claim = "name 'Ice spider'; examine 'I think this spider has been magically modified.'; ops: 2=Attack; size 1; wander 10; max range 12; respawn 60 ticks; huntmode cowardly; huntrange 1"
+claim = "name 'Ice spider'; ops: 2=Attack; size 1"
 sources = ["c-ice_spider"]
 status = "settled"
 
 [[facts]]
+id = "ice_spider-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 10; max range 12; respawn 60 ticks; huntmode cowardly; huntrange 1"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "ice_spider-examine"
+section = "identity"
+claim = "Examine text \"I think this spider has been genetically modified.\"."
+sources = ["wiki-ice-spider"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"I think this spider has been magically modified.\"; the 2011 wiki writes \"I think this spider has been genetically modified.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "ice_spider-combat"
 section = "combat"
-claim = "level 61; hitpoints 650; attack 50; defence 43; strength 55; stabdefence 20; slashdefence 17; crushdefence 12; magicdefence 13; rangedefence 13; damagetype ^crush_style"
+claim = "level 61; stabdefence 20; slashdefence 17; crushdefence 12; magicdefence 13; rangedefence 13"
 sources = ["c-ice_spider"]
 status = "settled"
+
+[[facts]]
+id = "ice_spider-lp"
+section = "combat"
+claim = "Life points 650."
+sources = ["wiki-ice-spider"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 650"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "ice_spider-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 50; defence 43; strength 55; damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "ice_spider-void"
@@ -289,10 +325,18 @@ needs = "a May 2011 source; Void is 634"
 [[facts]]
 id = "ice_spider-anims"
 section = "animations"
-claim = "bas bas_17; attack_anim giantspider_attack; defend_anim giantspider_block; death_anim giantspider_death; attack_sound small_rock_crab_attack; defend_sound small_rock_crab_hit; death_sound small_rock_crab_death"
+claim = "bas bas_17"
 sources = ["c-ice_spider"]
 status = "settled"
-note = "IMPL BUG: attack_anim giantspider_attack is on skeleton base 306; the npc model is base 1248; defend_anim giantspider_block is on skeleton base 306; the npc model is base 1248; death_anim giantspider_death is on skeleton base 306; the npc model is base 1248 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "ice_spider-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: attack_anim giantspider_attack is on skeleton base 306; the npc model is base 1248; defend_anim giantspider_block is on skeleton base 306; the npc model is base 1248; death_anim giantspider_death is on skeleton base 306; the npc model is base 1248 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): attack_anim giantspider_attack; defend_anim giantspider_block; death_anim giantspider_death; attack_sound small_rock_crab_attack; defend_sound small_rock_crab_hit; death_sound small_rock_crab_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "ice_spider-spawns"
@@ -309,6 +353,15 @@ sources = ["c-rand_ice_spider_0"]
 status = "settled"
 
 [[facts]]
+id = "rand_ice_spider_0-examine"
+section = "identity"
+claim = "Examine text \"I think this spider has been genetically modified.\"."
+sources = ["wiki-ice-spider"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "rand_ice_spider_0-void"
 section = "combat"
 claim = "Void npc data for 'rand_ice_spider_0' (not a 2011 source): drop_table=dungeoneering"
@@ -322,7 +375,15 @@ section = "animations"
 claim = "bas bas_17"
 sources = ["c-rand_ice_spider_0"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1248; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1248; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1248 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_ice_spider_0-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1248; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1248; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1248 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_ice_spider_0-spawns"
@@ -339,6 +400,15 @@ sources = ["c-rand_ice_spider_1"]
 status = "settled"
 
 [[facts]]
+id = "rand_ice_spider_1-examine"
+section = "identity"
+claim = "Examine text \"I think this spider has been genetically modified.\"."
+sources = ["wiki-ice-spider"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "rand_ice_spider_1-void"
 section = "combat"
 claim = "Void npc data for 'rand_ice_spider_1' (not a 2011 source): drop_table=dungeoneering"
@@ -352,7 +422,15 @@ section = "animations"
 claim = "bas bas_17"
 sources = ["c-rand_ice_spider_1"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1248; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1248; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1248 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_ice_spider_1-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1248; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1248; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1248 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_ice_spider_1-spawns"
@@ -369,6 +447,15 @@ sources = ["c-rand_ice_spider_2"]
 status = "settled"
 
 [[facts]]
+id = "rand_ice_spider_2-examine"
+section = "identity"
+claim = "Examine text \"I think this spider has been genetically modified.\"."
+sources = ["wiki-ice-spider"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "rand_ice_spider_2-void"
 section = "combat"
 claim = "Void npc data for 'rand_ice_spider_2' (not a 2011 source): drop_table=dungeoneering"
@@ -382,7 +469,15 @@ section = "animations"
 claim = "bas bas_17"
 sources = ["c-rand_ice_spider_2"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1248; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1248; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1248 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_ice_spider_2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1248; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1248; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1248 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_ice_spider_2-spawns"
@@ -399,6 +494,15 @@ sources = ["c-rand_ice_spider_3"]
 status = "settled"
 
 [[facts]]
+id = "rand_ice_spider_3-examine"
+section = "identity"
+claim = "Examine text \"I think this spider has been genetically modified.\"."
+sources = ["wiki-ice-spider"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "rand_ice_spider_3-void"
 section = "combat"
 claim = "Void npc data for 'rand_ice_spider_3' (not a 2011 source): drop_table=dungeoneering"
@@ -412,7 +516,15 @@ section = "animations"
 claim = "bas bas_17"
 sources = ["c-rand_ice_spider_3"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1248; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1248; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1248 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_ice_spider_3-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1248; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1248; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1248 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_ice_spider_3-spawns"
@@ -429,6 +541,15 @@ sources = ["c-rand_ice_spider_4"]
 status = "settled"
 
 [[facts]]
+id = "rand_ice_spider_4-examine"
+section = "identity"
+claim = "Examine text \"I think this spider has been genetically modified.\"."
+sources = ["wiki-ice-spider"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "rand_ice_spider_4-void"
 section = "combat"
 claim = "Void npc data for 'rand_ice_spider_4' (not a 2011 source): drop_table=dungeoneering"
@@ -442,7 +563,15 @@ section = "animations"
 claim = "bas bas_17"
 sources = ["c-rand_ice_spider_4"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1248; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1248; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1248 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_ice_spider_4-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1248; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1248; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1248 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_ice_spider_4-spawns"
@@ -459,6 +588,15 @@ sources = ["c-rand_ice_spider_5"]
 status = "settled"
 
 [[facts]]
+id = "rand_ice_spider_5-examine"
+section = "identity"
+claim = "Examine text \"I think this spider has been genetically modified.\"."
+sources = ["wiki-ice-spider"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "rand_ice_spider_5-void"
 section = "combat"
 claim = "Void npc data for 'rand_ice_spider_5' (not a 2011 source): drop_table=dungeoneering"
@@ -472,7 +610,15 @@ section = "animations"
 claim = "bas bas_17"
 sources = ["c-rand_ice_spider_5"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1248; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1248; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1248 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_ice_spider_5-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1248; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1248; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1248 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_ice_spider_5-spawns"
@@ -489,6 +635,15 @@ sources = ["c-rand_ice_spider_6"]
 status = "settled"
 
 [[facts]]
+id = "rand_ice_spider_6-examine"
+section = "identity"
+claim = "Examine text \"I think this spider has been genetically modified.\"."
+sources = ["wiki-ice-spider"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "rand_ice_spider_6-void"
 section = "combat"
 claim = "Void npc data for 'rand_ice_spider_6' (not a 2011 source): drop_table=dungeoneering"
@@ -502,7 +657,15 @@ section = "animations"
 claim = "bas bas_17"
 sources = ["c-rand_ice_spider_6"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1248; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1248; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1248 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_ice_spider_6-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1248; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1248; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1248 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_ice_spider_6-spawns"
@@ -519,6 +682,15 @@ sources = ["c-rand_ice_spider_7"]
 status = "settled"
 
 [[facts]]
+id = "rand_ice_spider_7-examine"
+section = "identity"
+claim = "Examine text \"I think this spider has been genetically modified.\"."
+sources = ["wiki-ice-spider"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "rand_ice_spider_7-void"
 section = "combat"
 claim = "Void npc data for 'rand_ice_spider_7' (not a 2011 source): drop_table=dungeoneering"
@@ -532,7 +704,15 @@ section = "animations"
 claim = "bas bas_17"
 sources = ["c-rand_ice_spider_7"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1248; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1248; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1248 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_ice_spider_7-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1248; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1248; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1248 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_ice_spider_7-spawns"
@@ -549,6 +729,15 @@ sources = ["c-rand_ice_spider_8"]
 status = "settled"
 
 [[facts]]
+id = "rand_ice_spider_8-examine"
+section = "identity"
+claim = "Examine text \"I think this spider has been genetically modified.\"."
+sources = ["wiki-ice-spider"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "rand_ice_spider_8-void"
 section = "combat"
 claim = "Void npc data for 'rand_ice_spider_8' (not a 2011 source): drop_table=dungeoneering"
@@ -562,7 +751,15 @@ section = "animations"
 claim = "bas bas_17"
 sources = ["c-rand_ice_spider_8"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1248; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1248; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1248 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_ice_spider_8-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1248; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1248; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1248 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_ice_spider_8-spawns"
@@ -579,6 +776,15 @@ sources = ["c-rand_ice_spider_9"]
 status = "settled"
 
 [[facts]]
+id = "rand_ice_spider_9-examine"
+section = "identity"
+claim = "Examine text \"I think this spider has been genetically modified.\"."
+sources = ["wiki-ice-spider"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "rand_ice_spider_9-void"
 section = "combat"
 claim = "Void npc data for 'rand_ice_spider_9' (not a 2011 source): drop_table=dungeoneering"
@@ -592,7 +798,15 @@ section = "animations"
 claim = "bas bas_17"
 sources = ["c-rand_ice_spider_9"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1248; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1248; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1248 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_ice_spider_9-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1248; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1248; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1248 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_ice_spider_9-spawns"
@@ -609,6 +823,15 @@ sources = ["c-rand_ice_spider_10"]
 status = "settled"
 
 [[facts]]
+id = "rand_ice_spider_10-examine"
+section = "identity"
+claim = "Examine text \"I think this spider has been genetically modified.\"."
+sources = ["wiki-ice-spider"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "rand_ice_spider_10-void"
 section = "combat"
 claim = "Void npc data for 'rand_ice_spider_10' (not a 2011 source): drop_table=dungeoneering"
@@ -622,7 +845,15 @@ section = "animations"
 claim = "bas bas_17"
 sources = ["c-rand_ice_spider_10"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1248; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1248; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1248 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_ice_spider_10-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1248; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1248; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1248 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_ice_spider_10-spawns"

@@ -264,7 +264,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Werewolf after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -281,9 +281,27 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "waa_werewolf_guard-identity"
 section = "identity"
-claim = "name 'Werewolf'; examine 'Looks like he's guarding a trapdoor...'; ops: 1=Talk-To; size 1; wander 0"
+claim = "name 'Werewolf'; ops: 1=Talk-To; size 1"
 sources = ["c-waa_werewolf_guard"]
 status = "settled"
+
+[[facts]]
+id = "waa_werewolf_guard-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "waa_werewolf_guard-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"Looks like he's guarding a trapdoor...\"; the 2011 wiki Werewolf lists 1 examine texts and none is this one: \"Eek! A werewolf! / Down, Fang! / He doesn't look pleased to see me.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "waa_werewolf_guard-spawns"
@@ -295,9 +313,17 @@ status = "settled"
 [[facts]]
 id = "canafis_werewolf_man1-identity"
 section = "identity"
-claim = "name 'Werewolf'; examine 'Eek! A werewolf!'; ops: 2=Attack; size 1"
+claim = "name 'Werewolf'; ops: 2=Attack; size 1"
 sources = ["c-canafis_werewolf_man1"]
 status = "settled"
+
+[[facts]]
+id = "canafis_werewolf_man1-examine"
+section = "identity"
+claim = "Examine text \"Eek! A werewolf!\"."
+sources = ["wiki-werewolf"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "canafis_werewolf_man1-anims"
@@ -305,7 +331,15 @@ section = "animations"
 claim = "bas bas_190"
 sources = ["c-canafis_werewolf_man1"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1490; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1490; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1490 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "canafis_werewolf_man1-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1490; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1490; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1490 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "canafis_werewolf_man1-spawns"
@@ -327,7 +361,15 @@ section = "animations"
 claim = "bas bas_190"
 sources = ["c-canafis_werewolf_man2"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1490; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1490; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1490 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "canafis_werewolf_man2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1490; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1490; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1490 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "canafis_werewolf_man2-spawns"
@@ -349,7 +391,15 @@ section = "animations"
 claim = "bas bas_190"
 sources = ["c-canafis_werewolf_man3"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1490; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1490; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1490 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "canafis_werewolf_man3-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1490; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1490; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1490 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "canafis_werewolf_man3-spawns"
@@ -371,7 +421,15 @@ section = "animations"
 claim = "bas bas_190"
 sources = ["c-canafis_werewolf_man4"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1490; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1490; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1490 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "canafis_werewolf_man4-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1490; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1490; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1490 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "canafis_werewolf_man4-spawns"
@@ -393,7 +451,15 @@ section = "animations"
 claim = "bas bas_190"
 sources = ["c-canafis_werewolf_man5"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1490; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1490; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1490 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "canafis_werewolf_man5-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1490; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1490; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1490 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "canafis_werewolf_man5-spawns"
@@ -415,7 +481,15 @@ section = "animations"
 claim = "bas bas_190"
 sources = ["c-canafis_werewolf_man6"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1490; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1490; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1490 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "canafis_werewolf_man6-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1490; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1490; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1490 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "canafis_werewolf_man6-spawns"
@@ -437,7 +511,15 @@ section = "animations"
 claim = "bas bas_190"
 sources = ["c-canafis_werewolf_man7"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1490; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1490; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1490 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "canafis_werewolf_man7-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1490; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1490; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1490 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "canafis_werewolf_man7-spawns"
@@ -459,7 +541,15 @@ section = "animations"
 claim = "bas bas_190"
 sources = ["c-canafis_werewolf_man8"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1490; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1490; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1490 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "canafis_werewolf_man8-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1490; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1490; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1490 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "canafis_werewolf_man8-spawns"
@@ -481,7 +571,15 @@ section = "animations"
 claim = "bas bas_190"
 sources = ["c-canafis_werewolf_woman1"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1490; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1490; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1490 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "canafis_werewolf_woman1-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1490; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1490; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1490 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "canafis_werewolf_woman1-spawns"
@@ -503,7 +601,15 @@ section = "animations"
 claim = "bas bas_190"
 sources = ["c-canafis_werewolf_woman2"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1490; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1490; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1490 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "canafis_werewolf_woman2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1490; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1490; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1490 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "canafis_werewolf_woman2-spawns"
@@ -525,7 +631,15 @@ section = "animations"
 claim = "bas bas_190"
 sources = ["c-canafis_werewolf_woman3"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1490; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1490; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1490 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "canafis_werewolf_woman3-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1490; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1490; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1490 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "canafis_werewolf_woman3-spawns"
@@ -547,7 +661,15 @@ section = "animations"
 claim = "bas bas_190"
 sources = ["c-canafis_werewolf_woman4"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1490; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1490; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1490 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "canafis_werewolf_woman4-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1490; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1490; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1490 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "canafis_werewolf_woman4-spawns"
@@ -569,7 +691,15 @@ section = "animations"
 claim = "bas bas_190"
 sources = ["c-canafis_werewolf_woman5"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1490; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1490; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1490 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "canafis_werewolf_woman5-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1490; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1490; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1490 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "canafis_werewolf_woman5-spawns"
@@ -591,7 +721,15 @@ section = "animations"
 claim = "bas bas_190"
 sources = ["c-canafis_werewolf_woman6"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1490; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1490; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1490 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "canafis_werewolf_woman6-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1490; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1490; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1490 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "canafis_werewolf_woman6-spawns"
@@ -613,7 +751,15 @@ section = "animations"
 claim = "bas bas_190"
 sources = ["c-canafis_werewolf_woman7"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1490; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1490; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1490 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "canafis_werewolf_woman7-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1490; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1490; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1490 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "canafis_werewolf_woman7-spawns"
@@ -635,7 +781,15 @@ section = "animations"
 claim = "bas bas_190"
 sources = ["c-canafis_werewolf_woman8"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1490; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1490; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1490 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "canafis_werewolf_woman8-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1490; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1490; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1490 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "canafis_werewolf_woman8-spawns"
@@ -657,7 +811,15 @@ section = "animations"
 claim = "bas bas_190"
 sources = ["c-canafis_werewolf_woman9"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1490; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1490; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1490 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "canafis_werewolf_woman9-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1490; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1490; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1490 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "canafis_werewolf_woman9-spawns"
@@ -679,7 +841,15 @@ section = "animations"
 claim = "bas bas_190"
 sources = ["c-canafis_werewolf_woman10"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1490; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1490; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1490 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "canafis_werewolf_woman10-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1490; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1490; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1490 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "canafis_werewolf_woman10-spawns"
@@ -701,7 +871,15 @@ section = "animations"
 claim = "bas bas_190"
 sources = ["c-canafis_werewolf_woman11"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1490; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1490; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1490 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "canafis_werewolf_woman11-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1490; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1490; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1490 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "canafis_werewolf_woman11-spawns"
@@ -723,7 +901,15 @@ section = "animations"
 claim = "bas bas_190"
 sources = ["c-canafis_werewolf_woman12"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1490; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1490; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1490 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "canafis_werewolf_woman12-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1490; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1490; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1490 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "canafis_werewolf_woman12-spawns"
@@ -735,9 +921,18 @@ status = "settled"
 [[facts]]
 id = "godwars_ancient_werewolf1-identity"
 section = "identity"
-claim = "name 'Werewolf'; examine 'Down, fang!'; ops: 2=Attack; size 1"
+claim = "name 'Werewolf'; ops: 2=Attack; size 1"
 sources = ["c-godwars_ancient_werewolf1"]
 status = "settled"
+
+[[facts]]
+id = "godwars_ancient_werewolf1-examine"
+section = "identity"
+claim = "Examine text \"Down, Fang!\"."
+sources = ["wiki-werewolf"]
+status = "single"
+note = "647 server desc (not a 2011 source) is \"Down, fang!\": the same words with different case or punctuation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "godwars_ancient_werewolf1-anims"
@@ -745,7 +940,15 @@ section = "animations"
 claim = "bas bas_190"
 sources = ["c-godwars_ancient_werewolf1"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1490; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1490; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1490 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "godwars_ancient_werewolf1-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1490; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1490; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1490 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "godwars_ancient_werewolf1-spawns"
@@ -757,9 +960,17 @@ status = "settled"
 [[facts]]
 id = "godwars_ancient_werewolf2-identity"
 section = "identity"
-claim = "name 'Werewolf'; examine 'He doesn't look pleased to see me.'; ops: 2=Attack; size 1"
+claim = "name 'Werewolf'; ops: 2=Attack; size 1"
 sources = ["c-godwars_ancient_werewolf2"]
 status = "settled"
+
+[[facts]]
+id = "godwars_ancient_werewolf2-examine"
+section = "identity"
+claim = "Examine text \"He doesn't look pleased to see me.\"."
+sources = ["wiki-werewolf"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "godwars_ancient_werewolf2-anims"
@@ -767,7 +978,15 @@ section = "animations"
 claim = "bas bas_190"
 sources = ["c-godwars_ancient_werewolf2"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1490; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1490; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1490 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "godwars_ancient_werewolf2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1490; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1490; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1490 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "godwars_ancient_werewolf2-spawns"

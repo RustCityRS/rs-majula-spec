@@ -199,7 +199,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Giant bat after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -216,16 +216,52 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "bat-identity"
 section = "identity"
-claim = "name 'Giant bat'; examine 'An annoying flappy thing.'; ops: 2=Attack; size 2; wander 8; max range 10; respawn 70 ticks; huntmode cowardly; huntrange 2"
+claim = "name 'Giant bat'; ops: 2=Attack; size 2"
 sources = ["c-bat"]
 status = "settled"
 
 [[facts]]
+id = "bat-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 8; max range 10; respawn 70 ticks; huntmode cowardly; huntrange 2"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "bat-examine"
+section = "identity"
+claim = "Examine text \"*One big bat. *It's a pretty big bat. *A big, winged pig-mouse.\"."
+sources = ["wiki-giant-bat"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"An annoying flappy thing.\"; the 2011 wiki writes \"*One big bat. *It's a pretty big bat. *A big, winged pig-mouse.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "bat-combat"
 section = "combat"
-claim = "level 27; hitpoints 320; attack 22; defence 22; strength 22; stabdefence 10; slashdefence 10; crushdefence 12; magicdefence 10; rangedefence 8; damagetype ^stab_style"
+claim = "level 27; stabdefence 10; slashdefence 10; crushdefence 12; magicdefence 10; rangedefence 8"
 sources = ["c-bat"]
 status = "settled"
+
+[[facts]]
+id = "bat-lp"
+section = "combat"
+claim = "Life points."
+status = "unknown"
+note = "647 server config (not a 2011 source): hitpoints 320"
+needs = "a 2011 source for this npc's life points"
+sources = []
+
+[[facts]]
+id = "bat-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 22; defence 22; strength 22; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "bat-void"
@@ -238,9 +274,18 @@ needs = "a May 2011 source; Void is 634"
 [[facts]]
 id = "bat-anims"
 section = "animations"
-claim = "bas bas_76; attack_anim bat_attack; defend_anim bat_parry; death_anim bat_rework_death; attack_sound bat_attack; defend_sound bat_hit; death_sound bat_death"
+claim = "bas bas_76"
 sources = ["c-bat"]
 status = "settled"
+
+[[facts]]
+id = "bat-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim bat_attack; defend_anim bat_parry; death_anim bat_rework_death; attack_sound bat_attack; defend_sound bat_hit; death_sound bat_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "bat-spawns"
@@ -252,16 +297,43 @@ status = "settled"
 [[facts]]
 id = "non_combat_bat-identity"
 section = "identity"
-claim = "name 'Giant bat'; examine 'Annoying flappy thing.'; ops: none; size 2; wander 8"
+claim = "name 'Giant bat'; ops: none; size 2"
 sources = ["c-non_combat_bat"]
 status = "settled"
 
 [[facts]]
+id = "non_combat_bat-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 8"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "non_combat_bat-examine"
+section = "identity"
+claim = "Examine text \"*One big bat. *It's a pretty big bat. *A big, winged pig-mouse.\"."
+sources = ["wiki-giant-bat"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"Annoying flappy thing.\"; the 2011 wiki writes \"*One big bat. *It's a pretty big bat. *A big, winged pig-mouse.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "non_combat_bat-anims"
 section = "animations"
-claim = "bas bas_76; death_anim bat_rework_death; death_sound bat_death"
+claim = "bas bas_76"
 sources = ["c-non_combat_bat"]
 status = "settled"
+
+[[facts]]
+id = "non_combat_bat-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): death_anim bat_rework_death; death_sound bat_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "non_combat_bat-spawns"
@@ -278,6 +350,15 @@ sources = ["c-agilityarena_non_combat_bat"]
 status = "settled"
 
 [[facts]]
+id = "agilityarena_non_combat_bat-examine"
+section = "identity"
+claim = "Examine text \"*One big bat. *It's a pretty big bat. *A big, winged pig-mouse.\"."
+sources = ["wiki-giant-bat"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "agilityarena_non_combat_bat-spawns"
 section = "spawns"
 claim = "17 spawn(s) in maps/n*.jm2 (level x,z): L3 2754,9585; L3 2755,9548; L3 2756,9541; L3 2757,9589; L3 2758,9552; L3 2763,9540; L3 2764,9596; L3 2765,9586; L3 2766,9551; L3 2782,9540; L3 2788,9540; L3 2789,9548; L3 2793,9538; L3 2794,9595; L3 2800,9596; L3 2801,9594; L3 2811,9590"
@@ -287,24 +368,68 @@ status = "settled"
 [[facts]]
 id = "olaf2_giant_bat-identity"
 section = "identity"
-claim = "name 'Giant bat'; examine 'It's a pretty big bat.'; ops: 2=Attack; size 1; wander 8; max range 10; respawn 70 ticks; huntmode cowardly; huntrange 2"
+claim = "name 'Giant bat'; ops: 2=Attack; size 1"
 sources = ["c-olaf2_giant_bat"]
 status = "settled"
+
+[[facts]]
+id = "olaf2_giant_bat-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 8; max range 10; respawn 70 ticks; huntmode cowardly; huntrange 2"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "olaf2_giant_bat-examine"
+section = "identity"
+claim = "Examine text \"*One big bat. *It's a pretty big bat. *A big, winged pig-mouse.\"."
+sources = ["wiki-giant-bat"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"It's a pretty big bat.\"; the 2011 wiki writes \"*One big bat. *It's a pretty big bat. *A big, winged pig-mouse.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "olaf2_giant_bat-combat"
 section = "combat"
-claim = "level 27; hitpoints 320; attack 22; defence 22; strength 22; stabdefence 10; slashdefence 10; crushdefence 12; magicdefence 10; rangedefence 8; damagetype ^stab_style"
+claim = "level 27; stabdefence 10; slashdefence 10; crushdefence 12; magicdefence 10; rangedefence 8"
 sources = ["c-olaf2_giant_bat"]
 status = "settled"
 
 [[facts]]
+id = "olaf2_giant_bat-lp"
+section = "combat"
+claim = "Life points."
+status = "unknown"
+note = "647 server config (not a 2011 source): hitpoints 320"
+needs = "a 2011 source for this npc's life points"
+sources = []
+
+[[facts]]
+id = "olaf2_giant_bat-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 22; defence 22; strength 22; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "olaf2_giant_bat-anims"
 section = "animations"
-claim = "bas bas_707; attack_anim bat_attack; defend_anim bat_parry; death_anim bat_rework_death; attack_sound bat_attack; defend_sound bat_hit; death_sound bat_death"
+claim = "bas bas_707"
 sources = ["c-olaf2_giant_bat"]
 status = "settled"
-note = "IMPL BUG: death_anim bat_rework_death is on skeleton base 1153; the npc model is base 160 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "olaf2_giant_bat-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: death_anim bat_rework_death is on skeleton base 1153; the npc model is base 160 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): attack_anim bat_attack; defend_anim bat_parry; death_anim bat_rework_death; attack_sound bat_attack; defend_sound bat_hit; death_sound bat_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "olaf2_giant_bat-spawns"
@@ -321,11 +446,29 @@ sources = ["c-giant_bat_10910"]
 status = "settled"
 
 [[facts]]
+id = "giant_bat_10910-examine"
+section = "identity"
+claim = "Examine text \"*One big bat. *It's a pretty big bat. *A big, winged pig-mouse.\"."
+sources = ["wiki-giant-bat"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "giant_bat_10910-anims"
 section = "animations"
-claim = "bas bas_76; attack_anim bat_rework_attack; defend_anim bat_rework_defend; death_anim bat_rework_death; attack_sound bat_attack; defend_sound bat_hit; death_sound bat_death"
+claim = "bas bas_76"
 sources = ["c-giant_bat_10910"]
 status = "settled"
+
+[[facts]]
+id = "giant_bat_10910-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim bat_rework_attack; defend_anim bat_rework_defend; death_anim bat_rework_death; attack_sound bat_attack; defend_sound bat_hit; death_sound bat_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "giant_bat_10910-spawns"
@@ -342,11 +485,29 @@ sources = ["c-giant_bat_10911"]
 status = "settled"
 
 [[facts]]
+id = "giant_bat_10911-examine"
+section = "identity"
+claim = "Examine text \"*One big bat. *It's a pretty big bat. *A big, winged pig-mouse.\"."
+sources = ["wiki-giant-bat"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "giant_bat_10911-anims"
 section = "animations"
-claim = "bas bas_76; attack_anim bat_rework_attack; defend_anim bat_rework_defend; death_anim bat_rework_death; attack_sound bat_attack; defend_sound bat_hit; death_sound bat_death"
+claim = "bas bas_76"
 sources = ["c-giant_bat_10911"]
 status = "settled"
+
+[[facts]]
+id = "giant_bat_10911-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim bat_rework_attack; defend_anim bat_rework_defend; death_anim bat_rework_death; attack_sound bat_attack; defend_sound bat_hit; death_sound bat_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "giant_bat_10911-spawns"
@@ -363,11 +524,29 @@ sources = ["c-giant_bat_10912"]
 status = "settled"
 
 [[facts]]
+id = "giant_bat_10912-examine"
+section = "identity"
+claim = "Examine text \"*One big bat. *It's a pretty big bat. *A big, winged pig-mouse.\"."
+sources = ["wiki-giant-bat"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "giant_bat_10912-anims"
 section = "animations"
-claim = "bas bas_76; attack_anim bat_rework_attack; defend_anim bat_rework_defend; death_anim bat_rework_death; attack_sound bat_attack; defend_sound bat_hit; death_sound bat_death"
+claim = "bas bas_76"
 sources = ["c-giant_bat_10912"]
 status = "settled"
+
+[[facts]]
+id = "giant_bat_10912-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim bat_rework_attack; defend_anim bat_rework_defend; death_anim bat_rework_death; attack_sound bat_attack; defend_sound bat_hit; death_sound bat_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "giant_bat_10912-spawns"
@@ -384,11 +563,29 @@ sources = ["c-giant_bat_10913"]
 status = "settled"
 
 [[facts]]
+id = "giant_bat_10913-examine"
+section = "identity"
+claim = "Examine text \"*One big bat. *It's a pretty big bat. *A big, winged pig-mouse.\"."
+sources = ["wiki-giant-bat"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "giant_bat_10913-anims"
 section = "animations"
-claim = "bas bas_76; attack_anim bat_rework_attack; defend_anim bat_rework_defend; death_anim bat_rework_death; attack_sound bat_attack; defend_sound bat_hit; death_sound bat_death"
+claim = "bas bas_76"
 sources = ["c-giant_bat_10913"]
 status = "settled"
+
+[[facts]]
+id = "giant_bat_10913-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim bat_rework_attack; defend_anim bat_rework_defend; death_anim bat_rework_death; attack_sound bat_attack; defend_sound bat_hit; death_sound bat_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "giant_bat_10913-spawns"
@@ -405,11 +602,29 @@ sources = ["c-giant_bat_10914"]
 status = "settled"
 
 [[facts]]
+id = "giant_bat_10914-examine"
+section = "identity"
+claim = "Examine text \"*One big bat. *It's a pretty big bat. *A big, winged pig-mouse.\"."
+sources = ["wiki-giant-bat"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "giant_bat_10914-anims"
 section = "animations"
-claim = "bas bas_76; attack_anim bat_rework_attack; defend_anim bat_rework_defend; death_anim bat_rework_death; attack_sound bat_attack; defend_sound bat_hit; death_sound bat_death"
+claim = "bas bas_76"
 sources = ["c-giant_bat_10914"]
 status = "settled"
+
+[[facts]]
+id = "giant_bat_10914-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim bat_rework_attack; defend_anim bat_rework_defend; death_anim bat_rework_death; attack_sound bat_attack; defend_sound bat_hit; death_sound bat_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "giant_bat_10914-spawns"

@@ -388,7 +388,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Pirate after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -405,23 +405,68 @@ gapkind = "wiki drop item missing from our table"
 [[facts]]
 id = "pirate1-identity"
 section = "identity"
-claim = "name 'Pirate'; examine 'Yar! Shiver me timbers!'; ops: 1=Talk-to, 2=Attack; size 1; category pirate; respawn 50 ticks"
+claim = "name 'Pirate'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-pirate1"]
 status = "settled"
+
+[[facts]]
+id = "pirate1-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category pirate; respawn 50 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "pirate1-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"Yar! Shiver me timbers!\"; the 2011 wiki Pirate lists 4 examine texts and none is this one: \"This one's had too much to drink! (level 23)\" | \"Avast ye scurvy land lubbers! (level 26)\" | \"An enemy pirate. (level 57)\" | \"A pirate from Mos Le'Harmless. (NPC)\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "pirate1-combat"
 section = "combat"
-claim = "level 23; hitpoints 200; attack 20; defence 20; strength 20; attackbonus 10; strengthbonus 9; slashdefence 1; damagetype ^slash_style"
+claim = "level 23; attackbonus 10; strengthbonus 9; slashdefence 1"
 sources = ["c-pirate1"]
 status = "settled"
 
 [[facts]]
+id = "pirate1-lp"
+section = "combat"
+claim = "Life points: one of 200, 230, 520 (the wiki page covers several variants)."
+sources = ["wiki-pirate"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 200"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "pirate1-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 20; defence 20; strength 20; damagetype ^slash_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "pirate1-anims"
 section = "animations"
-claim = "bas bas_35; attack_anim human_unarmedpunch; defend_anim human_sword_def; attack_sound hacksword_slash"
+claim = "bas bas_35"
 sources = ["c-pirate1"]
 status = "settled"
+
+[[facts]]
+id = "pirate1-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_unarmedpunch; defend_anim human_sword_def; attack_sound hacksword_slash"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "pirate1-spawns"
@@ -433,23 +478,68 @@ status = "settled"
 [[facts]]
 id = "pirate2-identity"
 section = "identity"
-claim = "name 'Pirate'; examine 'Avast ye scurvy land lubbers!'; ops: 1=Talk-to, 2=Attack; size 1; category pirate; respawn 50 ticks"
+claim = "name 'Pirate'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-pirate2"]
 status = "settled"
+
+[[facts]]
+id = "pirate2-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category pirate; respawn 50 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "pirate2-examine"
+section = "identity"
+claim = "Examine text \"Avast ye scurvy land lubbers!\"."
+sources = ["wiki-pirate"]
+status = "single"
+note = "The 2011 wiki writes \"Avast ye scurvy land lubbers! (level 26)\"; the bracketed end is the wiki's own annotation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "pirate2-combat"
 section = "combat"
-claim = "level 23; hitpoints 200; attack 21; defence 21; strength 21; attackbonus 8; strengthbonus 10; stabdefence 3; slashdefence 2; damagetype ^slash_style; attackrate 5"
+claim = "level 23; attackbonus 8; strengthbonus 10; stabdefence 3; slashdefence 2"
 sources = ["c-pirate2"]
 status = "settled"
 
 [[facts]]
+id = "pirate2-lp"
+section = "combat"
+claim = "Life points: one of 200, 230, 520 (the wiki page covers several variants)."
+sources = ["wiki-pirate"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 200"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "pirate2-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 21; defence 21; strength 21; damagetype ^slash_style; attackrate 5"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "pirate2-anims"
 section = "animations"
-claim = "bas bas_35; attack_anim human_sword_slash; defend_anim human_sword_def; attack_sound hacksword_slash"
+claim = "bas bas_35"
 sources = ["c-pirate2"]
 status = "settled"
+
+[[facts]]
+id = "pirate2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_sword_slash; defend_anim human_sword_def; attack_sound hacksword_slash"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "pirate2-spawns"
@@ -461,23 +551,68 @@ status = "settled"
 [[facts]]
 id = "pirate_aggressive-identity"
 section = "identity"
-claim = "name 'Pirate'; examine 'This one's had too much to drink!'; ops: 2=Attack; size 1; category pirate; respawn 50 ticks; huntmode cowardly; huntrange 1"
+claim = "name 'Pirate'; ops: 2=Attack; size 1"
 sources = ["c-pirate_aggressive"]
 status = "settled"
+
+[[facts]]
+id = "pirate_aggressive-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category pirate; respawn 50 ticks; huntmode cowardly; huntrange 1"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "pirate_aggressive-examine"
+section = "identity"
+claim = "Examine text \"This one's had too much to drink!\"."
+sources = ["wiki-pirate"]
+status = "single"
+note = "The 2011 wiki writes \"This one's had too much to drink! (level 23)\"; the bracketed end is the wiki's own annotation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "pirate_aggressive-combat"
 section = "combat"
-claim = "level 26; hitpoints 230; attack 23; defence 23; strength 23; attackbonus 8; strengthbonus 10; stabdefence 3; slashdefence 2; damagetype ^slash_style; attackrate 5"
+claim = "level 26; attackbonus 8; strengthbonus 10; stabdefence 3; slashdefence 2"
 sources = ["c-pirate_aggressive"]
 status = "settled"
 
 [[facts]]
+id = "pirate_aggressive-lp"
+section = "combat"
+claim = "Life points: one of 200, 230, 520 (the wiki page covers several variants)."
+sources = ["wiki-pirate"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 230"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "pirate_aggressive-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 23; defence 23; strength 23; damagetype ^slash_style; attackrate 5"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "pirate_aggressive-anims"
 section = "animations"
-claim = "bas bas_35; attack_anim human_sword_slash; defend_anim human_sword_def; attack_sound hacksword_slash"
+claim = "bas bas_35"
 sources = ["c-pirate_aggressive"]
 status = "settled"
+
+[[facts]]
+id = "pirate_aggressive-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_sword_slash; defend_anim human_sword_def; attack_sound hacksword_slash"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "pirate_aggressive-spawns"
@@ -489,9 +624,18 @@ status = "settled"
 [[facts]]
 id = "pirate_2695-identity"
 section = "identity"
-claim = "name 'Pirate'; examine 'Yar! Shiver me timbers!'; ops: 2=Attack; size 1"
+claim = "name 'Pirate'; ops: 2=Attack; size 1"
 sources = ["c-pirate_2695"]
 status = "settled"
+
+[[facts]]
+id = "pirate_2695-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"Yar! Shiver me timbers!\"; the 2011 wiki Pirate lists 4 examine texts and none is this one: \"This one's had too much to drink! (level 23)\" | \"Avast ye scurvy land lubbers! (level 26)\" | \"An enemy pirate. (level 57)\" | \"A pirate from Mos Le'Harmless. (NPC)\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "pirate_2695-spawns"
@@ -503,9 +647,18 @@ status = "settled"
 [[facts]]
 id = "fever_pirate_island_01-identity"
 section = "identity"
-claim = "name 'Pirate'; examine 'A pirate of Mos Le'Harmless.'; ops: 1=Talk-to; size 1"
+claim = "name 'Pirate'; ops: 1=Talk-to; size 1"
 sources = ["c-fever_pirate_island_01"]
 status = "settled"
+
+[[facts]]
+id = "fever_pirate_island_01-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A pirate of Mos Le'Harmless.\"; the 2011 wiki Pirate lists 4 examine texts and none is this one: \"This one's had too much to drink! (level 23)\" | \"Avast ye scurvy land lubbers! (level 26)\" | \"An enemy pirate. (level 57)\" | \"A pirate from Mos Le'Harmless. (NPC)\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "fever_pirate_island_01-spawns"
@@ -517,9 +670,18 @@ status = "settled"
 [[facts]]
 id = "fever_pirate_island_02-identity"
 section = "identity"
-claim = "name 'Pirate'; examine 'A pirate of Mos Le'Harmless.'; ops: 1=Talk-to; size 1"
+claim = "name 'Pirate'; ops: 1=Talk-to; size 1"
 sources = ["c-fever_pirate_island_02"]
 status = "settled"
+
+[[facts]]
+id = "fever_pirate_island_02-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A pirate of Mos Le'Harmless.\"; the 2011 wiki Pirate lists 4 examine texts and none is this one: \"This one's had too much to drink! (level 23)\" | \"Avast ye scurvy land lubbers! (level 26)\" | \"An enemy pirate. (level 57)\" | \"A pirate from Mos Le'Harmless. (NPC)\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "fever_pirate_island_02-spawns"
@@ -531,9 +693,18 @@ status = "settled"
 [[facts]]
 id = "fever_pirate_island_03-identity"
 section = "identity"
-claim = "name 'Pirate'; examine 'A pirate of Mos Le'Harmless.'; ops: 1=Talk-to; size 1"
+claim = "name 'Pirate'; ops: 1=Talk-to; size 1"
 sources = ["c-fever_pirate_island_03"]
 status = "settled"
+
+[[facts]]
+id = "fever_pirate_island_03-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A pirate of Mos Le'Harmless.\"; the 2011 wiki Pirate lists 4 examine texts and none is this one: \"This one's had too much to drink! (level 23)\" | \"Avast ye scurvy land lubbers! (level 26)\" | \"An enemy pirate. (level 57)\" | \"A pirate from Mos Le'Harmless. (NPC)\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "fever_pirate_island_03-spawns"
@@ -545,9 +716,18 @@ status = "settled"
 [[facts]]
 id = "fever_pirate_island_04-identity"
 section = "identity"
-claim = "name 'Pirate'; examine 'A pirate of Mos Le'Harmless.'; ops: 1=Talk-to; size 1"
+claim = "name 'Pirate'; ops: 1=Talk-to; size 1"
 sources = ["c-fever_pirate_island_04"]
 status = "settled"
+
+[[facts]]
+id = "fever_pirate_island_04-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A pirate of Mos Le'Harmless.\"; the 2011 wiki Pirate lists 4 examine texts and none is this one: \"This one's had too much to drink! (level 23)\" | \"Avast ye scurvy land lubbers! (level 26)\" | \"An enemy pirate. (level 57)\" | \"A pirate from Mos Le'Harmless. (NPC)\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "fever_pirate_island_04-spawns"
@@ -559,9 +739,18 @@ status = "settled"
 [[facts]]
 id = "fever_pirate_island_05-identity"
 section = "identity"
-claim = "name 'Pirate'; examine 'A pirate of Mos Le'Harmless.'; ops: 1=Talk-to; size 1"
+claim = "name 'Pirate'; ops: 1=Talk-to; size 1"
 sources = ["c-fever_pirate_island_05"]
 status = "settled"
+
+[[facts]]
+id = "fever_pirate_island_05-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A pirate of Mos Le'Harmless.\"; the 2011 wiki Pirate lists 4 examine texts and none is this one: \"This one's had too much to drink! (level 23)\" | \"Avast ye scurvy land lubbers! (level 26)\" | \"An enemy pirate. (level 57)\" | \"A pirate from Mos Le'Harmless. (NPC)\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "fever_pirate_island_05-spawns"
@@ -573,9 +762,18 @@ status = "settled"
 [[facts]]
 id = "fever_pirate_island_06-identity"
 section = "identity"
-claim = "name 'Pirate'; examine 'A pirate of Mos Le'Harmless.'; ops: 1=Talk-to; size 1"
+claim = "name 'Pirate'; ops: 1=Talk-to; size 1"
 sources = ["c-fever_pirate_island_06"]
 status = "settled"
+
+[[facts]]
+id = "fever_pirate_island_06-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A pirate of Mos Le'Harmless.\"; the 2011 wiki Pirate lists 4 examine texts and none is this one: \"This one's had too much to drink! (level 23)\" | \"Avast ye scurvy land lubbers! (level 26)\" | \"An enemy pirate. (level 57)\" | \"A pirate from Mos Le'Harmless. (NPC)\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "fever_pirate_island_06-spawns"
@@ -587,9 +785,18 @@ status = "settled"
 [[facts]]
 id = "fever_pirate_island_07-identity"
 section = "identity"
-claim = "name 'Pirate'; examine 'A pirate of Mos Le'Harmless.'; ops: 1=Talk-to; size 1"
+claim = "name 'Pirate'; ops: 1=Talk-to; size 1"
 sources = ["c-fever_pirate_island_07"]
 status = "settled"
+
+[[facts]]
+id = "fever_pirate_island_07-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A pirate of Mos Le'Harmless.\"; the 2011 wiki Pirate lists 4 examine texts and none is this one: \"This one's had too much to drink! (level 23)\" | \"Avast ye scurvy land lubbers! (level 26)\" | \"An enemy pirate. (level 57)\" | \"A pirate from Mos Le'Harmless. (NPC)\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "fever_pirate_island_07-spawns"
@@ -601,9 +808,18 @@ status = "settled"
 [[facts]]
 id = "fever_pirate_island_08-identity"
 section = "identity"
-claim = "name 'Pirate'; examine 'A pirate of Mos Le'Harmless.'; ops: 1=Talk-to; size 1"
+claim = "name 'Pirate'; ops: 1=Talk-to; size 1"
 sources = ["c-fever_pirate_island_08"]
 status = "settled"
+
+[[facts]]
+id = "fever_pirate_island_08-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A pirate of Mos Le'Harmless.\"; the 2011 wiki Pirate lists 4 examine texts and none is this one: \"This one's had too much to drink! (level 23)\" | \"Avast ye scurvy land lubbers! (level 26)\" | \"An enemy pirate. (level 57)\" | \"A pirate from Mos Le'Harmless. (NPC)\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "fever_pirate_island_08-spawns"
@@ -615,9 +831,18 @@ status = "settled"
 [[facts]]
 id = "fever_pirate_island_09-identity"
 section = "identity"
-claim = "name 'Pirate'; examine 'A pirate of Mos Le'Harmless.'; ops: 1=Talk-to; size 1"
+claim = "name 'Pirate'; ops: 1=Talk-to; size 1"
 sources = ["c-fever_pirate_island_09"]
 status = "settled"
+
+[[facts]]
+id = "fever_pirate_island_09-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A pirate of Mos Le'Harmless.\"; the 2011 wiki Pirate lists 4 examine texts and none is this one: \"This one's had too much to drink! (level 23)\" | \"Avast ye scurvy land lubbers! (level 26)\" | \"An enemy pirate. (level 57)\" | \"A pirate from Mos Le'Harmless. (NPC)\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "fever_pirate_island_09-spawns"
@@ -629,9 +854,18 @@ status = "settled"
 [[facts]]
 id = "fever_pirate_island_10-identity"
 section = "identity"
-claim = "name 'Pirate'; examine 'A pirate of Mos Le'Harmless.'; ops: 1=Talk-to; size 1"
+claim = "name 'Pirate'; ops: 1=Talk-to; size 1"
 sources = ["c-fever_pirate_island_10"]
 status = "settled"
+
+[[facts]]
+id = "fever_pirate_island_10-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A pirate of Mos Le'Harmless.\"; the 2011 wiki Pirate lists 4 examine texts and none is this one: \"This one's had too much to drink! (level 23)\" | \"Avast ye scurvy land lubbers! (level 26)\" | \"An enemy pirate. (level 57)\" | \"A pirate from Mos Le'Harmless. (NPC)\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "fever_pirate_island_10-spawns"
@@ -643,9 +877,18 @@ status = "settled"
 [[facts]]
 id = "fever_pirate_millitia_01-identity"
 section = "identity"
-claim = "name 'Pirate'; examine 'A pirate of Mos Le'Harmless.'; ops: 1=Talk-to; size 1"
+claim = "name 'Pirate'; ops: 1=Talk-to; size 1"
 sources = ["c-fever_pirate_millitia_01"]
 status = "settled"
+
+[[facts]]
+id = "fever_pirate_millitia_01-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A pirate of Mos Le'Harmless.\"; the 2011 wiki Pirate lists 4 examine texts and none is this one: \"This one's had too much to drink! (level 23)\" | \"Avast ye scurvy land lubbers! (level 26)\" | \"An enemy pirate. (level 57)\" | \"A pirate from Mos Le'Harmless. (NPC)\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "fever_pirate_millitia_01-spawns"
@@ -657,9 +900,18 @@ status = "settled"
 [[facts]]
 id = "fever_pirate_millitia_02-identity"
 section = "identity"
-claim = "name 'Pirate'; examine 'A pirate of Mos Le'Harmless.'; ops: 1=Talk-to; size 1"
+claim = "name 'Pirate'; ops: 1=Talk-to; size 1"
 sources = ["c-fever_pirate_millitia_02"]
 status = "settled"
+
+[[facts]]
+id = "fever_pirate_millitia_02-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A pirate of Mos Le'Harmless.\"; the 2011 wiki Pirate lists 4 examine texts and none is this one: \"This one's had too much to drink! (level 23)\" | \"Avast ye scurvy land lubbers! (level 26)\" | \"An enemy pirate. (level 57)\" | \"A pirate from Mos Le'Harmless. (NPC)\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "fever_pirate_millitia_02-spawns"
@@ -671,9 +923,18 @@ status = "settled"
 [[facts]]
 id = "fever_pirate_millitia_03-identity"
 section = "identity"
-claim = "name 'Pirate'; examine 'A pirate of Mos Le'Harmless.'; ops: 1=Talk-to; size 1"
+claim = "name 'Pirate'; ops: 1=Talk-to; size 1"
 sources = ["c-fever_pirate_millitia_03"]
 status = "settled"
+
+[[facts]]
+id = "fever_pirate_millitia_03-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A pirate of Mos Le'Harmless.\"; the 2011 wiki Pirate lists 4 examine texts and none is this one: \"This one's had too much to drink! (level 23)\" | \"Avast ye scurvy land lubbers! (level 26)\" | \"An enemy pirate. (level 57)\" | \"A pirate from Mos Le'Harmless. (NPC)\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "fever_pirate_millitia_03-spawns"
@@ -685,9 +946,18 @@ status = "settled"
 [[facts]]
 id = "fever_pirate_millitia_04-identity"
 section = "identity"
-claim = "name 'Pirate'; examine 'A pirate of Mos Le'Harmless.'; ops: 1=Talk-to; size 1"
+claim = "name 'Pirate'; ops: 1=Talk-to; size 1"
 sources = ["c-fever_pirate_millitia_04"]
 status = "settled"
+
+[[facts]]
+id = "fever_pirate_millitia_04-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A pirate of Mos Le'Harmless.\"; the 2011 wiki Pirate lists 4 examine texts and none is this one: \"This one's had too much to drink! (level 23)\" | \"Avast ye scurvy land lubbers! (level 26)\" | \"An enemy pirate. (level 57)\" | \"A pirate from Mos Le'Harmless. (NPC)\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "fever_pirate_millitia_04-spawns"
@@ -699,9 +969,18 @@ status = "settled"
 [[facts]]
 id = "fever_pirate_millitia_05-identity"
 section = "identity"
-claim = "name 'Pirate'; examine 'A pirate of Mos Le'Harmless.'; ops: 1=Talk-to; size 1"
+claim = "name 'Pirate'; ops: 1=Talk-to; size 1"
 sources = ["c-fever_pirate_millitia_05"]
 status = "settled"
+
+[[facts]]
+id = "fever_pirate_millitia_05-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A pirate of Mos Le'Harmless.\"; the 2011 wiki Pirate lists 4 examine texts and none is this one: \"This one's had too much to drink! (level 23)\" | \"Avast ye scurvy land lubbers! (level 26)\" | \"An enemy pirate. (level 57)\" | \"A pirate from Mos Le'Harmless. (NPC)\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "fever_pirate_millitia_05-spawns"
@@ -713,9 +992,18 @@ status = "settled"
 [[facts]]
 id = "fever_pirate_millitia_06-identity"
 section = "identity"
-claim = "name 'Pirate'; examine 'A pirate of Mos Le'Harmless.'; ops: 1=Talk-to; size 1"
+claim = "name 'Pirate'; ops: 1=Talk-to; size 1"
 sources = ["c-fever_pirate_millitia_06"]
 status = "settled"
+
+[[facts]]
+id = "fever_pirate_millitia_06-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A pirate of Mos Le'Harmless.\"; the 2011 wiki Pirate lists 4 examine texts and none is this one: \"This one's had too much to drink! (level 23)\" | \"Avast ye scurvy land lubbers! (level 26)\" | \"An enemy pirate. (level 57)\" | \"A pirate from Mos Le'Harmless. (NPC)\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "fever_pirate_millitia_06-spawns"
@@ -727,9 +1015,18 @@ status = "settled"
 [[facts]]
 id = "fever_pirate_millitia_07-identity"
 section = "identity"
-claim = "name 'Pirate'; examine 'A pirate of Mos Le'Harmless.'; ops: 1=Talk-to; size 1"
+claim = "name 'Pirate'; ops: 1=Talk-to; size 1"
 sources = ["c-fever_pirate_millitia_07"]
 status = "settled"
+
+[[facts]]
+id = "fever_pirate_millitia_07-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A pirate of Mos Le'Harmless.\"; the 2011 wiki Pirate lists 4 examine texts and none is this one: \"This one's had too much to drink! (level 23)\" | \"Avast ye scurvy land lubbers! (level 26)\" | \"An enemy pirate. (level 57)\" | \"A pirate from Mos Le'Harmless. (NPC)\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "fever_pirate_millitia_07-spawns"
@@ -741,9 +1038,18 @@ status = "settled"
 [[facts]]
 id = "fever_pirate_millitia_08-identity"
 section = "identity"
-claim = "name 'Pirate'; examine 'A pirate of Mos Le'Harmless.'; ops: 1=Talk-to; size 1"
+claim = "name 'Pirate'; ops: 1=Talk-to; size 1"
 sources = ["c-fever_pirate_millitia_08"]
 status = "settled"
+
+[[facts]]
+id = "fever_pirate_millitia_08-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A pirate of Mos Le'Harmless.\"; the 2011 wiki Pirate lists 4 examine texts and none is this one: \"This one's had too much to drink! (level 23)\" | \"Avast ye scurvy land lubbers! (level 26)\" | \"An enemy pirate. (level 57)\" | \"A pirate from Mos Le'Harmless. (NPC)\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "fever_pirate_millitia_08-spawns"
@@ -797,9 +1103,18 @@ status = "settled"
 [[facts]]
 id = "fever_pirate_enemy_02-identity"
 section = "identity"
-claim = "name 'Pirate'; examine 'An enemy pirate.'; ops: 1=Talk-to, 2=Attack; size 1"
+claim = "name 'Pirate'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-fever_pirate_enemy_02"]
 status = "settled"
+
+[[facts]]
+id = "fever_pirate_enemy_02-examine"
+section = "identity"
+claim = "Examine text \"An enemy pirate.\"."
+sources = ["wiki-pirate"]
+status = "single"
+note = "The 2011 wiki writes \"An enemy pirate. (level 57)\"; the bracketed end is the wiki's own annotation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "fever_pirate_enemy_02-spawns"
@@ -923,9 +1238,18 @@ status = "settled"
 [[facts]]
 id = "pirate3-identity"
 section = "identity"
-claim = "name 'Pirate'; examine 'Avast ye scurvy land lubbers!'; ops: 1=Talk-to, 2=Attack; size 1"
+claim = "name 'Pirate'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-pirate3"]
 status = "settled"
+
+[[facts]]
+id = "pirate3-examine"
+section = "identity"
+claim = "Examine text \"Avast ye scurvy land lubbers!\"."
+sources = ["wiki-pirate"]
+status = "single"
+note = "The 2011 wiki writes \"Avast ye scurvy land lubbers! (level 26)\"; the bracketed end is the wiki's own annotation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "pirate3-spawns"
@@ -937,9 +1261,18 @@ status = "settled"
 [[facts]]
 id = "pirate4-identity"
 section = "identity"
-claim = "name 'Pirate'; examine 'Avast ye scurvy land lubbers!'; ops: 1=Talk-to, 2=Attack; size 1"
+claim = "name 'Pirate'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-pirate4"]
 status = "settled"
+
+[[facts]]
+id = "pirate4-examine"
+section = "identity"
+claim = "Examine text \"Avast ye scurvy land lubbers!\"."
+sources = ["wiki-pirate"]
+status = "single"
+note = "The 2011 wiki writes \"Avast ye scurvy land lubbers! (level 26)\"; the bracketed end is the wiki's own annotation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "pirate4-spawns"
@@ -951,9 +1284,18 @@ status = "settled"
 [[facts]]
 id = "pirate5-identity"
 section = "identity"
-claim = "name 'Pirate'; examine 'Avast ye scurvy land lubbers!'; ops: 1=Talk-to, 2=Attack; size 1"
+claim = "name 'Pirate'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-pirate5"]
 status = "settled"
+
+[[facts]]
+id = "pirate5-examine"
+section = "identity"
+claim = "Examine text \"Avast ye scurvy land lubbers!\"."
+sources = ["wiki-pirate"]
+status = "single"
+note = "The 2011 wiki writes \"Avast ye scurvy land lubbers! (level 26)\"; the bracketed end is the wiki's own annotation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "pirate5-spawns"
@@ -965,9 +1307,18 @@ status = "settled"
 [[facts]]
 id = "pirate6-identity"
 section = "identity"
-claim = "name 'Pirate'; examine 'Avast ye scurvy land lubbers!'; ops: 1=Talk-to, 2=Attack; size 1"
+claim = "name 'Pirate'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-pirate6"]
 status = "settled"
+
+[[facts]]
+id = "pirate6-examine"
+section = "identity"
+claim = "Examine text \"Avast ye scurvy land lubbers!\"."
+sources = ["wiki-pirate"]
+status = "single"
+note = "The 2011 wiki writes \"Avast ye scurvy land lubbers! (level 26)\"; the bracketed end is the wiki's own annotation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "pirate6-spawns"
@@ -979,9 +1330,18 @@ status = "settled"
 [[facts]]
 id = "pirate7-identity"
 section = "identity"
-claim = "name 'Pirate'; examine 'Avast ye scurvy land lubbers!'; ops: 1=Talk-to, 2=Attack; size 1"
+claim = "name 'Pirate'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-pirate7"]
 status = "settled"
+
+[[facts]]
+id = "pirate7-examine"
+section = "identity"
+claim = "Examine text \"Avast ye scurvy land lubbers!\"."
+sources = ["wiki-pirate"]
+status = "single"
+note = "The 2011 wiki writes \"Avast ye scurvy land lubbers! (level 26)\"; the bracketed end is the wiki's own annotation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "pirate7-spawns"
@@ -993,9 +1353,18 @@ status = "settled"
 [[facts]]
 id = "pirate_aggressive2-identity"
 section = "identity"
-claim = "name 'Pirate'; examine 'This one's had too much to drink!'; ops: 2=Attack; size 1"
+claim = "name 'Pirate'; ops: 2=Attack; size 1"
 sources = ["c-pirate_aggressive2"]
 status = "settled"
+
+[[facts]]
+id = "pirate_aggressive2-examine"
+section = "identity"
+claim = "Examine text \"This one's had too much to drink!\"."
+sources = ["wiki-pirate"]
+status = "single"
+note = "The 2011 wiki writes \"This one's had too much to drink! (level 23)\"; the bracketed end is the wiki's own annotation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "pirate_aggressive2-spawns"
@@ -1007,9 +1376,18 @@ status = "settled"
 [[facts]]
 id = "pirate_aggressive3-identity"
 section = "identity"
-claim = "name 'Pirate'; examine 'This one's had too much to drink!'; ops: 2=Attack; size 1"
+claim = "name 'Pirate'; ops: 2=Attack; size 1"
 sources = ["c-pirate_aggressive3"]
 status = "settled"
+
+[[facts]]
+id = "pirate_aggressive3-examine"
+section = "identity"
+claim = "Examine text \"This one's had too much to drink!\"."
+sources = ["wiki-pirate"]
+status = "single"
+note = "The 2011 wiki writes \"This one's had too much to drink! (level 23)\"; the bracketed end is the wiki's own annotation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "pirate_aggressive3-spawns"
@@ -1021,9 +1399,18 @@ status = "settled"
 [[facts]]
 id = "pirate_aggressive4-identity"
 section = "identity"
-claim = "name 'Pirate'; examine 'This one's had too much to drink!'; ops: 2=Attack; size 1"
+claim = "name 'Pirate'; ops: 2=Attack; size 1"
 sources = ["c-pirate_aggressive4"]
 status = "settled"
+
+[[facts]]
+id = "pirate_aggressive4-examine"
+section = "identity"
+claim = "Examine text \"This one's had too much to drink!\"."
+sources = ["wiki-pirate"]
+status = "single"
+note = "The 2011 wiki writes \"This one's had too much to drink! (level 23)\"; the bracketed end is the wiki's own annotation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "pirate_aggressive4-spawns"
@@ -1035,9 +1422,18 @@ status = "settled"
 [[facts]]
 id = "pirate_aggressive5-identity"
 section = "identity"
-claim = "name 'Pirate'; examine 'This one's had too much to drink!'; ops: 2=Attack; size 1"
+claim = "name 'Pirate'; ops: 2=Attack; size 1"
 sources = ["c-pirate_aggressive5"]
 status = "settled"
+
+[[facts]]
+id = "pirate_aggressive5-examine"
+section = "identity"
+claim = "Examine text \"This one's had too much to drink!\"."
+sources = ["wiki-pirate"]
+status = "single"
+note = "The 2011 wiki writes \"This one's had too much to drink! (level 23)\"; the bracketed end is the wiki's own annotation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "pirate_aggressive5-spawns"
@@ -1063,9 +1459,18 @@ status = "settled"
 [[facts]]
 id = "pirate_aggressive7-identity"
 section = "identity"
-claim = "name 'Pirate'; examine 'This one's had too much to drink!'; ops: 2=Attack; size 1"
+claim = "name 'Pirate'; ops: 2=Attack; size 1"
 sources = ["c-pirate_aggressive7"]
 status = "settled"
+
+[[facts]]
+id = "pirate_aggressive7-examine"
+section = "identity"
+claim = "Examine text \"This one's had too much to drink!\"."
+sources = ["wiki-pirate"]
+status = "single"
+note = "The 2011 wiki writes \"This one's had too much to drink! (level 23)\"; the bracketed end is the wiki's own annotation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "pirate_aggressive7-spawns"

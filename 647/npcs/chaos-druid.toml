@@ -166,7 +166,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Chaos druid after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -183,38 +183,51 @@ gapkind = "wiki drop item missing from our table"
 [[facts]]
 id = "chaos_druid-identity"
 section = "identity"
-claim = "name 'Chaos druid'; examine 'A crazy, evil druid.'; ops: 2=Attack; size 1; wander 5; respawn 50 ticks; huntmode ranged; huntrange 3"
+claim = "name 'Chaos druid'; ops: 2=Attack; size 1"
 sources = ["c-chaos_druid"]
 status = "settled"
+
+[[facts]]
+id = "chaos_druid-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 5; respawn 50 ticks; huntmode ranged; huntrange 3"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "chaos_druid-examine"
+section = "identity"
+claim = "Examine text \"A crazy, evil druid.\"."
+sources = ["wiki-chaos-druid"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "chaos_druid-combat"
 section = "combat"
-claim = "level 13; hitpoints 130; attack 8; defence 12; strength 8; magic 10; damagetype ^crush_style"
+claim = "level 13"
 sources = ["c-chaos_druid"]
 status = "settled"
 
 [[facts]]
-id = "chaos_druid-lp-conflict"
+id = "chaos_druid-lp"
 section = "combat"
-claim = "life points of chaos_druid"
-status = "conflict"
+claim = "Life points 200."
+sources = ["wiki-chaos-druid"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 130; the 2011 wiki Chaos druid lists LP 200."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "chaos_druid-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 8; defence 12; strength 8; magic 10; damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 130"
-sources = ["c-chaos_druid"]
-[[facts.alternatives]]
-claim = "2011 wiki Chaos druid lists LP 200"
-sources = ["wiki-chaos-druid"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 130"
-sources = ["c-chaos_druid"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Chaos druid lists LP 200"
-sources = ["wiki-chaos-druid"]
 
 [[facts]]
 id = "chaos_druid-void"
@@ -227,9 +240,18 @@ needs = "a May 2011 source; Void is 634"
 [[facts]]
 id = "chaos_druid-anims"
 section = "animations"
-claim = "bas bas_123; attack_anim human_unarmedpunch; defend_anim human_unarmedblock; death_anim human_death; attack_sound unarmed_punch; defend_sound synth_513; death_sound black_knight_death"
+claim = "bas bas_123"
 sources = ["c-chaos_druid"]
 status = "settled"
+
+[[facts]]
+id = "chaos_druid-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_unarmedpunch; defend_anim human_unarmedblock; death_anim human_death; attack_sound unarmed_punch; defend_sound synth_513; death_sound black_knight_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "chaos_druid-spawns"
@@ -241,45 +263,68 @@ status = "settled"
 [[facts]]
 id = "chaos_druid_2-identity"
 section = "identity"
-claim = "name 'Chaos druid'; ops: 2=Attack; size 1; respawn 50 ticks; huntmode ranged; huntrange 3"
+claim = "name 'Chaos druid'; ops: 2=Attack; size 1"
 sources = ["c-chaos_druid_2"]
 status = "settled"
+
+[[facts]]
+id = "chaos_druid_2-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): respawn 50 ticks; huntmode ranged; huntrange 3"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "chaos_druid_2-examine"
+section = "identity"
+claim = "Examine text \"A crazy, evil druid.\"."
+sources = ["wiki-chaos-druid"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "chaos_druid_2-combat"
 section = "combat"
-claim = "level 13; hitpoints 130; attack 8; defence 12; strength 8; magic 10; damagetype ^crush_style"
+claim = "level 13"
 sources = ["c-chaos_druid_2"]
 status = "settled"
 
 [[facts]]
-id = "chaos_druid_2-lp-conflict"
+id = "chaos_druid_2-lp"
 section = "combat"
-claim = "life points of chaos_druid_2"
-status = "conflict"
+claim = "Life points 200."
+sources = ["wiki-chaos-druid"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 130; the 2011 wiki Chaos druid lists LP 200."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "chaos_druid_2-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 8; defence 12; strength 8; magic 10; damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 130"
-sources = ["c-chaos_druid_2"]
-[[facts.alternatives]]
-claim = "2011 wiki Chaos druid lists LP 200"
-sources = ["wiki-chaos-druid"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 130"
-sources = ["c-chaos_druid_2"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Chaos druid lists LP 200"
-sources = ["wiki-chaos-druid"]
 
 [[facts]]
 id = "chaos_druid_2-anims"
 section = "animations"
-claim = "bas bas_123; attack_anim human_unarmedpunch; defend_anim human_unarmedblock; death_anim human_death; attack_sound unarmed_punch; defend_sound synth_513; death_sound black_knight_death"
+claim = "bas bas_123"
 sources = ["c-chaos_druid_2"]
 status = "settled"
+
+[[facts]]
+id = "chaos_druid_2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_unarmedpunch; defend_anim human_unarmedblock; death_anim human_death; attack_sound unarmed_punch; defend_sound synth_513; death_sound black_knight_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "chaos_druid_2-spawns"
@@ -291,45 +336,68 @@ status = "settled"
 [[facts]]
 id = "chaos_druid_3-identity"
 section = "identity"
-claim = "name 'Chaos druid'; ops: 2=Attack; size 1; respawn 50 ticks; huntmode ranged; huntrange 3"
+claim = "name 'Chaos druid'; ops: 2=Attack; size 1"
 sources = ["c-chaos_druid_3"]
 status = "settled"
+
+[[facts]]
+id = "chaos_druid_3-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): respawn 50 ticks; huntmode ranged; huntrange 3"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "chaos_druid_3-examine"
+section = "identity"
+claim = "Examine text \"A crazy, evil druid.\"."
+sources = ["wiki-chaos-druid"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "chaos_druid_3-combat"
 section = "combat"
-claim = "level 13; hitpoints 130; attack 8; defence 12; strength 8; magic 10; damagetype ^crush_style"
+claim = "level 13"
 sources = ["c-chaos_druid_3"]
 status = "settled"
 
 [[facts]]
-id = "chaos_druid_3-lp-conflict"
+id = "chaos_druid_3-lp"
 section = "combat"
-claim = "life points of chaos_druid_3"
-status = "conflict"
+claim = "Life points 200."
+sources = ["wiki-chaos-druid"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 130; the 2011 wiki Chaos druid lists LP 200."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "chaos_druid_3-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 8; defence 12; strength 8; magic 10; damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 130"
-sources = ["c-chaos_druid_3"]
-[[facts.alternatives]]
-claim = "2011 wiki Chaos druid lists LP 200"
-sources = ["wiki-chaos-druid"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 130"
-sources = ["c-chaos_druid_3"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Chaos druid lists LP 200"
-sources = ["wiki-chaos-druid"]
 
 [[facts]]
 id = "chaos_druid_3-anims"
 section = "animations"
-claim = "bas bas_123; attack_anim human_unarmedpunch; defend_anim human_unarmedblock; death_anim human_death; attack_sound unarmed_punch; defend_sound synth_513; death_sound black_knight_death"
+claim = "bas bas_123"
 sources = ["c-chaos_druid_3"]
 status = "settled"
+
+[[facts]]
+id = "chaos_druid_3-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_unarmedpunch; defend_anim human_unarmedblock; death_anim human_death; attack_sound unarmed_punch; defend_sound synth_513; death_sound black_knight_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "chaos_druid_3-spawns"
@@ -344,6 +412,15 @@ section = "identity"
 claim = "name 'Chaos druid'; ops: 2=Attack; size 1"
 sources = ["c-tutorial2_chaos_druid"]
 status = "settled"
+
+[[facts]]
+id = "tutorial2_chaos_druid-examine"
+section = "identity"
+claim = "Examine text \"A crazy, evil druid.\"."
+sources = ["wiki-chaos-druid"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "tutorial2_chaos_druid-spawns"

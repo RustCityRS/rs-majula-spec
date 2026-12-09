@@ -151,15 +151,24 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Stranger after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "canafis_stranger-identity"
 section = "identity"
-claim = "name 'Stranger'; examine 'A typical villager of Canafis.'; ops: 1=Talk-to; size 1"
+claim = "name 'Stranger'; ops: 1=Talk-to; size 1"
 sources = ["c-canafis_stranger"]
 status = "settled"
+
+[[facts]]
+id = "canafis_stranger-examine"
+section = "identity"
+claim = "Examine text \"Very mysterious looking...\"."
+sources = ["wiki-stranger"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A typical villager of Canafis.\"; the 2011 wiki writes \"Very mysterious looking...\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "canafis_stranger-spawns"
@@ -171,9 +180,17 @@ status = "settled"
 [[facts]]
 id = "fourdiamonds_assasin-identity"
 section = "identity"
-claim = "name 'Stranger'; examine 'Very mysterious looking...'; ops: 2=Attack; size 1"
+claim = "name 'Stranger'; ops: 2=Attack; size 1"
 sources = ["c-fourdiamonds_assasin"]
 status = "settled"
+
+[[facts]]
+id = "fourdiamonds_assasin-examine"
+section = "identity"
+claim = "Examine text \"Very mysterious looking...\"."
+sources = ["wiki-stranger"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "fourdiamonds_assasin-spawns"

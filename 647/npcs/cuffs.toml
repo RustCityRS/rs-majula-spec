@@ -146,7 +146,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Cuffs after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -163,23 +163,67 @@ gapkind = "wiki drop item missing from our table"
 [[facts]]
 id = "falador_doric_area_man1-identity"
 section = "identity"
-claim = "name 'Cuffs'; examine 'He looks a bit dodgy.'; ops: 1=Talk-to, 2=Attack; size 1; category citizen; respawn 50 ticks"
+claim = "name 'Cuffs'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-falador_doric_area_man1"]
 status = "settled"
+
+[[facts]]
+id = "falador_doric_area_man1-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category citizen; respawn 50 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "falador_doric_area_man1-examine"
+section = "identity"
+claim = "Examine text \"He looks a bit dodgy.\"."
+sources = ["wiki-cuffs"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "falador_doric_area_man1-combat"
 section = "combat"
-claim = "level 3; hitpoints 70; stabdefence -21; slashdefence -21; crushdefence -21; magicdefence -21; rangedefence -21; damagetype ^crush_style"
+claim = "level 3; stabdefence -21; slashdefence -21; crushdefence -21; magicdefence -21; rangedefence -21"
 sources = ["c-falador_doric_area_man1"]
 status = "settled"
 
 [[facts]]
+id = "falador_doric_area_man1-lp"
+section = "combat"
+claim = "Life points 70."
+sources = ["wiki-cuffs"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 70"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "falador_doric_area_man1-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "falador_doric_area_man1-anims"
 section = "animations"
-claim = "bas bas_4; attack_sound unarmed_punch; defend_sound synth_513; death_sound black_knight_death"
+claim = "bas bas_4"
 sources = ["c-falador_doric_area_man1"]
 status = "settled"
+
+[[facts]]
+id = "falador_doric_area_man1-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_sound unarmed_punch; defend_sound synth_513; death_sound black_knight_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "falador_doric_area_man1-spawns"

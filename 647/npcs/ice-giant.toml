@@ -214,7 +214,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Ice giant after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -231,23 +231,67 @@ gapkind = "wiki drop item missing from our table"
 [[facts]]
 id = "icegiant-identity"
 section = "identity"
-claim = "name 'Ice giant'; examine 'He's got icicles in his beard.'; ops: 2=Attack; size 2; wander 3; respawn 60 ticks; huntmode cowardly; huntrange 2"
+claim = "name 'Ice giant'; ops: 2=Attack; size 2"
 sources = ["c-icegiant"]
 status = "settled"
+
+[[facts]]
+id = "icegiant-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 3; respawn 60 ticks; huntmode cowardly; huntrange 2"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "icegiant-examine"
+section = "identity"
+claim = "Examine text \"He's got icicles in his beard.\"."
+sources = ["wiki-ice-giant"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "icegiant-combat"
 section = "combat"
-claim = "level 53; hitpoints 700; attack 40; defence 40; strength 40; attackbonus 29; strengthbonus 31; slashdefence 3; crushdefence 2; damagetype ^slash_style; attackrate 5"
+claim = "level 53; attackbonus 29; strengthbonus 31; slashdefence 3; crushdefence 2"
 sources = ["c-icegiant"]
 status = "settled"
 
 [[facts]]
+id = "icegiant-lp"
+section = "combat"
+claim = "Life points 700."
+sources = ["wiki-ice-giant"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 700"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "icegiant-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 40; defence 40; strength 40; damagetype ^slash_style; attackrate 5"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "icegiant-anims"
 section = "animations"
-claim = "bas bas_1409; attack_anim giant_update_ice_attack; defend_anim giant_update_ice_defend; death_anim giant_update_ice_death; attack_sound giant_attack; defend_sound giant_hit; death_sound giant_death"
+claim = "bas bas_1409"
 sources = ["c-icegiant"]
 status = "settled"
+
+[[facts]]
+id = "icegiant-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim giant_update_ice_attack; defend_anim giant_update_ice_defend; death_anim giant_update_ice_death; attack_sound giant_attack; defend_sound giant_hit; death_sound giant_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "icegiant-spawns"
@@ -259,23 +303,68 @@ status = "settled"
 [[facts]]
 id = "icegiant_low_wanderrange-identity"
 section = "identity"
-claim = "name 'Ice giant'; ops: 2=Attack; size 2; respawn 60 ticks; huntmode cowardly; huntrange 2"
+claim = "name 'Ice giant'; ops: 2=Attack; size 2"
 sources = ["c-icegiant_low_wanderrange"]
 status = "settled"
+
+[[facts]]
+id = "icegiant_low_wanderrange-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): respawn 60 ticks; huntmode cowardly; huntrange 2"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "icegiant_low_wanderrange-examine"
+section = "identity"
+claim = "Examine text \"He's got icicles in his beard.\"."
+sources = ["wiki-ice-giant"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "icegiant_low_wanderrange-combat"
 section = "combat"
-claim = "level 53; hitpoints 700; attack 40; defence 40; strength 40; attackbonus 29; strengthbonus 31; slashdefence 3; crushdefence 2; damagetype ^slash_style; attackrate 5"
+claim = "level 53; attackbonus 29; strengthbonus 31; slashdefence 3; crushdefence 2"
 sources = ["c-icegiant_low_wanderrange"]
 status = "settled"
 
 [[facts]]
+id = "icegiant_low_wanderrange-lp"
+section = "combat"
+claim = "Life points 700."
+sources = ["wiki-ice-giant"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 700"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "icegiant_low_wanderrange-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 40; defence 40; strength 40; damagetype ^slash_style; attackrate 5"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "icegiant_low_wanderrange-anims"
 section = "animations"
-claim = "bas bas_1409; attack_anim giant_update_ice_attack; defend_anim giant_update_ice_defend; death_anim giant_update_ice_death; attack_sound giant_attack; defend_sound giant_hit; death_sound giant_death"
+claim = "bas bas_1409"
 sources = ["c-icegiant_low_wanderrange"]
 status = "settled"
+
+[[facts]]
+id = "icegiant_low_wanderrange-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim giant_update_ice_attack; defend_anim giant_update_ice_defend; death_anim giant_update_ice_death; attack_sound giant_attack; defend_sound giant_hit; death_sound giant_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "icegiant_low_wanderrange-spawns"
@@ -287,23 +376,68 @@ status = "settled"
 [[facts]]
 id = "icegiant2-identity"
 section = "identity"
-claim = "name 'Ice giant'; ops: 2=Attack; size 2; respawn 60 ticks; huntmode cowardly; huntrange 2"
+claim = "name 'Ice giant'; ops: 2=Attack; size 2"
 sources = ["c-icegiant2"]
 status = "settled"
+
+[[facts]]
+id = "icegiant2-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): respawn 60 ticks; huntmode cowardly; huntrange 2"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "icegiant2-examine"
+section = "identity"
+claim = "Examine text \"He's got icicles in his beard.\"."
+sources = ["wiki-ice-giant"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "icegiant2-combat"
 section = "combat"
-claim = "level 53; hitpoints 700; attack 40; defence 40; strength 40; attackbonus 29; strengthbonus 31; slashdefence 3; crushdefence 2; damagetype ^slash_style; attackrate 5"
+claim = "level 53; attackbonus 29; strengthbonus 31; slashdefence 3; crushdefence 2"
 sources = ["c-icegiant2"]
 status = "settled"
 
 [[facts]]
+id = "icegiant2-lp"
+section = "combat"
+claim = "Life points 700."
+sources = ["wiki-ice-giant"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 700"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "icegiant2-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 40; defence 40; strength 40; damagetype ^slash_style; attackrate 5"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "icegiant2-anims"
 section = "animations"
-claim = "bas bas_1409; attack_anim giant_update_ice_attack; defend_anim giant_update_ice_defend; death_anim giant_update_ice_death; attack_sound giant_attack; defend_sound giant_hit; death_sound giant_death"
+claim = "bas bas_1409"
 sources = ["c-icegiant2"]
 status = "settled"
+
+[[facts]]
+id = "icegiant2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim giant_update_ice_attack; defend_anim giant_update_ice_defend; death_anim giant_update_ice_death; attack_sound giant_attack; defend_sound giant_hit; death_sound giant_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "icegiant2-spawns"
@@ -315,23 +449,68 @@ status = "settled"
 [[facts]]
 id = "icegiant3-identity"
 section = "identity"
-claim = "name 'Ice giant'; ops: 2=Attack; size 2; respawn 60 ticks; huntmode cowardly; huntrange 2"
+claim = "name 'Ice giant'; ops: 2=Attack; size 2"
 sources = ["c-icegiant3"]
 status = "settled"
+
+[[facts]]
+id = "icegiant3-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): respawn 60 ticks; huntmode cowardly; huntrange 2"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "icegiant3-examine"
+section = "identity"
+claim = "Examine text \"He's got icicles in his beard.\"."
+sources = ["wiki-ice-giant"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "icegiant3-combat"
 section = "combat"
-claim = "level 53; hitpoints 700; attack 40; defence 40; strength 40; attackbonus 29; strengthbonus 31; slashdefence 3; crushdefence 2; damagetype ^slash_style; attackrate 5"
+claim = "level 53; attackbonus 29; strengthbonus 31; slashdefence 3; crushdefence 2"
 sources = ["c-icegiant3"]
 status = "settled"
 
 [[facts]]
+id = "icegiant3-lp"
+section = "combat"
+claim = "Life points 700."
+sources = ["wiki-ice-giant"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 700"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "icegiant3-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 40; defence 40; strength 40; damagetype ^slash_style; attackrate 5"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "icegiant3-anims"
 section = "animations"
-claim = "bas bas_1409; attack_anim giant_update_ice_attack; defend_anim giant_update_ice_defend; death_anim giant_update_ice_death; attack_sound giant_attack; defend_sound giant_hit; death_sound giant_death"
+claim = "bas bas_1409"
 sources = ["c-icegiant3"]
 status = "settled"
+
+[[facts]]
+id = "icegiant3-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim giant_update_ice_attack; defend_anim giant_update_ice_defend; death_anim giant_update_ice_death; attack_sound giant_attack; defend_sound giant_hit; death_sound giant_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "icegiant3-spawns"
@@ -343,23 +522,68 @@ status = "settled"
 [[facts]]
 id = "icegiant_low_wanderrange2-identity"
 section = "identity"
-claim = "name 'Ice giant'; ops: 2=Attack; size 2; respawn 60 ticks; huntmode cowardly; huntrange 2"
+claim = "name 'Ice giant'; ops: 2=Attack; size 2"
 sources = ["c-icegiant_low_wanderrange2"]
 status = "settled"
+
+[[facts]]
+id = "icegiant_low_wanderrange2-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): respawn 60 ticks; huntmode cowardly; huntrange 2"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "icegiant_low_wanderrange2-examine"
+section = "identity"
+claim = "Examine text \"He's got icicles in his beard.\"."
+sources = ["wiki-ice-giant"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "icegiant_low_wanderrange2-combat"
 section = "combat"
-claim = "level 53; hitpoints 700; attack 40; defence 40; strength 40; attackbonus 29; strengthbonus 31; slashdefence 3; crushdefence 2; damagetype ^slash_style; attackrate 5"
+claim = "level 53; attackbonus 29; strengthbonus 31; slashdefence 3; crushdefence 2"
 sources = ["c-icegiant_low_wanderrange2"]
 status = "settled"
 
 [[facts]]
+id = "icegiant_low_wanderrange2-lp"
+section = "combat"
+claim = "Life points 700."
+sources = ["wiki-ice-giant"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 700"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "icegiant_low_wanderrange2-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 40; defence 40; strength 40; damagetype ^slash_style; attackrate 5"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "icegiant_low_wanderrange2-anims"
 section = "animations"
-claim = "bas bas_1409; attack_anim giant_update_ice_attack; defend_anim giant_update_ice_defend; death_anim giant_update_ice_death; attack_sound giant_attack; defend_sound giant_hit; death_sound giant_death"
+claim = "bas bas_1409"
 sources = ["c-icegiant_low_wanderrange2"]
 status = "settled"
+
+[[facts]]
+id = "icegiant_low_wanderrange2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim giant_update_ice_attack; defend_anim giant_update_ice_defend; death_anim giant_update_ice_death; attack_sound giant_attack; defend_sound giant_hit; death_sound giant_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "icegiant_low_wanderrange2-spawns"
@@ -376,12 +600,29 @@ sources = ["c-rand_ice_giant_1"]
 status = "settled"
 
 [[facts]]
+id = "rand_ice_giant_1-examine"
+section = "identity"
+claim = "Examine text \"He's got icicles in his beard.\"."
+sources = ["wiki-ice-giant"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "rand_ice_giant_1-anims"
 section = "animations"
 claim = "bas bas_1409"
 sources = ["c-rand_ice_giant_1"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1081; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1081; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1081 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_ice_giant_1-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1081; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1081; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1081 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_ice_giant_1-spawns"
@@ -398,12 +639,29 @@ sources = ["c-rand_ice_giant_2"]
 status = "settled"
 
 [[facts]]
+id = "rand_ice_giant_2-examine"
+section = "identity"
+claim = "Examine text \"He's got icicles in his beard.\"."
+sources = ["wiki-ice-giant"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "rand_ice_giant_2-anims"
 section = "animations"
 claim = "bas bas_1409"
 sources = ["c-rand_ice_giant_2"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1081; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1081; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1081 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_ice_giant_2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1081; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1081; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1081 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_ice_giant_2-spawns"
@@ -420,12 +678,29 @@ sources = ["c-rand_ice_giant_3"]
 status = "settled"
 
 [[facts]]
+id = "rand_ice_giant_3-examine"
+section = "identity"
+claim = "Examine text \"He's got icicles in his beard.\"."
+sources = ["wiki-ice-giant"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "rand_ice_giant_3-anims"
 section = "animations"
 claim = "bas bas_1409"
 sources = ["c-rand_ice_giant_3"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1081; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1081; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1081 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_ice_giant_3-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1081; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1081; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1081 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_ice_giant_3-spawns"
@@ -442,12 +717,29 @@ sources = ["c-rand_ice_giant_4"]
 status = "settled"
 
 [[facts]]
+id = "rand_ice_giant_4-examine"
+section = "identity"
+claim = "Examine text \"He's got icicles in his beard.\"."
+sources = ["wiki-ice-giant"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "rand_ice_giant_4-anims"
 section = "animations"
 claim = "bas bas_1409"
 sources = ["c-rand_ice_giant_4"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1081; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1081; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1081 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_ice_giant_4-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1081; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1081; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1081 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_ice_giant_4-spawns"
@@ -464,12 +756,29 @@ sources = ["c-rand_ice_giant_5"]
 status = "settled"
 
 [[facts]]
+id = "rand_ice_giant_5-examine"
+section = "identity"
+claim = "Examine text \"He's got icicles in his beard.\"."
+sources = ["wiki-ice-giant"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "rand_ice_giant_5-anims"
 section = "animations"
 claim = "bas bas_1409"
 sources = ["c-rand_ice_giant_5"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1081; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1081; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1081 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_ice_giant_5-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1081; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1081; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1081 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_ice_giant_5-spawns"
@@ -486,12 +795,29 @@ sources = ["c-rand_ice_giant_6"]
 status = "settled"
 
 [[facts]]
+id = "rand_ice_giant_6-examine"
+section = "identity"
+claim = "Examine text \"He's got icicles in his beard.\"."
+sources = ["wiki-ice-giant"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "rand_ice_giant_6-anims"
 section = "animations"
 claim = "bas bas_1409"
 sources = ["c-rand_ice_giant_6"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1081; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1081; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1081 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_ice_giant_6-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1081; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1081; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1081 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_ice_giant_6-spawns"
@@ -508,12 +834,29 @@ sources = ["c-rand_ice_giant_7"]
 status = "settled"
 
 [[facts]]
+id = "rand_ice_giant_7-examine"
+section = "identity"
+claim = "Examine text \"He's got icicles in his beard.\"."
+sources = ["wiki-ice-giant"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "rand_ice_giant_7-anims"
 section = "animations"
 claim = "bas bas_1409"
 sources = ["c-rand_ice_giant_7"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1081; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1081; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1081 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_ice_giant_7-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1081; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1081; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1081 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_ice_giant_7-spawns"
@@ -530,12 +873,29 @@ sources = ["c-rand_ice_giant_8"]
 status = "settled"
 
 [[facts]]
+id = "rand_ice_giant_8-examine"
+section = "identity"
+claim = "Examine text \"He's got icicles in his beard.\"."
+sources = ["wiki-ice-giant"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "rand_ice_giant_8-anims"
 section = "animations"
 claim = "bas bas_1409"
 sources = ["c-rand_ice_giant_8"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1081; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1081; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1081 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_ice_giant_8-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1081; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1081; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1081 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_ice_giant_8-spawns"

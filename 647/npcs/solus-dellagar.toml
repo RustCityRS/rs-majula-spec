@@ -163,15 +163,24 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Solus Dellagar after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "wanted_solus-identity"
 section = "identity"
-claim = "name 'Solus Dellagar'; examine 'Keeping an eye out for suspicious activity.'; ops: 1=Talk-to; size 1"
+claim = "name 'Solus Dellagar'; ops: 1=Talk-to; size 1"
 sources = ["c-wanted_solus"]
 status = "settled"
+
+[[facts]]
+id = "wanted_solus-examine"
+section = "identity"
+claim = "Examine text \"A powerful warrior mage.\"."
+sources = ["wiki-solus-dellagar"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"Keeping an eye out for suspicious activity.\"; the 2011 wiki writes \"A powerful warrior mage.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "wanted_solus-spawns"
@@ -183,9 +192,17 @@ status = "settled"
 [[facts]]
 id = "wanted_solus_attackable-identity"
 section = "identity"
-claim = "name 'Solus Dellagar'; examine 'A powerful warrior mage.'; ops: 2=Attack; size 1"
+claim = "name 'Solus Dellagar'; ops: 2=Attack; size 1"
 sources = ["c-wanted_solus_attackable"]
 status = "settled"
+
+[[facts]]
+id = "wanted_solus_attackable-examine"
+section = "identity"
+claim = "Examine text \"A powerful warrior mage.\"."
+sources = ["wiki-solus-dellagar"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "wanted_solus_attackable-spawns"

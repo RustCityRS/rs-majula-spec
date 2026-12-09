@@ -146,15 +146,23 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Giant Roc after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "myarm_giant_roc-identity"
 section = "identity"
-claim = "name 'Giant Roc'; examine 'A very, very large mountain-dwelling bird.'; ops: 2=Attack; size 5"
+claim = "name 'Giant Roc'; ops: 2=Attack; size 5"
 sources = ["c-myarm_giant_roc"]
 status = "settled"
+
+[[facts]]
+id = "myarm_giant_roc-examine"
+section = "identity"
+claim = "Examine text \"A very, very large mountain-dwelling bird.\"."
+sources = ["wiki-giant-roc"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "myarm_giant_roc-anims"
@@ -162,7 +170,15 @@ section = "animations"
 claim = "bas bas_924"
 sources = ["c-myarm_giant_roc"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1178; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1178; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1178 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "myarm_giant_roc-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1178; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1178; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1178 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "myarm_giant_roc-spawns"

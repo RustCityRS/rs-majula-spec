@@ -151,7 +151,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Salarin the Twisted after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -168,16 +168,52 @@ gapkind = "wiki drop item missing from our table"
 [[facts]]
 id = "salarin_the_twisted-identity"
 section = "identity"
-claim = "name 'Salarin the Twisted'; examine 'Twisted by name, twisted by nature.'; ops: 2=Attack; size 1; wander 5; respawn 100 ticks; params max_dealt=0"
+claim = "name 'Salarin the Twisted'; ops: 2=Attack; size 1"
 sources = ["c-salarin_the_twisted"]
 status = "settled"
 
 [[facts]]
+id = "salarin_the_twisted-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 5; respawn 100 ticks; params max_dealt=0"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "salarin_the_twisted-examine"
+section = "identity"
+claim = "Examine text \"A crazy evil druid.\"."
+sources = ["wiki-salarin-the-twisted"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"Twisted by name, twisted by nature.\"; the 2011 wiki writes \"A crazy evil druid.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "salarin_the_twisted-combat"
 section = "combat"
-claim = "level 70; hitpoints 700; attack 58; defence 62; strength 58; damagetype ^crush_style"
+claim = "level 70"
 sources = ["c-salarin_the_twisted"]
 status = "settled"
+
+[[facts]]
+id = "salarin_the_twisted-lp"
+section = "combat"
+claim = "Life points 700."
+sources = ["wiki-salarin-the-twisted"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 700"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "salarin_the_twisted-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 58; defence 62; strength 58; damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "salarin_the_twisted-void"

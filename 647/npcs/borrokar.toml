@@ -138,51 +138,74 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Borrokar after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "viking_man3-identity"
 section = "identity"
-claim = "name 'Borrokar'; examine 'One of Rellekka's many citizens.'; ops: 1=Talk-to, 2=Attack, 3=Pickpocket; size 1; category viking_citizen; wander 12; max range 14; respawn 60 ticks; moverestrict indoors"
+claim = "name 'Borrokar'; ops: 1=Talk-to, 2=Attack, 3=Pickpocket; size 1"
 sources = ["c-viking_man3"]
 status = "settled"
+
+[[facts]]
+id = "viking_man3-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category viking_citizen; wander 12; max range 14; respawn 60 ticks; moverestrict indoors"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "viking_man3-examine"
+section = "identity"
+claim = "Examine text \"One of Rellekka's citizens\"."
+sources = ["wiki-borrokar"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"One of Rellekka's many citizens.\"; the 2011 wiki writes \"One of Rellekka's citizens\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "viking_man3-combat"
 section = "combat"
-claim = "level 48; hitpoints 500; attack 40; defence 40; strength 40; strengthbonus 20; damagetype ^crush_style"
+claim = "level 48; strengthbonus 20"
 sources = ["c-viking_man3"]
 status = "settled"
 
 [[facts]]
-id = "viking_man3-lp-conflict"
+id = "viking_man3-lp"
 section = "combat"
-claim = "life points of viking_man3"
-status = "conflict"
+claim = "Life points 510."
+sources = ["wiki-borrokar"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 500; the 2011 wiki Borrokar lists LP 510."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "viking_man3-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 40; defence 40; strength 40; damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 500"
-sources = ["c-viking_man3"]
-[[facts.alternatives]]
-claim = "2011 wiki Borrokar lists LP 510"
-sources = ["wiki-borrokar"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 500"
-sources = ["c-viking_man3"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Borrokar lists LP 510"
-sources = ["wiki-borrokar"]
 
 [[facts]]
 id = "viking_man3-anims"
 section = "animations"
-claim = "bas bas_4; attack_anim human_blunt_pound; defend_anim human_blunt_def; attack_sound dwarf_attack"
+claim = "bas bas_4"
 sources = ["c-viking_man3"]
 status = "settled"
+
+[[facts]]
+id = "viking_man3-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_blunt_pound; defend_anim human_blunt_def; attack_sound dwarf_attack"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "viking_man3-spawns"

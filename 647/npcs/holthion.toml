@@ -154,7 +154,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Holthion after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -171,45 +171,68 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "holthion-identity"
 section = "identity"
-claim = "name 'Holthion'; examine 'One of the guardians of Iban.'; ops: 2=Attack; size 3; wander 7; max range 9; respawn 60 ticks; huntmode cowardly; huntrange 3"
+claim = "name 'Holthion'; ops: 2=Attack; size 3"
 sources = ["c-holthion"]
 status = "settled"
+
+[[facts]]
+id = "holthion-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 7; max range 9; respawn 60 ticks; huntmode cowardly; huntrange 3"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "holthion-examine"
+section = "identity"
+claim = "Examine text \"One of the Guardians of Iban.\"."
+sources = ["wiki-holthion"]
+status = "single"
+note = "647 server desc (not a 2011 source) is \"One of the guardians of Iban.\": the same words with different case or punctuation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "holthion-combat"
 section = "combat"
-claim = "level 91; hitpoints 870; attack 76; defence 77; strength 78; magicdefence -10; damagetype ^slash_style; demonbane_vulnerable yes"
+claim = "level 91; magicdefence -10"
 sources = ["c-holthion"]
 status = "settled"
 
 [[facts]]
-id = "holthion-lp-conflict"
+id = "holthion-lp"
 section = "combat"
-claim = "life points of holthion"
-status = "conflict"
+claim = "Life points 900."
+sources = ["wiki-holthion"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 870; the 2011 wiki Holthion lists LP 900."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "holthion-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 76; defence 77; strength 78; damagetype ^slash_style; demonbane_vulnerable yes"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 870"
-sources = ["c-holthion"]
-[[facts.alternatives]]
-claim = "2011 wiki Holthion lists LP 900"
-sources = ["wiki-holthion"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 870"
-sources = ["c-holthion"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Holthion lists LP 900"
-sources = ["wiki-holthion"]
 
 [[facts]]
 id = "holthion-anims"
 section = "animations"
-claim = "bas bas_75; attack_anim demon_attack; defend_anim demon_block; death_anim demon_death; attack_sound black_demon_attack; defend_sound black_demon_hit; death_sound demon_death"
+claim = "bas bas_75"
 sources = ["c-holthion"]
 status = "settled"
+
+[[facts]]
+id = "holthion-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim demon_attack; defend_anim demon_block; death_anim demon_death; attack_sound black_demon_attack; defend_sound black_demon_hit; death_sound demon_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "holthion-spawns"

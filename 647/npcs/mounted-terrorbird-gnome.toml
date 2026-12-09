@@ -161,7 +161,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Mounted terrorbird gnome after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -178,46 +178,67 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "terrorbird_mounted-identity"
 section = "identity"
-claim = "name 'Mounted terrorbird gnome'; examine 'These gnomes know how to get around!'; ops: 2=Attack; size 2; wander 12; max range 14; respawn 60 ticks"
+claim = "name 'Mounted terrorbird gnome'; ops: 2=Attack; size 2"
 sources = ["c-terrorbird_mounted"]
 status = "settled"
+
+[[facts]]
+id = "terrorbird_mounted-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 12; max range 14; respawn 60 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "terrorbird_mounted-examine"
+section = "identity"
+claim = "Examine text \"These gnomes know how to get around!\"."
+sources = ["wiki-mounted-terrorbird-gnome"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "terrorbird_mounted-combat"
 section = "combat"
-claim = "level 31; hitpoints 360; attack 23; defence 19; strength 23; stabdefence 16; slashdefence 16; crushdefence 18; magicdefence 15; rangedefence 10; damagetype ^stab_style"
+claim = "level 31; stabdefence 16; slashdefence 16; crushdefence 18; magicdefence 15; rangedefence 10"
 sources = ["c-terrorbird_mounted"]
 status = "settled"
 
 [[facts]]
-id = "terrorbird_mounted-lp-conflict"
+id = "terrorbird_mounted-lp"
 section = "combat"
-claim = "life points of terrorbird_mounted"
-status = "conflict"
+claim = "Life points: one of 370, 350, 550 (the wiki page covers several variants)."
+sources = ["wiki-mounted-terrorbird-gnome"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 360; the 2011 wiki Mounted terrorbird gnome lists LP 370, 350, 550."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "terrorbird_mounted-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 23; defence 19; strength 23; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 360"
-sources = ["c-terrorbird_mounted"]
-[[facts.alternatives]]
-claim = "2011 wiki Mounted terrorbird gnome lists LP 370, 350, 550"
-sources = ["wiki-mounted-terrorbird-gnome"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 360"
-sources = ["c-terrorbird_mounted"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Mounted terrorbird gnome lists LP 370, 350, 550"
-sources = ["wiki-mounted-terrorbird-gnome"]
 
 [[facts]]
 id = "terrorbird_mounted-anims"
 section = "animations"
-claim = "bas bas_1963; attack_anim pog_terror_bird_attack; defend_anim pog_terror_bird_defend; death_anim pog_terror_bird_death; attack_sound terrorbird_attack; defend_sound terrorbird_hit; death_sound terrorbird_death"
+claim = "bas bas_1963"
 sources = ["c-terrorbird_mounted"]
 status = "settled"
-note = "IMPL BUG: attack_anim pog_terror_bird_attack is on skeleton base 1533; the npc model is base 1040; defend_anim pog_terror_bird_defend is on skeleton base 1533; the npc model is base 1040; death_anim pog_terror_bird_death is on skeleton base 1533; the npc model is base 1040 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "terrorbird_mounted-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: attack_anim pog_terror_bird_attack is on skeleton base 1533; the npc model is base 1040; defend_anim pog_terror_bird_defend is on skeleton base 1533; the npc model is base 1040; death_anim pog_terror_bird_death is on skeleton base 1533; the npc model is base 1040 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): attack_anim pog_terror_bird_attack; defend_anim pog_terror_bird_defend; death_anim pog_terror_bird_death; attack_sound terrorbird_attack; defend_sound terrorbird_hit; death_sound terrorbird_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "terrorbird_mounted-spawns"
@@ -229,23 +250,67 @@ status = "settled"
 [[facts]]
 id = "battlefield_terrorbird_mountedspear-identity"
 section = "identity"
-claim = "name 'Mounted terrorbird gnome'; examine 'These gnomes know how to get around!'; ops: 2=Attack; size 2; wander 12; max range 14; respawn 60 ticks"
+claim = "name 'Mounted terrorbird gnome'; ops: 2=Attack; size 2"
 sources = ["c-battlefield_terrorbird_mountedspear"]
 status = "settled"
+
+[[facts]]
+id = "battlefield_terrorbird_mountedspear-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 12; max range 14; respawn 60 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "battlefield_terrorbird_mountedspear-examine"
+section = "identity"
+claim = "Examine text \"These gnomes know how to get around!\"."
+sources = ["wiki-mounted-terrorbird-gnome"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "battlefield_terrorbird_mountedspear-combat"
 section = "combat"
-claim = "level 49; hitpoints 550; attack 40; defence 40; strength 40; stabdefence 16; slashdefence 16; crushdefence 18; magicdefence 15; rangedefence 10; rangebonus 2; damagetype ^stab_style"
+claim = "level 49; stabdefence 16; slashdefence 16; crushdefence 18; magicdefence 15; rangedefence 10; rangebonus 2"
 sources = ["c-battlefield_terrorbird_mountedspear"]
 status = "settled"
 
 [[facts]]
+id = "battlefield_terrorbird_mountedspear-lp"
+section = "combat"
+claim = "Life points: one of 370, 350, 550 (the wiki page covers several variants)."
+sources = ["wiki-mounted-terrorbird-gnome"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 550"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "battlefield_terrorbird_mountedspear-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 40; defence 40; strength 40; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "battlefield_terrorbird_mountedspear-anims"
 section = "animations"
-claim = "bas bas_1964; attack_anim terrorbird_mounted_attack_spear; defend_anim terrorbird_mounted_block; death_anim terrorbird_mounted_death; attack_sound terrorbird_attack; defend_sound terrorbird_hit; death_sound terrorbird_death"
+claim = "bas bas_1964"
 sources = ["c-battlefield_terrorbird_mountedspear"]
 status = "settled"
+
+[[facts]]
+id = "battlefield_terrorbird_mountedspear-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim terrorbird_mounted_attack_spear; defend_anim terrorbird_mounted_block; death_anim terrorbird_mounted_death; attack_sound terrorbird_attack; defend_sound terrorbird_hit; death_sound terrorbird_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "battlefield_terrorbird_mountedspear-spawns"
@@ -257,23 +322,68 @@ status = "settled"
 [[facts]]
 id = "battlefield_terrorbird_mountedspear2-identity"
 section = "identity"
-claim = "name 'Mounted terrorbird gnome'; ops: 2=Attack; size 2; wander 12; max range 14; respawn 60 ticks"
+claim = "name 'Mounted terrorbird gnome'; ops: 2=Attack; size 2"
 sources = ["c-battlefield_terrorbird_mountedspear2"]
 status = "settled"
+
+[[facts]]
+id = "battlefield_terrorbird_mountedspear2-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 12; max range 14; respawn 60 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "battlefield_terrorbird_mountedspear2-examine"
+section = "identity"
+claim = "Examine text \"These gnomes know how to get around!\"."
+sources = ["wiki-mounted-terrorbird-gnome"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "battlefield_terrorbird_mountedspear2-combat"
 section = "combat"
-claim = "level 49; hitpoints 550; attack 40; defence 40; strength 40; stabdefence 16; slashdefence 16; crushdefence 18; magicdefence 15; rangedefence 10; rangebonus 2; damagetype ^stab_style"
+claim = "level 49; stabdefence 16; slashdefence 16; crushdefence 18; magicdefence 15; rangedefence 10; rangebonus 2"
 sources = ["c-battlefield_terrorbird_mountedspear2"]
 status = "settled"
 
 [[facts]]
+id = "battlefield_terrorbird_mountedspear2-lp"
+section = "combat"
+claim = "Life points: one of 370, 350, 550 (the wiki page covers several variants)."
+sources = ["wiki-mounted-terrorbird-gnome"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 550"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "battlefield_terrorbird_mountedspear2-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 40; defence 40; strength 40; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "battlefield_terrorbird_mountedspear2-anims"
 section = "animations"
-claim = "bas bas_1964; attack_anim terrorbird_mounted_attack_spear; defend_anim terrorbird_mounted_block; death_anim terrorbird_mounted_death; attack_sound terrorbird_attack; defend_sound terrorbird_hit; death_sound terrorbird_death"
+claim = "bas bas_1964"
 sources = ["c-battlefield_terrorbird_mountedspear2"]
 status = "settled"
+
+[[facts]]
+id = "battlefield_terrorbird_mountedspear2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim terrorbird_mounted_attack_spear; defend_anim terrorbird_mounted_block; death_anim terrorbird_mounted_death; attack_sound terrorbird_attack; defend_sound terrorbird_hit; death_sound terrorbird_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "battlefield_terrorbird_mountedspear2-spawns"
@@ -285,23 +395,68 @@ status = "settled"
 [[facts]]
 id = "battlefield_terrorbird_mountedspear3-identity"
 section = "identity"
-claim = "name 'Mounted terrorbird gnome'; ops: 2=Attack; size 2; wander 12; max range 14; respawn 60 ticks"
+claim = "name 'Mounted terrorbird gnome'; ops: 2=Attack; size 2"
 sources = ["c-battlefield_terrorbird_mountedspear3"]
 status = "settled"
+
+[[facts]]
+id = "battlefield_terrorbird_mountedspear3-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 12; max range 14; respawn 60 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "battlefield_terrorbird_mountedspear3-examine"
+section = "identity"
+claim = "Examine text \"These gnomes know how to get around!\"."
+sources = ["wiki-mounted-terrorbird-gnome"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "battlefield_terrorbird_mountedspear3-combat"
 section = "combat"
-claim = "level 49; hitpoints 550; attack 40; defence 40; strength 40; stabdefence 16; slashdefence 16; crushdefence 18; magicdefence 15; rangedefence 10; rangebonus 2; damagetype ^stab_style"
+claim = "level 49; stabdefence 16; slashdefence 16; crushdefence 18; magicdefence 15; rangedefence 10; rangebonus 2"
 sources = ["c-battlefield_terrorbird_mountedspear3"]
 status = "settled"
 
 [[facts]]
+id = "battlefield_terrorbird_mountedspear3-lp"
+section = "combat"
+claim = "Life points: one of 370, 350, 550 (the wiki page covers several variants)."
+sources = ["wiki-mounted-terrorbird-gnome"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 550"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "battlefield_terrorbird_mountedspear3-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 40; defence 40; strength 40; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "battlefield_terrorbird_mountedspear3-anims"
 section = "animations"
-claim = "bas bas_1964; attack_anim terrorbird_mounted_attack_spear; defend_anim terrorbird_mounted_block; death_anim terrorbird_mounted_death; attack_sound terrorbird_attack; defend_sound terrorbird_hit; death_sound terrorbird_death"
+claim = "bas bas_1964"
 sources = ["c-battlefield_terrorbird_mountedspear3"]
 status = "settled"
+
+[[facts]]
+id = "battlefield_terrorbird_mountedspear3-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim terrorbird_mounted_attack_spear; defend_anim terrorbird_mounted_block; death_anim terrorbird_mounted_death; attack_sound terrorbird_attack; defend_sound terrorbird_hit; death_sound terrorbird_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "battlefield_terrorbird_mountedspear3-spawns"

@@ -156,7 +156,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Living rock patriarch after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -173,9 +173,17 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "lrc_rock_creature_rare-identity"
 section = "identity"
-claim = "name 'Living rock patriarch'; examine 'A being of ore and minerals.'; ops: 2=Attack; size 3"
+claim = "name 'Living rock patriarch'; ops: 2=Attack; size 3"
 sources = ["c-lrc_rock_creature_rare"]
 status = "settled"
+
+[[facts]]
+id = "lrc_rock_creature_rare-examine"
+section = "identity"
+claim = "Examine text \"A being of ore and minerals.\"."
+sources = ["wiki-living-rock-patriarch"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "lrc_rock_creature_rare-anims"
@@ -183,7 +191,15 @@ section = "animations"
 claim = "bas bas_1610"
 sources = ["c-lrc_rock_creature_rare"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2614; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2614; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2614 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "lrc_rock_creature_rare-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2614; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2614; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2614 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "lrc_rock_creature_rare-spawns"

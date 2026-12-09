@@ -160,7 +160,7 @@ url = "https://wiki.runescape.tylertelis.com/index.php?oldid=555409"
 [[facts]]
 id = "adamant_claws-id"
 section = "identity"
-claim = "name \"Adamant claws\"; examine \"A pair of adamant claws.\"; members; cost 1200; weight 2lb; stockmarket yes; category weapon_claws."
+claim = "name \"Adamant claws\"; members; cost 1200; stockmarket yes."
 sources = ["c.adamant_claws"]
 status = "settled"
 ref = "obj:adamant_claws"
@@ -175,18 +175,20 @@ status = "settled"
 [[facts]]
 id = "adamant_claws-examine"
 section = "identity"
-claim = "Examine text."
-status = "conflict"
-needs = "a dated recording of the examine text"
-sources = []
-
-[[facts.alternatives]]
-claim = "\"A pair of adamant claws.\" (cache desc)"
-sources = ["c.adamant_claws"]
-
-[[facts.alternatives]]
-claim = "\"A set of fighting claws.\""
+claim = "Examine text \"A set of fighting claws.\"."
 sources = ["w.adamant_claws"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A pair of adamant claws.\"; the 2011 wiki writes \"A set of fighting claws.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
+id = "adamant_claws-weight"
+section = "identity"
+claim = "Weighs 0 kg."
+sources = ["w.adamant_claws"]
+status = "single"
+note = "IMPL BUG: 647 server config weight is 2lb (0.907185 kg); the 2011 wiki gives 0 kg."
+needs = "a second 2011 source for the weight (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "adamant_claws-ops"
@@ -205,9 +207,11 @@ status = "settled"
 [[facts]]
 id = "adamant_claws-wear"
 section = "items"
-claim = "Worn in wearpos righthand, wearpos2 lefthand."
-sources = ["c.adamant_claws"]
-status = "settled"
+claim = "Equipment slot: 2h."
+sources = ["wb.adamant_claws"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos righthand, wearpos2 lefthand"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "adamant_claws-req"
@@ -226,21 +230,32 @@ status = "settled"
 [[facts]]
 id = "adamant_claws-weapon"
 section = "combat"
-claim = "Weapon: styles Chop (Accurate / Slash / Attack XP); Slash (Aggressive / Slash / Strength XP); Lunge (Controlled / Stab / Shared XP); Block (Defensive / Slash / Defence XP); attack rate 4 ticks."
+claim = "Weapon: styles Chop (Accurate / Slash / Attack XP); Slash (Aggressive / Slash / Strength XP); Lunge (Controlled / Stab / Shared XP); Block (Defensive / Slash / Defence XP)."
 sources = ["c.adamant_claws"]
 status = "settled"
 
 [[facts]]
-id = "adamant_claws-anim"
+id = "adamant_claws-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate 4 ticks"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
+
+[[facts]]
+id = "adamant_claws-anim-config"
 section = "animations"
-claim = "stabattack_anim claws_punch; slashattack_anim human_axe_chop; defend_anim human_axe_block; stab_sound farmersfork_stab; slash_sound armed_skeleton; param_0 equip_sword."
-sources = ["c.adamant_claws"]
-status = "settled"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): stabattack_anim claws_punch; slashattack_anim human_axe_chop; defend_anim human_axe_block; stab_sound farmersfork_stab; slash_sound armed_skeleton; param_0 equip_sword"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
 
 [[facts]]
 id = "black_claws-id"
 section = "identity"
-claim = "name \"Black claws\"; examine \"A set of fighting claws.\"; members; cost 360; weight 2lb; stockmarket yes; category weapon_claws."
+claim = "name \"Black claws\"; members; cost 360; stockmarket yes."
 sources = ["c.black_claws"]
 status = "settled"
 ref = "obj:black_claws"
@@ -256,8 +271,18 @@ status = "settled"
 id = "black_claws-examine"
 section = "identity"
 claim = "Examine text \"A set of fighting claws.\"."
-sources = ["c.black_claws", "w.black_claws"]
-status = "settled"
+sources = ["w.black_claws"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
+id = "black_claws-weight"
+section = "identity"
+claim = "Weighs 6 kg."
+sources = ["w.black_claws"]
+status = "single"
+note = "IMPL BUG: 647 server config weight is 2lb (0.907185 kg); the 2011 wiki gives 6 kg."
+needs = "a second 2011 source for the weight (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "black_claws-ops"
@@ -276,9 +301,11 @@ status = "settled"
 [[facts]]
 id = "black_claws-wear"
 section = "items"
-claim = "Worn in wearpos righthand, wearpos2 lefthand."
-sources = ["c.black_claws"]
-status = "settled"
+claim = "Equipment slot: 2h."
+sources = ["wb.black_claws"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos righthand, wearpos2 lefthand"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "black_claws-req"
@@ -306,21 +333,32 @@ sources = ["wb.black_claws"]
 [[facts]]
 id = "black_claws-weapon"
 section = "combat"
-claim = "Weapon: styles Chop (Accurate / Slash / Attack XP); Slash (Aggressive / Slash / Strength XP); Lunge (Controlled / Stab / Shared XP); Block (Defensive / Slash / Defence XP); attack rate 4 ticks."
+claim = "Weapon: styles Chop (Accurate / Slash / Attack XP); Slash (Aggressive / Slash / Strength XP); Lunge (Controlled / Stab / Shared XP); Block (Defensive / Slash / Defence XP)."
 sources = ["c.black_claws"]
 status = "settled"
 
 [[facts]]
-id = "black_claws-anim"
+id = "black_claws-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate 4 ticks"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
+
+[[facts]]
+id = "black_claws-anim-config"
 section = "animations"
-claim = "stabattack_anim claws_punch; slashattack_anim human_axe_chop; defend_anim human_axe_block; stab_sound farmersfork_stab; slash_sound armed_skeleton; param_0 equip_sword."
-sources = ["c.black_claws"]
-status = "settled"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): stabattack_anim claws_punch; slashattack_anim human_axe_chop; defend_anim human_axe_block; stab_sound farmersfork_stab; slash_sound armed_skeleton; param_0 equip_sword"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
 
 [[facts]]
 id = "bronze_claws-id"
 section = "identity"
-claim = "name \"Bronze claws\"; examine \"A right-hand fighting claw. Melee weapon, requires Attack .\"; members; cost 48; weight 2lb; stockmarket yes; category weapon_claws."
+claim = "name \"Bronze claws\"; members; cost 48; stockmarket yes."
 sources = ["c.bronze_claws"]
 status = "settled"
 ref = "obj:bronze_claws"
@@ -335,18 +373,20 @@ status = "settled"
 [[facts]]
 id = "bronze_claws-examine"
 section = "identity"
-claim = "Examine text."
-status = "conflict"
-needs = "a dated recording of the examine text"
-sources = []
-
-[[facts.alternatives]]
-claim = "\"A right-hand fighting claw. Melee weapon, requires Attack .\" (cache desc)"
-sources = ["c.bronze_claws"]
-
-[[facts.alternatives]]
-claim = "\"A set of fighting claws.\""
+claim = "Examine text \"A set of fighting claws.\"."
 sources = ["w.bronze_claws"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A right-hand fighting claw. Melee weapon, requires Attack .\"; the 2011 wiki writes \"A set of fighting claws.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
+id = "bronze_claws-weight"
+section = "identity"
+claim = "Weighs 0.9 kg."
+sources = ["w.bronze_claws"]
+status = "single"
+note = "647 server config (not a 2011 source): weight 2lb"
+needs = "a second 2011 source for the weight (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "bronze_claws-ops"
@@ -365,9 +405,11 @@ status = "settled"
 [[facts]]
 id = "bronze_claws-wear"
 section = "items"
-claim = "Worn in wearpos righthand, wearpos2 lefthand."
-sources = ["c.bronze_claws"]
-status = "settled"
+claim = "Equipment slot: 2h."
+sources = ["wb.bronze_claws"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos righthand, wearpos2 lefthand"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "bronze_claws-bonus"
@@ -379,21 +421,32 @@ status = "settled"
 [[facts]]
 id = "bronze_claws-weapon"
 section = "combat"
-claim = "Weapon: styles Chop (Accurate / Slash / Attack XP); Slash (Aggressive / Slash / Strength XP); Lunge (Controlled / Stab / Shared XP); Block (Defensive / Slash / Defence XP); attack rate 4 ticks."
+claim = "Weapon: styles Chop (Accurate / Slash / Attack XP); Slash (Aggressive / Slash / Strength XP); Lunge (Controlled / Stab / Shared XP); Block (Defensive / Slash / Defence XP)."
 sources = ["c.bronze_claws"]
 status = "settled"
 
 [[facts]]
-id = "bronze_claws-anim"
+id = "bronze_claws-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate 4 ticks"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
+
+[[facts]]
+id = "bronze_claws-anim-config"
 section = "animations"
-claim = "stabattack_anim claws_punch; slashattack_anim human_axe_chop; defend_anim human_axe_block; stab_sound farmersfork_stab; slash_sound armed_skeleton; param_0 equip_sword."
-sources = ["c.bronze_claws"]
-status = "settled"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): stabattack_anim claws_punch; slashattack_anim human_axe_chop; defend_anim human_axe_block; stab_sound farmersfork_stab; slash_sound armed_skeleton; param_0 equip_sword"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
 
 [[facts]]
 id = "iron_claws-id"
 section = "identity"
-claim = "name \"Iron claws\"; examine \"A right-hand fighting claw.\"; members; cost 50; weight 2lb; stockmarket yes; category weapon_claws."
+claim = "name \"Iron claws\"; members; cost 50; stockmarket yes."
 sources = ["c.iron_claws"]
 status = "settled"
 ref = "obj:iron_claws"
@@ -408,18 +461,20 @@ status = "settled"
 [[facts]]
 id = "iron_claws-examine"
 section = "identity"
-claim = "Examine text."
-status = "conflict"
-needs = "a dated recording of the examine text"
-sources = []
-
-[[facts.alternatives]]
-claim = "\"A right-hand fighting claw.\" (cache desc)"
-sources = ["c.iron_claws"]
-
-[[facts.alternatives]]
-claim = "\"A set of fighting claws.\""
+claim = "Examine text \"A set of fighting claws.\"."
 sources = ["w.iron_claws"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A right-hand fighting claw.\"; the 2011 wiki writes \"A set of fighting claws.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
+id = "iron_claws-weight"
+section = "identity"
+claim = "Weighs 0.9 kg."
+sources = ["w.iron_claws"]
+status = "single"
+note = "647 server config (not a 2011 source): weight 2lb"
+needs = "a second 2011 source for the weight (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "iron_claws-ops"
@@ -438,9 +493,11 @@ status = "settled"
 [[facts]]
 id = "iron_claws-wear"
 section = "items"
-claim = "Worn in wearpos righthand, wearpos2 lefthand."
-sources = ["c.iron_claws"]
-status = "settled"
+claim = "Equipment slot: 2h."
+sources = ["wb.iron_claws"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos righthand, wearpos2 lefthand"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "iron_claws-bonus"
@@ -452,21 +509,32 @@ status = "settled"
 [[facts]]
 id = "iron_claws-weapon"
 section = "combat"
-claim = "Weapon: styles Chop (Accurate / Slash / Attack XP); Slash (Aggressive / Slash / Strength XP); Lunge (Controlled / Stab / Shared XP); Block (Defensive / Slash / Defence XP); attack rate 4 ticks."
+claim = "Weapon: styles Chop (Accurate / Slash / Attack XP); Slash (Aggressive / Slash / Strength XP); Lunge (Controlled / Stab / Shared XP); Block (Defensive / Slash / Defence XP)."
 sources = ["c.iron_claws"]
 status = "settled"
 
 [[facts]]
-id = "iron_claws-anim"
+id = "iron_claws-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate 4 ticks"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
+
+[[facts]]
+id = "iron_claws-anim-config"
 section = "animations"
-claim = "stabattack_anim claws_punch; slashattack_anim human_axe_chop; defend_anim human_axe_block; stab_sound farmersfork_stab; slash_sound armed_skeleton; param_0 equip_sword."
-sources = ["c.iron_claws"]
-status = "settled"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): stabattack_anim claws_punch; slashattack_anim human_axe_chop; defend_anim human_axe_block; stab_sound farmersfork_stab; slash_sound armed_skeleton; param_0 equip_sword"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
 
 [[facts]]
 id = "mithril_claws-id"
 section = "identity"
-claim = "name \"Mithril claws\"; examine \"A pair of mithril claws.\"; members; cost 475; weight 2lb; stockmarket yes; category weapon_claws."
+claim = "name \"Mithril claws\"; members; cost 475; stockmarket yes."
 sources = ["c.mithril_claws"]
 status = "settled"
 ref = "obj:mithril_claws"
@@ -481,18 +549,20 @@ status = "settled"
 [[facts]]
 id = "mithril_claws-examine"
 section = "identity"
-claim = "Examine text."
-status = "conflict"
-needs = "a dated recording of the examine text"
-sources = []
-
-[[facts.alternatives]]
-claim = "\"A pair of mithril claws.\" (cache desc)"
-sources = ["c.mithril_claws"]
-
-[[facts.alternatives]]
-claim = "\"A set of fighting claws.\""
+claim = "Examine text \"A set of fighting claws.\"."
 sources = ["w.mithril_claws"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A pair of mithril claws.\"; the 2011 wiki writes \"A set of fighting claws.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
+id = "mithril_claws-weight"
+section = "identity"
+claim = "Weighs 0.9 kg."
+sources = ["w.mithril_claws"]
+status = "single"
+note = "647 server config (not a 2011 source): weight 2lb"
+needs = "a second 2011 source for the weight (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "mithril_claws-ops"
@@ -511,9 +581,11 @@ status = "settled"
 [[facts]]
 id = "mithril_claws-wear"
 section = "items"
-claim = "Worn in wearpos righthand, wearpos2 lefthand."
-sources = ["c.mithril_claws"]
-status = "settled"
+claim = "Equipment slot: 2h."
+sources = ["wb.mithril_claws"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos righthand, wearpos2 lefthand"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "mithril_claws-req"
@@ -532,21 +604,32 @@ status = "settled"
 [[facts]]
 id = "mithril_claws-weapon"
 section = "combat"
-claim = "Weapon: styles Chop (Accurate / Slash / Attack XP); Slash (Aggressive / Slash / Strength XP); Lunge (Controlled / Stab / Shared XP); Block (Defensive / Slash / Defence XP); attack rate 4 ticks."
+claim = "Weapon: styles Chop (Accurate / Slash / Attack XP); Slash (Aggressive / Slash / Strength XP); Lunge (Controlled / Stab / Shared XP); Block (Defensive / Slash / Defence XP)."
 sources = ["c.mithril_claws"]
 status = "settled"
 
 [[facts]]
-id = "mithril_claws-anim"
+id = "mithril_claws-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate 4 ticks"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
+
+[[facts]]
+id = "mithril_claws-anim-config"
 section = "animations"
-claim = "stabattack_anim claws_punch; slashattack_anim human_axe_chop; defend_anim human_axe_block; stab_sound farmersfork_stab; slash_sound armed_skeleton; param_0 equip_sword."
-sources = ["c.mithril_claws"]
-status = "settled"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): stabattack_anim claws_punch; slashattack_anim human_axe_chop; defend_anim human_axe_block; stab_sound farmersfork_stab; slash_sound armed_skeleton; param_0 equip_sword"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
 
 [[facts]]
 id = "rune_claws-id"
 section = "identity"
-claim = "name \"Rune claws\"; examine \"A pair of rune claws.\"; members; cost 12000; weight 2lb; stockmarket yes; category weapon_claws."
+claim = "name \"Rune claws\"; members; cost 12000; stockmarket yes."
 sources = ["c.rune_claws"]
 status = "settled"
 ref = "obj:rune_claws"
@@ -561,18 +644,20 @@ status = "settled"
 [[facts]]
 id = "rune_claws-examine"
 section = "identity"
-claim = "Examine text."
-status = "conflict"
-needs = "a dated recording of the examine text"
-sources = []
-
-[[facts.alternatives]]
-claim = "\"A pair of rune claws.\" (cache desc)"
-sources = ["c.rune_claws"]
-
-[[facts.alternatives]]
-claim = "\"A set of fighting claws.\""
+claim = "Examine text \"A set of fighting claws.\"."
 sources = ["w.rune_claws"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A pair of rune claws.\"; the 2011 wiki writes \"A set of fighting claws.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
+id = "rune_claws-weight"
+section = "identity"
+claim = "Weighs 0.9 kg."
+sources = ["w.rune_claws"]
+status = "single"
+note = "647 server config (not a 2011 source): weight 2lb"
+needs = "a second 2011 source for the weight (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "rune_claws-ops"
@@ -591,9 +676,11 @@ status = "settled"
 [[facts]]
 id = "rune_claws-wear"
 section = "items"
-claim = "Worn in wearpos righthand, wearpos2 lefthand."
-sources = ["c.rune_claws"]
-status = "settled"
+claim = "Equipment slot: 2h."
+sources = ["wb.rune_claws"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos righthand, wearpos2 lefthand"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "rune_claws-req"
@@ -612,21 +699,32 @@ status = "settled"
 [[facts]]
 id = "rune_claws-weapon"
 section = "combat"
-claim = "Weapon: styles Chop (Accurate / Slash / Attack XP); Slash (Aggressive / Slash / Strength XP); Lunge (Controlled / Stab / Shared XP); Block (Defensive / Slash / Defence XP); attack rate 4 ticks; special attack ^true."
+claim = "Weapon: styles Chop (Accurate / Slash / Attack XP); Slash (Aggressive / Slash / Strength XP); Lunge (Controlled / Stab / Shared XP); Block (Defensive / Slash / Defence XP)."
 sources = ["c.rune_claws"]
 status = "settled"
 
 [[facts]]
-id = "rune_claws-anim"
+id = "rune_claws-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate 4 ticks; special attack ^true"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
+
+[[facts]]
+id = "rune_claws-anim-config"
 section = "animations"
-claim = "stabattack_anim claws_punch; slashattack_anim human_axe_chop; defend_anim human_axe_block; stab_sound farmersfork_stab; slash_sound armed_skeleton; param_0 equip_sword."
-sources = ["c.rune_claws"]
-status = "settled"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): stabattack_anim claws_punch; slashattack_anim human_axe_chop; defend_anim human_axe_block; stab_sound farmersfork_stab; slash_sound armed_skeleton; param_0 equip_sword"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
 
 [[facts]]
 id = "steel_claws-id"
 section = "identity"
-claim = "name \"Steel claws\"; examine \"A pair of steel claws.\"; members; cost 175; weight 2lb; stockmarket yes; category weapon_claws."
+claim = "name \"Steel claws\"; members; cost 175; stockmarket yes."
 sources = ["c.steel_claws"]
 status = "settled"
 ref = "obj:steel_claws"
@@ -641,18 +739,20 @@ status = "settled"
 [[facts]]
 id = "steel_claws-examine"
 section = "identity"
-claim = "Examine text."
-status = "conflict"
-needs = "a dated recording of the examine text"
-sources = []
-
-[[facts.alternatives]]
-claim = "\"A pair of steel claws.\" (cache desc)"
-sources = ["c.steel_claws"]
-
-[[facts.alternatives]]
-claim = "\"A set of fighting claws.\""
+claim = "Examine text \"A set of fighting claws.\"."
 sources = ["w.steel_claws"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A pair of steel claws.\"; the 2011 wiki writes \"A set of fighting claws.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
+id = "steel_claws-weight"
+section = "identity"
+claim = "Weighs 0.9 kg."
+sources = ["w.steel_claws"]
+status = "single"
+note = "647 server config (not a 2011 source): weight 2lb"
+needs = "a second 2011 source for the weight (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "steel_claws-ops"
@@ -671,9 +771,11 @@ status = "settled"
 [[facts]]
 id = "steel_claws-wear"
 section = "items"
-claim = "Worn in wearpos righthand, wearpos2 lefthand."
-sources = ["c.steel_claws"]
-status = "settled"
+claim = "Equipment slot: 2h."
+sources = ["wb.steel_claws"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos righthand, wearpos2 lefthand"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "steel_claws-req"
@@ -692,16 +794,27 @@ status = "settled"
 [[facts]]
 id = "steel_claws-weapon"
 section = "combat"
-claim = "Weapon: styles Chop (Accurate / Slash / Attack XP); Slash (Aggressive / Slash / Strength XP); Lunge (Controlled / Stab / Shared XP); Block (Defensive / Slash / Defence XP); attack rate 4 ticks."
+claim = "Weapon: styles Chop (Accurate / Slash / Attack XP); Slash (Aggressive / Slash / Strength XP); Lunge (Controlled / Stab / Shared XP); Block (Defensive / Slash / Defence XP)."
 sources = ["c.steel_claws"]
 status = "settled"
 
 [[facts]]
-id = "steel_claws-anim"
+id = "steel_claws-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate 4 ticks"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
+
+[[facts]]
+id = "steel_claws-anim-config"
 section = "animations"
-claim = "stabattack_anim claws_punch; slashattack_anim human_axe_chop; defend_anim human_axe_block; stab_sound farmersfork_stab; slash_sound armed_skeleton; param_0 equip_sword."
-sources = ["c.steel_claws"]
-status = "settled"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): stabattack_anim claws_punch; slashattack_anim human_axe_chop; defend_anim human_axe_block; stab_sound farmersfork_stab; slash_sound armed_skeleton; param_0 equip_sword"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
 
 [[interactions]]
 id = "adamant_claws-opheld2"
@@ -709,8 +822,8 @@ element = "obj:adamant_claws"
 action = "opheld2 Wear"
 outcome = "unknown"
 status = "unknown"
-impl = "content/647/scripts/levelrequire/scripts/tier30.rs2:15"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier30.rs2:15"
 sources = []
 
 [[interactions]]
@@ -720,8 +833,8 @@ action = "opheld2 Wear below the level check @levelrequire_attack(30,)"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You are not a high enough level to use this item.\" then \"You need to have a ... level of N.\""
-impl = "content/647/scripts/levelrequire/scripts/tier30.rs2:15"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier30.rs2:15"
 sources = []
 
 [[interactions]]
@@ -731,8 +844,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -742,8 +855,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -753,17 +866,18 @@ action = "opheld2 Wear when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
 id = "adamant_claws-examine-2"
 element = "obj:adamant_claws"
 action = "Examine (held, option 10)"
-outcome = "Shows the examine text \"A pair of adamant claws.\"."
-sources = ["c.adamant_claws"]
-status = "settled"
+outcome = "Shows the examine text \"A set of fighting claws.\"."
+sources = ["w.adamant_claws"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -779,9 +893,10 @@ impl = "content/647/scripts/player/scripts/pickup.rs2:6"
 id = "adamant_claws-gexamine"
 element = "obj:adamant_claws"
 action = "Examine (ground)"
-outcome = "Shows the examine text \"A pair of adamant claws.\"."
-sources = ["c.adamant_claws"]
-status = "settled"
+outcome = "Shows the examine text \"A set of fighting claws.\"."
+sources = ["w.adamant_claws"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -797,9 +912,10 @@ impl = "content/647/scripts/player/scripts/equip.rs2:40"
 id = "adamant_claws-worn-10"
 element = "obj:adamant_claws"
 action = "worn Examine (equipment tab, righthand)"
-outcome = "Shows the examine text \"A pair of adamant claws.\"."
-sources = ["c.adamant_claws"]
-status = "settled"
+outcome = "Shows the examine text \"A set of fighting claws.\"."
+sources = ["w.adamant_claws"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]
@@ -818,8 +934,8 @@ element = "obj:black_claws"
 action = "opheld2 Wear"
 outcome = "unknown"
 status = "unknown"
-impl = "content/647/scripts/levelrequire/scripts/tier10.rs2:12"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier10.rs2:12"
 sources = []
 
 [[interactions]]
@@ -829,8 +945,8 @@ action = "opheld2 Wear below the level check @levelrequire_attack(10,)"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You are not a high enough level to use this item.\" then \"You need to have a ... level of N.\""
-impl = "content/647/scripts/levelrequire/scripts/tier10.rs2:12"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier10.rs2:12"
 sources = []
 
 [[interactions]]
@@ -840,8 +956,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -851,8 +967,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -862,8 +978,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -871,8 +987,9 @@ id = "black_claws-examine-2"
 element = "obj:black_claws"
 action = "Examine (held, option 10)"
 outcome = "Shows the examine text \"A set of fighting claws.\"."
-sources = ["c.black_claws"]
-status = "settled"
+sources = ["w.black_claws"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -889,8 +1006,9 @@ id = "black_claws-gexamine"
 element = "obj:black_claws"
 action = "Examine (ground)"
 outcome = "Shows the examine text \"A set of fighting claws.\"."
-sources = ["c.black_claws"]
-status = "settled"
+sources = ["w.black_claws"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -907,8 +1025,9 @@ id = "black_claws-worn-10"
 element = "obj:black_claws"
 action = "worn Examine (equipment tab, righthand)"
 outcome = "Shows the examine text \"A set of fighting claws.\"."
-sources = ["c.black_claws"]
-status = "settled"
+sources = ["w.black_claws"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]
@@ -927,8 +1046,8 @@ element = "obj:bronze_claws"
 action = "opheld2 Wear"
 outcome = "unknown"
 status = "unknown"
-impl = "content/647/scripts/levelrequire/scripts/tier1.rs2:15"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier1.rs2:15"
 sources = []
 
 [[interactions]]
@@ -938,8 +1057,8 @@ action = "opheld2 Wear below the level check @levelrequire_attack(1,)"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You are not a high enough level to use this item.\" then \"You need to have a ... level of N.\""
-impl = "content/647/scripts/levelrequire/scripts/tier1.rs2:15"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier1.rs2:15"
 sources = []
 
 [[interactions]]
@@ -949,8 +1068,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -960,8 +1079,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -971,17 +1090,18 @@ action = "opheld2 Wear when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
 id = "bronze_claws-examine-2"
 element = "obj:bronze_claws"
 action = "Examine (held, option 10)"
-outcome = "Shows the examine text \"A right-hand fighting claw. Melee weapon, requires Attack .\"."
-sources = ["c.bronze_claws"]
-status = "settled"
+outcome = "Shows the examine text \"A set of fighting claws.\"."
+sources = ["w.bronze_claws"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -997,9 +1117,10 @@ impl = "content/647/scripts/player/scripts/pickup.rs2:6"
 id = "bronze_claws-gexamine"
 element = "obj:bronze_claws"
 action = "Examine (ground)"
-outcome = "Shows the examine text \"A right-hand fighting claw. Melee weapon, requires Attack .\"."
-sources = ["c.bronze_claws"]
-status = "settled"
+outcome = "Shows the examine text \"A set of fighting claws.\"."
+sources = ["w.bronze_claws"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -1015,9 +1136,10 @@ impl = "content/647/scripts/player/scripts/equip.rs2:40"
 id = "bronze_claws-worn-10"
 element = "obj:bronze_claws"
 action = "worn Examine (equipment tab, righthand)"
-outcome = "Shows the examine text \"A right-hand fighting claw. Melee weapon, requires Attack .\"."
-sources = ["c.bronze_claws"]
-status = "settled"
+outcome = "Shows the examine text \"A set of fighting claws.\"."
+sources = ["w.bronze_claws"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]
@@ -1036,8 +1158,8 @@ element = "obj:iron_claws"
 action = "opheld2 Wear"
 outcome = "unknown"
 status = "unknown"
-impl = "content/647/scripts/levelrequire/scripts/tier1.rs2:41"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier1.rs2:41"
 sources = []
 
 [[interactions]]
@@ -1047,8 +1169,8 @@ action = "opheld2 Wear below the level check @levelrequire_attack(1,)"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You are not a high enough level to use this item.\" then \"You need to have a ... level of N.\""
-impl = "content/647/scripts/levelrequire/scripts/tier1.rs2:41"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier1.rs2:41"
 sources = []
 
 [[interactions]]
@@ -1058,8 +1180,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -1069,8 +1191,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -1080,17 +1202,18 @@ action = "opheld2 Wear when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
 id = "iron_claws-examine-2"
 element = "obj:iron_claws"
 action = "Examine (held, option 10)"
-outcome = "Shows the examine text \"A right-hand fighting claw.\"."
-sources = ["c.iron_claws"]
-status = "settled"
+outcome = "Shows the examine text \"A set of fighting claws.\"."
+sources = ["w.iron_claws"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -1106,9 +1229,10 @@ impl = "content/647/scripts/player/scripts/pickup.rs2:6"
 id = "iron_claws-gexamine"
 element = "obj:iron_claws"
 action = "Examine (ground)"
-outcome = "Shows the examine text \"A right-hand fighting claw.\"."
-sources = ["c.iron_claws"]
-status = "settled"
+outcome = "Shows the examine text \"A set of fighting claws.\"."
+sources = ["w.iron_claws"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -1124,9 +1248,10 @@ impl = "content/647/scripts/player/scripts/equip.rs2:40"
 id = "iron_claws-worn-10"
 element = "obj:iron_claws"
 action = "worn Examine (equipment tab, righthand)"
-outcome = "Shows the examine text \"A right-hand fighting claw.\"."
-sources = ["c.iron_claws"]
-status = "settled"
+outcome = "Shows the examine text \"A set of fighting claws.\"."
+sources = ["w.iron_claws"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]
@@ -1145,8 +1270,8 @@ element = "obj:mithril_claws"
 action = "opheld2 Wear"
 outcome = "unknown"
 status = "unknown"
-impl = "content/647/scripts/levelrequire/scripts/tier20.rs2:15"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier20.rs2:15"
 sources = []
 
 [[interactions]]
@@ -1156,8 +1281,8 @@ action = "opheld2 Wear below the level check @levelrequire_attack(20,)"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You are not a high enough level to use this item.\" then \"You need to have a ... level of N.\""
-impl = "content/647/scripts/levelrequire/scripts/tier20.rs2:15"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier20.rs2:15"
 sources = []
 
 [[interactions]]
@@ -1167,8 +1292,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -1178,8 +1303,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -1189,17 +1314,18 @@ action = "opheld2 Wear when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
 id = "mithril_claws-examine-2"
 element = "obj:mithril_claws"
 action = "Examine (held, option 10)"
-outcome = "Shows the examine text \"A pair of mithril claws.\"."
-sources = ["c.mithril_claws"]
-status = "settled"
+outcome = "Shows the examine text \"A set of fighting claws.\"."
+sources = ["w.mithril_claws"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -1215,9 +1341,10 @@ impl = "content/647/scripts/player/scripts/pickup.rs2:6"
 id = "mithril_claws-gexamine"
 element = "obj:mithril_claws"
 action = "Examine (ground)"
-outcome = "Shows the examine text \"A pair of mithril claws.\"."
-sources = ["c.mithril_claws"]
-status = "settled"
+outcome = "Shows the examine text \"A set of fighting claws.\"."
+sources = ["w.mithril_claws"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -1233,9 +1360,10 @@ impl = "content/647/scripts/player/scripts/equip.rs2:40"
 id = "mithril_claws-worn-10"
 element = "obj:mithril_claws"
 action = "worn Examine (equipment tab, righthand)"
-outcome = "Shows the examine text \"A pair of mithril claws.\"."
-sources = ["c.mithril_claws"]
-status = "settled"
+outcome = "Shows the examine text \"A set of fighting claws.\"."
+sources = ["w.mithril_claws"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]
@@ -1254,8 +1382,8 @@ element = "obj:rune_claws"
 action = "opheld2 Wear"
 outcome = "unknown"
 status = "unknown"
-impl = "content/647/scripts/levelrequire/scripts/tier40.rs2:15"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier40.rs2:15"
 sources = []
 
 [[interactions]]
@@ -1265,8 +1393,8 @@ action = "opheld2 Wear below the level check @levelrequire_attack(40,)"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You are not a high enough level to use this item.\" then \"You need to have a ... level of N.\""
-impl = "content/647/scripts/levelrequire/scripts/tier40.rs2:15"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier40.rs2:15"
 sources = []
 
 [[interactions]]
@@ -1276,8 +1404,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -1287,8 +1415,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -1298,17 +1426,18 @@ action = "opheld2 Wear when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
 id = "rune_claws-examine-2"
 element = "obj:rune_claws"
 action = "Examine (held, option 10)"
-outcome = "Shows the examine text \"A pair of rune claws.\"."
-sources = ["c.rune_claws"]
-status = "settled"
+outcome = "Shows the examine text \"A set of fighting claws.\"."
+sources = ["w.rune_claws"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -1324,9 +1453,10 @@ impl = "content/647/scripts/player/scripts/pickup.rs2:6"
 id = "rune_claws-gexamine"
 element = "obj:rune_claws"
 action = "Examine (ground)"
-outcome = "Shows the examine text \"A pair of rune claws.\"."
-sources = ["c.rune_claws"]
-status = "settled"
+outcome = "Shows the examine text \"A set of fighting claws.\"."
+sources = ["w.rune_claws"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -1342,9 +1472,10 @@ impl = "content/647/scripts/player/scripts/equip.rs2:40"
 id = "rune_claws-worn-10"
 element = "obj:rune_claws"
 action = "worn Examine (equipment tab, righthand)"
-outcome = "Shows the examine text \"A pair of rune claws.\"."
-sources = ["c.rune_claws"]
-status = "settled"
+outcome = "Shows the examine text \"A set of fighting claws.\"."
+sources = ["w.rune_claws"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]
@@ -1363,8 +1494,8 @@ element = "obj:steel_claws"
 action = "opheld2 Wear"
 outcome = "unknown"
 status = "unknown"
-impl = "content/647/scripts/levelrequire/scripts/tier5.rs2:15"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier5.rs2:15"
 sources = []
 
 [[interactions]]
@@ -1374,8 +1505,8 @@ action = "opheld2 Wear below the level check @levelrequire_attack(5,)"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You are not a high enough level to use this item.\" then \"You need to have a ... level of N.\""
-impl = "content/647/scripts/levelrequire/scripts/tier5.rs2:15"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier5.rs2:15"
 sources = []
 
 [[interactions]]
@@ -1385,8 +1516,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -1396,8 +1527,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -1407,17 +1538,18 @@ action = "opheld2 Wear when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
 id = "steel_claws-examine-2"
 element = "obj:steel_claws"
 action = "Examine (held, option 10)"
-outcome = "Shows the examine text \"A pair of steel claws.\"."
-sources = ["c.steel_claws"]
-status = "settled"
+outcome = "Shows the examine text \"A set of fighting claws.\"."
+sources = ["w.steel_claws"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -1433,9 +1565,10 @@ impl = "content/647/scripts/player/scripts/pickup.rs2:6"
 id = "steel_claws-gexamine"
 element = "obj:steel_claws"
 action = "Examine (ground)"
-outcome = "Shows the examine text \"A pair of steel claws.\"."
-sources = ["c.steel_claws"]
-status = "settled"
+outcome = "Shows the examine text \"A set of fighting claws.\"."
+sources = ["w.steel_claws"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -1451,9 +1584,10 @@ impl = "content/647/scripts/player/scripts/equip.rs2:40"
 id = "steel_claws-worn-10"
 element = "obj:steel_claws"
 action = "worn Examine (equipment tab, righthand)"
-outcome = "Shows the examine text \"A pair of steel claws.\"."
-sources = ["c.steel_claws"]
-status = "settled"
+outcome = "Shows the examine text \"A set of fighting claws.\"."
+sources = ["w.steel_claws"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]

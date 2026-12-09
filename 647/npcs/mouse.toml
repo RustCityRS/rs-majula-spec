@@ -152,22 +152,49 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Mouse after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "witchrat-identity"
 section = "identity"
-claim = "name 'Mouse'; examine 'Deceptively mouse shaped.'; ops: none; size 1; wander 0; moverestrict nomove"
+claim = "name 'Mouse'; ops: none; size 1"
 sources = ["c-witchrat"]
 status = "settled"
 
 [[facts]]
+id = "witchrat-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0; moverestrict nomove"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "witchrat-examine"
+section = "identity"
+claim = "Examine text \"A huge mouse. It looks hungry.\"."
+sources = ["wiki-mouse"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"Deceptively mouse shaped.\"; the 2011 wiki writes \"A huge mouse. It looks hungry.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "witchrat-anims"
 section = "animations"
-claim = "bas bas_132; death_anim rat_death; death_sound rat_death"
+claim = "bas bas_132"
 sources = ["c-witchrat"]
 status = "settled"
+
+[[facts]]
+id = "witchrat-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): death_anim rat_death; death_sound rat_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "witchrat-spawns"
@@ -179,9 +206,18 @@ status = "settled"
 [[facts]]
 id = "grim_giant_mouse-identity"
 section = "identity"
-claim = "name 'Mouse'; examine 'A huge mouse. It looks hungry...'; ops: 2=Attack; size 4"
+claim = "name 'Mouse'; ops: 2=Attack; size 4"
 sources = ["c-grim_giant_mouse"]
 status = "settled"
+
+[[facts]]
+id = "grim_giant_mouse-examine"
+section = "identity"
+claim = "Examine text \"A huge mouse. It looks hungry.\"."
+sources = ["wiki-mouse"]
+status = "single"
+note = "647 server desc (not a 2011 source) is \"A huge mouse. It looks hungry...\": the same words with different case or punctuation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "grim_giant_mouse-anims"
@@ -189,7 +225,15 @@ section = "animations"
 claim = "bas bas_184"
 sources = ["c-grim_giant_mouse"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1486; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1486; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1486 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "grim_giant_mouse-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1486; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1486; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1486 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "grim_giant_mouse-spawns"
@@ -206,12 +250,29 @@ sources = ["c-grim_giant_mouse2"]
 status = "settled"
 
 [[facts]]
+id = "grim_giant_mouse2-examine"
+section = "identity"
+claim = "Examine text \"A huge mouse. It looks hungry.\"."
+sources = ["wiki-mouse"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "grim_giant_mouse2-anims"
 section = "animations"
 claim = "bas bas_184"
 sources = ["c-grim_giant_mouse2"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1486; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1486; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1486 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "grim_giant_mouse2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1486; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1486; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1486 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "grim_giant_mouse2-spawns"
@@ -223,9 +284,18 @@ status = "settled"
 [[facts]]
 id = "easter08_mousey-identity"
 section = "identity"
-claim = "name 'Mouse'; examine 'It's searching for more chocolate to eat.'; ops: none; size 1"
+claim = "name 'Mouse'; ops: none; size 1"
 sources = ["c-easter08_mousey"]
 status = "settled"
+
+[[facts]]
+id = "easter08_mousey-examine"
+section = "identity"
+claim = "Examine text \"A huge mouse. It looks hungry.\"."
+sources = ["wiki-mouse"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"It's searching for more chocolate to eat.\"; the 2011 wiki writes \"A huge mouse. It looks hungry.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "easter08_mousey-spawns"

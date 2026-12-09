@@ -649,7 +649,7 @@ EXTRA = [
     ("treasure_trails_medium_clues", "Treasure Trails: medium clue scrolls", "activity", ["Treasure Trails"], None, ["trail_clue_medium"], [], None, [], True),
     ("treasure_trails_hard_clues", "Treasure Trails: hard clue scrolls", "activity", ["Treasure Trails"], None, ["trail_clue_hard"], [], None, [], True),
     ("treasure_trails_elite_clues", "Treasure Trails: elite clue scrolls", "activity", ["Treasure Trails"], None, ["trail_clue_elite"], [], None, [], True),
-    ("gnome_agility_course", "Gnome Agility Course", "activity", ["Gnome Agility Course"], None, [], [], r"skill_agility/scripts/gnome_course", ["gnome_log_balance1", "obstical_net2", "climbing_branch_low", "balancing_rope", "climbing_tree", "climbing_tree2", "obstical_net3", "hla_pipe_right", "hla_pipe_left"], False),
+    ("gnome_agility_course", "Gnome Agility Course", "activity", ["Gnome Agility Course"], None, [], [], r"skill_agility/scripts/gnome_course", ["gnome_log_balance1", "obstical_net2", "climbing_branch_low", "balancing_rope", "climbing_tree", "climbing_tree2", "obstical_net3", "hla_pipe_right", "hla_pipe_left"], True),
     ("barbarian_agility_course", "Barbarian Outpost Agility Course", "activity", ["Barbarian Outpost Agility Course", "Barbarian Agility Course"], None, [], [], r"skill_agility/scripts/barbarian_course", ["agile_barb_ropeswing", "hla_log_balance4", "agility_obstical_net_barbarian", "balancing_ledge1", "castlecrumbly1", "agility_obstical_pipe_barbarian"], True),
     ("wilderness_agility_course", "Wilderness Agility Course", "activity", ["Wilderness Agility Course"], None, ["wilderness_stepping_stone", "wilderness_log_balance1", "wilderness_rocks"], [], r"skill_agility/scripts/wilderness_course", ["door_2309", "gate_2307", "gate_2308", "obstical_pipe2", "obstical_ropeswing2", "wilderness_stepping_stone", "wilderness_log_balance1", "wilderness_rocks"], True),
     ("ape_atoll_agility_course", "Ape Atoll Agility Course", "activity", ["Ape Atoll Agility Course"], None, ["ape_atoll_agility", "apeatoll_agility"], [], None, [], True),
@@ -690,6 +690,27 @@ def gen_extra(cfg):
     write(w, key)
 
 
+def event_members(w, page, lp, lsid, name, key):
+    """members flag of a random event: its 2011 page infobox, else its section on the Random events page, else unknown."""
+    res = None
+    m = re.search(r"\|\s*members\s*=\s*(Yes|No)\b", page[3], re.I) if page else None
+    if m:
+        res = (m.group(1).lower() == "yes", f"wiki-{key}", f"2011 wiki page infobox: members = {m.group(1).capitalize()}.")
+    else:
+        sec = re.search(r"(?ms)^===\s*" + re.escape(name) + r"\s*===\s*$(.*?)(?=^==|\Z)", lp[3], re.I)
+        if sec and re.search(r"members[- ]only|\[\[members only\]\]", sec.group(1), re.I):
+            res = (True, lsid, f"The 2011 Random events page calls it a members-only random event (section '{name}').")
+    if res:
+        mem, sid, why = res
+        w.feature["members"] = mem
+        w.fact("req-members", "requirements", f"{'Members only' if mem else 'Free-to-play'}: {why}", [sid], "single",
+               needs="a second dated source (RuneHQ or the Knowledge Base on Wayback, or a 2011 recording)")
+    else:
+        w.fact("req-members", "requirements", "Whether free players got this random event in May 2011.", [], "unknown",
+               needs="A dated 2011 source that says free or members (RuneHQ or the Knowledge Base on Wayback, a recording on a free world); "
+                     "the 2011 wiki page and the Random events list do not say. The members = false header is a default, not a fact.")
+
+
 def gen_random_events():
     # the list page: current vs discontinued sections
     lp = G.wiki_page("Random events")
@@ -712,7 +733,8 @@ def gen_random_events():
             w.fact("list-section", "identity", f"Not linked by name on the Random events page (rev {lp[1]}); the page may list it under another name.", [], "unknown",
                    needs="The page's own name for this event.")
         w.feature["wiki_title"] = titles[0]
-        wiki_facts(w, titles, key)
+        page = wiki_facts(w, titles, key)
+        event_members(w, page, lp, lsid, name, key)
         rxc = re.compile(rx)
         prefix_hits = [(k, e) for k, e in allkeys if rxc.search(e)]
         emitted = set()
@@ -794,6 +816,26 @@ HOLIDAYS = [
 ]
 
 
+def holiday_members(w, page, key):
+    """members flag of a holiday event: the |members = field of its 2011 wiki page (any infobox), else unknown."""
+    m = re.search(r"(?m)^\|\s*members\s*=\s*([^\n|]+)", page[3]) if page else None
+    v = m.group(1).strip() if m else ""
+    if re.fullmatch(r"(?i)yes|no", v):
+        mem = v.lower() == "yes"
+        w.feature["members"] = mem
+        w.fact("req-members", "requirements", f"{'Members only' if mem else 'Free-to-play'}: 2011 wiki page infobox: members = {v.capitalize()}.",
+               [f"wiki-{key}"], "single", needs="a second dated source (RuneHQ or the Knowledge Base on Wayback, or a 2011 recording)")
+    elif v:
+        w.feature["members"] = False
+        w.fact("req-members", "requirements", f"Partly free-to-play: 2011 wiki page, members field: members = {v}.",
+               [f"wiki-{key}"], "single", needs="a second dated source (RuneHQ or the Knowledge Base on Wayback, or a 2011 recording)")
+    else:
+        w.fact("req-members", "requirements", "Whether free players could take part in this holiday event.", [], "unknown",
+               needs="A dated source that says free or members for the year that was live or left items in May 2011 (Knowledge Base or RuneHQ on Wayback, "
+                     "a dev blog, a recording on a free world). The 2011 wiki page, where there is one, has no members field (some are overviews of several years). "
+                     "The members = false header is a default, not a fact.")
+
+
 def gen_holidays():
     hp = G.wiki_page("Holiday events")
     for name, titles, prefixes, dirs, kb in HOLIDAYS:
@@ -804,6 +846,7 @@ def gen_holidays():
         if mention:
             w.fact("list-entry", "identity", "Holiday events page entry: " + clip(G.strip_wiki(mention.group(0)), 400), [hsid], "single", needs="A second dated source.")
         page = wiki_facts(w, titles, key)
+        holiday_members(w, page, key)
         if page:
             ib = G.template(page[3], r"Infobox Event")
             sid = f"wiki-{key}"

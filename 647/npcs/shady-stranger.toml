@@ -168,7 +168,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Shady stranger after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -184,23 +184,67 @@ sources = []
 [[facts]]
 id = "luc2_lucien_spy-identity"
 section = "identity"
-claim = "name 'Shady stranger'; examine 'He seems to be trying to watch everyone at once.'; ops: 1=Talk-to, 2=Attack; size 1; category citizen; respawn 50 ticks"
+claim = "name 'Shady stranger'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-luc2_lucien_spy"]
 status = "settled"
+
+[[facts]]
+id = "luc2_lucien_spy-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category citizen; respawn 50 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "luc2_lucien_spy-examine"
+section = "identity"
+claim = "Examine text \"He seems to be trying to watch everyone at once.\"."
+sources = ["wiki-shady-stranger"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "luc2_lucien_spy-combat"
 section = "combat"
-claim = "level 30; hitpoints 300; stabdefence -21; slashdefence -21; crushdefence -21; magicdefence -21; rangedefence -21; damagetype ^crush_style"
+claim = "level 30; stabdefence -21; slashdefence -21; crushdefence -21; magicdefence -21; rangedefence -21"
 sources = ["c-luc2_lucien_spy"]
 status = "settled"
 
 [[facts]]
+id = "luc2_lucien_spy-lp"
+section = "combat"
+claim = "Life points: one of 300, 500 (the wiki page covers several variants)."
+sources = ["wiki-shady-stranger"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 300"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "luc2_lucien_spy-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "luc2_lucien_spy-anims"
 section = "animations"
-claim = "bas bas_908; attack_sound unarmed_punch; defend_sound synth_513; death_sound black_knight_death"
+claim = "bas bas_908"
 sources = ["c-luc2_lucien_spy"]
 status = "settled"
+
+[[facts]]
+id = "luc2_lucien_spy-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_sound unarmed_punch; defend_sound synth_513; death_sound black_knight_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "luc2_lucien_spy-spawns"
@@ -217,6 +261,15 @@ sources = ["c-luc2_lucien_spy_cell"]
 status = "settled"
 
 [[facts]]
+id = "luc2_lucien_spy_cell-examine"
+section = "identity"
+claim = "Examine text \"He seems to be trying to watch everyone at once.\"."
+sources = ["wiki-shady-stranger"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "luc2_lucien_spy_cell-spawns"
 section = "spawns"
 claim = "no spawn of luc2_lucien_spy_cell in maps/n*.jm2 (placed by script or not at all)"
@@ -229,6 +282,15 @@ section = "identity"
 claim = "name 'Shady stranger'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-luc2_spy1"]
 status = "settled"
+
+[[facts]]
+id = "luc2_spy1-examine"
+section = "identity"
+claim = "Examine text \"He seems to be trying to watch everyone at once.\"."
+sources = ["wiki-shady-stranger"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "luc2_spy1-spawns"

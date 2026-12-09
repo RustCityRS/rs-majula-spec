@@ -176,7 +176,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Kalphite Worker after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -193,16 +193,51 @@ gapkind = "wiki drop item missing from our table"
 [[facts]]
 id = "kalphite_worker-identity"
 section = "identity"
-claim = "name 'Kalphite Worker'; examine 'I don't think insect repellent will work...'; ops: 2=Attack; size 2; wander 50; max range 25; huntmode cowardly; huntrange 5"
+claim = "name 'Kalphite Worker'; ops: 2=Attack; size 2"
 sources = ["c-kalphite_worker"]
 status = "settled"
 
 [[facts]]
+id = "kalphite_worker-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 50; max range 25; huntmode cowardly; huntrange 5"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "kalphite_worker-examine"
+section = "identity"
+claim = "Examine text \"I don't think insect repellent will work...\"."
+sources = ["wiki-kalphite-worker"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "kalphite_worker-combat"
 section = "combat"
-claim = "level 28; hitpoints 400; attack 20; defence 20; strength 20; stabdefence 5; slashdefence 5; crushdefence 1; magicdefence 10; rangedefence 10"
+claim = "level 28; stabdefence 5; slashdefence 5; crushdefence 1; magicdefence 10; rangedefence 10"
 sources = ["c-kalphite_worker"]
 status = "settled"
+
+[[facts]]
+id = "kalphite_worker-lp"
+section = "combat"
+claim = "Life points 400."
+sources = ["wiki-kalphite-worker"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 400"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "kalphite_worker-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 20; defence 20; strength 20"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "kalphite_worker-void"
@@ -215,9 +250,18 @@ needs = "a May 2011 source; Void is 634"
 [[facts]]
 id = "kalphite_worker-anims"
 section = "animations"
-claim = "bas bas_195; attack_anim kalphite_update_jaws_attack; defend_anim kalphite_update_defend; death_anim kalphite_update_death; attack_sound insect_attack; defend_sound insect_hit; death_sound insect_death"
+claim = "bas bas_195"
 sources = ["c-kalphite_worker"]
 status = "settled"
+
+[[facts]]
+id = "kalphite_worker-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim kalphite_update_jaws_attack; defend_anim kalphite_update_defend; death_anim kalphite_update_death; attack_sound insect_attack; defend_sound insect_hit; death_sound insect_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "kalphite_worker-spawns"
@@ -229,24 +273,67 @@ status = "settled"
 [[facts]]
 id = "kalphite_worker_chamber-identity"
 section = "identity"
-claim = "name 'Kalphite Worker'; examine 'I don't think insect repellent will work...'; ops: 2=Attack; size 2; huntmode kalphite_worker; huntrange 5"
+claim = "name 'Kalphite Worker'; ops: 2=Attack; size 2"
 sources = ["c-kalphite_worker_chamber"]
 status = "settled"
+
+[[facts]]
+id = "kalphite_worker_chamber-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): huntmode kalphite_worker; huntrange 5"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "kalphite_worker_chamber-examine"
+section = "identity"
+claim = "Examine text \"I don't think insect repellent will work...\"."
+sources = ["wiki-kalphite-worker"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "kalphite_worker_chamber-combat"
 section = "combat"
-claim = "level 28; hitpoints 400; attack 20; defence 20; strength 20; stabdefence 5; slashdefence 5; crushdefence 1; magicdefence 10; rangedefence 10"
+claim = "level 28; stabdefence 5; slashdefence 5; crushdefence 1; magicdefence 10; rangedefence 10"
 sources = ["c-kalphite_worker_chamber"]
 status = "settled"
 
 [[facts]]
+id = "kalphite_worker_chamber-lp"
+section = "combat"
+claim = "Life points 400."
+sources = ["wiki-kalphite-worker"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 400"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "kalphite_worker_chamber-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 20; defence 20; strength 20"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "kalphite_worker_chamber-anims"
 section = "animations"
-claim = "bas bas_195; attack_anim kalphite_update_jaws_attack; defend_anim kalphite_block; death_anim kalphite_death; attack_sound kalthite_worker_attack; defend_sound kalthite_worker_hit; death_sound kalthite_worker_death"
+claim = "bas bas_195"
 sources = ["c-kalphite_worker_chamber"]
 status = "settled"
-note = "IMPL BUG: defend_anim kalphite_block is on skeleton base 575; the npc model is base 1422; death_anim kalphite_death is on skeleton base 575; the npc model is base 1422 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "kalphite_worker_chamber-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: defend_anim kalphite_block is on skeleton base 575; the npc model is base 1422; death_anim kalphite_death is on skeleton base 575; the npc model is base 1422 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): attack_anim kalphite_update_jaws_attack; defend_anim kalphite_block; death_anim kalphite_death; attack_sound kalthite_worker_attack; defend_sound kalthite_worker_hit; death_sound kalthite_worker_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "kalphite_worker_chamber-spawns"

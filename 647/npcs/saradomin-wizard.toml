@@ -147,7 +147,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Saradomin wizard after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -163,23 +163,68 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "trail_hard2-identity"
 section = "identity"
-claim = "name 'Saradomin wizard'; examine 'A follower of Saradomin.'; ops: 2=Attack; size 1; wander 3; max range 5; params npc_forcemulti=^true"
+claim = "name 'Saradomin wizard'; ops: 2=Attack; size 1"
 sources = ["c-trail_hard2"]
 status = "settled"
+
+[[facts]]
+id = "trail_hard2-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 3; max range 5; params npc_forcemulti=^true"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "trail_hard2-examine"
+section = "identity"
+claim = "Examine text \"Follower of Saradomin.\"."
+sources = ["wiki-saradomin-wizard"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A follower of Saradomin.\"; the 2011 wiki writes \"Follower of Saradomin.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "trail_hard2-combat"
 section = "combat"
-claim = "level 108; hitpoints 1200; attack 100; defence 80; strength 80; magic 80; attackbonus 40; strengthbonus 40; magicdefence 30; damagetype ^stab_style"
+claim = "level 108; attackbonus 40; strengthbonus 40; magicdefence 30"
 sources = ["c-trail_hard2"]
 status = "settled"
 
 [[facts]]
+id = "trail_hard2-lp"
+section = "combat"
+claim = "Life points 1200."
+sources = ["wiki-saradomin-wizard"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 1200"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "trail_hard2-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 100; defence 80; strength 80; magic 80; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "trail_hard2-anims"
 section = "animations"
-claim = "bas bas_4; attack_anim human_ddagger_lunge; defend_anim human_ddagger_block; attack_sound null; defend_sound null; death_sound null"
+claim = "bas bas_4"
 sources = ["c-trail_hard2"]
 status = "settled"
+
+[[facts]]
+id = "trail_hard2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_ddagger_lunge; defend_anim human_ddagger_block; attack_sound null; defend_sound null; death_sound null"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "trail_hard2-spawns"

@@ -151,7 +151,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Bruise Blamish Snail after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -168,23 +168,68 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "mmsnailround_blue-identity"
 section = "identity"
-claim = "name 'Bruise Blamish Snail'; examine 'A bruise blue coloured blamish snail, these types are said to spit acid.'; ops: 2=Attack; size 1; category snail; wander 50; max range 52; respawn 100 ticks"
+claim = "name 'Bruise Blamish Snail'; ops: 2=Attack; size 1"
 sources = ["c-mmsnailround_blue"]
 status = "settled"
+
+[[facts]]
+id = "mmsnailround_blue-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category snail; wander 50; max range 52; respawn 100 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "mmsnailround_blue-examine"
+section = "identity"
+claim = "Examine text \"A bruised blue coloured blamish snail, these types are said to spit acid.\"."
+sources = ["wiki-bruise-blamish-snail"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A bruise blue coloured blamish snail, these types are said to spit acid.\"; the 2011 wiki writes \"A bruised blue coloured blamish snail, these types are said to spit acid.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "mmsnailround_blue-combat"
 section = "combat"
-claim = "level 20; hitpoints 120; attack 0; defence 40; strength 0; ranged 15; attackbonus 10; strengthbonus 10; stabdefence 5; slashdefence 5; crushdefence 30; magicdefence 5; rangedefence 50; damagetype ^stab_style; attackrate 6"
+claim = "level 20; attackbonus 10; strengthbonus 10; stabdefence 5; slashdefence 5; crushdefence 30; magicdefence 5; rangedefence 50"
 sources = ["c-mmsnailround_blue"]
 status = "settled"
 
 [[facts]]
+id = "mmsnailround_blue-lp"
+section = "combat"
+claim = "Life points: one of 120, 150 (the wiki page covers several variants)."
+sources = ["wiki-bruise-blamish-snail"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 120"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "mmsnailround_blue-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 0; defence 40; strength 0; ranged 15; damagetype ^stab_style; attackrate 6"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "mmsnailround_blue-anims"
 section = "animations"
-claim = "bas bas_305; attack_anim snail_attack; defend_anim snail_defend; death_anim snail_death; defend_sound snail_hit; death_sound snail_death; rangeattack_sound snail_spit"
+claim = "bas bas_305"
 sources = ["c-mmsnailround_blue"]
 status = "settled"
+
+[[facts]]
+id = "mmsnailround_blue-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim snail_attack; defend_anim snail_defend; death_anim snail_death; defend_sound snail_hit; death_sound snail_death; rangeattack_sound snail_spit"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "mmsnailround_blue-spawns"
@@ -196,23 +241,68 @@ status = "settled"
 [[facts]]
 id = "mmsnailpoint_blue-identity"
 section = "identity"
-claim = "name 'Bruise Blamish Snail'; examine 'A bruise blue coloured blamish snail, these types are said to spit acid.'; ops: 2=Attack; size 1; category snail; wander 35; max range 37; respawn 100 ticks"
+claim = "name 'Bruise Blamish Snail'; ops: 2=Attack; size 1"
 sources = ["c-mmsnailpoint_blue"]
 status = "settled"
+
+[[facts]]
+id = "mmsnailpoint_blue-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category snail; wander 35; max range 37; respawn 100 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "mmsnailpoint_blue-examine"
+section = "identity"
+claim = "Examine text \"A bruised blue coloured blamish snail, these types are said to spit acid.\"."
+sources = ["wiki-bruise-blamish-snail"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A bruise blue coloured blamish snail, these types are said to spit acid.\"; the 2011 wiki writes \"A bruised blue coloured blamish snail, these types are said to spit acid.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "mmsnailpoint_blue-combat"
 section = "combat"
-claim = "level 20; hitpoints 150; attack 0; defence 27; strength 0; ranged 20; attackbonus 10; strengthbonus 10; stabdefence 5; slashdefence 5; crushdefence 30; magicdefence 5; rangedefence 50; damagetype ^stab_style; attackrate 6"
+claim = "level 20; attackbonus 10; strengthbonus 10; stabdefence 5; slashdefence 5; crushdefence 30; magicdefence 5; rangedefence 50"
 sources = ["c-mmsnailpoint_blue"]
 status = "settled"
 
 [[facts]]
+id = "mmsnailpoint_blue-lp"
+section = "combat"
+claim = "Life points: one of 120, 150 (the wiki page covers several variants)."
+sources = ["wiki-bruise-blamish-snail"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 150"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "mmsnailpoint_blue-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 0; defence 27; strength 0; ranged 20; damagetype ^stab_style; attackrate 6"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "mmsnailpoint_blue-anims"
 section = "animations"
-claim = "bas bas_305; attack_anim snail_attack; defend_anim snail_defend; death_anim snail_death; rangeattack_anim snail_attack; defend_sound snail_hit; death_sound snail_death; rangeattack_sound snail_spit"
+claim = "bas bas_305"
 sources = ["c-mmsnailpoint_blue"]
 status = "settled"
+
+[[facts]]
+id = "mmsnailpoint_blue-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim snail_attack; defend_anim snail_defend; death_anim snail_death; rangeattack_anim snail_attack; defend_sound snail_hit; death_sound snail_death; rangeattack_sound snail_spit"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "mmsnailpoint_blue-spawns"

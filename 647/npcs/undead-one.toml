@@ -199,29 +199,74 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Undead one after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "zqskeleton_unarmed-identity"
 section = "identity"
-claim = "name 'Undead one'; examine 'A minion of Rashiliyia.'; ops: 2=Attack; size 1; category undead_one; wander 3; max range 20; respawn 100 ticks; huntmode cowardly; huntrange 1"
+claim = "name 'Undead one'; ops: 2=Attack; size 1"
 sources = ["c-zqskeleton_unarmed"]
 status = "settled"
+
+[[facts]]
+id = "zqskeleton_unarmed-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category undead_one; wander 3; max range 20; respawn 100 ticks; huntmode cowardly; huntrange 1"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "zqskeleton_unarmed-examine"
+section = "identity"
+claim = "Examine text \"The animated dead; a minion of Rashiliya.\"."
+sources = ["wiki-undead-one"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A minion of Rashiliyia.\"; the 2011 wiki writes \"The animated dead; a minion of Rashiliya.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "zqskeleton_unarmed-combat"
 section = "combat"
-claim = "level 68; hitpoints 470; attack 63; defence 63; strength 63; magic 0; ranged 0; damagetype ^slash_style; undead ^true"
+claim = "level 68"
 sources = ["c-zqskeleton_unarmed"]
 status = "settled"
 
 [[facts]]
+id = "zqskeleton_unarmed-lp"
+section = "combat"
+claim = "Life points: one of 470, 600 (the wiki page covers several variants)."
+sources = ["wiki-undead-one"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 470"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "zqskeleton_unarmed-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 63; defence 63; strength 63; magic 0; ranged 0; damagetype ^slash_style; undead ^true"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "zqskeleton_unarmed-anims"
 section = "animations"
-claim = "bas bas_71; attack_anim skeleton_attack; defend_anim skeleton_update_defend; death_anim skeleton_update_death; attack_sound skeleton_attack; defend_sound skelly_hit; death_sound skeleton_death"
+claim = "bas bas_71"
 sources = ["c-zqskeleton_unarmed"]
 status = "settled"
+
+[[facts]]
+id = "zqskeleton_unarmed-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim skeleton_attack; defend_anim skeleton_update_defend; death_anim skeleton_update_death; attack_sound skeleton_attack; defend_sound skelly_hit; death_sound skeleton_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "zqskeleton_unarmed-spawns"
@@ -233,14 +278,32 @@ status = "settled"
 [[facts]]
 id = "zqskeleton_armed-identity"
 section = "identity"
-claim = "name 'Undead one'; examine 'A minion of Rashiliyia.'; ops: 2=Attack; size 1; category undead_one; wander 3; max range 20; respawn 100 ticks; huntmode cowardly; huntrange 1"
+claim = "name 'Undead one'; ops: 2=Attack; size 1"
 sources = ["c-zqskeleton_armed"]
 status = "settled"
 
 [[facts]]
+id = "zqskeleton_armed-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category undead_one; wander 3; max range 20; respawn 100 ticks; huntmode cowardly; huntrange 1"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "zqskeleton_armed-examine"
+section = "identity"
+claim = "Examine text \"The animated dead; a minion of Rashiliya.\"."
+sources = ["wiki-undead-one"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A minion of Rashiliyia.\"; the 2011 wiki writes \"The animated dead; a minion of Rashiliya.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "zqskeleton_armed-combat"
 section = "combat"
-claim = "level 61; hitpoints 470; attack 55; defence 55; strength 55; magic 0; ranged 0; attackbonus 7; strengthbonus 5; stabdefence 5; slashdefence 5; crushdefence 3; magicdefence 1; rangedefence 4; damagetype ^slash_style; undead ^true"
+claim = "level 61; attackbonus 7; strengthbonus 5; stabdefence 5; slashdefence 5; crushdefence 3; magicdefence 1; rangedefence 4"
 sources = ["c-zqskeleton_armed"]
 status = "settled"
 
@@ -267,11 +330,38 @@ claim = "2011 wiki Undead one lists levels 68, 73"
 sources = ["wiki-undead-one"]
 
 [[facts]]
+id = "zqskeleton_armed-lp"
+section = "combat"
+claim = "Life points: one of 470, 600 (the wiki page covers several variants)."
+sources = ["wiki-undead-one"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 470"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "zqskeleton_armed-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 55; defence 55; strength 55; magic 0; ranged 0; damagetype ^slash_style; undead ^true"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "zqskeleton_armed-anims"
 section = "animations"
-claim = "bas bas_71; attack_anim skeleton_attack; defend_anim skeleton_update_defend; death_anim skeleton_update_death; attack_sound armed_skeleton; defend_sound skelly_hit; death_sound skeleton_death"
+claim = "bas bas_71"
 sources = ["c-zqskeleton_armed"]
 status = "settled"
+
+[[facts]]
+id = "zqskeleton_armed-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim skeleton_attack; defend_anim skeleton_update_defend; death_anim skeleton_update_death; attack_sound armed_skeleton; defend_sound skelly_hit; death_sound skeleton_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "zqskeleton_armed-spawns"
@@ -283,23 +373,68 @@ status = "settled"
 [[facts]]
 id = "zqzombie_unarmed-identity"
 section = "identity"
-claim = "name 'Undead one'; examine 'A minion of Rashiliyia.'; ops: 2=Attack; size 1; category undead_one; respawn 100 ticks; huntmode cowardly; huntrange 1"
+claim = "name 'Undead one'; ops: 2=Attack; size 1"
 sources = ["c-zqzombie_unarmed"]
 status = "settled"
+
+[[facts]]
+id = "zqzombie_unarmed-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category undead_one; respawn 100 ticks; huntmode cowardly; huntrange 1"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "zqzombie_unarmed-examine"
+section = "identity"
+claim = "Examine text \"The animated dead; a minion of Rashiliya.\"."
+sources = ["wiki-undead-one"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A minion of Rashiliyia.\"; the 2011 wiki writes \"The animated dead; a minion of Rashiliya.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "zqzombie_unarmed-combat"
 section = "combat"
-claim = "level 68; hitpoints 470; attack 63; defence 63; strength 63; magic 0; ranged 0; damagetype ^slash_style; undead ^true"
+claim = "level 68"
 sources = ["c-zqzombie_unarmed"]
 status = "settled"
 
 [[facts]]
+id = "zqzombie_unarmed-lp"
+section = "combat"
+claim = "Life points: one of 470, 600 (the wiki page covers several variants)."
+sources = ["wiki-undead-one"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 470"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "zqzombie_unarmed-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 63; defence 63; strength 63; magic 0; ranged 0; damagetype ^slash_style; undead ^true"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "zqzombie_unarmed-anims"
 section = "animations"
-claim = "bas bas_67; attack_anim zombie_attack; defend_anim zombie_block; death_anim zombie_update_death_normal; attack_sound zombie_attack; defend_sound zombie_hit; death_sound zombie_death"
+claim = "bas bas_67"
 sources = ["c-zqzombie_unarmed"]
 status = "settled"
+
+[[facts]]
+id = "zqzombie_unarmed-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim zombie_attack; defend_anim zombie_block; death_anim zombie_update_death_normal; attack_sound zombie_attack; defend_sound zombie_hit; death_sound zombie_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "zqzombie_unarmed-spawns"
@@ -311,45 +446,68 @@ status = "settled"
 [[facts]]
 id = "zqzombie_armed-identity"
 section = "identity"
-claim = "name 'Undead one'; examine 'The animated dead; one of Rashiliyia's minions.'; ops: 2=Attack; size 1; category undead_one; wander 3; max range 20; respawn 100 ticks; huntmode cowardly; huntrange 1"
+claim = "name 'Undead one'; ops: 2=Attack; size 1"
 sources = ["c-zqzombie_armed"]
 status = "settled"
+
+[[facts]]
+id = "zqzombie_armed-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category undead_one; wander 3; max range 20; respawn 100 ticks; huntmode cowardly; huntrange 1"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "zqzombie_armed-examine"
+section = "identity"
+claim = "Examine text \"The animated dead; a minion of Rashiliya.\"."
+sources = ["wiki-undead-one"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"The animated dead; one of Rashiliyia's minions.\"; the 2011 wiki writes \"The animated dead; a minion of Rashiliya.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "zqzombie_armed-combat"
 section = "combat"
-claim = "level 73; hitpoints 590; attack 65; defence 65; strength 65; magic 0; ranged 0; attackbonus 4; strengthbonus 5; damagetype ^slash_style; undead ^true"
+claim = "level 73; attackbonus 4; strengthbonus 5"
 sources = ["c-zqzombie_armed"]
 status = "settled"
 
 [[facts]]
-id = "zqzombie_armed-lp-conflict"
+id = "zqzombie_armed-lp"
 section = "combat"
-claim = "life points of zqzombie_armed"
-status = "conflict"
+claim = "Life points: one of 470, 600 (the wiki page covers several variants)."
+sources = ["wiki-undead-one"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 590; the 2011 wiki Undead one lists LP 470, 600."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "zqzombie_armed-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 65; defence 65; strength 65; magic 0; ranged 0; damagetype ^slash_style; undead ^true"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 590"
-sources = ["c-zqzombie_armed"]
-[[facts.alternatives]]
-claim = "2011 wiki Undead one lists LP 470, 600"
-sources = ["wiki-undead-one"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 590"
-sources = ["c-zqzombie_armed"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Undead one lists LP 470, 600"
-sources = ["wiki-undead-one"]
 
 [[facts]]
 id = "zqzombie_armed-anims"
 section = "animations"
-claim = "bas bas_38; attack_anim zombie_attack; defend_anim zombie_block; death_anim zombie_update_death_normal; attack_sound dwarf_attack; defend_sound zombie_hit; death_sound zombie_death"
+claim = "bas bas_38"
 sources = ["c-zqzombie_armed"]
 status = "settled"
+
+[[facts]]
+id = "zqzombie_armed-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim zombie_attack; defend_anim zombie_block; death_anim zombie_update_death_normal; attack_sound dwarf_attack; defend_sound zombie_hit; death_sound zombie_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "zqzombie_armed-spawns"
@@ -361,23 +519,68 @@ status = "settled"
 [[facts]]
 id = "zqskeleton_unarmed2-identity"
 section = "identity"
-claim = "name 'Undead one'; ops: 2=Attack; size 1; category undead_one; wander 3; max range 20; respawn 100 ticks; huntmode cowardly; huntrange 1"
+claim = "name 'Undead one'; ops: 2=Attack; size 1"
 sources = ["c-zqskeleton_unarmed2"]
 status = "settled"
+
+[[facts]]
+id = "zqskeleton_unarmed2-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category undead_one; wander 3; max range 20; respawn 100 ticks; huntmode cowardly; huntrange 1"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "zqskeleton_unarmed2-examine"
+section = "identity"
+claim = "Examine text \"The animated dead; a minion of Rashiliya.\"."
+sources = ["wiki-undead-one"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "zqskeleton_unarmed2-combat"
 section = "combat"
-claim = "level 68; hitpoints 470; attack 63; defence 63; strength 63; magic 0; ranged 0; damagetype ^slash_style; undead ^true"
+claim = "level 68"
 sources = ["c-zqskeleton_unarmed2"]
 status = "settled"
 
 [[facts]]
+id = "zqskeleton_unarmed2-lp"
+section = "combat"
+claim = "Life points: one of 470, 600 (the wiki page covers several variants)."
+sources = ["wiki-undead-one"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 470"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "zqskeleton_unarmed2-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 63; defence 63; strength 63; magic 0; ranged 0; damagetype ^slash_style; undead ^true"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "zqskeleton_unarmed2-anims"
 section = "animations"
-claim = "bas bas_70; attack_anim skeleton_attack; defend_anim skeleton_update_defend; death_anim skeleton_update_death; attack_sound skeleton_attack; defend_sound skelly_hit; death_sound skeleton_death"
+claim = "bas bas_70"
 sources = ["c-zqskeleton_unarmed2"]
 status = "settled"
+
+[[facts]]
+id = "zqskeleton_unarmed2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim skeleton_attack; defend_anim skeleton_update_defend; death_anim skeleton_update_death; attack_sound skeleton_attack; defend_sound skelly_hit; death_sound skeleton_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "zqskeleton_unarmed2-spawns"
@@ -389,14 +592,32 @@ status = "settled"
 [[facts]]
 id = "zqskeleton_armed2-identity"
 section = "identity"
-claim = "name 'Undead one'; ops: 2=Attack; size 1; category undead_one; wander 3; max range 20; respawn 100 ticks; huntmode cowardly; huntrange 1"
+claim = "name 'Undead one'; ops: 2=Attack; size 1"
 sources = ["c-zqskeleton_armed2"]
 status = "settled"
 
 [[facts]]
+id = "zqskeleton_armed2-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category undead_one; wander 3; max range 20; respawn 100 ticks; huntmode cowardly; huntrange 1"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "zqskeleton_armed2-examine"
+section = "identity"
+claim = "Examine text \"The animated dead; a minion of Rashiliya.\"."
+sources = ["wiki-undead-one"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "zqskeleton_armed2-combat"
 section = "combat"
-claim = "level 61; hitpoints 470; attack 55; defence 55; strength 55; magic 0; ranged 0; attackbonus 7; strengthbonus 5; stabdefence 5; slashdefence 5; crushdefence 3; magicdefence 1; rangedefence 4; damagetype ^slash_style; undead ^true"
+claim = "level 61; attackbonus 7; strengthbonus 5; stabdefence 5; slashdefence 5; crushdefence 3; magicdefence 1; rangedefence 4"
 sources = ["c-zqskeleton_armed2"]
 status = "settled"
 
@@ -423,11 +644,38 @@ claim = "2011 wiki Undead one lists levels 68, 73"
 sources = ["wiki-undead-one"]
 
 [[facts]]
+id = "zqskeleton_armed2-lp"
+section = "combat"
+claim = "Life points: one of 470, 600 (the wiki page covers several variants)."
+sources = ["wiki-undead-one"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 470"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "zqskeleton_armed2-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 55; defence 55; strength 55; magic 0; ranged 0; damagetype ^slash_style; undead ^true"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "zqskeleton_armed2-anims"
 section = "animations"
-claim = "bas bas_70; attack_anim skeleton_attack; defend_anim skeleton_update_defend; death_anim skeleton_update_death; attack_sound armed_skeleton; defend_sound skelly_hit; death_sound skeleton_death"
+claim = "bas bas_70"
 sources = ["c-zqskeleton_armed2"]
 status = "settled"
+
+[[facts]]
+id = "zqskeleton_armed2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim skeleton_attack; defend_anim skeleton_update_defend; death_anim skeleton_update_death; attack_sound armed_skeleton; defend_sound skelly_hit; death_sound skeleton_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "zqskeleton_armed2-spawns"
@@ -439,23 +687,68 @@ status = "settled"
 [[facts]]
 id = "zqzombie_unarmed2-identity"
 section = "identity"
-claim = "name 'Undead one'; ops: 2=Attack; size 1; category undead_one; respawn 100 ticks; huntmode cowardly; huntrange 1"
+claim = "name 'Undead one'; ops: 2=Attack; size 1"
 sources = ["c-zqzombie_unarmed2"]
 status = "settled"
+
+[[facts]]
+id = "zqzombie_unarmed2-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category undead_one; respawn 100 ticks; huntmode cowardly; huntrange 1"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "zqzombie_unarmed2-examine"
+section = "identity"
+claim = "Examine text \"The animated dead; a minion of Rashiliya.\"."
+sources = ["wiki-undead-one"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "zqzombie_unarmed2-combat"
 section = "combat"
-claim = "level 68; hitpoints 470; attack 63; defence 63; strength 63; magic 0; ranged 0; damagetype ^slash_style; undead ^true"
+claim = "level 68"
 sources = ["c-zqzombie_unarmed2"]
 status = "settled"
 
 [[facts]]
+id = "zqzombie_unarmed2-lp"
+section = "combat"
+claim = "Life points: one of 470, 600 (the wiki page covers several variants)."
+sources = ["wiki-undead-one"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 470"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "zqzombie_unarmed2-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 63; defence 63; strength 63; magic 0; ranged 0; damagetype ^slash_style; undead ^true"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "zqzombie_unarmed2-anims"
 section = "animations"
-claim = "bas bas_67; attack_anim zombie_attack; defend_anim zombie_block; death_anim zombie_update_death_normal; attack_sound zombie_attack; defend_sound zombie_hit; death_sound zombie_death"
+claim = "bas bas_67"
 sources = ["c-zqzombie_unarmed2"]
 status = "settled"
+
+[[facts]]
+id = "zqzombie_unarmed2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim zombie_attack; defend_anim zombie_block; death_anim zombie_update_death_normal; attack_sound zombie_attack; defend_sound zombie_hit; death_sound zombie_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "zqzombie_unarmed2-spawns"
@@ -467,23 +760,68 @@ status = "settled"
 [[facts]]
 id = "zqzombie_unarmed3-identity"
 section = "identity"
-claim = "name 'Undead one'; ops: 2=Attack; size 1; category undead_one; respawn 100 ticks; huntmode cowardly; huntrange 1"
+claim = "name 'Undead one'; ops: 2=Attack; size 1"
 sources = ["c-zqzombie_unarmed3"]
 status = "settled"
+
+[[facts]]
+id = "zqzombie_unarmed3-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category undead_one; respawn 100 ticks; huntmode cowardly; huntrange 1"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "zqzombie_unarmed3-examine"
+section = "identity"
+claim = "Examine text \"The animated dead; a minion of Rashiliya.\"."
+sources = ["wiki-undead-one"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "zqzombie_unarmed3-combat"
 section = "combat"
-claim = "level 68; hitpoints 470; attack 63; defence 63; strength 63; magic 0; ranged 0; damagetype ^slash_style; undead ^true"
+claim = "level 68"
 sources = ["c-zqzombie_unarmed3"]
 status = "settled"
 
 [[facts]]
+id = "zqzombie_unarmed3-lp"
+section = "combat"
+claim = "Life points: one of 470, 600 (the wiki page covers several variants)."
+sources = ["wiki-undead-one"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 470"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "zqzombie_unarmed3-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 63; defence 63; strength 63; magic 0; ranged 0; damagetype ^slash_style; undead ^true"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "zqzombie_unarmed3-anims"
 section = "animations"
-claim = "bas bas_67; attack_anim zombie_attack; defend_anim zombie_block; death_anim zombie_update_death_normal; attack_sound zombie_attack; defend_sound zombie_hit; death_sound zombie_death"
+claim = "bas bas_67"
 sources = ["c-zqzombie_unarmed3"]
 status = "settled"
+
+[[facts]]
+id = "zqzombie_unarmed3-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim zombie_attack; defend_anim zombie_block; death_anim zombie_update_death_normal; attack_sound zombie_attack; defend_sound zombie_hit; death_sound zombie_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "zqzombie_unarmed3-spawns"
@@ -495,45 +833,68 @@ status = "settled"
 [[facts]]
 id = "zqzombie_armed2-identity"
 section = "identity"
-claim = "name 'Undead one'; ops: 2=Attack; size 1; category undead_one; wander 3; max range 20; respawn 100 ticks; huntmode cowardly; huntrange 1"
+claim = "name 'Undead one'; ops: 2=Attack; size 1"
 sources = ["c-zqzombie_armed2"]
 status = "settled"
+
+[[facts]]
+id = "zqzombie_armed2-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category undead_one; wander 3; max range 20; respawn 100 ticks; huntmode cowardly; huntrange 1"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "zqzombie_armed2-examine"
+section = "identity"
+claim = "Examine text \"The animated dead; a minion of Rashiliya.\"."
+sources = ["wiki-undead-one"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "zqzombie_armed2-combat"
 section = "combat"
-claim = "level 73; hitpoints 590; attack 65; defence 65; strength 65; magic 0; ranged 0; attackbonus 4; strengthbonus 5; damagetype ^slash_style; undead ^true"
+claim = "level 73; attackbonus 4; strengthbonus 5"
 sources = ["c-zqzombie_armed2"]
 status = "settled"
 
 [[facts]]
-id = "zqzombie_armed2-lp-conflict"
+id = "zqzombie_armed2-lp"
 section = "combat"
-claim = "life points of zqzombie_armed2"
-status = "conflict"
+claim = "Life points: one of 470, 600 (the wiki page covers several variants)."
+sources = ["wiki-undead-one"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 590; the 2011 wiki Undead one lists LP 470, 600."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "zqzombie_armed2-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 65; defence 65; strength 65; magic 0; ranged 0; damagetype ^slash_style; undead ^true"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 590"
-sources = ["c-zqzombie_armed2"]
-[[facts.alternatives]]
-claim = "2011 wiki Undead one lists LP 470, 600"
-sources = ["wiki-undead-one"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 590"
-sources = ["c-zqzombie_armed2"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Undead one lists LP 470, 600"
-sources = ["wiki-undead-one"]
 
 [[facts]]
 id = "zqzombie_armed2-anims"
 section = "animations"
-claim = "bas bas_38; attack_anim zombie_attack; defend_anim zombie_block; death_anim zombie_update_death_normal; attack_sound dwarf_attack; defend_sound zombie_hit; death_sound zombie_death"
+claim = "bas bas_38"
 sources = ["c-zqzombie_armed2"]
 status = "settled"
+
+[[facts]]
+id = "zqzombie_armed2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim zombie_attack; defend_anim zombie_block; death_anim zombie_update_death_normal; attack_sound dwarf_attack; defend_sound zombie_hit; death_sound zombie_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "zqzombie_armed2-spawns"
@@ -545,45 +906,68 @@ status = "settled"
 [[facts]]
 id = "zqzombie_armed3-identity"
 section = "identity"
-claim = "name 'Undead one'; ops: 2=Attack; size 1; category undead_one; wander 3; max range 20; respawn 100 ticks; huntmode cowardly; huntrange 1"
+claim = "name 'Undead one'; ops: 2=Attack; size 1"
 sources = ["c-zqzombie_armed3"]
 status = "settled"
+
+[[facts]]
+id = "zqzombie_armed3-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category undead_one; wander 3; max range 20; respawn 100 ticks; huntmode cowardly; huntrange 1"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "zqzombie_armed3-examine"
+section = "identity"
+claim = "Examine text \"The animated dead; a minion of Rashiliya.\"."
+sources = ["wiki-undead-one"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "zqzombie_armed3-combat"
 section = "combat"
-claim = "level 73; hitpoints 590; attack 65; defence 65; strength 65; magic 0; ranged 0; attackbonus 4; strengthbonus 5; damagetype ^slash_style; undead ^true"
+claim = "level 73; attackbonus 4; strengthbonus 5"
 sources = ["c-zqzombie_armed3"]
 status = "settled"
 
 [[facts]]
-id = "zqzombie_armed3-lp-conflict"
+id = "zqzombie_armed3-lp"
 section = "combat"
-claim = "life points of zqzombie_armed3"
-status = "conflict"
+claim = "Life points: one of 470, 600 (the wiki page covers several variants)."
+sources = ["wiki-undead-one"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 590; the 2011 wiki Undead one lists LP 470, 600."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "zqzombie_armed3-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 65; defence 65; strength 65; magic 0; ranged 0; damagetype ^slash_style; undead ^true"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 590"
-sources = ["c-zqzombie_armed3"]
-[[facts.alternatives]]
-claim = "2011 wiki Undead one lists LP 470, 600"
-sources = ["wiki-undead-one"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 590"
-sources = ["c-zqzombie_armed3"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Undead one lists LP 470, 600"
-sources = ["wiki-undead-one"]
 
 [[facts]]
 id = "zqzombie_armed3-anims"
 section = "animations"
-claim = "bas bas_38; attack_anim zombie_attack; defend_anim zombie_block; death_anim zombie_update_death_normal; attack_sound dwarf_attack; defend_sound zombie_hit; death_sound zombie_death"
+claim = "bas bas_38"
 sources = ["c-zqzombie_armed3"]
 status = "settled"
+
+[[facts]]
+id = "zqzombie_armed3-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim zombie_attack; defend_anim zombie_block; death_anim zombie_update_death_normal; attack_sound dwarf_attack; defend_sound zombie_hit; death_sound zombie_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "zqzombie_armed3-spawns"

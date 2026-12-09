@@ -137,22 +137,57 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Tramp after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "tramp-identity"
 section = "identity"
-claim = "name 'Tramp'; examine 'A man down on his luck.'; ops: 1=Talk-to; size 1; wander 20; max range 22; respawn 50 ticks"
+claim = "name 'Tramp'; ops: 1=Talk-to; size 1"
 sources = ["c-tramp"]
 status = "settled"
 
 [[facts]]
+id = "tramp-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 20; max range 22; respawn 50 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "tramp-examine"
+section = "identity"
+claim = "Examine text \"A man down on his luck.\"."
+sources = ["wiki-tramp"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "tramp-combat"
 section = "combat"
-claim = "level 0; hitpoints 70; stabdefence -21; slashdefence -21; crushdefence -21; magicdefence -21; rangedefence -21; damagetype ^crush_style"
+claim = "level 0; stabdefence -21; slashdefence -21; crushdefence -21; magicdefence -21; rangedefence -21"
 sources = ["c-tramp"]
 status = "settled"
+
+[[facts]]
+id = "tramp-lp"
+section = "combat"
+claim = "Life points 70."
+sources = ["wiki-tramp"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 70"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "tramp-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "tramp-spawns"
@@ -164,9 +199,17 @@ status = "settled"
 [[facts]]
 id = "pillory_tramp_thrower_varrock-identity"
 section = "identity"
-claim = "name 'Tramp'; examine 'A man down on his luck.'; ops: none; size 1"
+claim = "name 'Tramp'; ops: none; size 1"
 sources = ["c-pillory_tramp_thrower_varrock"]
 status = "settled"
+
+[[facts]]
+id = "pillory_tramp_thrower_varrock-examine"
+section = "identity"
+claim = "Examine text \"A man down on his luck.\"."
+sources = ["wiki-tramp"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "pillory_tramp_thrower_varrock-spawns"
@@ -183,6 +226,15 @@ sources = ["c-pillory_tramp_thrower_seers"]
 status = "settled"
 
 [[facts]]
+id = "pillory_tramp_thrower_seers-examine"
+section = "identity"
+claim = "Examine text \"A man down on his luck.\"."
+sources = ["wiki-tramp"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "pillory_tramp_thrower_seers-spawns"
 section = "spawns"
 claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 2683,3484"
@@ -195,6 +247,15 @@ section = "identity"
 claim = "name 'Tramp'; ops: none; size 1"
 sources = ["c-pillory_tramp_thrower_yanille"]
 status = "settled"
+
+[[facts]]
+id = "pillory_tramp_thrower_yanille-examine"
+section = "identity"
+claim = "Examine text \"A man down on his luck.\"."
+sources = ["wiki-tramp"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "pillory_tramp_thrower_yanille-spawns"

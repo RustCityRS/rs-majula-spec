@@ -114,15 +114,33 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Kruk after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "mm_kruk-identity"
 section = "identity"
-claim = "name 'Kruk'; examine 'A large ninja monkey wielding two scimitars.'; ops: 1=Talk-to; size 1; wander 5"
+claim = "name 'Kruk'; ops: 1=Talk-to; size 1"
 sources = ["c-mm_kruk"]
 status = "settled"
+
+[[facts]]
+id = "mm_kruk-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 5"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "mm_kruk-examine"
+section = "identity"
+claim = "Examine text \"A large ninja monkey who wields two fierce scimitars.\"."
+sources = ["wiki-kruk"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A large ninja monkey wielding two scimitars.\"; the 2011 wiki writes \"A large ninja monkey who wields two fierce scimitars.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "mm_kruk-spawns"

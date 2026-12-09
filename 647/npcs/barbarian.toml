@@ -236,7 +236,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Barbarian after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -253,45 +253,68 @@ gapkind = "wiki drop item missing from our table"
 [[facts]]
 id = "fai_barbarian_1-identity"
 section = "identity"
-claim = "name 'Barbarian'; examine 'Alberich, a fierce barbarian warrior.'; ops: 1=Talk-to, 2=Attack; size 1; category barbarian; wander 10; max range 12; respawn 50 ticks"
+claim = "name 'Barbarian'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-fai_barbarian_1"]
 status = "settled"
+
+[[facts]]
+id = "fai_barbarian_1-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category barbarian; wander 10; max range 12; respawn 50 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "fai_barbarian_1-examine"
+section = "identity"
+claim = "Examine text \"Not very civilised looking.\"."
+sources = ["wiki-barbarian"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"Alberich, a fierce barbarian warrior.\"; the 2011 wiki writes \"Not very civilised looking.\". The 2011 wiki writes \"Not very civilised looking. (Note: Every Barbarian in Gunnarsgrunn has their own examine text.)\"; the bracketed end is the wiki's own annotation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "fai_barbarian_1-combat"
 section = "combat"
-claim = "level 17; hitpoints 240; attack 15; defence 10; strength 14; attackbonus 9; strengthbonus 7; stabdefence 12; slashdefence 15; crushdefence 13; magicdefence 3; rangedefence 6; damagetype ^crush_style; attackrate 6"
+claim = "level 17; attackbonus 9; strengthbonus 7; stabdefence 12; slashdefence 15; crushdefence 13; magicdefence 3; rangedefence 6"
 sources = ["c-fai_barbarian_1"]
 status = "settled"
 
 [[facts]]
-id = "fai_barbarian_1-lp-conflict"
+id = "fai_barbarian_1-lp"
 section = "combat"
-claim = "life points of fai_barbarian_1"
-status = "conflict"
+claim = "Life points: one of 190, 250 (the wiki page covers several variants)."
+sources = ["wiki-barbarian"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 240; the 2011 wiki Barbarian lists LP 190, 250."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "fai_barbarian_1-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 15; defence 10; strength 14; damagetype ^crush_style; attackrate 6"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 240"
-sources = ["c-fai_barbarian_1"]
-[[facts.alternatives]]
-claim = "2011 wiki Barbarian lists LP 190, 250"
-sources = ["wiki-barbarian"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 240"
-sources = ["c-fai_barbarian_1"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Barbarian lists LP 190, 250"
-sources = ["wiki-barbarian"]
 
 [[facts]]
 id = "fai_barbarian_1-anims"
 section = "animations"
-claim = "bas bas_102; attack_anim seq_2067; defend_anim barbarian_unarmedblock; death_anim human_death; attack_sound baxe_slash; defend_sound barbarian_hit; death_sound barbarian_death"
+claim = "bas bas_102"
 sources = ["c-fai_barbarian_1"]
 status = "settled"
+
+[[facts]]
+id = "fai_barbarian_1-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim seq_2067; defend_anim barbarian_unarmedblock; death_anim human_death; attack_sound baxe_slash; defend_sound barbarian_hit; death_sound barbarian_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "fai_barbarian_1-spawns"
@@ -303,45 +326,68 @@ status = "settled"
 [[facts]]
 id = "fai_barbarian_2-identity"
 section = "identity"
-claim = "name 'Barbarian'; examine 'Fafner, a tough barbarian warrior.'; ops: 1=Talk-to, 2=Attack; size 1; category barbarian; wander 10; max range 12; respawn 50 ticks"
+claim = "name 'Barbarian'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-fai_barbarian_2"]
 status = "settled"
+
+[[facts]]
+id = "fai_barbarian_2-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category barbarian; wander 10; max range 12; respawn 50 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "fai_barbarian_2-examine"
+section = "identity"
+claim = "Examine text \"Not very civilised looking.\"."
+sources = ["wiki-barbarian"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"Fafner, a tough barbarian warrior.\"; the 2011 wiki writes \"Not very civilised looking.\". The 2011 wiki writes \"Not very civilised looking. (Note: Every Barbarian in Gunnarsgrunn has their own examine text.)\"; the bracketed end is the wiki's own annotation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "fai_barbarian_2-combat"
 section = "combat"
-claim = "level 10; hitpoints 180; attack 8; defence 3; strength 7; attackbonus 9; strengthbonus -1; stabdefence 12; slashdefence 15; crushdefence 13; magicdefence 3; rangedefence 6; damagetype ^crush_style; attackrate 6"
+claim = "level 10; attackbonus 9; strengthbonus -1; stabdefence 12; slashdefence 15; crushdefence 13; magicdefence 3; rangedefence 6"
 sources = ["c-fai_barbarian_2"]
 status = "settled"
 
 [[facts]]
-id = "fai_barbarian_2-lp-conflict"
+id = "fai_barbarian_2-lp"
 section = "combat"
-claim = "life points of fai_barbarian_2"
-status = "conflict"
+claim = "Life points: one of 190, 250 (the wiki page covers several variants)."
+sources = ["wiki-barbarian"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 180; the 2011 wiki Barbarian lists LP 190, 250."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "fai_barbarian_2-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 8; defence 3; strength 7; damagetype ^crush_style; attackrate 6"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 180"
-sources = ["c-fai_barbarian_2"]
-[[facts.alternatives]]
-claim = "2011 wiki Barbarian lists LP 190, 250"
-sources = ["wiki-barbarian"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 180"
-sources = ["c-fai_barbarian_2"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Barbarian lists LP 190, 250"
-sources = ["wiki-barbarian"]
 
 [[facts]]
 id = "fai_barbarian_2-anims"
 section = "animations"
-claim = "bas bas_103; attack_anim human_sword_slash; defend_anim human_sword_block; death_anim human_death; attack_sound warhammer_crush; defend_sound barbarian_hit; death_sound barbarian_death"
+claim = "bas bas_103"
 sources = ["c-fai_barbarian_2"]
 status = "settled"
+
+[[facts]]
+id = "fai_barbarian_2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_sword_slash; defend_anim human_sword_block; death_anim human_death; attack_sound warhammer_crush; defend_sound barbarian_hit; death_sound barbarian_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "fai_barbarian_2-spawns"
@@ -353,45 +399,68 @@ status = "settled"
 [[facts]]
 id = "fai_barbarian_3-identity"
 section = "identity"
-claim = "name 'Barbarian'; examine 'Fasolt, a strong barbarian warrior.'; ops: 1=Talk-to, 2=Attack; size 1; category barbarian; wander 10; max range 12; respawn 50 ticks"
+claim = "name 'Barbarian'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-fai_barbarian_3"]
 status = "settled"
+
+[[facts]]
+id = "fai_barbarian_3-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category barbarian; wander 10; max range 12; respawn 50 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "fai_barbarian_3-examine"
+section = "identity"
+claim = "Examine text \"Not very civilised looking.\"."
+sources = ["wiki-barbarian"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"Fasolt, a strong barbarian warrior.\"; the 2011 wiki writes \"Not very civilised looking.\". The 2011 wiki writes \"Not very civilised looking. (Note: Every Barbarian in Gunnarsgrunn has their own examine text.)\"; the bracketed end is the wiki's own annotation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "fai_barbarian_3-combat"
 section = "combat"
-claim = "level 17; hitpoints 240; attack 15; defence 10; strength 14; attackbonus 9; strengthbonus 7; stabdefence 12; slashdefence 15; crushdefence 13; magicdefence 3; rangedefence 6; damagetype ^crush_style; attackrate 6"
+claim = "level 17; attackbonus 9; strengthbonus 7; stabdefence 12; slashdefence 15; crushdefence 13; magicdefence 3; rangedefence 6"
 sources = ["c-fai_barbarian_3"]
 status = "settled"
 
 [[facts]]
-id = "fai_barbarian_3-lp-conflict"
+id = "fai_barbarian_3-lp"
 section = "combat"
-claim = "life points of fai_barbarian_3"
-status = "conflict"
+claim = "Life points: one of 190, 250 (the wiki page covers several variants)."
+sources = ["wiki-barbarian"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 240; the 2011 wiki Barbarian lists LP 190, 250."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "fai_barbarian_3-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 15; defence 10; strength 14; damagetype ^crush_style; attackrate 6"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 240"
-sources = ["c-fai_barbarian_3"]
-[[facts.alternatives]]
-claim = "2011 wiki Barbarian lists LP 190, 250"
-sources = ["wiki-barbarian"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 240"
-sources = ["c-fai_barbarian_3"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Barbarian lists LP 190, 250"
-sources = ["wiki-barbarian"]
 
 [[facts]]
 id = "fai_barbarian_3-anims"
 section = "animations"
-claim = "bas bas_102; attack_anim seq_2067; defend_anim barbarian_unarmedblock; death_anim human_death; attack_sound baxe_slash; defend_sound barbarian_hit; death_sound barbarian_death"
+claim = "bas bas_102"
 sources = ["c-fai_barbarian_3"]
 status = "settled"
+
+[[facts]]
+id = "fai_barbarian_3-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim seq_2067; defend_anim barbarian_unarmedblock; death_anim human_death; attack_sound baxe_slash; defend_sound barbarian_hit; death_sound barbarian_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "fai_barbarian_3-spawns"
@@ -403,45 +472,68 @@ status = "settled"
 [[facts]]
 id = "fai_barbarian_4-identity"
 section = "identity"
-claim = "name 'Barbarian'; examine 'Siegmund, a guard in the Barbarian Village.'; ops: 1=Talk-to, 2=Attack; size 1; category barbarian; wander 10; max range 12; respawn 50 ticks"
+claim = "name 'Barbarian'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-fai_barbarian_4"]
 status = "settled"
+
+[[facts]]
+id = "fai_barbarian_4-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category barbarian; wander 10; max range 12; respawn 50 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "fai_barbarian_4-examine"
+section = "identity"
+claim = "Examine text \"Not very civilised looking.\"."
+sources = ["wiki-barbarian"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"Siegmund, a guard in the Barbarian Village.\"; the 2011 wiki writes \"Not very civilised looking.\". The 2011 wiki writes \"Not very civilised looking. (Note: Every Barbarian in Gunnarsgrunn has their own examine text.)\"; the bracketed end is the wiki's own annotation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "fai_barbarian_4-combat"
 section = "combat"
-claim = "level 17; hitpoints 240; attack 15; defence 10; strength 14; attackbonus 9; strengthbonus 7; stabdefence 12; slashdefence 15; crushdefence 13; magicdefence 3; rangedefence 6; damagetype ^crush_style; attackrate 6"
+claim = "level 17; attackbonus 9; strengthbonus 7; stabdefence 12; slashdefence 15; crushdefence 13; magicdefence 3; rangedefence 6"
 sources = ["c-fai_barbarian_4"]
 status = "settled"
 
 [[facts]]
-id = "fai_barbarian_4-lp-conflict"
+id = "fai_barbarian_4-lp"
 section = "combat"
-claim = "life points of fai_barbarian_4"
-status = "conflict"
+claim = "Life points: one of 190, 250 (the wiki page covers several variants)."
+sources = ["wiki-barbarian"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 240; the 2011 wiki Barbarian lists LP 190, 250."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "fai_barbarian_4-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 15; defence 10; strength 14; damagetype ^crush_style; attackrate 6"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 240"
-sources = ["c-fai_barbarian_4"]
-[[facts.alternatives]]
-claim = "2011 wiki Barbarian lists LP 190, 250"
-sources = ["wiki-barbarian"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 240"
-sources = ["c-fai_barbarian_4"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Barbarian lists LP 190, 250"
-sources = ["wiki-barbarian"]
 
 [[facts]]
 id = "fai_barbarian_4-anims"
 section = "animations"
-claim = "bas bas_103; attack_anim human_blunt_pound; defend_anim human_blunt_block; death_anim human_death; attack_sound warhammer_crush; defend_sound barbarian_hit; death_sound barbarian_death"
+claim = "bas bas_103"
 sources = ["c-fai_barbarian_4"]
 status = "settled"
+
+[[facts]]
+id = "fai_barbarian_4-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_blunt_pound; defend_anim human_blunt_block; death_anim human_death; attack_sound warhammer_crush; defend_sound barbarian_hit; death_sound barbarian_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "fai_barbarian_4-spawns"
@@ -453,45 +545,68 @@ status = "settled"
 [[facts]]
 id = "fai_barbarian_5-identity"
 section = "identity"
-claim = "name 'Barbarian'; examine 'Siegfried, a young guard in the Barbarian Village.'; ops: 1=Talk-to, 2=Attack; size 1; category barbarian; wander 10; max range 12; respawn 50 ticks"
+claim = "name 'Barbarian'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-fai_barbarian_5"]
 status = "settled"
+
+[[facts]]
+id = "fai_barbarian_5-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category barbarian; wander 10; max range 12; respawn 50 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "fai_barbarian_5-examine"
+section = "identity"
+claim = "Examine text \"Not very civilised looking.\"."
+sources = ["wiki-barbarian"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"Siegfried, a young guard in the Barbarian Village.\"; the 2011 wiki writes \"Not very civilised looking.\". The 2011 wiki writes \"Not very civilised looking. (Note: Every Barbarian in Gunnarsgrunn has their own examine text.)\"; the bracketed end is the wiki's own annotation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "fai_barbarian_5-combat"
 section = "combat"
-claim = "level 10; hitpoints 180; attack 8; defence 3; strength 7; attackbonus 9; strengthbonus -1; stabdefence 12; slashdefence 15; crushdefence 13; magicdefence 3; rangedefence 6; damagetype ^crush_style; attackrate 6"
+claim = "level 10; attackbonus 9; strengthbonus -1; stabdefence 12; slashdefence 15; crushdefence 13; magicdefence 3; rangedefence 6"
 sources = ["c-fai_barbarian_5"]
 status = "settled"
 
 [[facts]]
-id = "fai_barbarian_5-lp-conflict"
+id = "fai_barbarian_5-lp"
 section = "combat"
-claim = "life points of fai_barbarian_5"
-status = "conflict"
+claim = "Life points: one of 190, 250 (the wiki page covers several variants)."
+sources = ["wiki-barbarian"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 180; the 2011 wiki Barbarian lists LP 190, 250."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "fai_barbarian_5-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 8; defence 3; strength 7; damagetype ^crush_style; attackrate 6"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 180"
-sources = ["c-fai_barbarian_5"]
-[[facts.alternatives]]
-claim = "2011 wiki Barbarian lists LP 190, 250"
-sources = ["wiki-barbarian"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 180"
-sources = ["c-fai_barbarian_5"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Barbarian lists LP 190, 250"
-sources = ["wiki-barbarian"]
 
 [[facts]]
 id = "fai_barbarian_5-anims"
 section = "animations"
-claim = "bas bas_102; attack_anim seq_2067; defend_anim barbarian_unarmedblock; death_anim human_death; attack_sound baxe_slash; defend_sound barbarian_hit; death_sound barbarian_death"
+claim = "bas bas_102"
 sources = ["c-fai_barbarian_5"]
 status = "settled"
+
+[[facts]]
+id = "fai_barbarian_5-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim seq_2067; defend_anim barbarian_unarmedblock; death_anim human_death; attack_sound baxe_slash; defend_sound barbarian_hit; death_sound barbarian_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "fai_barbarian_5-spawns"
@@ -503,45 +618,68 @@ status = "settled"
 [[facts]]
 id = "fai_barbarian_6-identity"
 section = "identity"
-claim = "name 'Barbarian'; examine 'Lydspor, a well-travelled barbarian warrior.'; ops: 1=Talk-to, 2=Attack; size 1; category barbarian; wander 10; max range 12; respawn 50 ticks"
+claim = "name 'Barbarian'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-fai_barbarian_6"]
 status = "settled"
+
+[[facts]]
+id = "fai_barbarian_6-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category barbarian; wander 10; max range 12; respawn 50 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "fai_barbarian_6-examine"
+section = "identity"
+claim = "Examine text \"Not very civilised looking.\"."
+sources = ["wiki-barbarian"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"Lydspor, a well-travelled barbarian warrior.\"; the 2011 wiki writes \"Not very civilised looking.\". The 2011 wiki writes \"Not very civilised looking. (Note: Every Barbarian in Gunnarsgrunn has their own examine text.)\"; the bracketed end is the wiki's own annotation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "fai_barbarian_6-combat"
 section = "combat"
-claim = "level 10; hitpoints 180; attack 8; defence 3; strength 7; attackbonus 9; strengthbonus -1; stabdefence 12; slashdefence 15; crushdefence 13; magicdefence 3; rangedefence 6; damagetype ^crush_style; attackrate 6"
+claim = "level 10; attackbonus 9; strengthbonus -1; stabdefence 12; slashdefence 15; crushdefence 13; magicdefence 3; rangedefence 6"
 sources = ["c-fai_barbarian_6"]
 status = "settled"
 
 [[facts]]
-id = "fai_barbarian_6-lp-conflict"
+id = "fai_barbarian_6-lp"
 section = "combat"
-claim = "life points of fai_barbarian_6"
-status = "conflict"
+claim = "Life points: one of 190, 250 (the wiki page covers several variants)."
+sources = ["wiki-barbarian"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 180; the 2011 wiki Barbarian lists LP 190, 250."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "fai_barbarian_6-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 8; defence 3; strength 7; damagetype ^crush_style; attackrate 6"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 180"
-sources = ["c-fai_barbarian_6"]
-[[facts.alternatives]]
-claim = "2011 wiki Barbarian lists LP 190, 250"
-sources = ["wiki-barbarian"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 180"
-sources = ["c-fai_barbarian_6"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Barbarian lists LP 190, 250"
-sources = ["wiki-barbarian"]
 
 [[facts]]
 id = "fai_barbarian_6-anims"
 section = "animations"
-claim = "bas bas_103; attack_anim human_sword_slash; defend_anim human_sword_block; death_anim human_death; attack_sound warhammer_crush; defend_sound barbarian_hit; death_sound barbarian_death"
+claim = "bas bas_103"
 sources = ["c-fai_barbarian_6"]
 status = "settled"
+
+[[facts]]
+id = "fai_barbarian_6-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_sword_slash; defend_anim human_sword_block; death_anim human_death; attack_sound warhammer_crush; defend_sound barbarian_hit; death_sound barbarian_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "fai_barbarian_6-spawns"
@@ -553,45 +691,68 @@ status = "settled"
 [[facts]]
 id = "fai_barbarian_7-identity"
 section = "identity"
-claim = "name 'Barbarian'; examine 'Hagen, a guard in the Barbarian Village.'; ops: 1=Talk-to, 2=Attack; size 1; category barbarian; wander 10; max range 12; respawn 50 ticks"
+claim = "name 'Barbarian'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-fai_barbarian_7"]
 status = "settled"
+
+[[facts]]
+id = "fai_barbarian_7-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category barbarian; wander 10; max range 12; respawn 50 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "fai_barbarian_7-examine"
+section = "identity"
+claim = "Examine text \"Not very civilised looking.\"."
+sources = ["wiki-barbarian"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"Hagen, a guard in the Barbarian Village.\"; the 2011 wiki writes \"Not very civilised looking.\". The 2011 wiki writes \"Not very civilised looking. (Note: Every Barbarian in Gunnarsgrunn has their own examine text.)\"; the bracketed end is the wiki's own annotation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "fai_barbarian_7-combat"
 section = "combat"
-claim = "level 10; hitpoints 180; attack 8; defence 3; strength 7; attackbonus 9; strengthbonus -1; stabdefence 12; slashdefence 15; crushdefence 13; magicdefence 3; rangedefence 6; damagetype ^crush_style; attackrate 6"
+claim = "level 10; attackbonus 9; strengthbonus -1; stabdefence 12; slashdefence 15; crushdefence 13; magicdefence 3; rangedefence 6"
 sources = ["c-fai_barbarian_7"]
 status = "settled"
 
 [[facts]]
-id = "fai_barbarian_7-lp-conflict"
+id = "fai_barbarian_7-lp"
 section = "combat"
-claim = "life points of fai_barbarian_7"
-status = "conflict"
+claim = "Life points: one of 190, 250 (the wiki page covers several variants)."
+sources = ["wiki-barbarian"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 180; the 2011 wiki Barbarian lists LP 190, 250."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "fai_barbarian_7-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 8; defence 3; strength 7; damagetype ^crush_style; attackrate 6"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 180"
-sources = ["c-fai_barbarian_7"]
-[[facts.alternatives]]
-claim = "2011 wiki Barbarian lists LP 190, 250"
-sources = ["wiki-barbarian"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 180"
-sources = ["c-fai_barbarian_7"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Barbarian lists LP 190, 250"
-sources = ["wiki-barbarian"]
 
 [[facts]]
 id = "fai_barbarian_7-anims"
 section = "animations"
-claim = "bas bas_102; attack_anim seq_2067; defend_anim barbarian_unarmedblock; death_anim human_death; attack_sound baxe_slash; defend_sound barbarian_hit; death_sound barbarian_death"
+claim = "bas bas_102"
 sources = ["c-fai_barbarian_7"]
 status = "settled"
+
+[[facts]]
+id = "fai_barbarian_7-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim seq_2067; defend_anim barbarian_unarmedblock; death_anim human_death; attack_sound baxe_slash; defend_sound barbarian_hit; death_sound barbarian_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "fai_barbarian_7-spawns"
@@ -603,45 +764,68 @@ status = "settled"
 [[facts]]
 id = "fai_barbarian_8-identity"
 section = "identity"
-claim = "name 'Barbarian'; examine 'Minarch, a barbarian who likes his beer.'; ops: 1=Talk-to, 2=Attack; size 1; category barbarian; wander 10; max range 12; respawn 50 ticks"
+claim = "name 'Barbarian'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-fai_barbarian_8"]
 status = "settled"
+
+[[facts]]
+id = "fai_barbarian_8-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category barbarian; wander 10; max range 12; respawn 50 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "fai_barbarian_8-examine"
+section = "identity"
+claim = "Examine text \"Not very civilised looking.\"."
+sources = ["wiki-barbarian"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"Minarch, a barbarian who likes his beer.\"; the 2011 wiki writes \"Not very civilised looking.\". The 2011 wiki writes \"Not very civilised looking. (Note: Every Barbarian in Gunnarsgrunn has their own examine text.)\"; the bracketed end is the wiki's own annotation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "fai_barbarian_8-combat"
 section = "combat"
-claim = "level 17; hitpoints 240; attack 15; defence 10; strength 14; attackbonus 9; strengthbonus 7; stabdefence 12; slashdefence 15; crushdefence 13; magicdefence 3; rangedefence 6; damagetype ^crush_style; attackrate 6"
+claim = "level 17; attackbonus 9; strengthbonus 7; stabdefence 12; slashdefence 15; crushdefence 13; magicdefence 3; rangedefence 6"
 sources = ["c-fai_barbarian_8"]
 status = "settled"
 
 [[facts]]
-id = "fai_barbarian_8-lp-conflict"
+id = "fai_barbarian_8-lp"
 section = "combat"
-claim = "life points of fai_barbarian_8"
-status = "conflict"
+claim = "Life points: one of 190, 250 (the wiki page covers several variants)."
+sources = ["wiki-barbarian"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 240; the 2011 wiki Barbarian lists LP 190, 250."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "fai_barbarian_8-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 15; defence 10; strength 14; damagetype ^crush_style; attackrate 6"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 240"
-sources = ["c-fai_barbarian_8"]
-[[facts.alternatives]]
-claim = "2011 wiki Barbarian lists LP 190, 250"
-sources = ["wiki-barbarian"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 240"
-sources = ["c-fai_barbarian_8"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Barbarian lists LP 190, 250"
-sources = ["wiki-barbarian"]
 
 [[facts]]
 id = "fai_barbarian_8-anims"
 section = "animations"
-claim = "bas bas_103; attack_anim human_blunt_pound; defend_anim human_blunt_block; death_anim human_death; attack_sound warhammer_crush; defend_sound barbarian_hit; death_sound barbarian_death"
+claim = "bas bas_103"
 sources = ["c-fai_barbarian_8"]
 status = "settled"
+
+[[facts]]
+id = "fai_barbarian_8-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_blunt_pound; defend_anim human_blunt_block; death_anim human_death; attack_sound warhammer_crush; defend_sound barbarian_hit; death_sound barbarian_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "fai_barbarian_8-spawns"
@@ -653,45 +837,68 @@ status = "settled"
 [[facts]]
 id = "fai_barbarian_10-identity"
 section = "identity"
-claim = "name 'Barbarian'; examine 'Wotan, a sturdy barbarian warrior.'; ops: 1=Talk-to, 2=Attack; size 1; category barbarian; wander 10; max range 12; respawn 50 ticks"
+claim = "name 'Barbarian'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-fai_barbarian_10"]
 status = "settled"
+
+[[facts]]
+id = "fai_barbarian_10-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category barbarian; wander 10; max range 12; respawn 50 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "fai_barbarian_10-examine"
+section = "identity"
+claim = "Examine text \"Not very civilised looking.\"."
+sources = ["wiki-barbarian"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"Wotan, a sturdy barbarian warrior.\"; the 2011 wiki writes \"Not very civilised looking.\". The 2011 wiki writes \"Not very civilised looking. (Note: Every Barbarian in Gunnarsgrunn has their own examine text.)\"; the bracketed end is the wiki's own annotation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "fai_barbarian_10-combat"
 section = "combat"
-claim = "level 10; hitpoints 180; attack 8; defence 3; strength 7; attackbonus 9; strengthbonus -1; stabdefence 12; slashdefence 15; crushdefence 13; magicdefence 3; rangedefence 6; damagetype ^crush_style; attackrate 6"
+claim = "level 10; attackbonus 9; strengthbonus -1; stabdefence 12; slashdefence 15; crushdefence 13; magicdefence 3; rangedefence 6"
 sources = ["c-fai_barbarian_10"]
 status = "settled"
 
 [[facts]]
-id = "fai_barbarian_10-lp-conflict"
+id = "fai_barbarian_10-lp"
 section = "combat"
-claim = "life points of fai_barbarian_10"
-status = "conflict"
+claim = "Life points: one of 190, 250 (the wiki page covers several variants)."
+sources = ["wiki-barbarian"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 180; the 2011 wiki Barbarian lists LP 190, 250."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "fai_barbarian_10-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 8; defence 3; strength 7; damagetype ^crush_style; attackrate 6"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 180"
-sources = ["c-fai_barbarian_10"]
-[[facts.alternatives]]
-claim = "2011 wiki Barbarian lists LP 190, 250"
-sources = ["wiki-barbarian"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 180"
-sources = ["c-fai_barbarian_10"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Barbarian lists LP 190, 250"
-sources = ["wiki-barbarian"]
 
 [[facts]]
 id = "fai_barbarian_10-anims"
 section = "animations"
-claim = "bas bas_103; attack_anim human_blunt_pound; defend_anim human_blunt_block; death_anim human_death; attack_sound warhammer_crush; defend_sound barbarian_hit; death_sound barbarian_death"
+claim = "bas bas_103"
 sources = ["c-fai_barbarian_10"]
 status = "settled"
+
+[[facts]]
+id = "fai_barbarian_10-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_blunt_pound; defend_anim human_blunt_block; death_anim human_death; attack_sound warhammer_crush; defend_sound barbarian_hit; death_sound barbarian_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "fai_barbarian_10-spawns"
@@ -703,45 +910,68 @@ status = "settled"
 [[facts]]
 id = "fai_barbarian_11-identity"
 section = "identity"
-claim = "name 'Barbarian'; examine 'Acelin, a guard in the Barbarian Village.'; ops: 1=Talk-to, 2=Attack; size 1; category barbarian; wander 10; max range 12; respawn 50 ticks"
+claim = "name 'Barbarian'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-fai_barbarian_11"]
 status = "settled"
+
+[[facts]]
+id = "fai_barbarian_11-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category barbarian; wander 10; max range 12; respawn 50 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "fai_barbarian_11-examine"
+section = "identity"
+claim = "Examine text \"Not very civilised looking.\"."
+sources = ["wiki-barbarian"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"Acelin, a guard in the Barbarian Village.\"; the 2011 wiki writes \"Not very civilised looking.\". The 2011 wiki writes \"Not very civilised looking. (Note: Every Barbarian in Gunnarsgrunn has their own examine text.)\"; the bracketed end is the wiki's own annotation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "fai_barbarian_11-combat"
 section = "combat"
-claim = "level 10; hitpoints 180; attack 8; defence 3; strength 7; attackbonus 9; strengthbonus -1; stabdefence 12; slashdefence 15; crushdefence 13; magicdefence 3; rangedefence 6; damagetype ^crush_style; attackrate 6"
+claim = "level 10; attackbonus 9; strengthbonus -1; stabdefence 12; slashdefence 15; crushdefence 13; magicdefence 3; rangedefence 6"
 sources = ["c-fai_barbarian_11"]
 status = "settled"
 
 [[facts]]
-id = "fai_barbarian_11-lp-conflict"
+id = "fai_barbarian_11-lp"
 section = "combat"
-claim = "life points of fai_barbarian_11"
-status = "conflict"
+claim = "Life points: one of 190, 250 (the wiki page covers several variants)."
+sources = ["wiki-barbarian"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 180; the 2011 wiki Barbarian lists LP 190, 250."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "fai_barbarian_11-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 8; defence 3; strength 7; damagetype ^crush_style; attackrate 6"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 180"
-sources = ["c-fai_barbarian_11"]
-[[facts.alternatives]]
-claim = "2011 wiki Barbarian lists LP 190, 250"
-sources = ["wiki-barbarian"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 180"
-sources = ["c-fai_barbarian_11"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Barbarian lists LP 190, 250"
-sources = ["wiki-barbarian"]
 
 [[facts]]
 id = "fai_barbarian_11-anims"
 section = "animations"
-claim = "bas bas_103; attack_anim human_sword_slash; defend_anim human_sword_block; death_anim human_death; attack_sound warhammer_crush; defend_sound barbarian_hit; death_sound barbarian_death"
+claim = "bas bas_103"
 sources = ["c-fai_barbarian_11"]
 status = "settled"
+
+[[facts]]
+id = "fai_barbarian_11-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_sword_slash; defend_anim human_sword_block; death_anim human_death; attack_sound warhammer_crush; defend_sound barbarian_hit; death_sound barbarian_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "fai_barbarian_11-spawns"
@@ -753,45 +983,68 @@ status = "settled"
 [[facts]]
 id = "fai_barbarian_12-identity"
 section = "identity"
-claim = "name 'Barbarian'; examine 'Adelino, a barbarian warrior with a big axe.'; ops: 1=Talk-to, 2=Attack; size 1; category barbarian; wander 10; max range 12; respawn 50 ticks"
+claim = "name 'Barbarian'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-fai_barbarian_12"]
 status = "settled"
+
+[[facts]]
+id = "fai_barbarian_12-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category barbarian; wander 10; max range 12; respawn 50 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "fai_barbarian_12-examine"
+section = "identity"
+claim = "Examine text \"Not very civilised looking.\"."
+sources = ["wiki-barbarian"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"Adelino, a barbarian warrior with a big axe.\"; the 2011 wiki writes \"Not very civilised looking.\". The 2011 wiki writes \"Not very civilised looking. (Note: Every Barbarian in Gunnarsgrunn has their own examine text.)\"; the bracketed end is the wiki's own annotation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "fai_barbarian_12-combat"
 section = "combat"
-claim = "level 10; hitpoints 180; attack 8; defence 3; strength 7; attackbonus 9; strengthbonus -1; stabdefence 12; slashdefence 15; crushdefence 13; magicdefence 3; rangedefence 6; damagetype ^crush_style; attackrate 6"
+claim = "level 10; attackbonus 9; strengthbonus -1; stabdefence 12; slashdefence 15; crushdefence 13; magicdefence 3; rangedefence 6"
 sources = ["c-fai_barbarian_12"]
 status = "settled"
 
 [[facts]]
-id = "fai_barbarian_12-lp-conflict"
+id = "fai_barbarian_12-lp"
 section = "combat"
-claim = "life points of fai_barbarian_12"
-status = "conflict"
+claim = "Life points: one of 190, 250 (the wiki page covers several variants)."
+sources = ["wiki-barbarian"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 180; the 2011 wiki Barbarian lists LP 190, 250."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "fai_barbarian_12-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 8; defence 3; strength 7; damagetype ^crush_style; attackrate 6"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 180"
-sources = ["c-fai_barbarian_12"]
-[[facts.alternatives]]
-claim = "2011 wiki Barbarian lists LP 190, 250"
-sources = ["wiki-barbarian"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 180"
-sources = ["c-fai_barbarian_12"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Barbarian lists LP 190, 250"
-sources = ["wiki-barbarian"]
 
 [[facts]]
 id = "fai_barbarian_12-anims"
 section = "animations"
-claim = "bas bas_102; attack_anim seq_2067; defend_anim barbarian_unarmedblock; death_anim human_death; attack_sound baxe_slash; defend_sound barbarian_hit; death_sound barbarian_death"
+claim = "bas bas_102"
 sources = ["c-fai_barbarian_12"]
 status = "settled"
+
+[[facts]]
+id = "fai_barbarian_12-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim seq_2067; defend_anim barbarian_unarmedblock; death_anim human_death; attack_sound baxe_slash; defend_sound barbarian_hit; death_sound barbarian_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "fai_barbarian_12-spawns"
@@ -803,45 +1056,68 @@ status = "settled"
 [[facts]]
 id = "fai_barbarian_13-identity"
 section = "identity"
-claim = "name 'Barbarian'; examine 'Adolpho, a barbarian warrior with a warhammer.'; ops: 1=Talk-to, 2=Attack; size 1; category barbarian; wander 10; max range 12; respawn 50 ticks"
+claim = "name 'Barbarian'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-fai_barbarian_13"]
 status = "settled"
+
+[[facts]]
+id = "fai_barbarian_13-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category barbarian; wander 10; max range 12; respawn 50 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "fai_barbarian_13-examine"
+section = "identity"
+claim = "Examine text \"Not very civilised looking.\"."
+sources = ["wiki-barbarian"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"Adolpho, a barbarian warrior with a warhammer.\"; the 2011 wiki writes \"Not very civilised looking.\". The 2011 wiki writes \"Not very civilised looking. (Note: Every Barbarian in Gunnarsgrunn has their own examine text.)\"; the bracketed end is the wiki's own annotation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "fai_barbarian_13-combat"
 section = "combat"
-claim = "level 10; hitpoints 180; attack 8; defence 3; strength 7; attackbonus 9; strengthbonus -1; stabdefence 12; slashdefence 15; crushdefence 13; magicdefence 3; rangedefence 6; damagetype ^crush_style; attackrate 6"
+claim = "level 10; attackbonus 9; strengthbonus -1; stabdefence 12; slashdefence 15; crushdefence 13; magicdefence 3; rangedefence 6"
 sources = ["c-fai_barbarian_13"]
 status = "settled"
 
 [[facts]]
-id = "fai_barbarian_13-lp-conflict"
+id = "fai_barbarian_13-lp"
 section = "combat"
-claim = "life points of fai_barbarian_13"
-status = "conflict"
+claim = "Life points: one of 190, 250 (the wiki page covers several variants)."
+sources = ["wiki-barbarian"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 180; the 2011 wiki Barbarian lists LP 190, 250."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "fai_barbarian_13-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 8; defence 3; strength 7; damagetype ^crush_style; attackrate 6"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 180"
-sources = ["c-fai_barbarian_13"]
-[[facts.alternatives]]
-claim = "2011 wiki Barbarian lists LP 190, 250"
-sources = ["wiki-barbarian"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 180"
-sources = ["c-fai_barbarian_13"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Barbarian lists LP 190, 250"
-sources = ["wiki-barbarian"]
 
 [[facts]]
 id = "fai_barbarian_13-anims"
 section = "animations"
-claim = "bas bas_103; attack_anim human_blunt_pound; defend_anim human_blunt_block; death_anim human_death; attack_sound warhammer_crush; defend_sound barbarian_hit; death_sound barbarian_death"
+claim = "bas bas_103"
 sources = ["c-fai_barbarian_13"]
 status = "settled"
+
+[[facts]]
+id = "fai_barbarian_13-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_blunt_pound; defend_anim human_blunt_block; death_anim human_death; attack_sound warhammer_crush; defend_sound barbarian_hit; death_sound barbarian_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "fai_barbarian_13-spawns"
@@ -853,45 +1129,68 @@ status = "settled"
 [[facts]]
 id = "fai_barbarian_14-identity"
 section = "identity"
-claim = "name 'Barbarian'; examine 'Aitan, a barbarian archer.'; ops: 1=Talk-to, 2=Attack; size 1; category barbarian; wander 10; max range 12; respawn 50 ticks; params rangeattack=9, proj_travel=bronze_arrow_travel"
+claim = "name 'Barbarian'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-fai_barbarian_14"]
 status = "settled"
+
+[[facts]]
+id = "fai_barbarian_14-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category barbarian; wander 10; max range 12; respawn 50 ticks; params rangeattack=9, proj_travel=bronze_arrow_travel"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "fai_barbarian_14-examine"
+section = "identity"
+claim = "Examine text \"Not very civilised looking.\"."
+sources = ["wiki-barbarian"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"Aitan, a barbarian archer.\"; the 2011 wiki writes \"Not very civilised looking.\". The 2011 wiki writes \"Not very civilised looking. (Note: Every Barbarian in Gunnarsgrunn has their own examine text.)\"; the bracketed end is the wiki's own annotation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "fai_barbarian_14-combat"
 section = "combat"
-claim = "level 15; hitpoints 240; attack 15; defence 10; strength 3; ranged 15; stabdefence 12; slashdefence 15; crushdefence 13; magicdefence 3; rangedefence 6; rangebonus 7; damagetype ^ranged_style; attackrate 4"
+claim = "level 15; stabdefence 12; slashdefence 15; crushdefence 13; magicdefence 3; rangedefence 6; rangebonus 7"
 sources = ["c-fai_barbarian_14"]
 status = "settled"
 
 [[facts]]
-id = "fai_barbarian_14-lp-conflict"
+id = "fai_barbarian_14-lp"
 section = "combat"
-claim = "life points of fai_barbarian_14"
-status = "conflict"
+claim = "Life points: one of 190, 250 (the wiki page covers several variants)."
+sources = ["wiki-barbarian"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 240; the 2011 wiki Barbarian lists LP 190, 250."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "fai_barbarian_14-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 15; defence 10; strength 3; ranged 15; damagetype ^ranged_style; attackrate 4"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 240"
-sources = ["c-fai_barbarian_14"]
-[[facts.alternatives]]
-claim = "2011 wiki Barbarian lists LP 190, 250"
-sources = ["wiki-barbarian"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 240"
-sources = ["c-fai_barbarian_14"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Barbarian lists LP 190, 250"
-sources = ["wiki-barbarian"]
 
 [[facts]]
 id = "fai_barbarian_14-anims"
 section = "animations"
-claim = "bas bas_4; attack_anim human_bow; defend_anim human_unarmedblock; death_anim human_death; defend_sound barbarian_hit; death_sound barbarian_death"
+claim = "bas bas_4"
 sources = ["c-fai_barbarian_14"]
 status = "settled"
+
+[[facts]]
+id = "fai_barbarian_14-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_bow; defend_anim human_unarmedblock; death_anim human_death; defend_sound barbarian_hit; death_sound barbarian_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "fai_barbarian_14-spawns"
@@ -903,45 +1202,68 @@ status = "settled"
 [[facts]]
 id = "fai_barbarian_female_1-identity"
 section = "identity"
-claim = "name 'Barbarian'; examine 'Brunnhilde, a fierce barbarian warrior.'; ops: 1=Talk-to, 2=Attack; size 1; category barbarian; wander 10; max range 12; respawn 50 ticks"
+claim = "name 'Barbarian'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-fai_barbarian_female_1"]
 status = "settled"
+
+[[facts]]
+id = "fai_barbarian_female_1-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category barbarian; wander 10; max range 12; respawn 50 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "fai_barbarian_female_1-examine"
+section = "identity"
+claim = "Examine text \"Not very civilised looking.\"."
+sources = ["wiki-barbarian"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"Brunnhilde, a fierce barbarian warrior.\"; the 2011 wiki writes \"Not very civilised looking.\". The 2011 wiki writes \"Not very civilised looking. (Note: Every Barbarian in Gunnarsgrunn has their own examine text.)\"; the bracketed end is the wiki's own annotation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "fai_barbarian_female_1-combat"
 section = "combat"
-claim = "level 17; hitpoints 240; attack 15; defence 10; strength 14; attackbonus 9; strengthbonus 7; stabdefence 1; slashdefence 1; damagetype ^crush_style; attackrate 6"
+claim = "level 17; attackbonus 9; strengthbonus 7; stabdefence 1; slashdefence 1"
 sources = ["c-fai_barbarian_female_1"]
 status = "settled"
 
 [[facts]]
-id = "fai_barbarian_female_1-lp-conflict"
+id = "fai_barbarian_female_1-lp"
 section = "combat"
-claim = "life points of fai_barbarian_female_1"
-status = "conflict"
+claim = "Life points: one of 190, 250 (the wiki page covers several variants)."
+sources = ["wiki-barbarian"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 240; the 2011 wiki Barbarian lists LP 190, 250."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "fai_barbarian_female_1-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 15; defence 10; strength 14; damagetype ^crush_style; attackrate 6"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 240"
-sources = ["c-fai_barbarian_female_1"]
-[[facts.alternatives]]
-claim = "2011 wiki Barbarian lists LP 190, 250"
-sources = ["wiki-barbarian"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 240"
-sources = ["c-fai_barbarian_female_1"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Barbarian lists LP 190, 250"
-sources = ["wiki-barbarian"]
 
 [[facts]]
 id = "fai_barbarian_female_1-anims"
 section = "animations"
-claim = "bas bas_29; attack_anim human_spear_spike; defend_anim human_spear_block; death_anim human_death; attack_sound staff_stab; defend_sound barbarian_female_hit; death_sound female_death"
+claim = "bas bas_29"
 sources = ["c-fai_barbarian_female_1"]
 status = "settled"
+
+[[facts]]
+id = "fai_barbarian_female_1-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_spear_spike; defend_anim human_spear_block; death_anim human_death; attack_sound staff_stab; defend_sound barbarian_female_hit; death_sound female_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "fai_barbarian_female_1-spawns"
@@ -953,45 +1275,68 @@ status = "settled"
 [[facts]]
 id = "fai_barbarian_female_2-identity"
 section = "identity"
-claim = "name 'Barbarian'; examine 'Gutrune, a mighty barbarian warrior.'; ops: 1=Talk-to, 2=Attack; size 1; category barbarian; wander 10; max range 12; respawn 50 ticks"
+claim = "name 'Barbarian'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-fai_barbarian_female_2"]
 status = "settled"
+
+[[facts]]
+id = "fai_barbarian_female_2-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category barbarian; wander 10; max range 12; respawn 50 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "fai_barbarian_female_2-examine"
+section = "identity"
+claim = "Examine text \"Not very civilised looking.\"."
+sources = ["wiki-barbarian"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"Gutrune, a mighty barbarian warrior.\"; the 2011 wiki writes \"Not very civilised looking.\". The 2011 wiki writes \"Not very civilised looking. (Note: Every Barbarian in Gunnarsgrunn has their own examine text.)\"; the bracketed end is the wiki's own annotation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "fai_barbarian_female_2-combat"
 section = "combat"
-claim = "level 10; hitpoints 200; attack 6; defence 3; strength 7; attackbonus 9; strengthbonus -1; stabdefence 1; slashdefence 1; damagetype ^crush_style; attackrate 6"
+claim = "level 10; attackbonus 9; strengthbonus -1; stabdefence 1; slashdefence 1"
 sources = ["c-fai_barbarian_female_2"]
 status = "settled"
 
 [[facts]]
-id = "fai_barbarian_female_2-lp-conflict"
+id = "fai_barbarian_female_2-lp"
 section = "combat"
-claim = "life points of fai_barbarian_female_2"
-status = "conflict"
+claim = "Life points: one of 190, 250 (the wiki page covers several variants)."
+sources = ["wiki-barbarian"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 200; the 2011 wiki Barbarian lists LP 190, 250."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "fai_barbarian_female_2-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 6; defence 3; strength 7; damagetype ^crush_style; attackrate 6"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 200"
-sources = ["c-fai_barbarian_female_2"]
-[[facts.alternatives]]
-claim = "2011 wiki Barbarian lists LP 190, 250"
-sources = ["wiki-barbarian"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 200"
-sources = ["c-fai_barbarian_female_2"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Barbarian lists LP 190, 250"
-sources = ["wiki-barbarian"]
 
 [[facts]]
 id = "fai_barbarian_female_2-anims"
 section = "animations"
-claim = "bas bas_29; attack_anim human_spear_spike; defend_anim human_spear_block; death_anim human_death; attack_sound staff_stab; defend_sound barbarian_female_hit; death_sound female_death"
+claim = "bas bas_29"
 sources = ["c-fai_barbarian_female_2"]
 status = "settled"
+
+[[facts]]
+id = "fai_barbarian_female_2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_spear_spike; defend_anim human_spear_block; death_anim human_death; attack_sound staff_stab; defend_sound barbarian_female_hit; death_sound female_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "fai_barbarian_female_2-spawns"
@@ -1003,45 +1348,68 @@ status = "settled"
 [[facts]]
 id = "fai_barbarian_female_3-identity"
 section = "identity"
-claim = "name 'Barbarian'; examine 'Edelschwarz, a barbarian warrior with a spear.'; ops: 1=Talk-to, 2=Attack; size 1; category barbarian; wander 10; max range 12; respawn 50 ticks"
+claim = "name 'Barbarian'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-fai_barbarian_female_3"]
 status = "settled"
+
+[[facts]]
+id = "fai_barbarian_female_3-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category barbarian; wander 10; max range 12; respawn 50 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "fai_barbarian_female_3-examine"
+section = "identity"
+claim = "Examine text \"Not very civilised looking.\"."
+sources = ["wiki-barbarian"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"Edelschwarz, a barbarian warrior with a spear.\"; the 2011 wiki writes \"Not very civilised looking.\". The 2011 wiki writes \"Not very civilised looking. (Note: Every Barbarian in Gunnarsgrunn has their own examine text.)\"; the bracketed end is the wiki's own annotation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "fai_barbarian_female_3-combat"
 section = "combat"
-claim = "level 10; hitpoints 180; attack 8; defence 3; strength 7; attackbonus 9; strengthbonus -1; stabdefence 1; slashdefence 1; damagetype ^crush_style; attackrate 6"
+claim = "level 10; attackbonus 9; strengthbonus -1; stabdefence 1; slashdefence 1"
 sources = ["c-fai_barbarian_female_3"]
 status = "settled"
 
 [[facts]]
-id = "fai_barbarian_female_3-lp-conflict"
+id = "fai_barbarian_female_3-lp"
 section = "combat"
-claim = "life points of fai_barbarian_female_3"
-status = "conflict"
+claim = "Life points: one of 190, 250 (the wiki page covers several variants)."
+sources = ["wiki-barbarian"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 180; the 2011 wiki Barbarian lists LP 190, 250."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "fai_barbarian_female_3-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 8; defence 3; strength 7; damagetype ^crush_style; attackrate 6"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 180"
-sources = ["c-fai_barbarian_female_3"]
-[[facts.alternatives]]
-claim = "2011 wiki Barbarian lists LP 190, 250"
-sources = ["wiki-barbarian"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 180"
-sources = ["c-fai_barbarian_female_3"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Barbarian lists LP 190, 250"
-sources = ["wiki-barbarian"]
 
 [[facts]]
 id = "fai_barbarian_female_3-anims"
 section = "animations"
-claim = "bas bas_29; attack_anim human_spear_spike; defend_anim human_spear_block; death_anim human_death; attack_sound staff_stab; defend_sound barbarian_female_hit; death_sound female_death"
+claim = "bas bas_29"
 sources = ["c-fai_barbarian_female_3"]
 status = "settled"
+
+[[facts]]
+id = "fai_barbarian_female_3-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_spear_spike; defend_anim human_spear_block; death_anim human_death; attack_sound staff_stab; defend_sound barbarian_female_hit; death_sound female_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "fai_barbarian_female_3-spawns"
@@ -1053,45 +1421,68 @@ status = "settled"
 [[facts]]
 id = "fai_barbarian_female_4-identity"
 section = "identity"
-claim = "name 'Barbarian'; examine 'Sieglinde, a muscular barbarian warrior.'; ops: 1=Talk-to, 2=Attack; size 1; category barbarian; wander 10; max range 12; respawn 50 ticks"
+claim = "name 'Barbarian'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-fai_barbarian_female_4"]
 status = "settled"
+
+[[facts]]
+id = "fai_barbarian_female_4-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category barbarian; wander 10; max range 12; respawn 50 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "fai_barbarian_female_4-examine"
+section = "identity"
+claim = "Examine text \"Not very civilised looking.\"."
+sources = ["wiki-barbarian"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"Sieglinde, a muscular barbarian warrior.\"; the 2011 wiki writes \"Not very civilised looking.\". The 2011 wiki writes \"Not very civilised looking. (Note: Every Barbarian in Gunnarsgrunn has their own examine text.)\"; the bracketed end is the wiki's own annotation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "fai_barbarian_female_4-combat"
 section = "combat"
-claim = "level 9; hitpoints 200; attack 6; defence 3; strength 7; attackbonus 9; strengthbonus -1; stabdefence 1; slashdefence 1; damagetype ^crush_style; attackrate 6"
+claim = "level 9; attackbonus 9; strengthbonus -1; stabdefence 1; slashdefence 1"
 sources = ["c-fai_barbarian_female_4"]
 status = "settled"
 
 [[facts]]
-id = "fai_barbarian_female_4-lp-conflict"
+id = "fai_barbarian_female_4-lp"
 section = "combat"
-claim = "life points of fai_barbarian_female_4"
-status = "conflict"
+claim = "Life points: one of 190, 250 (the wiki page covers several variants)."
+sources = ["wiki-barbarian"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 200; the 2011 wiki Barbarian lists LP 190, 250."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "fai_barbarian_female_4-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 6; defence 3; strength 7; damagetype ^crush_style; attackrate 6"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 200"
-sources = ["c-fai_barbarian_female_4"]
-[[facts.alternatives]]
-claim = "2011 wiki Barbarian lists LP 190, 250"
-sources = ["wiki-barbarian"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 200"
-sources = ["c-fai_barbarian_female_4"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Barbarian lists LP 190, 250"
-sources = ["wiki-barbarian"]
 
 [[facts]]
 id = "fai_barbarian_female_4-anims"
 section = "animations"
-claim = "bas bas_29; attack_anim human_spear_spike; defend_anim human_spear_block; death_anim human_death; attack_sound staff_stab; defend_sound barbarian_female_hit; death_sound female_death"
+claim = "bas bas_29"
 sources = ["c-fai_barbarian_female_4"]
 status = "settled"
+
+[[facts]]
+id = "fai_barbarian_female_4-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_spear_spike; defend_anim human_spear_block; death_anim human_death; attack_sound staff_stab; defend_sound barbarian_female_hit; death_sound female_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "fai_barbarian_female_4-spawns"
@@ -1103,9 +1494,18 @@ status = "settled"
 [[facts]]
 id = "barbarianwoman_varrock-identity"
 section = "identity"
-claim = "name 'Barbarian'; examine 'Don't let her arm-wrestle you for money.'; ops: 1=Talk-to, 2=Attack; size 1"
+claim = "name 'Barbarian'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-barbarianwoman_varrock"]
 status = "settled"
+
+[[facts]]
+id = "barbarianwoman_varrock-examine"
+section = "identity"
+claim = "Examine text \"Not very civilised looking.\"."
+sources = ["wiki-barbarian"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"Don't let her arm-wrestle you for money.\"; the 2011 wiki writes \"Not very civilised looking.\". The 2011 wiki writes \"Not very civilised looking. (Note: Every Barbarian in Gunnarsgrunn has their own examine text.)\"; the bracketed end is the wiki's own annotation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "barbarianwoman_varrock-spawns"
@@ -1120,6 +1520,15 @@ section = "identity"
 claim = "name 'Barbarian'; ops: 1=Talk-to; size 1"
 sources = ["c-csi_barbarian_female"]
 status = "settled"
+
+[[facts]]
+id = "csi_barbarian_female-examine"
+section = "identity"
+claim = "Examine text \"Not very civilised looking.\"."
+sources = ["wiki-barbarian"]
+status = "single"
+note = "647 server config has no desc for this npc. The 2011 wiki writes \"Not very civilised looking. (Note: Every Barbarian in Gunnarsgrunn has their own examine text.)\"; the bracketed end is the wiki's own annotation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "csi_barbarian_female-spawns"

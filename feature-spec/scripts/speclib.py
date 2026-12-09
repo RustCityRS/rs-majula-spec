@@ -75,6 +75,64 @@ def cache(kind):
     return _CACHE[kind]
 
 
+# Keys of all.<kind> that rs-pack (rs-engine/rs-pack/src/{obj,npc,loc}.rs) writes only to the 647 server
+# config, never to the client cache. They are our own values, not 2011 evidence: never cite them as "cache".
+SERVER_ONLY = {
+    "obj": {"desc", "tradeable", "weight", "category", "dummyitem", "respawnrate", "wearpos", "wearpos2", "wearpos3"},
+    "npc": {"desc", "members", "category", "timer", "respawnrate", "regenrate", "moverestrict", "blockwalk",
+            "defaultmode", "huntmode", "wanderrange", "maxrange", "huntrange", "attackrange", "givechase",
+            "attack", "defence", "strength", "hitpoints", "ranged", "magic"},
+    "loc": {"desc", "category"},
+}
+SERVER_NOTE = "647 server config (not a 2011 source)"
+_CPARAMS = None
+
+
+def is_cache_param(name):
+    """True for params the 2011 client cache defines (sections of _unpack/all.param: param_N and render_emote).
+    Named params such as stabattack, death_anim or owned_shop are 647 server params with our own ids."""
+    global _CPARAMS
+    if _CPARAMS is None:
+        _CPARAMS = {ln.strip()[1:-1] for ln in (UNPACK / "all.param").read_text(errors="replace").splitlines()
+                    if ln.startswith("[") and ln.rstrip().endswith("]")}
+    return name in _CPARAMS
+
+
+def _exnorm(s):
+    return re.sub(r"[^a-z0-9]+", "", (s or "").lower())
+
+
+def wiki_examine(variants, desc):
+    """Pick the 2011 wiki examine text to cite, given the infobox value already split on bullets.
+    The wiki often annotates the text: "(Tier 9)", "(during Shadow of the Storm)", "Varies, refer below",
+    "When animated: ...", "A (bright/thick/warm) cape.". A trailing parenthetical is dropped; any other
+    annotation makes the variant unusable on its own.
+    Returns (pick, raw, how, variants): pick is the text to cite or None; raw is the wiki text it came from;
+    how is None (pick == desc or no desc), "case" (same words, other case or punctuation) or "differs"."""
+    vs = []
+    for v in variants:
+        for x in re.split(r"\s+/\s+|(?<=[.!?])\s+or\s+", v):
+            x = x.strip()
+            if x:
+                vs.append((x, re.sub(r"\s*\([^()]*\)\s*$", "", x).strip()))
+    vs = [(raw, c) for raw, c in vs if c]
+    desc = (desc or "").strip()
+    if desc:
+        for raw, c in vs:
+            if desc in (raw, c):
+                return desc, raw, None, vs
+        for raw, c in vs:
+            if _exnorm(desc) in (_exnorm(raw), _exnorm(c)):
+                return c, raw, "case", vs
+    if len(vs) == 1:
+        raw, c = vs[0]
+        clean = not (re.search(r"[()/]|\b(?:varies|refer|below|xxx)\b|\bx loads?\b", c, re.I)
+                     or re.search(r"\bX\b", c) or re.match(r"^[^\"'.!?]{1,40}:\s", c))
+        if clean:
+            return c, raw, ("differs" if desc else None), vs
+    return None, None, None, vs
+
+
 def cache_ref(kind, key):
     """'path:line' of a cache block, for impl-style pointers."""
     b = cache(kind).get(key)

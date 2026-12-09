@@ -151,22 +151,57 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Duckling after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "duckling-identity"
 section = "identity"
-claim = "name 'Duckling'; examine 'Mini quackers.'; ops: 2=Attack; size 1; category duckling; wander 35; max range 40; respawn 100 ticks; defaultmode none; huntmode duck_hunt; huntrange 2; moverestrict blocked"
+claim = "name 'Duckling'; ops: 2=Attack; size 1"
 sources = ["c-duckling"]
 status = "settled"
 
 [[facts]]
+id = "duckling-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category duckling; wander 35; max range 40; respawn 100 ticks; defaultmode none; huntmode duck_hunt; huntrange 2; moverestrict blocked"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "duckling-examine"
+section = "identity"
+claim = "Examine text \"Mini quackers.\"."
+sources = ["wiki-duckling"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "duckling-combat"
 section = "combat"
-claim = "level 1; hitpoints 30; attackbonus -47; strengthbonus -42; stabdefence -42; slashdefence -42; crushdefence -42; magicdefence -42; rangedefence -42; damagetype ^stab_style"
+claim = "level 1; attackbonus -47; strengthbonus -42; stabdefence -42; slashdefence -42; crushdefence -42; magicdefence -42; rangedefence -42"
 sources = ["c-duckling"]
 status = "settled"
+
+[[facts]]
+id = "duckling-lp"
+section = "combat"
+claim = "Life points 30."
+sources = ["wiki-duckling"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 30"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "duckling-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "duckling-void"
@@ -179,10 +214,18 @@ needs = "a May 2011 source; Void is 634"
 [[facts]]
 id = "duckling-anims"
 section = "animations"
-claim = "bas bas_742; defend_anim duck_defend; death_anim duck_death; attack_sound quack; defend_sound duck_hit; death_sound duck_death"
+claim = "bas bas_742"
 sources = ["c-duckling"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1539 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "duckling-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1539 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): defend_anim duck_defend; death_anim duck_death; attack_sound quack; defend_sound duck_hit; death_sound duck_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "duckling-spawns"

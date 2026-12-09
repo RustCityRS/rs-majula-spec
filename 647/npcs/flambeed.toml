@@ -146,7 +146,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Flambeed after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -163,9 +163,17 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "hundred_minion2-identity"
 section = "identity"
-claim = "name 'Flambeed'; examine 'Will give you a beating as well as indigestion.'; ops: 2=Attack; size 5"
+claim = "name 'Flambeed'; ops: 2=Attack; size 5"
 sources = ["c-hundred_minion2"]
 status = "settled"
+
+[[facts]]
+id = "hundred_minion2-examine"
+section = "identity"
+claim = "Examine text \"Will give you a beating as well as indigestion.\"."
+sources = ["wiki-flambeed"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "hundred_minion2-anims"
@@ -173,7 +181,15 @@ section = "animations"
 claim = "bas bas_266"
 sources = ["c-hundred_minion2"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 609; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 609; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 609 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "hundred_minion2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 609; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 609; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 609 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "hundred_minion2-spawns"

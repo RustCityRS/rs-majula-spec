@@ -137,7 +137,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Redeyes after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -148,12 +148,29 @@ sources = ["c-lotg_goblin_skeleton_high_priest4"]
 status = "settled"
 
 [[facts]]
+id = "lotg_goblin_skeleton_high_priest4-examine"
+section = "identity"
+claim = "Examine text \"A goblin high priest, back from the grave.\"."
+sources = ["wiki-redeyes"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "lotg_goblin_skeleton_high_priest4-anims"
 section = "animations"
 claim = "bas bas_86"
 sources = ["c-lotg_goblin_skeleton_high_priest4"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1415; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1415; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1415 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "lotg_goblin_skeleton_high_priest4-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1415; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1415; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1415 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "lotg_goblin_skeleton_high_priest4-spawns"
@@ -168,6 +185,15 @@ section = "identity"
 claim = "name 'Redeyes'; ops: 1=Talk-to; size 1"
 sources = ["c-lotg_goblin_skeleton_high_priest4_defeated"]
 status = "settled"
+
+[[facts]]
+id = "lotg_goblin_skeleton_high_priest4_defeated-examine"
+section = "identity"
+claim = "Examine text \"A goblin high priest, back from the grave.\"."
+sources = ["wiki-redeyes"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "lotg_goblin_skeleton_high_priest4_defeated-spawns"

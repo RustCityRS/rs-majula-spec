@@ -147,7 +147,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Zamorak wizard after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -163,45 +163,67 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "trail_hard-identity"
 section = "identity"
-claim = "name 'Zamorak wizard'; examine 'A servant of Zamorak.'; ops: 2=Attack; size 1; wander 3; max range 5; params npc_forcemulti=^true"
+claim = "name 'Zamorak wizard'; ops: 2=Attack; size 1"
 sources = ["c-trail_hard"]
 status = "settled"
+
+[[facts]]
+id = "trail_hard-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 3; max range 5; params npc_forcemulti=^true"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "trail_hard-examine"
+section = "identity"
+claim = "Examine text \"A servant of Zamorak.\"."
+sources = ["wiki-zamorak-wizard"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "trail_hard-combat"
 section = "combat"
-claim = "level 65; hitpoints 760; attack 24; defence 24; strength 24; magic 80; magicdefence 3; damagetype ^crush_style"
+claim = "level 65; magicdefence 3"
 sources = ["c-trail_hard"]
 status = "settled"
 
 [[facts]]
-id = "trail_hard-lp-conflict"
+id = "trail_hard-lp"
 section = "combat"
-claim = "life points of trail_hard"
-status = "conflict"
+claim = "Life points 730."
+sources = ["wiki-zamorak-wizard"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 760; the 2011 wiki Zamorak wizard lists LP 730."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "trail_hard-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 24; defence 24; strength 24; magic 80; damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 760"
-sources = ["c-trail_hard"]
-[[facts.alternatives]]
-claim = "2011 wiki Zamorak wizard lists LP 730"
-sources = ["wiki-zamorak-wizard"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 760"
-sources = ["c-trail_hard"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Zamorak wizard lists LP 730"
-sources = ["wiki-zamorak-wizard"]
 
 [[facts]]
 id = "trail_hard-anims"
 section = "animations"
-claim = "bas bas_4; attack_sound null; defend_sound null; death_sound null"
+claim = "bas bas_4"
 sources = ["c-trail_hard"]
 status = "settled"
+
+[[facts]]
+id = "trail_hard-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_sound null; defend_sound null; death_sound null"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "trail_hard-spawns"

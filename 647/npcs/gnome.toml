@@ -211,7 +211,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Gnome after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -228,16 +228,51 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "gnome-identity"
 section = "identity"
-claim = "name 'Gnome'; examine 'Like a mini man!'; ops: 1=Talk-to, 2=Attack, 3=Pickpocket; size 1; respawn 120 ticks; params proj_launch=iron_arrow_launch, proj_travel=iron_arrow_travel, proj_height=48"
+claim = "name 'Gnome'; ops: 1=Talk-to, 2=Attack, 3=Pickpocket; size 1"
 sources = ["c-gnome"]
 status = "settled"
 
 [[facts]]
+id = "gnome-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): respawn 120 ticks; params proj_launch=iron_arrow_launch, proj_travel=iron_arrow_travel, proj_height=48"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "gnome-examine"
+section = "identity"
+claim = "Examine text \"Like a mini man!\"."
+sources = ["wiki-gnome"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "gnome-combat"
 section = "combat"
-claim = "level 1; hitpoints 30; attackbonus -42; strengthbonus -42; stabdefence -42; slashdefence -42; crushdefence -42; magicdefence -42; rangedefence -42; damagetype ^crush_style"
+claim = "level 1; attackbonus -42; strengthbonus -42; stabdefence -42; slashdefence -42; crushdefence -42; magicdefence -42; rangedefence -42"
 sources = ["c-gnome"]
 status = "settled"
+
+[[facts]]
+id = "gnome-lp"
+section = "combat"
+claim = "Life points 30."
+sources = ["wiki-gnome"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 30"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "gnome-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "gnome-void"
@@ -250,9 +285,18 @@ needs = "a May 2011 source; Void is 634"
 [[facts]]
 id = "gnome-anims"
 section = "animations"
-claim = "bas bas_108; attack_anim midget_attackbow; defend_anim seq_193; death_anim midget_death; defend_sound gnome_hit; death_sound gnome_death; rangeattack_sound arrowlaunch2"
+claim = "bas bas_108"
 sources = ["c-gnome"]
 status = "settled"
+
+[[facts]]
+id = "gnome-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim midget_attackbow; defend_anim seq_193; death_anim midget_death; defend_sound gnome_hit; death_sound gnome_death; rangeattack_sound arrowlaunch2"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "gnome-spawns"
@@ -264,23 +308,67 @@ status = "settled"
 [[facts]]
 id = "browclothedgnome-identity"
 section = "identity"
-claim = "name 'Gnome'; examine 'Like a mini man!'; ops: 1=Talk-to, 2=Attack, 3=Pickpocket; size 1; wander 5; respawn 120 ticks; params proj_launch=iron_arrow_launch, proj_travel=iron_arrow_travel, proj_height=48"
+claim = "name 'Gnome'; ops: 1=Talk-to, 2=Attack, 3=Pickpocket; size 1"
 sources = ["c-browclothedgnome"]
 status = "settled"
+
+[[facts]]
+id = "browclothedgnome-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 5; respawn 120 ticks; params proj_launch=iron_arrow_launch, proj_travel=iron_arrow_travel, proj_height=48"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "browclothedgnome-examine"
+section = "identity"
+claim = "Examine text \"Like a mini man!\"."
+sources = ["wiki-gnome"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "browclothedgnome-combat"
 section = "combat"
-claim = "level 1; hitpoints 30; attackbonus -42; strengthbonus -42; stabdefence -42; slashdefence -42; crushdefence -42; magicdefence -42; rangedefence -42; damagetype ^crush_style"
+claim = "level 1; attackbonus -42; strengthbonus -42; stabdefence -42; slashdefence -42; crushdefence -42; magicdefence -42; rangedefence -42"
 sources = ["c-browclothedgnome"]
 status = "settled"
 
 [[facts]]
+id = "browclothedgnome-lp"
+section = "combat"
+claim = "Life points 30."
+sources = ["wiki-gnome"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 30"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "browclothedgnome-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "browclothedgnome-anims"
 section = "animations"
-claim = "bas bas_108; attack_anim midget_attackbow; defend_anim seq_193; death_anim midget_death; defend_sound gnome_hit; death_sound gnome_death; rangeattack_sound arrowlaunch2"
+claim = "bas bas_108"
 sources = ["c-browclothedgnome"]
 status = "settled"
+
+[[facts]]
+id = "browclothedgnome-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim midget_attackbow; defend_anim seq_193; death_anim midget_death; defend_sound gnome_hit; death_sound gnome_death; rangeattack_sound arrowlaunch2"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "browclothedgnome-spawns"
@@ -292,23 +380,67 @@ status = "settled"
 [[facts]]
 id = "darkskinned_gnome-identity"
 section = "identity"
-claim = "name 'Gnome'; examine 'Like a mini man!'; ops: 1=Talk-to, 2=Attack, 3=Pickpocket; size 1; wander 5; respawn 120 ticks; params proj_launch=iron_arrow_launch, proj_travel=iron_arrow_travel, proj_height=48"
+claim = "name 'Gnome'; ops: 1=Talk-to, 2=Attack, 3=Pickpocket; size 1"
 sources = ["c-darkskinned_gnome"]
 status = "settled"
+
+[[facts]]
+id = "darkskinned_gnome-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 5; respawn 120 ticks; params proj_launch=iron_arrow_launch, proj_travel=iron_arrow_travel, proj_height=48"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "darkskinned_gnome-examine"
+section = "identity"
+claim = "Examine text \"Like a mini man!\"."
+sources = ["wiki-gnome"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "darkskinned_gnome-combat"
 section = "combat"
-claim = "level 1; hitpoints 30; attackbonus -42; strengthbonus -42; stabdefence -42; slashdefence -42; crushdefence -42; magicdefence -42; rangedefence -42; damagetype ^crush_style"
+claim = "level 1; attackbonus -42; strengthbonus -42; stabdefence -42; slashdefence -42; crushdefence -42; magicdefence -42; rangedefence -42"
 sources = ["c-darkskinned_gnome"]
 status = "settled"
 
 [[facts]]
+id = "darkskinned_gnome-lp"
+section = "combat"
+claim = "Life points 30."
+sources = ["wiki-gnome"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 30"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "darkskinned_gnome-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "darkskinned_gnome-anims"
 section = "animations"
-claim = "bas bas_108; attack_anim midget_attackbow; defend_anim seq_193; death_anim midget_death; defend_sound gnome_hit; death_sound gnome_death; rangeattack_sound arrowlaunch2"
+claim = "bas bas_108"
 sources = ["c-darkskinned_gnome"]
 status = "settled"
+
+[[facts]]
+id = "darkskinned_gnome-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim midget_attackbow; defend_anim seq_193; death_anim midget_death; defend_sound gnome_hit; death_sound gnome_death; rangeattack_sound arrowlaunch2"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "darkskinned_gnome-spawns"
@@ -325,12 +457,29 @@ sources = ["c-battlefield_gnome_troop"]
 status = "settled"
 
 [[facts]]
+id = "battlefield_gnome_troop-examine"
+section = "identity"
+claim = "Examine text \"Like a mini man!\"."
+sources = ["wiki-gnome"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "battlefield_gnome_troop-anims"
 section = "animations"
 claim = "bas bas_108"
 sources = ["c-battlefield_gnome_troop"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2649; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2649; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2649 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "battlefield_gnome_troop-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2649; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2649; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2649 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "battlefield_gnome_troop-spawns"
@@ -347,12 +496,29 @@ sources = ["c-battlefield_darkskinned_gnome_archer"]
 status = "settled"
 
 [[facts]]
+id = "battlefield_darkskinned_gnome_archer-examine"
+section = "identity"
+claim = "Examine text \"Like a mini man!\"."
+sources = ["wiki-gnome"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "battlefield_darkskinned_gnome_archer-anims"
 section = "animations"
 claim = "bas bas_108"
 sources = ["c-battlefield_darkskinned_gnome_archer"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2649; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2649; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2649 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "battlefield_darkskinned_gnome_archer-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2649; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2649; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2649 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "battlefield_darkskinned_gnome_archer-spawns"
@@ -369,12 +535,29 @@ sources = ["c-battlefield_gnome_archer"]
 status = "settled"
 
 [[facts]]
+id = "battlefield_gnome_archer-examine"
+section = "identity"
+claim = "Examine text \"Like a mini man!\"."
+sources = ["wiki-gnome"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "battlefield_gnome_archer-anims"
 section = "animations"
 claim = "bas bas_108"
 sources = ["c-battlefield_gnome_archer"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2649; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2649; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2649 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "battlefield_gnome_archer-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2649; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2649; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2649 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "battlefield_gnome_archer-spawns"
@@ -391,6 +574,15 @@ sources = ["c-mourner_hideout_gnome_head"]
 status = "settled"
 
 [[facts]]
+id = "mourner_hideout_gnome_head-examine"
+section = "identity"
+claim = "Examine text \"Like a mini man!\"."
+sources = ["wiki-gnome"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "mourner_hideout_gnome_head-spawns"
 section = "spawns"
 claim = "no spawn of mourner_hideout_gnome_head in maps/n*.jm2 (placed by script or not at all)"
@@ -405,6 +597,15 @@ sources = ["c-grim_gnome_incage_1"]
 status = "settled"
 
 [[facts]]
+id = "grim_gnome_incage_1-examine"
+section = "identity"
+claim = "Examine text \"Like a mini man!\"."
+sources = ["wiki-gnome"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "grim_gnome_incage_1-spawns"
 section = "spawns"
 claim = "no spawn of grim_gnome_incage_1 in maps/n*.jm2 (placed by script or not at all)"
@@ -417,6 +618,15 @@ section = "identity"
 claim = "name 'Gnome'; ops: 1=Talk-to; size 1"
 sources = ["c-grim_gnome_incage_3"]
 status = "settled"
+
+[[facts]]
+id = "grim_gnome_incage_3-examine"
+section = "identity"
+claim = "Examine text \"Like a mini man!\"."
+sources = ["wiki-gnome"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "grim_gnome_incage_3-spawns"

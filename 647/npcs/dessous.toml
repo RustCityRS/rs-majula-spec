@@ -159,15 +159,24 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Dessous after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "dessous-identity"
 section = "identity"
-claim = "name 'Dessous'; examine 'A vampyre warrior of Zamorak.'; ops: 2=Attack; size 1"
+claim = "name 'Dessous'; ops: 2=Attack; size 1"
 sources = ["c-dessous"]
 status = "settled"
+
+[[facts]]
+id = "dessous-examine"
+section = "identity"
+claim = "Examine text \"Vampyre warrior of Zamorak.\"."
+sources = ["wiki-dessous"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A vampyre warrior of Zamorak.\"; the 2011 wiki writes \"Vampyre warrior of Zamorak.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "dessous-spawns"
@@ -182,6 +191,15 @@ section = "identity"
 claim = "name 'Dessous'; ops: 2=Attack; size 1"
 sources = ["c-dessous_1915"]
 status = "settled"
+
+[[facts]]
+id = "dessous_1915-examine"
+section = "identity"
+claim = "Examine text \"Vampyre warrior of Zamorak.\"."
+sources = ["wiki-dessous"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "dessous_1915-spawns"

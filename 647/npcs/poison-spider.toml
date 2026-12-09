@@ -161,30 +161,74 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Poison spider after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "poisonspider-identity"
 section = "identity"
-claim = "name 'Poison spider'; examine 'I think this spider has been magically modified.'; ops: 2=Attack; size 1; wander 10; max range 12; respawn 60 ticks; huntmode cowardly; huntrange 1"
+claim = "name 'Poison spider'; ops: 2=Attack; size 1"
 sources = ["c-poisonspider"]
 status = "settled"
+
+[[facts]]
+id = "poisonspider-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 10; max range 12; respawn 60 ticks; huntmode cowardly; huntrange 1"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "poisonspider-examine"
+section = "identity"
+claim = "Examine text \"I think this spider has been genetically modified.\"."
+sources = ["wiki-poison-spider"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"I think this spider has been magically modified.\"; the 2011 wiki writes \"I think this spider has been genetically modified.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "poisonspider-combat"
 section = "combat"
-claim = "level 64; hitpoints 640; attack 50; defence 52; strength 58; stabdefence 20; slashdefence 17; crushdefence 10; magicdefence 14; rangedefence 14; damagetype ^stab_style; poison_severity 27"
+claim = "level 64; stabdefence 20; slashdefence 17; crushdefence 10; magicdefence 14; rangedefence 14"
 sources = ["c-poisonspider"]
 status = "settled"
 
 [[facts]]
+id = "poisonspider-lp"
+section = "combat"
+claim = "Life points 640."
+sources = ["wiki-poison-spider"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 640"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "poisonspider-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 50; defence 52; strength 58; damagetype ^stab_style; poison_severity 27"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "poisonspider-anims"
 section = "animations"
-claim = "bas bas_17; attack_anim giantspider_attack; defend_anim giantspider_block; death_anim giantspider_death; attack_sound small_rock_crab_attack; defend_sound small_rock_crab_hit; death_sound small_rock_crab_death"
+claim = "bas bas_17"
 sources = ["c-poisonspider"]
 status = "settled"
-note = "IMPL BUG: attack_anim giantspider_attack is on skeleton base 306; the npc model is base 1248; defend_anim giantspider_block is on skeleton base 306; the npc model is base 1248; death_anim giantspider_death is on skeleton base 306; the npc model is base 1248 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "poisonspider-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: attack_anim giantspider_attack is on skeleton base 306; the npc model is base 1248; defend_anim giantspider_block is on skeleton base 306; the npc model is base 1248; death_anim giantspider_death is on skeleton base 306; the npc model is base 1248 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): attack_anim giantspider_attack; defend_anim giantspider_block; death_anim giantspider_death; attack_sound small_rock_crab_attack; defend_sound small_rock_crab_hit; death_sound small_rock_crab_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "poisonspider-spawns"
@@ -196,14 +240,32 @@ status = "settled"
 [[facts]]
 id = "dungeonspider-identity"
 section = "identity"
-claim = "name 'Poison spider'; examine 'A nasty poisonous arachnid.'; ops: 2=Attack; size 1; wander 10; max range 12; huntmode cowardly; huntrange 1"
+claim = "name 'Poison spider'; ops: 2=Attack; size 1"
 sources = ["c-dungeonspider"]
 status = "settled"
 
 [[facts]]
+id = "dungeonspider-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 10; max range 12; huntmode cowardly; huntrange 1"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "dungeonspider-examine"
+section = "identity"
+claim = "Examine text \"I think this spider has been genetically modified.\"."
+sources = ["wiki-poison-spider"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A nasty poisonous arachnid.\"; the 2011 wiki writes \"I think this spider has been genetically modified.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "dungeonspider-combat"
 section = "combat"
-claim = "level 31; hitpoints 250; attack 28; defence 28; strength 28; stabdefence 20; slashdefence 17; crushdefence 10; magicdefence 14; rangedefence 14; damagetype ^stab_style"
+claim = "level 31; stabdefence 20; slashdefence 17; crushdefence 10; magicdefence 14; rangedefence 14"
 sources = ["c-dungeonspider"]
 status = "settled"
 
@@ -230,34 +292,38 @@ claim = "2011 wiki Poison spider lists levels 64"
 sources = ["wiki-poison-spider"]
 
 [[facts]]
-id = "dungeonspider-lp-conflict"
+id = "dungeonspider-lp"
 section = "combat"
-claim = "life points of dungeonspider"
-status = "conflict"
+claim = "Life points 640."
+sources = ["wiki-poison-spider"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 250; the 2011 wiki Poison spider lists LP 640."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "dungeonspider-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 28; defence 28; strength 28; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 250"
-sources = ["c-dungeonspider"]
-[[facts.alternatives]]
-claim = "2011 wiki Poison spider lists LP 640"
-sources = ["wiki-poison-spider"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 250"
-sources = ["c-dungeonspider"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Poison spider lists LP 640"
-sources = ["wiki-poison-spider"]
 
 [[facts]]
 id = "dungeonspider-anims"
 section = "animations"
-claim = "bas bas_186; attack_anim giantspider_attack; defend_anim giantspider_block; death_anim giantspider_death; attack_sound small_rock_crab_attack; defend_sound small_rock_crab_hit; death_sound small_rock_crab_death"
+claim = "bas bas_186"
 sources = ["c-dungeonspider"]
 status = "settled"
-note = "IMPL BUG: attack_anim giantspider_attack is on skeleton base 306; the npc model is base 1248; defend_anim giantspider_block is on skeleton base 306; the npc model is base 1248; death_anim giantspider_death is on skeleton base 306; the npc model is base 1248 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "dungeonspider-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: attack_anim giantspider_attack is on skeleton base 306; the npc model is base 1248; defend_anim giantspider_block is on skeleton base 306; the npc model is base 1248; death_anim giantspider_death is on skeleton base 306; the npc model is base 1248 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): attack_anim giantspider_attack; defend_anim giantspider_block; death_anim giantspider_death; attack_sound small_rock_crab_attack; defend_sound small_rock_crab_hit; death_sound small_rock_crab_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "dungeonspider-spawns"

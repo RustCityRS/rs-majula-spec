@@ -151,7 +151,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Al-Kharid warrior after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -168,16 +168,51 @@ gapkind = "wiki drop item missing from our table"
 [[facts]]
 id = "al_kharid_warrior-identity"
 section = "identity"
-claim = "name 'Al-Kharid warrior'; examine 'Part of Al Kharid's elite fighting force.'; ops: 2=Attack; size 1; respawn 50 ticks"
+claim = "name 'Al-Kharid warrior'; ops: 2=Attack; size 1"
 sources = ["c-al_kharid_warrior"]
 status = "settled"
 
 [[facts]]
+id = "al_kharid_warrior-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): respawn 50 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "al_kharid_warrior-examine"
+section = "identity"
+claim = "Examine text \"Part of Al Kharid's elite fighting force.\"."
+sources = ["wiki-al-kharid-warrior"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "al_kharid_warrior-combat"
 section = "combat"
-claim = "level 9; hitpoints 190; attack 7; defence 4; strength 5; attackbonus 10; strengthbonus 9; stabdefence 12; slashdefence 15; crushdefence 10; magicdefence -1; rangedefence 12; damagetype ^slash_style"
+claim = "level 9; attackbonus 10; strengthbonus 9; stabdefence 12; slashdefence 15; crushdefence 10; magicdefence -1; rangedefence 12"
 sources = ["c-al_kharid_warrior"]
 status = "settled"
+
+[[facts]]
+id = "al_kharid_warrior-lp"
+section = "combat"
+claim = "Life points 190."
+sources = ["wiki-al-kharid-warrior"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 190"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "al_kharid_warrior-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 7; defence 4; strength 5; damagetype ^slash_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "al_kharid_warrior-void"
@@ -190,9 +225,18 @@ needs = "a May 2011 source; Void is 634"
 [[facts]]
 id = "al_kharid_warrior-anims"
 section = "animations"
-claim = "bas bas_4; attack_anim human_sword_slash; defend_anim human_sword_def; attack_sound hacksword_slash; defend_sound synth_513"
+claim = "bas bas_4"
 sources = ["c-al_kharid_warrior"]
 status = "settled"
+
+[[facts]]
+id = "al_kharid_warrior-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_sword_slash; defend_anim human_sword_def; attack_sound hacksword_slash; defend_sound synth_513"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "al_kharid_warrior-spawns"

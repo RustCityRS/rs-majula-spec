@@ -164,7 +164,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Big Wolf after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -181,23 +181,67 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "wolfpack_leader-identity"
 section = "identity"
-claim = "name 'Big Wolf'; examine 'Must be the pack leader.'; ops: 2=Attack; size 2; wander 20; max range 22; respawn 180 ticks; huntmode cowardly; huntrange 2"
+claim = "name 'Big Wolf'; ops: 2=Attack; size 2"
 sources = ["c-wolfpack_leader"]
 status = "settled"
+
+[[facts]]
+id = "wolfpack_leader-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 20; max range 22; respawn 180 ticks; huntmode cowardly; huntrange 2"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "wolfpack_leader-examine"
+section = "identity"
+claim = "Examine text \"Must be the pack leader.\"."
+sources = ["wiki-big-wolf"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "wolfpack_leader-combat"
 section = "combat"
-claim = "level 73; hitpoints 740; attack 60; defence 62; strength 61; damagetype ^stab_style"
+claim = "level 73"
 sources = ["c-wolfpack_leader"]
 status = "settled"
 
 [[facts]]
+id = "wolfpack_leader-lp"
+section = "combat"
+claim = "Life points 740."
+sources = ["wiki-big-wolf"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 740"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "wolfpack_leader-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 60; defence 62; strength 61; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "wolfpack_leader-anims"
 section = "animations"
-claim = "bas bas_97; attack_anim dog_update_wolf_attack; defend_anim dog_update_wolf_defend; death_anim dog_update_wolf_death; attack_sound wolf_attack; defend_sound wolf_hit; death_sound wolf_death"
+claim = "bas bas_97"
 sources = ["c-wolfpack_leader"]
 status = "settled"
+
+[[facts]]
+id = "wolfpack_leader-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim dog_update_wolf_attack; defend_anim dog_update_wolf_defend; death_anim dog_update_wolf_death; attack_sound wolf_attack; defend_sound wolf_hit; death_sound wolf_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "wolfpack_leader-spawns"
@@ -209,45 +253,67 @@ status = "settled"
 [[facts]]
 id = "wolfpack_leader_whiter-identity"
 section = "identity"
-claim = "name 'Big Wolf'; examine 'Must be the pack leader.'; ops: 2=Attack; size 2; wander 6; max range 8; respawn 180 ticks; huntmode cowardly; huntrange 2"
+claim = "name 'Big Wolf'; ops: 2=Attack; size 2"
 sources = ["c-wolfpack_leader_whiter"]
 status = "settled"
+
+[[facts]]
+id = "wolfpack_leader_whiter-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 6; max range 8; respawn 180 ticks; huntmode cowardly; huntrange 2"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "wolfpack_leader_whiter-examine"
+section = "identity"
+claim = "Examine text \"Must be the pack leader.\"."
+sources = ["wiki-big-wolf"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "wolfpack_leader_whiter-combat"
 section = "combat"
-claim = "level 73; hitpoints 690; attack 50; defence 52; strength 55; damagetype ^stab_style"
+claim = "level 73"
 sources = ["c-wolfpack_leader_whiter"]
 status = "settled"
 
 [[facts]]
-id = "wolfpack_leader_whiter-lp-conflict"
+id = "wolfpack_leader_whiter-lp"
 section = "combat"
-claim = "life points of wolfpack_leader_whiter"
-status = "conflict"
+claim = "Life points 740."
+sources = ["wiki-big-wolf"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 690; the 2011 wiki Big Wolf lists LP 740."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "wolfpack_leader_whiter-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 50; defence 52; strength 55; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 690"
-sources = ["c-wolfpack_leader_whiter"]
-[[facts.alternatives]]
-claim = "2011 wiki Big Wolf lists LP 740"
-sources = ["wiki-big-wolf"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 690"
-sources = ["c-wolfpack_leader_whiter"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Big Wolf lists LP 740"
-sources = ["wiki-big-wolf"]
 
 [[facts]]
 id = "wolfpack_leader_whiter-anims"
 section = "animations"
-claim = "bas bas_97; attack_anim dog_update_wolf_attack; defend_anim dog_update_wolf_defend; death_anim dog_update_wolf_death; attack_sound wolf_attack; defend_sound wolf_hit; death_sound wolf_death"
+claim = "bas bas_97"
 sources = ["c-wolfpack_leader_whiter"]
 status = "settled"
+
+[[facts]]
+id = "wolfpack_leader_whiter-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim dog_update_wolf_attack; defend_anim dog_update_wolf_defend; death_anim dog_update_wolf_death; attack_sound wolf_attack; defend_sound wolf_hit; death_sound wolf_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "wolfpack_leader_whiter-spawns"
@@ -264,12 +330,29 @@ sources = ["c-dsd_wolfpack_leader"]
 status = "settled"
 
 [[facts]]
+id = "dsd_wolfpack_leader-examine"
+section = "identity"
+claim = "Examine text \"Must be the pack leader.\"."
+sources = ["wiki-big-wolf"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "dsd_wolfpack_leader-anims"
 section = "animations"
 claim = "bas bas_97"
 sources = ["c-dsd_wolfpack_leader"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1491; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1491; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1491 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "dsd_wolfpack_leader-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1491; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1491; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1491 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "dsd_wolfpack_leader-spawns"

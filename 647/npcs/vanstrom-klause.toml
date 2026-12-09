@@ -172,15 +172,24 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Vanstrom Klause after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "route_vanstrom_klause_sitting-identity"
 section = "identity"
-claim = "name 'Vanstrom Klause'; examine 'A curious fellow.'; ops: 1=Talk-to; size 1"
+claim = "name 'Vanstrom Klause'; ops: 1=Talk-to; size 1"
 sources = ["c-route_vanstrom_klause_sitting"]
 status = "settled"
+
+[[facts]]
+id = "route_vanstrom_klause_sitting-examine"
+section = "identity"
+claim = "Examine text \"An evil vampyre.\"."
+sources = ["wiki-vanstrom-klause"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A curious fellow.\"; the 2011 wiki writes \"An evil vampyre.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "route_vanstrom_klause_sitting-spawns"
@@ -192,9 +201,18 @@ status = "settled"
 [[facts]]
 id = "route_vanstrom_klause_normal-identity"
 section = "identity"
-claim = "name 'Vanstrom Klause'; examine 'A curious fellow.'; ops: 1=Talk-to; size 1"
+claim = "name 'Vanstrom Klause'; ops: 1=Talk-to; size 1"
 sources = ["c-route_vanstrom_klause_normal"]
 status = "settled"
+
+[[facts]]
+id = "route_vanstrom_klause_normal-examine"
+section = "identity"
+claim = "Examine text \"An evil vampyre.\"."
+sources = ["wiki-vanstrom-klause"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A curious fellow.\"; the 2011 wiki writes \"An evil vampyre.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "route_vanstrom_klause_normal-spawns"
@@ -206,9 +224,18 @@ status = "settled"
 [[facts]]
 id = "route_vanstrom_klause_vamp_wingsgrow-identity"
 section = "identity"
-claim = "name 'Vanstrom Klause'; examine 'An evil vampire.'; ops: 1=Talk-to; size 2"
+claim = "name 'Vanstrom Klause'; ops: 1=Talk-to; size 2"
 sources = ["c-route_vanstrom_klause_vamp_wingsgrow"]
 status = "settled"
+
+[[facts]]
+id = "route_vanstrom_klause_vamp_wingsgrow-examine"
+section = "identity"
+claim = "Examine text \"An evil vampyre.\"."
+sources = ["wiki-vanstrom-klause"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"An evil vampire.\"; the 2011 wiki writes \"An evil vampyre.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "route_vanstrom_klause_vamp_wingsgrow-spawns"
@@ -220,9 +247,18 @@ status = "settled"
 [[facts]]
 id = "route_vanstrom_klause_vamp-identity"
 section = "identity"
-claim = "name 'Vanstrom Klause'; examine 'An evil vampire.'; ops: 1=Talk-to; size 2"
+claim = "name 'Vanstrom Klause'; ops: 1=Talk-to; size 2"
 sources = ["c-route_vanstrom_klause_vamp"]
 status = "settled"
+
+[[facts]]
+id = "route_vanstrom_klause_vamp-examine"
+section = "identity"
+claim = "Examine text \"An evil vampyre.\"."
+sources = ["wiki-vanstrom-klause"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"An evil vampire.\"; the 2011 wiki writes \"An evil vampyre.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "route_vanstrom_klause_vamp-spawns"
@@ -234,9 +270,17 @@ status = "settled"
 [[facts]]
 id = "myq3_vanstrom_klause_vampyre_attack-identity"
 section = "identity"
-claim = "name 'Vanstrom Klause'; examine 'An evil vampyre.'; ops: 2=Attack; size 1"
+claim = "name 'Vanstrom Klause'; ops: 2=Attack; size 1"
 sources = ["c-myq3_vanstrom_klause_vampyre_attack"]
 status = "settled"
+
+[[facts]]
+id = "myq3_vanstrom_klause_vampyre_attack-examine"
+section = "identity"
+claim = "Examine text \"An evil vampyre.\"."
+sources = ["wiki-vanstrom-klause"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "myq3_vanstrom_klause_vampyre_attack-anims"
@@ -244,7 +288,15 @@ section = "animations"
 claim = "bas bas_1014"
 sources = ["c-myq3_vanstrom_klause_vampyre_attack"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1098; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1098; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1098 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "myq3_vanstrom_klause_vampyre_attack-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1098; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1098; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1098 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "myq3_vanstrom_klause_vampyre_attack-spawns"

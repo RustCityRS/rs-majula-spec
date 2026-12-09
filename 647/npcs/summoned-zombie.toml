@@ -146,7 +146,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Summoned Zombie after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -163,14 +163,31 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "summonedzombie-identity"
 section = "identity"
-claim = "name 'Summoned Zombie'; examine 'The living dead.'; ops: 2=Attack; size 1; huntmode cowardly; huntrange 1"
+claim = "name 'Summoned Zombie'; ops: 2=Attack; size 1"
 sources = ["c-summonedzombie"]
 status = "settled"
 
 [[facts]]
+id = "summonedzombie-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): huntmode cowardly; huntrange 1"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "summonedzombie-examine"
+section = "identity"
+claim = "Examine text \"The living dead.\"."
+sources = ["wiki-summoned-zombie"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "summonedzombie-combat"
 section = "combat"
-claim = "level 13; hitpoints 220; attack 8; defence 10; strength 9; damagetype ^crush_style; undead ^true"
+claim = "level 13"
 sources = ["c-summonedzombie"]
 status = "settled"
 
@@ -197,11 +214,38 @@ claim = "2011 wiki Summoned Zombie lists levels 20"
 sources = ["wiki-summoned-zombie"]
 
 [[facts]]
+id = "summonedzombie-lp"
+section = "combat"
+claim = "Life points 220."
+sources = ["wiki-summoned-zombie"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 220"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "summonedzombie-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 8; defence 10; strength 9; damagetype ^crush_style; undead ^true"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "summonedzombie-anims"
 section = "animations"
-claim = "bas bas_67; attack_anim zombie_attack; defend_anim zombie_block; death_anim zombie_update_death_normal; attack_sound zombie_attack; defend_sound zombie_hit; death_sound zombie_death"
+claim = "bas bas_67"
 sources = ["c-summonedzombie"]
 status = "settled"
+
+[[facts]]
+id = "summonedzombie-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim zombie_attack; defend_anim zombie_block; death_anim zombie_update_death_normal; attack_sound zombie_attack; defend_sound zombie_hit; death_sound zombie_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "summonedzombie-spawns"

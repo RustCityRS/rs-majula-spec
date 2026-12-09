@@ -129,51 +129,73 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Irvig Senay after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "irvig_senay-identity"
 section = "identity"
-claim = "name 'Irvig Senay'; examine 'The spirit of a long-dead warrior.'; ops: 1=Talk-to, 2=Attack; size 1; wander 3; max range 40; respawn 102 ticks; huntmode aggressive_melee; huntrange 1"
+claim = "name 'Irvig Senay'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-irvig_senay"]
 status = "settled"
+
+[[facts]]
+id = "irvig_senay-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 3; max range 40; respawn 102 ticks; huntmode aggressive_melee; huntrange 1"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "irvig_senay-examine"
+section = "identity"
+claim = "Examine text \"The spirit of a long-dead warrior.\"."
+sources = ["wiki-irvig-senay"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "irvig_senay-combat"
 section = "combat"
-claim = "level 100; hitpoints 1250; attack 76; defence 81; strength 74; magic 0; ranged 0; attackbonus 29; strengthbonus 31; stabdefence 27; slashdefence 31; crushdefence 29; magicdefence -1; rangedefence 29; damagetype ^slash_style"
+claim = "level 100; attackbonus 29; strengthbonus 31; stabdefence 27; slashdefence 31; crushdefence 29; magicdefence -1; rangedefence 29"
 sources = ["c-irvig_senay"]
 status = "settled"
 
 [[facts]]
-id = "irvig_senay-lp-conflict"
+id = "irvig_senay-lp"
 section = "combat"
-claim = "life points of irvig_senay"
-status = "conflict"
+claim = "Life points 1260."
+sources = ["wiki-irvig-senay"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 1250; the 2011 wiki Irvig Senay lists LP 1260."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "irvig_senay-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 76; defence 81; strength 74; magic 0; ranged 0; damagetype ^slash_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 1250"
-sources = ["c-irvig_senay"]
-[[facts.alternatives]]
-claim = "2011 wiki Irvig Senay lists LP 1260"
-sources = ["wiki-irvig-senay"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 1250"
-sources = ["c-irvig_senay"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Irvig Senay lists LP 1260"
-sources = ["wiki-irvig-senay"]
 
 [[facts]]
 id = "irvig_senay-anims"
 section = "animations"
-claim = "bas bas_70; attack_anim skeleton_trans_attack; defend_anim skeleton_trans_block; death_anim skeleton_trans_death; attack_sound skeleton_attack; defend_sound skelly_hit; death_sound skeleton_death"
+claim = "bas bas_70"
 sources = ["c-irvig_senay"]
 status = "settled"
+
+[[facts]]
+id = "irvig_senay-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim skeleton_trans_attack; defend_anim skeleton_trans_block; death_anim skeleton_trans_death; attack_sound skeleton_attack; defend_sound skelly_hit; death_sound skeleton_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "irvig_senay-spawns"

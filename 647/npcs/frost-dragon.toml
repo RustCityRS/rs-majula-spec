@@ -206,7 +206,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Frost dragon after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -223,9 +223,18 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "frost_dragon_1-identity"
 section = "identity"
-claim = "name 'Frost dragon'; examine 'Young but still dangerous.'; ops: 2=Attack; size 4"
+claim = "name 'Frost dragon'; ops: 2=Attack; size 4"
 sources = ["c-frost_dragon_1"]
 status = "settled"
+
+[[facts]]
+id = "frost_dragon_1-examine"
+section = "identity"
+claim = "Examine text \"A dragon covered ice.\"."
+sources = ["wiki-frost-dragon"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"Young but still dangerous.\"; the 2011 wiki writes \"A dragon covered ice.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "frost_dragon_1-anims"
@@ -233,7 +242,15 @@ section = "animations"
 claim = "bas bas_1755"
 sources = ["c-frost_dragon_1"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2781; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2781; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2781 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "frost_dragon_1-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2781; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2781; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2781 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "frost_dragon_1-spawns"
@@ -250,12 +267,29 @@ sources = ["c-rand_frost_dragon_1"]
 status = "settled"
 
 [[facts]]
+id = "rand_frost_dragon_1-examine"
+section = "identity"
+claim = "Examine text \"A dragon covered ice.\"."
+sources = ["wiki-frost-dragon"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "rand_frost_dragon_1-anims"
 section = "animations"
 claim = "bas bas_1755"
 sources = ["c-rand_frost_dragon_1"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2781; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2781; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2781 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_frost_dragon_1-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2781; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2781; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2781 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_frost_dragon_1-spawns"
@@ -272,12 +306,29 @@ sources = ["c-rand_frost_dragon_2"]
 status = "settled"
 
 [[facts]]
+id = "rand_frost_dragon_2-examine"
+section = "identity"
+claim = "Examine text \"A dragon covered ice.\"."
+sources = ["wiki-frost-dragon"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "rand_frost_dragon_2-anims"
 section = "animations"
 claim = "bas bas_1755"
 sources = ["c-rand_frost_dragon_2"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2781; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2781; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2781 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_frost_dragon_2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2781; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2781; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2781 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_frost_dragon_2-spawns"
@@ -294,12 +345,29 @@ sources = ["c-rand_frost_dragon_3"]
 status = "settled"
 
 [[facts]]
+id = "rand_frost_dragon_3-examine"
+section = "identity"
+claim = "Examine text \"A dragon covered ice.\"."
+sources = ["wiki-frost-dragon"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "rand_frost_dragon_3-anims"
 section = "animations"
 claim = "bas bas_1755"
 sources = ["c-rand_frost_dragon_3"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2781; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2781; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2781 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_frost_dragon_3-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2781; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2781; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2781 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_frost_dragon_3-spawns"
@@ -316,12 +384,29 @@ sources = ["c-rand_frost_dragon_4"]
 status = "settled"
 
 [[facts]]
+id = "rand_frost_dragon_4-examine"
+section = "identity"
+claim = "Examine text \"A dragon covered ice.\"."
+sources = ["wiki-frost-dragon"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "rand_frost_dragon_4-anims"
 section = "animations"
 claim = "bas bas_1755"
 sources = ["c-rand_frost_dragon_4"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2781; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2781; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2781 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_frost_dragon_4-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2781; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2781; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2781 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_frost_dragon_4-spawns"
@@ -338,12 +423,29 @@ sources = ["c-rand_frost_dragon_5"]
 status = "settled"
 
 [[facts]]
+id = "rand_frost_dragon_5-examine"
+section = "identity"
+claim = "Examine text \"A dragon covered ice.\"."
+sources = ["wiki-frost-dragon"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "rand_frost_dragon_5-anims"
 section = "animations"
 claim = "bas bas_1755"
 sources = ["c-rand_frost_dragon_5"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2781; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2781; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2781 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_frost_dragon_5-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2781; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2781; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2781 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_frost_dragon_5-spawns"
@@ -360,12 +462,29 @@ sources = ["c-rand_frost_dragon_6"]
 status = "settled"
 
 [[facts]]
+id = "rand_frost_dragon_6-examine"
+section = "identity"
+claim = "Examine text \"A dragon covered ice.\"."
+sources = ["wiki-frost-dragon"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "rand_frost_dragon_6-anims"
 section = "animations"
 claim = "bas bas_1755"
 sources = ["c-rand_frost_dragon_6"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2781; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2781; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2781 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_frost_dragon_6-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2781; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2781; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2781 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_frost_dragon_6-spawns"
@@ -377,9 +496,18 @@ status = "settled"
 [[facts]]
 id = "frost_dragon_2-identity"
 section = "identity"
-claim = "name 'Frost dragon'; examine 'A dragon covered in frost and ice.'; ops: 2=Attack; size 4"
+claim = "name 'Frost dragon'; ops: 2=Attack; size 4"
 sources = ["c-frost_dragon_2"]
 status = "settled"
+
+[[facts]]
+id = "frost_dragon_2-examine"
+section = "identity"
+claim = "Examine text \"A dragon covered ice.\"."
+sources = ["wiki-frost-dragon"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A dragon covered in frost and ice.\"; the 2011 wiki writes \"A dragon covered ice.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "frost_dragon_2-anims"
@@ -387,7 +515,15 @@ section = "animations"
 claim = "bas bas_1755"
 sources = ["c-frost_dragon_2"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2781; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2781; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2781 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "frost_dragon_2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2781; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2781; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2781 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "frost_dragon_2-spawns"
@@ -404,12 +540,29 @@ sources = ["c-frost_dragon_3"]
 status = "settled"
 
 [[facts]]
+id = "frost_dragon_3-examine"
+section = "identity"
+claim = "Examine text \"A dragon covered ice.\"."
+sources = ["wiki-frost-dragon"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "frost_dragon_3-anims"
 section = "animations"
 claim = "bas bas_1755"
 sources = ["c-frost_dragon_3"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2781; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2781; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2781 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "frost_dragon_3-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2781; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2781; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2781 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "frost_dragon_3-spawns"
@@ -426,12 +579,29 @@ sources = ["c-frost_dragon_4"]
 status = "settled"
 
 [[facts]]
+id = "frost_dragon_4-examine"
+section = "identity"
+claim = "Examine text \"A dragon covered ice.\"."
+sources = ["wiki-frost-dragon"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "frost_dragon_4-anims"
 section = "animations"
 claim = "bas bas_1755"
 sources = ["c-frost_dragon_4"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2781; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2781; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2781 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "frost_dragon_4-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2781; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2781; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2781 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "frost_dragon_4-spawns"
@@ -448,12 +618,29 @@ sources = ["c-frost_dragon_5"]
 status = "settled"
 
 [[facts]]
+id = "frost_dragon_5-examine"
+section = "identity"
+claim = "Examine text \"A dragon covered ice.\"."
+sources = ["wiki-frost-dragon"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "frost_dragon_5-anims"
 section = "animations"
 claim = "bas bas_1755"
 sources = ["c-frost_dragon_5"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2781; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2781; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2781 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "frost_dragon_5-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2781; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2781; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2781 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "frost_dragon_5-spawns"

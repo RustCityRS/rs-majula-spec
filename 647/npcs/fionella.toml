@@ -49,22 +49,49 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Fionella after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "fionella-identity"
 section = "identity"
-claim = "name 'Fionella'; examine 'She sells general items at the Legends' Guild.'; ops: 1=Talk-to, 3=Trade; size 1; category shop_keeper; wander 3; params owned_shop=generallegends, shop_sell_multiplier=1550, shop_buy_multiplier=550, shop_delta=10, shop_title=Legends Guild General Store."
+claim = "name 'Fionella'; ops: 1=Talk-to, 3=Trade; size 1"
 sources = ["c-fionella"]
 status = "settled"
 
 [[facts]]
+id = "fionella-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category shop_keeper; wander 3; params owned_shop=generallegends, shop_sell_multiplier=1550, shop_buy_multiplier=550, shop_delta=10, shop_title=Legends Guild General Store."
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "fionella-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"She sells general items at the Legends' Guild.\""
+needs = "a 2011 source for the examine text"
+sources = []
+
+[[facts]]
 id = "fionella-combat"
 section = "combat"
-claim = "level 0; damagetype ^crush_style"
+claim = "level 0"
 sources = ["c-fionella"]
 status = "settled"
+
+[[facts]]
+id = "fionella-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "fionella-spawns"

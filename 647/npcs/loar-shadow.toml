@@ -42,30 +42,74 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Loar Shadow after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "shadeshadow_level1-identity"
 section = "identity"
-claim = "name 'Loar Shadow'; examine 'A shadowy sort of entity, kind of creepy looking.'; ops: 2=Attack; size 1; category shade; wander 30; max range 60; respawn 35 ticks; huntmode shades; huntrange 3; moverestrict blocked+normal; params next_npc_type=shade_level1"
+claim = "name 'Loar Shadow'; ops: 2=Attack; size 1"
 sources = ["c-shadeshadow_level1"]
 status = "settled"
+
+[[facts]]
+id = "shadeshadow_level1-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category shade; wander 30; max range 60; respawn 35 ticks; huntmode shades; huntrange 3; moverestrict blocked+normal; params next_npc_type=shade_level1"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "shadeshadow_level1-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A shadowy sort of entity, kind of creepy looking.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "shadeshadow_level1-combat"
 section = "combat"
-claim = "level 40; hitpoints 380; attack 45; defence 26; strength 30; magic 0; ranged 0; damagetype ^crush_style; undead ^true"
+claim = "level 40"
 sources = ["c-shadeshadow_level1"]
 status = "settled"
 
 [[facts]]
+id = "shadeshadow_level1-lp"
+section = "combat"
+claim = "Life points."
+status = "unknown"
+note = "647 server config (not a 2011 source): hitpoints 380"
+needs = "a 2011 source for this npc's life points"
+sources = []
+
+[[facts]]
+id = "shadeshadow_level1-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 45; defence 26; strength 30; magic 0; ranged 0; damagetype ^crush_style; undead ^true"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "shadeshadow_level1-anims"
 section = "animations"
-claim = "bas bas_880; attack_anim shade_attack; defend_anim shade_block; death_anim shade_sink; attack_sound shade_attack; defend_sound shade_hit; death_sound shade_death"
+claim = "bas bas_880"
 sources = ["c-shadeshadow_level1"]
 status = "settled"
-note = "IMPL BUG: attack_anim shade_attack is on skeleton base 649; the npc model is base 651; defend_anim shade_block is on skeleton base 649; the npc model is base 651; death_anim shade_sink is on skeleton base 649; the npc model is base 651 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "shadeshadow_level1-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: attack_anim shade_attack is on skeleton base 649; the npc model is base 651; defend_anim shade_block is on skeleton base 649; the npc model is base 651; death_anim shade_sink is on skeleton base 649; the npc model is base 651 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): attack_anim shade_attack; defend_anim shade_block; death_anim shade_sink; attack_sound shade_attack; defend_sound shade_hit; death_sound shade_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "shadeshadow_level1-spawns"

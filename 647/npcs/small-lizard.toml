@@ -151,7 +151,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Small Lizard after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -168,9 +168,18 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "slayer_lizard_small1_green-identity"
 section = "identity"
-claim = "name 'Small Lizard'; examine 'A small cold-blooded creature, partial to warmth.'; ops: 2=Attack; size 1"
+claim = "name 'Small Lizard'; ops: 2=Attack; size 1"
 sources = ["c-slayer_lizard_small1_green"]
 status = "settled"
+
+[[facts]]
+id = "slayer_lizard_small1_green-examine"
+section = "identity"
+claim = "Examine text \"\"A small cold-blooded creature, partial to warmth.\"\"."
+sources = ["wiki-small-lizard"]
+status = "single"
+note = "647 server desc (not a 2011 source) is \"A small cold-blooded creature, partial to warmth.\": the same words with different case or punctuation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "slayer_lizard_small1_green-anims"
@@ -178,7 +187,15 @@ section = "animations"
 claim = "bas bas_641"
 sources = ["c-slayer_lizard_small1_green"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 814; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 814; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 814 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "slayer_lizard_small1_green-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 814; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 814; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 814 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "slayer_lizard_small1_green-spawns"
@@ -195,12 +212,29 @@ sources = ["c-slayer_lizard_small2_sandy"]
 status = "settled"
 
 [[facts]]
+id = "slayer_lizard_small2_sandy-examine"
+section = "identity"
+claim = "Examine text \"\"A small cold-blooded creature, partial to warmth.\"\"."
+sources = ["wiki-small-lizard"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "slayer_lizard_small2_sandy-anims"
 section = "animations"
 claim = "bas bas_641"
 sources = ["c-slayer_lizard_small2_sandy"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 814; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 814; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 814 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "slayer_lizard_small2_sandy-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 814; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 814; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 814 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "slayer_lizard_small2_sandy-spawns"

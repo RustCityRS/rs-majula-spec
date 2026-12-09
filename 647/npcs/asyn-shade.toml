@@ -154,51 +154,73 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Asyn Shade after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "shade_level4-identity"
 section = "identity"
-claim = "name 'Asyn Shade'; examine 'The shadowy remains of a long departed soul.'; ops: 2=Attack; size 1; category shade; wander 7; max range 11; respawn 50 ticks; huntmode cowardly; params shadeshadow=shadeshadow_level4"
+claim = "name 'Asyn Shade'; ops: 2=Attack; size 1"
 sources = ["c-shade_level4"]
 status = "settled"
+
+[[facts]]
+id = "shade_level4-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category shade; wander 7; max range 11; respawn 50 ticks; huntmode cowardly; params shadeshadow=shadeshadow_level4"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "shade_level4-examine"
+section = "identity"
+claim = "Examine text \"The shadowy remains of a long departed soul.\"."
+sources = ["wiki-asyn-shade"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "shade_level4-combat"
 section = "combat"
-claim = "level 100; hitpoints 900; attack 102; defence 70; strength 84; magic 0; ranged 0; damagetype ^crush_style; undead ^true"
+claim = "level 100"
 sources = ["c-shade_level4"]
 status = "settled"
 
 [[facts]]
-id = "shade_level4-lp-conflict"
+id = "shade_level4-lp"
 section = "combat"
-claim = "life points of shade_level4"
-status = "conflict"
+claim = "Life points 920."
+sources = ["wiki-asyn-shade"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 900; the 2011 wiki Asyn shade lists LP 920."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "shade_level4-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 102; defence 70; strength 84; magic 0; ranged 0; damagetype ^crush_style; undead ^true"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 900"
-sources = ["c-shade_level4"]
-[[facts.alternatives]]
-claim = "2011 wiki Asyn shade lists LP 920"
-sources = ["wiki-asyn-shade"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 900"
-sources = ["c-shade_level4"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Asyn shade lists LP 920"
-sources = ["wiki-asyn-shade"]
 
 [[facts]]
 id = "shade_level4-anims"
 section = "animations"
-claim = "bas bas_169; attack_anim shade_attack; defend_anim shade_block; death_anim shade_sink; attack_sound shade_attack; defend_sound shade_hit; death_sound shade_death"
+claim = "bas bas_169"
 sources = ["c-shade_level4"]
 status = "settled"
+
+[[facts]]
+id = "shade_level4-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim shade_attack; defend_anim shade_block; death_anim shade_sink; attack_sound shade_attack; defend_sound shade_hit; death_sound shade_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "shade_level4-spawns"

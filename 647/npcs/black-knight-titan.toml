@@ -146,7 +146,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Black Knight Titan after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -163,23 +163,67 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "black_knight_titan-identity"
 section = "identity"
-claim = "name 'Black Knight Titan'; examine 'He looks mean and powerful.'; ops: 1=Talk-to, 2=Attack; size 1; wander 0; max range 0; respawn 10 ticks; moverestrict nomove"
+claim = "name 'Black Knight Titan'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-black_knight_titan"]
 status = "settled"
+
+[[facts]]
+id = "black_knight_titan-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0; max range 0; respawn 10 ticks; moverestrict nomove"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "black_knight_titan-examine"
+section = "identity"
+claim = "Examine text \"He looks mean and powerful.\"."
+sources = ["wiki-black-knight-titan"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "black_knight_titan-combat"
 section = "combat"
-claim = "level 120; hitpoints 1420; attack 91; defence 91; strength 100; attackbonus 27; strengthbonus 22; stabdefence 18; slashdefence 27; crushdefence 18; magicdefence 1000; rangedefence 1000; damagetype ^crush_style; attackrate 7"
+claim = "level 120; attackbonus 27; strengthbonus 22; stabdefence 18; slashdefence 27; crushdefence 18; magicdefence 1000; rangedefence 1000"
 sources = ["c-black_knight_titan"]
 status = "settled"
 
 [[facts]]
+id = "black_knight_titan-lp"
+section = "combat"
+claim = "Life points 1420."
+sources = ["wiki-black-knight-titan"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 1420"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "black_knight_titan-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 91; defence 91; strength 100; damagetype ^crush_style; attackrate 7"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "black_knight_titan-anims"
 section = "animations"
-claim = "bas bas_59; attack_anim giant_attack; defend_anim giant_block; death_anim giant_death; defend_sound blade5"
+claim = "bas bas_59"
 sources = ["c-black_knight_titan"]
 status = "settled"
+
+[[facts]]
+id = "black_knight_titan-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim giant_attack; defend_anim giant_block; death_anim giant_death; defend_sound blade5"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "black_knight_titan-spawns"

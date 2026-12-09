@@ -130,7 +130,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Berserk barbarian spirit after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -147,9 +147,17 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "brut_angry_spirit3-identity"
 section = "identity"
-claim = "name 'Berserk barbarian spirit'; examine 'He looks a tad upset.'; ops: 2=Attack; size 1"
+claim = "name 'Berserk barbarian spirit'; ops: 2=Attack; size 1"
 sources = ["c-brut_angry_spirit3"]
 status = "settled"
+
+[[facts]]
+id = "brut_angry_spirit3-examine"
+section = "identity"
+claim = "Examine text \"He looks a tad upset.\"."
+sources = ["wiki-berserk-barbarian-spirit"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "brut_angry_spirit3-anims"
@@ -157,7 +165,15 @@ section = "animations"
 claim = "bas bas_1250"
 sources = ["c-brut_angry_spirit3"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1526; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1526; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1526 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "brut_angry_spirit3-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1526; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1526; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1526 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "brut_angry_spirit3-spawns"

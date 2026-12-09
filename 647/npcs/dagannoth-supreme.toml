@@ -154,7 +154,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Dagannoth Supreme after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -171,9 +171,18 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "dagcave_ranged_boss-identity"
 section = "identity"
-claim = "name 'Dagannoth Supreme'; examine 'The dagannoth king responsible for the death of the Bukalla.'; ops: 2=Attack; size 3"
+claim = "name 'Dagannoth Supreme'; ops: 2=Attack; size 3"
 sources = ["c-dagcave_ranged_boss"]
 status = "settled"
+
+[[facts]]
+id = "dagcave_ranged_boss-examine"
+section = "identity"
+claim = "Examine text \"The Dagannoth King responsible for the death of Bukalla.\"."
+sources = ["wiki-dagannoth-supreme"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"The dagannoth king responsible for the death of the Bukalla.\"; the 2011 wiki writes \"The Dagannoth King responsible for the death of Bukalla.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "dagcave_ranged_boss-anims"
@@ -181,7 +190,15 @@ section = "animations"
 claim = "bas bas_453"
 sources = ["c-dagcave_ranged_boss"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 16; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 16; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 16 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "dagcave_ranged_boss-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 16; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 16; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 16 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "dagcave_ranged_boss-spawns"

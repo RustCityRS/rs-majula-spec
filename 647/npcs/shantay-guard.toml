@@ -156,7 +156,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Shantay Guard after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -173,16 +173,51 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "shantay_guard-identity"
 section = "identity"
-claim = "name 'Shantay Guard'; examine 'He patrols the Shantay Pass.'; ops: 2=Attack; size 1; wander 3; max range 5; respawn 100 ticks"
+claim = "name 'Shantay Guard'; ops: 2=Attack; size 1"
 sources = ["c-shantay_guard"]
 status = "settled"
 
 [[facts]]
+id = "shantay_guard-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 3; max range 5; respawn 100 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "shantay_guard-examine"
+section = "identity"
+claim = "Examine text \"He patrols the Shantay Pass.\"."
+sources = ["wiki-shantay-guard"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "shantay_guard-combat"
 section = "combat"
-claim = "level 22; hitpoints 320; attack 17; defence 16; strength 16; magic 0; ranged 0; attackbonus 11; strengthbonus 12; stabdefence 12; slashdefence 15; crushdefence 18; magicdefence 6; rangedefence 15; damagetype ^stab_style"
+claim = "level 22; attackbonus 11; strengthbonus 12; stabdefence 12; slashdefence 15; crushdefence 18; magicdefence 6; rangedefence 15"
 sources = ["c-shantay_guard"]
 status = "settled"
+
+[[facts]]
+id = "shantay_guard-lp"
+section = "combat"
+claim = "Life points 320."
+sources = ["wiki-shantay-guard"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 320"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "shantay_guard-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 17; defence 16; strength 16; magic 0; ranged 0; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "shantay_guard-void"
@@ -195,9 +230,18 @@ needs = "a May 2011 source; Void is 634"
 [[facts]]
 id = "shantay_guard-anims"
 section = "animations"
-claim = "bas bas_4; attack_anim human_sword_slash; defend_anim human_sword_def; attack_sound armed_skeleton"
+claim = "bas bas_4"
 sources = ["c-shantay_guard"]
 status = "settled"
+
+[[facts]]
+id = "shantay_guard-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_sword_slash; defend_anim human_sword_def; attack_sound armed_skeleton"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "shantay_guard-spawns"
@@ -209,23 +253,67 @@ status = "settled"
 [[facts]]
 id = "shantay_guard_still-identity"
 section = "identity"
-claim = "name 'Shantay Guard'; examine 'He patrols the Shantay Pass.'; ops: 1=Talk-to; size 1; wander 0; respawn 100 ticks; defaultmode none; moverestrict nomove"
+claim = "name 'Shantay Guard'; ops: 1=Talk-to; size 1"
 sources = ["c-shantay_guard_still"]
 status = "settled"
+
+[[facts]]
+id = "shantay_guard_still-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0; respawn 100 ticks; defaultmode none; moverestrict nomove"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "shantay_guard_still-examine"
+section = "identity"
+claim = "Examine text \"He patrols the Shantay Pass.\"."
+sources = ["wiki-shantay-guard"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "shantay_guard_still-combat"
 section = "combat"
-claim = "level 0; hitpoints 320; attack 17; defence 16; strength 16; magic 0; ranged 0; attackbonus 11; strengthbonus 12; stabdefence 12; slashdefence 15; crushdefence 18; magicdefence 6; rangedefence 15; damagetype ^stab_style"
+claim = "level 0; attackbonus 11; strengthbonus 12; stabdefence 12; slashdefence 15; crushdefence 18; magicdefence 6; rangedefence 15"
 sources = ["c-shantay_guard_still"]
 status = "settled"
 
 [[facts]]
+id = "shantay_guard_still-lp"
+section = "combat"
+claim = "Life points 320."
+sources = ["wiki-shantay-guard"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 320"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "shantay_guard_still-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 17; defence 16; strength 16; magic 0; ranged 0; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "shantay_guard_still-anims"
 section = "animations"
-claim = "bas bas_4; attack_anim human_sword_slash; defend_anim human_sword_def; attack_sound armed_skeleton"
+claim = "bas bas_4"
 sources = ["c-shantay_guard_still"]
 status = "settled"
+
+[[facts]]
+id = "shantay_guard_still-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_sword_slash; defend_anim human_sword_def; attack_sound armed_skeleton"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "shantay_guard_still-spawns"

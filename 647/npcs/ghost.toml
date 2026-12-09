@@ -469,7 +469,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Ghost after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -485,23 +485,67 @@ sources = []
 [[facts]]
 id = "ghost-identity"
 section = "identity"
-claim = "name 'Ghost'; examine 'Eeek! A ghost!'; ops: 2=Attack; size 1; wander 8; max range 10; respawn 80 ticks; huntmode cowardly; huntrange 1"
+claim = "name 'Ghost'; ops: 2=Attack; size 1"
 sources = ["c-ghost"]
 status = "settled"
+
+[[facts]]
+id = "ghost-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 8; max range 10; respawn 80 ticks; huntmode cowardly; huntrange 1"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "ghost-examine"
+section = "identity"
+claim = "Examine text \"Eeek! A ghost!\"."
+sources = ["wiki-ghost"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "ghost-combat"
 section = "combat"
-claim = "level 19; hitpoints 250; attack 13; defence 18; strength 13; stabdefence 5; slashdefence 5; crushdefence 5; magicdefence -5; rangedefence 5; damagetype ^crush_style; undead ^true"
+claim = "level 19; stabdefence 5; slashdefence 5; crushdefence 5; magicdefence -5; rangedefence 5"
 sources = ["c-ghost"]
 status = "settled"
 
 [[facts]]
+id = "ghost-lp"
+section = "combat"
+claim = "Life points: one of 250, 200, 300, 750, 800 (the wiki page covers several variants)."
+sources = ["wiki-ghost"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 250"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "ghost-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 13; defence 18; strength 13; damagetype ^crush_style; undead ^true"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "ghost-anims"
 section = "animations"
-claim = "bas bas_73; attack_anim ghost_update_tendrill_attack; defend_anim ghost_update_tendrill_defend; death_anim ghost_update_tendrill_death; attack_sound ghost_attack; defend_sound ghost_hit; death_sound ghost_death"
+claim = "bas bas_73"
 sources = ["c-ghost"]
 status = "settled"
+
+[[facts]]
+id = "ghost-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim ghost_update_tendrill_attack; defend_anim ghost_update_tendrill_defend; death_anim ghost_update_tendrill_death; attack_sound ghost_attack; defend_sound ghost_hit; death_sound ghost_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "ghost-spawns"
@@ -513,23 +557,67 @@ status = "settled"
 [[facts]]
 id = "house_ghost-identity"
 section = "identity"
-claim = "name 'Ghost'; examine 'Eeek! A ghost!'; ops: 2=Attack; size 1; respawn 80 ticks"
+claim = "name 'Ghost'; ops: 2=Attack; size 1"
 sources = ["c-house_ghost"]
 status = "settled"
+
+[[facts]]
+id = "house_ghost-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): respawn 80 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "house_ghost-examine"
+section = "identity"
+claim = "Examine text \"Eeek! A ghost!\"."
+sources = ["wiki-ghost"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "house_ghost-combat"
 section = "combat"
-claim = "level 19; hitpoints 250; attack 13; defence 18; strength 13; stabdefence 5; slashdefence 5; crushdefence 5; magicdefence -5; rangedefence 5; damagetype ^crush_style; undead ^true"
+claim = "level 19; stabdefence 5; slashdefence 5; crushdefence 5; magicdefence -5; rangedefence 5"
 sources = ["c-house_ghost"]
 status = "settled"
 
 [[facts]]
+id = "house_ghost-lp"
+section = "combat"
+claim = "Life points: one of 250, 200, 300, 750, 800 (the wiki page covers several variants)."
+sources = ["wiki-ghost"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 250"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "house_ghost-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 13; defence 18; strength 13; damagetype ^crush_style; undead ^true"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "house_ghost-anims"
 section = "animations"
-claim = "bas bas_74; attack_anim ghost_update_normal_attack; defend_anim seq_5533; death_anim ghost_update_normal_death; attack_sound ghost_attack; defend_sound ghost_hit; death_sound ghost_death"
+claim = "bas bas_74"
 sources = ["c-house_ghost"]
 status = "settled"
+
+[[facts]]
+id = "house_ghost-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim ghost_update_normal_attack; defend_anim seq_5533; death_anim ghost_update_normal_death; attack_sound ghost_attack; defend_sound ghost_hit; death_sound ghost_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "house_ghost-spawns"
@@ -541,24 +629,68 @@ status = "settled"
 [[facts]]
 id = "zamorakghost-identity"
 section = "identity"
-claim = "name 'Ghost'; examine 'Spooky.'; ops: 1=Talk-to, 2=Attack; size 1; respawn 100 ticks"
+claim = "name 'Ghost'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-zamorakghost"]
 status = "settled"
+
+[[facts]]
+id = "zamorakghost-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): respawn 100 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "zamorakghost-examine"
+section = "identity"
+claim = "Examine text \"Eeek! A ghost!\"."
+sources = ["wiki-ghost"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"Spooky.\"; the 2011 wiki writes \"Eeek! A ghost!\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "zamorakghost-combat"
 section = "combat"
-claim = "level 24; hitpoints 200; attack 23; defence 23; strength 20; damagetype ^crush_style; undead ^true"
+claim = "level 24"
 sources = ["c-zamorakghost"]
 status = "settled"
 
 [[facts]]
+id = "zamorakghost-lp"
+section = "combat"
+claim = "Life points: one of 250, 200, 300, 750, 800 (the wiki page covers several variants)."
+sources = ["wiki-ghost"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 200"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "zamorakghost-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 23; defence 23; strength 20; damagetype ^crush_style; undead ^true"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "zamorakghost-anims"
 section = "animations"
-claim = "bas bas_73; attack_anim ghost_attack; defend_anim ghost_block; death_anim ghost_death; attack_sound ghost_attack; defend_sound ghost_hit; death_sound ghost_death"
+claim = "bas bas_73"
 sources = ["c-zamorakghost"]
 status = "settled"
-note = "IMPL BUG: attack_anim ghost_attack is on skeleton base 301; the npc model is base 1290; defend_anim ghost_block is on skeleton base 301; the npc model is base 1290; death_anim ghost_death is on skeleton base 301; the npc model is base 1290 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "zamorakghost-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: attack_anim ghost_attack is on skeleton base 301; the npc model is base 1290; defend_anim ghost_block is on skeleton base 301; the npc model is base 1290; death_anim ghost_death is on skeleton base 301; the npc model is base 1290 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): attack_anim ghost_attack; defend_anim ghost_block; death_anim ghost_death; attack_sound ghost_attack; defend_sound ghost_hit; death_sound ghost_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "zamorakghost-spawns"
@@ -570,17 +702,33 @@ status = "settled"
 [[facts]]
 id = "hauntedmine_suprise_ghost-identity"
 section = "identity"
-claim = "name 'Ghost'; examine 'Eeek! A ghost!'; ops: 2=Attack; size 1"
+claim = "name 'Ghost'; ops: 2=Attack; size 1"
 sources = ["c-hauntedmine_suprise_ghost"]
 status = "settled"
 
 [[facts]]
+id = "hauntedmine_suprise_ghost-examine"
+section = "identity"
+claim = "Examine text \"Eeek! A ghost!\"."
+sources = ["wiki-ghost"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "hauntedmine_suprise_ghost-anims"
 section = "animations"
-claim = "bas bas_73; attack_sound ghost_attack; defend_sound ghost_hit; death_sound ghost_death"
+claim = "bas bas_73"
 sources = ["c-hauntedmine_suprise_ghost"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1290; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1290; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1290 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "hauntedmine_suprise_ghost-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1290; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1290; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1290 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): attack_sound ghost_attack; defend_sound ghost_hit; death_sound ghost_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "hauntedmine_suprise_ghost-spawns"
@@ -597,12 +745,29 @@ sources = ["c-sos_death_ghost"]
 status = "settled"
 
 [[facts]]
+id = "sos_death_ghost-examine"
+section = "identity"
+claim = "Examine text \"Eeek! A ghost!\"."
+sources = ["wiki-ghost"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "sos_death_ghost-anims"
 section = "animations"
-claim = "bas bas_73; attack_sound ghost_attack; defend_sound ghost_hit; death_sound ghost_death"
+claim = "bas bas_73"
 sources = ["c-sos_death_ghost"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1290; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1290; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1290 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "sos_death_ghost-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1290; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1290; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1290 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): attack_sound ghost_attack; defend_sound ghost_hit; death_sound ghost_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "sos_death_ghost-spawns"
@@ -619,11 +784,29 @@ sources = ["c-sos_death_ghost2"]
 status = "settled"
 
 [[facts]]
+id = "sos_death_ghost2-examine"
+section = "identity"
+claim = "Examine text \"Eeek! A ghost!\"."
+sources = ["wiki-ghost"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "sos_death_ghost2-anims"
 section = "animations"
-claim = "bas bas_74; attack_anim ghost_update_normal_attack; defend_anim seq_5533; death_anim ghost_update_normal_death; attack_sound ghost_attack; defend_sound ghost_hit; death_sound ghost_death"
+claim = "bas bas_74"
 sources = ["c-sos_death_ghost2"]
 status = "settled"
+
+[[facts]]
+id = "sos_death_ghost2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim ghost_update_normal_attack; defend_anim seq_5533; death_anim ghost_update_normal_death; attack_sound ghost_attack; defend_sound ghost_hit; death_sound ghost_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "sos_death_ghost2-spawns"
@@ -635,23 +818,68 @@ status = "settled"
 [[facts]]
 id = "ghost2-identity"
 section = "identity"
-claim = "name 'Ghost'; ops: 2=Attack; size 1; respawn 80 ticks"
+claim = "name 'Ghost'; ops: 2=Attack; size 1"
 sources = ["c-ghost2"]
 status = "settled"
+
+[[facts]]
+id = "ghost2-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): respawn 80 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "ghost2-examine"
+section = "identity"
+claim = "Examine text \"Eeek! A ghost!\"."
+sources = ["wiki-ghost"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "ghost2-combat"
 section = "combat"
-claim = "level 19; hitpoints 250; attack 13; defence 18; strength 13; stabdefence 5; slashdefence 5; crushdefence 5; magicdefence -5; rangedefence 5; damagetype ^crush_style; undead ^true"
+claim = "level 19; stabdefence 5; slashdefence 5; crushdefence 5; magicdefence -5; rangedefence 5"
 sources = ["c-ghost2"]
 status = "settled"
 
 [[facts]]
+id = "ghost2-lp"
+section = "combat"
+claim = "Life points: one of 250, 200, 300, 750, 800 (the wiki page covers several variants)."
+sources = ["wiki-ghost"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 250"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "ghost2-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 13; defence 18; strength 13; damagetype ^crush_style; undead ^true"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "ghost2-anims"
 section = "animations"
-claim = "bas bas_74; attack_anim ghost_update_normal_attack; defend_anim seq_5533; death_anim ghost_update_normal_death; attack_sound ghost_attack; defend_sound ghost_hit; death_sound ghost_death"
+claim = "bas bas_74"
 sources = ["c-ghost2"]
 status = "settled"
+
+[[facts]]
+id = "ghost2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim ghost_update_normal_attack; defend_anim seq_5533; death_anim ghost_update_normal_death; attack_sound ghost_attack; defend_sound ghost_hit; death_sound ghost_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "ghost2-spawns"
@@ -663,23 +891,68 @@ status = "settled"
 [[facts]]
 id = "ghost3-identity"
 section = "identity"
-claim = "name 'Ghost'; ops: 2=Attack; size 1; respawn 80 ticks"
+claim = "name 'Ghost'; ops: 2=Attack; size 1"
 sources = ["c-ghost3"]
 status = "settled"
+
+[[facts]]
+id = "ghost3-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): respawn 80 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "ghost3-examine"
+section = "identity"
+claim = "Examine text \"Eeek! A ghost!\"."
+sources = ["wiki-ghost"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "ghost3-combat"
 section = "combat"
-claim = "level 19; hitpoints 250; attack 13; defence 18; strength 13; stabdefence 5; slashdefence 5; crushdefence 5; magicdefence -5; rangedefence 5; damagetype ^crush_style; undead ^true"
+claim = "level 19; stabdefence 5; slashdefence 5; crushdefence 5; magicdefence -5; rangedefence 5"
 sources = ["c-ghost3"]
 status = "settled"
 
 [[facts]]
+id = "ghost3-lp"
+section = "combat"
+claim = "Life points: one of 250, 200, 300, 750, 800 (the wiki page covers several variants)."
+sources = ["wiki-ghost"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 250"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "ghost3-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 13; defence 18; strength 13; damagetype ^crush_style; undead ^true"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "ghost3-anims"
 section = "animations"
-claim = "bas bas_74; attack_anim ghost_update_normal_attack; defend_anim seq_5533; death_anim ghost_update_normal_death; attack_sound ghost_attack; defend_sound ghost_hit; death_sound ghost_death"
+claim = "bas bas_74"
 sources = ["c-ghost3"]
 status = "settled"
+
+[[facts]]
+id = "ghost3-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim ghost_update_normal_attack; defend_anim seq_5533; death_anim ghost_update_normal_death; attack_sound ghost_attack; defend_sound ghost_hit; death_sound ghost_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "ghost3-spawns"
@@ -691,23 +964,68 @@ status = "settled"
 [[facts]]
 id = "ghost4-identity"
 section = "identity"
-claim = "name 'Ghost'; ops: 2=Attack; size 1; respawn 80 ticks"
+claim = "name 'Ghost'; ops: 2=Attack; size 1"
 sources = ["c-ghost4"]
 status = "settled"
+
+[[facts]]
+id = "ghost4-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): respawn 80 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "ghost4-examine"
+section = "identity"
+claim = "Examine text \"Eeek! A ghost!\"."
+sources = ["wiki-ghost"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "ghost4-combat"
 section = "combat"
-claim = "level 19; hitpoints 250; attack 13; defence 18; strength 13; stabdefence 5; slashdefence 5; crushdefence 5; magicdefence -5; rangedefence 5; damagetype ^crush_style; undead ^true"
+claim = "level 19; stabdefence 5; slashdefence 5; crushdefence 5; magicdefence -5; rangedefence 5"
 sources = ["c-ghost4"]
 status = "settled"
 
 [[facts]]
+id = "ghost4-lp"
+section = "combat"
+claim = "Life points: one of 250, 200, 300, 750, 800 (the wiki page covers several variants)."
+sources = ["wiki-ghost"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 250"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "ghost4-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 13; defence 18; strength 13; damagetype ^crush_style; undead ^true"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "ghost4-anims"
 section = "animations"
-claim = "bas bas_74; attack_anim ghost_update_normal_attack; defend_anim seq_5533; death_anim ghost_update_normal_death; attack_sound ghost_attack; defend_sound ghost_hit; death_sound ghost_death"
+claim = "bas bas_74"
 sources = ["c-ghost4"]
 status = "settled"
+
+[[facts]]
+id = "ghost4-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim ghost_update_normal_attack; defend_anim seq_5533; death_anim ghost_update_normal_death; attack_sound ghost_attack; defend_sound ghost_hit; death_sound ghost_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "ghost4-spawns"
@@ -719,23 +1037,68 @@ status = "settled"
 [[facts]]
 id = "ghost5-identity"
 section = "identity"
-claim = "name 'Ghost'; ops: 2=Attack; size 1; respawn 80 ticks"
+claim = "name 'Ghost'; ops: 2=Attack; size 1"
 sources = ["c-ghost5"]
 status = "settled"
+
+[[facts]]
+id = "ghost5-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): respawn 80 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "ghost5-examine"
+section = "identity"
+claim = "Examine text \"Eeek! A ghost!\"."
+sources = ["wiki-ghost"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "ghost5-combat"
 section = "combat"
-claim = "level 19; hitpoints 250; attack 13; defence 18; strength 13; stabdefence 5; slashdefence 5; crushdefence 5; magicdefence -5; rangedefence 5; damagetype ^crush_style; undead ^true"
+claim = "level 19; stabdefence 5; slashdefence 5; crushdefence 5; magicdefence -5; rangedefence 5"
 sources = ["c-ghost5"]
 status = "settled"
 
 [[facts]]
+id = "ghost5-lp"
+section = "combat"
+claim = "Life points: one of 250, 200, 300, 750, 800 (the wiki page covers several variants)."
+sources = ["wiki-ghost"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 250"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "ghost5-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 13; defence 18; strength 13; damagetype ^crush_style; undead ^true"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "ghost5-anims"
 section = "animations"
-claim = "bas bas_74; attack_anim ghost_update_normal_attack; defend_anim seq_5533; death_anim ghost_update_normal_death; attack_sound ghost_attack; defend_sound ghost_hit; death_sound ghost_death"
+claim = "bas bas_74"
 sources = ["c-ghost5"]
 status = "settled"
+
+[[facts]]
+id = "ghost5-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim ghost_update_normal_attack; defend_anim seq_5533; death_anim ghost_update_normal_death; attack_sound ghost_attack; defend_sound ghost_hit; death_sound ghost_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "ghost5-spawns"
@@ -747,23 +1110,68 @@ status = "settled"
 [[facts]]
 id = "ghost6-identity"
 section = "identity"
-claim = "name 'Ghost'; ops: 2=Attack; size 1; respawn 80 ticks"
+claim = "name 'Ghost'; ops: 2=Attack; size 1"
 sources = ["c-ghost6"]
 status = "settled"
+
+[[facts]]
+id = "ghost6-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): respawn 80 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "ghost6-examine"
+section = "identity"
+claim = "Examine text \"Eeek! A ghost!\"."
+sources = ["wiki-ghost"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "ghost6-combat"
 section = "combat"
-claim = "level 19; hitpoints 250; attack 13; defence 18; strength 13; stabdefence 5; slashdefence 5; crushdefence 5; magicdefence -5; rangedefence 5; damagetype ^crush_style; undead ^true"
+claim = "level 19; stabdefence 5; slashdefence 5; crushdefence 5; magicdefence -5; rangedefence 5"
 sources = ["c-ghost6"]
 status = "settled"
 
 [[facts]]
+id = "ghost6-lp"
+section = "combat"
+claim = "Life points: one of 250, 200, 300, 750, 800 (the wiki page covers several variants)."
+sources = ["wiki-ghost"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 250"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "ghost6-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 13; defence 18; strength 13; damagetype ^crush_style; undead ^true"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "ghost6-anims"
 section = "animations"
-claim = "bas bas_74; attack_anim ghost_update_normal_attack; defend_anim seq_5533; death_anim ghost_update_normal_death; attack_sound ghost_attack; defend_sound ghost_hit; death_sound ghost_death"
+claim = "bas bas_74"
 sources = ["c-ghost6"]
 status = "settled"
+
+[[facts]]
+id = "ghost6-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim ghost_update_normal_attack; defend_anim seq_5533; death_anim ghost_update_normal_death; attack_sound ghost_attack; defend_sound ghost_hit; death_sound ghost_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "ghost6-spawns"
@@ -775,23 +1183,68 @@ status = "settled"
 [[facts]]
 id = "ghost7-identity"
 section = "identity"
-claim = "name 'Ghost'; ops: 2=Attack; size 1; respawn 80 ticks"
+claim = "name 'Ghost'; ops: 2=Attack; size 1"
 sources = ["c-ghost7"]
 status = "settled"
+
+[[facts]]
+id = "ghost7-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): respawn 80 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "ghost7-examine"
+section = "identity"
+claim = "Examine text \"Eeek! A ghost!\"."
+sources = ["wiki-ghost"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "ghost7-combat"
 section = "combat"
-claim = "level 19; hitpoints 250; attack 13; defence 18; strength 13; stabdefence 5; slashdefence 5; crushdefence 5; magicdefence -5; rangedefence 5; damagetype ^crush_style; undead ^true"
+claim = "level 19; stabdefence 5; slashdefence 5; crushdefence 5; magicdefence -5; rangedefence 5"
 sources = ["c-ghost7"]
 status = "settled"
 
 [[facts]]
+id = "ghost7-lp"
+section = "combat"
+claim = "Life points: one of 250, 200, 300, 750, 800 (the wiki page covers several variants)."
+sources = ["wiki-ghost"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 250"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "ghost7-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 13; defence 18; strength 13; damagetype ^crush_style; undead ^true"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "ghost7-anims"
 section = "animations"
-claim = "bas bas_74; attack_anim ghost_update_normal_attack; defend_anim seq_5533; death_anim ghost_update_normal_death; attack_sound ghost_attack; defend_sound ghost_hit; death_sound ghost_death"
+claim = "bas bas_74"
 sources = ["c-ghost7"]
 status = "settled"
+
+[[facts]]
+id = "ghost7-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim ghost_update_normal_attack; defend_anim seq_5533; death_anim ghost_update_normal_death; attack_sound ghost_attack; defend_sound ghost_hit; death_sound ghost_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "ghost7-spawns"
@@ -803,23 +1256,68 @@ status = "settled"
 [[facts]]
 id = "ghost8-identity"
 section = "identity"
-claim = "name 'Ghost'; ops: 2=Attack; size 1; respawn 80 ticks"
+claim = "name 'Ghost'; ops: 2=Attack; size 1"
 sources = ["c-ghost8"]
 status = "settled"
+
+[[facts]]
+id = "ghost8-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): respawn 80 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "ghost8-examine"
+section = "identity"
+claim = "Examine text \"Eeek! A ghost!\"."
+sources = ["wiki-ghost"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "ghost8-combat"
 section = "combat"
-claim = "level 19; hitpoints 250; attack 13; defence 18; strength 13; stabdefence 5; slashdefence 5; crushdefence 5; magicdefence -5; rangedefence 5; damagetype ^crush_style; undead ^true"
+claim = "level 19; stabdefence 5; slashdefence 5; crushdefence 5; magicdefence -5; rangedefence 5"
 sources = ["c-ghost8"]
 status = "settled"
 
 [[facts]]
+id = "ghost8-lp"
+section = "combat"
+claim = "Life points: one of 250, 200, 300, 750, 800 (the wiki page covers several variants)."
+sources = ["wiki-ghost"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 250"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "ghost8-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 13; defence 18; strength 13; damagetype ^crush_style; undead ^true"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "ghost8-anims"
 section = "animations"
-claim = "bas bas_74; attack_anim ghost_update_normal_attack; defend_anim seq_5533; death_anim ghost_update_normal_death; attack_sound ghost_attack; defend_sound ghost_hit; death_sound ghost_death"
+claim = "bas bas_74"
 sources = ["c-ghost8"]
 status = "settled"
+
+[[facts]]
+id = "ghost8-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim ghost_update_normal_attack; defend_anim seq_5533; death_anim ghost_update_normal_death; attack_sound ghost_attack; defend_sound ghost_hit; death_sound ghost_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "ghost8-spawns"
@@ -831,23 +1329,68 @@ status = "settled"
 [[facts]]
 id = "house_ghost2-identity"
 section = "identity"
-claim = "name 'Ghost'; ops: 2=Attack; size 1; respawn 80 ticks"
+claim = "name 'Ghost'; ops: 2=Attack; size 1"
 sources = ["c-house_ghost2"]
 status = "settled"
+
+[[facts]]
+id = "house_ghost2-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): respawn 80 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "house_ghost2-examine"
+section = "identity"
+claim = "Examine text \"Eeek! A ghost!\"."
+sources = ["wiki-ghost"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "house_ghost2-combat"
 section = "combat"
-claim = "level 19; hitpoints 250; attack 13; defence 18; strength 13; stabdefence 5; slashdefence 5; crushdefence 5; magicdefence -5; rangedefence 5; damagetype ^crush_style; undead ^true"
+claim = "level 19; stabdefence 5; slashdefence 5; crushdefence 5; magicdefence -5; rangedefence 5"
 sources = ["c-house_ghost2"]
 status = "settled"
 
 [[facts]]
+id = "house_ghost2-lp"
+section = "combat"
+claim = "Life points: one of 250, 200, 300, 750, 800 (the wiki page covers several variants)."
+sources = ["wiki-ghost"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 250"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "house_ghost2-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 13; defence 18; strength 13; damagetype ^crush_style; undead ^true"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "house_ghost2-anims"
 section = "animations"
-claim = "bas bas_74; attack_anim ghost_update_normal_attack; defend_anim seq_5533; death_anim ghost_update_normal_death; attack_sound ghost_attack; defend_sound ghost_hit; death_sound ghost_death"
+claim = "bas bas_74"
 sources = ["c-house_ghost2"]
 status = "settled"
+
+[[facts]]
+id = "house_ghost2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim ghost_update_normal_attack; defend_anim seq_5533; death_anim ghost_update_normal_death; attack_sound ghost_attack; defend_sound ghost_hit; death_sound ghost_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "house_ghost2-spawns"
@@ -859,23 +1402,68 @@ status = "settled"
 [[facts]]
 id = "house_ghost3-identity"
 section = "identity"
-claim = "name 'Ghost'; ops: 2=Attack; size 1; respawn 80 ticks"
+claim = "name 'Ghost'; ops: 2=Attack; size 1"
 sources = ["c-house_ghost3"]
 status = "settled"
+
+[[facts]]
+id = "house_ghost3-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): respawn 80 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "house_ghost3-examine"
+section = "identity"
+claim = "Examine text \"Eeek! A ghost!\"."
+sources = ["wiki-ghost"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "house_ghost3-combat"
 section = "combat"
-claim = "level 19; hitpoints 250; attack 13; defence 18; strength 13; stabdefence 5; slashdefence 5; crushdefence 5; magicdefence -5; rangedefence 5; damagetype ^crush_style; undead ^true"
+claim = "level 19; stabdefence 5; slashdefence 5; crushdefence 5; magicdefence -5; rangedefence 5"
 sources = ["c-house_ghost3"]
 status = "settled"
 
 [[facts]]
+id = "house_ghost3-lp"
+section = "combat"
+claim = "Life points: one of 250, 200, 300, 750, 800 (the wiki page covers several variants)."
+sources = ["wiki-ghost"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 250"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "house_ghost3-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 13; defence 18; strength 13; damagetype ^crush_style; undead ^true"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "house_ghost3-anims"
 section = "animations"
-claim = "bas bas_74; attack_anim ghost_update_normal_attack; defend_anim seq_5533; death_anim ghost_update_normal_death; attack_sound ghost_attack; defend_sound ghost_hit; death_sound ghost_death"
+claim = "bas bas_74"
 sources = ["c-house_ghost3"]
 status = "settled"
+
+[[facts]]
+id = "house_ghost3-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim ghost_update_normal_attack; defend_anim seq_5533; death_anim ghost_update_normal_death; attack_sound ghost_attack; defend_sound ghost_hit; death_sound ghost_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "house_ghost3-spawns"
@@ -887,23 +1475,68 @@ status = "settled"
 [[facts]]
 id = "house_ghost4-identity"
 section = "identity"
-claim = "name 'Ghost'; ops: 2=Attack; size 1; respawn 80 ticks"
+claim = "name 'Ghost'; ops: 2=Attack; size 1"
 sources = ["c-house_ghost4"]
 status = "settled"
+
+[[facts]]
+id = "house_ghost4-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): respawn 80 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "house_ghost4-examine"
+section = "identity"
+claim = "Examine text \"Eeek! A ghost!\"."
+sources = ["wiki-ghost"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "house_ghost4-combat"
 section = "combat"
-claim = "level 19; hitpoints 250; attack 13; defence 18; strength 13; stabdefence 5; slashdefence 5; crushdefence 5; magicdefence -5; rangedefence 5; damagetype ^crush_style; undead ^true"
+claim = "level 19; stabdefence 5; slashdefence 5; crushdefence 5; magicdefence -5; rangedefence 5"
 sources = ["c-house_ghost4"]
 status = "settled"
 
 [[facts]]
+id = "house_ghost4-lp"
+section = "combat"
+claim = "Life points: one of 250, 200, 300, 750, 800 (the wiki page covers several variants)."
+sources = ["wiki-ghost"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 250"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "house_ghost4-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 13; defence 18; strength 13; damagetype ^crush_style; undead ^true"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "house_ghost4-anims"
 section = "animations"
-claim = "bas bas_74; attack_anim ghost_update_normal_attack; defend_anim seq_5533; death_anim ghost_update_normal_death; attack_sound ghost_attack; defend_sound ghost_hit; death_sound ghost_death"
+claim = "bas bas_74"
 sources = ["c-house_ghost4"]
 status = "settled"
+
+[[facts]]
+id = "house_ghost4-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim ghost_update_normal_attack; defend_anim seq_5533; death_anim ghost_update_normal_death; attack_sound ghost_attack; defend_sound ghost_hit; death_sound ghost_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "house_ghost4-spawns"
@@ -915,23 +1548,68 @@ status = "settled"
 [[facts]]
 id = "house_ghost5-identity"
 section = "identity"
-claim = "name 'Ghost'; ops: 2=Attack; size 1; respawn 80 ticks"
+claim = "name 'Ghost'; ops: 2=Attack; size 1"
 sources = ["c-house_ghost5"]
 status = "settled"
+
+[[facts]]
+id = "house_ghost5-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): respawn 80 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "house_ghost5-examine"
+section = "identity"
+claim = "Examine text \"Eeek! A ghost!\"."
+sources = ["wiki-ghost"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "house_ghost5-combat"
 section = "combat"
-claim = "level 19; hitpoints 250; attack 13; defence 18; strength 13; stabdefence 5; slashdefence 5; crushdefence 5; magicdefence -5; rangedefence 5; damagetype ^crush_style; undead ^true"
+claim = "level 19; stabdefence 5; slashdefence 5; crushdefence 5; magicdefence -5; rangedefence 5"
 sources = ["c-house_ghost5"]
 status = "settled"
 
 [[facts]]
+id = "house_ghost5-lp"
+section = "combat"
+claim = "Life points: one of 250, 200, 300, 750, 800 (the wiki page covers several variants)."
+sources = ["wiki-ghost"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 250"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "house_ghost5-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 13; defence 18; strength 13; damagetype ^crush_style; undead ^true"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "house_ghost5-anims"
 section = "animations"
-claim = "bas bas_74; attack_anim ghost_update_normal_attack; defend_anim seq_5533; death_anim ghost_update_normal_death; attack_sound ghost_attack; defend_sound ghost_hit; death_sound ghost_death"
+claim = "bas bas_74"
 sources = ["c-house_ghost5"]
 status = "settled"
+
+[[facts]]
+id = "house_ghost5-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim ghost_update_normal_attack; defend_anim seq_5533; death_anim ghost_update_normal_death; attack_sound ghost_attack; defend_sound ghost_hit; death_sound ghost_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "house_ghost5-spawns"
@@ -943,16 +1621,33 @@ status = "settled"
 [[facts]]
 id = "sos_death_ghost_b-identity"
 section = "identity"
-claim = "name 'Ghost'; examine 'Eeek! A ghost!'; ops: 2=Attack; size 1"
+claim = "name 'Ghost'; ops: 2=Attack; size 1"
 sources = ["c-sos_death_ghost_b"]
 status = "settled"
 
 [[facts]]
+id = "sos_death_ghost_b-examine"
+section = "identity"
+claim = "Examine text \"Eeek! A ghost!\"."
+sources = ["wiki-ghost"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "sos_death_ghost_b-anims"
 section = "animations"
-claim = "bas bas_74; attack_anim ghost_update_normal_attack; defend_anim seq_5533; death_anim ghost_update_normal_death; attack_sound ghost_attack; defend_sound ghost_hit; death_sound ghost_death"
+claim = "bas bas_74"
 sources = ["c-sos_death_ghost_b"]
 status = "settled"
+
+[[facts]]
+id = "sos_death_ghost_b-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim ghost_update_normal_attack; defend_anim seq_5533; death_anim ghost_update_normal_death; attack_sound ghost_attack; defend_sound ghost_hit; death_sound ghost_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "sos_death_ghost_b-spawns"
@@ -969,11 +1664,29 @@ sources = ["c-sos_death_ghost_c"]
 status = "settled"
 
 [[facts]]
+id = "sos_death_ghost_c-examine"
+section = "identity"
+claim = "Examine text \"Eeek! A ghost!\"."
+sources = ["wiki-ghost"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "sos_death_ghost_c-anims"
 section = "animations"
-claim = "bas bas_74; attack_anim ghost_update_normal_attack; defend_anim seq_5533; death_anim ghost_update_normal_death; attack_sound ghost_attack; defend_sound ghost_hit; death_sound ghost_death"
+claim = "bas bas_74"
 sources = ["c-sos_death_ghost_c"]
 status = "settled"
+
+[[facts]]
+id = "sos_death_ghost_c-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim ghost_update_normal_attack; defend_anim seq_5533; death_anim ghost_update_normal_death; attack_sound ghost_attack; defend_sound ghost_hit; death_sound ghost_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "sos_death_ghost_c-spawns"
@@ -990,11 +1703,29 @@ sources = ["c-sos_death_ghost_d"]
 status = "settled"
 
 [[facts]]
+id = "sos_death_ghost_d-examine"
+section = "identity"
+claim = "Examine text \"Eeek! A ghost!\"."
+sources = ["wiki-ghost"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "sos_death_ghost_d-anims"
 section = "animations"
-claim = "bas bas_74; attack_anim ghost_update_normal_attack; defend_anim seq_5533; death_anim ghost_update_normal_death; attack_sound ghost_attack; defend_sound ghost_hit; death_sound ghost_death"
+claim = "bas bas_74"
 sources = ["c-sos_death_ghost_d"]
 status = "settled"
+
+[[facts]]
+id = "sos_death_ghost_d-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim ghost_update_normal_attack; defend_anim seq_5533; death_anim ghost_update_normal_death; attack_sound ghost_attack; defend_sound ghost_hit; death_sound ghost_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "sos_death_ghost_d-spawns"
@@ -1006,9 +1737,18 @@ status = "settled"
 [[facts]]
 id = "shadow_maj_ghost-identity"
 section = "identity"
-claim = "name 'Ghost'; examine 'A Shadow Realm guardian.'; ops: 1=Talk-To; size 1"
+claim = "name 'Ghost'; ops: 1=Talk-To; size 1"
 sources = ["c-shadow_maj_ghost"]
 status = "settled"
+
+[[facts]]
+id = "shadow_maj_ghost-examine"
+section = "identity"
+claim = "Examine text \"Eeek! A ghost!\"."
+sources = ["wiki-ghost"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A Shadow Realm guardian.\"; the 2011 wiki writes \"Eeek! A ghost!\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "shadow_maj_ghost-spawns"
@@ -1020,24 +1760,68 @@ status = "settled"
 [[facts]]
 id = "dragonslayer_ghost_1_key-identity"
 section = "identity"
-claim = "name 'Ghost'; ops: 1=Talk-to, 2=Attack; size 1; wander 8; max range 10; respawn 80 ticks; huntmode cowardly; huntrange 1"
+claim = "name 'Ghost'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-dragonslayer_ghost_1_key"]
 status = "settled"
+
+[[facts]]
+id = "dragonslayer_ghost_1_key-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 8; max range 10; respawn 80 ticks; huntmode cowardly; huntrange 1"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "dragonslayer_ghost_1_key-examine"
+section = "identity"
+claim = "Examine text \"Eeek! A ghost!\"."
+sources = ["wiki-ghost"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "dragonslayer_ghost_1_key-combat"
 section = "combat"
-claim = "level 19; hitpoints 250; attack 13; defence 18; strength 13; stabdefence 5; slashdefence 5; crushdefence 5; magicdefence -5; rangedefence 5; damagetype ^crush_style; undead ^true"
+claim = "level 19; stabdefence 5; slashdefence 5; crushdefence 5; magicdefence -5; rangedefence 5"
 sources = ["c-dragonslayer_ghost_1_key"]
 status = "settled"
 
 [[facts]]
+id = "dragonslayer_ghost_1_key-lp"
+section = "combat"
+claim = "Life points: one of 250, 200, 300, 750, 800 (the wiki page covers several variants)."
+sources = ["wiki-ghost"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 250"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "dragonslayer_ghost_1_key-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 13; defence 18; strength 13; damagetype ^crush_style; undead ^true"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "dragonslayer_ghost_1_key-anims"
 section = "animations"
-claim = "bas bas_73; attack_anim ghost_attack; defend_anim ghost_block; death_anim ghost_death; attack_sound ghost_attack; defend_sound ghost_hit; death_sound ghost_death"
+claim = "bas bas_73"
 sources = ["c-dragonslayer_ghost_1_key"]
 status = "settled"
-note = "IMPL BUG: attack_anim ghost_attack is on skeleton base 301; the npc model is base 1290; defend_anim ghost_block is on skeleton base 301; the npc model is base 1290; death_anim ghost_death is on skeleton base 301; the npc model is base 1290 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "dragonslayer_ghost_1_key-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: attack_anim ghost_attack is on skeleton base 301; the npc model is base 1290; defend_anim ghost_block is on skeleton base 301; the npc model is base 1290; death_anim ghost_death is on skeleton base 301; the npc model is base 1290 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): attack_anim ghost_attack; defend_anim ghost_block; death_anim ghost_death; attack_sound ghost_attack; defend_sound ghost_hit; death_sound ghost_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "dragonslayer_ghost_1_key-spawns"
@@ -1054,18 +1838,54 @@ sources = ["c-dragonslayer_ghost_2"]
 status = "settled"
 
 [[facts]]
+id = "dragonslayer_ghost_2-examine"
+section = "identity"
+claim = "Examine text \"Eeek! A ghost!\"."
+sources = ["wiki-ghost"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "dragonslayer_ghost_2-combat"
 section = "combat"
-claim = "level 19; hitpoints 250; attack 13; defence 18; strength 13; stabdefence 5; slashdefence 5; crushdefence 5; magicdefence -5; rangedefence 5"
+claim = "level 19; stabdefence 5; slashdefence 5; crushdefence 5; magicdefence -5; rangedefence 5"
 sources = ["c-dragonslayer_ghost_2"]
 status = "settled"
 
 [[facts]]
+id = "dragonslayer_ghost_2-lp"
+section = "combat"
+claim = "Life points: one of 250, 200, 300, 750, 800 (the wiki page covers several variants)."
+sources = ["wiki-ghost"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 250"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "dragonslayer_ghost_2-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 13; defence 18; strength 13"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "dragonslayer_ghost_2-anims"
 section = "animations"
-claim = "bas bas_74; attack_anim ghost_update_normal_attack; defend_anim seq_5533; death_anim ghost_update_normal_death; attack_sound ghost_attack; defend_sound ghost_hit; death_sound ghost_death"
+claim = "bas bas_74"
 sources = ["c-dragonslayer_ghost_2"]
 status = "settled"
+
+[[facts]]
+id = "dragonslayer_ghost_2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim ghost_update_normal_attack; defend_anim seq_5533; death_anim ghost_update_normal_death; attack_sound ghost_attack; defend_sound ghost_hit; death_sound ghost_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "dragonslayer_ghost_2-spawns"
@@ -1082,18 +1902,54 @@ sources = ["c-dragonslayer_ghost_3"]
 status = "settled"
 
 [[facts]]
+id = "dragonslayer_ghost_3-examine"
+section = "identity"
+claim = "Examine text \"Eeek! A ghost!\"."
+sources = ["wiki-ghost"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "dragonslayer_ghost_3-combat"
 section = "combat"
-claim = "level 19; hitpoints 250; attack 13; defence 18; strength 13; stabdefence 5; slashdefence 5; crushdefence 5; magicdefence -5; rangedefence 5"
+claim = "level 19; stabdefence 5; slashdefence 5; crushdefence 5; magicdefence -5; rangedefence 5"
 sources = ["c-dragonslayer_ghost_3"]
 status = "settled"
 
 [[facts]]
+id = "dragonslayer_ghost_3-lp"
+section = "combat"
+claim = "Life points: one of 250, 200, 300, 750, 800 (the wiki page covers several variants)."
+sources = ["wiki-ghost"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 250"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "dragonslayer_ghost_3-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 13; defence 18; strength 13"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "dragonslayer_ghost_3-anims"
 section = "animations"
-claim = "bas bas_74; attack_anim ghost_update_normal_attack; defend_anim seq_5533; death_anim ghost_update_normal_death; attack_sound ghost_attack; defend_sound ghost_hit; death_sound ghost_death"
+claim = "bas bas_74"
 sources = ["c-dragonslayer_ghost_3"]
 status = "settled"
+
+[[facts]]
+id = "dragonslayer_ghost_3-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim ghost_update_normal_attack; defend_anim seq_5533; death_anim ghost_update_normal_death; attack_sound ghost_attack; defend_sound ghost_hit; death_sound ghost_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "dragonslayer_ghost_3-spawns"
@@ -1105,23 +1961,58 @@ status = "settled"
 [[facts]]
 id = "dragonslayer_ghost_4-identity"
 section = "identity"
-claim = "name 'Ghost'; examine 'Eeek! A ghost!'; ops: 1=Talk-to, 2=Attack; size 1"
+claim = "name 'Ghost'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-dragonslayer_ghost_4"]
 status = "settled"
+
+[[facts]]
+id = "dragonslayer_ghost_4-examine"
+section = "identity"
+claim = "Examine text \"Eeek! A ghost!\"."
+sources = ["wiki-ghost"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "dragonslayer_ghost_4-combat"
 section = "combat"
-claim = "level 19; hitpoints 250; attack 13; defence 18; strength 13; stabdefence 5; slashdefence 5; crushdefence 5; magicdefence -5; rangedefence 5"
+claim = "level 19; stabdefence 5; slashdefence 5; crushdefence 5; magicdefence -5; rangedefence 5"
 sources = ["c-dragonslayer_ghost_4"]
 status = "settled"
 
 [[facts]]
+id = "dragonslayer_ghost_4-lp"
+section = "combat"
+claim = "Life points: one of 250, 200, 300, 750, 800 (the wiki page covers several variants)."
+sources = ["wiki-ghost"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 250"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "dragonslayer_ghost_4-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 13; defence 18; strength 13"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "dragonslayer_ghost_4-anims"
 section = "animations"
-claim = "bas bas_74; attack_anim ghost_update_normal_attack; defend_anim seq_5533; death_anim ghost_update_normal_death; attack_sound ghost_attack; defend_sound ghost_hit; death_sound ghost_death"
+claim = "bas bas_74"
 sources = ["c-dragonslayer_ghost_4"]
 status = "settled"
+
+[[facts]]
+id = "dragonslayer_ghost_4-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim ghost_update_normal_attack; defend_anim seq_5533; death_anim ghost_update_normal_death; attack_sound ghost_attack; defend_sound ghost_hit; death_sound ghost_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "dragonslayer_ghost_4-spawns"
@@ -1138,18 +2029,54 @@ sources = ["c-dragonslayer_ghost_5"]
 status = "settled"
 
 [[facts]]
+id = "dragonslayer_ghost_5-examine"
+section = "identity"
+claim = "Examine text \"Eeek! A ghost!\"."
+sources = ["wiki-ghost"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "dragonslayer_ghost_5-combat"
 section = "combat"
-claim = "level 19; hitpoints 250; attack 13; defence 18; strength 13; stabdefence 5; slashdefence 5; crushdefence 5; magicdefence -5; rangedefence 5"
+claim = "level 19; stabdefence 5; slashdefence 5; crushdefence 5; magicdefence -5; rangedefence 5"
 sources = ["c-dragonslayer_ghost_5"]
 status = "settled"
 
 [[facts]]
+id = "dragonslayer_ghost_5-lp"
+section = "combat"
+claim = "Life points: one of 250, 200, 300, 750, 800 (the wiki page covers several variants)."
+sources = ["wiki-ghost"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 250"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "dragonslayer_ghost_5-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 13; defence 18; strength 13"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "dragonslayer_ghost_5-anims"
 section = "animations"
-claim = "bas bas_74; attack_anim ghost_update_normal_attack; defend_anim seq_5533; death_anim ghost_update_normal_death; attack_sound ghost_attack; defend_sound ghost_hit; death_sound ghost_death"
+claim = "bas bas_74"
 sources = ["c-dragonslayer_ghost_5"]
 status = "settled"
+
+[[facts]]
+id = "dragonslayer_ghost_5-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim ghost_update_normal_attack; defend_anim seq_5533; death_anim ghost_update_normal_death; attack_sound ghost_attack; defend_sound ghost_hit; death_sound ghost_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "dragonslayer_ghost_5-spawns"
@@ -1166,6 +2093,15 @@ sources = ["c-lotg_hopespear_there"]
 status = "settled"
 
 [[facts]]
+id = "lotg_hopespear_there-examine"
+section = "identity"
+claim = "Examine text \"Eeek! A ghost!\"."
+sources = ["wiki-ghost"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "lotg_hopespear_there-spawns"
 section = "spawns"
 claim = "no spawn of lotg_hopespear_there in maps/n*.jm2 (placed by script or not at all)"
@@ -1180,11 +2116,29 @@ sources = ["c-sum1_ghost1"]
 status = "settled"
 
 [[facts]]
+id = "sum1_ghost1-examine"
+section = "identity"
+claim = "Examine text \"Eeek! A ghost!\"."
+sources = ["wiki-ghost"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "sum1_ghost1-anims"
 section = "animations"
-claim = "bas bas_74; attack_anim ghost_update_normal_attack; defend_anim seq_5533; death_anim ghost_update_normal_death; attack_sound ghost_attack; defend_sound ghost_hit; death_sound ghost_death"
+claim = "bas bas_74"
 sources = ["c-sum1_ghost1"]
 status = "settled"
+
+[[facts]]
+id = "sum1_ghost1-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim ghost_update_normal_attack; defend_anim seq_5533; death_anim ghost_update_normal_death; attack_sound ghost_attack; defend_sound ghost_hit; death_sound ghost_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "sum1_ghost1-spawns"
@@ -1201,11 +2155,29 @@ sources = ["c-sum1_ghost2"]
 status = "settled"
 
 [[facts]]
+id = "sum1_ghost2-examine"
+section = "identity"
+claim = "Examine text \"Eeek! A ghost!\"."
+sources = ["wiki-ghost"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "sum1_ghost2-anims"
 section = "animations"
-claim = "bas bas_74; attack_anim ghost_update_normal_attack; defend_anim seq_5533; death_anim ghost_update_normal_death; attack_sound ghost_attack; defend_sound ghost_hit; death_sound ghost_death"
+claim = "bas bas_74"
 sources = ["c-sum1_ghost2"]
 status = "settled"
+
+[[facts]]
+id = "sum1_ghost2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim ghost_update_normal_attack; defend_anim seq_5533; death_anim ghost_update_normal_death; attack_sound ghost_attack; defend_sound ghost_hit; death_sound ghost_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "sum1_ghost2-spawns"
@@ -1222,12 +2194,29 @@ sources = ["c-rand_ghost_1"]
 status = "settled"
 
 [[facts]]
+id = "rand_ghost_1-examine"
+section = "identity"
+claim = "Examine text \"Eeek! A ghost!\"."
+sources = ["wiki-ghost"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "rand_ghost_1-anims"
 section = "animations"
 claim = "bas bas_73"
 sources = ["c-rand_ghost_1"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1290; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1290; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1290 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_ghost_1-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1290; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1290; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1290 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_ghost_1-spawns"
@@ -1244,12 +2233,29 @@ sources = ["c-rand_ghost_2"]
 status = "settled"
 
 [[facts]]
+id = "rand_ghost_2-examine"
+section = "identity"
+claim = "Examine text \"Eeek! A ghost!\"."
+sources = ["wiki-ghost"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "rand_ghost_2-anims"
 section = "animations"
 claim = "bas bas_74"
 sources = ["c-rand_ghost_2"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1289; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1289; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1289 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_ghost_2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1289; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1289; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1289 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_ghost_2-spawns"
@@ -1266,12 +2272,29 @@ sources = ["c-rand_ghost_3"]
 status = "settled"
 
 [[facts]]
+id = "rand_ghost_3-examine"
+section = "identity"
+claim = "Examine text \"Eeek! A ghost!\"."
+sources = ["wiki-ghost"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "rand_ghost_3-anims"
 section = "animations"
 claim = "bas bas_74"
 sources = ["c-rand_ghost_3"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1289; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1289; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1289 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_ghost_3-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1289; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1289; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1289 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_ghost_3-spawns"
@@ -1288,12 +2311,29 @@ sources = ["c-rand_ghost_4"]
 status = "settled"
 
 [[facts]]
+id = "rand_ghost_4-examine"
+section = "identity"
+claim = "Examine text \"Eeek! A ghost!\"."
+sources = ["wiki-ghost"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "rand_ghost_4-anims"
 section = "animations"
 claim = "bas bas_74"
 sources = ["c-rand_ghost_4"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1289; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1289; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1289 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_ghost_4-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1289; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1289; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1289 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_ghost_4-spawns"
@@ -1310,12 +2350,29 @@ sources = ["c-rand_ghost_5"]
 status = "settled"
 
 [[facts]]
+id = "rand_ghost_5-examine"
+section = "identity"
+claim = "Examine text \"Eeek! A ghost!\"."
+sources = ["wiki-ghost"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "rand_ghost_5-anims"
 section = "animations"
 claim = "bas bas_74"
 sources = ["c-rand_ghost_5"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1289; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1289; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1289 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_ghost_5-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1289; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1289; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1289 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_ghost_5-spawns"
@@ -1332,12 +2389,29 @@ sources = ["c-rand_ghost_6"]
 status = "settled"
 
 [[facts]]
+id = "rand_ghost_6-examine"
+section = "identity"
+claim = "Examine text \"Eeek! A ghost!\"."
+sources = ["wiki-ghost"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "rand_ghost_6-anims"
 section = "animations"
 claim = "bas bas_74"
 sources = ["c-rand_ghost_6"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1289; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1289; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1289 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_ghost_6-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1289; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1289; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1289 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_ghost_6-spawns"
@@ -1354,12 +2428,29 @@ sources = ["c-rand_ghost_7"]
 status = "settled"
 
 [[facts]]
+id = "rand_ghost_7-examine"
+section = "identity"
+claim = "Examine text \"Eeek! A ghost!\"."
+sources = ["wiki-ghost"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "rand_ghost_7-anims"
 section = "animations"
 claim = "bas bas_74"
 sources = ["c-rand_ghost_7"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1289; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1289; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1289 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_ghost_7-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1289; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1289; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1289 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_ghost_7-spawns"
@@ -1376,12 +2467,29 @@ sources = ["c-rand_ghost_8"]
 status = "settled"
 
 [[facts]]
+id = "rand_ghost_8-examine"
+section = "identity"
+claim = "Examine text \"Eeek! A ghost!\"."
+sources = ["wiki-ghost"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "rand_ghost_8-anims"
 section = "animations"
 claim = "bas bas_74"
 sources = ["c-rand_ghost_8"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1289; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1289; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1289 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_ghost_8-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1289; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1289; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1289 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_ghost_8-spawns"
@@ -1398,12 +2506,29 @@ sources = ["c-rand_ghost_9"]
 status = "settled"
 
 [[facts]]
+id = "rand_ghost_9-examine"
+section = "identity"
+claim = "Examine text \"Eeek! A ghost!\"."
+sources = ["wiki-ghost"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "rand_ghost_9-anims"
 section = "animations"
 claim = "bas bas_73"
 sources = ["c-rand_ghost_9"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1290; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1290; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1290 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_ghost_9-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1290; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1290; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1290 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_ghost_9-spawns"
@@ -1420,12 +2545,29 @@ sources = ["c-rand_ghost_10"]
 status = "settled"
 
 [[facts]]
+id = "rand_ghost_10-examine"
+section = "identity"
+claim = "Examine text \"Eeek! A ghost!\"."
+sources = ["wiki-ghost"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "rand_ghost_10-anims"
 section = "animations"
 claim = "bas bas_74"
 sources = ["c-rand_ghost_10"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1289; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1289; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1289 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_ghost_10-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1289; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1289; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1289 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_ghost_10-spawns"
@@ -1442,12 +2584,29 @@ sources = ["c-rand_runt_weak_1"]
 status = "settled"
 
 [[facts]]
+id = "rand_runt_weak_1-examine"
+section = "identity"
+claim = "Examine text \"Eeek! A ghost!\"."
+sources = ["wiki-ghost"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "rand_runt_weak_1-anims"
 section = "animations"
 claim = "bas bas_73"
 sources = ["c-rand_runt_weak_1"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1290; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1290; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1290 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_runt_weak_1-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1290; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1290; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1290 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_runt_weak_1-spawns"
@@ -1464,12 +2623,29 @@ sources = ["c-rand_runt_strong_1"]
 status = "settled"
 
 [[facts]]
+id = "rand_runt_strong_1-examine"
+section = "identity"
+claim = "Examine text \"Eeek! A ghost!\"."
+sources = ["wiki-ghost"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "rand_runt_strong_1-anims"
 section = "animations"
 claim = "bas bas_73"
 sources = ["c-rand_runt_strong_1"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1290; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1290; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1290 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_runt_strong_1-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1290; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1290; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1290 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_runt_strong_1-spawns"
@@ -1486,12 +2662,29 @@ sources = ["c-rand_runt_weak_2"]
 status = "settled"
 
 [[facts]]
+id = "rand_runt_weak_2-examine"
+section = "identity"
+claim = "Examine text \"Eeek! A ghost!\"."
+sources = ["wiki-ghost"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "rand_runt_weak_2-anims"
 section = "animations"
 claim = "bas bas_73"
 sources = ["c-rand_runt_weak_2"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1290; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1290; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1290 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_runt_weak_2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1290; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1290; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1290 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_runt_weak_2-spawns"
@@ -1508,12 +2701,29 @@ sources = ["c-rand_runt_strong_2"]
 status = "settled"
 
 [[facts]]
+id = "rand_runt_strong_2-examine"
+section = "identity"
+claim = "Examine text \"Eeek! A ghost!\"."
+sources = ["wiki-ghost"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "rand_runt_strong_2-anims"
 section = "animations"
 claim = "bas bas_73"
 sources = ["c-rand_runt_strong_2"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1290; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1290; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1290 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_runt_strong_2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1290; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1290; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1290 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_runt_strong_2-spawns"
@@ -1530,12 +2740,29 @@ sources = ["c-rand_runt_weak_3"]
 status = "settled"
 
 [[facts]]
+id = "rand_runt_weak_3-examine"
+section = "identity"
+claim = "Examine text \"Eeek! A ghost!\"."
+sources = ["wiki-ghost"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "rand_runt_weak_3-anims"
 section = "animations"
 claim = "bas bas_73"
 sources = ["c-rand_runt_weak_3"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1290; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1290; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1290 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_runt_weak_3-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1290; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1290; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1290 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_runt_weak_3-spawns"
@@ -1552,12 +2779,29 @@ sources = ["c-rand_runt_strong_3"]
 status = "settled"
 
 [[facts]]
+id = "rand_runt_strong_3-examine"
+section = "identity"
+claim = "Examine text \"Eeek! A ghost!\"."
+sources = ["wiki-ghost"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "rand_runt_strong_3-anims"
 section = "animations"
 claim = "bas bas_73"
 sources = ["c-rand_runt_strong_3"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1290; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1290; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1290 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_runt_strong_3-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1290; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1290; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1290 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_runt_strong_3-spawns"
@@ -1574,12 +2818,29 @@ sources = ["c-rand_runt_weak_4"]
 status = "settled"
 
 [[facts]]
+id = "rand_runt_weak_4-examine"
+section = "identity"
+claim = "Examine text \"Eeek! A ghost!\"."
+sources = ["wiki-ghost"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "rand_runt_weak_4-anims"
 section = "animations"
 claim = "bas bas_73"
 sources = ["c-rand_runt_weak_4"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1290; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1290; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1290 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_runt_weak_4-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1290; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1290; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1290 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_runt_weak_4-spawns"
@@ -1596,12 +2857,29 @@ sources = ["c-rand_runt_strong_4"]
 status = "settled"
 
 [[facts]]
+id = "rand_runt_strong_4-examine"
+section = "identity"
+claim = "Examine text \"Eeek! A ghost!\"."
+sources = ["wiki-ghost"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "rand_runt_strong_4-anims"
 section = "animations"
 claim = "bas bas_73"
 sources = ["c-rand_runt_strong_4"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1290; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1290; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1290 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_runt_strong_4-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1290; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1290; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1290 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_runt_strong_4-spawns"
@@ -1618,12 +2896,29 @@ sources = ["c-rand_runt_weak_5"]
 status = "settled"
 
 [[facts]]
+id = "rand_runt_weak_5-examine"
+section = "identity"
+claim = "Examine text \"Eeek! A ghost!\"."
+sources = ["wiki-ghost"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "rand_runt_weak_5-anims"
 section = "animations"
 claim = "bas bas_73"
 sources = ["c-rand_runt_weak_5"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1290; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1290; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1290 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_runt_weak_5-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1290; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1290; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1290 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_runt_weak_5-spawns"
@@ -1640,12 +2935,29 @@ sources = ["c-rand_runt_strong_5"]
 status = "settled"
 
 [[facts]]
+id = "rand_runt_strong_5-examine"
+section = "identity"
+claim = "Examine text \"Eeek! A ghost!\"."
+sources = ["wiki-ghost"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "rand_runt_strong_5-anims"
 section = "animations"
 claim = "bas bas_73"
 sources = ["c-rand_runt_strong_5"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1290; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1290; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1290 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_runt_strong_5-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1290; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1290; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1290 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_runt_strong_5-spawns"
@@ -1662,12 +2974,29 @@ sources = ["c-rand_runt_weak_6"]
 status = "settled"
 
 [[facts]]
+id = "rand_runt_weak_6-examine"
+section = "identity"
+claim = "Examine text \"Eeek! A ghost!\"."
+sources = ["wiki-ghost"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "rand_runt_weak_6-anims"
 section = "animations"
 claim = "bas bas_73"
 sources = ["c-rand_runt_weak_6"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1290; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1290; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1290 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_runt_weak_6-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1290; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1290; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1290 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_runt_weak_6-spawns"
@@ -1684,12 +3013,29 @@ sources = ["c-rand_runt_strong_6"]
 status = "settled"
 
 [[facts]]
+id = "rand_runt_strong_6-examine"
+section = "identity"
+claim = "Examine text \"Eeek! A ghost!\"."
+sources = ["wiki-ghost"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "rand_runt_strong_6-anims"
 section = "animations"
 claim = "bas bas_73"
 sources = ["c-rand_runt_strong_6"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1290; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1290; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1290 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_runt_strong_6-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1290; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1290; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1290 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_runt_strong_6-spawns"
@@ -1706,12 +3052,29 @@ sources = ["c-rand_runt_weak_7"]
 status = "settled"
 
 [[facts]]
+id = "rand_runt_weak_7-examine"
+section = "identity"
+claim = "Examine text \"Eeek! A ghost!\"."
+sources = ["wiki-ghost"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "rand_runt_weak_7-anims"
 section = "animations"
 claim = "bas bas_73"
 sources = ["c-rand_runt_weak_7"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1290; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1290; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1290 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_runt_weak_7-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1290; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1290; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1290 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_runt_weak_7-spawns"
@@ -1728,12 +3091,29 @@ sources = ["c-rand_runt_strong_7"]
 status = "settled"
 
 [[facts]]
+id = "rand_runt_strong_7-examine"
+section = "identity"
+claim = "Examine text \"Eeek! A ghost!\"."
+sources = ["wiki-ghost"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "rand_runt_strong_7-anims"
 section = "animations"
 claim = "bas bas_73"
 sources = ["c-rand_runt_strong_7"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1290; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1290; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1290 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_runt_strong_7-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1290; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1290; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1290 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_runt_strong_7-spawns"
@@ -1750,12 +3130,29 @@ sources = ["c-rand_runt_weak_8"]
 status = "settled"
 
 [[facts]]
+id = "rand_runt_weak_8-examine"
+section = "identity"
+claim = "Examine text \"Eeek! A ghost!\"."
+sources = ["wiki-ghost"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "rand_runt_weak_8-anims"
 section = "animations"
 claim = "bas bas_73"
 sources = ["c-rand_runt_weak_8"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1290; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1290; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1290 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_runt_weak_8-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1290; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1290; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1290 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_runt_weak_8-spawns"
@@ -1772,12 +3169,29 @@ sources = ["c-rand_runt_strong_8"]
 status = "settled"
 
 [[facts]]
+id = "rand_runt_strong_8-examine"
+section = "identity"
+claim = "Examine text \"Eeek! A ghost!\"."
+sources = ["wiki-ghost"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "rand_runt_strong_8-anims"
 section = "animations"
 claim = "bas bas_73"
 sources = ["c-rand_runt_strong_8"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1290; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1290; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1290 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_runt_strong_8-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1290; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1290; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1290 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_runt_strong_8-spawns"
@@ -1794,12 +3208,29 @@ sources = ["c-rand_runt_weak_9"]
 status = "settled"
 
 [[facts]]
+id = "rand_runt_weak_9-examine"
+section = "identity"
+claim = "Examine text \"Eeek! A ghost!\"."
+sources = ["wiki-ghost"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "rand_runt_weak_9-anims"
 section = "animations"
 claim = "bas bas_73"
 sources = ["c-rand_runt_weak_9"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1290; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1290; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1290 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_runt_weak_9-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1290; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1290; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1290 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_runt_weak_9-spawns"
@@ -1816,12 +3247,29 @@ sources = ["c-rand_runt_strong_9"]
 status = "settled"
 
 [[facts]]
+id = "rand_runt_strong_9-examine"
+section = "identity"
+claim = "Examine text \"Eeek! A ghost!\"."
+sources = ["wiki-ghost"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "rand_runt_strong_9-anims"
 section = "animations"
 claim = "bas bas_73"
 sources = ["c-rand_runt_strong_9"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1290; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1290; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1290 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_runt_strong_9-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1290; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1290; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1290 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_runt_strong_9-spawns"
@@ -1838,12 +3286,29 @@ sources = ["c-rand_runt_weak_10"]
 status = "settled"
 
 [[facts]]
+id = "rand_runt_weak_10-examine"
+section = "identity"
+claim = "Examine text \"Eeek! A ghost!\"."
+sources = ["wiki-ghost"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "rand_runt_weak_10-anims"
 section = "animations"
 claim = "bas bas_73"
 sources = ["c-rand_runt_weak_10"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1290; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1290; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1290 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_runt_weak_10-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1290; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1290; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1290 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_runt_weak_10-spawns"
@@ -1860,12 +3325,29 @@ sources = ["c-rand_runt_strong_10"]
 status = "settled"
 
 [[facts]]
+id = "rand_runt_strong_10-examine"
+section = "identity"
+claim = "Examine text \"Eeek! A ghost!\"."
+sources = ["wiki-ghost"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "rand_runt_strong_10-anims"
 section = "animations"
 claim = "bas bas_73"
 sources = ["c-rand_runt_strong_10"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1290; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1290; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1290 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_runt_strong_10-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1290; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1290; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1290 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_runt_strong_10-spawns"
@@ -1880,6 +3362,15 @@ section = "identity"
 claim = "name 'Ghost'; ops: 1=Talk; size 1"
 sources = ["c-rand_ransacked_tomb_ghost"]
 status = "settled"
+
+[[facts]]
+id = "rand_ransacked_tomb_ghost-examine"
+section = "identity"
+claim = "Examine text \"Eeek! A ghost!\"."
+sources = ["wiki-ghost"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "rand_ransacked_tomb_ghost-spawns"
