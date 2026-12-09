@@ -13,3 +13,35 @@ result = "ok"
 detail = "wiki Tasks revid 556761 (2011-05-21, before build 2011-05-23). Line 3: except the Lumbridge and Draynor Tasks plus a small part of Varrock and Falador Tasks, the Tasks are for members only. Lines 116-123 (Free Tasks): Lumbridge/Draynor only. Line 357 (trivia): certain tasks in the Falador and Varrock sets can be completed regardless of membership. Line 362: Varrock, Falador and Karamja members only but some tasks free; the Karamja part is the carve-out the claim names. Ardougne, Fremennik and Seers' Village areas fall under the line 3 members-only rule."
 checked = "2026-12-08"
 by = "haiku-5.5"
+
+[[checks]]
+fact = "task-click-1"
+claim_hash = "2e1dd67b0f"
+result = "ok"
+detail = "rUmYx6TXKH4 360s chat: \"You have completed the Task 'Flour Power'!\" then \"You have now completed 9 Tasks in total.\"; ymOuvT3bYqk 360-395s same pattern with 'Flour Power' then 18 Tasks in total. AdCeyfPvbWg not viewed."
+checked = "2026-12-09"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "task-click-2"
+claim_hash = "ad469b0331"
+result = "wrong"
+detail = "ymOuvT3bYqk 360s, 372s, 385s chat: \"You have completed the Task 'Flour Power'!\" is followed by \"You have now completed 18 Tasks in total.\" The plain line does have a total line. rUmYx6TXKH4 360s shows the same (9 Tasks in total)."
+checked = "2026-12-09"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "task-click-3"
+claim_hash = "9322734b53"
+result = "ok"
+detail = "ymOuvT3bYqk 188-206s chat: \"You have completed the Task 'Window Shopping' in the Beginner Lumbridge/Draynor set!\" (wraps to 'set!') then \"You have now completed 17 Tasks in total.\" The 647 implementation printing the plain line is outside the recording."
+checked = "2026-12-09"
+by = "sonnet-5.5"
+
+[[checks]]
+fact = "task-click-4"
+claim_hash = "648d4fb0e8"
+result = "wrong"
+detail = "rUmYx6TXKH4 392-415s chat: after 'Congratulations! Quest complete!' and the level-up line come \"You have completed ten Tasks in the Task System, which is a Task in itself!\" then \"Gaining a total of 10 levels has also completed a Task!\" then ONE line \"You have now completed 12 Tasks in total.\", then \"You have completed the Task 'Cook's Assistant'!\" and a second total (12). The ten-tasks line is followed by the levels line, not by its own total."
+checked = "2026-12-09"
+by = "sonnet-5.5"
