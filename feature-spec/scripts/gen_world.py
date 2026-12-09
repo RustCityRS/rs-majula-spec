@@ -717,13 +717,17 @@ def norm(s):
 def write_music(out, rows, regions, scripts):
     page = wiki_page("Music tracks")
     wiki = {}
+    wiki_alias = {}
     if page:
         for line in page[3].splitlines():
             m = re.match(r"^#\s*\[\[([^\]]+)\]\](\s*\(m\))?\s*-?\s*(.*)$", line)
             if m:
                 link = m.group(1)
                 disp = link.split("|")[-1] if "|" in link else link
-                wiki.setdefault(norm(disp), (disp, bool(m.group(2)), strip_wiki(m.group(3))))
+                ent = (disp, bool(m.group(2)), strip_wiki(m.group(3)))
+                wiki.setdefault(norm(disp), ent)
+                if "|" in link:  # also match by link target: [[Miscellania (music track)|Miscellenia]]
+                    wiki_alias.setdefault(norm(link.split("|")[0]), norm(disp))
     txt = "\n".join("\n".join(v) for v in scripts.files.values()) if False else None
     refs = collections.Counter()
     rx = re.compile(r"\bmusic_[A-Za-z0-9_]+")
@@ -746,13 +750,22 @@ def write_music(out, rows, regions, scripts):
         name = r.get("name", key)
         nk = norm(name)
         srcs = [w.source("c-enum-1345", "cache", ref="enum:enum_1345"), w.source("c-enum-1351", "cache", ref="enum:enum_1351")]
-        claim = f"Track '{name}' is music-player button {r.get('playbutton')}; unlock {r.get('unlock', 'none').replace(',', ' bit ')}; song {r.get('track')}."
+        unlock = r.get("unlock", "none")
+        if unlock.startswith("none"):
+            utxt = "no unlock bit"
+        else:
+            srcs.append(w.source("c-cs2-837", "cache", ref="cs2:[proc,music_getvar]"))
+            v, b = unlock.split(",")[:2]
+            utxt = f"unlock bit {b} of varp musicmulti_{v}"
+        claim = f"Track '{name}' is music-player button {r.get('playbutton')}; {utxt}; song {r.get('track')}."
         note = []
+        if nk not in wiki and nk in wiki_alias:
+            nk = wiki_alias[nk]
         hint = wiki.get(nk)
         if hint and wsrc:
             matched.add(nk)
-            srcs.append(wsrc)
-            claim += f" 2011 wiki unlock hint: {hint[2] or '(none)'}" + (" (members)." if hint[1] else ".")
+            w.fact(slug(key) + "-hint", "music", f"2011 wiki 'Music tracks' unlock hint for '{name}': {hint[2] or '(none)'}" + (" (members)." if hint[1] else "."),
+                   [wsrc], "single", impl=None, note=None, needs="a second 2011 source for the hint (Knowledge Base page or a dated recording of the Unlock hint op)")
         elif page:
             note.append("not in the 2011 wiki 'Music tracks' list")
         sq = sorted(track_regions.get(key, []))
