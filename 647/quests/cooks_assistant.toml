@@ -1957,3 +1957,379 @@ claim = "Free-to-play quest."
 sources = ["wiki-f2p-quest-list"]
 status = "single"
 needs = "A second dated source (RuneHQ or Jagex KB on Wayback, or a recording on a free world); the cache quest has no members flag."
+
+# ---------- click table: every non-dialogue click and its permutations ----------
+
+[[sources]]
+id = "wiki-cook"
+kind = "wiki"
+ref = "Cook (Lumbridge), revid 526395"
+date = "2011-05-18"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=526395"
+
+[[sources]]
+id = "wiki-manual"
+kind = "wiki"
+ref = "Cook-o-matic manual, revid 526417"
+date = "2011-05-03"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=526417"
+
+[[sources]]
+id = "cache-loc-wheat"
+kind = "cache"
+ref = "loc:wheat"
+
+[[sources]]
+id = "cache-loc-hopper"
+kind = "cache"
+ref = "loc:hopper_36881"
+
+[[sources]]
+id = "cache-loc-bin"
+kind = "cache"
+ref = "loc:flour_bin_36878"
+
+[[interactions]]
+id = "click-cow-milk"
+element = "Prized dairy cow (loc)"
+action = "Milk (op1) with an empty bucket, on the quest"
+when = "cook quest started, empty bucket held, no top-quality milk"
+outcome = "\"You milk the cow for top-quality milk.\" and a top-quality milk is added."
+status = "settled"
+sources = ["rec-SdD-kJtetvY", "rec-ME1NwI8YPJA", "rec-k64rHV98IfQ", "rec-ZzgnbWbrZrI", "rec-1Qvb0ERrmJE", "rec-PnoZkxqcszs", "rec-HJBrsq7-cwM", "wiki-cow", "cache-loc-cow"]
+impl = "content/647/scripts/quests/quest_cook/scripts/cook_2011.rs2:40"
+
+[[interactions]]
+id = "click-cow-nobucket"
+element = "Prized dairy cow (loc)"
+action = "Milk (op1) without an empty bucket"
+when = "on the quest, no bucket"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_cook/scripts/cook_2011.rs2:40"
+needs = "2011 recording or wiki text for milking the prized cow with no bucket"
+
+[[interactions]]
+id = "click-cow-offquest"
+element = "Prized dairy cow (loc)"
+action = "Milk (op1) when not on the quest"
+when = "quest not in progress"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_cook/scripts/cook_2011.rs2:40"
+note = "Wiki says you may not otherwise milk this cow; the exact message is not in any 2011 source found."
+needs = "2011 recording of milking the prized cow before starting or after finishing the quest"
+
+[[interactions]]
+id = "click-cow-havemilk"
+element = "Prized dairy cow (loc)"
+action = "Milk (op1) while already holding top-quality milk"
+when = "top-quality milk held"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_cook/scripts/cook_2011.rs2:48"
+needs = "2011 recording of milking again with top-quality milk in the pack"
+
+[[interactions]]
+id = "click-cow-cowbell"
+element = "Prized dairy cow (loc)"
+action = "Steal-cowbell (op2)"
+when = "any"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl_gap = "No op2 handler for the prized cow."
+needs = "2011 source for the members op2 in free-to-play; cache only gives the op name"
+
+[[interactions]]
+id = "click-egg-take-onquest"
+element = "Super large egg (ground item)"
+action = "Take, on the quest"
+when = "cook quest in progress, space in pack"
+outcome = "The egg is picked up into the pack."
+status = "settled"
+sources = ["wiki-egg", "rec-ME1NwI8YPJA"]
+impl_gap = "Ground item and pickup not located in the live scripts; re-check."
+
+[[interactions]]
+id = "click-egg-take-offquest"
+element = "Super large egg (ground item)"
+action = "Take, not on the quest"
+when = "quest not in progress"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl_gap = "No handler for the off-quest refusal."
+needs = "Wiki says the message is \"You have no reason to pick that egg up; eggs of that size are only useful for royal cakes.\" Single source; a recording would settle it."
+
+[[interactions]]
+id = "click-egg-take-full"
+element = "Super large egg (ground item)"
+action = "Take with a full pack"
+when = "pack full"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl_gap = "No ground-item pickup handler for the egg located."
+needs = "2011 recording of picking up the egg with a full inventory"
+
+[[interactions]]
+id = "click-wheat-pick"
+element = "Wheat (loc)"
+action = "Pick (op2)"
+when = "space in pack"
+outcome = "\"You pick some grain.\" and grain is added."
+status = "settled"
+sources = ["rec-ME1NwI8YPJA", "rec-1Qvb0ERrmJE", "rec-v0GA2i5SPRs", "cache-loc-wheat"]
+impl = "content/647/scripts/general_use/scripts/pickables.rs2:21"
+
+[[interactions]]
+id = "click-wheat-full"
+element = "Wheat (loc)"
+action = "Pick (op2) with a full pack"
+when = "pack full"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/general_use/scripts/pickables.rs2:21"
+note = "Our script says \"You can't carry any more grain.\"; no 2011 source."
+needs = "2011 recording of picking wheat with a full inventory"
+
+[[interactions]]
+id = "click-hopper-grain"
+element = "Hopper (loc)"
+action = "Use grain on the hopper"
+when = "hopper empty, millie has been spoken to"
+outcome = "\"You put the grain in the hopper.\" and the grain is removed."
+status = "settled"
+sources = ["rec-qMescubQEKo", "rec-HJBrsq7-cwM", "rec-ME1NwI8YPJA", "rec-1Qvb0ERrmJE", "rec-PnoZkxqcszs", "cache-loc-hopper"]
+impl = "content/647/scripts/general_use/scripts/windmills.rs2:91"
+
+[[interactions]]
+id = "click-hopper-grain-full"
+element = "Hopper (loc)"
+action = "Use grain on a hopper that already holds grain"
+when = "hopper has grain"
+outcome = "\"There is already grain in the hopper.\""
+status = "settled"
+sources = ["rec-HJBrsq7-cwM"]
+impl = "content/647/scripts/general_use/scripts/windmills.rs2:120"
+
+[[interactions]]
+id = "click-hopper-grain-nomillie"
+element = "Hopper (loc)"
+action = "Use grain on the hopper before speaking to Millie"
+when = "Millie not yet spoken to"
+outcome = "The player says \"Hmm. I should probably ask that lady downstairs how I can make extra fine flour.\" and nothing is put in."
+status = "settled"
+sources = ["rec-5Bte4WFGdFE", "rec-LNUXQ--TpHE"]
+impl = "content/647/scripts/general_use/scripts/windmills.rs2:120"
+
+[[interactions]]
+id = "click-hopper-grain-hasflour"
+element = "Hopper (loc)"
+action = "Use grain on the hopper while holding extra fine flour"
+when = "extra fine flour held"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/general_use/scripts/windmills.rs2:100"
+note = "IMPL BUG: our script says \"It'd be best to take the extra fine flour you already have to the cook first.\"; 2010-04-27 recording shows different text, trigger to be confirmed."
+needs = "2011 recording; 1Js05b-cpFY@167.7 shows a related message \"There's already extra fine flour to collect downstairs. One pot should be enough.\" (trigger unclear)"
+
+[[interactions]]
+id = "click-hoppercontrol-empty"
+element = "Hopper controls (loc)"
+action = "Operate (op1) with no grain in the hopper"
+when = "hopper empty"
+outcome = "\"You operate the empty hopper. Nothing interesting happens.\""
+status = "settled"
+sources = ["rec-HJBrsq7-cwM", "cache-loc-hopper"]
+impl = "content/647/scripts/general_use/scripts/windmills.rs2:122"
+
+[[interactions]]
+id = "click-hoppercontrol-grain"
+element = "Hopper controls (loc)"
+action = "Operate (op1) with grain in the hopper"
+when = "hopper has grain"
+outcome = "\"You operate the hopper. The grain slides down the chute.\" and flour is added to the bin."
+status = "settled"
+sources = ["rec-ME1NwI8YPJA", "rec-ZzgnbWbrZrI", "rec-1Qvb0ERrmJE", "rec-qMescubQEKo", "cache-loc-hopper"]
+impl = "content/647/scripts/general_use/scripts/windmills.rs2:122"
+
+[[interactions]]
+id = "click-hoppercontrol-already"
+element = "Hopper controls (loc)"
+action = "Operate (op1) when flour is already in the bin"
+when = "flour already in the bin"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl_gap = "Message not in our scripts."
+note = "IMPL BUG: no handler produces the 2010 message."
+needs = "2011 recording; 1Js05b-cpFY@167.7 shows \"There's already extra fine flour to collect downstairs. One pot should be enough.\" but the trigger is not clear"
+
+[[interactions]]
+id = "click-hoppercontrol-binfull"
+element = "Hopper controls (loc)"
+action = "Operate (op1) with a full flour bin"
+when = "bin full"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/general_use/scripts/windmills.rs2:122"
+needs = "2011 source for the bin-full messages (ours are OSRS-origin)"
+
+[[interactions]]
+id = "click-bin-takeflour"
+element = "Flour bin (loc)"
+action = "Take-flour (op1) with an empty pot, extra fine flour in the bin"
+when = "quest stage, Millie spoken to, pot held"
+outcome = "\"You fill a pot with the extra fine flour from the bin.\" and the pot becomes extra fine flour."
+status = "settled"
+sources = ["rec-HJBrsq7-cwM", "rec-ME1NwI8YPJA", "rec-C_s2zcz_WWI", "rec-qMescubQEKo", "cache-loc-bin"]
+impl = "content/647/scripts/general_use/scripts/windmills.rs2:62"
+
+[[interactions]]
+id = "click-bin-usepot"
+element = "Flour bin (loc)"
+action = "Use an empty pot on the bin"
+when = "pot held"
+outcome = "Same as Take-flour: the pot is filled with extra fine flour."
+status = "settled"
+sources = ["rec-HJBrsq7-cwM", "rec-ME1NwI8YPJA"]
+impl = "content/647/scripts/general_use/scripts/windmills.rs2:87"
+
+[[interactions]]
+id = "click-bin-ordinary"
+element = "Flour bin (loc)"
+action = "Take-flour (op1) when not on the quest"
+when = "not on the quest"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/general_use/scripts/windmills.rs2:62"
+needs = "2011 source for ordinary flour: ours says \"You fill a pot with flour from the bin.\" (OSRS wording)"
+
+[[interactions]]
+id = "click-bin-nopot"
+element = "Flour bin (loc)"
+action = "Take-flour (op1) without an empty pot"
+when = "no pot"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/general_use/scripts/windmills.rs2:62"
+note = "Ours: \"You need an empty pot to hold the flour in.\"; no 2011 source."
+needs = "2011 recording or wiki text"
+
+[[interactions]]
+id = "click-bin-empty"
+element = "Flour bin (loc)"
+action = "Take-flour (op1) with an empty bin"
+when = "bin empty"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/general_use/scripts/windmills.rs2:62"
+note = "Ours: \"The flour bin is already empty.\"; no 2011 source."
+needs = "2011 recording or wiki text"
+
+[[interactions]]
+id = "click-range-before"
+element = "Lumbridge castle range (loc)"
+action = "Use food on the range before completing the quest"
+when = "quest not complete"
+outcome = "The cook says \"Hey, who said you could use that?\""
+status = "single"
+sources = ["wiki-cook"]
+impl = "content/647/scripts/quests/quest_cook/scripts/quest_cook.rs2:263"
+note = "Our wording is \"Hey! Who said you could use that?\"; differs in punctuation, wiki text is the 2011 source."
+needs = "a recording"
+
+[[interactions]]
+id = "click-range-after"
+element = "Lumbridge castle range (loc)"
+action = "Use raw food on the range after the quest"
+when = "quest complete"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_cook/scripts/quest_cook.rs2:263"
+needs = "2011 recording of cooking on the castle range"
+
+[[interactions]]
+id = "click-manual-destroy"
+element = "Cook-o-matic manual (item)"
+action = "Destroy (iop5)"
+when = "manual held"
+outcome = "The wiki gives \"You will need to speak to the cook in Lumbridge Castle to get another.\""
+status = "settled"
+sources = ["wiki-manual", "cache-obj-manual"]
+impl_gap = "Destroy handled by the generic destroy-item flow; per-item text not located."
+
+[[interactions]]
+id = "click-manual-read"
+element = "Cook-o-matic manual (item)"
+action = "Read (iop1)"
+when = "manual held"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl_gap = "No Read handler for cookrange_manual; cache has iop1=Read."
+needs = "2011 recording of the manual interface"
+
+[[interactions]]
+id = "click-egg-destroy"
+element = "Super large egg (item)"
+action = "Destroy (iop5)"
+when = "egg held"
+outcome = "\"You'll have to pick up another from near the chickens.\""
+status = "settled"
+sources = ["wiki-egg", "cache-obj-egg"]
+impl_gap = "Destroy handled by the generic destroy-item flow; per-item text not located."
+
+[[interactions]]
+id = "click-flour-destroy"
+element = "Extra fine flour (item)"
+action = "Destroy (iop5)"
+when = "flour held"
+outcome = "\"You'll have to visit the mill again.\""
+status = "settled"
+sources = ["wiki-flour", "cache-obj-flour"]
+impl_gap = "Destroy handled by the generic destroy-item flow; per-item text not located."
+
+[[interactions]]
+id = "click-milk-destroy"
+element = "Top-quality milk (item)"
+action = "Destroy (iop5)"
+when = "milk held"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl_gap = "Generic destroy flow only."
+needs = "Re-check wiki revid 558646 for the destroy line, or a recording"
+
+[[interactions]]
+id = "click-journal"
+element = "Quest journal entry"
+action = "Open Cook's Assistant in the quest list"
+when = "not started / in progress / complete"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_cook/scripts/cook_journal.rs2:4"
+needs = "2011 recording of the journal text in each stage"
+
+[[interactions]]
+id = "click-complete-scroll"
+element = "Quest complete scroll"
+action = "Hand in the three items to the cook"
+when = "all three items, 2+ free slots"
+outcome = "The quest complete scroll shows a cake and lists 300 Cooking XP, 500 coins, 20 sardines, Access to the cook's range; chat shows \"Congratulations! Quest complete!\"."
+status = "settled"
+sources = ["rec-A-JAsglDtjE", "wiki-quest"]
+impl = "content/647/scripts/quests/quest_cook/scripts/quest_cook.rs2:258"

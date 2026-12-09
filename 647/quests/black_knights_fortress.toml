@@ -1238,3 +1238,282 @@ impl = "content/647/scripts/quests/quest_blackknight/scripts/quest_blackknight.r
 sources = ["rec-mja2dVaw-KI", "rec-p13t5WklQgc", "rec-h9UUpHInkLY"]
 note = "rec-mja2dVaw-KI 201s (OCR 0.86, eye read) shows 'Sir Amik hands you 2500 coins.'; rec-p13t5WklQgc 224s (OCR 0.85, eye read) shows 'Sir Amik hands you 2500 coins.'; rec-h9UUpHInkLY 494s (OCR 1.00, eye read) shows 'Sir Amik hands you 2500 coins.'; IMPL BUG: code has 'Sir Amik hands you 2,500 coins.', which no source shows"
 status = "settled"
+
+# ---------- click table (interactions) ----------
+
+[[interactions]]
+id = "bkf-click-1"
+element = "loc:bkfortressdoor1"
+action = "op1 Open (sturdy door, guards' entrance), from outside"
+when = "wearing a bronze med helm and an iron chainbody"
+outcome = "The player is allowed in through the door."
+status = "single"
+impl = "content/647/scripts/quests/quest_blackknight/scripts/quest_blackknight.rs2:28"
+note = "Wiki: 'As you will be wearing the same equipment as all of the guards, you will be permitted entrance'. No message text."
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "bkf-click-2"
+element = "loc:bkfortressdoor1"
+action = "op1 Open, from outside"
+when = "missing the helm or the chainbody (wrong or partial uniform), guard nearby"
+outcome = "Not allowed in. Whether the guard speaks, and what he says, is unknown."
+status = "unknown"
+impl = "content/647/scripts/quests/quest_blackknight/scripts/quest_blackknight.rs2:28"
+note = "647 runs the entrance guard's chat (lines from 289, marked unverified in the script)."
+needs = "A recording of the door without the uniform. Dialogue goes in [[dialogue]]."
+sources = []
+
+[[interactions]]
+id = "bkf-click-3"
+element = "loc:bkfortressdoor1"
+action = "op1 Open, from outside"
+when = "no uniform and no guard within 5 tiles"
+outcome = "unknown"
+status = "unknown"
+impl = "content/647/scripts/quests/quest_blackknight/scripts/quest_blackknight.rs2:28"
+note = "647 lets the player in when no fortress guard is found."
+needs = "A recording."
+sources = []
+
+[[interactions]]
+id = "bkf-click-4"
+element = "loc:bkfortressdoor1"
+action = "op1 Open, from inside"
+when = "any equipment"
+outcome = "unknown"
+status = "unknown"
+impl = "content/647/scripts/quests/quest_blackknight/scripts/quest_blackknight.rs2:36"
+needs = "A recording of leaving; the wiki does not say."
+sources = []
+
+[[interactions]]
+id = "bkf-click-5"
+element = "npc:fortress_guard"
+action = "op1 Talk-to"
+when = "uniform worn / not worn"
+outcome = "Dialogue (see [[dialogue]])."
+status = "unknown"
+impl = "content/647/scripts/quests/quest_blackknight/scripts/fortress_guard.rs2:9"
+note = "647 has two replies, 'Get lost. This is private property.' and 'Hey! Get back on duty!'; the script marks them unverified."
+needs = "A recording of talking to a fortress guard with and without the uniform."
+sources = []
+
+[[interactions]]
+id = "bkf-click-6"
+element = "npc:fortress_guard"
+action = "op2 Attack"
+when = "any"
+outcome = "The cache gives the fortress guard an Attack option."
+status = "settled"
+impl_gap = "no handler beyond the default attack"
+note = "Result of attacking: unknown (combat, loot and whether the other guards turn)."
+sources = ["cache-npc-fortress_guard"]
+
+[[interactions]]
+id = "bkf-click-7"
+element = "loc:bksecretdoor"
+action = "op1 Push (the fake wall)"
+when = "in the fortress, quest at the listening or cabbage stage"
+outcome = "Chat: 'You push against the wall. You find a secret passage.' and the player goes through."
+status = "settled"
+impl = "content/647/scripts/quests/quest_blackknight/scripts/quest_blackknight.rs2:98"
+note = "The recordings are 2010 uploads, from before the April 2011 rework named on the wiki page; the 647 script cites a 2011-05-04 recording (TZC9nJHK7bI) that is not in the specs folder. The wall works from either side per the wiki ('go through the fake wall directly in front of you')."
+sources = ["rec-mja2dVaw-KI"]
+
+[[interactions]]
+id = "bkf-click-8"
+element = "loc:bksecretdoor"
+action = "op1 Push"
+when = "quest not started"
+outcome = "unknown"
+status = "unknown"
+impl = "content/647/scripts/quests/quest_blackknight/scripts/quest_blackknight.rs2:98"
+note = "647 opens the wall at any stage."
+needs = "A recording of pushing the wall before the quest."
+sources = []
+
+[[interactions]]
+id = "bkf-click-9"
+element = "loc:ladders in the fortress"
+action = "op1 Climb-up / Climb-down"
+when = "any"
+outcome = "The player climbs the ladders: two up to the roof, one down, then up and down again, and a ladder southwest of the altar room down to the grill passage."
+status = "single"
+impl_gap = "the fortress ladders are not in the quest scripts; the generic ladder handler was not checked here"
+note = "Wiki walkthrough lists them; no message text is given."
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "bkf-click-10"
+element = "loc:bkfortressdoor3"
+action = "op1 Open (sturdy door), from the inside"
+when = "Black Knights near the ladder to the grill"
+outcome = "The player opens the door; the knights near the grill ladder attack ('Die intruder!!!')."
+status = "unknown"
+impl = "content/647/scripts/quests/quest_blackknight/scripts/quest_blackknight.rs2:38"
+note = "647 cites two YouTube videos in comments that are not in the specs folder."
+needs = "A dated recording of walking through this door."
+sources = []
+
+[[interactions]]
+id = "bkf-click-11"
+element = "loc:bkfortressdoor2"
+action = "op1 Open (banquet hall door), from outside"
+when = "quest at the cabbage stage"
+outcome = "A Black Knight stands next to the door and has to be killed; the player then goes into the banquet hall and up the ladder."
+status = "single"
+impl = "content/647/scripts/quests/quest_blackknight/scripts/quest_blackknight.rs2:71"
+note = "647 runs a fortress guard's menu ('I wouldn't go in there if I were you...') and, if the player goes in anyway, the knights are aggressive (the 647 comment cites 2011 videos not in the specs folder)."
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "bkf-click-12"
+element = "loc:bkfortressdoor2"
+action = "op1 Open, from inside"
+when = "any"
+outcome = "unknown"
+status = "unknown"
+impl = "content/647/scripts/quests/quest_blackknight/scripts/quest_blackknight.rs2:73"
+needs = "A recording."
+sources = []
+
+[[interactions]]
+id = "bkf-click-13"
+element = "loc:inaclefayeunopenabledoorl"
+action = "op1 Open (large door, securely fastened shut)"
+when = "any"
+outcome = "unknown"
+status = "unknown"
+impl = "content/647/scripts/quests/quest_blackknight/scripts/quest_blackknight.rs2:22"
+note = "647 says \"You can't open this door.\"; the cache examine is 'Securely fastened shut.'"
+needs = "A recording of clicking one of these doors."
+sources = []
+
+[[interactions]]
+id = "bkf-click-14"
+element = "loc:witchgrill"
+action = "op1 Listen-at"
+when = "quest started and the Listen stage not done (spy=1)"
+outcome = "The player overhears the witch, the Black Knight captain and Greldo: the invincibility potion needs 'a special cabbage grown by my cousin Helda, who lives in Draynor Manor', and Greldo is sent to fetch it. The quest moves on."
+status = "settled"
+impl = "content/647/scripts/quests/quest_blackknight/scripts/quest_blackknight.rs2:145"
+note = "The wiki walkthrough says to listen at the grill; the three recordings show the witch lines. Dialogue lines live in [[dialogue]]."
+sources = ["rec-mja2dVaw-KI", "rec-p13t5WklQgc", "rec-h9UUpHInkLY", "wiki-quest"]
+
+[[interactions]]
+id = "bkf-click-15"
+element = "loc:witchgrill"
+action = "op1 Listen-at"
+when = "quest not started, or already listened"
+outcome = "unknown"
+status = "unknown"
+impl = "content/647/scripts/quests/quest_blackknight/scripts/quest_blackknight.rs2:145"
+note = "647 says \"I can't hear much right now.\""
+needs = "A recording of the grill outside the listening stage."
+sources = []
+
+[[interactions]]
+id = "bkf-click-16"
+element = "loc:blackknighthole"
+action = "use a cabbage on the hole"
+when = "spy=2 (listened to the witch), cabbage not from Draynor Manor"
+outcome = "A cutscene: the witch and the captain react ('NOOOOOoooo!', 'My potion!'), the Black Cat meows, and the player says 'Looks like my work here is done...'. The potion is ruined and the quest can be handed in."
+status = "settled"
+impl = "content/647/scripts/quests/quest_blackknight/scripts/quest_blackknight.rs2:113"
+note = "Wiki: you must right-click Use; left-clicking the cabbage eats it. The 2011 instance and camera are not shown in the OCR; the lines are."
+sources = ["rec-mja2dVaw-KI", "rec-p13t5WklQgc", "rec-h9UUpHInkLY", "wiki-quest"]
+
+[[interactions]]
+id = "bkf-click-17"
+element = "loc:blackknighthole"
+action = "use a cabbage on the hole"
+when = "quest not at spy=2"
+outcome = "unknown"
+status = "unknown"
+impl = "content/647/scripts/quests/quest_blackknight/scripts/quest_blackknight.rs2:128"
+note = "647 says 'Why would I want to do that?'"
+needs = "A recording."
+sources = []
+
+[[interactions]]
+id = "bkf-click-18"
+element = "loc:blackknighthole"
+action = "use a magic (Draynor Manor) cabbage on the hole"
+when = "spy=2"
+outcome = "The wiki says a Draynor Manor cabbage will not do ('Don't get lazy and bring any old cabbage'); the witch's potion would not be ruined. The player's message is unknown."
+status = "single"
+impl = "content/647/scripts/quests/quest_blackknight/scripts/quest_blackknight.rs2:132"
+note = "647 says 'This is the wrong sort of cabbage!', 'You are meant to be hindering the witch.', 'Not helping her.' (289's, unverified for 2011)."
+needs = "A recording."
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "bkf-click-19"
+element = "loc:blackknighthole"
+action = "use another item on the hole"
+when = "anything but a cabbage"
+outcome = "unknown"
+status = "unknown"
+impl = "content/647/scripts/quests/quest_blackknight/scripts/quest_blackknight.rs2:109"
+note = "647 gives the default 'Nothing interesting happens.'"
+needs = "A recording."
+sources = []
+
+[[interactions]]
+id = "bkf-click-20"
+element = "obj:cabbage"
+action = "op1 Eat"
+when = "cabbage in inventory, near the hole"
+outcome = "The player eats the cabbage instead of throwing it; the wiki says you then need another cabbage."
+status = "single"
+impl_gap = "eat handler not checked here"
+note = "Cache: cabbage has iop1=Eat; the cabbage does nothing special near the hole."
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "bkf-click-21"
+element = "npc:sir_amik_varze"
+action = "op1 Talk-to, not enough quest points"
+when = "fewer than 13 Quest points"
+outcome = "The wiki says 13 quest points are needed to start the quest. The refusal line is unknown."
+status = "single"
+impl = "content/647/scripts/areas/area_falador/scripts/sir_amik_varze.rs2:27"
+note = "647 says 'You need at least 13 quest points before you may attempt this quest.'; the cache quest has no requirement field."
+needs = "A recording of the refusal. The wiki says 13, not 12."
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "bkf-click-22"
+element = "npc:sir_amik_varze"
+action = "op1 Talk-to, quest complete reward"
+when = "cabbage thrown down the hole, back at Sir Amik"
+outcome = "Box: 'Sir Amik hands you 2,500 coins.' then 'Congratulations! Quest complete!'; rewards 3 Quest points and 2,500 coins."
+status = "settled"
+impl = "content/647/scripts/quests/quest_blackknight/scripts/quest_blackknight.rs2:170"
+note = "Dialogue before it is in [[dialogue]]. The coin box is in the 2010 recordings (0493s of the last one); the scroll is not read by the OCR."
+sources = ["rec-p13t5WklQgc", "rec-h9UUpHInkLY", "wiki-quest"]
+
+[[interactions]]
+id = "bkf-click-23"
+element = "scroll"
+action = "quest complete scroll"
+when = "quest just finished"
+outcome = "Rewards: 3 Quest points, 2,500 coins (wiki reward list and reward image). Exact scroll lines not readable in the recordings."
+status = "single"
+impl = "content/647/scripts/quests/quest_blackknight/scripts/quest_blackknight.rs2:170"
+note = "647's lines 'You have completed Black Knights' Fortress!' and '2500 Coins' come from a 2011-05-04 video not in the specs folder."
+needs = "A frame of the scroll."
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "bkf-click-24"
+element = "journal"
+action = "quest list entry: Black Knights' Fortress, each stage"
+when = "not started, started, spied, cabbage done, complete"
+outcome = "unknown"
+status = "unknown"
+impl_gap = "no journal script: nothing under content/647/scripts uses questlist_fortress for journal text (only progress and completion)"
+note = "The wiki gives no journal text."
+needs = "A recording of the quest journal at each stage."
+sources = []

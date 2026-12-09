@@ -89,3 +89,159 @@ claim = "Removed from the game in September 2010 and replaced by Gunnar's Ground
 sources = ["cache-quest", "wiki-quest"]
 status = "settled"
 note = "Not a conflict: the wiki (revid 550541) gives 5 QP for the quest as it was before removal; the 2011 cache holds 0 because the quest can no longer be done."
+
+# ---------- click tables (quest-clicks brief) ----------
+
+[[sources]]
+id = "cache-npc-apothecary"
+kind = "cache"
+ref = "npc:apothecary"
+
+[[sources]]
+id = "cache-npc-father_lawrence"
+kind = "cache"
+ref = "npc:father_lawrence"
+
+[[sources]]
+id = "cache-obj-cadava"
+kind = "cache"
+ref = "obj:cadava"
+
+[[interactions]]
+id = "romeoandjuliet-click-julietmessage-destroy"
+element = "obj:julietmessage"
+action = "iop5 Destroy"
+when = "message in inventory"
+outcome = "The Message item offers a Destroy option (iop5); the cache ties it to the quest."
+status = "settled"
+sources = ["cache-obj-julietmessage"]
+impl_gap = "No scripts for this quest: no file reads rjquest."
+
+[[interactions]]
+id = "romeoandjuliet-click-julietmessage-destroy-prompt"
+element = "obj:julietmessage"
+action = "iop5 Destroy"
+when = "after choosing Destroy"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl_gap = "No scripts for this quest: no file reads rjquest."
+needs = "a 2011 source for the destroy prompt text and whether the letter can be re-obtained"
+
+[[interactions]]
+id = "romeoandjuliet-click-cadava-drink"
+element = "obj:cadava"
+action = "iop1 Drink"
+when = "potion in inventory"
+outcome = "The Cadava potion offers a Drink option; its examine reads \"This potion will almost certainly almost kill you.\""
+status = "settled"
+sources = ["cache-obj-cadava"]
+impl_gap = "No scripts for this quest: no file reads rjquest."
+
+[[interactions]]
+id = "romeoandjuliet-click-cadava-drink-effect"
+element = "obj:cadava"
+action = "iop1 Drink"
+when = "potion in inventory"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl_gap = "No scripts for this quest: no file reads rjquest."
+needs = "a 2011 source for what drinking does (the wiki says it temporarily knocks you out and that outside the cutscene the only use is in the apothecary's house, with no messages given)"
+
+[[interactions]]
+id = "romeoandjuliet-click-apothecary-talk"
+element = "npc:apothecary"
+action = "op1 Talk-to"
+when = "any time"
+outcome = "The Apothecary offers Talk-to."
+status = "settled"
+sources = ["cache-npc-apothecary"]
+impl_gap = "No Apothecary script in 647 (no file reads rjquest); dialogue is outside this click table."
+
+[[interactions]]
+id = "romeoandjuliet-click-father_lawrence-talk"
+element = "npc:father_lawrence"
+action = "op1 Talk-to"
+when = "any time"
+outcome = "Father Lawrence offers Talk-to."
+status = "settled"
+sources = ["cache-npc-father_lawrence"]
+impl_gap = "No Father Lawrence script in 647; dialogue is outside this click table."
+
+[[interactions]]
+id = "romeoandjuliet-click-romeo-talk"
+element = "npc:romeo (Varrock square)"
+action = "op1 Talk-to"
+when = "any stage"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl_gap = "No scripts for this quest: no file reads rjquest."
+needs = "a 2011 source that Romeo, Juliet or Phillipa exist at all; the cache has no npc with those names, and the wiki (2011-05-21) says the quest was removed in September 2010"
+
+[[interactions]]
+id = "romeoandjuliet-click-juliet-talk-message"
+element = "npc:juliet"
+action = "op1 Talk-to"
+when = "stage after Romeo, inventory full"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl_gap = "No scripts for this quest: no file reads rjquest."
+needs = "a 2011 source for Juliet giving the letter, and for the full inventory case"
+
+[[interactions]]
+id = "romeoandjuliet-click-apothecary-give-berries"
+element = "obj:cadavaberries->npc:apothecary"
+action = "use item on npc"
+when = "berries in inventory, stage after Father Lawrence"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl_gap = "No scripts for this quest: no file reads rjquest."
+needs = "a 2011 source for the potion being made, the wrong-item message, and the full inventory case"
+
+[[interactions]]
+id = "romeoandjuliet-click-cadavaberry-bush-pick"
+element = "loc:cadavaberry_bush (wild, East Varrock mine)"
+action = "op1 Pick"
+when = "berries not yet taken, inventory full or not"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl_gap = "No scripts for this quest: no file reads rjquest."
+needs = "a 2011 source for the wild bush click (the cache only has the farming bush stages named Cadavaberry bush)"
+
+[[interactions]]
+id = "romeoandjuliet-click-juliet-give-potion"
+element = "obj:cadava->npc:juliet"
+action = "use item on npc"
+when = "potion in inventory"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl_gap = "No scripts for this quest: no file reads rjquest."
+needs = "a 2011 source for the cutscene start and the wrong-item message"
+
+[[interactions]]
+id = "romeoandjuliet-click-cutscene-click-skip"
+element = "screen (crypt cutscene)"
+action = "any click"
+when = "during the crypt cutscene"
+outcome = "The cutscene ends at once and has to be restarted."
+status = "single"
+sources = ["wiki-quest"]
+impl_gap = "No scripts for this quest: no file reads rjquest."
+needs = "a 2011 recording of the crypt cutscene; the wiki trivia is the only source"
+
+[[interactions]]
+id = "romeoandjuliet-click-journal-stages"
+element = "quest journal"
+action = "click the quest in the list"
+when = "stages 0, 10 and 100"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl_gap = "No scripts for this quest: no file reads rjquest."
+needs = "2011 journal text for each stage (quests.rs2 only awards points at 100)"
