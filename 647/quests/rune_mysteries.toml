@@ -2440,3 +2440,554 @@ branch = "label,xplamp_confirm"
 impl = "content/647/scripts/general/scripts/xplamp/xplamp.rs2:148"
 sources = ["void-RandomEventGift"]
 status = "gap"
+
+# ---------- click tables (quest-clicks brief) ----------
+
+[[sources]]
+id = "cache-struct-524"
+kind = "cache"
+ref = "struct:struct_524"
+
+[[sources]]
+id = "cache-obj-air_talisman"
+kind = "cache"
+ref = "obj:air_talisman"
+
+[[interactions]]
+id = "runemysteries-click-duke-start-accept"
+element = "npc:duke_of_lumbridge (quest-start window)"
+action = "Accept in the quest-start window"
+when = "quest not started, after the Duke's lines"
+outcome = "The player says \"Sure, no problem.\"; the quest starts (stage 1); the Duke thanks the player and hands over the talisman."
+status = "settled"
+sources = ["cache-struct-524", "rec-NBvmMylvOY8", "rec-VIE8MXrw-7M"]
+impl = "content/647/scripts/areas/area_lumbridge/scripts/duke_horacio.rs2:32"
+note = "The OCR crops of the recordings show the chat box only, so the window itself is not read; both recordings go from the Duke's last line (rec:NBvmMylvOY8@29.9, 2011-05-15; rec:VIE8MXrw-7M@26.9, 2011-05-22) to the player's \"Sure, no problem.\" (@33.5, @29.2). Cache struct_524 is the window's content."
+
+[[interactions]]
+id = "runemysteries-click-duke-start-decline"
+element = "npc:duke_of_lumbridge (quest-start window)"
+action = "Decline / close the quest-start window"
+when = "quest not started, after the Duke's lines"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/areas/area_lumbridge/scripts/duke_horacio.rs2:44"
+needs = "a 2011 recording of clicking No on the window (ours: 289's \"Not right now.\" and the Duke's \"As you wish, stranger...\" lines)"
+
+[[interactions]]
+id = "runemysteries-click-duke-hands-talisman"
+element = "npc:duke_of_lumbridge"
+action = "Accept in the quest-start window"
+when = "quest just started"
+outcome = "Item box \"The Duke hands you a talisman.\" with the word talisman in dark blue; the talisman is added to the inventory."
+status = "settled"
+sources = ["rec-a1bmIWa1cAQ", "rec-s6vmAd7beqE", "rec-Qlz3PaTlkpY", "rec-NBvmMylvOY8", "cache-obj-runemysteries_talisman", "wiki-quest"]
+impl = "content/647/scripts/areas/area_lumbridge/scripts/duke_horacio.rs2:40"
+note = "rec:a1bmIWa1cAQ@44 (upload 2010-12-08), rec:s6vmAd7beqE@38 and rec:Qlz3PaTlkpY@76 (2011-02-28), rec:NBvmMylvOY8@39.6 (2011-05-15). IMPL BUG: we give air_talisman (cache name \"Air talisman\", op Locate, tradeable); the cache has a separate quest item runemysteries_talisman (name \"Talisman\", only Destroy, tradeable=no, quest=rune_mysteries) that nothing in our scripts uses, and the wiki calls the item \"a [[talisman]] that looks a bit like an air talisman\" and its trivia \"it's now a strange talisman\". Sedridor then returns a real air talisman at the end (rec:Qlz3PaTlkpY@328)."
+
+[[interactions]]
+id = "runemysteries-click-duke-hands-talisman-full-inv"
+element = "npc:duke_of_lumbridge"
+action = "Accept in the quest-start window"
+when = "quest start with a full inventory"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/areas/area_lumbridge/scripts/duke_horacio.rs2:41"
+needs = "a 2011 source for what happens when the inventory is full (ours adds the talisman with no free-slot check, quest_start already set at duke_horacio.rs2:34)"
+
+[[interactions]]
+id = "runemysteries-click-duke-regive-talisman"
+element = "npc:duke_of_lumbridge"
+action = "Talk-to, ask about the quest again"
+when = "stage 1, talisman lost"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/areas/area_lumbridge/scripts/duke_horacio.rs2:49"
+note = "Same item bug as the first hand-over: air_talisman instead of runemysteries_talisman."
+needs = "a 2011 recording of the Duke giving a second talisman (ours: 289's lines and the box \"The Duke hands you an air talisman.\")"
+
+[[interactions]]
+id = "runemysteries-click-destroy-talisman"
+element = "obj:runemysteries_talisman"
+action = "iop5 Destroy"
+when = "item in inventory"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/player/scripts/drop.rs2:41"
+note = "Ours shows the generic destroy window (item name, count, Yes/No)."
+needs = "a 2011 recording of the Destroy prompt and of the item coming back (cache gives op5 Destroy and param_1397=1 only)"
+
+[[interactions]]
+id = "runemysteries-click-destroy-package"
+element = "obj:research_package"
+action = "iop5 Destroy"
+when = "item in inventory"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/player/scripts/drop.rs2:41"
+note = "Ours shows the generic destroy window (item name, count, Yes/No)."
+needs = "a 2011 recording of the Destroy prompt and of the item coming back (cache gives op5 Destroy and param_1397=1 only)"
+
+[[interactions]]
+id = "runemysteries-click-destroy-notes"
+element = "obj:research_notes"
+action = "iop5 Destroy"
+when = "item in inventory"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/player/scripts/drop.rs2:41"
+note = "Ours shows the generic destroy window (item name, count, Yes/No)."
+needs = "a 2011 recording of the Destroy prompt and of the item coming back (cache gives op5 Destroy and param_1397=1 only)"
+
+[[interactions]]
+id = "runemysteries-click-sedridor-give-talisman"
+element = "npc:sedridor"
+action = "Talk-to, then give the talisman in the dialogue"
+when = "stage 1, talisman in inventory"
+outcome = "Item box \"You give the talisman to the wizard.\" (lower case w); talisman removed; stage 2."
+status = "settled"
+sources = ["rec-Qlz3PaTlkpY", "rec-NBvmMylvOY8", "rec-VIE8MXrw-7M", "wiki-quest"]
+impl = "content/647/scripts/areas/area_wizard_tower/scripts/sedridor.rs2:97"
+note = "rec:Qlz3PaTlkpY@181.7 (2011-02-28), rec:NBvmMylvOY8@216 (2011-05-15), rec:VIE8MXrw-7M@145.3 (2011-05-22). The OCR reads a capital W in two of them; the frames of NBvmMylvOY8@216 and VIE8MXrw-7M@145.3 show a lower-case \"wizard\", matching ours. Item bug as above: we remove air_talisman."
+
+[[interactions]]
+id = "runemysteries-click-sedridor-give-talisman-missing"
+element = "npc:sedridor"
+action = "Talk-to, hand over the talisman"
+when = "stage 1, talisman not in inventory"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/areas/area_wizard_tower/scripts/sedridor.rs2:91"
+needs = "a 2011 recording of Sedridor when the talisman is lost (ours: 289's \"...except I don't have it with me...\" / \"You are a very odd person...\" lines)"
+
+[[interactions]]
+id = "runemysteries-click-sedridor-give-package"
+element = "npc:sedridor"
+action = "Talk-to, accept \"Yes, certainly.\""
+when = "stage 2"
+outcome = "Item box \"The head wizard gives you a research package.\"; research package added; stage 3."
+status = "settled"
+sources = ["rec-Qlz3PaTlkpY", "rec-NBvmMylvOY8", "cache-obj-research_package"]
+impl = "content/647/scripts/areas/area_wizard_tower/scripts/sedridor.rs2:115"
+note = "rec:Qlz3PaTlkpY@198 (2011-02-28), rec:NBvmMylvOY8@235 (2011-05-15)."
+
+[[interactions]]
+id = "runemysteries-click-sedridor-give-package-full-inv"
+element = "npc:sedridor"
+action = "Talk-to, accept \"Yes, certainly.\""
+when = "stage 2, inventory full"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/areas/area_wizard_tower/scripts/sedridor.rs2:116"
+needs = "a 2011 source for the full-inventory case (ours adds the package with no free-slot check)"
+
+[[interactions]]
+id = "runemysteries-click-sedridor-regive-package"
+element = "npc:sedridor"
+action = "Talk-to"
+when = "stage 3, research package lost"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/areas/area_wizard_tower/scripts/sedridor.rs2:12"
+note = "Ours re-gives the package at once; the retrieval animation is a todo in the script."
+needs = "a 2011 recording of the lost-package dialogue (ours: \"You WHAT?\" and the package returned at once, lines from 289)"
+
+[[interactions]]
+id = "runemysteries-click-sedridor-give-notes"
+element = "npc:sedridor"
+action = "Talk-to, hand over the notes"
+when = "stage 5 (notes received), notes in inventory"
+outcome = "Item box \"You give the research notes to Sedridor. He gives you an air talisman.\"; notes removed, a real air talisman added; quest complete (see the scroll entries)."
+status = "settled"
+sources = ["rec-s6vmAd7beqE", "rec-Qlz3PaTlkpY", "rec-vgl0mUrtazw", "rec-NBvmMylvOY8", "cache-obj-research_notes", "cache-obj-air_talisman"]
+impl = "content/647/scripts/areas/area_wizard_tower/scripts/sedridor.rs2:46"
+note = "rec:s6vmAd7beqE@258 and rec:Qlz3PaTlkpY@328 (2011-02-28), rec:vgl0mUrtazw@260 (2011-04-26), rec:NBvmMylvOY8@457 (2011-05-15). The notes are removed before the talisman is added, so a full inventory cannot block it. Our order is box, remove, add, complete."
+
+[[interactions]]
+id = "runemysteries-click-sedridor-give-notes-lost"
+element = "npc:sedridor"
+action = "Talk-to, hand over the notes"
+when = "stage 5, notes lost"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/areas/area_wizard_tower/scripts/sedridor.rs2:14"
+note = "The in-bank branch (\"Sure, I'll go and get them from the bank.\") is also unsourced."
+needs = "a 2011 recording of the lost-notes lines (ours: \"Uh... I kind of... lost them...\", Sedridor sends the player back to Aubury)"
+
+[[interactions]]
+id = "runemysteries-click-sedridor-use-notes"
+element = "obj:research_notes->npc:sedridor"
+action = "use item on npc"
+when = "stage 5, notes in inventory"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/areas/area_wizard_tower/scripts/sedridor.rs2:50"
+needs = "a 2011 recording of using the notes on Sedridor (ours starts the same dialogue as Talk-to)"
+
+[[interactions]]
+id = "runemysteries-click-sedridor-use-talisman"
+element = "obj:runemysteries_talisman->npc:sedridor"
+action = "use item on npc"
+when = "stage 1, talisman in inventory"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/areas/area_wizard_tower/scripts/sedridor.rs2:51"
+needs = "a 2011 recording of using the talisman on Sedridor (ours: the default nothing-happens message, no handler)"
+
+[[interactions]]
+id = "runemysteries-click-sedridor-use-other"
+element = "obj:any->npc:sedridor"
+action = "use item on npc"
+when = "any other item"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/areas/area_wizard_tower/scripts/sedridor.rs2:51"
+needs = "a 2011 recording of using another item on Sedridor"
+
+[[interactions]]
+id = "runemysteries-click-sedridor-teleport"
+element = "npc:sedridor"
+action = "op3 Teleport"
+when = "quest complete"
+outcome = "Sedridor casts and teleports the player to the rune essence mine."
+status = "settled"
+sources = ["cache-npc-sedridor", "wiki-quest"]
+impl = "content/647/scripts/areas/area_wizard_tower/scripts/sedridor.rs2:45"
+note = "Cache op1 Talk-to, op3 Teleport. Wiki: \"Access to the Rune essence mine, via many mage npc's that can teleport you there.\" The cast words and timing in ours are from the recording of Aubury's teleport back (rec:VIE8MXrw-7M@243)."
+
+[[interactions]]
+id = "runemysteries-click-sedridor-teleport-early"
+element = "npc:sedridor"
+action = "op3 Teleport"
+when = "quest not complete"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/skill_runecraft/scripts/essence_mine.rs2:2"
+needs = "a 2011 source for the message (ours: \"You need to have completed the Rune Mysteries Quest to use this feature.\", cited to a video not in this spec's recordings)"
+
+[[interactions]]
+id = "runemysteries-click-aubury-trade"
+element = "npc:varrock_rune_seller"
+action = "op4 Trade"
+when = "any stage"
+outcome = "Opens Aubury's Rune Shop."
+status = "settled"
+sources = ["cache-npc-varrock_rune_seller"]
+impl = "content/647/scripts/areas/area_varrock/scripts/aubury.rs2:36"
+note = "Cache op1 Talk-to, op4 Trade, op5 Teleport. The shop's stock is not part of this table."
+
+[[interactions]]
+id = "runemysteries-click-aubury-teleport"
+element = "npc:varrock_rune_seller"
+action = "op5 Teleport"
+when = "quest complete"
+outcome = "Aubury casts and teleports the player to the rune essence mine."
+status = "settled"
+sources = ["cache-npc-varrock_rune_seller", "wiki-quest"]
+impl = "content/647/scripts/areas/area_varrock/scripts/aubury.rs2:37"
+note = "Cache op5 Teleport. Wiki as for Sedridor."
+
+[[interactions]]
+id = "runemysteries-click-aubury-teleport-early"
+element = "npc:varrock_rune_seller"
+action = "op5 Teleport"
+when = "quest not complete"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/skill_runecraft/scripts/essence_mine.rs2:2"
+needs = "a 2011 source for the message (ours is the shared \"You need to have completed the Rune Mysteries Quest...\")"
+
+[[interactions]]
+id = "runemysteries-click-aubury-use-package"
+element = "obj:research_package->npc:varrock_rune_seller"
+action = "use item on npc / the dialogue's package option"
+when = "stage 3, package in inventory"
+outcome = "Box \"You hand Aubury the research package.\"; package removed; he then gives the notes (next entry)."
+status = "settled"
+sources = ["rec-Qlz3PaTlkpY", "rec-NBvmMylvOY8", "rec-VIE8MXrw-7M", "cache-obj-research_package"]
+impl = "content/647/scripts/areas/area_varrock/scripts/aubury.rs2:63"
+note = "rec:Qlz3PaTlkpY@257.5 (2011-02-28), rec:NBvmMylvOY8@368 (2011-05-15), rec:VIE8MXrw-7M@234 (2011-05-22). The recordings show the dialogue route; whether use-on-npc is accepted in 2011 is not shown."
+
+[[interactions]]
+id = "runemysteries-click-aubury-give-notes"
+element = "npc:varrock_rune_seller"
+action = "dialogue result"
+when = "after the package is handed over"
+outcome = "Box \"Aubury gives you his research notes.\"; research notes added; stage 5."
+status = "settled"
+sources = ["rec-s6vmAd7beqE", "rec-Qlz3PaTlkpY", "rec-vgl0mUrtazw", "rec-NBvmMylvOY8", "cache-obj-research_notes"]
+impl = "content/647/scripts/areas/area_varrock/scripts/aubury.rs2:74"
+note = "rec:s6vmAd7beqE@193 and rec:Qlz3PaTlkpY@262 (2011-02-28), rec:vgl0mUrtazw@197 (2011-04-26), rec:NBvmMylvOY8@374 (2011-05-15). KtNe7uqe7UE (2011-02-06) @146.7 has the same box."
+
+[[interactions]]
+id = "runemysteries-click-aubury-give-notes-full-inv"
+element = "npc:varrock_rune_seller"
+action = "dialogue result"
+when = "package handed over, inventory full"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/areas/area_varrock/scripts/aubury.rs2:73"
+needs = "a 2011 source for the full-inventory case (the package slot is freed first, so ours cannot overflow; the recordings show nothing)"
+
+[[interactions]]
+id = "runemysteries-click-aubury-use-package-wrong-stage"
+element = "obj:research_package->npc:varrock_rune_seller"
+action = "use item on npc"
+when = "package held outside stage 3"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/areas/area_varrock/scripts/aubury.rs2:41"
+needs = "a 2011 recording of the response"
+
+[[interactions]]
+id = "runemysteries-click-aubury-use-other"
+element = "obj:any->npc:varrock_rune_seller"
+action = "use item on npc"
+when = "any other item"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/areas/area_varrock/scripts/aubury.rs2:42"
+needs = "a 2011 recording of using another item on Aubury"
+
+[[interactions]]
+id = "runemysteries-click-aubury-teleport-back-yes"
+element = "npc:varrock_rune_seller"
+action = "menu \"Teleport back to the Wizards' Tower?\" Yes"
+when = "just after the notes"
+outcome = "Aubury says the words \"Senventior disthine molenko!\", casts at the player and teleports them to the bridge north of the Wizards' Tower."
+status = "settled"
+sources = ["rec-Qlz3PaTlkpY", "rec-VIE8MXrw-7M", "rec-NBvmMylvOY8", "wiki-quest"]
+impl = "content/647/scripts/areas/area_varrock/scripts/aubury.rs2:82"
+note = "Menu rec:Qlz3PaTlkpY@264.9, rec:VIE8MXrw-7M@240.7 (2011-05-22) and rec:KtNe7uqe7UE@147 (2011-02-06). Wiki: \"This Teleport will only bring you outside the Wizard's Tower.\" The 1.9 s rings and \"Loading - please wait.\" timing is the code's reading of rec:VIE8MXrw-7M@242.8-244.7."
+
+[[interactions]]
+id = "runemysteries-click-aubury-teleport-back-no"
+element = "npc:varrock_rune_seller"
+action = "menu \"Teleport back to the Wizards' Tower?\" No"
+when = "just after the notes"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/areas/area_varrock/scripts/aubury.rs2:77"
+needs = "a 2011 recording of choosing No (ours: the player says \"No, thank you.\" and the talk ends)"
+
+[[interactions]]
+id = "runemysteries-click-aubury-regive-notes"
+element = "npc:varrock_rune_seller"
+action = "Talk-to"
+when = "stage 5, notes lost"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/areas/area_varrock/scripts/aubury.rs2:13"
+needs = "a 2011 recording of the lost-notes dialogue (ours: 289's \"Well, luckily I have duplicates...\")"
+
+[[interactions]]
+id = "runemysteries-click-distentor-teleport"
+element = "npc:guild_wizard"
+action = "op3 Teleport"
+when = "quest complete"
+outcome = "The NPC teleports the player to the rune essence mine."
+status = "settled"
+sources = ["cache-npc-guild_wizard", "wiki-quest"]
+impl = "content/647/scripts/areas/area_yanille/scripts/wizard_distentor.rs2:15"
+note = "Cache op1 Talk-to, op3 Teleport. Wiki: the essence mine is reached \"via many mage npc's that can teleport you there.\""
+
+[[interactions]]
+id = "runemysteries-click-distentor-teleport-early"
+element = "npc:guild_wizard"
+action = "op3 Teleport"
+when = "quest not complete"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/areas/area_yanille/scripts/wizard_distentor.rs2:15"
+needs = "a 2011 source for the message (ours is the shared \"You need to have completed the Rune Mysteries Quest...\")"
+
+[[interactions]]
+id = "runemysteries-click-cromperty-teleport"
+element = "npc:cromperty"
+action = "op3 Teleport"
+when = "quest complete"
+outcome = "The NPC teleports the player to the rune essence mine."
+status = "settled"
+sources = ["cache-npc-cromperty", "wiki-quest"]
+impl = "content/647/scripts/areas/area_ardougne_east/scripts/wizard_cromperty.rs2:12"
+note = "Cache op1 Talk-to, op3 Teleport. Cromperty is placed as the multi-npc ardounge_wizard in our maps. Wiki: the essence mine is reached \"via many mage npc's that can teleport you there.\""
+
+[[interactions]]
+id = "runemysteries-click-cromperty-teleport-early"
+element = "npc:cromperty"
+action = "op3 Teleport"
+when = "quest not complete"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/areas/area_ardougne_east/scripts/wizard_cromperty.rs2:12"
+needs = "a 2011 source for the message (ours is the shared \"You need to have completed the Rune Mysteries Quest...\")"
+
+[[interactions]]
+id = "runemysteries-click-brimstail-teleport"
+element = "npc:gnome_brimstail"
+action = "op3 Teleport"
+when = "quest complete"
+outcome = "The NPC teleports the player to the rune essence mine."
+status = "settled"
+sources = ["cache-npc-gnome_brimstail", "wiki-quest"]
+impl = "content/647/scripts/areas/area_gnome/scripts/brimstail.rs2:20"
+note = "Cache op1 Talk-to, op3 Teleport. Wiki: the essence mine is reached \"via many mage npc's that can teleport you there.\""
+
+[[interactions]]
+id = "runemysteries-click-brimstail-teleport-early"
+element = "npc:gnome_brimstail"
+action = "op3 Teleport"
+when = "quest not complete"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/areas/area_gnome/scripts/brimstail.rs2:20"
+needs = "a 2011 source for the message (ours is the shared \"You need to have completed the Rune Mysteries Quest...\")"
+
+[[interactions]]
+id = "runemysteries-click-essence-portal-enter"
+element = "npc:essence_mine_exit_1..4"
+action = "op1 Enter"
+when = "in the essence mine"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/skill_runecraft/scripts/essence_mine.rs2:25"
+note = "Cache: four npcs essence_mine_exit_1 to _4, name \"Portal\", op1 Enter, standing where 289's portal loc stood. Their tiles are inferred (no cache spawns); void-634 still has the loc."
+needs = "a 2011 recording of using the portal (ours: \"You step through the portal...\", the projectile and the jump to the stored exit)"
+
+[[interactions]]
+id = "runemysteries-click-journal-not-started"
+element = "journal"
+action = "quest list click"
+when = "stage 0"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_runemysteries/scripts/runemysteries_journal.rs2:9"
+needs = "a 2011 recording of the Rune Mysteries journal at this stage (nothing in the OCR shows journal text)"
+
+[[interactions]]
+id = "runemysteries-click-journal-started"
+element = "journal"
+action = "quest list click"
+when = "stage 1"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_runemysteries/scripts/runemysteries_journal.rs2:9"
+needs = "a 2011 recording of the Rune Mysteries journal at this stage (nothing in the OCR shows journal text)"
+
+[[interactions]]
+id = "runemysteries-click-journal-given-talisman"
+element = "journal"
+action = "quest list click"
+when = "stage 2"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_runemysteries/scripts/runemysteries_journal.rs2:9"
+note = "Stage 2 and complete are marked best-guess in our script."
+needs = "a 2011 recording of the Rune Mysteries journal at this stage (nothing in the OCR shows journal text)"
+
+[[interactions]]
+id = "runemysteries-click-journal-received-package"
+element = "journal"
+action = "quest list click"
+when = "stage 3"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_runemysteries/scripts/runemysteries_journal.rs2:9"
+needs = "a 2011 recording of the Rune Mysteries journal at this stage (nothing in the OCR shows journal text)"
+
+[[interactions]]
+id = "runemysteries-click-journal-given-package"
+element = "journal"
+action = "quest list click"
+when = "stage 4"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_runemysteries/scripts/runemysteries_journal.rs2:9"
+needs = "a 2011 recording of the Rune Mysteries journal at this stage (nothing in the OCR shows journal text)"
+
+[[interactions]]
+id = "runemysteries-click-journal-received-notes"
+element = "journal"
+action = "quest list click"
+when = "stage 5"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_runemysteries/scripts/runemysteries_journal.rs2:9"
+needs = "a 2011 recording of the Rune Mysteries journal at this stage (nothing in the OCR shows journal text)"
+
+[[interactions]]
+id = "runemysteries-click-journal-complete"
+element = "journal"
+action = "quest list click"
+when = "complete"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_runemysteries/scripts/runemysteries_journal.rs2:9"
+note = "Stage 2 and complete are marked best-guess in our script."
+needs = "a 2011 recording of the Rune Mysteries journal at this stage (nothing in the OCR shows journal text)"
+
+[[interactions]]
+id = "runemysteries-click-complete-congrats"
+element = "chatbox"
+action = "quest complete"
+when = "notes handed over"
+outcome = "Chat messages \"Congratulations! Quest complete!\" then \"You have completed the Task 'Rune Mysteries'!\" with the running task count."
+status = "settled"
+sources = ["rec-NBvmMylvOY8", "rec-VIE8MXrw-7M"]
+impl = "content/647/scripts/quests/quest_runemysteries/scripts/quest_runemysteries.rs2:8"
+note = "rec:NBvmMylvOY8@463.9-468.8 (2011-05-15): \"...completed the Task 'Rune Mysteries'! You have now completed 77 Tasks in total.\"; rec:VIE8MXrw-7M@327.6 (2011-05-22): \"...36 Tasks in total.\""
+
+[[interactions]]
+id = "runemysteries-click-complete-rewards"
+element = "scroll"
+action = "quest complete"
+when = "quest completes"
+outcome = "Rewards: 1 Quest Point, access to the Runecrafting skill and the rune essence mine, an air talisman."
+status = "single"
+sources = ["wiki-quest"]
+impl = "content/647/scripts/quests/quest_runemysteries/scripts/quest_runemysteries.rs2:5"
+note = "Wiki rewards list matches ours. The talisman reward is the one Sedridor hands over in the last box, so the scroll's air talisman image is the same item."
+needs = "a recording of the quest-complete scroll (the OCR crops show only the chat box)"
+
+[[interactions]]
+id = "runemysteries-click-complete-scroll-text"
+element = "scroll"
+action = "quest complete scroll"
+when = "scroll lines"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_runemysteries/scripts/quest_runemysteries.rs2:5"
+note = "Our lines: \"You have completed Rune Mysteries!\" and \"Access to the Runecrafting skill and rune essence mine|Air talisman\"."
+needs = "the scroll's exact lines; the code comment cites rec:NBvmMylvOY8@459 but that recording's frames are chat-box crops that do not show it"

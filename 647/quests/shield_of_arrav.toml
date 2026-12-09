@@ -3556,3 +3556,404 @@ impl = "content/647/scripts/quests/quest_blackarmgang/scripts/quest_blackarmgang
 sources = ["rec-LhbN1Qi39D4", "rec-TSNR-A0LI8s", "rec-UgONltQDj38"]
 note = "rec-LhbN1Qi39D4 370s (OCR 1.00, ocr read); rec-TSNR-A0LI8s 539s (OCR 0.97, ocr read); rec-UgONltQDj38 647s (OCR 1.00, ocr read)"
 status = "settled"
+
+# ---------- click table (interactions) ----------
+
+[[interactions]]
+id = "arrav-click-1"
+element = "loc:questbookcase"
+action = "op2 Search"
+when = "quest started (Reldo or Charlie spoken to), Phoenix path, Shield of Arrav book not yet owned"
+outcome = "Chat/box: 'You take the book from the bookcase.' and the player gets The Shield of Arrav book; the player first says 'Aha! The Shield Of Arrav! Exactly what I was looking for.'"
+status = "settled"
+impl = "content/647/scripts/quests/quest_blackarmgang/scripts/quest_blackarmgang.rs2:12"
+sources = ["rec-LhbN1Qi39D4", "rec-TSNR-A0LI8s"]
+
+[[interactions]]
+id = "arrav-click-2"
+element = "loc:questbookcase"
+action = "op2 Search"
+when = "quest not started, or a quest stage where the book is not the goal"
+outcome = "unknown"
+status = "unknown"
+impl = "content/647/scripts/quests/quest_blackarmgang/scripts/quest_blackarmgang.rs2:12"
+note = "647 sends 'A large collection of books.' when the quest has not started; no 2011 source shows it."
+needs = "A recording of Search on this bookcase before starting the quest (the bookcase examine text is 'A good source of books!' in the cache)."
+sources = []
+
+[[interactions]]
+id = "arrav-click-3"
+element = "loc:questbookcase"
+action = "op2 Search"
+when = "book already in inventory"
+outcome = "unknown"
+status = "unknown"
+impl = "content/647/scripts/quests/quest_blackarmgang/scripts/quest_blackarmgang.rs2:17"
+note = "647 says \"You already own 'The Shield of Arrav', the book that was kept here.\"; no 2011 source shows it."
+needs = "A recording of the second search."
+sources = []
+
+[[interactions]]
+id = "arrav-click-4"
+element = "loc:questbookcase"
+action = "op2 Search"
+when = "book inventory full"
+outcome = "unknown"
+status = "unknown"
+impl_gap = "the script adds the book with inv_add and no space check"
+needs = "A recording of Search with 28 items."
+sources = []
+
+[[interactions]]
+id = "arrav-click-5"
+element = "obj:the_shield_of_arrav"
+action = "op1 Read"
+when = "book in inventory"
+outcome = "Opens the two-page book 'The Shield of Arrav' by A. R. Wright (three spreads); reading it moves the quest on to read-book."
+status = "settled"
+impl = "content/647/scripts/quests/quest_blackarmgang/scripts/arrav_book.rs2:5"
+note = "Recording LhbN1Qi39D4 shows the book 67-75s; the quest stage change is not visible and rests on the wiki walkthrough ('After you've read the book, talk with Reldo')."
+sources = ["rec-LhbN1Qi39D4"]
+
+[[interactions]]
+id = "arrav-click-6"
+element = "loc:phoenixdoor"
+action = "op1 Open"
+when = "Phoenix Gang member (or leaving the hideout)"
+outcome = "The player walks through; chat: 'The door automatically opens for you.'"
+status = "settled"
+impl = "content/647/scripts/quests/quest_blackarmgang/scripts/quest_blackarmgang.rs2:26"
+sources = ["rec-LhbN1Qi39D4", "rec-UgONltQDj38"]
+
+[[interactions]]
+id = "arrav-click-7"
+element = "loc:phoenixdoor"
+action = "op1 Open"
+when = "not a Phoenix member, Straven nearby"
+outcome = "unknown"
+status = "unknown"
+impl = "content/647/scripts/quests/quest_blackarmgang/scripts/quest_blackarmgang.rs2:26"
+note = "647 runs Straven's dialogue or says 'The door is securely locked.'; the cache desc is 'This door is locked.'"
+needs = "A recording of an outsider clicking the hideout door (the wiki says only that Straven does the talking)."
+sources = []
+
+[[interactions]]
+id = "arrav-click-8"
+element = "loc:phoenixdoor2"
+action = "op1 Open"
+when = "weapon-store door, no key, from outside"
+outcome = "unknown"
+status = "unknown"
+impl = "content/647/scripts/quests/quest_blackarmgang/scripts/quest_blackarmgang.rs2:57"
+note = "647 says 'The door is securely locked.'; cache desc 'This door is locked.'"
+needs = "A recording of clicking the door without the key."
+sources = []
+
+[[interactions]]
+id = "arrav-click-9"
+element = "loc:phoenixdoor2"
+action = "use Weapon store key on door"
+when = "key in inventory, outside the door"
+outcome = "The door opens and the player goes through to the ladder up to the Weaponsmaster."
+status = "single"
+impl = "content/647/scripts/quests/quest_blackarmgang/scripts/quest_blackarmgang.rs2:58"
+note = "647 says 'You unlock the door.'; the wiki gives no message text."
+needs = "A recording of the key on the door."
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "arrav-click-10"
+element = "loc:phoenixdoor2"
+action = "op1 Open"
+when = "leaving from the inside"
+outcome = "Chat: 'You slip out through the door.' and the player steps out."
+status = "settled"
+impl = "content/647/scripts/quests/quest_blackarmgang/scripts/quest_blackarmgang.rs2:64"
+note = "The recording shows the line right after the player leaves the hideout; which door it is is not visible, so the door is taken from the Black Arm path in the wiki."
+sources = ["rec-TSNR-A0LI8s"]
+
+[[interactions]]
+id = "arrav-click-11"
+element = "loc:phoenixdoor2"
+action = "use a wrong item on the door"
+when = "any item that is not the key"
+outcome = "unknown"
+status = "unknown"
+impl = "content/647/scripts/quests/quest_blackarmgang/scripts/quest_blackarmgang.rs2:58"
+note = "647 gives the default 'Nothing interesting happens.' (recorded for other clicks in all three recordings)."
+needs = "A recording of a wrong item on this door."
+sources = []
+
+[[interactions]]
+id = "arrav-click-12"
+element = "loc:phoenixshutchest"
+action = "op1 Open"
+when = "chest shut"
+outcome = "The chest opens (the open chest has Search and Close)."
+status = "settled"
+impl = "content/647/scripts/quests/quest_blackarmgang/scripts/quest_blackarmgang.rs2:44"
+note = "Cache ops only: no message is shown in any source."
+needs = "A recording of the open click."
+sources = ["cache-loc-phoenixshutchest"]
+
+[[interactions]]
+id = "arrav-click-13"
+element = "loc:phoenixopenchest"
+action = "op1 Search"
+when = "Phoenix Gang member, no half shield owned, quest not finished"
+outcome = "Box: 'You find half of a shield, which you take.' and the half shield is added."
+status = "settled"
+impl = "content/647/scripts/quests/quest_blackarmgang/scripts/quest_blackarmgang.rs2:46"
+sources = ["rec-LhbN1Qi39D4", "rec-TSNR-A0LI8s"]
+
+[[interactions]]
+id = "arrav-click-14"
+element = "loc:phoenixopenchest"
+action = "op1 Search"
+when = "half shield already carried (the wiki allows one at a time)"
+outcome = "Chat: 'You search the chest but find nothing.'"
+status = "settled"
+impl = "content/647/scripts/quests/quest_blackarmgang/scripts/quest_blackarmgang.rs2:48"
+note = "IMPL BUG: 647 says 'The chest is empty.' in a message box; the recording shows 'You search the chest but find nothing.' in chat, assuming the chest in the recording is this one (the frames show the chat line only, not the chest). Needs a second look at the frames to be sure."
+needs = "A frame showing which chest it was."
+sources = ["rec-TSNR-A0LI8s"]
+
+[[interactions]]
+id = "arrav-click-15"
+element = "loc:phoenixopenchest"
+action = "op1 Search"
+when = "quest complete (Phoenix path)"
+outcome = "unknown"
+status = "unknown"
+impl = "content/647/scripts/quests/quest_blackarmgang/scripts/quest_blackarmgang.rs2:47"
+note = "647 also says 'The chest is empty.'"
+needs = "A recording of a completed player searching."
+sources = []
+
+[[interactions]]
+id = "arrav-click-16"
+element = "loc:phoenixopenchest"
+action = "op1 Search"
+when = "inventory full"
+outcome = "unknown"
+status = "unknown"
+impl_gap = "inv_add with no space check on the Search click"
+needs = "A recording with 28 items."
+sources = []
+
+[[interactions]]
+id = "arrav-click-17"
+element = "loc:phoenixopenchest"
+action = "op2 Close"
+when = "chest open"
+outcome = "The chest shuts again."
+status = "settled"
+impl = "content/647/scripts/quests/quest_blackarmgang/scripts/quest_blackarmgang.rs2:55"
+note = "Cache ops only; no message in any source."
+needs = "A recording of the close click."
+sources = ["cache-loc-phoenixopenchest"]
+
+[[interactions]]
+id = "arrav-click-18"
+element = "loc:blackarmdoor"
+action = "op1 Open"
+when = "Black Arm Gang member (or leaving)"
+outcome = "Chat: 'You hear heavy bolts being drawn back as the door is unlocked.' and the player walks through."
+status = "settled"
+impl = "content/647/scripts/quests/quest_blackarmgang/scripts/quest_blackarmgang.rs2:111"
+sources = ["rec-TSNR-A0LI8s", "rec-UgONltQDj38"]
+
+[[interactions]]
+id = "arrav-click-19"
+element = "loc:blackarmdoor"
+action = "op1 Open"
+when = "not a Black Arm member"
+outcome = "unknown"
+status = "unknown"
+impl = "content/647/scripts/quests/quest_blackarmgang/scripts/quest_blackarmgang.rs2:115"
+note = "647 says 'This door seems to be locked from the inside.'; the cache desc is 'A solid looking door.'"
+needs = "A recording of an outsider clicking this door."
+sources = []
+
+[[interactions]]
+id = "arrav-click-20"
+element = "loc:blackarmcupboardshut"
+action = "op1 Open"
+when = "cupboard shut"
+outcome = "The cupboard opens (the open cupboard has Shut and Search)."
+status = "settled"
+impl = "content/647/scripts/quests/quest_blackarmgang/scripts/quest_blackarmgang.rs2:119"
+note = "Cache ops only; the message is unknown (647 uses the shared cupboard message)."
+needs = "A recording."
+sources = ["cache-loc-blackarmcupboardshut"]
+
+[[interactions]]
+id = "arrav-click-21"
+element = "loc:blackarmcupboardopen"
+action = "op2 Search"
+when = "Black Arm Gang member, no half shield owned, quest not finished"
+outcome = "Box: 'You find half of a shield, which you take.' and the half shield is added."
+status = "settled"
+impl = "content/647/scripts/quests/quest_blackarmgang/scripts/quest_blackarmgang.rs2:122"
+sources = ["rec-TSNR-A0LI8s"]
+
+[[interactions]]
+id = "arrav-click-22"
+element = "loc:blackarmcupboardopen"
+action = "op2 Search"
+when = "half shield already carried, or quest complete"
+outcome = "unknown"
+status = "unknown"
+impl = "content/647/scripts/quests/quest_blackarmgang/scripts/quest_blackarmgang.rs2:123"
+note = "647 says 'The cupboard is bare.'; no 2011 source shows it (the Phoenix chest shows 'You search the chest but find nothing.', see arrav-click-14, so this may differ)."
+needs = "A recording of the second search."
+sources = []
+
+[[interactions]]
+id = "arrav-click-23"
+element = "loc:blackarmcupboardopen"
+action = "op2 Search"
+when = "inventory full"
+outcome = "unknown"
+status = "unknown"
+impl_gap = "inv_add with no space check on the Search click"
+needs = "A recording with 28 items."
+sources = []
+
+[[interactions]]
+id = "arrav-click-24"
+element = "loc:blackarmcupboardopen"
+action = "op1 Shut"
+when = "cupboard open"
+outcome = "The cupboard shuts."
+status = "settled"
+impl = "content/647/scripts/quests/quest_blackarmgang/scripts/quest_blackarmgang.rs2:120"
+note = "Cache ops only."
+needs = "A recording."
+sources = ["cache-loc-blackarmcupboardopen"]
+
+[[interactions]]
+id = "arrav-click-25"
+element = "obj:phoenix_crossbow"
+action = "op3 Take"
+when = "Weaponsmaster alive and near"
+outcome = "The Weaponsmaster stops the player taking the crossbow."
+status = "single"
+impl = "content/647/scripts/quests/quest_blackarmgang/scripts/quest_blackarmgang.rs2:100"
+note = "The wiki says 'he will prevent you from doing so'; the exact line is dialogue (in [[dialogue]], from the recording of the Black Arm path if any)."
+needs = "A recording of the attempt."
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "arrav-click-26"
+element = "obj:phoenix_crossbow"
+action = "op3 Take"
+when = "Weaponsmaster dead, inventory full"
+outcome = "unknown"
+status = "unknown"
+impl = "content/647/scripts/quests/quest_blackarmgang/scripts/quest_blackarmgang.rs2:103"
+note = "647 says 'You don't have enough inventory space to hold that item.', the generic pickup line."
+needs = "A recording."
+sources = []
+
+[[interactions]]
+id = "arrav-click-27"
+element = "npc:curator"
+action = "use half shield on Curator"
+when = "a shield half in inventory, quest not complete"
+outcome = "Dialogue as in [[dialogue]]; box 'You hand over the shield half.' then 'The curator writes out two half-certificates.' and the player gets two half certificates."
+status = "settled"
+impl = "content/647/scripts/areas/area_varrock/scripts/curator_haig_halen.rs2:15"
+note = "The dialogue lines themselves live in [[dialogue]]."
+sources = ["rec-LhbN1Qi39D4", "rec-TSNR-A0LI8s", "rec-UgONltQDj38"]
+
+[[interactions]]
+id = "arrav-click-28"
+element = "npc:curator"
+action = "use a wrong item on Curator"
+when = "any item other than the shield half"
+outcome = "unknown"
+status = "unknown"
+impl_gap = "not checked against curator_haig_halen.rs2"
+needs = "A recording."
+sources = []
+
+[[interactions]]
+id = "arrav-click-29"
+element = "npc:curator"
+action = "op3 Pickpocket (members)"
+when = "members world"
+outcome = "The cache has membersop3=Pickpocket on the curator; the message and result are unknown."
+status = "unknown"
+impl_gap = "not checked"
+needs = "A recording, or the Thieving wiki page (Curator Haig Halen) before 2011-05-23."
+sources = []
+
+[[interactions]]
+id = "arrav-click-30"
+element = "obj:arravcertificate_lft"
+action = "use half certificate on the other half"
+when = "both half certificates in inventory"
+outcome = "A prompt: 'The certificate will become untradable. Continue?' with Yes. / No.; Yes joins them into the certificate the King takes."
+status = "settled"
+impl = "content/647/scripts/quests/quest_blackarmgang/scripts/quest_blackarmgang.rs2:134"
+note = "Nothing is said after Yes in the recordings."
+sources = ["rec-LhbN1Qi39D4", "rec-TSNR-A0LI8s", "rec-UgONltQDj38"]
+
+[[interactions]]
+id = "arrav-click-31"
+element = "obj:arravcertificate_lft"
+action = "use half certificate on the other half, choose No"
+when = "prompt shown, No picked"
+outcome = "unknown"
+status = "unknown"
+impl = "content/647/scripts/quests/quest_blackarmgang/scripts/quest_blackarmgang.rs2:146"
+note = "647 does nothing and shows no message."
+needs = "A recording of No."
+sources = []
+
+[[interactions]]
+id = "arrav-click-32"
+element = "obj:arravcertificate_lft"
+action = "use half certificate on the same half or another item"
+when = "two of the same half, or any other item"
+outcome = "unknown"
+status = "unknown"
+impl = "content/647/scripts/quests/quest_blackarmgang/scripts/quest_blackarmgang.rs2:136"
+note = "647 gives the default 'Nothing interesting happens.'"
+needs = "A recording."
+sources = []
+
+[[interactions]]
+id = "arrav-click-33"
+element = "npc:king_roald"
+action = "give the certificate to King Roald"
+when = "certificate in inventory"
+outcome = "Box: 'You hand over a certificate. The king gives you 600 coins.' then the quest completes."
+status = "settled"
+impl = "content/647/scripts/quests/quest_blackarmgang/scripts/quest_blackarmgang.rs2:157"
+sources = ["rec-LhbN1Qi39D4", "rec-TSNR-A0LI8s"]
+
+[[interactions]]
+id = "arrav-click-34"
+element = "interface:quest_complete"
+action = "quest complete scroll"
+when = "quest just finished"
+outcome = "Chat: 'Congratulations! Quest complete!'. The wiki reward list: 1 Quest point, 600 coins, and for members a kudos lamp from Historian Minas. The scroll body lines are not readable in the recordings' OCR."
+status = "settled"
+impl = "content/647/scripts/quests/quest_blackarmgang/scripts/quest_blackarmgang.rs2:157"
+note = "The recording shows the chat line at 564s but the scroll is not captured; 647's body text 'You have completed the Shield Of Arrav Quest!' and the crossbow icon are 289/Void and not 2011 sources."
+needs = "A frame of the scroll."
+sources = ["rec-LhbN1Qi39D4", "wiki-quest"]
+
+[[interactions]]
+id = "arrav-click-35"
+element = "journal"
+action = "quest list entry: Shield of Arrav, each stage"
+when = "not started, started, read book, each gang step, complete"
+outcome = "unknown"
+status = "unknown"
+impl = "content/647/scripts/quests/quest_blackarmgang/scripts/blackarmgang_journal.rs2:8"
+note = "The 647 journal text follows 289; no 2011 recording opens it. The wiki gives the Adventurer's Log line only: 'A friend and I managed to recover the Shield of Arrav from gang members and put it where it belongs - in a museum.'"
+needs = "A recording of the journal at each stage."
+sources = []

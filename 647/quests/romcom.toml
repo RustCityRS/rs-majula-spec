@@ -212,3 +212,331 @@ claim = "Message or line quoted by the wiki: \"your mystery man\""
 sources = ["wiki-quest"]
 status = "single"
 needs = "A dated recording, or a second dated source of a different kind."
+
+# ---------- click table (interactions) ----------
+
+[[sources]]
+id = "wiki-item-love-poem"
+kind = "wiki"
+ref = "Love poem, revid 541169"
+date = "2011-05-19"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=541169"
+
+[[sources]]
+id = "wiki-item-engraved-ring"
+kind = "wiki"
+ref = "Dororan's engraved ring, revid 528843"
+date = "2011-03-26"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=528843"
+
+[[sources]]
+id = "wiki-item-gg-poem"
+kind = "wiki"
+ref = "Gunnar's ground (item), revid 535979"
+date = "2011-03-28"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=535979"
+
+[[sources]]
+id = "wiki-npc-dororan"
+kind = "wiki"
+ref = "Dororan, revid 528842"
+date = "2011-04-30"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=528842"
+
+[[sources]]
+id = "wiki-npc-gunthor"
+kind = "wiki"
+ref = "Chieftain Gunthor, revid 525400"
+date = "2011-04-24"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=525400"
+
+[[sources]]
+id = "wiki-npc-haakon"
+kind = "wiki"
+ref = "Haakon the Champion, revid 536339"
+date = "2011-05-22"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=536339"
+
+[[sources]]
+id = "wiki-item-swanky-boots"
+kind = "wiki"
+ref = "Swanky boots, revid 556497"
+date = "2011-04-28"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=556497"
+
+[[sources]]
+id = "cache-npc-romcom_gunthor"
+kind = "cache"
+ref = "npc:romcom_gunthor"
+
+[[interactions]]
+id = "romcom-click-1"
+element = "obj:romcom_quest_ring->obj:chisel"
+action = "use chisel on ring"
+when = "Gunnar's Ground in progress, ring from Jeffery in inventory, chisel in inventory"
+outcome = "The ring becomes Dororan's engraved ring (engraved 'Gudrun the Fair, Gudrun the Fiery'); the wiki gives no message text, xp or animation."
+status = "single"
+impl_gap = "no handler in content/647/scripts: nothing there mentions romcom, dororan, gudrun, haakon or the four romcom_* objs"
+note = "Exact message, anim and sound unknown."
+needs = "A recording of the engraving, or a Wayback quest guide giving the message."
+sources = ["wiki-quest", "wiki-item-engraved-ring"]
+
+[[interactions]]
+id = "romcom-click-2"
+element = "obj:romcom_quest_ring->obj:chisel"
+action = "use ring on chisel (item selected first)"
+when = "ring used on chisel, so the ring is the selected item"
+outcome = "You can't engrave a chisel with a ring. Maybe you should engrave the ring with the chisel."
+status = "single"
+impl_gap = "no handler in content/647/scripts: nothing there mentions romcom, dororan, gudrun, haakon or the four romcom_* objs"
+note = "From the quest page trivia: it says using the ring with the chisel gives this message, and that a gem used on the chisel still cuts the gem."
+needs = "A recording of this click (a second dated kind)."
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "romcom-click-3"
+element = "obj:romcom_quest_ring->obj:chisel"
+action = "use chisel on ring, no chisel"
+when = "Ring in inventory but no chisel"
+outcome = "unknown"
+status = "unknown"
+impl_gap = "no handler in content/647/scripts: nothing there mentions romcom, dororan, gudrun, haakon or the four romcom_* objs"
+needs = "A source for what happens: the wiki only says Dororan gives a chisel on request or Edgeville's general store sells one for 14gp (dialogue/shop)."
+sources = []
+
+[[interactions]]
+id = "romcom-click-4"
+element = "obj:romcom_love_poem->npc:atvar_smithy_quest"
+action = "use love poem on Jeffery"
+when = "Gunnar's Ground in progress, love poem in inventory"
+outcome = "unknown"
+status = "unknown"
+impl_gap = "no handler in content/647/scripts: nothing there mentions romcom, dororan, gudrun, haakon or the four romcom_* objs"
+needs = "Whether the item-on-npc click does anything: the wiki says you 'trade the scroll' for a gold ring by talking to Jeffery (dialogue), nothing about a use-on."
+sources = []
+
+[[interactions]]
+id = "romcom-click-5"
+element = "npc:atvar_smithy_quest"
+action = "op1 Talk-to (trade love poem for ring)"
+when = "love poem in inventory; full inventory case"
+outcome = "The wiki says Jeffery gives the gold ring (Ring from jeffery) in exchange for the love poem. What happens with a full inventory: unknown."
+status = "unknown"
+impl_gap = "no handler in content/647/scripts: nothing there mentions romcom, dororan, gudrun, haakon or the four romcom_* objs"
+needs = "A recording of Jeffery handing over the ring, and of the same with 28 items carried. Dialogue lines belong in [[dialogue]]; this entry is only the item exchange."
+sources = []
+
+[[interactions]]
+id = "romcom-click-6"
+element = "obj:romcom_quest_ring->npc:romcom_gudrun_village"
+action = "use engraved ring on Gudrun"
+when = "Engraved ring in inventory, after talking to Dororan"
+outcome = "The quest page says to show the ring to Gudrun. Whether this is a use-item click or a Talk-to option: unknown."
+status = "unknown"
+impl_gap = "no handler in content/647/scripts: nothing there mentions romcom, dororan, gudrun, haakon or the four romcom_* objs"
+needs = "A recording of showing Gudrun the ring."
+sources = []
+
+[[interactions]]
+id = "romcom-click-7"
+element = "obj:romcom_poem"
+action = "op1 Read"
+when = "Gunnar's ground in inventory, during or after the quest"
+outcome = "Shows the poem text of the Gunnar's ground item page: 14 lines beginning 'Our people dwelt on mountains steeped in lore,' and ending 'And let this be the time of Gunthor's peace.'"
+status = "single"
+impl_gap = "no handler in content/647/scripts: nothing there mentions romcom, dororan, gudrun, haakon or the four romcom_* objs"
+note = "Item page says it can be read during and after the quest and placed on a player-owned-house bookcase. The wiki spells honour/honor differently on the quest page and item page; the exact interface text is not shown by either."
+needs = "A recording or a Wayback copy of the read interface for the exact lines."
+sources = ["wiki-item-gg-poem"]
+
+[[interactions]]
+id = "romcom-click-8"
+element = "obj:romcom_poem"
+action = "op5 Destroy"
+when = "Gunnar's ground in inventory"
+outcome = "The destroy prompt warns: You can ask Dororan for a new copy of the poem."
+status = "single"
+impl_gap = "no handler in content/647/scripts: nothing there mentions romcom, dororan, gudrun, haakon or the four romcom_* objs"
+needs = "A recording of the destroy box."
+sources = ["wiki-item-gg-poem"]
+
+[[interactions]]
+id = "romcom-click-9"
+element = "obj:romcom_love_poem"
+action = "op5 Destroy"
+when = "love poem in inventory"
+outcome = "The destroy prompt warns: You can ask Dororan for a new poem."
+status = "single"
+impl_gap = "no handler in content/647/scripts: nothing there mentions romcom, dororan, gudrun, haakon or the four romcom_* objs"
+needs = "A recording of the destroy box."
+sources = ["wiki-item-love-poem"]
+
+[[interactions]]
+id = "romcom-click-10"
+element = "obj:romcom_engraved_ring"
+action = "op5 Destroy"
+when = "Dororan's engraved ring in inventory"
+outcome = "The destroy prompt warns: You can ask Dororan if he's seen the ring."
+status = "single"
+impl_gap = "no handler in content/647/scripts: nothing there mentions romcom, dororan, gudrun, haakon or the four romcom_* objs"
+needs = "A recording of the destroy box."
+sources = ["wiki-item-engraved-ring"]
+
+[[interactions]]
+id = "romcom-click-11"
+element = "obj:romcom_quest_ring"
+action = "op5 Destroy"
+when = "Ring from jeffery in inventory"
+outcome = "unknown"
+status = "unknown"
+impl_gap = "no handler in content/647/scripts: nothing there mentions romcom, dororan, gudrun, haakon or the four romcom_* objs"
+needs = "The wiki mirror has no revision of 'Ring from Jeffery' before 2011-05-23; a recording or Wayback copy of the destroy box."
+sources = []
+
+[[interactions]]
+id = "romcom-click-12"
+element = "npc:romcom_haakon"
+action = "op2 Attack"
+when = "Haakon challenged to honourable combat during the Gunthor conversation (dialogue branch)"
+outcome = "A fight with Haakon the Champion (level 29, 350 LP, melee, max hit 42, weak to Magic and Ranged), aggressive only when challenged; always drops bones."
+status = "single"
+impl_gap = "no handler in content/647/scripts: nothing there mentions romcom, dororan, gudrun, haakon or the four romcom_* objs"
+note = "Cache op2=Attack. Whether Attack works when not challenged, and the message if not: unknown."
+needs = "A recording of Attack on Haakon unchallenged."
+sources = ["wiki-npc-haakon", "wiki-quest"]
+
+[[interactions]]
+id = "romcom-click-13"
+element = "npc:romcom_haakon"
+action = "drops on death"
+when = "Haakon killed"
+outcome = "Always bones. Runes/talismans: 2 law, 3 chaos, 5 earth runes, nature talisman. Weapons: iron arrows (3, 8, 10), bronze battleaxe, bronze arrows, iron mace. Other: 5-32 coins, cooked meat, iron hatchet (common), amulet mould, beer, bear fur, flier (uncommon), uncut emerald, sapphire, ruby (rare), clue scroll easy (rare, members only), uncut diamond (rare), loop half of key (very rare). The page is in 'Needs drop table', so rates are not given."
+status = "single"
+impl_gap = "no handler in content/647/scripts: nothing there mentions romcom, dororan, gudrun, haakon or the four romcom_* objs"
+needs = "Drop rates from a 2011 source."
+sources = ["wiki-npc-haakon"]
+
+[[interactions]]
+id = "romcom-click-14"
+element = "npc:romcom_gunthor"
+action = "op2 Attack"
+when = "any stage"
+outcome = "No Attack option: Chieftain Gunthor is not attackable once the quest is in the game (cache romcom_gunthor has only op1 Talk-to)."
+status = "settled"
+impl_gap = "no handler needed for the missing op; spawn of gunthor_the_brave not checked"
+note = "IMPL BUG: cache npc gunthor_the_brave (the old Gunthor) still has op2=Attack; if the server still spawns that npc anywhere it is attackable, which the wiki says it is not. No spawn check done here."
+sources = ["cache-npc-romcom_gunthor", "wiki-npc-gunthor"]
+
+[[interactions]]
+id = "romcom-click-15"
+element = "obj:romcom_poem->npc:romcom_gudrun_village"
+action = "give poem to Gudrun (ask her to read it to her father)"
+when = "Gunnar's ground from Dororan, poem finished"
+outcome = "A cutscene starts in which Gudrun reads the poem outside the longhall door and Gunthor has second thoughts, accepts that Gunnar's war is over and that the barbarians are settled; a second cutscene shows Gudrun meeting and hugging Dororan. The poem is surrendered."
+status = "single"
+impl_gap = "no handler in content/647/scripts: nothing there mentions romcom, dororan, gudrun, haakon or the four romcom_* objs"
+needs = "A recording of the cutscenes (click, camera, any lines)."
+sources = ["wiki-quest", "wiki-item-gg-poem"]
+
+[[interactions]]
+id = "romcom-click-16"
+element = "npc:romcom_dororan_house"
+action = "engrave ruby bracelet"
+when = "quest complete, Crafting 42, ruby bracelet carried"
+outcome = "Dororan's engraving task: 2,000 Crafting xp. Free players can do this although the bracelet is members-only."
+status = "single"
+impl_gap = "no handler in content/647/scripts: nothing there mentions romcom, dororan, gudrun, haakon or the four romcom_* objs"
+note = "How the item is handed over (use-on-npc or a dialogue option) is not stated."
+needs = "A recording of the engraving."
+sources = ["wiki-quest", "wiki-npc-dororan"]
+
+[[interactions]]
+id = "romcom-click-17"
+element = "npc:romcom_dororan_house"
+action = "engrave dragonstone necklace"
+when = "quest complete, Crafting 72, dragonstone necklace carried"
+outcome = "Dororan's engraving task: 10,000 Crafting xp."
+status = "single"
+impl_gap = "no handler in content/647/scripts: nothing there mentions romcom, dororan, gudrun, haakon or the four romcom_* objs"
+needs = "A recording of the engraving."
+sources = ["wiki-quest", "wiki-npc-dororan"]
+
+[[interactions]]
+id = "romcom-click-18"
+element = "npc:romcom_dororan_house"
+action = "engrave onyx amulet"
+when = "quest complete, Crafting 90, onyx amulet carried"
+outcome = "Dororan's engraving task: 20,000 Crafting xp (inscription 'The most beautiful girl in the room' per the wiki trivia). Temporary boosts work."
+status = "single"
+impl_gap = "no handler in content/647/scripts: nothing there mentions romcom, dororan, gudrun, haakon or the four romcom_* objs"
+needs = "A recording of the engraving."
+sources = ["wiki-quest", "wiki-npc-dororan"]
+
+[[interactions]]
+id = "romcom-click-19"
+element = "npc:romcom_dororan_house"
+action = "engrave jewellery, level too low"
+when = "quest complete, Crafting below 42, 72 or 90 for the item offered"
+outcome = "unknown"
+status = "unknown"
+impl_gap = "no handler in content/647/scripts: nothing there mentions romcom, dororan, gudrun, haakon or the four romcom_* objs"
+needs = "The refusal line or message; the wiki only gives the level requirements."
+sources = []
+
+[[interactions]]
+id = "romcom-click-20"
+element = "npc:romcom_dororan_house"
+action = "ask for more swanky boots"
+when = "quest complete"
+outcome = "Dororan gives up to eleven further pairs of swanky boots (twelve in all with the quest reward); the twelfth and later pairs are exchanged for a ruby ring. Players may carry only one pair at a time."
+status = "single"
+impl_gap = "no handler in content/647/scripts: nothing there mentions romcom, dororan, gudrun, haakon or the four romcom_* objs"
+note = "Wiki says 'asked to exchange a ruby ring after the 12th pair'; the two pages count slightly differently (eleven free pairs vs the quest reward plus 11)."
+needs = "A recording of the exchange, and of the full-inventory case."
+sources = ["wiki-npc-dororan", "wiki-item-swanky-boots"]
+
+[[interactions]]
+id = "romcom-click-21"
+element = "obj:swanky_boots"
+action = "op5 Destroy"
+when = "swanky boots in inventory"
+outcome = "The destroy prompt warns: You can ask Dororan for another pair of boots, but stocks are limited!"
+status = "single"
+impl_gap = "no handler in content/647/scripts: nothing there mentions romcom, dororan, gudrun, haakon or the four romcom_* objs"
+needs = "A recording of the destroy box."
+sources = ["wiki-item-swanky-boots"]
+
+[[interactions]]
+id = "romcom-click-22"
+element = "scroll"
+action = "quest complete scroll"
+when = "Dororan told that the poem worked"
+outcome = "Rewards listed by the wiki: 5 Quest points (the scroll shows 5 even when Romeo and Juliet was done, though none are awarded then), 300 Crafting xp, Antique lamp granting 200xp in a chosen skill over level 5, Swanky boots, ability to get Crafting tasks from Dororan. Exact scroll lines not shown."
+status = "single"
+impl_gap = "no handler in content/647/scripts: nothing there mentions romcom, dororan, gudrun, haakon or the four romcom_* objs"
+note = "Cache quest has questpoints=0, wiki says 5 (see fact reward-qp). Exact scroll line wording unknown."
+needs = "A recording of the scroll."
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "romcom-click-23"
+element = "journal"
+action = "quest list: Gunnar's Ground, completed"
+when = "quest complete"
+outcome = "The Adventurer's Log reads: I brought peace to the barbarians of Gunnarsgrunn, and helped a dwarf find love."
+status = "single"
+impl_gap = "no handler in content/647/scripts: nothing there mentions romcom, dororan, gudrun, haakon or the four romcom_* objs"
+note = "That is the Adventurer's Log entry, not necessarily the journal text."
+needs = "A recording of the journal at each stage; no 2011 source gives the stage text."
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "romcom-click-24"
+element = "journal"
+action = "quest list: Gunnar's Ground, not started and in progress"
+when = "varpbit romcom_quest 0 and 5-99"
+outcome = "unknown"
+status = "unknown"
+impl_gap = "no handler in content/647/scripts: nothing there mentions romcom, dororan, gudrun, haakon or the four romcom_* objs"
+needs = "A recording of the quest journal at each stage (not started shows how the quest is started; start point is Dororan at the Gunnarsgrunn gate)."
+sources = []

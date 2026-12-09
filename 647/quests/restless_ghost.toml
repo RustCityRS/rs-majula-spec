@@ -2402,3 +2402,302 @@ branch = "label,restless_ghost_dont_speak_ghost"
 impl = "content/647/scripts/quests/quest_priest/scripts/restless_ghost.rs2:171"
 sources = ["void-FatherUrhney"]
 status = "gap"
+
+# ---------- click tables (quest-clicks brief) ----------
+
+[[sources]]
+id = "cache-npc-skull_skeleton"
+kind = "cache"
+ref = "npc:skull_skeleton"
+
+[[interactions]]
+id = "restlessghost-click-coffin-open"
+element = "loc:shutghostcoffin"
+action = "op1 Open"
+when = "closed coffin in the Lumbridge graveyard crypt, any stage"
+outcome = "Message \"You open the coffin.\"; the coffin changes to its open look."
+status = "settled"
+sources = ["cache-loc-shutghostcoffin", "rec-8YVBu1PJjuo", "rec-cSkamYkNwQA", "rec-b-anv2ZiIsU", "rec-wF-YAXF6z6c"]
+impl = "content/647/scripts/quests/quest_priest/scripts/quest_priest.rs2:20"
+note = "rec:8YVBu1PJjuo@138 (upload 2010-12-05), rec:cSkamYkNwQA@159 (2011-03-03), rec:b-anv2ZiIsU@443 (2011-01-02). Cache op1=Open, op2=Search."
+
+[[interactions]]
+id = "restlessghost-click-coffin-open-ghost"
+element = "loc:shutghostcoffin"
+action = "op1 Open"
+when = "quest started, ghost not yet visible"
+outcome = "The restless ghost appears near the open coffin and can be talked to."
+status = "single"
+sources = ["wiki-quest"]
+impl = "content/647/scripts/quests/quest_priest/scripts/quest_priest.rs2:61"
+note = "Wiki: \"Open the coffin if it is not opened already, wear your amulet of ghostspeak and talk to the restless ghost wandering around.\""
+needs = "a recording showing the ghost appearing when the coffin opens"
+
+[[interactions]]
+id = "restlessghost-click-coffin-closed-search"
+element = "loc:shutghostcoffin"
+action = "op2 Search"
+when = "closed coffin"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_priest/scripts/quest_priest.rs2:21"
+needs = "a 2011 recording of Search on the closed coffin (our handler opens it like Open; 289/void are not sources)"
+
+[[interactions]]
+id = "restlessghost-click-coffin-close"
+element = "loc:coffin_5728"
+action = "op1 Close"
+when = "open coffin (either look, with or without skull)"
+outcome = "Message \"You close the coffin.\"; the coffin changes back to the closed look."
+status = "settled"
+sources = ["cache-loc-coffin_5728", "rec-wF-YAXF6z6c"]
+impl = "content/647/scripts/quests/quest_priest/scripts/quest_priest.rs2:33"
+note = "rec:wF-YAXF6z6c@188 (upload 2011-05-22). Cache coffin_5728 op1=Close, op2=Search."
+
+[[interactions]]
+id = "restlessghost-click-coffin-search"
+element = "loc:coffin_5728"
+action = "op2 Search"
+when = "open coffin, quest not complete, skull not placed"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_priest/scripts/quest_priest.rs2:47"
+needs = "a 2011 source for the Search message of the open coffin (ours: \"You search the coffin and find some human remains.\" and \"There's a skeleton without a skull in here...\" are void's)"
+
+[[interactions]]
+id = "restlessghost-click-coffin-search-complete"
+element = "loc:coffin_5728"
+action = "op2 Search"
+when = "quest complete"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_priest/scripts/quest_priest.rs2:48"
+needs = "a 2011 source for the Search message after the quest (ours: \"There's a nice and complete skeleton in here!\", 289/void)"
+
+[[interactions]]
+id = "restlessghost-click-coffin-use-skull-closed"
+element = "obj:ghostskull->loc:shutghostcoffin"
+action = "use item on loc"
+when = "skull in inventory, coffin closed"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_priest/scripts/quest_priest.rs2:72"
+needs = "a 2011 source for the message (ours: \"Maybe I should open it first.\", 289/void)"
+
+[[interactions]]
+id = "restlessghost-click-coffin-use-skull"
+element = "obj:ghostskull->loc:coffin_5728"
+action = "use item on loc"
+when = "skull in inventory, coffin open, quest stage obtained-skull"
+outcome = "Message \"You put the skull into the coffin.\"; skull removed; the coffin shows the skull; \"Congratulations! Quest complete!\" follows; cutscene (see cutscene entry); quest complete."
+status = "settled"
+sources = ["rec-8YVBu1PJjuo", "rec-b-anv2ZiIsU", "rec-wF-YAXF6z6c", "rec-cSkamYkNwQA", "wiki-quest"]
+impl = "content/647/scripts/quests/quest_priest/scripts/quest_priest.rs2:80"
+note = "IMPL BUG: we say \"You put the skull in the coffin.\" (quest_priest.rs2:93); all recordings read \"You put the skull into the coffin.\" rec:b-anv2ZiIsU@443, rec:8YVBu1PJjuo@184, rec:wF-YAXF6z6c@337, rec:cSkamYkNwQA@246. Also in the recordings the player opens the coffin first. We hold the use only for coffin_5728 (the no-skull look); the skull look 5729 falls to the default message, which is right as 5729 only shows with the skull inside. The ghost line \"Release! Thank you stranger.\" (void) has no 2011 source."
+needs = "a source for what the ghost says (wiki: only a cutscene of him thanking you)"
+
+[[interactions]]
+id = "restlessghost-click-coffin-use-skull-cutscene"
+element = "obj:ghostskull->loc:coffin_5728"
+action = "use item on loc"
+when = "skull placed, quest completing"
+outcome = "A cutscene shows the ghost thanking the player, then flying into the River Lum."
+status = "single"
+sources = ["wiki-quest"]
+impl_gap = "no cutscene: restless_ghost_return_skull (quest_priest.rs2:91) has the ghost say a line and vanish in place"
+note = "IMPL GAP: cutscene missing. Wiki also: the ghost speaks coherently in the cutscene whether or not the amulet is worn."
+needs = "a recording of the cutscene frames (camera, ghost lines)"
+
+[[interactions]]
+id = "restlessghost-click-coffin-use-wrong-item"
+element = "obj:any->loc:shutghostcoffin"
+action = "use item on loc"
+when = "any other item on either coffin"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_priest/scripts/quest_priest.rs2:78"
+needs = "a 2011 recording of using another item on the coffin (most likely the default nothing-happens line)"
+
+[[interactions]]
+id = "restlessghost-click-rocks-search"
+element = "loc:restless_ghost_rock_with_skull"
+action = "op1 Search"
+when = "ghost spoken to (stage 3 or 4), free inventory slot"
+outcome = "Message \"You take the skull from the pile of rocks.\"; muddy skull added; message \"A skeleton warlock has appeared!\"; a skeleton warlock appears and attacks."
+status = "settled"
+sources = ["cache-loc-restless_ghost_rock_with_skull", "rec-cSkamYkNwQA", "rec-8YVBu1PJjuo", "wiki-quest"]
+impl = "content/647/scripts/quests/quest_priest/scripts/quest_priest.rs2:108"
+note = "rec:cSkamYkNwQA@190-198 (2011-03-03) and rec:8YVBu1PJjuo@150-156 (2010-12-05). The recordings show both lines in the chatbox. IMPL BUG: our text is \"A skeleton warlock has appeared.\" (full stop, quest_priest.rs2:122); the recordings read \"has appeared!\". Ours sends the take line as a mesbox (line 117), the recordings show it as a chat line only (cannot tell a box; unchecked)."
+
+[[interactions]]
+id = "restlessghost-click-rocks-wrong-stage"
+element = "loc:restless_ghost_rock_with_skull"
+action = "op1 Search"
+when = "quest not at ghost-spoken or skull-obtained stage"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_priest/scripts/quest_priest.rs2:109"
+needs = "a 2011 source for the message (ours: \"There's nothing there of any use to you.\", void)"
+
+[[interactions]]
+id = "restlessghost-click-rocks-full-inv"
+element = "loc:restless_ghost_rock_with_skull"
+action = "op1 Search"
+when = "inventory full"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_priest/scripts/quest_priest.rs2:113"
+needs = "a 2011 source for the message (ours: \"You can see the skull under the rocks, but you don't have enough space to carry it.\", void)"
+
+[[interactions]]
+id = "restlessghost-click-rocks-already-taken"
+element = "loc:restless_ghost_rock_without_skull"
+action = "op1 Search"
+when = "skull already taken or quest complete"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_priest/scripts/quest_priest.rs2:129"
+needs = "a 2011 source for the messages (ours: \"You already have the ghost's skull.\" / \"There's nothing of any interest.\")"
+
+[[interactions]]
+id = "restlessghost-click-skeleton-attack"
+element = "npc:skull_skeleton"
+action = "op2 Attack"
+when = "skeleton warlock spawned by the rocks; another player already fighting it"
+outcome = "Message \"Someone else is fighting that.\""
+status = "settled"
+sources = ["cache-npc-skull_skeleton", "rec-8YVBu1PJjuo"]
+impl = "content/647/scripts/skill_combat/scripts/player/player_combat.rs2:123"
+note = "rec:8YVBu1PJjuo@153-170 (2010-12-05): repeated \"Someone else is fighting that.\" right after \"A skeleton warlock has appeared!\" while the player was in the quest. Cache op2=Attack, name Skeleton warlock."
+
+[[interactions]]
+id = "restlessghost-click-skeleton-kill"
+element = "npc:skull_skeleton"
+action = "op2 Attack"
+when = "kill the skeleton warlock"
+outcome = "The warlock dies and drops only a pile of regular bones; killing it is optional, the player can run away (the skull is already in the inventory)."
+status = "single"
+sources = ["wiki-quest"]
+impl_gap = "no drop table found for skull_skeleton under content/647/scripts"
+note = "IMPL GAP: bones drop not found. Wiki: \"If you kill the Skeleton Warlock, you will not receive anything except a pile of regular bones.\""
+needs = "a recording of the kill and drop"
+
+[[interactions]]
+id = "restlessghost-click-skull-destroy"
+element = "obj:ghostskull"
+action = "iop5 Destroy"
+when = "skull in inventory"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_priest/scripts/quest_priest.rs2:138"
+needs = "a 2011 source for the destroy prompt and for where the skull comes back (cache gives only iop5=Destroy; ours: \"If you get rid of the skull you'll have to search for it again.\", void/289)"
+
+[[interactions]]
+id = "restlessghost-click-journal-not-started"
+element = "journal"
+action = "quest list click"
+when = "quest not started"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_priest/scripts/quest_priest.rs2:174"
+needs = "a 2011 recording of the Restless Ghost journal at this stage (nothing in the OCR shows journal text)"
+
+[[interactions]]
+id = "restlessghost-click-journal-started"
+element = "journal"
+action = "quest list click"
+when = "started, Urhney not yet seen"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_priest/scripts/quest_priest.rs2:174"
+needs = "a 2011 recording of the Restless Ghost journal at this stage (nothing in the OCR shows journal text)"
+
+[[interactions]]
+id = "restlessghost-click-journal-urhney"
+element = "journal"
+action = "quest list click"
+when = "spoken to Father Urhney"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_priest/scripts/quest_priest.rs2:174"
+needs = "a 2011 recording of the Restless Ghost journal at this stage (nothing in the OCR shows journal text)"
+
+[[interactions]]
+id = "restlessghost-click-journal-ghost"
+element = "journal"
+action = "quest list click"
+when = "spoken to the ghost, skull not yet in inventory/bank"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_priest/scripts/quest_priest.rs2:174"
+needs = "a 2011 recording of the Restless Ghost journal at this stage (nothing in the OCR shows journal text)"
+
+[[interactions]]
+id = "restlessghost-click-journal-skull"
+element = "journal"
+action = "quest list click"
+when = "skull held"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_priest/scripts/quest_priest.rs2:174"
+needs = "a 2011 recording of the Restless Ghost journal at this stage (nothing in the OCR shows journal text)"
+
+[[interactions]]
+id = "restlessghost-click-journal-complete"
+element = "journal"
+action = "quest list click"
+when = "complete"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_priest/scripts/quest_priest.rs2:174"
+needs = "a 2011 recording of the Restless Ghost journal at this stage (nothing in the OCR shows journal text)"
+
+[[interactions]]
+id = "restlessghost-click-reward-task"
+element = "scroll"
+action = "quest complete"
+when = "quest completes"
+outcome = "Chat messages \"Congratulations! Quest complete!\", then (Prayer level-up line if it applies) and \"You have completed the Task 'The Restless Ghost'!\" with the running task total."
+status = "settled"
+sources = ["rec-wF-YAXF6z6c", "rec-8YVBu1PJjuo", "rec-b-anv2ZiIsU"]
+impl = "content/647/scripts/quests/quest_priest/scripts/quest_priest.rs2:154"
+note = "rec:wF-YAXF6z6c@337-349 (2011-05-22): \"You've just advanced a Prayer level! You have reached level 2.\" then the Task line. rec:b-anv2ZiIsU@443 and rec:8YVBu1PJjuo@201 show the earlier wording \"You have completed a Task! You have now completed N Tasks in total.\" (Dec 2010 to Jan 2011); the 22 May 2011 recording has the named form."
+
+[[interactions]]
+id = "restlessghost-click-reward-items"
+element = "scroll"
+action = "quest complete"
+when = "quest completes"
+outcome = "Rewards: 1 Quest Point, 125 Prayer experience, 5 ancient bones (to the bank when the inventory is full), access to gravestone upgrades via Father Aereck."
+status = "single"
+sources = ["wiki-quest"]
+impl = "content/647/scripts/quests/quest_priest/scripts/quest_priest.rs2:154"
+note = "Wiki trivia: \"If you do not have any room in your inventory for the ancient bones, they will appear in your bank.\" The ancient bones are cache obj restless_bones."
+needs = "a recording of the quest-complete scroll text and of the bones going to the bank"
+
+[[interactions]]
+id = "restlessghost-click-scroll-text"
+element = "scroll"
+action = "quest complete scroll"
+when = "scroll lines"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_priest/scripts/quest_priest.rs2:167"
+note = "Our lines (\"You have completed The Restless Ghost!\", \"1 Quest Point,\", \"125 Prayer XP and five ancient bones\") cite a video (2011-04-20 i7PABMV6o2k) that is not in this spec's recordings."
+needs = "the scroll's exact lines (title and reward lines); no OCR in the restless_ghost recordings captured the scroll"

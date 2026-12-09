@@ -352,3 +352,475 @@ claim = "Free-to-play quest."
 sources = ["wiki-f2p-quest-list"]
 status = "single"
 needs = "A second dated source (RuneHQ or Jagex KB on Wayback, or a recording on a free world); the cache quest has no members flag."
+
+[[interactions]]
+id = "swept-click-1"
+element = "npc:maggie"
+action = "Talk-to Maggie to start"
+when = "swept_quest = 0"
+outcome = "Quest starts; Maggie asks for the broomstick to be enchanted by Hetty, Betty and Aggie."
+status = "single"
+note = "Wiki: start by speaking to Maggie."
+needs = "a recording of the start dialogue and varp stage"
+impl_gap = "IMPL GAP: no scripts for this quest exist in content/647/scripts."
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "swept-click-2"
+element = "npc:hetty"
+action = "Talk-to Hetty"
+when = "after starting, no ointment"
+outcome = "She offers to make broom ointment but needs a newt, which is in her basement."
+status = "single"
+note = "Wiki walkthrough."
+needs = "a recording of Hetty's dialogue"
+impl_gap = "IMPL GAP: no scripts for this quest exist in content/647/scripts."
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "swept-click-3"
+element = "loc:hetty_trapdoor"
+action = "Open/climb down the trapdoor south of Hetty's house"
+when = "any stage"
+outcome = "Takes the player to Hetty's basement with Gus and three crates."
+status = "single"
+note = "Wiki: 'Go down to the trapdoor south of her house'."
+needs = "the trapdoor's op names and a recording"
+impl_gap = "IMPL GAP: no scripts for this quest exist in content/647/scripts."
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "swept-click-4"
+element = "npc:gus"
+action = "Talk-to Gus"
+when = "before labelling"
+outcome = "Gus explains the mislabelled crates and gives Newt label, Toad label and Newts and toads label."
+status = "single"
+note = "Wiki."
+needs = "a recording of Gus handing out the labels"
+impl_gap = "IMPL GAP: no scripts for this quest exist in content/647/scripts."
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "swept-click-5"
+element = "npc:gus"
+action = "Talk-to Gus to get labels"
+when = "inventory has fewer than 3 free slots"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for the full-inventory case"
+impl_gap = "IMPL GAP: no scripts for this quest exist in content/647/scripts."
+
+[[interactions]]
+id = "swept-click-6"
+element = "loc:hetty_crate"
+action = "Use a label on a crate"
+when = "correct label for that crate"
+outcome = "The label is placed on the crate."
+status = "single"
+note = "Wiki: labels are placed on each of the three crates; arrangement differs per player."
+needs = "the message on placing a label"
+impl_gap = "IMPL GAP: no scripts for this quest exist in content/647/scripts."
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "swept-click-7"
+element = "loc:hetty_crate"
+action = "Use a label on a crate"
+when = "wrong combination of labels"
+outcome = "Gus tells the player they made a mistake and the puzzle restarts."
+status = "single"
+note = "Wiki: 'If you make a mistake, Gus will let you know and you can start the whole process all over again.'"
+needs = "Gus's wording and whether labels are returned"
+impl_gap = "IMPL GAP: no scripts for this quest exist in content/647/scripts."
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "swept-click-8"
+element = "loc:hetty_crate"
+action = "Search the mislabelled newts-and-toads crate"
+when = "once, labels not all placed"
+outcome = "Yields a toad or a newt, which tells the player the correct labelling."
+status = "single"
+note = "Wiki: 'You can only check one box'."
+needs = "the search message and item"
+impl_gap = "IMPL GAP: no scripts for this quest exist in content/647/scripts."
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "swept-click-9"
+element = "loc:hetty_crate"
+action = "Search a second crate before labelling"
+when = "already searched one crate"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source showing what a second search does"
+impl_gap = "IMPL GAP: no scripts for this quest exist in content/647/scripts."
+
+[[interactions]]
+id = "swept-click-10"
+element = "loc:hetty_crate"
+action = "Take newt from the correctly labelled newt crate"
+when = "all crates labelled correctly"
+outcome = "The player receives a newt to give to Hetty."
+status = "single"
+note = "Wiki: 'Take the newt out of the properly labeled newt crate.'"
+needs = "the message and op name"
+impl_gap = "IMPL GAP: no scripts for this quest exist in content/647/scripts."
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "swept-click-11"
+element = "loc:hetty_crate"
+action = "Take newt with a full inventory"
+when = "no free slot"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for the full-inventory case"
+impl_gap = "IMPL GAP: no scripts for this quest exist in content/647/scripts."
+
+[[interactions]]
+id = "swept-click-12"
+element = "npc:hetty"
+action = "Talk-to Hetty carrying the newt"
+when = "has newt"
+outcome = "Hetty makes broom ointment and gives it to the player."
+status = "single"
+note = "Wiki: Hetty makes ointment once she has a newt."
+needs = "a recording of the hand-over"
+impl_gap = "IMPL GAP: no scripts for this quest exist in content/647/scripts."
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "swept-click-13"
+element = "item:swept_ointment"
+action = "Use broom ointment on the broom"
+when = "has both"
+outcome = "Message: 'You smear the broom ointment onto Maggie's broom and feel it tingle as the enchantment permeates the wood.' The broom is enchanted and the player receives a vial."
+status = "single"
+note = "Wiki quotes this message; vial reward listed under Rewards."
+needs = "confirmation of the exact message from a recording"
+impl_gap = "IMPL GAP: no scripts for this quest exist in content/647/scripts."
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "swept-click-14"
+element = "item:swept_ointment"
+action = "Use broom ointment on the broom with a full inventory"
+when = "no free slot for the vial"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for the full-inventory case"
+impl_gap = "IMPL GAP: no scripts for this quest exist in content/647/scripts."
+
+[[interactions]]
+id = "swept-click-15"
+element = "npc:betty"
+action = "Talk-to Betty"
+when = "after starting"
+outcome = "She tells the player to speak to her assistant Lottie in her basement."
+status = "single"
+note = "Wiki."
+needs = "a recording of Betty's dialogue"
+impl_gap = "IMPL GAP: no scripts for this quest exist in content/647/scripts."
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "swept-click-16"
+element = "npc:lottie"
+action = "Talk-to Lottie"
+when = "first time"
+outcome = "Lottie gives the player a magic slate to track the animals."
+status = "single"
+note = "Wiki."
+needs = "a recording"
+impl_gap = "IMPL GAP: no scripts for this quest exist in content/647/scripts."
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "swept-click-17"
+element = "npc:lottie"
+action = "Talk-to Lottie to get the slate"
+when = "no free slot"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for the full-inventory case"
+impl_gap = "IMPL GAP: no scripts for this quest exist in content/647/scripts."
+
+[[interactions]]
+id = "swept-click-18"
+element = "loc:betty_cage"
+action = "Search a holding pen"
+when = "any pen, puzzle running"
+outcome = "The player sees which animal is in that pen."
+status = "single"
+note = "Wiki: 'Players will have to look in the pens to see the animals.'"
+needs = "the op name and message"
+impl_gap = "IMPL GAP: no scripts for this quest exist in content/647/scripts."
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "swept-click-19"
+element = "loc:betty_cage"
+action = "Move an animal to an adjacent pen"
+when = "target pen empty"
+outcome = "The animal moves; an animal can only move to an adjacent cage."
+status = "single"
+note = "Wiki: adjacent pen only and no two animals in one room."
+needs = "the interface/op used to move creatures"
+impl_gap = "IMPL GAP: no scripts for this quest exist in content/647/scripts."
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "swept-click-20"
+element = "loc:betty_cage"
+action = "Move an animal to a pen"
+when = "target pen occupied or not adjacent"
+outcome = "The move is refused."
+status = "single"
+note = "Wiki rules."
+needs = "the refusal message"
+impl_gap = "IMPL GAP: no scripts for this quest exist in content/647/scripts."
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "swept-click-21"
+element = "item:swept_puzzle2_creature"
+action = "Destroy a creature item"
+when = "puzzle running"
+outcome = "Warning: 'If you release this creature, you will have to restart the puzzle in Betty's basement.'"
+status = "single"
+note = "Wiki states the Destroy text."
+needs = "the confirm interface and result"
+impl_gap = "IMPL GAP: no scripts for this quest exist in content/647/scripts."
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "swept-click-22"
+element = "item:swept_puzzle2_creature"
+action = "Examine each creature"
+when = "any"
+outcome = "Blackbird: Bleak and beaky. Bat: Most at home in a dead tree. Snail: Rather quick, considering. Rat: Cheese-eater. Spider: Isn't eight legs rather excessive? Reptile: Desert dweller."
+status = "single"
+note = "Wiki examine table."
+needs = "a recording confirming the texts"
+impl_gap = "IMPL GAP: no scripts for this quest exist in content/647/scripts."
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "swept-click-23"
+element = "loc:betty_chest"
+action = "Open and search the chest when the pens are solved"
+when = "puzzle solved"
+outcome = "The player receives Betty's wand."
+status = "single"
+note = "Wiki: 'open the chest and search it. You will obtain Betty's wand.'"
+needs = "message and op"
+impl_gap = "IMPL GAP: no scripts for this quest exist in content/647/scripts."
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "swept-click-24"
+element = "loc:betty_chest"
+action = "Search the chest while the puzzle is unsolved"
+when = "puzzle not solved"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source showing the chest locked message"
+impl_gap = "IMPL GAP: no scripts for this quest exist in content/647/scripts."
+
+[[interactions]]
+id = "swept-click-25"
+element = "loc:betty_chest"
+action = "Search chest with a full inventory"
+when = "no free slot"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for the full-inventory case"
+impl_gap = "IMPL GAP: no scripts for this quest exist in content/647/scripts."
+
+[[interactions]]
+id = "swept-click-26"
+element = "npc:betty"
+action = "Talk-to Betty carrying the wand"
+when = "has wand"
+outcome = "She enchants the broomstick."
+status = "single"
+note = "Wiki."
+needs = "a recording"
+impl_gap = "IMPL GAP: no scripts for this quest exist in content/647/scripts."
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "swept-click-27"
+element = "npc:aggie"
+action = "Talk-to Aggie"
+when = "after starting"
+outcome = "She says the enchantment must be done in a special place and offers to teleport the player."
+status = "single"
+note = "Wiki."
+needs = "a recording"
+impl_gap = "IMPL GAP: no scripts for this quest exist in content/647/scripts."
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "swept-click-28"
+element = "npc:aggie"
+action = "Agree to be teleported"
+when = "accepted"
+outcome = "Aggie says 'Hold on to your hat' and the player is teleported to the sand room."
+status = "single"
+note = "Wiki trivia quotes the line."
+needs = "the teleport animation and location"
+impl_gap = "IMPL GAP: no scripts for this quest exist in content/647/scripts."
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "swept-click-29"
+element = "npc:aggie"
+action = "Ask Aggie to leave the area"
+when = "declined"
+outcome = "She mentions the player will be back faster than they can wiggle their nose."
+status = "single"
+note = "Wiki trivia."
+needs = "exact text"
+impl_gap = "IMPL GAP: no scripts for this quest exist in content/647/scripts."
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "swept-click-30"
+element = "loc:sand_room"
+action = "Sweep a line in the sand"
+when = "puzzle running"
+outcome = "The line is swept; four swept lines must make four triangles (two top, two bottom)."
+status = "single"
+note = "Wiki shows two example solutions."
+needs = "the op name, messages and the valid layouts"
+impl_gap = "IMPL GAP: no scripts for this quest exist in content/647/scripts."
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "swept-click-31"
+element = "loc:sand_room"
+action = "Complete the sand puzzle"
+when = "correct pattern"
+outcome = "The broom is enchanted and the player returns to Maggie's area."
+status = "single"
+note = "Wiki: 'After completing the puzzle, the broom gets enchanted.'"
+needs = "the exit message and location"
+impl_gap = "IMPL GAP: no scripts for this quest exist in content/647/scripts."
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "swept-click-32"
+element = "loc:sand_room"
+action = "Leave the sand room mid-puzzle"
+when = "puzzle unfinished"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source on exit and puzzle reset"
+impl_gap = "IMPL GAP: no scripts for this quest exist in content/647/scripts."
+
+[[interactions]]
+id = "swept-click-33"
+element = "npc:maggie"
+action = "Talk-to Maggie with the broom enchanted by all three"
+when = "all three enchantments"
+outcome = "She lets the player stir the goulash with the broomstick."
+status = "single"
+note = "Wiki finishing up."
+needs = "a recording"
+impl_gap = "IMPL GAP: no scripts for this quest exist in content/647/scripts."
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "swept-click-34"
+element = "loc:cauldron"
+action = "Use the broomstick on the cauldron to stir the goulash"
+when = "three enchantments done"
+outcome = "The goulash is stirred; the quest is ready to finish."
+status = "single"
+note = "Wiki."
+needs = "message"
+impl_gap = "IMPL GAP: no scripts for this quest exist in content/647/scripts."
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "swept-click-35"
+element = "npc:maggie"
+action = "Talk-to Maggie after stirring"
+when = "goulash stirred"
+outcome = "She gives the player a bowl to drink the goulash; quest completes."
+status = "single"
+note = "Wiki."
+needs = "a recording"
+impl_gap = "IMPL GAP: no scripts for this quest exist in content/647/scripts."
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "swept-click-36"
+element = "scroll"
+action = "Quest-complete scroll"
+when = "quest completed"
+outcome = "Rewards: 1 or 2 Quest Points (2 if Witch's Potion/Sheep Shearer were not done, per wiki), a broomstick, an empty bowl, a vial, 10 portions of goulash, and access to the Purple cat miniquest."
+status = "single"
+note = "Wiki reward list."
+needs = "scroll title and exact lines"
+impl_gap = "IMPL GAP: no scripts for this quest exist in content/647/scripts."
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "swept-click-37"
+element = "scroll"
+action = "Quest-complete rewards with a full inventory"
+when = "no free slots"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for the full-inventory case"
+impl_gap = "IMPL GAP: no scripts for this quest exist in content/647/scripts."
+
+[[interactions]]
+id = "swept-click-38"
+element = "item:goulash"
+action = "Eat the goulash portion"
+when = "has goulash"
+outcome = "Gives Skill level x 10 experience (a level-50 skill gives 500). The wiki trivia notes a level gained from it gives 10x the new level."
+status = "single"
+note = "Wiki rewards and trivia."
+needs = "which skill is chosen and the prompt"
+impl_gap = "IMPL GAP: no scripts for this quest exist in content/647/scripts."
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "swept-click-39"
+element = "item:broomstick"
+action = "Operate the broomstick near a witch"
+when = "has the broomstick"
+outcome = "Witches give extra rewards (members): Sorceress' Apprentice flight, Ali the Hag 1,997 Magic xp, Old Crone 7,139, Baba Yaga 10,338, Kardia 14,979, by Magic level."
+status = "single"
+note = "Wiki table; members' content is outside this free-to-play quest."
+needs = "a free-to-play check and recording"
+impl_gap = "IMPL GAP: no scripts for this quest exist in content/647/scripts."
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "swept-click-40"
+element = "journal"
+action = "Quest list: Swept Away"
+when = "any stage"
+outcome = "Completion text: 'Which witch is the greatest witch? I have an itching feeling that it may be me! I have learnt from the best and now I've gained my very own witching broom.'"
+status = "single"
+note = "Wiki trivia quotes the completed Adventurer's Log."
+needs = "the in-progress and not-started journal texts"
+impl_gap = "IMPL GAP: no scripts for this quest exist in content/647/scripts."
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "swept-click-41"
+element = "journal"
+action = "Quest list: Swept Away"
+when = "swept_quest = 0 or in progress"
+outcome = "unknown"
+status = "unknown"
+needs = "the not-started and in-progress journal texts"
+impl_gap = "IMPL GAP: no scripts for this quest exist in content/647/scripts."

@@ -4357,3 +4357,745 @@ impl = "content/647/scripts/quests/quest_dragon/scripts/wormbrain.rs2:100"
 sources = []
 status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
+
+# ---------- clicks (player-visible, non-dialogue) ----------
+[[sources]]
+id = "rec-UYp0v2Pc1yI"
+kind = "recording"
+ref = "UYp0v2Pc1yI"
+date = "2011-05-04"
+url = "https://www.youtube.com/watch?v=UYp0v2Pc1yI"
+note = "Date as cited in the code comments (the 2011-05-04 recording); first half: maze, Wormbrain, Oracle door, map."
+
+[[sources]]
+id = "rec-mYqjoMQCOHI"
+kind = "recording"
+ref = "mYqjoMQCOHI"
+date = "2011-05-04"
+url = "https://www.youtube.com/watch?v=mYqjoMQCOHI"
+note = "Date as cited in the code comments (the 2011-05-04 recording); second half: Ned, Crandor, Elvarg, Oziach."
+
+[[interactions]]
+id = "dragon_slayer-click-1"
+element = "loc:melzardoor"
+action = "op1 Open"
+when = "No key used"
+outcome = "unknown"
+status = "unknown"
+impl = "content/647/scripts/quests/quest_dragon/scripts/melzars_maze.rs2:19"
+note = "Message proposed by our script only: Message 'The door is securely locked.'"
+needs = "needs a 2011 source for the locked line"
+sources = []
+
+[[interactions]]
+id = "dragon_slayer-click-2"
+element = "obj:melzarkey->loc:melzardoor"
+action = "use"
+when = "Maze key held"
+outcome = "'You use the key and the door opens.' (319.5s); the door opens"
+status = "settled"
+impl = "content/647/scripts/quests/quest_dragon/scripts/melzars_maze.rs2:23"
+sources = ["rec-UYp0v2Pc1yI"]
+
+[[interactions]]
+id = "dragon_slayer-click-3"
+element = "obj:other->loc:melzardoor"
+action = "use"
+when = "Any other item"
+outcome = "unknown"
+status = "unknown"
+impl = "content/647/scripts/quests/quest_dragon/scripts/melzars_maze.rs2:28"
+note = "Message proposed by our script only: Default 'Nothing interesting happens.' message"
+needs = "default message, no 2011 recording of it"
+sources = []
+
+[[interactions]]
+id = "dragon_slayer-click-4"
+element = "loc:reddoor|orangedoor|yellowdoor|bluedoor|magentadoor|greendoor"
+action = "op1 Open"
+when = "Without the key"
+outcome = "unknown"
+status = "unknown"
+impl = "content/647/scripts/quests/quest_dragon/scripts/melzars_maze.rs2:49"
+note = "Message proposed by our script only: Locked message ('This door is securely locked.')"
+needs = "needs a 2011 source for the locked line"
+sources = []
+
+[[interactions]]
+id = "dragon_slayer-click-5"
+element = "obj:redkey|orangekey|yellowkey|bluekey|magentakey|greenkey->matching door"
+action = "use"
+when = "Matching key held"
+outcome = "'The key disintegrates as it unlocks the door.' (345.6s on); key is removed, door opens"
+status = "settled"
+impl = "content/647/scripts/quests/quest_dragon/scripts/melzars_maze.rs2:67"
+sources = ["rec-UYp0v2Pc1yI", "wiki-quest"]
+
+[[interactions]]
+id = "dragon_slayer-click-6"
+element = "obj:wrong key->coloured door"
+action = "use"
+when = "Key of another colour"
+outcome = "unknown"
+status = "unknown"
+impl = "content/647/scripts/quests/quest_dragon/scripts/melzars_maze.rs2:73"
+note = "Message proposed by our script only: Default 'Nothing interesting happens.' message"
+needs = "default message, no 2011 recording of it"
+sources = []
+
+[[interactions]]
+id = "dragon_slayer-click-7"
+element = "loc:funexit"
+action = "op1 Open"
+when = "Door in the maze exit, locked"
+outcome = "unknown"
+status = "unknown"
+impl = "content/647/scripts/quests/quest_dragon/scripts/melzars_maze.rs2:31"
+note = "Message proposed by our script only: 'The door is locked.'"
+needs = "needs a 2011 source"
+sources = []
+
+[[interactions]]
+id = "dragon_slayer-click-8"
+element = "loc:ladder_broken"
+action = "op1 Climb"
+when = "Any"
+outcome = "unknown"
+status = "unknown"
+impl = "content/647/scripts/quests/quest_dragon/scripts/melzars_maze.rs2:39"
+note = "Message proposed by our script only: Message 'The ladder is broken, I can't climb it.'"
+needs = "needs a 2011 source"
+sources = []
+
+[[interactions]]
+id = "dragon_slayer-click-9"
+element = "loc:funladdertop"
+action = "op1 Climb-down"
+when = "Top floor of the maze"
+outcome = "'You climb down the ladder' with no full stop (476s); you go down to the lower floor"
+status = "settled"
+impl = "content/647/scripts/quests/quest_dragon/scripts/melzars_maze.rs2:43"
+sources = ["rec-UYp0v2Pc1yI"]
+
+[[interactions]]
+id = "dragon_slayer-click-10"
+element = "npc:zombie_rat (long tail)"
+action = "op Attack / death"
+when = "Killed"
+outcome = "Drops the red key; only the one rat drops it (wiki: not a 100% drop)"
+status = "single"
+impl = "content/647/scripts/quests/quest_dragon/scripts/melzars_maze.rs2:77"
+note = "IMPL BUG: our rate is every kill, the wiki says not 100%"
+needs = "a dated recording or a second dated source for the exact game message"
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "dragon_slayer-click-11"
+element = "npc:hooded ghost without cape"
+action = "op Attack / death"
+when = "Killed"
+outcome = "Drops the orange key; only one ghost drops it (wiki)"
+status = "single"
+impl = "content/647/scripts/quests/quest_dragon/scripts/melzars_maze.rs2:95"
+note = "IMPL BUG: every maze ghost drops it here; the wiki says only one"
+needs = "a dated recording or a second dated source for the exact game message"
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "dragon_slayer-click-12"
+element = "npc:skeleton_6091 (buckler)"
+action = "op Attack / death"
+when = "Killed"
+outcome = "Drops the yellow key; only the buckler skeleton"
+status = "single"
+impl = "content/647/scripts/quests/quest_dragon/scripts/melzars_maze.rs2:104"
+needs = "a dated recording or a second dated source for the exact game message"
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "dragon_slayer-click-13"
+element = "npc:zombies"
+action = "op Attack / death"
+when = "Killed"
+outcome = "Both zombies drop the blue key ('Kill the zombies', wiki)"
+status = "single"
+impl = "content/647/scripts/quests/quest_dragon/scripts/melzars_maze.rs2:114"
+needs = "a dated recording or a second dated source for the exact game message"
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "dragon_slayer-click-14"
+element = "npc:melzar_the_mad"
+action = "op Attack / death"
+when = "Killed"
+outcome = "Drops the magenta key"
+status = "single"
+impl = "content/647/scripts/quests/quest_dragon/scripts/melzars_maze.rs2:128"
+needs = "a dated recording or a second dated source for the exact game message"
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "dragon_slayer-click-15"
+element = "npc:lesser demon"
+action = "op Attack / death"
+when = "Killed"
+outcome = "Drops the green key"
+status = "single"
+impl = "content/647/scripts/quests/quest_dragon/scripts/melzars_maze.rs2:139"
+needs = "a dated recording or a second dated source for the exact game message"
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "dragon_slayer-click-16"
+element = "loc:funchestshut"
+action = "op1 Open"
+when = "Any"
+outcome = "'You open the chest' with no full stop (546.6s); chest shown open"
+status = "settled"
+impl = "content/647/scripts/quests/quest_dragon/scripts/melzars_maze.rs2:149"
+sources = ["rec-UYp0v2Pc1yI"]
+
+[[interactions]]
+id = "dragon_slayer-click-17"
+element = "loc:funchestopen"
+action = "op2 Close"
+when = "Chest open"
+outcome = "unknown"
+status = "unknown"
+impl = "content/647/scripts/quests/quest_dragon/scripts/melzars_maze.rs2:158"
+note = "Message proposed by our script only: 'You close the chest.'"
+needs = "needs a 2011 source for the close line"
+sources = []
+
+[[interactions]]
+id = "dragon_slayer-click-18"
+element = "loc:funchestopen"
+action = "op1 Search"
+when = "Map piece 1 needed, none held"
+outcome = "Map piece 1 appears in an item box (549.6s) and is added to the pack"
+status = "settled"
+impl = "content/647/scripts/quests/quest_dragon/scripts/melzars_maze.rs2:167"
+sources = ["rec-UYp0v2Pc1yI", "wiki-quest"]
+
+[[interactions]]
+id = "dragon_slayer-click-19"
+element = "loc:funchestopen"
+action = "op1 Search"
+when = "Map piece 1 already held, or map already made, or quest stage wrong"
+outcome = "unknown"
+status = "unknown"
+impl = "content/647/scripts/quests/quest_dragon/scripts/melzars_maze.rs2:167"
+note = "Message proposed by our script only: 'You find nothing in the chest.'"
+needs = "needs a 2011 source"
+sources = []
+
+[[interactions]]
+id = "dragon_slayer-click-20"
+element = "loc:funchestopen"
+action = "op1 Search"
+when = "Map piece needed, inventory full"
+outcome = "unknown"
+status = "unknown"
+impl_gap = "no handler found in the quest's scripts for this click"
+needs = "needs a 2011 recording of the full-inventory case"
+sources = []
+
+[[interactions]]
+id = "dragon_slayer-click-21"
+element = "npc:cabbage (Melzar fight)"
+action = "op Take / Pick"
+when = "Cabbages appear during the Melzar fight"
+outcome = "unknown"
+status = "unknown"
+impl_gap = "no handler found in the quest's scripts for this click"
+needs = "needs a 2011 source for the cabbage click"
+sources = []
+
+[[interactions]]
+id = "dragon_slayer-click-22"
+element = "loc:dragon_slayer_qip_magic_door"
+action = "op1 Open"
+when = "Oracle not yet asked, items not all in"
+outcome = "unknown"
+status = "unknown"
+impl = "content/647/scripts/quests/quest_dragon/scripts/magic_door.rs2:14"
+note = "Message proposed by our script only: 'The door is locked.'"
+needs = "locked line is 289's, unverified for 2011"
+sources = []
+
+[[interactions]]
+id = "dragon_slayer-click-23"
+element = "loc:dragon_slayer_qip_magic_door"
+action = "op1 Open"
+when = "All four items put in"
+outcome = "'The door opens...'; you pass through"
+status = "settled"
+impl = "content/647/scripts/quests/quest_dragon/scripts/magic_door.rs2:14"
+sources = ["rec-UYp0v2Pc1yI"]
+
+[[interactions]]
+id = "dragon_slayer-click-24"
+element = "loc:dragon_slayer_qip_magic_door"
+action = "op1 Open"
+when = "Oracle door already opened (leaving)"
+outcome = "'The door opens...'; you pass back through"
+status = "settled"
+impl = "content/647/scripts/quests/quest_dragon/scripts/magic_door.rs2:14"
+sources = ["rec-UYp0v2Pc1yI"]
+
+[[interactions]]
+id = "dragon_slayer-click-25"
+element = "obj:silk|bowl_unfired|wizards_mind_bomb|lobster_pot->loc:dragon_slayer_qip_magic_door"
+action = "use"
+when = "Before the Oracle is asked"
+outcome = "'I have no idea what I should put in the opening of this door. Maybe I should just leave it for now.'"
+status = "single"
+impl = "content/647/scripts/quests/quest_dragon/scripts/magic_door.rs2:42"
+needs = "a dated recording or a second dated source for the exact game message"
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "dragon_slayer-click-26"
+element = "obj:silk->loc:dragon_slayer_qip_magic_door"
+action = "use"
+when = "After the Oracle; silk not yet put in"
+outcome = "One silk goes in with its own line; item removed"
+status = "settled"
+impl = "content/647/scripts/quests/quest_dragon/scripts/magic_door.rs2:48"
+sources = ["rec-UYp0v2Pc1yI"]
+
+[[interactions]]
+id = "dragon_slayer-click-27"
+element = "obj:bowl_unfired->loc:dragon_slayer_qip_magic_door"
+action = "use"
+when = "After the Oracle; bowl not yet put in"
+outcome = "One unfired bowl goes in with its own line; item removed"
+status = "settled"
+impl = "content/647/scripts/quests/quest_dragon/scripts/magic_door.rs2:49"
+sources = ["rec-UYp0v2Pc1yI"]
+
+[[interactions]]
+id = "dragon_slayer-click-28"
+element = "obj:wizards_mind_bomb->loc:dragon_slayer_qip_magic_door"
+action = "use (not Drink)"
+when = "After the Oracle; not yet put in"
+outcome = "The mind bomb is poured in with its own line; item removed"
+status = "settled"
+impl = "content/647/scripts/quests/quest_dragon/scripts/magic_door.rs2:50"
+sources = ["rec-UYp0v2Pc1yI"]
+
+[[interactions]]
+id = "dragon_slayer-click-29"
+element = "obj:lobster_pot->loc:dragon_slayer_qip_magic_door"
+action = "use"
+when = "After the Oracle; not yet put in"
+outcome = "The cage goes in with its own line; item removed"
+status = "settled"
+impl = "content/647/scripts/quests/quest_dragon/scripts/magic_door.rs2:51"
+sources = ["rec-UYp0v2Pc1yI"]
+
+[[interactions]]
+id = "dragon_slayer-click-30"
+element = "obj:any of the four->loc:dragon_slayer_qip_magic_door"
+action = "use"
+when = "Same item already put in"
+outcome = "unknown"
+status = "unknown"
+impl = "content/647/scripts/quests/quest_dragon/scripts/magic_door.rs2:55"
+needs = "our script gives the default message; needs a 2011 source"
+sources = []
+
+[[interactions]]
+id = "dragon_slayer-click-31"
+element = "loc:oraclechestshut"
+action = "op1 Open"
+when = "Any"
+outcome = "Chest opens; goes straight to Thalzar's inscription and the piece in an item box"
+status = "settled"
+impl = "content/647/scripts/quests/quest_dragon/scripts/magic_door.rs2:64"
+sources = ["rec-UYp0v2Pc1yI"]
+
+[[interactions]]
+id = "dragon_slayer-click-32"
+element = "loc:oraclechestopen"
+action = "op1 Search"
+when = "Map piece 2 stage, piece not held"
+outcome = "Inscription 'Here I rest the map to my beloved home...' in three boxes, then the piece in an item box"
+status = "settled"
+impl = "content/647/scripts/quests/quest_dragon/scripts/magic_door.rs2:82"
+sources = ["rec-UYp0v2Pc1yI", "wiki-quest"]
+
+[[interactions]]
+id = "dragon_slayer-click-33"
+element = "loc:oraclechestopen"
+action = "op1 Search"
+when = "Piece already held, map made, or wrong stage"
+outcome = "unknown"
+status = "unknown"
+impl = "content/647/scripts/quests/quest_dragon/scripts/magic_door.rs2:85"
+note = "Message proposed by our script only: 'You find nothing in the chest.'"
+needs = "needs a 2011 source"
+sources = []
+
+[[interactions]]
+id = "dragon_slayer-click-34"
+element = "loc:oraclechestopen"
+action = "op2 Close"
+when = "Chest open"
+outcome = "unknown"
+status = "unknown"
+impl = "content/647/scripts/quests/quest_dragon/scripts/magic_door.rs2:73"
+note = "Message proposed by our script only: 'You close the chest.'"
+needs = "needs a 2011 source"
+sources = []
+
+[[interactions]]
+id = "dragon_slayer-click-35"
+element = "npc:wormbrain"
+action = "op1 Talk-to"
+when = "Any"
+outcome = "'Whut you want?' (579.6s); menu of map / what in for / zoo"
+status = "settled"
+impl = "content/647/scripts/quests/quest_dragon/scripts/wormbrain.rs2:28"
+sources = ["rec-UYp0v2Pc1yI"]
+
+[[interactions]]
+id = "dragon_slayer-click-36"
+element = "npc:wormbrain"
+action = "op Attack"
+when = "Beaten to 0 life points, map piece needed"
+outcome = "'Ow!', he drops his piece; 'Wormbrain drops a map piece on the floor.' (595.2s)"
+status = "settled"
+impl = "content/647/scripts/quests/quest_dragon/scripts/wormbrain.rs2:12"
+sources = ["rec-UYp0v2Pc1yI", "wiki-quest"]
+
+[[interactions]]
+id = "dragon_slayer-click-37"
+element = "npc:wormbrain"
+action = "op Attack"
+when = "Soon after a beating"
+outcome = "'You have just beaten Wormbrain up. Give the poor goblin a break.' (596.4s)"
+status = "settled"
+impl = "content/647/scripts/skill_combat/scripts/npc/npc_combat.rs2"
+sources = ["rec-UYp0v2Pc1yI"]
+
+[[interactions]]
+id = "dragon_slayer-click-38"
+element = "npc:wormbrain"
+action = "Telekinetic Grab on the piece"
+when = "Magic 33, piece on the floor"
+outcome = "Wiki: the map piece can be taken with Telekinetic Grab"
+status = "single"
+impl_gap = "no handler for the spell on this piece found; no spell below 33 Magic"
+needs = "a dated recording or a second dated source for the exact game message"
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "dragon_slayer-click-39"
+element = "npc:wormbrain"
+action = "pay 10,000 coins"
+when = "Fewer than 10,000 coins"
+outcome = "unknown"
+status = "unknown"
+impl = "content/647/scripts/quests/quest_dragon/scripts/wormbrain.rs2:79"
+note = "Message proposed by our script only: 'Oops, I don't have enough on me.' then 'Comes back when you has enough.'"
+needs = "289 lines; no 2011 source"
+sources = []
+
+[[interactions]]
+id = "dragon_slayer-click-40"
+element = "npc:wormbrain"
+action = "pay 10,000 coins"
+when = "10,000 coins held"
+outcome = "10,000 coins removed, piece added; 'You buy the map piece from Wormbrain.'"
+status = "single"
+impl = "content/647/scripts/quests/quest_dragon/scripts/wormbrain.rs2:79"
+needs = "a dated recording or a second dated source for the exact game message"
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "dragon_slayer-click-41"
+element = "obj:mappart1|mappart2|mappart3"
+action = "op1 Read"
+when = "Any piece held"
+outcome = "unknown"
+status = "unknown"
+impl = "content/647/scripts/quests/quest_dragon/scripts/crandor_map.rs2:8"
+note = "Message proposed by our script only: Message box describing where the piece came from (three variants)"
+needs = "needs a 2011 source for the exact text"
+sources = []
+
+[[interactions]]
+id = "dragon_slayer-click-42"
+element = "obj:map piece->map piece"
+action = "use"
+when = "All three kinds held"
+outcome = "All pieces removed, Crandor map added; item box 'You put the three pieces together and assemble a map that shows the route through the reefs to Crandor' (720.2s)"
+status = "settled"
+impl = "content/647/scripts/quests/quest_dragon/scripts/crandor_map.rs2:39"
+sources = ["rec-UYp0v2Pc1yI"]
+
+[[interactions]]
+id = "dragon_slayer-click-43"
+element = "obj:map piece->map piece"
+action = "use"
+when = "Only two kinds held"
+outcome = "unknown"
+status = "unknown"
+impl = "content/647/scripts/quests/quest_dragon/scripts/crandor_map.rs2:49"
+note = "Message proposed by our script only: 'You still need one more piece of map.'"
+needs = "needs a 2011 source"
+sources = []
+
+[[interactions]]
+id = "dragon_slayer-click-44"
+element = "obj:map piece->other item"
+action = "use"
+when = "Any"
+outcome = "unknown"
+status = "unknown"
+impl = "content/647/scripts/quests/quest_dragon/scripts/crandor_map.rs2:17"
+note = "Message proposed by our script only: Default 'Nothing interesting happens.' message"
+needs = "default message, no 2011 recording"
+sources = []
+
+[[interactions]]
+id = "dragon_slayer-click-45"
+element = "obj:dragonmap"
+action = "op1 Read"
+when = "Map held"
+outcome = "unknown"
+status = "unknown"
+impl = "content/647/scripts/quests/quest_dragon/scripts/crandor_map.rs2:52"
+note = "Message proposed by our script only: Message about the route through the reefs"
+needs = "text is a guess in our script; needs a 2011 source"
+sources = []
+
+[[interactions]]
+id = "dragon_slayer-click-46"
+element = "npc:ned"
+action = "op1 Talk-to"
+when = "Map held, ship repaired"
+outcome = "Take me to Crandor dialogue; the sail to Crandor starts (99.4-125.2s)"
+status = "settled"
+impl = "content/647/scripts/areas/area_draynor/scripts"
+sources = ["rec-mYqjoMQCOHI"]
+
+[[interactions]]
+id = "dragon_slayer-click-47"
+element = "npc:klarense"
+action = "op1 Talk-to / buy ship"
+when = "Not enough coins"
+outcome = "Refusal dialogue; the ship is bought for 2,000 coins (10,000 coins if Magic is below 33, wiki)"
+status = "single"
+impl_gap = "coin case not checked; see the dialogue entries"
+needs = "a dated recording or a second dated source for the exact game message"
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "dragon_slayer-click-48"
+element = "loc:shiphole"
+action = "use planks, steel nails, hammer"
+when = "No hammer / too few planks / fewer than 30 nails per plank"
+outcome = "unknown"
+status = "unknown"
+impl_gap = "no handler found in the quest's scripts for this click"
+needs = "needs a 2011 source for each refusal message"
+sources = []
+
+[[interactions]]
+id = "dragon_slayer-click-49"
+element = "loc:shiphole"
+action = "use plank, nails, hammer"
+when = "Hammer, plank and 30 steel nails held, three times"
+outcome = "Hole fixed after three planks (wiki)"
+status = "single"
+impl_gap = "ship repair script not located in this quest folder"
+needs = "a dated recording or a second dated source for the exact game message"
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "dragon_slayer-click-50"
+element = "loc:dragonshipgangplank_on / off"
+action = "op1 Cross"
+when = "Ship docked"
+outcome = "unknown"
+status = "unknown"
+impl_gap = "no handler found in the quest's scripts for this click"
+needs = "needs a 2011 source"
+sources = []
+
+[[interactions]]
+id = "dragon_slayer-click-51"
+element = "npc:cabin_boy_jenkins"
+action = "op1 Talk-to"
+when = "On the ship"
+outcome = "Dialogue"
+status = "single"
+impl_gap = "no handler found in the quest's scripts for this click"
+needs = "a dated recording or a second dated source for the exact game message"
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "dragon_slayer-click-52"
+element = "npc:duke_of_lumbridge"
+action = "op1 Talk-to"
+when = "Shield lost"
+outcome = "Gives another anti-dragon shield each time asked (wiki)"
+status = "single"
+impl = "content/647/scripts/quests/quest_dragon/scripts/lady_lumbridge.rs2"
+needs = "a dated recording or a second dated source for the exact game message"
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "dragon_slayer-click-53"
+element = "loc:dragon_slayer_qip_ruin_entrance"
+action = "op1 Enter"
+when = "On Crandor"
+outcome = "unknown"
+status = "unknown"
+impl = "content/647/scripts/quests/quest_dragon/scripts/crandor.rs2:9"
+note = "Message proposed by our script only: You go down into the cave under the island"
+needs = "Crandor teleport pair is void-634's; no 2011 recording of the line"
+sources = []
+
+[[interactions]]
+id = "dragon_slayer-click-54"
+element = "loc:dragon_slayer_qip_climbing_rope"
+action = "op1 Climb"
+when = "In the Crandor cave"
+outcome = "unknown"
+status = "unknown"
+impl = "content/647/scripts/quests/quest_dragon/scripts/crandor.rs2:11"
+note = "Message proposed by our script only: You go back up to the island"
+needs = "same as above"
+sources = []
+
+[[interactions]]
+id = "dragon_slayer-click-55"
+element = "loc:dragon_slayer_qip_stalagtite_jump"
+action = "op1 Climb-over"
+when = "Before Elvarg"
+outcome = "'You climb over the low wall.'; you cross the spike wall (290-295.4s)"
+status = "settled"
+impl = "content/647/scripts/quests/quest_dragon/scripts/crandor.rs2:18"
+sources = ["rec-mYqjoMQCOHI", "wiki-quest"]
+
+[[interactions]]
+id = "dragon_slayer-click-56"
+element = "loc:dragonsecretdoor"
+action = "op1 Open"
+when = "Not yet found, quest not complete"
+outcome = "unknown"
+status = "unknown"
+impl = "content/647/scripts/quests/quest_dragon/scripts/crandor.rs2:32"
+needs = "needs a 2011 source for the closed-door response"
+sources = []
+
+[[interactions]]
+id = "dragon_slayer-click-57"
+element = "loc:dragonsecretdoor"
+action = "op1 Open"
+when = "First time, from Crandor side or quest complete"
+outcome = "unknown"
+status = "unknown"
+impl = "content/647/scripts/quests/quest_dragon/scripts/crandor.rs2:32"
+note = "Message proposed by our script only: 'You found a secret door!' / 'You remember where the secret door is for future reference.'"
+needs = "289's lines, unverified for 2011"
+sources = []
+
+[[interactions]]
+id = "dragon_slayer-click-58"
+element = "npc:elvarg"
+action = "op Attack"
+when = "Not on the quest"
+outcome = "Only players on the quest can enter the lair (wiki)"
+status = "single"
+impl_gap = "lair entry gate not found in script"
+needs = "a dated recording or a second dated source for the exact game message"
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "dragon_slayer-click-59"
+element = "npc:elvarg"
+action = "her dragonfire"
+when = "Anti-dragon shield worn"
+outcome = "'Your shield absorbs most of the dragon fire.' (297.2s on); hits up to 120"
+status = "settled"
+impl = "content/647/scripts/quests/quest_dragon/scripts/elvarg.rs2:95"
+sources = ["rec-mYqjoMQCOHI", "wiki-quest"]
+
+[[interactions]]
+id = "dragon_slayer-click-60"
+element = "npc:elvarg"
+action = "her dragonfire"
+when = "No shield"
+outcome = "Hits up to 600 (wiki)"
+status = "single"
+impl = "content/647/scripts/quests/quest_dragon/scripts/elvarg.rs2:95"
+needs = "a dated recording or a second dated source for the exact game message"
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "dragon_slayer-click-61"
+element = "npc:elvarg"
+action = "death"
+when = "Last hit dealt by you, quest in progress"
+outcome = "'You cut off Elvarg's head as proof of your victory!' (328.6s); head in pack, or on the floor if the pack is full"
+status = "settled"
+impl = "content/647/scripts/quests/quest_dragon/scripts/elvarg.rs2:33"
+sources = ["rec-mYqjoMQCOHI", "wiki-quest"]
+
+[[interactions]]
+id = "dragon_slayer-click-62"
+element = "npc:oziach"
+action = "op1 Talk-to"
+when = "Head held"
+outcome = "Quest ends when shown the head (357.6s)"
+status = "settled"
+impl_gap = "no handler found in the quest's scripts for this click"
+sources = ["rec-mYqjoMQCOHI", "wiki-quest"]
+
+[[interactions]]
+id = "dragon_slayer-click-63"
+element = "npc:guildmaster"
+action = "op1 Talk-to"
+when = "Quest complete"
+outcome = "Champions' Guild entry (dialogue)"
+status = "single"
+impl_gap = "no handler found in the quest's scripts for this click"
+needs = "a dated recording or a second dated source for the exact game message"
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "dragon_slayer-click-64"
+element = "loc:champions guild door"
+action = "op1 Open"
+when = "Quest points under 32 / over"
+outcome = "unknown"
+status = "unknown"
+impl_gap = "no handler found in the quest's scripts for this click"
+needs = "needs a 2011 source"
+sources = []
+
+[[interactions]]
+id = "dragon_slayer-click-65"
+element = "journal"
+action = "quest list View"
+when = "Not started / in progress / complete"
+outcome = "unknown"
+status = "unknown"
+impl_gap = "no handler found in the quest's scripts for this click"
+needs = "quest_list.rs2 has no questlist_dragon case; needs a 2011 source for the text"
+sources = []
+
+[[interactions]]
+id = "dragon_slayer-click-66"
+element = "scroll"
+action = "quest-complete scroll"
+when = "On completion"
+outcome = "Wiki reward list: 2 quest points, 18,650 Strength xp, 18,650 Defence xp, rune platebody and green dragonhide body unlock; scroll text not readable"
+status = "single"
+impl_gap = "no handler found in the quest's scripts for this click"
+needs = "a dated recording or a second dated source for the exact game message"
+sources = ["wiki-quest"]
