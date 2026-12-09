@@ -303,7 +303,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Man after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -320,16 +320,52 @@ gapkind = "wiki drop item missing from our table"
 [[facts]]
 id = "man-identity"
 section = "identity"
-claim = "name 'Man'; examine 'One of Gielinor's many citizens.'; ops: 1=Talk-to, 2=Attack; size 1; category citizen; respawn 50 ticks"
+claim = "name 'Man'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-man"]
 status = "settled"
 
 [[facts]]
+id = "man-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category citizen; respawn 50 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "man-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"One of Gielinor's many citizens.\"; the 2011 wiki Man lists 1 examine texts and none is this one: \"One of RuneScape's many citizens. In Karamja or South of Falador: One of RuneScape's many citizens, apparently trying to be an explorer. In Lumbridge: One of Lumbridge's many citizens. In a Falador home: One of RuneScape's many citizens. He looks worried about something. In Al-Kharid: One of the citizens of Al-Kharid. For Lumbridge and Draynor task \"Intervention\": One of RuneScape's many citizens, currently in difficulties. For Lumbridge and Draynor task \"Escort Duty\" (after he is wounded): One of RuneScape's many citizens, in need of a saviour. For Lumbridge and Draynor task \"Escort Duty\" (after he is healed): One of RuneScape's many citizens, healed of his mortal wounds.\""
+needs = "a 2011 source for the examine text"
+sources = []
+
+[[facts]]
 id = "man-combat"
 section = "combat"
-claim = "level 2; hitpoints 70; stabdefence -21; slashdefence -21; crushdefence -21; magicdefence -21; rangedefence -21; damagetype ^crush_style"
+claim = "level 2; stabdefence -21; slashdefence -21; crushdefence -21; magicdefence -21; rangedefence -21"
 sources = ["c-man"]
 status = "settled"
+
+[[facts]]
+id = "man-lp"
+section = "combat"
+claim = "Life points."
+status = "unknown"
+note = "647 server config (not a 2011 source): hitpoints 70"
+needs = "a 2011 source for this npc's life points"
+sources = []
+
+[[facts]]
+id = "man-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "man-void"
@@ -342,9 +378,18 @@ needs = "a May 2011 source; Void is 634"
 [[facts]]
 id = "man-anims"
 section = "animations"
-claim = "bas bas_4; attack_sound unarmed_punch; defend_sound synth_513; death_sound black_knight_death"
+claim = "bas bas_4"
 sources = ["c-man"]
 status = "settled"
+
+[[facts]]
+id = "man-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_sound unarmed_punch; defend_sound synth_513; death_sound black_knight_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "man-spawns"
@@ -356,23 +401,68 @@ status = "settled"
 [[facts]]
 id = "man2-identity"
 section = "identity"
-claim = "name 'Man'; examine 'One of RuneScape's many citizens.'; ops: 1=Talk-to, 2=Attack; size 1; category citizen; respawn 50 ticks"
+claim = "name 'Man'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-man2"]
 status = "settled"
+
+[[facts]]
+id = "man2-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category citizen; respawn 50 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "man2-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"One of RuneScape's many citizens.\"; the 2011 wiki Man lists 1 examine texts and none is this one: \"One of RuneScape's many citizens. In Karamja or South of Falador: One of RuneScape's many citizens, apparently trying to be an explorer. In Lumbridge: One of Lumbridge's many citizens. In a Falador home: One of RuneScape's many citizens. He looks worried about something. In Al-Kharid: One of the citizens of Al-Kharid. For Lumbridge and Draynor task \"Intervention\": One of RuneScape's many citizens, currently in difficulties. For Lumbridge and Draynor task \"Escort Duty\" (after he is wounded): One of RuneScape's many citizens, in need of a saviour. For Lumbridge and Draynor task \"Escort Duty\" (after he is healed): One of RuneScape's many citizens, healed of his mortal wounds.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "man2-combat"
 section = "combat"
-claim = "level 2; hitpoints 70; stabdefence -21; slashdefence -21; crushdefence -21; magicdefence -21; rangedefence -21; damagetype ^crush_style"
+claim = "level 2; stabdefence -21; slashdefence -21; crushdefence -21; magicdefence -21; rangedefence -21"
 sources = ["c-man2"]
 status = "settled"
 
 [[facts]]
+id = "man2-lp"
+section = "combat"
+claim = "Life points."
+status = "unknown"
+note = "647 server config (not a 2011 source): hitpoints 70"
+needs = "a 2011 source for this npc's life points"
+sources = []
+
+[[facts]]
+id = "man2-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "man2-anims"
 section = "animations"
-claim = "bas bas_4; attack_sound unarmed_punch; defend_sound synth_513; death_sound black_knight_death"
+claim = "bas bas_4"
 sources = ["c-man2"]
 status = "settled"
+
+[[facts]]
+id = "man2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_sound unarmed_punch; defend_sound synth_513; death_sound black_knight_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "man2-spawns"
@@ -384,23 +474,68 @@ status = "settled"
 [[facts]]
 id = "man3-identity"
 section = "identity"
-claim = "name 'Man'; examine 'One of RuneScape's many citizens.'; ops: 1=Talk-to, 2=Attack; size 1; category citizen; respawn 50 ticks"
+claim = "name 'Man'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-man3"]
 status = "settled"
+
+[[facts]]
+id = "man3-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category citizen; respawn 50 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "man3-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"One of RuneScape's many citizens.\"; the 2011 wiki Man lists 1 examine texts and none is this one: \"One of RuneScape's many citizens. In Karamja or South of Falador: One of RuneScape's many citizens, apparently trying to be an explorer. In Lumbridge: One of Lumbridge's many citizens. In a Falador home: One of RuneScape's many citizens. He looks worried about something. In Al-Kharid: One of the citizens of Al-Kharid. For Lumbridge and Draynor task \"Intervention\": One of RuneScape's many citizens, currently in difficulties. For Lumbridge and Draynor task \"Escort Duty\" (after he is wounded): One of RuneScape's many citizens, in need of a saviour. For Lumbridge and Draynor task \"Escort Duty\" (after he is healed): One of RuneScape's many citizens, healed of his mortal wounds.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "man3-combat"
 section = "combat"
-claim = "level 2; hitpoints 70; stabdefence -21; slashdefence -21; crushdefence -21; magicdefence -21; rangedefence -21; damagetype ^crush_style"
+claim = "level 2; stabdefence -21; slashdefence -21; crushdefence -21; magicdefence -21; rangedefence -21"
 sources = ["c-man3"]
 status = "settled"
 
 [[facts]]
+id = "man3-lp"
+section = "combat"
+claim = "Life points."
+status = "unknown"
+note = "647 server config (not a 2011 source): hitpoints 70"
+needs = "a 2011 source for this npc's life points"
+sources = []
+
+[[facts]]
+id = "man3-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "man3-anims"
 section = "animations"
-claim = "bas bas_4; attack_sound unarmed_punch; defend_sound synth_513; death_sound black_knight_death"
+claim = "bas bas_4"
 sources = ["c-man3"]
 status = "settled"
+
+[[facts]]
+id = "man3-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_sound unarmed_punch; defend_sound synth_513; death_sound black_knight_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "man3-spawns"
@@ -412,23 +547,68 @@ status = "settled"
 [[facts]]
 id = "al_kharid_man-identity"
 section = "identity"
-claim = "name 'Man'; examine 'One of the citizens of Al Kharid.'; ops: 2=Attack; size 1; category citizen; respawn 50 ticks"
+claim = "name 'Man'; ops: 2=Attack; size 1"
 sources = ["c-al_kharid_man"]
 status = "settled"
+
+[[facts]]
+id = "al_kharid_man-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category citizen; respawn 50 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "al_kharid_man-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"One of the citizens of Al Kharid.\"; the 2011 wiki Man lists 1 examine texts and none is this one: \"One of RuneScape's many citizens. In Karamja or South of Falador: One of RuneScape's many citizens, apparently trying to be an explorer. In Lumbridge: One of Lumbridge's many citizens. In a Falador home: One of RuneScape's many citizens. He looks worried about something. In Al-Kharid: One of the citizens of Al-Kharid. For Lumbridge and Draynor task \"Intervention\": One of RuneScape's many citizens, currently in difficulties. For Lumbridge and Draynor task \"Escort Duty\" (after he is wounded): One of RuneScape's many citizens, in need of a saviour. For Lumbridge and Draynor task \"Escort Duty\" (after he is healed): One of RuneScape's many citizens, healed of his mortal wounds.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "al_kharid_man-combat"
 section = "combat"
-claim = "level 2; hitpoints 70; damagetype ^crush_style"
+claim = "level 2"
 sources = ["c-al_kharid_man"]
 status = "settled"
 
 [[facts]]
+id = "al_kharid_man-lp"
+section = "combat"
+claim = "Life points."
+status = "unknown"
+note = "647 server config (not a 2011 source): hitpoints 70"
+needs = "a 2011 source for this npc's life points"
+sources = []
+
+[[facts]]
+id = "al_kharid_man-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "al_kharid_man-anims"
 section = "animations"
-claim = "bas bas_4; attack_sound unarmed_punch; defend_sound synth_513; death_sound black_knight_death"
+claim = "bas bas_4"
 sources = ["c-al_kharid_man"]
 status = "settled"
+
+[[facts]]
+id = "al_kharid_man-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_sound unarmed_punch; defend_sound synth_513; death_sound black_knight_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "al_kharid_man-spawns"
@@ -440,16 +620,52 @@ status = "settled"
 [[facts]]
 id = "ardougnian_male1-identity"
 section = "identity"
-claim = "name 'Man'; examine 'One of Gielinor's many citizens.'; ops: 1=Talk-to, 2=Attack; size 1; respawn 50 ticks"
+claim = "name 'Man'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-ardougnian_male1"]
 status = "settled"
 
 [[facts]]
+id = "ardougnian_male1-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): respawn 50 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "ardougnian_male1-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"One of Gielinor's many citizens.\"; the 2011 wiki Man lists 1 examine texts and none is this one: \"One of RuneScape's many citizens. In Karamja or South of Falador: One of RuneScape's many citizens, apparently trying to be an explorer. In Lumbridge: One of Lumbridge's many citizens. In a Falador home: One of RuneScape's many citizens. He looks worried about something. In Al-Kharid: One of the citizens of Al-Kharid. For Lumbridge and Draynor task \"Intervention\": One of RuneScape's many citizens, currently in difficulties. For Lumbridge and Draynor task \"Escort Duty\" (after he is wounded): One of RuneScape's many citizens, in need of a saviour. For Lumbridge and Draynor task \"Escort Duty\" (after he is healed): One of RuneScape's many citizens, healed of his mortal wounds.\""
+needs = "a 2011 source for the examine text"
+sources = []
+
+[[facts]]
 id = "ardougnian_male1-combat"
 section = "combat"
-claim = "level 2; hitpoints 70; stabdefence -21; slashdefence -21; crushdefence -21; magicdefence -21; rangedefence -21; damagetype ^crush_style"
+claim = "level 2; stabdefence -21; slashdefence -21; crushdefence -21; magicdefence -21; rangedefence -21"
 sources = ["c-ardougnian_male1"]
 status = "settled"
+
+[[facts]]
+id = "ardougnian_male1-lp"
+section = "combat"
+claim = "Life points."
+status = "unknown"
+note = "647 server config (not a 2011 source): hitpoints 70"
+needs = "a 2011 source for this npc's life points"
+sources = []
+
+[[facts]]
+id = "ardougnian_male1-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "ardougnian_male1-spawns"
@@ -461,9 +677,18 @@ status = "settled"
 [[facts]]
 id = "man4_for_musa_point-identity"
 section = "identity"
-claim = "name 'Man'; examine 'One of Gielinor's many citizens, apparently trying to be an explorer.'; ops: 1=Talk-to, 2=Attack; size 1"
+claim = "name 'Man'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-man4_for_musa_point"]
 status = "settled"
+
+[[facts]]
+id = "man4_for_musa_point-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"One of Gielinor's many citizens, apparently trying to be an explorer.\"; the 2011 wiki Man lists 1 examine texts and none is this one: \"One of RuneScape's many citizens. In Karamja or South of Falador: One of RuneScape's many citizens, apparently trying to be an explorer. In Lumbridge: One of Lumbridge's many citizens. In a Falador home: One of RuneScape's many citizens. He looks worried about something. In Al-Kharid: One of the citizens of Al-Kharid. For Lumbridge and Draynor task \"Intervention\": One of RuneScape's many citizens, currently in difficulties. For Lumbridge and Draynor task \"Escort Duty\" (after he is wounded): One of RuneScape's many citizens, in need of a saviour. For Lumbridge and Draynor task \"Escort Duty\" (after he is healed): One of RuneScape's many citizens, healed of his mortal wounds.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "man4_for_musa_point-spawns"
@@ -475,14 +700,32 @@ status = "settled"
 [[facts]]
 id = "dskin_w_ardoungecitizen1-identity"
 section = "identity"
-claim = "name 'Man'; examine 'One of Ardougne's many citizens.'; ops: 1=Talk-to, 2=Attack; size 1; respawn 100 ticks"
+claim = "name 'Man'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-dskin_w_ardoungecitizen1"]
 status = "settled"
 
 [[facts]]
+id = "dskin_w_ardoungecitizen1-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): respawn 100 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "dskin_w_ardoungecitizen1-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"One of Ardougne's many citizens.\"; the 2011 wiki Man lists 1 examine texts and none is this one: \"One of RuneScape's many citizens. In Karamja or South of Falador: One of RuneScape's many citizens, apparently trying to be an explorer. In Lumbridge: One of Lumbridge's many citizens. In a Falador home: One of RuneScape's many citizens. He looks worried about something. In Al-Kharid: One of the citizens of Al-Kharid. For Lumbridge and Draynor task \"Intervention\": One of RuneScape's many citizens, currently in difficulties. For Lumbridge and Draynor task \"Escort Duty\" (after he is wounded): One of RuneScape's many citizens, in need of a saviour. For Lumbridge and Draynor task \"Escort Duty\" (after he is healed): One of RuneScape's many citizens, healed of his mortal wounds.\""
+needs = "a 2011 source for the examine text"
+sources = []
+
+[[facts]]
 id = "dskin_w_ardoungecitizen1-combat"
 section = "combat"
-claim = "level 4; hitpoints 130; attack 2; stabdefence 1; slashdefence 1; crushdefence 1; damagetype ^crush_style"
+claim = "level 4; stabdefence 1; slashdefence 1; crushdefence 1"
 sources = ["c-dskin_w_ardoungecitizen1"]
 status = "settled"
 
@@ -509,6 +752,24 @@ claim = "2011 wiki Man lists levels 2"
 sources = ["wiki-man"]
 
 [[facts]]
+id = "dskin_w_ardoungecitizen1-lp"
+section = "combat"
+claim = "Life points."
+status = "unknown"
+note = "647 server config (not a 2011 source): hitpoints 130"
+needs = "a 2011 source for this npc's life points"
+sources = []
+
+[[facts]]
+id = "dskin_w_ardoungecitizen1-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 2; damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "dskin_w_ardoungecitizen1-spawns"
 section = "spawns"
 claim = "3 spawn(s) in maps/n*.jm2 (level x,z): L0 2465,3307; L0 2481,3293; L0 2507,3325"
@@ -518,9 +779,18 @@ status = "settled"
 [[facts]]
 id = "w_ardougnecitizen3-identity"
 section = "identity"
-claim = "name 'Man'; examine 'One of Gielinor's many citizens.'; ops: 1=Talk-to; size 1"
+claim = "name 'Man'; ops: 1=Talk-to; size 1"
 sources = ["c-w_ardougnecitizen3"]
 status = "settled"
+
+[[facts]]
+id = "w_ardougnecitizen3-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"One of Gielinor's many citizens.\"; the 2011 wiki Man lists 1 examine texts and none is this one: \"One of RuneScape's many citizens. In Karamja or South of Falador: One of RuneScape's many citizens, apparently trying to be an explorer. In Lumbridge: One of Lumbridge's many citizens. In a Falador home: One of RuneScape's many citizens. He looks worried about something. In Al-Kharid: One of the citizens of Al-Kharid. For Lumbridge and Draynor task \"Intervention\": One of RuneScape's many citizens, currently in difficulties. For Lumbridge and Draynor task \"Escort Duty\" (after he is wounded): One of RuneScape's many citizens, in need of a saviour. For Lumbridge and Draynor task \"Escort Duty\" (after he is healed): One of RuneScape's many citizens, healed of his mortal wounds.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "w_ardougnecitizen3-spawns"
@@ -532,9 +802,18 @@ status = "settled"
 [[facts]]
 id = "w_ardougnecitizen4-identity"
 section = "identity"
-claim = "name 'Man'; examine 'One of Gielinor's many citizens.'; ops: 1=Talk-to; size 1"
+claim = "name 'Man'; ops: 1=Talk-to; size 1"
 sources = ["c-w_ardougnecitizen4"]
 status = "settled"
+
+[[facts]]
+id = "w_ardougnecitizen4-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"One of Gielinor's many citizens.\"; the 2011 wiki Man lists 1 examine texts and none is this one: \"One of RuneScape's many citizens. In Karamja or South of Falador: One of RuneScape's many citizens, apparently trying to be an explorer. In Lumbridge: One of Lumbridge's many citizens. In a Falador home: One of RuneScape's many citizens. He looks worried about something. In Al-Kharid: One of the citizens of Al-Kharid. For Lumbridge and Draynor task \"Intervention\": One of RuneScape's many citizens, currently in difficulties. For Lumbridge and Draynor task \"Escort Duty\" (after he is wounded): One of RuneScape's many citizens, in need of a saviour. For Lumbridge and Draynor task \"Escort Duty\" (after he is healed): One of RuneScape's many citizens, healed of his mortal wounds.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "w_ardougnecitizen4-spawns"
@@ -546,9 +825,18 @@ status = "settled"
 [[facts]]
 id = "man4-identity"
 section = "identity"
-claim = "name 'Man'; examine 'A citizen of Burthorpe.'; ops: 1=Talk-to; size 1"
+claim = "name 'Man'; ops: 1=Talk-to; size 1"
 sources = ["c-man4"]
 status = "settled"
+
+[[facts]]
+id = "man4-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A citizen of Burthorpe.\"; the 2011 wiki Man lists 1 examine texts and none is this one: \"One of RuneScape's many citizens. In Karamja or South of Falador: One of RuneScape's many citizens, apparently trying to be an explorer. In Lumbridge: One of Lumbridge's many citizens. In a Falador home: One of RuneScape's many citizens. He looks worried about something. In Al-Kharid: One of the citizens of Al-Kharid. For Lumbridge and Draynor task \"Intervention\": One of RuneScape's many citizens, currently in difficulties. For Lumbridge and Draynor task \"Escort Duty\" (after he is wounded): One of RuneScape's many citizens, in need of a saviour. For Lumbridge and Draynor task \"Escort Duty\" (after he is healed): One of RuneScape's many citizens, healed of his mortal wounds.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "man4-spawns"
@@ -560,9 +848,18 @@ status = "settled"
 [[facts]]
 id = "falador_man2-identity"
 section = "identity"
-claim = "name 'Man'; examine 'One of Gielinor's many citizens.'; ops: 1=Talk-to, 2=Attack; size 1"
+claim = "name 'Man'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-falador_man2"]
 status = "settled"
+
+[[facts]]
+id = "falador_man2-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"One of Gielinor's many citizens.\"; the 2011 wiki Man lists 1 examine texts and none is this one: \"One of RuneScape's many citizens. In Karamja or South of Falador: One of RuneScape's many citizens, apparently trying to be an explorer. In Lumbridge: One of Lumbridge's many citizens. In a Falador home: One of RuneScape's many citizens. He looks worried about something. In Al-Kharid: One of the citizens of Al-Kharid. For Lumbridge and Draynor task \"Intervention\": One of RuneScape's many citizens, currently in difficulties. For Lumbridge and Draynor task \"Escort Duty\" (after he is wounded): One of RuneScape's many citizens, in need of a saviour. For Lumbridge and Draynor task \"Escort Duty\" (after he is healed): One of RuneScape's many citizens, healed of his mortal wounds.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "falador_man2-spawns"
@@ -602,9 +899,18 @@ status = "settled"
 [[facts]]
 id = "varrock_man1-identity"
 section = "identity"
-claim = "name 'Man'; examine 'One of Gielinor's many citizens.'; ops: 1=Talk-to, 2=Attack; size 1"
+claim = "name 'Man'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-varrock_man1"]
 status = "settled"
+
+[[facts]]
+id = "varrock_man1-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"One of Gielinor's many citizens.\"; the 2011 wiki Man lists 1 examine texts and none is this one: \"One of RuneScape's many citizens. In Karamja or South of Falador: One of RuneScape's many citizens, apparently trying to be an explorer. In Lumbridge: One of Lumbridge's many citizens. In a Falador home: One of RuneScape's many citizens. He looks worried about something. In Al-Kharid: One of the citizens of Al-Kharid. For Lumbridge and Draynor task \"Intervention\": One of RuneScape's many citizens, currently in difficulties. For Lumbridge and Draynor task \"Escort Duty\" (after he is wounded): One of RuneScape's many citizens, in need of a saviour. For Lumbridge and Draynor task \"Escort Duty\" (after he is healed): One of RuneScape's many citizens, healed of his mortal wounds.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "varrock_man1-spawns"
@@ -616,23 +922,68 @@ status = "settled"
 [[facts]]
 id = "fai_lumbridge_man1-identity"
 section = "identity"
-claim = "name 'Man'; examine 'A citizen of Lumbridge.'; ops: 1=Talk-to, 2=Attack; size 1; category citizen; respawn 50 ticks"
+claim = "name 'Man'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-fai_lumbridge_man1"]
 status = "settled"
+
+[[facts]]
+id = "fai_lumbridge_man1-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category citizen; respawn 50 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "fai_lumbridge_man1-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A citizen of Lumbridge.\"; the 2011 wiki Man lists 1 examine texts and none is this one: \"One of RuneScape's many citizens. In Karamja or South of Falador: One of RuneScape's many citizens, apparently trying to be an explorer. In Lumbridge: One of Lumbridge's many citizens. In a Falador home: One of RuneScape's many citizens. He looks worried about something. In Al-Kharid: One of the citizens of Al-Kharid. For Lumbridge and Draynor task \"Intervention\": One of RuneScape's many citizens, currently in difficulties. For Lumbridge and Draynor task \"Escort Duty\" (after he is wounded): One of RuneScape's many citizens, in need of a saviour. For Lumbridge and Draynor task \"Escort Duty\" (after he is healed): One of RuneScape's many citizens, healed of his mortal wounds.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "fai_lumbridge_man1-combat"
 section = "combat"
-claim = "level 2; hitpoints 70; stabdefence -21; slashdefence -21; crushdefence -21; magicdefence -21; rangedefence -21; damagetype ^crush_style"
+claim = "level 2; stabdefence -21; slashdefence -21; crushdefence -21; magicdefence -21; rangedefence -21"
 sources = ["c-fai_lumbridge_man1"]
 status = "settled"
 
 [[facts]]
+id = "fai_lumbridge_man1-lp"
+section = "combat"
+claim = "Life points."
+status = "unknown"
+note = "647 server config (not a 2011 source): hitpoints 70"
+needs = "a 2011 source for this npc's life points"
+sources = []
+
+[[facts]]
+id = "fai_lumbridge_man1-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "fai_lumbridge_man1-anims"
 section = "animations"
-claim = "bas bas_1426; attack_sound unarmed_punch; defend_sound synth_513; death_sound black_knight_death"
+claim = "bas bas_1426"
 sources = ["c-fai_lumbridge_man1"]
 status = "settled"
+
+[[facts]]
+id = "fai_lumbridge_man1-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_sound unarmed_punch; defend_sound synth_513; death_sound black_knight_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "fai_lumbridge_man1-spawns"
@@ -644,23 +995,59 @@ status = "settled"
 [[facts]]
 id = "fai_lumbridge_man2-identity"
 section = "identity"
-claim = "name 'Man'; ops: 1=Talk-to, 2=Attack; size 1; category citizen; respawn 50 ticks"
+claim = "name 'Man'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-fai_lumbridge_man2"]
 status = "settled"
+
+[[facts]]
+id = "fai_lumbridge_man2-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category citizen; respawn 50 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
 
 [[facts]]
 id = "fai_lumbridge_man2-combat"
 section = "combat"
-claim = "level 2; hitpoints 70; stabdefence -21; slashdefence -21; crushdefence -21; magicdefence -21; rangedefence -21; damagetype ^crush_style"
+claim = "level 2; stabdefence -21; slashdefence -21; crushdefence -21; magicdefence -21; rangedefence -21"
 sources = ["c-fai_lumbridge_man2"]
 status = "settled"
 
 [[facts]]
+id = "fai_lumbridge_man2-lp"
+section = "combat"
+claim = "Life points."
+status = "unknown"
+note = "647 server config (not a 2011 source): hitpoints 70"
+needs = "a 2011 source for this npc's life points"
+sources = []
+
+[[facts]]
+id = "fai_lumbridge_man2-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "fai_lumbridge_man2-anims"
 section = "animations"
-claim = "bas bas_1426; attack_sound unarmed_punch; defend_sound synth_513; death_sound black_knight_death"
+claim = "bas bas_1426"
 sources = ["c-fai_lumbridge_man2"]
 status = "settled"
+
+[[facts]]
+id = "fai_lumbridge_man2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_sound unarmed_punch; defend_sound synth_513; death_sound black_knight_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "fai_lumbridge_man2-spawns"
@@ -672,23 +1059,59 @@ status = "settled"
 [[facts]]
 id = "fai_lumbridge_man3-identity"
 section = "identity"
-claim = "name 'Man'; ops: 1=Talk-to, 2=Attack; size 1; category citizen; respawn 50 ticks"
+claim = "name 'Man'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-fai_lumbridge_man3"]
 status = "settled"
+
+[[facts]]
+id = "fai_lumbridge_man3-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category citizen; respawn 50 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
 
 [[facts]]
 id = "fai_lumbridge_man3-combat"
 section = "combat"
-claim = "level 2; hitpoints 70; stabdefence -21; slashdefence -21; crushdefence -21; magicdefence -21; rangedefence -21; damagetype ^crush_style"
+claim = "level 2; stabdefence -21; slashdefence -21; crushdefence -21; magicdefence -21; rangedefence -21"
 sources = ["c-fai_lumbridge_man3"]
 status = "settled"
 
 [[facts]]
+id = "fai_lumbridge_man3-lp"
+section = "combat"
+claim = "Life points."
+status = "unknown"
+note = "647 server config (not a 2011 source): hitpoints 70"
+needs = "a 2011 source for this npc's life points"
+sources = []
+
+[[facts]]
+id = "fai_lumbridge_man3-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "fai_lumbridge_man3-anims"
 section = "animations"
-claim = "bas bas_1426; attack_sound unarmed_punch; defend_sound synth_513; death_sound black_knight_death"
+claim = "bas bas_1426"
 sources = ["c-fai_lumbridge_man3"]
 status = "settled"
+
+[[facts]]
+id = "fai_lumbridge_man3-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_sound unarmed_punch; defend_sound synth_513; death_sound black_knight_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "fai_lumbridge_man3-spawns"
@@ -700,23 +1123,59 @@ status = "settled"
 [[facts]]
 id = "fai_lumbridge_man4-identity"
 section = "identity"
-claim = "name 'Man'; ops: 1=Talk-to, 2=Attack; size 1; category citizen; respawn 50 ticks"
+claim = "name 'Man'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-fai_lumbridge_man4"]
 status = "settled"
+
+[[facts]]
+id = "fai_lumbridge_man4-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category citizen; respawn 50 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
 
 [[facts]]
 id = "fai_lumbridge_man4-combat"
 section = "combat"
-claim = "level 2; hitpoints 70; stabdefence -21; slashdefence -21; crushdefence -21; magicdefence -21; rangedefence -21; damagetype ^crush_style"
+claim = "level 2; stabdefence -21; slashdefence -21; crushdefence -21; magicdefence -21; rangedefence -21"
 sources = ["c-fai_lumbridge_man4"]
 status = "settled"
 
 [[facts]]
+id = "fai_lumbridge_man4-lp"
+section = "combat"
+claim = "Life points."
+status = "unknown"
+note = "647 server config (not a 2011 source): hitpoints 70"
+needs = "a 2011 source for this npc's life points"
+sources = []
+
+[[facts]]
+id = "fai_lumbridge_man4-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "fai_lumbridge_man4-anims"
 section = "animations"
-claim = "bas bas_1426; attack_sound unarmed_punch; defend_sound synth_513; death_sound black_knight_death"
+claim = "bas bas_1426"
 sources = ["c-fai_lumbridge_man4"]
 status = "settled"
+
+[[facts]]
+id = "fai_lumbridge_man4-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_sound unarmed_punch; defend_sound synth_513; death_sound black_knight_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "fai_lumbridge_man4-spawns"
@@ -728,23 +1187,59 @@ status = "settled"
 [[facts]]
 id = "fai_lumbridge_man5-identity"
 section = "identity"
-claim = "name 'Man'; ops: 1=Talk-to, 2=Attack; size 1; category citizen; respawn 50 ticks"
+claim = "name 'Man'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-fai_lumbridge_man5"]
 status = "settled"
+
+[[facts]]
+id = "fai_lumbridge_man5-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category citizen; respawn 50 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
 
 [[facts]]
 id = "fai_lumbridge_man5-combat"
 section = "combat"
-claim = "level 2; hitpoints 70; stabdefence -21; slashdefence -21; crushdefence -21; magicdefence -21; rangedefence -21; damagetype ^crush_style"
+claim = "level 2; stabdefence -21; slashdefence -21; crushdefence -21; magicdefence -21; rangedefence -21"
 sources = ["c-fai_lumbridge_man5"]
 status = "settled"
 
 [[facts]]
+id = "fai_lumbridge_man5-lp"
+section = "combat"
+claim = "Life points."
+status = "unknown"
+note = "647 server config (not a 2011 source): hitpoints 70"
+needs = "a 2011 source for this npc's life points"
+sources = []
+
+[[facts]]
+id = "fai_lumbridge_man5-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "fai_lumbridge_man5-anims"
 section = "animations"
-claim = "bas bas_1426; attack_sound unarmed_punch; defend_sound synth_513; death_sound black_knight_death"
+claim = "bas bas_1426"
 sources = ["c-fai_lumbridge_man5"]
 status = "settled"
+
+[[facts]]
+id = "fai_lumbridge_man5-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_sound unarmed_punch; defend_sound synth_513; death_sound black_knight_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "fai_lumbridge_man5-spawns"
@@ -756,23 +1251,59 @@ status = "settled"
 [[facts]]
 id = "fai_lumbridge_man6-identity"
 section = "identity"
-claim = "name 'Man'; ops: 1=Talk-to, 2=Attack; size 1; category citizen; respawn 50 ticks"
+claim = "name 'Man'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-fai_lumbridge_man6"]
 status = "settled"
+
+[[facts]]
+id = "fai_lumbridge_man6-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category citizen; respawn 50 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
 
 [[facts]]
 id = "fai_lumbridge_man6-combat"
 section = "combat"
-claim = "level 2; hitpoints 70; stabdefence -21; slashdefence -21; crushdefence -21; magicdefence -21; rangedefence -21; damagetype ^crush_style"
+claim = "level 2; stabdefence -21; slashdefence -21; crushdefence -21; magicdefence -21; rangedefence -21"
 sources = ["c-fai_lumbridge_man6"]
 status = "settled"
 
 [[facts]]
+id = "fai_lumbridge_man6-lp"
+section = "combat"
+claim = "Life points."
+status = "unknown"
+note = "647 server config (not a 2011 source): hitpoints 70"
+needs = "a 2011 source for this npc's life points"
+sources = []
+
+[[facts]]
+id = "fai_lumbridge_man6-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "fai_lumbridge_man6-anims"
 section = "animations"
-claim = "bas bas_1426; attack_sound unarmed_punch; defend_sound synth_513; death_sound black_knight_death"
+claim = "bas bas_1426"
 sources = ["c-fai_lumbridge_man6"]
 status = "settled"
+
+[[facts]]
+id = "fai_lumbridge_man6-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_sound unarmed_punch; defend_sound synth_513; death_sound black_knight_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "fai_lumbridge_man6-spawns"
@@ -784,23 +1315,59 @@ status = "settled"
 [[facts]]
 id = "fai_lumbridge_man7-identity"
 section = "identity"
-claim = "name 'Man'; ops: 1=Talk-to, 2=Attack; size 1; category citizen; respawn 50 ticks"
+claim = "name 'Man'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-fai_lumbridge_man7"]
 status = "settled"
+
+[[facts]]
+id = "fai_lumbridge_man7-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category citizen; respawn 50 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
 
 [[facts]]
 id = "fai_lumbridge_man7-combat"
 section = "combat"
-claim = "level 2; hitpoints 70; stabdefence -21; slashdefence -21; crushdefence -21; magicdefence -21; rangedefence -21; damagetype ^crush_style"
+claim = "level 2; stabdefence -21; slashdefence -21; crushdefence -21; magicdefence -21; rangedefence -21"
 sources = ["c-fai_lumbridge_man7"]
 status = "settled"
 
 [[facts]]
+id = "fai_lumbridge_man7-lp"
+section = "combat"
+claim = "Life points."
+status = "unknown"
+note = "647 server config (not a 2011 source): hitpoints 70"
+needs = "a 2011 source for this npc's life points"
+sources = []
+
+[[facts]]
+id = "fai_lumbridge_man7-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "fai_lumbridge_man7-anims"
 section = "animations"
-claim = "bas bas_1426; attack_sound unarmed_punch; defend_sound synth_513; death_sound black_knight_death"
+claim = "bas bas_1426"
 sources = ["c-fai_lumbridge_man7"]
 status = "settled"
+
+[[facts]]
+id = "fai_lumbridge_man7-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_sound unarmed_punch; defend_sound synth_513; death_sound black_knight_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "fai_lumbridge_man7-spawns"

@@ -35,15 +35,33 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Fancy-dress shop owner after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "tailorp-identity"
 section = "identity"
-claim = "name 'Fancy-dress shop owner'; examine 'For the interesting clothing items you just can't find elsewhere.'; ops: 1=Talk-to, 3=Trade; size 1; category shop_keeper; moverestrict indoors; params owned_shop=fancyclothesstore, shop_sell_multiplier=1300, shop_buy_multiplier=400, shop_delta=20, shop_title=Fancy Clothes Store"
+claim = "name 'Fancy-dress shop owner'; ops: 1=Talk-to, 3=Trade; size 1"
 sources = ["c-tailorp"]
 status = "settled"
+
+[[facts]]
+id = "tailorp-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category shop_keeper; moverestrict indoors; params owned_shop=fancyclothesstore, shop_sell_multiplier=1300, shop_buy_multiplier=400, shop_delta=20, shop_title=Fancy Clothes Store"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "tailorp-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"For the interesting clothing items you just can't find elsewhere.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "tailorp-spawns"

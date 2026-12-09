@@ -214,7 +214,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Dark wizard after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -240,16 +240,52 @@ sources = []
 [[facts]]
 id = "bearded_dark_wizard-identity"
 section = "identity"
-claim = "name 'Dark wizard'; examine 'A practicer of dark arts.'; ops: 2=Attack; size 1; wander 3; max range 5; respawn 100 ticks; huntmode ranged; huntrange 5"
+claim = "name 'Dark wizard'; ops: 2=Attack; size 1"
 sources = ["c-bearded_dark_wizard"]
 status = "settled"
 
 [[facts]]
+id = "bearded_dark_wizard-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 3; max range 5; respawn 100 ticks; huntmode ranged; huntrange 5"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "bearded_dark_wizard-examine"
+section = "identity"
+claim = "Examine text \"He works evil magic.\"."
+sources = ["wiki-dark-wizard"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A practicer of dark arts.\"; the 2011 wiki writes \"He works evil magic.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "bearded_dark_wizard-combat"
 section = "combat"
-claim = "level 20; hitpoints 240; attack 17; defence 14; strength 17; magic 22; magicdefence 3; damagetype ^crush_style"
+claim = "level 20; magicdefence 3"
 sources = ["c-bearded_dark_wizard"]
 status = "settled"
+
+[[facts]]
+id = "bearded_dark_wizard-lp"
+section = "combat"
+claim = "Life points: one of 120, 150, 240, 250, 250 (the wiki page covers several variants)."
+sources = ["wiki-dark-wizard"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 240"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "bearded_dark_wizard-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 17; defence 14; strength 17; magic 22; damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "bearded_dark_wizard-spawns"
@@ -261,16 +297,51 @@ status = "settled"
 [[facts]]
 id = "young_dark_wizard-identity"
 section = "identity"
-claim = "name 'Dark wizard'; examine 'He works evil magic.'; ops: 2=Attack; size 1; wander 3; max range 5; respawn 100 ticks; huntmode ranged; huntrange 3"
+claim = "name 'Dark wizard'; ops: 2=Attack; size 1"
 sources = ["c-young_dark_wizard"]
 status = "settled"
 
 [[facts]]
+id = "young_dark_wizard-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 3; max range 5; respawn 100 ticks; huntmode ranged; huntrange 3"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "young_dark_wizard-examine"
+section = "identity"
+claim = "Examine text \"He works evil magic.\"."
+sources = ["wiki-dark-wizard"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "young_dark_wizard-combat"
 section = "combat"
-claim = "level 7; hitpoints 120; attack 5; defence 5; strength 2; magic 6; magicdefence 3; damagetype ^crush_style"
+claim = "level 7; magicdefence 3"
 sources = ["c-young_dark_wizard"]
 status = "settled"
+
+[[facts]]
+id = "young_dark_wizard-lp"
+section = "combat"
+claim = "Life points: one of 120, 150, 240, 250, 250 (the wiki page covers several variants)."
+sources = ["wiki-dark-wizard"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 120"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "young_dark_wizard-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 5; defence 5; strength 2; magic 6; damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "young_dark_wizard-spawns"
@@ -282,9 +353,18 @@ status = "settled"
 [[facts]]
 id = "dark_wizard_3242-identity"
 section = "identity"
-claim = "name 'Dark wizard'; examine 'A practicer of dark arts.'; ops: 2=Attack; size 1"
+claim = "name 'Dark wizard'; ops: 2=Attack; size 1"
 sources = ["c-dark_wizard_3242"]
 status = "settled"
+
+[[facts]]
+id = "dark_wizard_3242-examine"
+section = "identity"
+claim = "Examine text \"He works evil magic.\"."
+sources = ["wiki-dark-wizard"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A practicer of dark arts.\"; the 2011 wiki writes \"He works evil magic.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "dark_wizard_3242-spawns"
@@ -301,6 +381,15 @@ sources = ["c-dark_wizard_3243"]
 status = "settled"
 
 [[facts]]
+id = "dark_wizard_3243-examine"
+section = "identity"
+claim = "Examine text \"He works evil magic.\"."
+sources = ["wiki-dark-wizard"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "dark_wizard_3243-spawns"
 section = "spawns"
 claim = "4 spawn(s) in maps/n*.jm2 (level x,z): L0 2907,3337; L0 2909,3334; L1 2909,3336; L2 2909,3334"
@@ -310,9 +399,18 @@ status = "settled"
 [[facts]]
 id = "dark_wizard_3244-identity"
 section = "identity"
-claim = "name 'Dark wizard'; examine 'A practicer of dark arts.'; ops: 2=Attack; size 1"
+claim = "name 'Dark wizard'; ops: 2=Attack; size 1"
 sources = ["c-dark_wizard_3244"]
 status = "settled"
+
+[[facts]]
+id = "dark_wizard_3244-examine"
+section = "identity"
+claim = "Examine text \"He works evil magic.\"."
+sources = ["wiki-dark-wizard"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A practicer of dark arts.\"; the 2011 wiki writes \"He works evil magic.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "dark_wizard_3244-spawns"
@@ -329,6 +427,15 @@ sources = ["c-dark_wizard_3245"]
 status = "settled"
 
 [[facts]]
+id = "dark_wizard_3245-examine"
+section = "identity"
+claim = "Examine text \"He works evil magic.\"."
+sources = ["wiki-dark-wizard"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "dark_wizard_3245-spawns"
 section = "spawns"
 claim = "3 spawn(s) in maps/n*.jm2 (level x,z): L0 2908,3333; L1 2909,3333; L2 2910,3336"
@@ -341,6 +448,15 @@ section = "identity"
 claim = "name 'Dark wizard'; ops: 2=Attack; size 1"
 sources = ["c-dark_wizard_4658"]
 status = "settled"
+
+[[facts]]
+id = "dark_wizard_4658-examine"
+section = "identity"
+claim = "Examine text \"He works evil magic.\"."
+sources = ["wiki-dark-wizard"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "dark_wizard_4658-spawns"
@@ -357,6 +473,15 @@ sources = ["c-dark_wizard_4659"]
 status = "settled"
 
 [[facts]]
+id = "dark_wizard_4659-examine"
+section = "identity"
+claim = "Examine text \"He works evil magic.\"."
+sources = ["wiki-dark-wizard"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "dark_wizard_4659-spawns"
 section = "spawns"
 claim = "no spawn of dark_wizard_4659 in maps/n*.jm2 (placed by script or not at all)"
@@ -371,6 +496,15 @@ sources = ["c-dark_wizard_4660"]
 status = "settled"
 
 [[facts]]
+id = "dark_wizard_4660-examine"
+section = "identity"
+claim = "Examine text \"He works evil magic.\"."
+sources = ["wiki-dark-wizard"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "dark_wizard_4660-spawns"
 section = "spawns"
 claim = "no spawn of dark_wizard_4660 in maps/n*.jm2 (placed by script or not at all)"
@@ -380,9 +514,17 @@ status = "settled"
 [[facts]]
 id = "dark_wizard_8871-identity"
 section = "identity"
-claim = "name 'Dark wizard'; examine 'He works evil magic.'; ops: 2=Attack; size 1"
+claim = "name 'Dark wizard'; ops: 2=Attack; size 1"
 sources = ["c-dark_wizard_8871"]
 status = "settled"
+
+[[facts]]
+id = "dark_wizard_8871-examine"
+section = "identity"
+claim = "Examine text \"He works evil magic.\"."
+sources = ["wiki-dark-wizard"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "dark_wizard_8871-spawns"
@@ -399,6 +541,15 @@ sources = ["c-dark_wizard_8872"]
 status = "settled"
 
 [[facts]]
+id = "dark_wizard_8872-examine"
+section = "identity"
+claim = "Examine text \"He works evil magic.\"."
+sources = ["wiki-dark-wizard"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "dark_wizard_8872-spawns"
 section = "spawns"
 claim = "3 spawn(s) in maps/n*.jm2 (level x,z): L0 3223,3372; L0 3230,3363; L0 3232,3372"
@@ -408,9 +559,18 @@ status = "settled"
 [[facts]]
 id = "dark_wizard_8873-identity"
 section = "identity"
-claim = "name 'Dark wizard'; examine 'A practicer of dark arts.'; ops: 2=Attack; size 1"
+claim = "name 'Dark wizard'; ops: 2=Attack; size 1"
 sources = ["c-dark_wizard_8873"]
 status = "settled"
+
+[[facts]]
+id = "dark_wizard_8873-examine"
+section = "identity"
+claim = "Examine text \"He works evil magic.\"."
+sources = ["wiki-dark-wizard"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A practicer of dark arts.\"; the 2011 wiki writes \"He works evil magic.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "dark_wizard_8873-spawns"
@@ -425,6 +585,15 @@ section = "identity"
 claim = "name 'Dark wizard'; ops: 2=Attack; size 1"
 sources = ["c-dark_wizard_8874"]
 status = "settled"
+
+[[facts]]
+id = "dark_wizard_8874-examine"
+section = "identity"
+claim = "Examine text \"He works evil magic.\"."
+sources = ["wiki-dark-wizard"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "dark_wizard_8874-spawns"

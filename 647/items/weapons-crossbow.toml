@@ -46,7 +46,7 @@ url = "http://138.197.104.72:8090/index.php?oldid=559834&action=raw"
 [[facts]]
 id = "crossbow-id"
 section = "identity"
-claim = "name \"Crossbow\"; examine \"This fires crossbow bolts.\"; free-to-play; cost 70; weight 8kg; stockmarket yes; category weapon_crossbow."
+claim = "name \"Crossbow\"; free-to-play; cost 70; stockmarket yes."
 sources = ["c.crossbow"]
 status = "settled"
 ref = "obj:crossbow"
@@ -62,8 +62,18 @@ status = "settled"
 id = "crossbow-examine"
 section = "identity"
 claim = "Examine text \"This fires crossbow bolts.\"."
-sources = ["c.crossbow", "w.crossbow"]
-status = "settled"
+sources = ["w.crossbow"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
+id = "crossbow-weight"
+section = "identity"
+claim = "Weighs 8 kg."
+sources = ["w.crossbow"]
+status = "single"
+note = "647 server config (not a 2011 source): weight 8kg"
+needs = "a second 2011 source for the weight (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "crossbow-ops"
@@ -82,9 +92,11 @@ status = "settled"
 [[facts]]
 id = "crossbow-wear"
 section = "items"
-claim = "Worn in wearpos righthand."
-sources = ["c.crossbow"]
-status = "settled"
+claim = "Equipment slot: weapon."
+sources = ["wb.crossbow"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos righthand"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "crossbow-bonus"
@@ -96,16 +108,34 @@ status = "settled"
 [[facts]]
 id = "crossbow-weapon"
 section = "combat"
-claim = "Weapon: styles Accurate (Accurate / Ranged XP); Rapid (Rapid / Ranged XP); Long range (Long range / Ranged XP / Defence XP); attack rate 6 ticks; attack range 7."
+claim = "Weapon: styles Accurate (Accurate / Ranged XP); Rapid (Rapid / Ranged XP); Long range (Long range / Ranged XP / Defence XP)."
 sources = ["c.crossbow"]
 status = "settled"
 
 [[facts]]
+id = "crossbow-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate 6 ticks; attack range 7"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
+
+[[facts]]
 id = "crossbow-anim"
 section = "animations"
-claim = "rangeattack_anim human_crossbow; defend_anim human_unarmedblock; render_emote bas_175; rangeattack_sound crossbow; param_0 equip_ranged."
+claim = "render_emote bas_175."
 sources = ["c.crossbow"]
 status = "settled"
+
+[[facts]]
+id = "crossbow-anim-config"
+section = "animations"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): rangeattack_anim human_crossbow; defend_anim human_unarmedblock; rangeattack_sound crossbow; param_0 equip_ranged"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
 
 [[interactions]]
 id = "crossbow-opheld2"
@@ -113,8 +143,8 @@ element = "obj:crossbow"
 action = "opheld2 Wield"
 outcome = "unknown"
 status = "unknown"
-impl = "content/647/scripts/levelrequire/scripts/tier1.rs2:55"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier1.rs2:55"
 sources = []
 
 [[interactions]]
@@ -124,8 +154,8 @@ action = "opheld2 Wield below the level check @levelrequire_ranged(1,)"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You are not a high enough level to use this item.\" then \"You need to have a ... level of N.\""
-impl = "content/647/scripts/levelrequire/scripts/tier1.rs2:55"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier1.rs2:55"
 sources = []
 
 [[interactions]]
@@ -135,8 +165,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -146,8 +176,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -157,8 +187,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -166,8 +196,9 @@ id = "crossbow-examine-2"
 element = "obj:crossbow"
 action = "Examine (held, option 10)"
 outcome = "Shows the examine text \"This fires crossbow bolts.\"."
-sources = ["c.crossbow"]
-status = "settled"
+sources = ["w.crossbow"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -184,8 +215,9 @@ id = "crossbow-gexamine"
 element = "obj:crossbow"
 action = "Examine (ground)"
 outcome = "Shows the examine text \"This fires crossbow bolts.\"."
-sources = ["c.crossbow"]
-status = "settled"
+sources = ["w.crossbow"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -202,8 +234,9 @@ id = "crossbow-worn-10"
 element = "obj:crossbow"
 action = "worn Examine (equipment tab, righthand)"
 outcome = "Shows the examine text \"This fires crossbow bolts.\"."
-sources = ["c.crossbow"]
-status = "settled"
+sources = ["w.crossbow"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]

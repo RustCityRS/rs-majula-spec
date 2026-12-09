@@ -194,7 +194,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Imp after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -211,16 +211,51 @@ gapkind = "wiki drop item missing from our table"
 [[facts]]
 id = "imp-identity"
 section = "identity"
-claim = "name 'Imp'; examine 'A cheeky little imp.'; ops: 2=Attack; size 1; wander 27; max range 25; respawn 100 ticks"
+claim = "name 'Imp'; ops: 2=Attack; size 1"
 sources = ["c-imp"]
 status = "settled"
 
 [[facts]]
+id = "imp-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 27; max range 25; respawn 100 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "imp-examine"
+section = "identity"
+claim = "Examine text \"A cheeky little imp.\"."
+sources = ["wiki-imp"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "imp-combat"
 section = "combat"
-claim = "level 2; hitpoints 80; attackbonus -42; strengthbonus -37; stabdefence -42; slashdefence -42; crushdefence -42; magicdefence -42; rangedefence -42; damagetype ^stab_style; retreat 40"
+claim = "level 2; attackbonus -42; strengthbonus -37; stabdefence -42; slashdefence -42; crushdefence -42; magicdefence -42; rangedefence -42"
 sources = ["c-imp"]
 status = "settled"
+
+[[facts]]
+id = "imp-lp"
+section = "combat"
+claim = "Life points: one of 80, 2, 100, 7 (the wiki page covers several variants)."
+sources = ["wiki-imp"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 80"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "imp-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): damagetype ^stab_style; retreat 40"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "imp-void"
@@ -233,9 +268,18 @@ needs = "a May 2011 source; Void is 634"
 [[facts]]
 id = "imp-anims"
 section = "animations"
-claim = "bas bas_130; attack_anim imp_attack; defend_anim imp_block; death_anim imp_death; attack_sound imp_attack; defend_sound imp_hit; death_sound imp_death"
+claim = "bas bas_130"
 sources = ["c-imp"]
 status = "settled"
+
+[[facts]]
+id = "imp-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim imp_attack; defend_anim imp_block; death_anim imp_death; attack_sound imp_attack; defend_sound imp_hit; death_sound imp_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "imp-spawns"
@@ -247,14 +291,23 @@ status = "settled"
 [[facts]]
 id = "summonedimp-identity"
 section = "identity"
-claim = "name 'Imp'; examine 'A vicious little imp.'; ops: 2=Attack; size 1"
+claim = "name 'Imp'; ops: 2=Attack; size 1"
 sources = ["c-summonedimp"]
 status = "settled"
 
 [[facts]]
+id = "summonedimp-examine"
+section = "identity"
+claim = "Examine text \"A vicious little imp.\"."
+sources = ["wiki-imp"]
+status = "single"
+note = "The 2011 wiki writes \"A vicious little imp. (Wizards' Tower Robbery)\"; the bracketed end is the wiki's own annotation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "summonedimp-combat"
 section = "combat"
-claim = "level 3; hitpoints 90; attackbonus -42; strengthbonus -37; stabdefence -42; slashdefence -42; crushdefence -42; magicdefence -42; rangedefence -42; damagetype ^stab_style; retreat 40"
+claim = "level 3; attackbonus -42; strengthbonus -37; stabdefence -42; slashdefence -42; crushdefence -42; magicdefence -42; rangedefence -42"
 sources = ["c-summonedimp"]
 status = "settled"
 
@@ -281,33 +334,38 @@ claim = "2011 wiki Imp lists levels 2, 7"
 sources = ["wiki-imp"]
 
 [[facts]]
-id = "summonedimp-lp-conflict"
+id = "summonedimp-lp"
 section = "combat"
-claim = "life points of summonedimp"
-status = "conflict"
+claim = "Life points: one of 80, 2, 100, 7 (the wiki page covers several variants)."
+sources = ["wiki-imp"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 90; the 2011 wiki Imp lists LP 80, 2, 100, 7."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "summonedimp-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): damagetype ^stab_style; retreat 40"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 90"
-sources = ["c-summonedimp"]
-[[facts.alternatives]]
-claim = "2011 wiki Imp lists LP 80, 2, 100, 7"
-sources = ["wiki-imp"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 90"
-sources = ["c-summonedimp"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Imp lists LP 80, 2, 100, 7"
-sources = ["wiki-imp"]
 
 [[facts]]
 id = "summonedimp-anims"
 section = "animations"
-claim = "bas bas_130; attack_anim imp_attack; defend_anim imp_block; death_anim imp_death; attack_sound imp_attack; defend_sound imp_hit; death_sound imp_death"
+claim = "bas bas_130"
 sources = ["c-summonedimp"]
 status = "settled"
+
+[[facts]]
+id = "summonedimp-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim imp_attack; defend_anim imp_block; death_anim imp_death; attack_sound imp_attack; defend_sound imp_hit; death_sound imp_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "summonedimp-spawns"
@@ -319,23 +377,67 @@ status = "settled"
 [[facts]]
 id = "godwars_ancient_imp-identity"
 section = "identity"
-claim = "name 'Imp'; examine 'Have you checked your pockets lately?'; ops: 2=Attack; size 1; wander 27; max range 25; respawn 100 ticks"
+claim = "name 'Imp'; ops: 2=Attack; size 1"
 sources = ["c-godwars_ancient_imp"]
 status = "settled"
+
+[[facts]]
+id = "godwars_ancient_imp-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 27; max range 25; respawn 100 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "godwars_ancient_imp-examine"
+section = "identity"
+claim = "Examine text \"Have you checked your pockets lately?\"."
+sources = ["wiki-imp"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "godwars_ancient_imp-combat"
 section = "combat"
-claim = "level 7; hitpoints 100; attackbonus -42; strengthbonus -37; stabdefence -42; slashdefence -42; crushdefence -42; magicdefence -42; rangedefence -42; damagetype ^stab_style; retreat 40"
+claim = "level 7; attackbonus -42; strengthbonus -37; stabdefence -42; slashdefence -42; crushdefence -42; magicdefence -42; rangedefence -42"
 sources = ["c-godwars_ancient_imp"]
 status = "settled"
 
 [[facts]]
+id = "godwars_ancient_imp-lp"
+section = "combat"
+claim = "Life points: one of 80, 2, 100, 7 (the wiki page covers several variants)."
+sources = ["wiki-imp"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 100"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "godwars_ancient_imp-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): damagetype ^stab_style; retreat 40"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "godwars_ancient_imp-anims"
 section = "animations"
-claim = "bas bas_130; attack_anim imp_attack; defend_anim imp_block; death_anim imp_death; attack_sound imp_attack; defend_sound imp_hit; death_sound imp_death"
+claim = "bas bas_130"
 sources = ["c-godwars_ancient_imp"]
 status = "settled"
+
+[[facts]]
+id = "godwars_ancient_imp-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim imp_attack; defend_anim imp_block; death_anim imp_death; attack_sound imp_attack; defend_sound imp_hit; death_sound imp_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "godwars_ancient_imp-spawns"

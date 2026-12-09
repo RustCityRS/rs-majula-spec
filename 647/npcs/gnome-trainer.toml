@@ -35,22 +35,40 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Gnome trainer after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "gnometrainer-identity"
 section = "identity"
-claim = "name 'Gnome trainer'; examine 'He can advise on training.'; ops: 1=Talk-to; size 1"
+claim = "name 'Gnome trainer'; ops: 1=Talk-to; size 1"
 sources = ["c-gnometrainer"]
 status = "settled"
 
 [[facts]]
+id = "gnometrainer-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"He can advise on training.\""
+needs = "a 2011 source for the examine text"
+sources = []
+
+[[facts]]
 id = "gnometrainer-anims"
 section = "animations"
-claim = "bas bas_108; death_anim midget_death; death_sound gnome_death"
+claim = "bas bas_108"
 sources = ["c-gnometrainer"]
 status = "settled"
+
+[[facts]]
+id = "gnometrainer-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): death_anim midget_death; death_sound gnome_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "gnometrainer-spawns"

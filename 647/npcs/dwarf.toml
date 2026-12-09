@@ -314,7 +314,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Dwarf after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -331,9 +331,18 @@ gapkind = "wiki drop item missing from our table"
 [[facts]]
 id = "dwarf-identity"
 section = "identity"
-claim = "name 'Dwarf'; examine 'A wood nymph.'; ops: none; size 1"
+claim = "name 'Dwarf'; ops: none; size 1"
 sources = ["c-dwarf"]
 status = "settled"
+
+[[facts]]
+id = "dwarf-examine"
+section = "identity"
+claim = "Examine text \"A short angry guy.\"."
+sources = ["wiki-dwarf"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A wood nymph.\"; the 2011 wiki writes \"A short angry guy.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "dwarf-void"
@@ -353,23 +362,68 @@ status = "settled"
 [[facts]]
 id = "dwarf_normal-identity"
 section = "identity"
-claim = "name 'Dwarf'; examine 'Loves mining.'; ops: 2=Attack; size 1; wander 13; max range 15; respawn 100 ticks"
+claim = "name 'Dwarf'; ops: 2=Attack; size 1"
 sources = ["c-dwarf_normal"]
 status = "settled"
+
+[[facts]]
+id = "dwarf_normal-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 13; max range 15; respawn 100 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "dwarf_normal-examine"
+section = "identity"
+claim = "Examine text \"A short angry guy.\"."
+sources = ["wiki-dwarf"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"Loves mining.\"; the 2011 wiki writes \"A short angry guy.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "dwarf_normal-combat"
 section = "combat"
-claim = "level 10; hitpoints 160; attack 8; defence 6; strength 8; attackbonus 5; strengthbonus 7; magicdefence 5; damagetype ^stab_style; attackrate 5"
+claim = "level 10; attackbonus 5; strengthbonus 7; magicdefence 5"
 sources = ["c-dwarf_normal"]
 status = "settled"
 
 [[facts]]
+id = "dwarf_normal-lp"
+section = "combat"
+claim = "Life points: one of 100, 160, 180, 260, 1000 (the wiki page covers several variants)."
+sources = ["wiki-dwarf"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 160"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "dwarf_normal-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 8; defence 6; strength 8; damagetype ^stab_style; attackrate 5"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "dwarf_normal-anims"
 section = "animations"
-claim = "bas bas_2; attack_anim dwarf_attack; defend_anim dwarf_block; death_anim dwarf_death; attack_sound dwarf_attack; defend_sound dwarf_hit; death_sound dwarf_death"
+claim = "bas bas_2"
 sources = ["c-dwarf_normal"]
 status = "settled"
+
+[[facts]]
+id = "dwarf_normal-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim dwarf_attack; defend_anim dwarf_block; death_anim dwarf_death; attack_sound dwarf_attack; defend_sound dwarf_hit; death_sound dwarf_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "dwarf_normal-spawns"
@@ -381,23 +435,68 @@ status = "settled"
 [[facts]]
 id = "dwarf_mountain-identity"
 section = "identity"
-claim = "name 'Dwarf'; examine 'Loves mining, mountains and mining mountains.'; ops: 2=Attack; size 1; wander 13; max range 15; respawn 50 ticks"
+claim = "name 'Dwarf'; ops: 2=Attack; size 1"
 sources = ["c-dwarf_mountain"]
 status = "settled"
+
+[[facts]]
+id = "dwarf_mountain-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 13; max range 15; respawn 50 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "dwarf_mountain-examine"
+section = "identity"
+claim = "Examine text \"A short angry guy.\"."
+sources = ["wiki-dwarf"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"Loves mining, mountains and mining mountains.\"; the 2011 wiki writes \"A short angry guy.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "dwarf_mountain-combat"
 section = "combat"
-claim = "level 20; hitpoints 260; attack 15; defence 16; strength 16; attackbonus 11; strengthbonus 9; magicdefence 5; damagetype ^crush_style; attackrate 6"
+claim = "level 20; attackbonus 11; strengthbonus 9; magicdefence 5"
 sources = ["c-dwarf_mountain"]
 status = "settled"
 
 [[facts]]
+id = "dwarf_mountain-lp"
+section = "combat"
+claim = "Life points: one of 100, 160, 180, 260, 1000 (the wiki page covers several variants)."
+sources = ["wiki-dwarf"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 260"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "dwarf_mountain-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 15; defence 16; strength 16; damagetype ^crush_style; attackrate 6"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "dwarf_mountain-anims"
 section = "animations"
-claim = "bas bas_2; attack_anim dwarf_attack; defend_anim dwarf_block; death_anim dwarf_death; attack_sound warhammer_crush; defend_sound dwarf_hit; death_sound dwarf_death"
+claim = "bas bas_2"
 sources = ["c-dwarf_mountain"]
 status = "settled"
+
+[[facts]]
+id = "dwarf_mountain-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim dwarf_attack; defend_anim dwarf_block; death_anim dwarf_death; attack_sound warhammer_crush; defend_sound dwarf_hit; death_sound dwarf_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "dwarf_mountain-spawns"
@@ -409,14 +508,31 @@ status = "settled"
 [[facts]]
 id = "dwarf_tunnel-identity"
 section = "identity"
-claim = "name 'Dwarf'; examine 'A short angry guy.'; ops: 2=Attack; size 1; wander 13; max range 15; respawn 100 ticks"
+claim = "name 'Dwarf'; ops: 2=Attack; size 1"
 sources = ["c-dwarf_tunnel"]
 status = "settled"
 
 [[facts]]
+id = "dwarf_tunnel-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 13; max range 15; respawn 100 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "dwarf_tunnel-examine"
+section = "identity"
+claim = "Examine text \"A short angry guy.\"."
+sources = ["wiki-dwarf"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "dwarf_tunnel-combat"
 section = "combat"
-claim = "level 9; hitpoints 160; attack 8; defence 6; strength 8; attackbonus 11; strengthbonus 9; magicdefence 5; damagetype ^crush_style; attackrate 6"
+claim = "level 9; attackbonus 11; strengthbonus 9; magicdefence 5"
 sources = ["c-dwarf_tunnel"]
 status = "settled"
 
@@ -443,11 +559,38 @@ claim = "2011 wiki Dwarf lists levels 7, 10, 11, 20"
 sources = ["wiki-dwarf"]
 
 [[facts]]
+id = "dwarf_tunnel-lp"
+section = "combat"
+claim = "Life points: one of 100, 160, 180, 260, 1000 (the wiki page covers several variants)."
+sources = ["wiki-dwarf"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 160"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "dwarf_tunnel-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 8; defence 6; strength 8; damagetype ^crush_style; attackrate 6"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "dwarf_tunnel-anims"
 section = "animations"
-claim = "bas bas_2; attack_anim dwarf_attack; defend_anim dwarf_block; death_anim dwarf_death; attack_sound warhammer_crush; defend_sound dwarf_hit; death_sound dwarf_death"
+claim = "bas bas_2"
 sources = ["c-dwarf_tunnel"]
 status = "settled"
+
+[[facts]]
+id = "dwarf_tunnel-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim dwarf_attack; defend_anim dwarf_block; death_anim dwarf_death; attack_sound warhammer_crush; defend_sound dwarf_hit; death_sound dwarf_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "dwarf_tunnel-spawns"
@@ -459,16 +602,43 @@ status = "settled"
 [[facts]]
 id = "guilddwarf-identity"
 section = "identity"
-claim = "name 'Dwarf'; examine 'A dwarf who looks after the mining guild.'; ops: 1=Talk-to; size 1; wander 2"
+claim = "name 'Dwarf'; ops: 1=Talk-to; size 1"
 sources = ["c-guilddwarf"]
 status = "settled"
 
 [[facts]]
+id = "guilddwarf-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 2"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "guilddwarf-examine"
+section = "identity"
+claim = "Examine text \"A short angry guy.\"."
+sources = ["wiki-dwarf"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A dwarf who looks after the mining guild.\"; the 2011 wiki writes \"A short angry guy.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "guilddwarf-anims"
 section = "animations"
-claim = "bas bas_2; death_anim dwarf_death"
+claim = "bas bas_2"
 sources = ["c-guilddwarf"]
 status = "settled"
+
+[[facts]]
+id = "guilddwarf-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): death_anim dwarf_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "guilddwarf-spawns"
@@ -480,23 +650,59 @@ status = "settled"
 [[facts]]
 id = "dwarven_shopkeeper-identity"
 section = "identity"
-claim = "name 'Dwarf'; examine 'I wonder if he wants to buy my junk?'; ops: 1=Talk-to, 3=Trade; size 1; category shop_keeper; wander 13; params owned_shop=generaldwarf, shop_sell_multiplier=1300, shop_buy_multiplier=300, shop_delta=30, shop_title=Dwarven shopping store"
+claim = "name 'Dwarf'; ops: 1=Talk-to, 3=Trade; size 1"
 sources = ["c-dwarven_shopkeeper"]
 status = "settled"
+
+[[facts]]
+id = "dwarven_shopkeeper-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category shop_keeper; wander 13; params owned_shop=generaldwarf, shop_sell_multiplier=1300, shop_buy_multiplier=300, shop_delta=30, shop_title=Dwarven shopping store"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "dwarven_shopkeeper-examine"
+section = "identity"
+claim = "Examine text \"A short angry guy.\"."
+sources = ["wiki-dwarf"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"I wonder if he wants to buy my junk?\"; the 2011 wiki writes \"A short angry guy.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "dwarven_shopkeeper-combat"
 section = "combat"
-claim = "level 0; damagetype ^stab_style"
+claim = "level 0"
 sources = ["c-dwarven_shopkeeper"]
 status = "settled"
 
 [[facts]]
+id = "dwarven_shopkeeper-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "dwarven_shopkeeper-anims"
 section = "animations"
-claim = "bas bas_2; death_anim dwarf_death"
+claim = "bas bas_2"
 sources = ["c-dwarven_shopkeeper"]
 status = "settled"
+
+[[facts]]
+id = "dwarven_shopkeeper-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): death_anim dwarf_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "dwarven_shopkeeper-spawns"
@@ -508,16 +714,34 @@ status = "settled"
 [[facts]]
 id = "fai_falador_dwarf_normal1-identity"
 section = "identity"
-claim = "name 'Dwarf'; examine 'Loves mining.'; ops: 2=Attack; size 1"
+claim = "name 'Dwarf'; ops: 2=Attack; size 1"
 sources = ["c-fai_falador_dwarf_normal1"]
 status = "settled"
 
 [[facts]]
+id = "fai_falador_dwarf_normal1-examine"
+section = "identity"
+claim = "Examine text \"A short angry guy.\"."
+sources = ["wiki-dwarf"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"Loves mining.\"; the 2011 wiki writes \"A short angry guy.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "fai_falador_dwarf_normal1-anims"
 section = "animations"
-claim = "bas bas_2; attack_anim dwarf_attack; defend_anim dwarf_block; death_anim dwarf_death"
+claim = "bas bas_2"
 sources = ["c-fai_falador_dwarf_normal1"]
 status = "settled"
+
+[[facts]]
+id = "fai_falador_dwarf_normal1-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim dwarf_attack; defend_anim dwarf_block; death_anim dwarf_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "fai_falador_dwarf_normal1-spawns"
@@ -534,11 +758,29 @@ sources = ["c-fai_falador_dwarf_normal2"]
 status = "settled"
 
 [[facts]]
+id = "fai_falador_dwarf_normal2-examine"
+section = "identity"
+claim = "Examine text \"A short angry guy.\"."
+sources = ["wiki-dwarf"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "fai_falador_dwarf_normal2-anims"
 section = "animations"
-claim = "bas bas_2; attack_anim dwarf_attack; defend_anim dwarf_block; death_anim dwarf_death"
+claim = "bas bas_2"
 sources = ["c-fai_falador_dwarf_normal2"]
 status = "settled"
+
+[[facts]]
+id = "fai_falador_dwarf_normal2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim dwarf_attack; defend_anim dwarf_block; death_anim dwarf_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "fai_falador_dwarf_normal2-spawns"
@@ -550,23 +792,68 @@ status = "settled"
 [[facts]]
 id = "fai_falador_dwarf_normal3-identity"
 section = "identity"
-claim = "name 'Dwarf'; examine 'Loves mining.'; ops: 2=Attack; size 1; wander 13; max range 15; respawn 100 ticks"
+claim = "name 'Dwarf'; ops: 2=Attack; size 1"
 sources = ["c-fai_falador_dwarf_normal3"]
 status = "settled"
+
+[[facts]]
+id = "fai_falador_dwarf_normal3-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 13; max range 15; respawn 100 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "fai_falador_dwarf_normal3-examine"
+section = "identity"
+claim = "Examine text \"A short angry guy.\"."
+sources = ["wiki-dwarf"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"Loves mining.\"; the 2011 wiki writes \"A short angry guy.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "fai_falador_dwarf_normal3-combat"
 section = "combat"
-claim = "level 10; hitpoints 160; attack 8; defence 6; strength 8; attackbonus 5; strengthbonus 7; magicdefence 5; damagetype ^stab_style; attackrate 5"
+claim = "level 10; attackbonus 5; strengthbonus 7; magicdefence 5"
 sources = ["c-fai_falador_dwarf_normal3"]
 status = "settled"
 
 [[facts]]
+id = "fai_falador_dwarf_normal3-lp"
+section = "combat"
+claim = "Life points: one of 100, 160, 180, 260, 1000 (the wiki page covers several variants)."
+sources = ["wiki-dwarf"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 160"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "fai_falador_dwarf_normal3-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 8; defence 6; strength 8; damagetype ^stab_style; attackrate 5"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "fai_falador_dwarf_normal3-anims"
 section = "animations"
-claim = "bas bas_2; attack_anim dwarf_attack; defend_anim dwarf_block; death_anim dwarf_death; attack_sound dwarf_attack; defend_sound dwarf_hit; death_sound dwarf_death"
+claim = "bas bas_2"
 sources = ["c-fai_falador_dwarf_normal3"]
 status = "settled"
+
+[[facts]]
+id = "fai_falador_dwarf_normal3-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim dwarf_attack; defend_anim dwarf_block; death_anim dwarf_death; attack_sound dwarf_attack; defend_sound dwarf_hit; death_sound dwarf_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "fai_falador_dwarf_normal3-spawns"
@@ -578,23 +865,68 @@ status = "settled"
 [[facts]]
 id = "fai_dwarf_worker_01-identity"
 section = "identity"
-claim = "name 'Dwarf'; examine 'A dwarven worker.'; ops: 2=Attack; size 1; wander 5; max range 12"
+claim = "name 'Dwarf'; ops: 2=Attack; size 1"
 sources = ["c-fai_dwarf_worker_01"]
 status = "settled"
+
+[[facts]]
+id = "fai_dwarf_worker_01-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 5; max range 12"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "fai_dwarf_worker_01-examine"
+section = "identity"
+claim = "Examine text \"A short angry guy.\"."
+sources = ["wiki-dwarf"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A dwarven worker.\"; the 2011 wiki writes \"A short angry guy.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "fai_dwarf_worker_01-combat"
 section = "combat"
-claim = "level 11; hitpoints 160; attack 8; defence 9; strength 6; attackbonus 5; strengthbonus 7; stabdefence 3; slashdefence 4; crushdefence 4; magicdefence 2; rangedefence 3; damagetype ^stab_style"
+claim = "level 11; attackbonus 5; strengthbonus 7; stabdefence 3; slashdefence 4; crushdefence 4; magicdefence 2; rangedefence 3"
 sources = ["c-fai_dwarf_worker_01"]
 status = "settled"
 
 [[facts]]
+id = "fai_dwarf_worker_01-lp"
+section = "combat"
+claim = "Life points: one of 100, 160, 180, 260, 1000 (the wiki page covers several variants)."
+sources = ["wiki-dwarf"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 160"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "fai_dwarf_worker_01-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 8; defence 9; strength 6; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "fai_dwarf_worker_01-anims"
 section = "animations"
-claim = "bas bas_2; attack_anim dwarf_attack; defend_anim dwarf_block; death_anim dwarf_death; attack_sound gnome_hit; defend_sound synth_513; death_sound gnome_death"
+claim = "bas bas_2"
 sources = ["c-fai_dwarf_worker_01"]
 status = "settled"
+
+[[facts]]
+id = "fai_dwarf_worker_01-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim dwarf_attack; defend_anim dwarf_block; death_anim dwarf_death; attack_sound gnome_hit; defend_sound synth_513; death_sound gnome_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "fai_dwarf_worker_01-spawns"
@@ -606,23 +938,68 @@ status = "settled"
 [[facts]]
 id = "fai_dwarf_worker_02-identity"
 section = "identity"
-claim = "name 'Dwarf'; ops: 2=Attack; size 1; wander 5; max range 12"
+claim = "name 'Dwarf'; ops: 2=Attack; size 1"
 sources = ["c-fai_dwarf_worker_02"]
 status = "settled"
+
+[[facts]]
+id = "fai_dwarf_worker_02-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 5; max range 12"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "fai_dwarf_worker_02-examine"
+section = "identity"
+claim = "Examine text \"A short angry guy.\"."
+sources = ["wiki-dwarf"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "fai_dwarf_worker_02-combat"
 section = "combat"
-claim = "level 11; hitpoints 160; attack 8; defence 9; strength 6; attackbonus 5; strengthbonus 7; stabdefence 3; slashdefence 4; crushdefence 4; magicdefence 2; rangedefence 3; damagetype ^stab_style"
+claim = "level 11; attackbonus 5; strengthbonus 7; stabdefence 3; slashdefence 4; crushdefence 4; magicdefence 2; rangedefence 3"
 sources = ["c-fai_dwarf_worker_02"]
 status = "settled"
 
 [[facts]]
+id = "fai_dwarf_worker_02-lp"
+section = "combat"
+claim = "Life points: one of 100, 160, 180, 260, 1000 (the wiki page covers several variants)."
+sources = ["wiki-dwarf"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 160"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "fai_dwarf_worker_02-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 8; defence 9; strength 6; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "fai_dwarf_worker_02-anims"
 section = "animations"
-claim = "bas bas_2; attack_anim dwarf_attack; defend_anim dwarf_block; death_anim dwarf_death; attack_sound gnome_hit; defend_sound synth_513; death_sound gnome_death"
+claim = "bas bas_2"
 sources = ["c-fai_dwarf_worker_02"]
 status = "settled"
+
+[[facts]]
+id = "fai_dwarf_worker_02-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim dwarf_attack; defend_anim dwarf_block; death_anim dwarf_death; attack_sound gnome_hit; defend_sound synth_513; death_sound gnome_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "fai_dwarf_worker_02-spawns"
@@ -639,11 +1016,29 @@ sources = ["c-fai_dwarf_worker_03"]
 status = "settled"
 
 [[facts]]
+id = "fai_dwarf_worker_03-examine"
+section = "identity"
+claim = "Examine text \"A short angry guy.\"."
+sources = ["wiki-dwarf"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "fai_dwarf_worker_03-anims"
 section = "animations"
-claim = "bas bas_2; attack_anim dwarf_attack; defend_anim dwarf_block; death_anim dwarf_death"
+claim = "bas bas_2"
 sources = ["c-fai_dwarf_worker_03"]
 status = "settled"
+
+[[facts]]
+id = "fai_dwarf_worker_03-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim dwarf_attack; defend_anim dwarf_block; death_anim dwarf_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "fai_dwarf_worker_03-spawns"
@@ -655,23 +1050,68 @@ status = "settled"
 [[facts]]
 id = "fai_dwarf_worker_04-identity"
 section = "identity"
-claim = "name 'Dwarf'; ops: 2=Attack; size 1; wander 5; max range 12"
+claim = "name 'Dwarf'; ops: 2=Attack; size 1"
 sources = ["c-fai_dwarf_worker_04"]
 status = "settled"
+
+[[facts]]
+id = "fai_dwarf_worker_04-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 5; max range 12"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "fai_dwarf_worker_04-examine"
+section = "identity"
+claim = "Examine text \"A short angry guy.\"."
+sources = ["wiki-dwarf"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "fai_dwarf_worker_04-combat"
 section = "combat"
-claim = "level 11; hitpoints 160; attack 8; defence 9; strength 6; attackbonus 5; strengthbonus 7; stabdefence 3; slashdefence 4; crushdefence 4; magicdefence 2; rangedefence 3; damagetype ^stab_style"
+claim = "level 11; attackbonus 5; strengthbonus 7; stabdefence 3; slashdefence 4; crushdefence 4; magicdefence 2; rangedefence 3"
 sources = ["c-fai_dwarf_worker_04"]
 status = "settled"
 
 [[facts]]
+id = "fai_dwarf_worker_04-lp"
+section = "combat"
+claim = "Life points: one of 100, 160, 180, 260, 1000 (the wiki page covers several variants)."
+sources = ["wiki-dwarf"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 160"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "fai_dwarf_worker_04-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 8; defence 9; strength 6; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "fai_dwarf_worker_04-anims"
 section = "animations"
-claim = "bas bas_2; attack_anim dwarf_attack; defend_anim dwarf_block; death_anim dwarf_death; attack_sound gnome_hit; defend_sound synth_513; death_sound gnome_death"
+claim = "bas bas_2"
 sources = ["c-fai_dwarf_worker_04"]
 status = "settled"
+
+[[facts]]
+id = "fai_dwarf_worker_04-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim dwarf_attack; defend_anim dwarf_block; death_anim dwarf_death; attack_sound gnome_hit; defend_sound synth_513; death_sound gnome_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "fai_dwarf_worker_04-spawns"
@@ -683,23 +1123,68 @@ status = "settled"
 [[facts]]
 id = "fai_dwarf_worker_05-identity"
 section = "identity"
-claim = "name 'Dwarf'; ops: 2=Attack; size 1; wander 13; max range 15; respawn 100 ticks"
+claim = "name 'Dwarf'; ops: 2=Attack; size 1"
 sources = ["c-fai_dwarf_worker_05"]
 status = "settled"
+
+[[facts]]
+id = "fai_dwarf_worker_05-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 13; max range 15; respawn 100 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "fai_dwarf_worker_05-examine"
+section = "identity"
+claim = "Examine text \"A short angry guy.\"."
+sources = ["wiki-dwarf"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "fai_dwarf_worker_05-combat"
 section = "combat"
-claim = "level 10; hitpoints 160; attack 8; defence 6; strength 8; attackbonus 5; strengthbonus 7; magicdefence 5; damagetype ^stab_style; attackrate 5"
+claim = "level 10; attackbonus 5; strengthbonus 7; magicdefence 5"
 sources = ["c-fai_dwarf_worker_05"]
 status = "settled"
 
 [[facts]]
+id = "fai_dwarf_worker_05-lp"
+section = "combat"
+claim = "Life points: one of 100, 160, 180, 260, 1000 (the wiki page covers several variants)."
+sources = ["wiki-dwarf"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 160"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "fai_dwarf_worker_05-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 8; defence 6; strength 8; damagetype ^stab_style; attackrate 5"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "fai_dwarf_worker_05-anims"
 section = "animations"
-claim = "bas bas_2; attack_anim dwarf_attack; defend_anim dwarf_block; death_anim dwarf_death; attack_sound dwarf_attack; defend_sound dwarf_hit; death_sound dwarf_death"
+claim = "bas bas_2"
 sources = ["c-fai_dwarf_worker_05"]
 status = "settled"
+
+[[facts]]
+id = "fai_dwarf_worker_05-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim dwarf_attack; defend_anim dwarf_block; death_anim dwarf_death; attack_sound dwarf_attack; defend_sound dwarf_hit; death_sound dwarf_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "fai_dwarf_worker_05-spawns"
@@ -716,11 +1201,29 @@ sources = ["c-fai_dwarf_worker_06"]
 status = "settled"
 
 [[facts]]
+id = "fai_dwarf_worker_06-examine"
+section = "identity"
+claim = "Examine text \"A short angry guy.\"."
+sources = ["wiki-dwarf"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "fai_dwarf_worker_06-anims"
 section = "animations"
-claim = "bas bas_2; attack_anim dwarf_attack; defend_anim dwarf_block; death_anim dwarf_death"
+claim = "bas bas_2"
 sources = ["c-fai_dwarf_worker_06"]
 status = "settled"
+
+[[facts]]
+id = "fai_dwarf_worker_06-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim dwarf_attack; defend_anim dwarf_block; death_anim dwarf_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "fai_dwarf_worker_06-spawns"
@@ -732,23 +1235,68 @@ status = "settled"
 [[facts]]
 id = "fai_dwarf_worker_07-identity"
 section = "identity"
-claim = "name 'Dwarf'; ops: 2=Attack; size 1; wander 5; max range 12"
+claim = "name 'Dwarf'; ops: 2=Attack; size 1"
 sources = ["c-fai_dwarf_worker_07"]
 status = "settled"
+
+[[facts]]
+id = "fai_dwarf_worker_07-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 5; max range 12"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "fai_dwarf_worker_07-examine"
+section = "identity"
+claim = "Examine text \"A short angry guy.\"."
+sources = ["wiki-dwarf"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "fai_dwarf_worker_07-combat"
 section = "combat"
-claim = "level 11; hitpoints 160; attack 8; defence 9; strength 6; attackbonus 5; strengthbonus 7; stabdefence 3; slashdefence 4; crushdefence 4; magicdefence 2; rangedefence 3; damagetype ^stab_style"
+claim = "level 11; attackbonus 5; strengthbonus 7; stabdefence 3; slashdefence 4; crushdefence 4; magicdefence 2; rangedefence 3"
 sources = ["c-fai_dwarf_worker_07"]
 status = "settled"
 
 [[facts]]
+id = "fai_dwarf_worker_07-lp"
+section = "combat"
+claim = "Life points: one of 100, 160, 180, 260, 1000 (the wiki page covers several variants)."
+sources = ["wiki-dwarf"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 160"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "fai_dwarf_worker_07-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 8; defence 9; strength 6; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "fai_dwarf_worker_07-anims"
 section = "animations"
-claim = "bas bas_2; attack_anim dwarf_attack; defend_anim dwarf_block; death_anim dwarf_death; attack_sound gnome_hit; defend_sound synth_513; death_sound gnome_death"
+claim = "bas bas_2"
 sources = ["c-fai_dwarf_worker_07"]
 status = "settled"
+
+[[facts]]
+id = "fai_dwarf_worker_07-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim dwarf_attack; defend_anim dwarf_block; death_anim dwarf_death; attack_sound gnome_hit; defend_sound synth_513; death_sound gnome_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "fai_dwarf_worker_07-spawns"
@@ -760,16 +1308,34 @@ status = "settled"
 [[facts]]
 id = "fai_dwarf_worker_08-identity"
 section = "identity"
-claim = "name 'Dwarf'; examine 'A dwarven worker.'; ops: 2=Attack; size 1"
+claim = "name 'Dwarf'; ops: 2=Attack; size 1"
 sources = ["c-fai_dwarf_worker_08"]
 status = "settled"
 
 [[facts]]
+id = "fai_dwarf_worker_08-examine"
+section = "identity"
+claim = "Examine text \"A short angry guy.\"."
+sources = ["wiki-dwarf"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A dwarven worker.\"; the 2011 wiki writes \"A short angry guy.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "fai_dwarf_worker_08-anims"
 section = "animations"
-claim = "bas bas_2; attack_anim dwarf_attack; defend_anim dwarf_block; death_anim dwarf_death"
+claim = "bas bas_2"
 sources = ["c-fai_dwarf_worker_08"]
 status = "settled"
+
+[[facts]]
+id = "fai_dwarf_worker_08-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim dwarf_attack; defend_anim dwarf_block; death_anim dwarf_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "fai_dwarf_worker_08-spawns"
@@ -781,16 +1347,43 @@ status = "settled"
 [[facts]]
 id = "dwarf_3294-identity"
 section = "identity"
-claim = "name 'Dwarf'; examine 'A dwarf who looks after the mining guild.'; ops: 1=Talk-to; size 1; wander 2"
+claim = "name 'Dwarf'; ops: 1=Talk-to; size 1"
 sources = ["c-dwarf_3294"]
 status = "settled"
 
 [[facts]]
+id = "dwarf_3294-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 2"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "dwarf_3294-examine"
+section = "identity"
+claim = "Examine text \"A short angry guy.\"."
+sources = ["wiki-dwarf"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A dwarf who looks after the mining guild.\"; the 2011 wiki writes \"A short angry guy.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "dwarf_3294-anims"
 section = "animations"
-claim = "bas bas_2; death_anim dwarf_death"
+claim = "bas bas_2"
 sources = ["c-dwarf_3294"]
 status = "settled"
+
+[[facts]]
+id = "dwarf_3294-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): death_anim dwarf_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "dwarf_3294-spawns"
@@ -802,16 +1395,43 @@ status = "settled"
 [[facts]]
 id = "dwarf_3295-identity"
 section = "identity"
-claim = "name 'Dwarf'; examine 'He's in charge of the mining guild.'; ops: 1=Talk-to; size 1; wander 2"
+claim = "name 'Dwarf'; ops: 1=Talk-to; size 1"
 sources = ["c-dwarf_3295"]
 status = "settled"
 
 [[facts]]
+id = "dwarf_3295-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 2"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "dwarf_3295-examine"
+section = "identity"
+claim = "Examine text \"A short angry guy.\"."
+sources = ["wiki-dwarf"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"He's in charge of the mining guild.\"; the 2011 wiki writes \"A short angry guy.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "dwarf_3295-anims"
 section = "animations"
-claim = "bas bas_2; death_anim dwarf_death"
+claim = "bas bas_2"
 sources = ["c-dwarf_3295"]
 status = "settled"
+
+[[facts]]
+id = "dwarf_3295-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): death_anim dwarf_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "dwarf_3295-spawns"
@@ -828,6 +1448,15 @@ sources = ["c-dttd_delivery_dwarf_there"]
 status = "settled"
 
 [[facts]]
+id = "dttd_delivery_dwarf_there-examine"
+section = "identity"
+claim = "Examine text \"A short angry guy.\"."
+sources = ["wiki-dwarf"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "dttd_delivery_dwarf_there-spawns"
 section = "spawns"
 claim = "no spawn of dttd_delivery_dwarf_there in maps/n*.jm2 (placed by script or not at all)"
@@ -837,16 +1466,43 @@ status = "settled"
 [[facts]]
 id = "slice_dwarf1-identity"
 section = "identity"
-claim = "name 'Dwarf'; examine 'A dwarf from Keldagrim.'; ops: 1=Talk-to; size 1; wander 2"
+claim = "name 'Dwarf'; ops: 1=Talk-to; size 1"
 sources = ["c-slice_dwarf1"]
 status = "settled"
 
 [[facts]]
+id = "slice_dwarf1-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 2"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "slice_dwarf1-examine"
+section = "identity"
+claim = "Examine text \"A short angry guy.\"."
+sources = ["wiki-dwarf"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A dwarf from Keldagrim.\"; the 2011 wiki writes \"A short angry guy.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "slice_dwarf1-anims"
 section = "animations"
-claim = "bas bas_2; death_anim dwarf_death"
+claim = "bas bas_2"
 sources = ["c-slice_dwarf1"]
 status = "settled"
+
+[[facts]]
+id = "slice_dwarf1-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): death_anim dwarf_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "slice_dwarf1-spawns"
@@ -858,16 +1514,43 @@ status = "settled"
 [[facts]]
 id = "slice_dwarf2-identity"
 section = "identity"
-claim = "name 'Dwarf'; examine 'A dwarf from Keldagrim.'; ops: 1=Talk-to; size 1; wander 2"
+claim = "name 'Dwarf'; ops: 1=Talk-to; size 1"
 sources = ["c-slice_dwarf2"]
 status = "settled"
 
 [[facts]]
+id = "slice_dwarf2-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 2"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "slice_dwarf2-examine"
+section = "identity"
+claim = "Examine text \"A short angry guy.\"."
+sources = ["wiki-dwarf"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A dwarf from Keldagrim.\"; the 2011 wiki writes \"A short angry guy.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "slice_dwarf2-anims"
 section = "animations"
-claim = "bas bas_2; death_anim dwarf_death"
+claim = "bas bas_2"
 sources = ["c-slice_dwarf2"]
 status = "settled"
+
+[[facts]]
+id = "slice_dwarf2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): death_anim dwarf_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "slice_dwarf2-spawns"
@@ -879,16 +1562,43 @@ status = "settled"
 [[facts]]
 id = "slice_dwarf3-identity"
 section = "identity"
-claim = "name 'Dwarf'; examine 'A dwarf from Keldagrim.'; ops: 1=Talk-to; size 1; wander 2"
+claim = "name 'Dwarf'; ops: 1=Talk-to; size 1"
 sources = ["c-slice_dwarf3"]
 status = "settled"
 
 [[facts]]
+id = "slice_dwarf3-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 2"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "slice_dwarf3-examine"
+section = "identity"
+claim = "Examine text \"A short angry guy.\"."
+sources = ["wiki-dwarf"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A dwarf from Keldagrim.\"; the 2011 wiki writes \"A short angry guy.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "slice_dwarf3-anims"
 section = "animations"
-claim = "bas bas_2; death_anim dwarf_death"
+claim = "bas bas_2"
 sources = ["c-slice_dwarf3"]
 status = "settled"
+
+[[facts]]
+id = "slice_dwarf3-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): death_anim dwarf_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "slice_dwarf3-spawns"
@@ -900,16 +1610,43 @@ status = "settled"
 [[facts]]
 id = "slice_dwarf4-identity"
 section = "identity"
-claim = "name 'Dwarf'; examine 'A dwarf from Keldagrim.'; ops: 1=Talk-to; size 1; wander 2"
+claim = "name 'Dwarf'; ops: 1=Talk-to; size 1"
 sources = ["c-slice_dwarf4"]
 status = "settled"
 
 [[facts]]
+id = "slice_dwarf4-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 2"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "slice_dwarf4-examine"
+section = "identity"
+claim = "Examine text \"A short angry guy.\"."
+sources = ["wiki-dwarf"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A dwarf from Keldagrim.\"; the 2011 wiki writes \"A short angry guy.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "slice_dwarf4-anims"
 section = "animations"
-claim = "bas bas_2; death_anim dwarf_death"
+claim = "bas bas_2"
 sources = ["c-slice_dwarf4"]
 status = "settled"
+
+[[facts]]
+id = "slice_dwarf4-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): death_anim dwarf_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "slice_dwarf4-spawns"
@@ -921,16 +1658,43 @@ status = "settled"
 [[facts]]
 id = "slice_dwarf5-identity"
 section = "identity"
-claim = "name 'Dwarf'; examine 'A dwarf from Keldagrim.'; ops: 1=Talk-to; size 1; wander 2"
+claim = "name 'Dwarf'; ops: 1=Talk-to; size 1"
 sources = ["c-slice_dwarf5"]
 status = "settled"
 
 [[facts]]
+id = "slice_dwarf5-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 2"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "slice_dwarf5-examine"
+section = "identity"
+claim = "Examine text \"A short angry guy.\"."
+sources = ["wiki-dwarf"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A dwarf from Keldagrim.\"; the 2011 wiki writes \"A short angry guy.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "slice_dwarf5-anims"
 section = "animations"
-claim = "bas bas_2; death_anim dwarf_death"
+claim = "bas bas_2"
 sources = ["c-slice_dwarf5"]
 status = "settled"
+
+[[facts]]
+id = "slice_dwarf5-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): death_anim dwarf_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "slice_dwarf5-spawns"
@@ -942,16 +1706,43 @@ status = "settled"
 [[facts]]
 id = "slice_dwarf6-identity"
 section = "identity"
-claim = "name 'Dwarf'; examine 'A dwarf from Keldagrim.'; ops: 1=Talk-to; size 1; wander 2"
+claim = "name 'Dwarf'; ops: 1=Talk-to; size 1"
 sources = ["c-slice_dwarf6"]
 status = "settled"
 
 [[facts]]
+id = "slice_dwarf6-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 2"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "slice_dwarf6-examine"
+section = "identity"
+claim = "Examine text \"A short angry guy.\"."
+sources = ["wiki-dwarf"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A dwarf from Keldagrim.\"; the 2011 wiki writes \"A short angry guy.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "slice_dwarf6-anims"
 section = "animations"
-claim = "bas bas_2; death_anim dwarf_death"
+claim = "bas bas_2"
 sources = ["c-slice_dwarf6"]
 status = "settled"
+
+[[facts]]
+id = "slice_dwarf6-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): death_anim dwarf_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "slice_dwarf6-spawns"
@@ -968,6 +1759,15 @@ sources = ["c-dwarf_6655"]
 status = "settled"
 
 [[facts]]
+id = "dwarf_6655-examine"
+section = "identity"
+claim = "Examine text \"A short angry guy.\"."
+sources = ["wiki-dwarf"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "dwarf_6655-spawns"
 section = "spawns"
 claim = "no spawn of dwarf_6655 in maps/n*.jm2 (placed by script or not at all)"
@@ -980,6 +1780,15 @@ section = "identity"
 claim = "name 'Dwarf'; ops: 1=Talk-to; size 1"
 sources = ["c-dwarf_6656"]
 status = "settled"
+
+[[facts]]
+id = "dwarf_6656-examine"
+section = "identity"
+claim = "Examine text \"A short angry guy.\"."
+sources = ["wiki-dwarf"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "dwarf_6656-spawns"

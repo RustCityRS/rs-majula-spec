@@ -151,7 +151,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Otherworldly being after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -168,16 +168,52 @@ gapkind = "wiki drop item missing from our table"
 [[facts]]
 id = "otherworldly_being-identity"
 section = "identity"
-claim = "name 'Otherworldly being'; examine 'Is he invisible or just a set of floating clothing?'; ops: 2=Attack; size 1; wander 3; max range 5; respawn 40 ticks"
+claim = "name 'Otherworldly being'; ops: 2=Attack; size 1"
 sources = ["c-otherworldly_being"]
 status = "settled"
 
 [[facts]]
+id = "otherworldly_being-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 3; max range 5; respawn 40 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "otherworldly_being-examine"
+section = "identity"
+claim = "Examine text \"Looks pretty otherworldly to me!\"."
+sources = ["wiki-otherworldly-being"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"Is he invisible or just a set of floating clothing?\"; the 2011 wiki writes \"Looks pretty otherworldly to me!\". The 2011 wiki writes \"Looks pretty otherworldly to me!(previously \"Is he invisible or just a set of floating clothing?\")\"; the bracketed end is the wiki's own annotation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "otherworldly_being-combat"
 section = "combat"
-claim = "level 64; hitpoints 660; attack 56; defence 46; strength 56; stabdefence 15; slashdefence 10; crushdefence 20; magicdefence -5; rangedefence 15; damagetype ^crush_style"
+claim = "level 64; stabdefence 15; slashdefence 10; crushdefence 20; magicdefence -5; rangedefence 15"
 sources = ["c-otherworldly_being"]
 status = "settled"
+
+[[facts]]
+id = "otherworldly_being-lp"
+section = "combat"
+claim = "Life points 660."
+sources = ["wiki-otherworldly-being"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 660"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "otherworldly_being-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 56; defence 46; strength 56; damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "otherworldly_being-void"
@@ -190,9 +226,18 @@ needs = "a May 2011 source; Void is 634"
 [[facts]]
 id = "otherworldly_being-anims"
 section = "animations"
-claim = "bas bas_1833; attack_anim otherworldly_being_attack; defend_anim otherworldly_being_defend; death_anim otherworldly_being_death; attack_sound otherworld_attack; defend_sound screech2; death_sound otherworld_death"
+claim = "bas bas_1833"
 sources = ["c-otherworldly_being"]
 status = "settled"
+
+[[facts]]
+id = "otherworldly_being-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim otherworldly_being_attack; defend_anim otherworldly_being_defend; death_anim otherworldly_being_death; attack_sound otherworld_attack; defend_sound screech2; death_sound otherworld_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "otherworldly_being-spawns"

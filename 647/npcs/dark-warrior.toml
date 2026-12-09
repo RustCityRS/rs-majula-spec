@@ -151,7 +151,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Dark warrior after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -168,16 +168,51 @@ gapkind = "wiki drop item missing from our table"
 [[facts]]
 id = "dark_warrior-identity"
 section = "identity"
-claim = "name 'Dark warrior'; examine 'A warrior touched by chaos.'; ops: 2=Attack; size 1; respawn 100 ticks; huntmode cowardly; huntrange 1"
+claim = "name 'Dark warrior'; ops: 2=Attack; size 1"
 sources = ["c-dark_warrior"]
 status = "settled"
 
 [[facts]]
+id = "dark_warrior-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): respawn 100 ticks; huntmode cowardly; huntrange 1"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "dark_warrior-examine"
+section = "identity"
+claim = "Examine text \"A warrior touched by chaos.\"."
+sources = ["wiki-dark-warrior"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "dark_warrior-combat"
 section = "combat"
-claim = "level 8; hitpoints 170; attack 5; defence 5; strength 5; attackbonus 20; strengthbonus 16; stabdefence 96; slashdefence 79; crushdefence 59; damagetype ^slash_style"
+claim = "level 8; attackbonus 20; strengthbonus 16; stabdefence 96; slashdefence 79; crushdefence 59"
 sources = ["c-dark_warrior"]
 status = "settled"
+
+[[facts]]
+id = "dark_warrior-lp"
+section = "combat"
+claim = "Life points 170."
+sources = ["wiki-dark-warrior"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 170"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "dark_warrior-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 5; defence 5; strength 5; damagetype ^slash_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "dark_warrior-void"
@@ -190,9 +225,18 @@ needs = "a May 2011 source; Void is 634"
 [[facts]]
 id = "dark_warrior-anims"
 section = "animations"
-claim = "bas bas_4; attack_anim human_sword_slash; defend_anim human_sword_def; attack_sound hacksword_slash; defend_sound steel"
+claim = "bas bas_4"
 sources = ["c-dark_warrior"]
 status = "settled"
+
+[[facts]]
+id = "dark_warrior-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_sword_slash; defend_anim human_sword_def; attack_sound hacksword_slash; defend_sound steel"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "dark_warrior-spawns"

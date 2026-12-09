@@ -460,6 +460,19 @@ class Group:
         return n
 
 
+EX_NEED = "a second 2011 source (dated recording or Knowledge Base)"
+WIKI_SLOT = {"weapon": "righthand", "2h": "righthand", "shield": "lefthand", "head": "hat", "body": "torso", "legs": "legs",
+             "hands": "hands", "feet": "feet", "cape": "back", "neck": "front", "ammo": "quiver", "ring": "ring"}
+
+
+def kg_of(v):
+    """647 weight (e.g. 450g, 2kg, 1lb, 10oz) in kg."""
+    m = re.fullmatch(r"(\d+(?:\.\d+)?)(g|kg|lb|oz)", (v or "").strip())
+    if not m:
+        return None
+    return float(m.group(1)) * {"g": 0.001, "kg": 1.0, "lb": 0.45359237, "oz": 0.028349523}[m.group(2)]
+
+
 def alt_conflict(w, eid, section, claim, a1, s1, a2, s2, **kw):
     return w.fact(eid, section, claim, [], "conflict",
                   alternatives=[{"claim": a1, "sources": s1}, {"claim": a2, "sources": s2}], **kw)
@@ -489,10 +502,9 @@ def do_item(w, key, b, grp):
             winfo = t
     # ---- identity
     bits = [f'name "{name}"']
-    if b.get("desc"):
-        bits.append(f'examine "{b.get("desc")}"')
     bits.append("members" if members else "free-to-play")
-    for k in ("cost", "weight", "stackable", "tradeable", "stockmarket", "quest", "category", "team"):
+    # desc, weight, tradeable and category are 647 server config (speclib.SERVER_ONLY), not 2011 cache: see below
+    for k in ("cost", "stackable", "stockmarket", "quest", "team"):
         if b.get(k):
             bits.append(f"{k} {b.get(k)}")
     w.fact(f"{key}-id", "identity", "; ".join(bits) + ".", [c], "settled", ref=f"obj:{key}")
@@ -506,21 +518,64 @@ def do_item(w, key, b, grp):
                              "Members item (cache members=yes)." if members else "Free-to-play (cache has no members=yes).", [c],
                              "Members item." if wm == "yes" else "Free-to-play item.", [wk],
                              needs="a second dated source")
-        ex = g.strip_wiki(winfo.get("examine", ""))
-        if ex and b.get("desc"):
-            if ex.strip() == b.get("desc").strip():
-                w.fact(f"{key}-examine", "identity", f'Examine text "{b.get("desc")}".', [c, wk], "settled")
-            elif norm(ex) == norm(b.get("desc")):  # same words, the wiki's case or punctuation differs
-                # say exactly how they differ: the checker reads "same words" literally, and the wiki
-                # often splits a word the cache joins ("catspeak" / "cat speak", "timepiece" / "time piece")
-                wsplit = re.findall(r"[a-z0-9]+", ex.lower()) != re.findall(r"[a-z0-9]+", b.get("desc").lower())
+    # ---- server-config facts: the 2011 wiki is the source; 647's own value is only compared against it
+    desc = (b.get("desc") or "").strip()
+    # the infobox value may be a bullet list of variants: use the one matching our desc, or the only one
+    wexs = [x for x in (g.strip_wiki(s).strip() for s in re.split(r"(?:^|\n)\s*\*", re.sub(
+        r"<!--.*?-->", "", winfo.get("examine", "") or "", flags=re.S))) if x] if wk else []
+    wex, wraw_ex, how_ex, wvs = speclib.wiki_examine(wexs, desc)
+    wexs = [r for r, _ in wvs]
+    # keep the fact ids the spec already uses: "-examine" where the wiki had an examine and 647 a desc
+    # (the examine interaction is then "-examine-2"), "-examine-text" otherwise
+    exid = f"{key}-examine" if desc and wk and g.strip_wiki(winfo.get("examine", "")) else f"{key}-examine-text"
+    if wex:
+        note = None
+        if desc and wex != desc:
+            if how_ex == "case":  # same words, the wiki's case or punctuation differs
+                # say exactly how they differ: the wiki often splits a word 647 joins ("catspeak" / "cat speak")
+                wsplit = re.findall(r"[a-z0-9]+", wex.lower()) != re.findall(r"[a-z0-9]+", desc.lower())
                 how = ("the same letters, but the wiki splits or joins some words and its case or punctuation differs"
                        if wsplit else "the same words with different case or punctuation")
-                w.fact(f"{key}-examine", "identity", f'Examine text "{b.get("desc")}" (cache desc); the 2011 wiki writes '
-                       f'"{ex}", {how}.', [c, wk], "settled")
+                note = f'647 server desc (not a 2011 source) is "{desc}": {how}.'
             else:
-                alt_conflict(w, f"{key}-examine", "identity", "Examine text.", f'"{b.get("desc")}" (cache desc)', [c],
-                             f'"{ex}"', [wk], needs="a dated recording of the examine text")
+                note = f'IMPL BUG: 647 server desc is "{desc}"; the 2011 wiki writes "{wex}".'
+        elif not desc:
+            note = "647 server config has no desc for this item."
+        if wraw_ex != wex:
+            note = ((note + " ") if note else "") + f'The 2011 wiki writes "{wraw_ex}"; the bracketed end is the wiki\'s own annotation.'
+        w.fact(exid, "identity", f'Examine text "{wex}".', [wk], "single", note=note, needs=EX_NEED)
+    elif desc:
+        more = (f"; the 2011 wiki {page[0]} lists {len(wexs)} examine texts and none is this one: "
+                + " | ".join(f'"{x}"' for x in wexs)) if wexs else ""
+        w.fact(exid, "identity", "Examine text.", [], "unknown",
+               note=f'647 server desc (not a 2011 source): "{desc}"' + more, needs="a 2011 source for the examine text")
+    if b.get("weight"):
+        kg = kg_of(b.get("weight"))
+        wraw = re.sub(r"<!--.*?-->", "", (winfo.get("weight") or "") if wk else "", flags=re.S)
+        wraw = g.strip_wiki(wraw).replace("kg", "").strip()
+        wv = float(wraw) if re.fullmatch(r"\d+(\.\d+)?|\.\d+", wraw) else None
+        cfg = f"{speclib.SERVER_NOTE}: weight {b.get('weight')}"
+        if wraw:
+            # the wiki gives what the game showed: a value of "0" or "1" is only accurate to half a kilo
+            tol = 0.5 * 10 ** -len(wraw.partition(".")[2]) if wv is not None else 0
+            if wv is not None and kg is not None and abs(wv - kg) > max(tol, 0.02 * max(wv, kg)):
+                cfg = f"IMPL BUG: 647 server config weight is {b.get('weight')} ({kg:g} kg); the 2011 wiki gives {wraw} kg."
+            w.fact(f"{key}-weight", "identity", f"Weighs {wraw} kg.", [wk], "single", note=cfg,
+                   needs="a second 2011 source for the weight (dated recording or Knowledge Base)")
+        else:
+            w.fact(f"{key}-weight", "identity", "Weight.", [], "unknown", note=cfg, needs="a 2011 source for the weight")
+    if b.get("tradeable"):
+        traw = g.strip_wiki((winfo.get("tradeable") or "") if wk else "").strip()
+        cfg = f"{speclib.SERVER_NOTE}: tradeable {b.get('tradeable')}"
+        if traw:
+            tv = "yes" if traw.lower().startswith("yes") else "no" if traw.lower().startswith("no") else None
+            if tv and tv != b.get("tradeable"):
+                cfg = f"IMPL BUG: 647 server config tradeable is {b.get('tradeable')}; the 2011 wiki says {traw}."
+            w.fact(f"{key}-tradeable", "identity", f"Tradeable: {traw}.", [wk], "single", note=cfg,
+                   needs="a second 2011 source for tradeability (dated recording or Knowledge Base)")
+        else:
+            w.fact(f"{key}-tradeable", "identity", "Tradeable or not.", [], "unknown", note=cfg,
+                   needs="a 2011 source for whether the item is tradeable")
     if grp.gid == "dummy":
         return
     # ---- ops
@@ -540,7 +595,21 @@ def do_item(w, key, b, grp):
     # ---- equipment
     if eq:
         w2 = [f"wearpos {wp}"] + [f"{k} {b.get(k)}" for k in ("wearpos2", "wearpos3") if b.get(k)]
-        w.fact(f"{key}-wear", "items", "Worn in " + ", ".join(w2) + ".", [c], "settled")
+        wb0 = g.template(page[3], "Infobox Bonuses") if wk else None
+        slot = g.strip_wiki((wb0 or {}).get("slot") or "").strip().lower()
+        cfg = f"{speclib.SERVER_NOTE}: " + ", ".join(w2)
+        if slot in WIKI_SLOT:
+            want = WIKI_SLOT[slot]
+            two = b.get("wearpos2") == "lefthand"
+            if wp != want or (slot in ("2h", "weapon") and two != (slot == "2h")):
+                cfg = f"IMPL BUG: 647 server config has {', '.join(w2)}; the 2011 wiki slot is {slot}."
+            ws0 = w.source(f"wb.{key}", "wiki", ref=f"{page[0]}, revid {page[1]}, Infobox Bonuses", date=page[2],
+                           url=f"{g.WIKI_URL}{page[1]}")
+            w.fact(f"{key}-wear", "items", f"Equipment slot: {slot}.", [ws0], "single", note=cfg,
+                   needs="a second 2011 source for the equipment slot (dated recording)")
+        else:
+            w.fact(f"{key}-wear", "items", "Equipment slot.", [], "unknown", note=cfg,
+                   needs="a 2011 source for the equipment slot")
         reqs = []
         for a, bb in REQ_PAIRS:
             s, lv = p.get(f"param_{a}"), p.get(f"param_{bb}")
@@ -608,21 +677,30 @@ def do_item(w, key, b, grp):
                 bits.append("styles " + "; ".join(f"{n} ({d})" for n, d in sty))
             elif "param_686" not in p:
                 bits.append("no style set (param_686): the client shows Punch/Kick/Block")
-            if p.get("attackrate"):
-                bits.append(f"attack rate {p['attackrate']} ticks")
             else:
-                bits.append("attack rate: param default (4 ticks)")
-            if p.get("attackrange"):
-                bits.append(f"attack range {p['attackrange']}")
-            if p.get("specwep"):
-                bits.append(f"special attack {p['specwep']}")
+                bits.append(f"style set param_686={p['param_686']}")
             w.fact(f"{key}-weapon", "combat", "Weapon: " + "; ".join(bits) + ".", [c], "settled")
+            # attackrate, attackrange and specwep are named 647 server params, not 2011 cache params
+            cfg = [f"attack rate {p['attackrate']} ticks" if p.get("attackrate") else "attack rate: param default (4 ticks)"]
+            if p.get("attackrange"):
+                cfg.append(f"attack range {p['attackrange']}")
+            if p.get("specwep"):
+                cfg.append(f"special attack {p['specwep']}")
+            w.fact(f"{key}-weapon-config", "combat", "Attack rate, attack range and special attack.", [], "unknown",
+                   note=f"{speclib.SERVER_NOTE}: " + "; ".join(cfg),
+                   needs="a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)")
         anims = {k: p[k] for k in ("stabattack_anim", "slashattack_anim", "crushattack_anim", "rangeattack_anim",
                                    "magicattack_anim", "defend_anim", "render_emote", "stab_sound", "slash_sound",
                                    "crush_sound", "rangeattack_sound", "param_0") if p.get(k)}
         why = spec_rules.weapon_without_attack_anim(b)
-        if anims:
-            w.fact(f"{key}-anim", "animations", "; ".join(f"{k} {v}" for k, v in anims.items()) + ".", [c], "settled")
+        canim = {k: v for k, v in anims.items() if speclib.is_cache_param(k)}
+        sanim = {k: v for k, v in anims.items() if not speclib.is_cache_param(k)}
+        if canim:
+            w.fact(f"{key}-anim", "animations", "; ".join(f"{k} {v}" for k, v in canim.items()) + ".", [c], "settled")
+        if sanim:  # named anim/sound params and param_0 are 647 server params, not 2011 cache params
+            w.fact(f"{key}-anim-config", "animations", "Attack, block and sound animations.", [], "unknown",
+                   note=f"{speclib.SERVER_NOTE}: " + "; ".join(f"{k} {v}" for k, v in sanim.items()),
+                   needs="a 2011 source (dated recording) for the attack and block animations and sounds")
         if why:
             ev = EVID.get(key)
             lead = ""
@@ -652,8 +730,8 @@ def do_item(w, key, b, grp):
                                 url="http://138.197.104.72:8090/index.php?oldid=538431&action=raw"))
         return out, "settled" if len(ids) > 1 else "single", ids
 
-    def inter(suffix, action, outcome, status, impl=None, gap=None, srcs=None, note=None):
-        kw = dict(note=note)
+    def inter(suffix, action, outcome, status, impl=None, gap=None, srcs=None, note=None, needs=None):
+        kw = dict(note=note, needs=needs)
         if impl:
             kw["impl"] = impl
         else:
@@ -711,8 +789,8 @@ def do_item(w, key, b, grp):
                   gap=f"no [{trig},{key}] or [{trig},_{cat or 'category'}] handler; the client shows '{label}' and the engine does nothing"
                       f" ({ENGINE['opheld_none']})")
     # examine
-    inter("examine", "Examine (held, option 10)", f'Shows the examine text "{b.get("desc")}".' if b.get("desc") else "unknown",
-          "settled" if b.get("desc") else "unknown", impl=ENGINE["held_examine"])
+    exo = (f'Shows the examine text "{wex}".', "single", [wk], EX_NEED) if wex else ("unknown", "unknown", None, None)
+    inter("examine", "Examine (held, option 10)", exo[0], exo[1], srcs=exo[2], needs=exo[3], impl=ENGINE["held_examine"])
     # ground
     for n, label in gops.items():
         trig = f"opobj{n}"
@@ -732,8 +810,7 @@ def do_item(w, key, b, grp):
         out, st, ss = gen("take") if impl == h.exact("opobj3", "_") else ("unknown", "unknown", None)
         inter("take", "opobj3 Take (ground, implicit)", out, st, srcs=ss, impl=impl)
         branch_entries("take", branches("opobj3", key if h.exact("opobj3", key) else "_"), "Take")
-    inter("gexamine", "Examine (ground)", f'Shows the examine text "{b.get("desc")}".' if b.get("desc") else "unknown",
-          "settled" if b.get("desc") else "unknown", impl=ENGINE["ground_examine"])
+    inter("gexamine", "Examine (ground)", exo[0], exo[1], srcs=exo[2], needs=exo[3], impl=ENGINE["ground_examine"])
     # worn
     if eq:
         comp = WEARPOS.get(wp, wp)
@@ -745,8 +822,7 @@ def do_item(w, key, b, grp):
                     out, st, ss = gen("remove")
                     inter(f"worn-{opn}", action, out, st, srcs=ss, impl=impl)
                     continue
-                inter(f"worn-{opn}", action, f'Shows the examine text "{b.get("desc")}".' if opn == 10 and b.get("desc") else "unknown",
-                      "settled" if opn == 10 and b.get("desc") else "unknown", impl=impl)
+                inter(f"worn-{opn}", action, exo[0], exo[1], srcs=exo[2], needs=exo[3], impl=impl)
             else:
                 inter(f"worn-{opn}", action, "unknown", "unknown", gap=f"no wornitems:{comp} button handler for {lab}")
     # use-on

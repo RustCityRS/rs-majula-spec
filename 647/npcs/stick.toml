@@ -154,7 +154,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Stick after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -171,45 +171,67 @@ gapkind = "wiki drop item missing from our table"
 [[facts]]
 id = "death_troll_leuitanant-identity"
 section = "identity"
-claim = "name 'Stick'; examine 'A big, bad troll.'; ops: 2=Attack; size 2; category troll_general; wander 3; max range 5; respawn 100 ticks; huntmode cowardly; huntrange 1"
+claim = "name 'Stick'; ops: 2=Attack; size 2"
 sources = ["c-death_troll_leuitanant"]
 status = "settled"
+
+[[facts]]
+id = "death_troll_leuitanant-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category troll_general; wander 3; max range 5; respawn 100 ticks; huntmode cowardly; huntrange 1"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "death_troll_leuitanant-examine"
+section = "identity"
+claim = "Examine text \"A big, bad troll.\"."
+sources = ["wiki-stick"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "death_troll_leuitanant-combat"
 section = "combat"
-claim = "level 104; hitpoints 1350; attack 60; defence 60; strength 110; magic 0; ranged 0; attackbonus 50; strengthbonus 80; stabdefence 30; slashdefence 30; crushdefence 50; magicdefence 200; rangedefence 200; damagetype ^crush_style; attackrate 6"
+claim = "level 104; attackbonus 50; strengthbonus 80; stabdefence 30; slashdefence 30; crushdefence 50; magicdefence 200; rangedefence 200"
 sources = ["c-death_troll_leuitanant"]
 status = "settled"
 
 [[facts]]
-id = "death_troll_leuitanant-lp-conflict"
+id = "death_troll_leuitanant-lp"
 section = "combat"
-claim = "life points of death_troll_leuitanant"
-status = "conflict"
+claim = "Life points 1400."
+sources = ["wiki-stick"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 1350; the 2011 wiki Stick lists LP 1400."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "death_troll_leuitanant-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 60; defence 60; strength 110; magic 0; ranged 0; damagetype ^crush_style; attackrate 6"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 1350"
-sources = ["c-death_troll_leuitanant"]
-[[facts.alternatives]]
-claim = "2011 wiki Stick lists LP 1400"
-sources = ["wiki-stick"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 1350"
-sources = ["c-death_troll_leuitanant"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Stick lists LP 1400"
-sources = ["wiki-stick"]
 
 [[facts]]
 id = "death_troll_leuitanant-anims"
 section = "animations"
-claim = "bas bas_1786; attack_anim seq_13790; defend_anim seq_13787; death_anim seq_13785; attack_sound troll_champion_attack; defend_sound troll_death"
+claim = "bas bas_1786"
 sources = ["c-death_troll_leuitanant"]
 status = "settled"
+
+[[facts]]
+id = "death_troll_leuitanant-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim seq_13790; defend_anim seq_13787; death_anim seq_13785; attack_sound troll_champion_attack; defend_sound troll_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "death_troll_leuitanant-spawns"

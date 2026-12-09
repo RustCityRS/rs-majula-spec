@@ -258,15 +258,24 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Sigmund after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "chosen_sigmund_in_base-identity"
 section = "identity"
-claim = "name 'Sigmund'; examine 'What is he plotting this time?'; ops: 1=Talk-to; size 1"
+claim = "name 'Sigmund'; ops: 1=Talk-to; size 1"
 sources = ["c-chosen_sigmund_in_base"]
 status = "settled"
+
+[[facts]]
+id = "chosen_sigmund_in_base-examine"
+section = "identity"
+claim = "Examine text \"Former advisor to the duke of Lumbridge.\"."
+sources = ["wiki-sigmund"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"What is he plotting this time?\"; the 2011 wiki writes \"Former advisor to the duke of Lumbridge.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "chosen_sigmund_in_base-spawns"
@@ -278,9 +287,18 @@ status = "settled"
 [[facts]]
 id = "chosen_sigmund_noprayer-identity"
 section = "identity"
-claim = "name 'Sigmund'; examine 'Former advisor to the Duke of Lumbridge.'; ops: 2=Attack; size 1"
+claim = "name 'Sigmund'; ops: 2=Attack; size 1"
 sources = ["c-chosen_sigmund_noprayer"]
 status = "settled"
+
+[[facts]]
+id = "chosen_sigmund_noprayer-examine"
+section = "identity"
+claim = "Examine text \"Former advisor to the duke of Lumbridge.\"."
+sources = ["wiki-sigmund"]
+status = "single"
+note = "647 server desc (not a 2011 source) is \"Former advisor to the Duke of Lumbridge.\": the same words with different case or punctuation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "chosen_sigmund_noprayer-spawns"
@@ -297,6 +315,15 @@ sources = ["c-chosen_sigmund_melee"]
 status = "settled"
 
 [[facts]]
+id = "chosen_sigmund_melee-examine"
+section = "identity"
+claim = "Examine text \"Former advisor to the duke of Lumbridge.\"."
+sources = ["wiki-sigmund"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "chosen_sigmund_melee-spawns"
 section = "spawns"
 claim = "no spawn of chosen_sigmund_melee in maps/n*.jm2 (placed by script or not at all)"
@@ -309,6 +336,15 @@ section = "identity"
 claim = "name 'Sigmund'; ops: 2=Attack; size 1"
 sources = ["c-chosen_sigmund_ranged"]
 status = "settled"
+
+[[facts]]
+id = "chosen_sigmund_ranged-examine"
+section = "identity"
+claim = "Examine text \"Former advisor to the duke of Lumbridge.\"."
+sources = ["wiki-sigmund"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "chosen_sigmund_ranged-spawns"
@@ -325,6 +361,15 @@ sources = ["c-chosen_sigmund_magic"]
 status = "settled"
 
 [[facts]]
+id = "chosen_sigmund_magic-examine"
+section = "identity"
+claim = "Examine text \"Former advisor to the duke of Lumbridge.\"."
+sources = ["wiki-sigmund"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "chosen_sigmund_magic-spawns"
 section = "spawns"
 claim = "no spawn of chosen_sigmund_magic in maps/n*.jm2 (placed by script or not at all)"
@@ -337,6 +382,15 @@ section = "identity"
 claim = "name 'Sigmund'; ops: 2=Attack; size 1"
 sources = ["c-chosen_sigmund_vs_zanik"]
 status = "settled"
+
+[[facts]]
+id = "chosen_sigmund_vs_zanik-examine"
+section = "identity"
+claim = "Examine text \"Former advisor to the duke of Lumbridge.\"."
+sources = ["wiki-sigmund"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "chosen_sigmund_vs_zanik-spawns"
@@ -353,6 +407,15 @@ sources = ["c-chosen_sigmund_defeated"]
 status = "settled"
 
 [[facts]]
+id = "chosen_sigmund_defeated-examine"
+section = "identity"
+claim = "Examine text \"Former advisor to the duke of Lumbridge.\"."
+sources = ["wiki-sigmund"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "chosen_sigmund_defeated-spawns"
 section = "spawns"
 claim = "no spawn of chosen_sigmund_defeated in maps/n*.jm2 (placed by script or not at all)"
@@ -367,6 +430,15 @@ sources = ["c-chosen_sigmund_defeated_no_hand"]
 status = "settled"
 
 [[facts]]
+id = "chosen_sigmund_defeated_no_hand-examine"
+section = "identity"
+claim = "Examine text \"Former advisor to the duke of Lumbridge.\"."
+sources = ["wiki-sigmund"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "chosen_sigmund_defeated_no_hand-spawns"
 section = "spawns"
 claim = "no spawn of chosen_sigmund_defeated_no_hand in maps/n*.jm2 (placed by script or not at all)"
@@ -376,9 +448,18 @@ status = "settled"
 [[facts]]
 id = "lost_tribe_sigmund_there-identity"
 section = "identity"
-claim = "name 'Sigmund'; examine 'Advisor to the Duke of Lumbridge.'; ops: 1=Talk-to, 3=Pickpocket; size 1"
+claim = "name 'Sigmund'; ops: 1=Talk-to, 3=Pickpocket; size 1"
 sources = ["c-lost_tribe_sigmund_there"]
 status = "settled"
+
+[[facts]]
+id = "lost_tribe_sigmund_there-examine"
+section = "identity"
+claim = "Examine text \"Former advisor to the duke of Lumbridge.\"."
+sources = ["wiki-sigmund"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"Advisor to the Duke of Lumbridge.\"; the 2011 wiki writes \"Former advisor to the duke of Lumbridge.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "lost_tribe_sigmund_there-spawns"
@@ -395,6 +476,15 @@ sources = ["c-lost_tribe_sigmund_ham_there"]
 status = "settled"
 
 [[facts]]
+id = "lost_tribe_sigmund_ham_there-examine"
+section = "identity"
+claim = "Examine text \"Former advisor to the duke of Lumbridge.\"."
+sources = ["wiki-sigmund"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "lost_tribe_sigmund_ham_there-spawns"
 section = "spawns"
 claim = "no spawn of lost_tribe_sigmund_ham_there in maps/n*.jm2 (placed by script or not at all)"
@@ -407,6 +497,15 @@ section = "identity"
 claim = "name 'Sigmund'; ops: 2=Attack; size 1"
 sources = ["c-slice_sigmund_showdown"]
 status = "settled"
+
+[[facts]]
+id = "slice_sigmund_showdown-examine"
+section = "identity"
+claim = "Examine text \"Former advisor to the duke of Lumbridge.\"."
+sources = ["wiki-sigmund"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "slice_sigmund_showdown-spawns"
@@ -423,6 +522,15 @@ sources = ["c-slice_sigmund_melee"]
 status = "settled"
 
 [[facts]]
+id = "slice_sigmund_melee-examine"
+section = "identity"
+claim = "Examine text \"Former advisor to the duke of Lumbridge.\"."
+sources = ["wiki-sigmund"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "slice_sigmund_melee-spawns"
 section = "spawns"
 claim = "no spawn of slice_sigmund_melee in maps/n*.jm2 (placed by script or not at all)"
@@ -435,6 +543,15 @@ section = "identity"
 claim = "name 'Sigmund'; ops: 2=Attack; size 1"
 sources = ["c-slice_sigmund_ranged"]
 status = "settled"
+
+[[facts]]
+id = "slice_sigmund_ranged-examine"
+section = "identity"
+claim = "Examine text \"Former advisor to the duke of Lumbridge.\"."
+sources = ["wiki-sigmund"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "slice_sigmund_ranged-spawns"
@@ -451,6 +568,15 @@ sources = ["c-slice_sigmund_magic"]
 status = "settled"
 
 [[facts]]
+id = "slice_sigmund_magic-examine"
+section = "identity"
+claim = "Examine text \"Former advisor to the duke of Lumbridge.\"."
+sources = ["wiki-sigmund"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "slice_sigmund_magic-spawns"
 section = "spawns"
 claim = "no spawn of slice_sigmund_magic in maps/n*.jm2 (placed by script or not at all)"
@@ -463,6 +589,15 @@ section = "identity"
 claim = "name 'Sigmund'; ops: 2=Attack; size 1"
 sources = ["c-slice_sigmund_noprayer"]
 status = "settled"
+
+[[facts]]
+id = "slice_sigmund_noprayer-examine"
+section = "identity"
+claim = "Examine text \"Former advisor to the duke of Lumbridge.\"."
+sources = ["wiki-sigmund"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "slice_sigmund_noprayer-spawns"
@@ -479,6 +614,15 @@ sources = ["c-dttd_sigmund_mill"]
 status = "settled"
 
 [[facts]]
+id = "dttd_sigmund_mill-examine"
+section = "identity"
+claim = "Examine text \"Former advisor to the duke of Lumbridge.\"."
+sources = ["wiki-sigmund"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "dttd_sigmund_mill-spawns"
 section = "spawns"
 claim = "no spawn of dttd_sigmund_mill in maps/n*.jm2 (placed by script or not at all)"
@@ -491,6 +635,15 @@ section = "identity"
 claim = "name 'Sigmund'; ops: 2=Attack; size 1"
 sources = ["c-dttd_sigmund_melee"]
 status = "settled"
+
+[[facts]]
+id = "dttd_sigmund_melee-examine"
+section = "identity"
+claim = "Examine text \"Former advisor to the duke of Lumbridge.\"."
+sources = ["wiki-sigmund"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "dttd_sigmund_melee-spawns"
@@ -507,6 +660,15 @@ sources = ["c-dttd_sigmund_ranged"]
 status = "settled"
 
 [[facts]]
+id = "dttd_sigmund_ranged-examine"
+section = "identity"
+claim = "Examine text \"Former advisor to the duke of Lumbridge.\"."
+sources = ["wiki-sigmund"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "dttd_sigmund_ranged-spawns"
 section = "spawns"
 claim = "no spawn of dttd_sigmund_ranged in maps/n*.jm2 (placed by script or not at all)"
@@ -519,6 +681,15 @@ section = "identity"
 claim = "name 'Sigmund'; ops: 2=Attack; size 1"
 sources = ["c-dttd_sigmund_magic"]
 status = "settled"
+
+[[facts]]
+id = "dttd_sigmund_magic-examine"
+section = "identity"
+claim = "Examine text \"Former advisor to the duke of Lumbridge.\"."
+sources = ["wiki-sigmund"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "dttd_sigmund_magic-spawns"
@@ -535,6 +706,15 @@ sources = ["c-dttd_sigmund_ranged_vs_zanik"]
 status = "settled"
 
 [[facts]]
+id = "dttd_sigmund_ranged_vs_zanik-examine"
+section = "identity"
+claim = "Examine text \"Former advisor to the duke of Lumbridge.\"."
+sources = ["wiki-sigmund"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "dttd_sigmund_ranged_vs_zanik-spawns"
 section = "spawns"
 claim = "no spawn of dttd_sigmund_ranged_vs_zanik in maps/n*.jm2 (placed by script or not at all)"
@@ -547,6 +727,15 @@ section = "identity"
 claim = "name 'Sigmund'; ops: 1=Talk-to; size 1"
 sources = ["c-tutorial2_sigmund"]
 status = "settled"
+
+[[facts]]
+id = "tutorial2_sigmund-examine"
+section = "identity"
+claim = "Examine text \"Former advisor to the duke of Lumbridge.\"."
+sources = ["wiki-sigmund"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "tutorial2_sigmund-spawns"

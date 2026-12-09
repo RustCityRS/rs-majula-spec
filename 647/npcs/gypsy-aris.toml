@@ -45,15 +45,24 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Gypsy Aris after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "gypsy_aris-identity"
 section = "identity"
-claim = "name 'Gypsy Aris'; examine 'An old gypsy lady.'; ops: 1=Talk-to; size 1"
+claim = "name 'Gypsy Aris'; ops: 1=Talk-to; size 1"
 sources = ["c-gypsy_aris"]
 status = "settled"
+
+[[facts]]
+id = "gypsy_aris-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"An old gypsy lady.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "gypsy_aris-spawns"
@@ -79,9 +88,27 @@ status = "settled"
 [[facts]]
 id = "gypsy_aris_9362-identity"
 section = "identity"
-claim = "name 'Gypsy Aris'; examine 'A fortune-teller.'; ops: 1=Talk-to; size 1; wander 0; moverestrict indoors"
+claim = "name 'Gypsy Aris'; ops: 1=Talk-to; size 1"
 sources = ["c-gypsy_aris_9362"]
 status = "settled"
+
+[[facts]]
+id = "gypsy_aris_9362-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0; moverestrict indoors"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "gypsy_aris_9362-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A fortune-teller.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "gypsy_aris_9362-spawns"

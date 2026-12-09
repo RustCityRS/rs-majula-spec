@@ -194,7 +194,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Cyclops after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -211,24 +211,68 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "cyclops-identity"
 section = "identity"
-claim = "name 'Cyclops'; examine 'A one-eyed man eater.'; ops: 2=Attack; size 2; wander 3; max range 5; respawn 60 ticks; huntmode cowardly; huntrange 2"
+claim = "name 'Cyclops'; ops: 2=Attack; size 2"
 sources = ["c-cyclops"]
 status = "settled"
+
+[[facts]]
+id = "cyclops-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 3; max range 5; respawn 60 ticks; huntmode cowardly; huntrange 2"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "cyclops-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A one-eyed man eater.\"; the 2011 wiki Cyclops lists 1 examine texts and none is this one: \"A one eyed man eater. (56) A one eyed woman eater. (76)\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "cyclops-combat"
 section = "combat"
-claim = "level 56; hitpoints 750; attack 47; defence 46; strength 50; damagetype ^crush_style"
+claim = "level 56"
 sources = ["c-cyclops"]
 status = "settled"
 
 [[facts]]
+id = "cyclops-lp"
+section = "combat"
+claim = "Life points: one of 750, 1000 (the wiki page covers several variants)."
+sources = ["wiki-cyclops"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 750"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "cyclops-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 47; defence 46; strength 50; damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "cyclops-anims"
 section = "animations"
-claim = "bas bas_61; attack_anim giant_attack; defend_anim giant_block; death_anim giant_death; attack_sound giant_attack; defend_sound giant_hit; death_sound giant_death"
+claim = "bas bas_61"
 sources = ["c-cyclops"]
 status = "settled"
-note = "IMPL BUG: attack_anim giant_attack is on skeleton base 302; the npc model is base 1081; defend_anim giant_block is on skeleton base 302; the npc model is base 1081; death_anim giant_death is on skeleton base 302; the npc model is base 1081 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "cyclops-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: attack_anim giant_attack is on skeleton base 302; the npc model is base 1081; defend_anim giant_block is on skeleton base 302; the npc model is base 1081; death_anim giant_death is on skeleton base 302; the npc model is base 1081 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): attack_anim giant_attack; defend_anim giant_block; death_anim giant_death; attack_sound giant_attack; defend_sound giant_hit; death_sound giant_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "cyclops-spawns"
@@ -240,24 +284,59 @@ status = "settled"
 [[facts]]
 id = "cyclops_4291-identity"
 section = "identity"
-claim = "name 'Cyclops'; ops: 2=Attack; size 2; wander 3; max range 5; respawn 60 ticks; huntmode cowardly; huntrange 2"
+claim = "name 'Cyclops'; ops: 2=Attack; size 2"
 sources = ["c-cyclops_4291"]
 status = "settled"
+
+[[facts]]
+id = "cyclops_4291-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 3; max range 5; respawn 60 ticks; huntmode cowardly; huntrange 2"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
 
 [[facts]]
 id = "cyclops_4291-combat"
 section = "combat"
-claim = "level 56; hitpoints 750; attack 47; defence 46; strength 50; damagetype ^crush_style"
+claim = "level 56"
 sources = ["c-cyclops_4291"]
 status = "settled"
 
 [[facts]]
+id = "cyclops_4291-lp"
+section = "combat"
+claim = "Life points: one of 750, 1000 (the wiki page covers several variants)."
+sources = ["wiki-cyclops"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 750"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "cyclops_4291-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 47; defence 46; strength 50; damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "cyclops_4291-anims"
 section = "animations"
-claim = "bas bas_61; attack_anim giant_attack; defend_anim giant_block; death_anim giant_death; attack_sound giant_attack; defend_sound giant_hit; death_sound giant_death"
+claim = "bas bas_61"
 sources = ["c-cyclops_4291"]
 status = "settled"
-note = "IMPL BUG: attack_anim giant_attack is on skeleton base 302; the npc model is base 1081; defend_anim giant_block is on skeleton base 302; the npc model is base 1081; death_anim giant_death is on skeleton base 302; the npc model is base 1081 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "cyclops_4291-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: attack_anim giant_attack is on skeleton base 302; the npc model is base 1081; defend_anim giant_block is on skeleton base 302; the npc model is base 1081; death_anim giant_death is on skeleton base 302; the npc model is base 1081 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): attack_anim giant_attack; defend_anim giant_block; death_anim giant_death; attack_sound giant_attack; defend_sound giant_hit; death_sound giant_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "cyclops_4291-spawns"
@@ -276,9 +355,18 @@ status = "settled"
 [[facts]]
 id = "cyclops_4292-anims"
 section = "animations"
-claim = "bas bas_61; attack_anim giant_update_basic_attack; defend_anim giant_update_basic_defend; death_anim giant_update_basic_death; attack_sound giant_attack; defend_sound giant_hit; death_sound giant_death"
+claim = "bas bas_61"
 sources = ["c-cyclops_4292"]
 status = "settled"
+
+[[facts]]
+id = "cyclops_4292-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim giant_update_basic_attack; defend_anim giant_update_basic_defend; death_anim giant_update_basic_death; attack_sound giant_attack; defend_sound giant_hit; death_sound giant_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "cyclops_4292-spawns"
@@ -290,24 +378,68 @@ status = "settled"
 [[facts]]
 id = "cyclops_6078-identity"
 section = "identity"
-claim = "name 'Cyclops'; examine 'A one-eyed man eater.'; ops: 2=Attack; size 2; wander 3; max range 5; respawn 60 ticks; huntmode cowardly; huntrange 2"
+claim = "name 'Cyclops'; ops: 2=Attack; size 2"
 sources = ["c-cyclops_6078"]
 status = "settled"
+
+[[facts]]
+id = "cyclops_6078-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 3; max range 5; respawn 60 ticks; huntmode cowardly; huntrange 2"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "cyclops_6078-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A one-eyed man eater.\"; the 2011 wiki Cyclops lists 1 examine texts and none is this one: \"A one eyed man eater. (56) A one eyed woman eater. (76)\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "cyclops_6078-combat"
 section = "combat"
-claim = "level 56; hitpoints 750; attack 47; defence 46; strength 50; damagetype ^crush_style"
+claim = "level 56"
 sources = ["c-cyclops_6078"]
 status = "settled"
 
 [[facts]]
+id = "cyclops_6078-lp"
+section = "combat"
+claim = "Life points: one of 750, 1000 (the wiki page covers several variants)."
+sources = ["wiki-cyclops"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 750"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "cyclops_6078-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 47; defence 46; strength 50; damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "cyclops_6078-anims"
 section = "animations"
-claim = "bas bas_61; attack_anim giant_attack; defend_anim giant_block; death_anim giant_death; attack_sound giant_attack; defend_sound giant_hit; death_sound giant_death"
+claim = "bas bas_61"
 sources = ["c-cyclops_6078"]
 status = "settled"
-note = "IMPL BUG: attack_anim giant_attack is on skeleton base 302; the npc model is base 1081; defend_anim giant_block is on skeleton base 302; the npc model is base 1081; death_anim giant_death is on skeleton base 302; the npc model is base 1081 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "cyclops_6078-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: attack_anim giant_attack is on skeleton base 302; the npc model is base 1081; defend_anim giant_block is on skeleton base 302; the npc model is base 1081; death_anim giant_death is on skeleton base 302; the npc model is base 1081 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): attack_anim giant_attack; defend_anim giant_block; death_anim giant_death; attack_sound giant_attack; defend_sound giant_hit; death_sound giant_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "cyclops_6078-spawns"
@@ -326,9 +458,18 @@ status = "settled"
 [[facts]]
 id = "cyclops_6079-anims"
 section = "animations"
-claim = "bas bas_61; attack_anim giant_update_basic_attack; defend_anim giant_update_basic_defend; death_anim giant_update_basic_death; attack_sound giant_attack; defend_sound giant_hit; death_sound giant_death"
+claim = "bas bas_61"
 sources = ["c-cyclops_6079"]
 status = "settled"
+
+[[facts]]
+id = "cyclops_6079-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim giant_update_basic_attack; defend_anim giant_update_basic_defend; death_anim giant_update_basic_death; attack_sound giant_attack; defend_sound giant_hit; death_sound giant_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "cyclops_6079-spawns"
@@ -340,24 +481,59 @@ status = "settled"
 [[facts]]
 id = "cyclops_6080-identity"
 section = "identity"
-claim = "name 'Cyclops'; ops: 2=Attack; size 2; wander 3; max range 5; respawn 60 ticks; huntmode cowardly; huntrange 2"
+claim = "name 'Cyclops'; ops: 2=Attack; size 2"
 sources = ["c-cyclops_6080"]
 status = "settled"
+
+[[facts]]
+id = "cyclops_6080-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 3; max range 5; respawn 60 ticks; huntmode cowardly; huntrange 2"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
 
 [[facts]]
 id = "cyclops_6080-combat"
 section = "combat"
-claim = "level 56; hitpoints 750; attack 47; defence 46; strength 50; damagetype ^crush_style"
+claim = "level 56"
 sources = ["c-cyclops_6080"]
 status = "settled"
 
 [[facts]]
+id = "cyclops_6080-lp"
+section = "combat"
+claim = "Life points: one of 750, 1000 (the wiki page covers several variants)."
+sources = ["wiki-cyclops"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 750"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "cyclops_6080-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 47; defence 46; strength 50; damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "cyclops_6080-anims"
 section = "animations"
-claim = "bas bas_61; attack_anim giant_attack; defend_anim giant_block; death_anim giant_death; attack_sound giant_attack; defend_sound giant_hit; death_sound giant_death"
+claim = "bas bas_61"
 sources = ["c-cyclops_6080"]
 status = "settled"
-note = "IMPL BUG: attack_anim giant_attack is on skeleton base 302; the npc model is base 1081; defend_anim giant_block is on skeleton base 302; the npc model is base 1081; death_anim giant_death is on skeleton base 302; the npc model is base 1081 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "cyclops_6080-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: attack_anim giant_attack is on skeleton base 302; the npc model is base 1081; defend_anim giant_block is on skeleton base 302; the npc model is base 1081; death_anim giant_death is on skeleton base 302; the npc model is base 1081 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): attack_anim giant_attack; defend_anim giant_block; death_anim giant_death; attack_sound giant_attack; defend_sound giant_hit; death_sound giant_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "cyclops_6080-spawns"
@@ -369,16 +545,34 @@ status = "settled"
 [[facts]]
 id = "cyclops_6081-identity"
 section = "identity"
-claim = "name 'Cyclops'; examine 'A one-eyed woman eater.'; ops: 2=Attack; size 2"
+claim = "name 'Cyclops'; ops: 2=Attack; size 2"
 sources = ["c-cyclops_6081"]
 status = "settled"
 
 [[facts]]
+id = "cyclops_6081-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A one-eyed woman eater.\"; the 2011 wiki Cyclops lists 1 examine texts and none is this one: \"A one eyed man eater. (56) A one eyed woman eater. (76)\""
+needs = "a 2011 source for the examine text"
+sources = []
+
+[[facts]]
 id = "cyclops_6081-anims"
 section = "animations"
-claim = "bas bas_61; attack_anim giant_update_basic_attack; defend_anim giant_update_basic_defend; death_anim giant_update_basic_death; attack_sound giant_attack; defend_sound giant_hit; death_sound giant_death"
+claim = "bas bas_61"
 sources = ["c-cyclops_6081"]
 status = "settled"
+
+[[facts]]
+id = "cyclops_6081-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim giant_update_basic_attack; defend_anim giant_update_basic_defend; death_anim giant_update_basic_death; attack_sound giant_attack; defend_sound giant_hit; death_sound giant_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "cyclops_6081-spawns"
@@ -390,16 +584,34 @@ status = "settled"
 [[facts]]
 id = "cyclops_6269-identity"
 section = "identity"
-claim = "name 'Cyclops'; examine 'A one-eyed man-eater.'; ops: 2=Attack; size 2"
+claim = "name 'Cyclops'; ops: 2=Attack; size 2"
 sources = ["c-cyclops_6269"]
 status = "settled"
 
 [[facts]]
+id = "cyclops_6269-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A one-eyed man-eater.\"; the 2011 wiki Cyclops lists 1 examine texts and none is this one: \"A one eyed man eater. (56) A one eyed woman eater. (76)\""
+needs = "a 2011 source for the examine text"
+sources = []
+
+[[facts]]
 id = "cyclops_6269-anims"
 section = "animations"
-claim = "bas bas_61; attack_anim giant_update_basic_attack; defend_anim giant_update_basic_defend; death_anim giant_update_basic_death; attack_sound giant_attack; defend_sound giant_hit; death_sound giant_death"
+claim = "bas bas_61"
 sources = ["c-cyclops_6269"]
 status = "settled"
+
+[[facts]]
+id = "cyclops_6269-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim giant_update_basic_attack; defend_anim giant_update_basic_defend; death_anim giant_update_basic_death; attack_sound giant_attack; defend_sound giant_hit; death_sound giant_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "cyclops_6269-spawns"
@@ -418,9 +630,18 @@ status = "settled"
 [[facts]]
 id = "cyclops_6270-anims"
 section = "animations"
-claim = "bas bas_61; attack_anim giant_update_basic_attack; defend_anim giant_update_basic_defend; death_anim giant_update_basic_death; attack_sound giant_attack; defend_sound giant_hit; death_sound giant_death"
+claim = "bas bas_61"
 sources = ["c-cyclops_6270"]
 status = "settled"
+
+[[facts]]
+id = "cyclops_6270-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim giant_update_basic_attack; defend_anim giant_update_basic_defend; death_anim giant_update_basic_death; attack_sound giant_attack; defend_sound giant_hit; death_sound giant_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "cyclops_6270-spawns"

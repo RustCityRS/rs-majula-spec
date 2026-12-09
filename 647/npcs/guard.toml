@@ -781,7 +781,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Guard after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -809,23 +809,68 @@ gapkind = "wiki drop item missing from our table"
 [[facts]]
 id = "guard1-identity"
 section = "identity"
-claim = "name 'Guard'; examine 'He tries to keep order around here.'; ops: 2=Attack; size 1; category guard; wander 2; max range 7; respawn 100 ticks"
+claim = "name 'Guard'; ops: 2=Attack; size 1"
 sources = ["c-guard1"]
 status = "settled"
+
+[[facts]]
+id = "guard1-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category guard; wander 2; max range 7; respawn 100 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "guard1-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"He tries to keep order around here.\"; the 2011 wiki Guard lists 1 examine texts and none is this one: \"Varies, refer below.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "guard1-combat"
 section = "combat"
-claim = "level 21; hitpoints 220; attack 19; defence 14; strength 18; attackbonus 4; strengthbonus 5; stabdefence 18; slashdefence 25; crushdefence 19; magicdefence -4; rangedefence 20; damagetype ^stab_style"
+claim = "level 21; attackbonus 4; strengthbonus 5; stabdefence 18; slashdefence 25; crushdefence 19; magicdefence -4; rangedefence 20"
 sources = ["c-guard1"]
 status = "settled"
 
 [[facts]]
+id = "guard1-lp"
+section = "combat"
+claim = "Life points 220."
+sources = ["wiki-guard"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 220"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "guard1-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 19; defence 14; strength 18; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "guard1-anims"
 section = "animations"
-claim = "bas bas_4; attack_anim human_sword_stab; defend_anim human_unarmedblock; death_anim human_death; attack_sound farmersfork_stab; defend_sound blade4"
+claim = "bas bas_4"
 sources = ["c-guard1"]
 status = "settled"
+
+[[facts]]
+id = "guard1-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_sword_stab; defend_anim human_unarmedblock; death_anim human_death; attack_sound farmersfork_stab; defend_sound blade4"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "guard1-spawns"
@@ -837,14 +882,32 @@ status = "settled"
 [[facts]]
 id = "ardougne_guard-identity"
 section = "identity"
-claim = "name 'Guard'; examine 'Keeps the peace... kind of.'; ops: 2=Attack; size 1; category guard; respawn 100 ticks; params market_guard=1"
+claim = "name 'Guard'; ops: 2=Attack; size 1"
 sources = ["c-ardougne_guard"]
 status = "settled"
 
 [[facts]]
+id = "ardougne_guard-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category guard; respawn 100 ticks; params market_guard=1"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "ardougne_guard-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"Keeps the peace... kind of.\"; the 2011 wiki Guard lists 1 examine texts and none is this one: \"Varies, refer below.\""
+needs = "a 2011 source for the examine text"
+sources = []
+
+[[facts]]
 id = "ardougne_guard-combat"
 section = "combat"
-claim = "level 20; hitpoints 220; attack 17; defence 13; strength 18; attackbonus 9; strengthbonus 7; stabdefence 24; slashdefence 14; crushdefence 19; magicdefence 4; rangedefence 16; damagetype ^crush_style; attackrate 5"
+claim = "level 20; attackbonus 9; strengthbonus 7; stabdefence 24; slashdefence 14; crushdefence 19; magicdefence 4; rangedefence 16"
 sources = ["c-ardougne_guard"]
 status = "settled"
 
@@ -871,11 +934,38 @@ claim = "2011 wiki Guard lists levels 19, 21, 22"
 sources = ["wiki-guard"]
 
 [[facts]]
+id = "ardougne_guard-lp"
+section = "combat"
+claim = "Life points 220."
+sources = ["wiki-guard"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 220"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "ardougne_guard-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 17; defence 13; strength 18; damagetype ^crush_style; attackrate 5"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "ardougne_guard-anims"
 section = "animations"
-claim = "bas bas_4; attack_anim human_blunt_pound; defend_anim human_blunt_block; attack_sound warhammer_crush; defend_sound blade2_mail"
+claim = "bas bas_4"
 sources = ["c-ardougne_guard"]
 status = "settled"
+
+[[facts]]
+id = "ardougne_guard-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_blunt_pound; defend_anim human_blunt_block; attack_sound warhammer_crush; defend_sound blade2_mail"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "ardougne_guard-spawns"
@@ -887,9 +977,18 @@ status = "settled"
 [[facts]]
 id = "mcannonguard-identity"
 section = "identity"
-claim = "name 'Guard'; examine 'A dwarven guard.'; ops: 1=Talk-to, 2=Attack; size 1"
+claim = "name 'Guard'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-mcannonguard"]
 status = "settled"
+
+[[facts]]
+id = "mcannonguard-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A dwarven guard.\"; the 2011 wiki Guard lists 1 examine texts and none is this one: \"Varies, refer below.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "mcannonguard-anims"
@@ -897,7 +996,15 @@ section = "animations"
 claim = "bas bas_2"
 sources = ["c-mcannonguard"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 297; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 297; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 297 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "mcannonguard-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 297; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 297; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 297 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "mcannonguard-spawns"
@@ -909,23 +1016,68 @@ status = "settled"
 [[facts]]
 id = "edge_guard1-identity"
 section = "identity"
-claim = "name 'Guard'; examine 'He tries to keep order around here.'; ops: 2=Attack; size 1; category guard; wander 2; max range 7; respawn 100 ticks"
+claim = "name 'Guard'; ops: 2=Attack; size 1"
 sources = ["c-edge_guard1"]
 status = "settled"
+
+[[facts]]
+id = "edge_guard1-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category guard; wander 2; max range 7; respawn 100 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "edge_guard1-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"He tries to keep order around here.\"; the 2011 wiki Guard lists 1 examine texts and none is this one: \"Varies, refer below.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "edge_guard1-combat"
 section = "combat"
-claim = "level 21; hitpoints 220; attack 19; defence 14; strength 18; attackbonus 4; strengthbonus 5; stabdefence 18; slashdefence 25; crushdefence 19; magicdefence -4; rangedefence 20; damagetype ^stab_style"
+claim = "level 21; attackbonus 4; strengthbonus 5; stabdefence 18; slashdefence 25; crushdefence 19; magicdefence -4; rangedefence 20"
 sources = ["c-edge_guard1"]
 status = "settled"
 
 [[facts]]
+id = "edge_guard1-lp"
+section = "combat"
+claim = "Life points 220."
+sources = ["wiki-guard"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 220"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "edge_guard1-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 19; defence 14; strength 18; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "edge_guard1-anims"
 section = "animations"
-claim = "bas bas_105; attack_anim seq_7218; defend_anim seq_7214; death_anim seq_7213; attack_sound farmersfork_stab; defend_sound synth_513; death_sound black_knight_death"
+claim = "bas bas_105"
 sources = ["c-edge_guard1"]
 status = "settled"
+
+[[facts]]
+id = "edge_guard1-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim seq_7218; defend_anim seq_7214; death_anim seq_7213; attack_sound farmersfork_stab; defend_sound synth_513; death_sound black_knight_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "edge_guard1-spawns"
@@ -937,23 +1089,68 @@ status = "settled"
 [[facts]]
 id = "edge_guard2-identity"
 section = "identity"
-claim = "name 'Guard'; examine 'An ugly green creature.'; ops: 2=Attack; size 1; category guard; wander 2; max range 7; respawn 100 ticks"
+claim = "name 'Guard'; ops: 2=Attack; size 1"
 sources = ["c-edge_guard2"]
 status = "settled"
+
+[[facts]]
+id = "edge_guard2-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category guard; wander 2; max range 7; respawn 100 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "edge_guard2-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"An ugly green creature.\"; the 2011 wiki Guard lists 1 examine texts and none is this one: \"Varies, refer below.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "edge_guard2-combat"
 section = "combat"
-claim = "level 21; hitpoints 220; attack 19; defence 14; strength 18; attackbonus 4; strengthbonus 5; stabdefence 18; slashdefence 25; crushdefence 19; magicdefence -4; rangedefence 20; damagetype ^stab_style"
+claim = "level 21; attackbonus 4; strengthbonus 5; stabdefence 18; slashdefence 25; crushdefence 19; magicdefence -4; rangedefence 20"
 sources = ["c-edge_guard2"]
 status = "settled"
 
 [[facts]]
+id = "edge_guard2-lp"
+section = "combat"
+claim = "Life points 220."
+sources = ["wiki-guard"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 220"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "edge_guard2-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 19; defence 14; strength 18; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "edge_guard2-anims"
 section = "animations"
-claim = "bas bas_106; attack_anim seq_7218; defend_anim seq_7214; death_anim seq_7213; attack_sound farmersfork_stab; defend_sound synth_513; death_sound black_knight_death"
+claim = "bas bas_106"
 sources = ["c-edge_guard2"]
 status = "settled"
+
+[[facts]]
+id = "edge_guard2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim seq_7218; defend_anim seq_7214; death_anim seq_7213; attack_sound farmersfork_stab; defend_sound synth_513; death_sound black_knight_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "edge_guard2-spawns"
@@ -965,23 +1162,68 @@ status = "settled"
 [[facts]]
 id = "edge_guard3-identity"
 section = "identity"
-claim = "name 'Guard'; examine 'An ugly green creature.'; ops: 2=Attack; size 1; category guard; wander 2; max range 7; respawn 100 ticks"
+claim = "name 'Guard'; ops: 2=Attack; size 1"
 sources = ["c-edge_guard3"]
 status = "settled"
+
+[[facts]]
+id = "edge_guard3-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category guard; wander 2; max range 7; respawn 100 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "edge_guard3-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"An ugly green creature.\"; the 2011 wiki Guard lists 1 examine texts and none is this one: \"Varies, refer below.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "edge_guard3-combat"
 section = "combat"
-claim = "level 21; hitpoints 220; attack 19; defence 14; strength 18; attackbonus 4; strengthbonus 5; stabdefence 18; slashdefence 25; crushdefence 19; magicdefence -4; rangedefence 20; damagetype ^stab_style"
+claim = "level 21; attackbonus 4; strengthbonus 5; stabdefence 18; slashdefence 25; crushdefence 19; magicdefence -4; rangedefence 20"
 sources = ["c-edge_guard3"]
 status = "settled"
 
 [[facts]]
+id = "edge_guard3-lp"
+section = "combat"
+claim = "Life points 220."
+sources = ["wiki-guard"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 220"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "edge_guard3-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 19; defence 14; strength 18; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "edge_guard3-anims"
 section = "animations"
-claim = "bas bas_105; attack_anim seq_7218; defend_anim seq_7214; death_anim seq_7213; attack_sound farmersfork_stab; defend_sound synth_513; death_sound black_knight_death"
+claim = "bas bas_105"
 sources = ["c-edge_guard3"]
 status = "settled"
+
+[[facts]]
+id = "edge_guard3-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim seq_7218; defend_anim seq_7214; death_anim seq_7213; attack_sound farmersfork_stab; defend_sound synth_513; death_sound black_knight_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "edge_guard3-spawns"
@@ -993,23 +1235,68 @@ status = "settled"
 [[facts]]
 id = "edge_guard4-identity"
 section = "identity"
-claim = "name 'Guard'; examine 'An ugly green creature.'; ops: 2=Attack; size 1; category guard; wander 2; max range 7; respawn 100 ticks"
+claim = "name 'Guard'; ops: 2=Attack; size 1"
 sources = ["c-edge_guard4"]
 status = "settled"
+
+[[facts]]
+id = "edge_guard4-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category guard; wander 2; max range 7; respawn 100 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "edge_guard4-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"An ugly green creature.\"; the 2011 wiki Guard lists 1 examine texts and none is this one: \"Varies, refer below.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "edge_guard4-combat"
 section = "combat"
-claim = "level 21; hitpoints 220; attack 19; defence 14; strength 18; attackbonus 4; strengthbonus 5; stabdefence 18; slashdefence 25; crushdefence 19; magicdefence -4; rangedefence 20; damagetype ^stab_style"
+claim = "level 21; attackbonus 4; strengthbonus 5; stabdefence 18; slashdefence 25; crushdefence 19; magicdefence -4; rangedefence 20"
 sources = ["c-edge_guard4"]
 status = "settled"
 
 [[facts]]
+id = "edge_guard4-lp"
+section = "combat"
+claim = "Life points 220."
+sources = ["wiki-guard"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 220"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "edge_guard4-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 19; defence 14; strength 18; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "edge_guard4-anims"
 section = "animations"
-claim = "bas bas_107; attack_anim seq_7218; defend_anim seq_7214; death_anim seq_7213; attack_sound farmersfork_stab; defend_sound synth_513; death_sound black_knight_death"
+claim = "bas bas_107"
 sources = ["c-edge_guard4"]
 status = "settled"
+
+[[facts]]
+id = "edge_guard4-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim seq_7218; defend_anim seq_7214; death_anim seq_7213; attack_sound farmersfork_stab; defend_sound synth_513; death_sound black_knight_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "edge_guard4-spawns"
@@ -1021,9 +1308,27 @@ status = "settled"
 [[facts]]
 id = "lathastrainer1-identity"
 section = "identity"
-claim = "name 'Guard'; examine 'He tries to keep order around here.'; ops: 1=Talk-to; size 1; wander 1"
+claim = "name 'Guard'; ops: 1=Talk-to; size 1"
 sources = ["c-lathastrainer1"]
 status = "settled"
+
+[[facts]]
+id = "lathastrainer1-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 1"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "lathastrainer1-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"He tries to keep order around here.\"; the 2011 wiki Guard lists 1 examine texts and none is this one: \"Varies, refer below.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "lathastrainer1-spawns"
@@ -1035,9 +1340,27 @@ status = "settled"
 [[facts]]
 id = "lathastrainer2-identity"
 section = "identity"
-claim = "name 'Guard'; examine 'He tries to keep order around here.'; ops: 1=Talk-to; size 1; wander 1"
+claim = "name 'Guard'; ops: 1=Talk-to; size 1"
 sources = ["c-lathastrainer2"]
 status = "settled"
+
+[[facts]]
+id = "lathastrainer2-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 1"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "lathastrainer2-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"He tries to keep order around here.\"; the 2011 wiki Guard lists 1 examine texts and none is this one: \"Varies, refer below.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "lathastrainer2-spawns"
@@ -1049,9 +1372,18 @@ status = "settled"
 [[facts]]
 id = "lathastrainer3-identity"
 section = "identity"
-claim = "name 'Guard'; examine 'He tries to keep order around here.'; ops: 1=Talk-to; size 1"
+claim = "name 'Guard'; ops: 1=Talk-to; size 1"
 sources = ["c-lathastrainer3"]
 status = "settled"
+
+[[facts]]
+id = "lathastrainer3-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"He tries to keep order around here.\"; the 2011 wiki Guard lists 1 examine texts and none is this one: \"Varies, refer below.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "lathastrainer3-spawns"
@@ -1063,9 +1395,27 @@ status = "settled"
 [[facts]]
 id = "bioguard1-identity"
 section = "identity"
-claim = "name 'Guard'; examine 'He tries to keep order around here.'; ops: 1=Talk-to; size 1; wander 0; moverestrict nomove"
+claim = "name 'Guard'; ops: 1=Talk-to; size 1"
 sources = ["c-bioguard1"]
 status = "settled"
+
+[[facts]]
+id = "bioguard1-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0; moverestrict nomove"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "bioguard1-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"He tries to keep order around here.\"; the 2011 wiki Guard lists 1 examine texts and none is this one: \"Varies, refer below.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "bioguard1-spawns"
@@ -1077,14 +1427,32 @@ status = "settled"
 [[facts]]
 id = "ranging_guild_guard-identity"
 section = "identity"
-claim = "name 'Guard'; examine 'Keeps order in the ranging guild.'; ops: 1=Talk-to, 2=Attack; size 1; wander 1; max range 20; respawn 50 ticks; params proj_launch=iron_arrow_launch, proj_travel=iron_arrow_travel"
+claim = "name 'Guard'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-ranging_guild_guard"]
 status = "settled"
 
 [[facts]]
+id = "ranging_guild_guard-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 1; max range 20; respawn 50 ticks; params proj_launch=iron_arrow_launch, proj_travel=iron_arrow_travel"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "ranging_guild_guard-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"Keeps order in the ranging guild.\"; the 2011 wiki Guard lists 1 examine texts and none is this one: \"Varies, refer below.\""
+needs = "a 2011 source for the examine text"
+sources = []
+
+[[facts]]
 id = "ranging_guild_guard-combat"
 section = "combat"
-claim = "level 37; hitpoints 500; attack 20; defence 20; strength 20; ranged 40; attackbonus 19; strengthbonus 8; stabdefence 18; slashdefence 23; crushdefence 27; magicdefence 10; rangedefence 19; rangebonus 8; damagetype ^crush_style; attackrate 6"
+claim = "level 37; attackbonus 19; strengthbonus 8; stabdefence 18; slashdefence 23; crushdefence 27; magicdefence 10; rangedefence 19; rangebonus 8"
 sources = ["c-ranging_guild_guard"]
 status = "settled"
 
@@ -1111,33 +1479,38 @@ claim = "2011 wiki Guard lists levels 19, 21, 22"
 sources = ["wiki-guard"]
 
 [[facts]]
-id = "ranging_guild_guard-lp-conflict"
+id = "ranging_guild_guard-lp"
 section = "combat"
-claim = "life points of ranging_guild_guard"
-status = "conflict"
+claim = "Life points 220."
+sources = ["wiki-guard"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 500; the 2011 wiki Guard lists LP 220."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "ranging_guild_guard-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 20; defence 20; strength 20; ranged 40; damagetype ^crush_style; attackrate 6"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 500"
-sources = ["c-ranging_guild_guard"]
-[[facts.alternatives]]
-claim = "2011 wiki Guard lists LP 220"
-sources = ["wiki-guard"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 500"
-sources = ["c-ranging_guild_guard"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Guard lists LP 220"
-sources = ["wiki-guard"]
 
 [[facts]]
 id = "ranging_guild_guard-anims"
 section = "animations"
-claim = "bas bas_4; attack_anim human_bow; defend_sound null; death_sound null; rangeattack_sound arrowlaunch2"
+claim = "bas bas_4"
 sources = ["c-ranging_guild_guard"]
 status = "settled"
+
+[[facts]]
+id = "ranging_guild_guard-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_bow; defend_sound null; death_sound null; rangeattack_sound arrowlaunch2"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "ranging_guild_guard-spawns"
@@ -1149,9 +1522,18 @@ status = "settled"
 [[facts]]
 id = "murderguard-identity"
 section = "identity"
-claim = "name 'Guard'; examine 'An officer of the Law.'; ops: 1=Talk-to; size 1"
+claim = "name 'Guard'; ops: 1=Talk-to; size 1"
 sources = ["c-murderguard"]
 status = "settled"
+
+[[facts]]
+id = "murderguard-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"An officer of the Law.\"; the 2011 wiki Guard lists 1 examine texts and none is this one: \"Varies, refer below.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "murderguard-spawns"
@@ -1163,9 +1545,27 @@ status = "settled"
 [[facts]]
 id = "guard_carnillean-identity"
 section = "identity"
-claim = "name 'Guard'; examine 'On special duty to protect the Carnilleans.'; ops: 1=Talk-to; size 1; wander 2"
+claim = "name 'Guard'; ops: 1=Talk-to; size 1"
 sources = ["c-guard_carnillean"]
 status = "settled"
+
+[[facts]]
+id = "guard_carnillean-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 2"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "guard_carnillean-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"On special duty to protect the Carnilleans.\"; the 2011 wiki Guard lists 1 examine texts and none is this one: \"Varies, refer below.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "guard_carnillean-spawns"
@@ -1177,14 +1577,32 @@ status = "settled"
 [[facts]]
 id = "death_guard1-identity"
 section = "identity"
-claim = "name 'Guard'; examine 'A Burthorpe Castle guard.'; ops: 1=Talk-to, 2=Attack; size 1; category death_guard; wander 0; max range 5"
+claim = "name 'Guard'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-death_guard1"]
 status = "settled"
 
 [[facts]]
+id = "death_guard1-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category death_guard; wander 0; max range 5"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "death_guard1-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A Burthorpe Castle guard.\"; the 2011 wiki Guard lists 1 examine texts and none is this one: \"Varies, refer below.\""
+needs = "a 2011 source for the examine text"
+sources = []
+
+[[facts]]
 id = "death_guard1-combat"
 section = "combat"
-claim = "level 37; hitpoints 220; attack 30; defence 30; strength 30; ranged 0; attackbonus 18; strengthbonus 16; stabdefence 36; slashdefence 48; crushdefence 50; magicdefence -4; rangedefence 38; damagetype ^crush_style; attackrate 6"
+claim = "level 37; attackbonus 18; strengthbonus 16; stabdefence 36; slashdefence 48; crushdefence 50; magicdefence -4; rangedefence 38"
 sources = ["c-death_guard1"]
 status = "settled"
 
@@ -1211,11 +1629,38 @@ claim = "2011 wiki Guard lists levels 19, 21, 22"
 sources = ["wiki-guard"]
 
 [[facts]]
+id = "death_guard1-lp"
+section = "combat"
+claim = "Life points 220."
+sources = ["wiki-guard"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 220"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "death_guard1-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 30; defence 30; strength 30; ranged 0; damagetype ^crush_style; attackrate 6"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "death_guard1-anims"
 section = "animations"
-claim = "bas bas_4; attack_anim human_sword_stab; defend_anim human_unarmedblock; death_anim human_death; attack_sound warhammer_crush; defend_sound blade3_mail"
+claim = "bas bas_4"
 sources = ["c-death_guard1"]
 status = "settled"
+
+[[facts]]
+id = "death_guard1-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_sword_stab; defend_anim human_unarmedblock; death_anim human_death; attack_sound warhammer_crush; defend_sound blade3_mail"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "death_guard1-spawns"
@@ -1227,14 +1672,32 @@ status = "settled"
 [[facts]]
 id = "death_guard2-identity"
 section = "identity"
-claim = "name 'Guard'; examine 'A Burthorpe Castle guard.'; ops: 1=Talk-to, 2=Attack; size 1; category death_guard; wander 0; max range 5"
+claim = "name 'Guard'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-death_guard2"]
 status = "settled"
 
 [[facts]]
+id = "death_guard2-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category death_guard; wander 0; max range 5"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "death_guard2-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A Burthorpe Castle guard.\"; the 2011 wiki Guard lists 1 examine texts and none is this one: \"Varies, refer below.\""
+needs = "a 2011 source for the examine text"
+sources = []
+
+[[facts]]
 id = "death_guard2-combat"
 section = "combat"
-claim = "level 37; hitpoints 400; attack 30; defence 30; strength 30; ranged 0; attackbonus 18; strengthbonus 16; stabdefence 36; slashdefence 48; crushdefence 50; magicdefence -4; rangedefence 38; damagetype ^crush_style; attackrate 6"
+claim = "level 37; attackbonus 18; strengthbonus 16; stabdefence 36; slashdefence 48; crushdefence 50; magicdefence -4; rangedefence 38"
 sources = ["c-death_guard2"]
 status = "settled"
 
@@ -1261,33 +1724,38 @@ claim = "2011 wiki Guard lists levels 19, 21, 22"
 sources = ["wiki-guard"]
 
 [[facts]]
-id = "death_guard2-lp-conflict"
+id = "death_guard2-lp"
 section = "combat"
-claim = "life points of death_guard2"
-status = "conflict"
+claim = "Life points 220."
+sources = ["wiki-guard"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 400; the 2011 wiki Guard lists LP 220."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "death_guard2-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 30; defence 30; strength 30; ranged 0; damagetype ^crush_style; attackrate 6"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 400"
-sources = ["c-death_guard2"]
-[[facts.alternatives]]
-claim = "2011 wiki Guard lists LP 220"
-sources = ["wiki-guard"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 400"
-sources = ["c-death_guard2"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Guard lists LP 220"
-sources = ["wiki-guard"]
 
 [[facts]]
 id = "death_guard2-anims"
 section = "animations"
-claim = "bas bas_4; attack_anim human_sword_stab; defend_anim human_unarmedblock; death_anim human_death; attack_sound warhammer_crush; defend_sound blade2_mail"
+claim = "bas bas_4"
 sources = ["c-death_guard2"]
 status = "settled"
+
+[[facts]]
+id = "death_guard2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_sword_stab; defend_anim human_unarmedblock; death_anim human_death; attack_sound warhammer_crush; defend_sound blade2_mail"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "death_guard2-spawns"
@@ -1299,9 +1767,27 @@ status = "settled"
 [[facts]]
 id = "troll_sguard1-identity"
 section = "identity"
-claim = "name 'Guard'; examine 'He's guarding the storeroom.'; ops: none; size 1; category troll_sguard; wander 50; max range 50; defaultmode patrol"
+claim = "name 'Guard'; ops: none; size 1"
 sources = ["c-troll_sguard1"]
 status = "settled"
+
+[[facts]]
+id = "troll_sguard1-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category troll_sguard; wander 50; max range 50; defaultmode patrol"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "troll_sguard1-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"He's guarding the storeroom.\"; the 2011 wiki Guard lists 1 examine texts and none is this one: \"Varies, refer below.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "troll_sguard1-spawns"
@@ -1313,9 +1799,27 @@ status = "settled"
 [[facts]]
 id = "troll_sguard2-identity"
 section = "identity"
-claim = "name 'Guard'; examine 'He's guarding the storeroom.'; ops: none; size 1; category troll_sguard; wander 50; max range 50; defaultmode patrol"
+claim = "name 'Guard'; ops: none; size 1"
 sources = ["c-troll_sguard2"]
 status = "settled"
+
+[[facts]]
+id = "troll_sguard2-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category troll_sguard; wander 50; max range 50; defaultmode patrol"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "troll_sguard2-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"He's guarding the storeroom.\"; the 2011 wiki Guard lists 1 examine texts and none is this one: \"Varies, refer below.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "troll_sguard2-spawns"
@@ -1327,9 +1831,27 @@ status = "settled"
 [[facts]]
 id = "troll_sguard3-identity"
 section = "identity"
-claim = "name 'Guard'; examine 'He's guarding the storeroom.'; ops: none; size 1; category troll_sguard; wander 0; max range 50; defaultmode patrol"
+claim = "name 'Guard'; ops: none; size 1"
 sources = ["c-troll_sguard3"]
 status = "settled"
+
+[[facts]]
+id = "troll_sguard3-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category troll_sguard; wander 0; max range 50; defaultmode patrol"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "troll_sguard3-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"He's guarding the storeroom.\"; the 2011 wiki Guard lists 1 examine texts and none is this one: \"Varies, refer below.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "troll_sguard3-spawns"
@@ -1341,9 +1863,27 @@ status = "settled"
 [[facts]]
 id = "troll_sguard4-identity"
 section = "identity"
-claim = "name 'Guard'; examine 'He's guarding the storeroom.'; ops: none; size 1; category troll_sguard; wander 0; max range 50; defaultmode patrol"
+claim = "name 'Guard'; ops: none; size 1"
 sources = ["c-troll_sguard4"]
 status = "settled"
+
+[[facts]]
+id = "troll_sguard4-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category troll_sguard; wander 0; max range 50; defaultmode patrol"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "troll_sguard4-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"He's guarding the storeroom.\"; the 2011 wiki Guard lists 1 examine texts and none is this one: \"Varies, refer below.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "troll_sguard4-spawns"
@@ -1355,9 +1895,27 @@ status = "settled"
 [[facts]]
 id = "troll_sguard5-identity"
 section = "identity"
-claim = "name 'Guard'; examine 'He's guarding the storeroom.'; ops: none; size 1; category troll_sguard; wander 0; max range 50; defaultmode patrol"
+claim = "name 'Guard'; ops: none; size 1"
 sources = ["c-troll_sguard5"]
 status = "settled"
+
+[[facts]]
+id = "troll_sguard5-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category troll_sguard; wander 0; max range 50; defaultmode patrol"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "troll_sguard5-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"He's guarding the storeroom.\"; the 2011 wiki Guard lists 1 examine texts and none is this one: \"Varies, refer below.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "troll_sguard5-spawns"
@@ -1369,9 +1927,27 @@ status = "settled"
 [[facts]]
 id = "troll_sguard6-identity"
 section = "identity"
-claim = "name 'Guard'; examine 'He's guarding the storeroom.'; ops: none; size 1; category troll_sguard; wander 0; max range 50; defaultmode patrol"
+claim = "name 'Guard'; ops: none; size 1"
 sources = ["c-troll_sguard6"]
 status = "settled"
+
+[[facts]]
+id = "troll_sguard6-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category troll_sguard; wander 0; max range 50; defaultmode patrol"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "troll_sguard6-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"He's guarding the storeroom.\"; the 2011 wiki Guard lists 1 examine texts and none is this one: \"Varies, refer below.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "troll_sguard6-spawns"
@@ -1383,9 +1959,27 @@ status = "settled"
 [[facts]]
 id = "troll_sguard7-identity"
 section = "identity"
-claim = "name 'Guard'; examine 'He's guarding the storeroom.'; ops: none; size 1; category troll_sguard; wander 0; max range 50; defaultmode patrol"
+claim = "name 'Guard'; ops: none; size 1"
 sources = ["c-troll_sguard7"]
 status = "settled"
+
+[[facts]]
+id = "troll_sguard7-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category troll_sguard; wander 0; max range 50; defaultmode patrol"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "troll_sguard7-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"He's guarding the storeroom.\"; the 2011 wiki Guard lists 1 examine texts and none is this one: \"Varies, refer below.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "troll_sguard7-spawns"
@@ -1397,9 +1991,27 @@ status = "settled"
 [[facts]]
 id = "troll_sguard8-identity"
 section = "identity"
-claim = "name 'Guard'; examine 'He's guarding the storeroom.'; ops: none; size 1; category troll_sguard; wander 0; max range 50; defaultmode patrol"
+claim = "name 'Guard'; ops: none; size 1"
 sources = ["c-troll_sguard8"]
 status = "settled"
+
+[[facts]]
+id = "troll_sguard8-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category troll_sguard; wander 0; max range 50; defaultmode patrol"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "troll_sguard8-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"He's guarding the storeroom.\"; the 2011 wiki Guard lists 1 examine texts and none is this one: \"Varies, refer below.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "troll_sguard8-spawns"
@@ -1411,9 +2023,27 @@ status = "settled"
 [[facts]]
 id = "eadgar_storeroom_guard-identity"
 section = "identity"
-claim = "name 'Guard'; examine 'He's guarding the goutweed.'; ops: none; size 1; wander 0; max range 0; defaultmode none; moverestrict nomove"
+claim = "name 'Guard'; ops: none; size 1"
 sources = ["c-eadgar_storeroom_guard"]
 status = "settled"
+
+[[facts]]
+id = "eadgar_storeroom_guard-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0; max range 0; defaultmode none; moverestrict nomove"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "eadgar_storeroom_guard-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"He's guarding the goutweed.\"; the 2011 wiki Guard lists 1 examine texts and none is this one: \"Varies, refer below.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "eadgar_storeroom_guard-spawns"
@@ -1425,9 +2055,27 @@ status = "settled"
 [[facts]]
 id = "viking_longhall_guard1-identity"
 section = "identity"
-claim = "name 'Guard'; examine 'Stands around and looks at stuff all day.'; ops: none; size 1; wander 0; defaultmode none; moverestrict nomove"
+claim = "name 'Guard'; ops: none; size 1"
 sources = ["c-viking_longhall_guard1"]
 status = "settled"
+
+[[facts]]
+id = "viking_longhall_guard1-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0; defaultmode none; moverestrict nomove"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "viking_longhall_guard1-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"Stands around and looks at stuff all day.\"; the 2011 wiki Guard lists 1 examine texts and none is this one: \"Varies, refer below.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "viking_longhall_guard1-spawns"
@@ -1439,9 +2087,27 @@ status = "settled"
 [[facts]]
 id = "viking_longhall_guard2-identity"
 section = "identity"
-claim = "name 'Guard'; examine 'Stands around and looks tough all day.'; ops: none; size 1; wander 0; defaultmode none; moverestrict nomove"
+claim = "name 'Guard'; ops: none; size 1"
 sources = ["c-viking_longhall_guard2"]
 status = "settled"
+
+[[facts]]
+id = "viking_longhall_guard2-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0; defaultmode none; moverestrict nomove"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "viking_longhall_guard2-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"Stands around and looks tough all day.\"; the 2011 wiki Guard lists 1 examine texts and none is this one: \"Varies, refer below.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "viking_longhall_guard2-spawns"
@@ -1453,9 +2119,27 @@ status = "settled"
 [[facts]]
 id = "misc_ulby_doorguard-identity"
 section = "identity"
-claim = "name 'Guard'; examine 'He's guarding the throne room.'; ops: 1=Talk-to; size 1; wander 0"
+claim = "name 'Guard'; ops: 1=Talk-to; size 1"
 sources = ["c-misc_ulby_doorguard"]
 status = "settled"
+
+[[facts]]
+id = "misc_ulby_doorguard-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "misc_ulby_doorguard-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"He's guarding the throne room.\"; the 2011 wiki Guard lists 1 examine texts and none is this one: \"Varies, refer below.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "misc_ulby_doorguard-spawns"
@@ -1467,9 +2151,18 @@ status = "settled"
 [[facts]]
 id = "mdaughter_rockslide_guard-identity"
 section = "identity"
-claim = "name 'Guard'; examine 'He seems to be guarding a pile of rocks. Interesting job.'; ops: 1=Talk-to; size 1"
+claim = "name 'Guard'; ops: 1=Talk-to; size 1"
 sources = ["c-mdaughter_rockslide_guard"]
 status = "settled"
+
+[[facts]]
+id = "mdaughter_rockslide_guard-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"He seems to be guarding a pile of rocks. Interesting job.\"; the 2011 wiki Guard lists 1 examine texts and none is this one: \"Varies, refer below.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "mdaughter_rockslide_guard-spawns"
@@ -1481,9 +2174,27 @@ status = "settled"
 [[facts]]
 id = "mdaughter_ancientrock_guard-identity"
 section = "identity"
-claim = "name 'Guard'; examine 'He seems to be guarding a single rock. Interesting job.'; ops: 1=Talk-to; size 1; wander 0"
+claim = "name 'Guard'; ops: 1=Talk-to; size 1"
 sources = ["c-mdaughter_ancientrock_guard"]
 status = "settled"
+
+[[facts]]
+id = "mdaughter_ancientrock_guard-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "mdaughter_ancientrock_guard-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"He seems to be guarding a single rock. Interesting job.\"; the 2011 wiki Guard lists 1 examine texts and none is this one: \"Varies, refer below.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "mdaughter_ancientrock_guard-spawns"
@@ -1495,9 +2206,18 @@ status = "settled"
 [[facts]]
 id = "guard_2699-identity"
 section = "identity"
-claim = "name 'Guard'; examine 'Keeping an eye out for suspicious activity.'; ops: 2=Attack; size 1"
+claim = "name 'Guard'; ops: 2=Attack; size 1"
 sources = ["c-guard_2699"]
 status = "settled"
+
+[[facts]]
+id = "guard_2699-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"Keeping an eye out for suspicious activity.\"; the 2011 wiki Guard lists 1 examine texts and none is this one: \"Varies, refer below.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "guard_2699-spawns"
@@ -1565,9 +2285,18 @@ status = "settled"
 [[facts]]
 id = "guard_2704-identity"
 section = "identity"
-claim = "name 'Guard'; examine 'He's asleep.'; ops: 1=Talk-to; size 1"
+claim = "name 'Guard'; ops: 1=Talk-to; size 1"
 sources = ["c-guard_2704"]
 status = "settled"
+
+[[facts]]
+id = "guard_2704-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"He's asleep.\"; the 2011 wiki Guard lists 1 examine texts and none is this one: \"Varies, refer below.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "guard_2704-spawns"
@@ -1579,9 +2308,18 @@ status = "settled"
 [[facts]]
 id = "guard_2705-identity"
 section = "identity"
-claim = "name 'Guard'; examine 'Keeping an eye out for suspicious activity.'; ops: 1=Talk-to; size 1"
+claim = "name 'Guard'; ops: 1=Talk-to; size 1"
 sources = ["c-guard_2705"]
 status = "settled"
+
+[[facts]]
+id = "guard_2705-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"Keeping an eye out for suspicious activity.\"; the 2011 wiki Guard lists 1 examine texts and none is this one: \"Varies, refer below.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "guard_2705-spawns"
@@ -1593,9 +2331,27 @@ status = "settled"
 [[facts]]
 id = "ratcatcher_staticguard-identity"
 section = "identity"
-claim = "name 'Guard'; examine 'He tries to keep order around here.'; ops: none; size 1; wander 0"
+claim = "name 'Guard'; ops: none; size 1"
 sources = ["c-ratcatcher_staticguard"]
 status = "settled"
+
+[[facts]]
+id = "ratcatcher_staticguard-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "ratcatcher_staticguard-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"He tries to keep order around here.\"; the 2011 wiki Guard lists 1 examine texts and none is this one: \"Varies, refer below.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "ratcatcher_staticguard-spawns"
@@ -1607,9 +2363,18 @@ status = "settled"
 [[facts]]
 id = "ratcatcher_chiefguard-identity"
 section = "identity"
-claim = "name 'Guard'; ops: none; size 1; wander 0"
+claim = "name 'Guard'; ops: none; size 1"
 sources = ["c-ratcatcher_chiefguard"]
 status = "settled"
+
+[[facts]]
+id = "ratcatcher_chiefguard-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
 
 [[facts]]
 id = "ratcatcher_chiefguard-spawns"
@@ -1621,9 +2386,18 @@ status = "settled"
 [[facts]]
 id = "ratcatcher_guard_left_front-identity"
 section = "identity"
-claim = "name 'Guard'; ops: none; size 1; wander 0"
+claim = "name 'Guard'; ops: none; size 1"
 sources = ["c-ratcatcher_guard_left_front"]
 status = "settled"
+
+[[facts]]
+id = "ratcatcher_guard_left_front-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
 
 [[facts]]
 id = "ratcatcher_guard_left_front-spawns"
@@ -1635,9 +2409,18 @@ status = "settled"
 [[facts]]
 id = "ratcatcher_guard_left_mid-identity"
 section = "identity"
-claim = "name 'Guard'; ops: none; size 1; wander 0"
+claim = "name 'Guard'; ops: none; size 1"
 sources = ["c-ratcatcher_guard_left_mid"]
 status = "settled"
+
+[[facts]]
+id = "ratcatcher_guard_left_mid-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
 
 [[facts]]
 id = "ratcatcher_guard_left_mid-spawns"
@@ -1649,9 +2432,18 @@ status = "settled"
 [[facts]]
 id = "ratcatcher_guard_left_back-identity"
 section = "identity"
-claim = "name 'Guard'; ops: none; size 1; wander 0"
+claim = "name 'Guard'; ops: none; size 1"
 sources = ["c-ratcatcher_guard_left_back"]
 status = "settled"
+
+[[facts]]
+id = "ratcatcher_guard_left_back-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
 
 [[facts]]
 id = "ratcatcher_guard_left_back-spawns"
@@ -1663,9 +2455,18 @@ status = "settled"
 [[facts]]
 id = "ratcatcher_guard_left_fullback-identity"
 section = "identity"
-claim = "name 'Guard'; ops: none; size 1; wander 0"
+claim = "name 'Guard'; ops: none; size 1"
 sources = ["c-ratcatcher_guard_left_fullback"]
 status = "settled"
+
+[[facts]]
+id = "ratcatcher_guard_left_fullback-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
 
 [[facts]]
 id = "ratcatcher_guard_left_fullback-spawns"
@@ -1677,9 +2478,18 @@ status = "settled"
 [[facts]]
 id = "ratcatcher_guard_right_front-identity"
 section = "identity"
-claim = "name 'Guard'; ops: none; size 1; wander 0"
+claim = "name 'Guard'; ops: none; size 1"
 sources = ["c-ratcatcher_guard_right_front"]
 status = "settled"
+
+[[facts]]
+id = "ratcatcher_guard_right_front-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
 
 [[facts]]
 id = "ratcatcher_guard_right_front-spawns"
@@ -1691,9 +2501,18 @@ status = "settled"
 [[facts]]
 id = "ratcatcher_guard_right_mid-identity"
 section = "identity"
-claim = "name 'Guard'; ops: none; size 1; wander 0"
+claim = "name 'Guard'; ops: none; size 1"
 sources = ["c-ratcatcher_guard_right_mid"]
 status = "settled"
+
+[[facts]]
+id = "ratcatcher_guard_right_mid-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
 
 [[facts]]
 id = "ratcatcher_guard_right_mid-spawns"
@@ -1705,9 +2524,18 @@ status = "settled"
 [[facts]]
 id = "ratcatcher_guard_right_back-identity"
 section = "identity"
-claim = "name 'Guard'; ops: none; size 1; wander 0"
+claim = "name 'Guard'; ops: none; size 1"
 sources = ["c-ratcatcher_guard_right_back"]
 status = "settled"
+
+[[facts]]
+id = "ratcatcher_guard_right_back-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
 
 [[facts]]
 id = "ratcatcher_guard_right_back-spawns"
@@ -1719,9 +2547,18 @@ status = "settled"
 [[facts]]
 id = "ratcatcher_guard_right_fullback-identity"
 section = "identity"
-claim = "name 'Guard'; ops: none; size 1; wander 0"
+claim = "name 'Guard'; ops: none; size 1"
 sources = ["c-ratcatcher_guard_right_fullback"]
 status = "settled"
+
+[[facts]]
+id = "ratcatcher_guard_right_fullback-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
 
 [[facts]]
 id = "ratcatcher_guard_right_fullback-spawns"
@@ -1733,9 +2570,18 @@ status = "settled"
 [[facts]]
 id = "ratcatcher_guard_left_inside-identity"
 section = "identity"
-claim = "name 'Guard'; ops: none; size 1; wander 0"
+claim = "name 'Guard'; ops: none; size 1"
 sources = ["c-ratcatcher_guard_left_inside"]
 status = "settled"
+
+[[facts]]
+id = "ratcatcher_guard_left_inside-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
 
 [[facts]]
 id = "ratcatcher_guard_left_inside-spawns"
@@ -1747,9 +2593,18 @@ status = "settled"
 [[facts]]
 id = "ratcatcher_guard_right_inside-identity"
 section = "identity"
-claim = "name 'Guard'; ops: none; size 1; wander 0"
+claim = "name 'Guard'; ops: none; size 1"
 sources = ["c-ratcatcher_guard_right_inside"]
 status = "settled"
+
+[[facts]]
+id = "ratcatcher_guard_right_inside-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
 
 [[facts]]
 id = "ratcatcher_guard_right_inside-spawns"
@@ -1761,23 +2616,68 @@ status = "settled"
 [[facts]]
 id = "guard_3228-identity"
 section = "identity"
-claim = "name 'Guard'; examine 'He tries to keep order around here.'; ops: 2=Attack; size 1; category guard; wander 2; max range 7; respawn 100 ticks"
+claim = "name 'Guard'; ops: 2=Attack; size 1"
 sources = ["c-guard_3228"]
 status = "settled"
+
+[[facts]]
+id = "guard_3228-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category guard; wander 2; max range 7; respawn 100 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "guard_3228-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"He tries to keep order around here.\"; the 2011 wiki Guard lists 1 examine texts and none is this one: \"Varies, refer below.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "guard_3228-combat"
 section = "combat"
-claim = "level 21; hitpoints 220; attack 19; defence 14; strength 18; attackbonus 4; strengthbonus 5; stabdefence 18; slashdefence 25; crushdefence 19; magicdefence -4; rangedefence 20; damagetype ^stab_style"
+claim = "level 21; attackbonus 4; strengthbonus 5; stabdefence 18; slashdefence 25; crushdefence 19; magicdefence -4; rangedefence 20"
 sources = ["c-guard_3228"]
 status = "settled"
 
 [[facts]]
+id = "guard_3228-lp"
+section = "combat"
+claim = "Life points 220."
+sources = ["wiki-guard"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 220"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "guard_3228-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 19; defence 14; strength 18; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "guard_3228-anims"
 section = "animations"
-claim = "bas bas_4; attack_anim human_sword_stab; defend_anim human_unarmedblock; death_anim human_death; attack_sound farmersfork_stab; defend_sound blade4"
+claim = "bas bas_4"
 sources = ["c-guard_3228"]
 status = "settled"
+
+[[facts]]
+id = "guard_3228-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_sword_stab; defend_anim human_unarmedblock; death_anim human_death; attack_sound farmersfork_stab; defend_sound blade4"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "guard_3228-spawns"
@@ -1789,23 +2689,68 @@ status = "settled"
 [[facts]]
 id = "guard_3229-identity"
 section = "identity"
-claim = "name 'Guard'; examine 'He tries to keep order around here.'; ops: 2=Attack; size 1; category guard; wander 2; max range 4; respawn 100 ticks; params proj_travel=crossbowbolt_travel, proj_launch=crossbowbolt_launch"
+claim = "name 'Guard'; ops: 2=Attack; size 1"
 sources = ["c-guard_3229"]
 status = "settled"
+
+[[facts]]
+id = "guard_3229-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category guard; wander 2; max range 4; respawn 100 ticks; params proj_travel=crossbowbolt_travel, proj_launch=crossbowbolt_launch"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "guard_3229-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"He tries to keep order around here.\"; the 2011 wiki Guard lists 1 examine texts and none is this one: \"Varies, refer below.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "guard_3229-combat"
 section = "combat"
-claim = "level 22; hitpoints 220; attack 15; defence 16; strength 15; ranged 26; attackbonus 6; strengthbonus 10; stabdefence 13; slashdefence 17; crushdefence 14; magicdefence -4; rangedefence 15; rangebonus 10; damagetype ^ranged_style; attackrate 6"
+claim = "level 22; attackbonus 6; strengthbonus 10; stabdefence 13; slashdefence 17; crushdefence 14; magicdefence -4; rangedefence 15; rangebonus 10"
 sources = ["c-guard_3229"]
 status = "settled"
 
 [[facts]]
+id = "guard_3229-lp"
+section = "combat"
+claim = "Life points 220."
+sources = ["wiki-guard"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 220"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "guard_3229-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 15; defence 16; strength 15; ranged 26; damagetype ^ranged_style; attackrate 6"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "guard_3229-anims"
 section = "animations"
-claim = "bas bas_51; attack_anim xbows_human_fire_and_reload; defend_anim human_unarmedblock; death_anim human_death; attack_sound crossbow"
+claim = "bas bas_51"
 sources = ["c-guard_3229"]
 status = "settled"
+
+[[facts]]
+id = "guard_3229-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim xbows_human_fire_and_reload; defend_anim human_unarmedblock; death_anim human_death; attack_sound crossbow"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "guard_3229-spawns"
@@ -1817,23 +2762,68 @@ status = "settled"
 [[facts]]
 id = "guard_3230-identity"
 section = "identity"
-claim = "name 'Guard'; examine 'He tries to keep order around here.'; ops: 2=Attack; size 1; category guard; wander 2; max range 7; respawn 100 ticks"
+claim = "name 'Guard'; ops: 2=Attack; size 1"
 sources = ["c-guard_3230"]
 status = "settled"
+
+[[facts]]
+id = "guard_3230-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category guard; wander 2; max range 7; respawn 100 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "guard_3230-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"He tries to keep order around here.\"; the 2011 wiki Guard lists 1 examine texts and none is this one: \"Varies, refer below.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "guard_3230-combat"
 section = "combat"
-claim = "level 19; hitpoints 220; attack 19; defence 14; strength 18; attackbonus 4; strengthbonus 5; stabdefence 18; slashdefence 25; crushdefence 19; magicdefence -4; rangedefence 20; damagetype ^stab_style"
+claim = "level 19; attackbonus 4; strengthbonus 5; stabdefence 18; slashdefence 25; crushdefence 19; magicdefence -4; rangedefence 20"
 sources = ["c-guard_3230"]
 status = "settled"
 
 [[facts]]
+id = "guard_3230-lp"
+section = "combat"
+claim = "Life points 220."
+sources = ["wiki-guard"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 220"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "guard_3230-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 19; defence 14; strength 18; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "guard_3230-anims"
 section = "animations"
-claim = "bas bas_4; attack_anim human_sword_stab; defend_anim human_unarmedblock; death_anim human_death; attack_sound farmersfork_stab; defend_sound blade4"
+claim = "bas bas_4"
 sources = ["c-guard_3230"]
 status = "settled"
+
+[[facts]]
+id = "guard_3230-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_sword_stab; defend_anim human_unarmedblock; death_anim human_death; attack_sound farmersfork_stab; defend_sound blade4"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "guard_3230-spawns"
@@ -1845,23 +2835,68 @@ status = "settled"
 [[facts]]
 id = "guard_3231-identity"
 section = "identity"
-claim = "name 'Guard'; examine 'He tries to keep order around here.'; ops: 2=Attack; size 1; category guard; wander 2; max range 7; respawn 100 ticks"
+claim = "name 'Guard'; ops: 2=Attack; size 1"
 sources = ["c-guard_3231"]
 status = "settled"
+
+[[facts]]
+id = "guard_3231-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category guard; wander 2; max range 7; respawn 100 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "guard_3231-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"He tries to keep order around here.\"; the 2011 wiki Guard lists 1 examine texts and none is this one: \"Varies, refer below.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "guard_3231-combat"
 section = "combat"
-claim = "level 22; hitpoints 220; attack 19; defence 14; strength 18; attackbonus 4; strengthbonus 5; stabdefence 18; slashdefence 25; crushdefence 19; magicdefence -4; rangedefence 20; damagetype ^stab_style"
+claim = "level 22; attackbonus 4; strengthbonus 5; stabdefence 18; slashdefence 25; crushdefence 19; magicdefence -4; rangedefence 20"
 sources = ["c-guard_3231"]
 status = "settled"
 
 [[facts]]
+id = "guard_3231-lp"
+section = "combat"
+claim = "Life points 220."
+sources = ["wiki-guard"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 220"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "guard_3231-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 19; defence 14; strength 18; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "guard_3231-anims"
 section = "animations"
-claim = "bas bas_4; attack_anim human_sword_stab; defend_anim human_unarmedblock; death_anim human_death; attack_sound farmersfork_stab; defend_sound blade4"
+claim = "bas bas_4"
 sources = ["c-guard_3231"]
 status = "settled"
+
+[[facts]]
+id = "guard_3231-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_sword_stab; defend_anim human_unarmedblock; death_anim human_death; attack_sound farmersfork_stab; defend_sound blade4"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "guard_3231-spawns"
@@ -1873,23 +2908,68 @@ status = "settled"
 [[facts]]
 id = "guard_3232-identity"
 section = "identity"
-claim = "name 'Guard'; examine 'He tries to keep order around here.'; ops: 2=Attack; size 1; category guard; wander 2; max range 7; respawn 100 ticks"
+claim = "name 'Guard'; ops: 2=Attack; size 1"
 sources = ["c-guard_3232"]
 status = "settled"
+
+[[facts]]
+id = "guard_3232-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category guard; wander 2; max range 7; respawn 100 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "guard_3232-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"He tries to keep order around here.\"; the 2011 wiki Guard lists 1 examine texts and none is this one: \"Varies, refer below.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "guard_3232-combat"
 section = "combat"
-claim = "level 22; hitpoints 220; attack 19; defence 14; strength 18; attackbonus 4; strengthbonus 5; stabdefence 18; slashdefence 25; crushdefence 19; magicdefence -4; rangedefence 20; damagetype ^stab_style"
+claim = "level 22; attackbonus 4; strengthbonus 5; stabdefence 18; slashdefence 25; crushdefence 19; magicdefence -4; rangedefence 20"
 sources = ["c-guard_3232"]
 status = "settled"
 
 [[facts]]
+id = "guard_3232-lp"
+section = "combat"
+claim = "Life points 220."
+sources = ["wiki-guard"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 220"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "guard_3232-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 19; defence 14; strength 18; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "guard_3232-anims"
 section = "animations"
-claim = "bas bas_4; attack_anim human_sword_stab; defend_anim human_unarmedblock; death_anim human_death; attack_sound farmersfork_stab; defend_sound blade4"
+claim = "bas bas_4"
 sources = ["c-guard_3232"]
 status = "settled"
+
+[[facts]]
+id = "guard_3232-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_sword_stab; defend_anim human_unarmedblock; death_anim human_death; attack_sound farmersfork_stab; defend_sound blade4"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "guard_3232-spawns"
@@ -1901,23 +2981,68 @@ status = "settled"
 [[facts]]
 id = "guard_3233-identity"
 section = "identity"
-claim = "name 'Guard'; examine 'He tries to keep order around here.'; ops: 2=Attack; size 1; category guard; wander 2; max range 7; respawn 100 ticks"
+claim = "name 'Guard'; ops: 2=Attack; size 1"
 sources = ["c-guard_3233"]
 status = "settled"
+
+[[facts]]
+id = "guard_3233-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category guard; wander 2; max range 7; respawn 100 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "guard_3233-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"He tries to keep order around here.\"; the 2011 wiki Guard lists 1 examine texts and none is this one: \"Varies, refer below.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "guard_3233-combat"
 section = "combat"
-claim = "level 22; hitpoints 220; attack 19; defence 14; strength 18; attackbonus 4; strengthbonus 5; stabdefence 18; slashdefence 25; crushdefence 19; magicdefence -4; rangedefence 20; damagetype ^stab_style"
+claim = "level 22; attackbonus 4; strengthbonus 5; stabdefence 18; slashdefence 25; crushdefence 19; magicdefence -4; rangedefence 20"
 sources = ["c-guard_3233"]
 status = "settled"
 
 [[facts]]
+id = "guard_3233-lp"
+section = "combat"
+claim = "Life points 220."
+sources = ["wiki-guard"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 220"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "guard_3233-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 19; defence 14; strength 18; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "guard_3233-anims"
 section = "animations"
-claim = "bas bas_4; attack_anim human_sword_stab; defend_anim human_unarmedblock; death_anim human_death; attack_sound farmersfork_stab; defend_sound blade4"
+claim = "bas bas_4"
 sources = ["c-guard_3233"]
 status = "settled"
+
+[[facts]]
+id = "guard_3233-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_sword_stab; defend_anim human_unarmedblock; death_anim human_death; attack_sound farmersfork_stab; defend_sound blade4"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "guard_3233-spawns"
@@ -1929,23 +3054,68 @@ status = "settled"
 [[facts]]
 id = "guard_3241-identity"
 section = "identity"
-claim = "name 'Guard'; examine 'He tries to keep order around here.'; ops: 1=Talk-to, 2=Attack; size 1; category guard; wander 2; max range 7; respawn 100 ticks"
+claim = "name 'Guard'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-guard_3241"]
 status = "settled"
+
+[[facts]]
+id = "guard_3241-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category guard; wander 2; max range 7; respawn 100 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "guard_3241-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"He tries to keep order around here.\"; the 2011 wiki Guard lists 1 examine texts and none is this one: \"Varies, refer below.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "guard_3241-combat"
 section = "combat"
-claim = "level 19; hitpoints 220; attack 19; defence 14; strength 18; attackbonus 4; strengthbonus 5; stabdefence 18; slashdefence 25; crushdefence 19; magicdefence -4; rangedefence 20; damagetype ^stab_style"
+claim = "level 19; attackbonus 4; strengthbonus 5; stabdefence 18; slashdefence 25; crushdefence 19; magicdefence -4; rangedefence 20"
 sources = ["c-guard_3241"]
 status = "settled"
 
 [[facts]]
+id = "guard_3241-lp"
+section = "combat"
+claim = "Life points 220."
+sources = ["wiki-guard"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 220"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "guard_3241-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 19; defence 14; strength 18; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "guard_3241-anims"
 section = "animations"
-claim = "bas bas_4; attack_anim human_sword_stab; defend_anim human_unarmedblock; death_anim human_death; attack_sound farmersfork_stab; defend_sound blade4"
+claim = "bas bas_4"
 sources = ["c-guard_3241"]
 status = "settled"
+
+[[facts]]
+id = "guard_3241-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_sword_stab; defend_anim human_unarmedblock; death_anim human_death; attack_sound farmersfork_stab; defend_sound blade4"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "guard_3241-spawns"
@@ -1957,23 +3127,59 @@ status = "settled"
 [[facts]]
 id = "edge_guard5-identity"
 section = "identity"
-claim = "name 'Guard'; ops: 2=Attack; size 1; category guard; wander 2; max range 7; respawn 100 ticks"
+claim = "name 'Guard'; ops: 2=Attack; size 1"
 sources = ["c-edge_guard5"]
 status = "settled"
+
+[[facts]]
+id = "edge_guard5-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category guard; wander 2; max range 7; respawn 100 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
 
 [[facts]]
 id = "edge_guard5-combat"
 section = "combat"
-claim = "level 21; hitpoints 220; attack 19; defence 14; strength 18; attackbonus 4; strengthbonus 5; stabdefence 18; slashdefence 25; crushdefence 19; magicdefence -4; rangedefence 20; damagetype ^stab_style"
+claim = "level 21; attackbonus 4; strengthbonus 5; stabdefence 18; slashdefence 25; crushdefence 19; magicdefence -4; rangedefence 20"
 sources = ["c-edge_guard5"]
 status = "settled"
 
 [[facts]]
+id = "edge_guard5-lp"
+section = "combat"
+claim = "Life points 220."
+sources = ["wiki-guard"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 220"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "edge_guard5-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 19; defence 14; strength 18; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "edge_guard5-anims"
 section = "animations"
-claim = "bas bas_105; attack_anim seq_7218; defend_anim seq_7214; death_anim seq_7213; attack_sound farmersfork_stab; defend_sound synth_513; death_sound black_knight_death"
+claim = "bas bas_105"
 sources = ["c-edge_guard5"]
 status = "settled"
+
+[[facts]]
+id = "edge_guard5-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim seq_7218; defend_anim seq_7214; death_anim seq_7213; attack_sound farmersfork_stab; defend_sound synth_513; death_sound black_knight_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "edge_guard5-spawns"
@@ -1985,23 +3191,59 @@ status = "settled"
 [[facts]]
 id = "edge_guard6-identity"
 section = "identity"
-claim = "name 'Guard'; ops: 2=Attack; size 1; category guard; wander 2; max range 7; respawn 100 ticks"
+claim = "name 'Guard'; ops: 2=Attack; size 1"
 sources = ["c-edge_guard6"]
 status = "settled"
+
+[[facts]]
+id = "edge_guard6-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category guard; wander 2; max range 7; respawn 100 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
 
 [[facts]]
 id = "edge_guard6-combat"
 section = "combat"
-claim = "level 21; hitpoints 220; attack 19; defence 14; strength 18; attackbonus 4; strengthbonus 5; stabdefence 18; slashdefence 25; crushdefence 19; magicdefence -4; rangedefence 20; damagetype ^stab_style"
+claim = "level 21; attackbonus 4; strengthbonus 5; stabdefence 18; slashdefence 25; crushdefence 19; magicdefence -4; rangedefence 20"
 sources = ["c-edge_guard6"]
 status = "settled"
 
 [[facts]]
+id = "edge_guard6-lp"
+section = "combat"
+claim = "Life points 220."
+sources = ["wiki-guard"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 220"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "edge_guard6-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 19; defence 14; strength 18; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "edge_guard6-anims"
 section = "animations"
-claim = "bas bas_107; attack_anim seq_7218; defend_anim seq_7214; death_anim seq_7213; attack_sound farmersfork_stab; defend_sound synth_513; death_sound black_knight_death"
+claim = "bas bas_107"
 sources = ["c-edge_guard6"]
 status = "settled"
+
+[[facts]]
+id = "edge_guard6-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim seq_7218; defend_anim seq_7214; death_anim seq_7213; attack_sound farmersfork_stab; defend_sound synth_513; death_sound black_knight_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "edge_guard6-spawns"
@@ -2027,9 +3269,18 @@ status = "settled"
 [[facts]]
 id = "royal_misc_guard-identity"
 section = "identity"
-claim = "name 'Guard'; ops: 1=Talk-to; size 1; wander 0"
+claim = "name 'Guard'; ops: 1=Talk-to; size 1"
 sources = ["c-royal_misc_guard"]
 status = "settled"
+
+[[facts]]
+id = "royal_misc_guard-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
 
 [[facts]]
 id = "royal_misc_guard-spawns"
@@ -2041,9 +3292,27 @@ status = "settled"
 [[facts]]
 id = "royal_etc_guard-identity"
 section = "identity"
-claim = "name 'Guard'; examine 'He's guarding the entrance to the dungeons.'; ops: 1=Talk-to; size 1; wander 0"
+claim = "name 'Guard'; ops: 1=Talk-to; size 1"
 sources = ["c-royal_etc_guard"]
 status = "settled"
+
+[[facts]]
+id = "royal_etc_guard-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "royal_etc_guard-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"He's guarding the entrance to the dungeons.\"; the 2011 wiki Guard lists 1 examine texts and none is this one: \"Varies, refer below.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "royal_etc_guard-spawns"
@@ -2055,9 +3324,18 @@ status = "settled"
 [[facts]]
 id = "mcannonguard1-identity"
 section = "identity"
-claim = "name 'Guard'; examine 'A dwarven guard.'; ops: 1=Talk-to, 2=Attack; size 1"
+claim = "name 'Guard'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-mcannonguard1"]
 status = "settled"
+
+[[facts]]
+id = "mcannonguard1-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A dwarven guard.\"; the 2011 wiki Guard lists 1 examine texts and none is this one: \"Varies, refer below.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "mcannonguard1-anims"
@@ -2065,7 +3343,15 @@ section = "animations"
 claim = "bas bas_2"
 sources = ["c-mcannonguard1"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 297; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 297; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 297 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "mcannonguard1-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 297; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 297; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 297 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "mcannonguard1-spawns"
@@ -2077,9 +3363,18 @@ status = "settled"
 [[facts]]
 id = "mcannonguard2-identity"
 section = "identity"
-claim = "name 'Guard'; examine 'A dwarven guard.'; ops: 1=Talk-to, 2=Attack; size 1"
+claim = "name 'Guard'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-mcannonguard2"]
 status = "settled"
+
+[[facts]]
+id = "mcannonguard2-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A dwarven guard.\"; the 2011 wiki Guard lists 1 examine texts and none is this one: \"Varies, refer below.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "mcannonguard2-anims"
@@ -2087,7 +3382,15 @@ section = "animations"
 claim = "bas bas_2"
 sources = ["c-mcannonguard2"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 297; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 297; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 297 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "mcannonguard2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 297; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 297; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 297 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "mcannonguard2-spawns"
@@ -2099,9 +3402,18 @@ status = "settled"
 [[facts]]
 id = "mcannonguard3-identity"
 section = "identity"
-claim = "name 'Guard'; examine 'A dwarven guard.'; ops: 1=Talk-to, 2=Attack; size 1"
+claim = "name 'Guard'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-mcannonguard3"]
 status = "settled"
+
+[[facts]]
+id = "mcannonguard3-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A dwarven guard.\"; the 2011 wiki Guard lists 1 examine texts and none is this one: \"Varies, refer below.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "mcannonguard3-anims"
@@ -2109,7 +3421,15 @@ section = "animations"
 claim = "bas bas_2"
 sources = ["c-mcannonguard3"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 297; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 297; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 297 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "mcannonguard3-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 297; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 297; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 297 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "mcannonguard3-spawns"
@@ -2121,9 +3441,18 @@ status = "settled"
 [[facts]]
 id = "mcannonguard4-identity"
 section = "identity"
-claim = "name 'Guard'; examine 'A dwarven guard.'; ops: 1=Talk-to, 2=Attack; size 1"
+claim = "name 'Guard'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-mcannonguard4"]
 status = "settled"
+
+[[facts]]
+id = "mcannonguard4-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A dwarven guard.\"; the 2011 wiki Guard lists 1 examine texts and none is this one: \"Varies, refer below.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "mcannonguard4-anims"
@@ -2131,7 +3460,15 @@ section = "animations"
 claim = "bas bas_2"
 sources = ["c-mcannonguard4"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 297; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 297; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 297 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "mcannonguard4-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 297; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 297; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 297 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "mcannonguard4-spawns"
@@ -2213,9 +3550,18 @@ status = "settled"
 [[facts]]
 id = "dttd_ham_guard_1_postquest-identity"
 section = "identity"
-claim = "name 'Guard'; examine 'A guard for the humans against monster group.'; ops: 1=Talk-to, 2=Attack, 3=Pickpocket; size 1"
+claim = "name 'Guard'; ops: 1=Talk-to, 2=Attack, 3=Pickpocket; size 1"
 sources = ["c-dttd_ham_guard_1_postquest"]
 status = "settled"
+
+[[facts]]
+id = "dttd_ham_guard_1_postquest-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A guard for the humans against monster group.\"; the 2011 wiki Guard lists 1 examine texts and none is this one: \"Varies, refer below.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "dttd_ham_guard_1_postquest-spawns"
@@ -2297,14 +3643,32 @@ status = "settled"
 [[facts]]
 id = "tourtrap_qip_desert_mining_guard_1-identity"
 section = "identity"
-claim = "name 'Guard'; examine 'He looks a bit aggressive.'; ops: 1=Talk-to, 2=Attack; size 1; wander 3; max range 40; huntmode cowardly; huntrange 1"
+claim = "name 'Guard'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-tourtrap_qip_desert_mining_guard_1"]
 status = "settled"
 
 [[facts]]
+id = "tourtrap_qip_desert_mining_guard_1-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 3; max range 40; huntmode cowardly; huntrange 1"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "tourtrap_qip_desert_mining_guard_1-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"He looks a bit aggressive.\"; the 2011 wiki Guard lists 1 examine texts and none is this one: \"Varies, refer below.\""
+needs = "a 2011 source for the examine text"
+sources = []
+
+[[facts]]
 id = "tourtrap_qip_desert_mining_guard_1-combat"
 section = "combat"
-claim = "level 45; hitpoints 600; attack 32; defence 32; strength 32; magic 0; ranged 0; attackbonus 9; strengthbonus 14; stabdefence 17; slashdefence 15; crushdefence 19; magicdefence -3; rangedefence 19; damagetype ^slash_style"
+claim = "level 45; attackbonus 9; strengthbonus 14; stabdefence 17; slashdefence 15; crushdefence 19; magicdefence -3; rangedefence 19"
 sources = ["c-tourtrap_qip_desert_mining_guard_1"]
 status = "settled"
 
@@ -2331,33 +3695,38 @@ claim = "2011 wiki Guard lists levels 19, 21, 22"
 sources = ["wiki-guard"]
 
 [[facts]]
-id = "tourtrap_qip_desert_mining_guard_1-lp-conflict"
+id = "tourtrap_qip_desert_mining_guard_1-lp"
 section = "combat"
-claim = "life points of tourtrap_qip_desert_mining_guard_1"
-status = "conflict"
+claim = "Life points 220."
+sources = ["wiki-guard"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 600; the 2011 wiki Guard lists LP 220."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "tourtrap_qip_desert_mining_guard_1-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 32; defence 32; strength 32; magic 0; ranged 0; damagetype ^slash_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 600"
-sources = ["c-tourtrap_qip_desert_mining_guard_1"]
-[[facts.alternatives]]
-claim = "2011 wiki Guard lists LP 220"
-sources = ["wiki-guard"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 600"
-sources = ["c-tourtrap_qip_desert_mining_guard_1"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Guard lists LP 220"
-sources = ["wiki-guard"]
 
 [[facts]]
 id = "tourtrap_qip_desert_mining_guard_1-anims"
 section = "animations"
-claim = "bas bas_4; attack_anim human_sword_slash; defend_anim human_sword_def; attack_sound hacksword_slash; defend_sound blade2_mail"
+claim = "bas bas_4"
 sources = ["c-tourtrap_qip_desert_mining_guard_1"]
 status = "settled"
+
+[[facts]]
+id = "tourtrap_qip_desert_mining_guard_1-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_sword_slash; defend_anim human_sword_def; attack_sound hacksword_slash; defend_sound blade2_mail"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "tourtrap_qip_desert_mining_guard_1-spawns"
@@ -2369,9 +3738,18 @@ status = "settled"
 [[facts]]
 id = "tourtrap_qip_desert_mining_guard_2-identity"
 section = "identity"
-claim = "name 'Guard'; examine 'He looks a bit aggressive.'; ops: 1=Talk-to, 2=Attack; size 1"
+claim = "name 'Guard'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-tourtrap_qip_desert_mining_guard_2"]
 status = "settled"
+
+[[facts]]
+id = "tourtrap_qip_desert_mining_guard_2-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"He looks a bit aggressive.\"; the 2011 wiki Guard lists 1 examine texts and none is this one: \"Varies, refer below.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "tourtrap_qip_desert_mining_guard_2-spawns"
@@ -2383,9 +3761,18 @@ status = "settled"
 [[facts]]
 id = "tourtrap_qip_desert_mining_guard_3-identity"
 section = "identity"
-claim = "name 'Guard'; examine 'He looks a bit aggressive.'; ops: 1=Talk-to, 2=Attack; size 1"
+claim = "name 'Guard'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-tourtrap_qip_desert_mining_guard_3"]
 status = "settled"
+
+[[facts]]
+id = "tourtrap_qip_desert_mining_guard_3-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"He looks a bit aggressive.\"; the 2011 wiki Guard lists 1 examine texts and none is this one: \"Varies, refer below.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "tourtrap_qip_desert_mining_guard_3-spawns"
@@ -2397,9 +3784,18 @@ status = "settled"
 [[facts]]
 id = "tourtrap_qip_desert_mining_guard_4-identity"
 section = "identity"
-claim = "name 'Guard'; examine 'He looks a bit aggressive.'; ops: 1=Talk-to, 2=Attack; size 1"
+claim = "name 'Guard'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-tourtrap_qip_desert_mining_guard_4"]
 status = "settled"
+
+[[facts]]
+id = "tourtrap_qip_desert_mining_guard_4-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"He looks a bit aggressive.\"; the 2011 wiki Guard lists 1 examine texts and none is this one: \"Varies, refer below.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "tourtrap_qip_desert_mining_guard_4-spawns"
@@ -2411,9 +3807,18 @@ status = "settled"
 [[facts]]
 id = "tourtrap_qip_desert_mining_guard_5-identity"
 section = "identity"
-claim = "name 'Guard'; examine 'He looks a bit aggressive.'; ops: 1=Talk-to, 2=Attack; size 1"
+claim = "name 'Guard'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-tourtrap_qip_desert_mining_guard_5"]
 status = "settled"
+
+[[facts]]
+id = "tourtrap_qip_desert_mining_guard_5-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"He looks a bit aggressive.\"; the 2011 wiki Guard lists 1 examine texts and none is this one: \"Varies, refer below.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "tourtrap_qip_desert_mining_guard_5-spawns"
@@ -2425,14 +3830,32 @@ status = "settled"
 [[facts]]
 id = "tourtrap_qip_desert_mining_guard_6-identity"
 section = "identity"
-claim = "name 'Guard'; examine 'He looks a bit aggressive.'; ops: 1=Talk-to, 2=Attack; size 1; wander 3; max range 40; huntmode cowardly; huntrange 1"
+claim = "name 'Guard'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-tourtrap_qip_desert_mining_guard_6"]
 status = "settled"
 
 [[facts]]
+id = "tourtrap_qip_desert_mining_guard_6-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 3; max range 40; huntmode cowardly; huntrange 1"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "tourtrap_qip_desert_mining_guard_6-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"He looks a bit aggressive.\"; the 2011 wiki Guard lists 1 examine texts and none is this one: \"Varies, refer below.\""
+needs = "a 2011 source for the examine text"
+sources = []
+
+[[facts]]
 id = "tourtrap_qip_desert_mining_guard_6-combat"
 section = "combat"
-claim = "level 45; hitpoints 600; attack 32; defence 32; strength 32; magic 0; ranged 0; attackbonus 9; strengthbonus 14; stabdefence 17; slashdefence 15; crushdefence 19; magicdefence -3; rangedefence 19; damagetype ^slash_style"
+claim = "level 45; attackbonus 9; strengthbonus 14; stabdefence 17; slashdefence 15; crushdefence 19; magicdefence -3; rangedefence 19"
 sources = ["c-tourtrap_qip_desert_mining_guard_6"]
 status = "settled"
 
@@ -2459,33 +3882,38 @@ claim = "2011 wiki Guard lists levels 19, 21, 22"
 sources = ["wiki-guard"]
 
 [[facts]]
-id = "tourtrap_qip_desert_mining_guard_6-lp-conflict"
+id = "tourtrap_qip_desert_mining_guard_6-lp"
 section = "combat"
-claim = "life points of tourtrap_qip_desert_mining_guard_6"
-status = "conflict"
+claim = "Life points 220."
+sources = ["wiki-guard"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 600; the 2011 wiki Guard lists LP 220."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "tourtrap_qip_desert_mining_guard_6-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 32; defence 32; strength 32; magic 0; ranged 0; damagetype ^slash_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 600"
-sources = ["c-tourtrap_qip_desert_mining_guard_6"]
-[[facts.alternatives]]
-claim = "2011 wiki Guard lists LP 220"
-sources = ["wiki-guard"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 600"
-sources = ["c-tourtrap_qip_desert_mining_guard_6"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Guard lists LP 220"
-sources = ["wiki-guard"]
 
 [[facts]]
 id = "tourtrap_qip_desert_mining_guard_6-anims"
 section = "animations"
-claim = "bas bas_4; attack_anim human_sword_slash; defend_anim human_sword_def; attack_sound hacksword_slash; defend_sound blade2_mail"
+claim = "bas bas_4"
 sources = ["c-tourtrap_qip_desert_mining_guard_6"]
 status = "settled"
+
+[[facts]]
+id = "tourtrap_qip_desert_mining_guard_6-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_sword_slash; defend_anim human_sword_def; attack_sound hacksword_slash; defend_sound blade2_mail"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "tourtrap_qip_desert_mining_guard_6-spawns"
@@ -2497,14 +3925,23 @@ status = "settled"
 [[facts]]
 id = "tourtrap_qip_desert_mining_guard_still_1-identity"
 section = "identity"
-claim = "name 'Guard'; ops: 1=Talk-to, 2=Attack; size 1; wander 1; max range 1; respawn 100 ticks"
+claim = "name 'Guard'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-tourtrap_qip_desert_mining_guard_still_1"]
 status = "settled"
 
 [[facts]]
+id = "tourtrap_qip_desert_mining_guard_still_1-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 1; max range 1; respawn 100 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
 id = "tourtrap_qip_desert_mining_guard_still_1-combat"
 section = "combat"
-claim = "level 45; hitpoints 600; attack 32; defence 39; strength 32; magic 0; ranged 0; attackbonus 9; strengthbonus 14; stabdefence 17; slashdefence 15; crushdefence 19; magicdefence -3; rangedefence 19; damagetype ^slash_style"
+claim = "level 45; attackbonus 9; strengthbonus 14; stabdefence 17; slashdefence 15; crushdefence 19; magicdefence -3; rangedefence 19"
 sources = ["c-tourtrap_qip_desert_mining_guard_still_1"]
 status = "settled"
 
@@ -2531,33 +3968,38 @@ claim = "2011 wiki Guard lists levels 19, 21, 22"
 sources = ["wiki-guard"]
 
 [[facts]]
-id = "tourtrap_qip_desert_mining_guard_still_1-lp-conflict"
+id = "tourtrap_qip_desert_mining_guard_still_1-lp"
 section = "combat"
-claim = "life points of tourtrap_qip_desert_mining_guard_still_1"
-status = "conflict"
+claim = "Life points 220."
+sources = ["wiki-guard"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 600; the 2011 wiki Guard lists LP 220."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "tourtrap_qip_desert_mining_guard_still_1-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 32; defence 39; strength 32; magic 0; ranged 0; damagetype ^slash_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 600"
-sources = ["c-tourtrap_qip_desert_mining_guard_still_1"]
-[[facts.alternatives]]
-claim = "2011 wiki Guard lists LP 220"
-sources = ["wiki-guard"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 600"
-sources = ["c-tourtrap_qip_desert_mining_guard_still_1"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Guard lists LP 220"
-sources = ["wiki-guard"]
 
 [[facts]]
 id = "tourtrap_qip_desert_mining_guard_still_1-anims"
 section = "animations"
-claim = "bas bas_4; attack_anim human_sword_slash; defend_anim human_sword_def; attack_sound hacksword_slash; defend_sound blade2_mail"
+claim = "bas bas_4"
 sources = ["c-tourtrap_qip_desert_mining_guard_still_1"]
 status = "settled"
+
+[[facts]]
+id = "tourtrap_qip_desert_mining_guard_still_1-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_sword_slash; defend_anim human_sword_def; attack_sound hacksword_slash; defend_sound blade2_mail"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "tourtrap_qip_desert_mining_guard_still_1-spawns"
@@ -2569,14 +4011,23 @@ status = "settled"
 [[facts]]
 id = "tourtrap_qip_desert_mining_guard_still_2-identity"
 section = "identity"
-claim = "name 'Guard'; ops: 1=Talk-to, 2=Attack; size 1; wander 1; max range 1; respawn 100 ticks"
+claim = "name 'Guard'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-tourtrap_qip_desert_mining_guard_still_2"]
 status = "settled"
 
 [[facts]]
+id = "tourtrap_qip_desert_mining_guard_still_2-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 1; max range 1; respawn 100 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
 id = "tourtrap_qip_desert_mining_guard_still_2-combat"
 section = "combat"
-claim = "level 45; hitpoints 600; attack 32; defence 39; strength 32; magic 0; ranged 0; attackbonus 9; strengthbonus 14; stabdefence 17; slashdefence 15; crushdefence 19; magicdefence -3; rangedefence 19; damagetype ^slash_style"
+claim = "level 45; attackbonus 9; strengthbonus 14; stabdefence 17; slashdefence 15; crushdefence 19; magicdefence -3; rangedefence 19"
 sources = ["c-tourtrap_qip_desert_mining_guard_still_2"]
 status = "settled"
 
@@ -2603,33 +4054,38 @@ claim = "2011 wiki Guard lists levels 19, 21, 22"
 sources = ["wiki-guard"]
 
 [[facts]]
-id = "tourtrap_qip_desert_mining_guard_still_2-lp-conflict"
+id = "tourtrap_qip_desert_mining_guard_still_2-lp"
 section = "combat"
-claim = "life points of tourtrap_qip_desert_mining_guard_still_2"
-status = "conflict"
+claim = "Life points 220."
+sources = ["wiki-guard"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 600; the 2011 wiki Guard lists LP 220."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "tourtrap_qip_desert_mining_guard_still_2-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 32; defence 39; strength 32; magic 0; ranged 0; damagetype ^slash_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 600"
-sources = ["c-tourtrap_qip_desert_mining_guard_still_2"]
-[[facts.alternatives]]
-claim = "2011 wiki Guard lists LP 220"
-sources = ["wiki-guard"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 600"
-sources = ["c-tourtrap_qip_desert_mining_guard_still_2"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Guard lists LP 220"
-sources = ["wiki-guard"]
 
 [[facts]]
 id = "tourtrap_qip_desert_mining_guard_still_2-anims"
 section = "animations"
-claim = "bas bas_4; attack_anim human_sword_slash; defend_anim human_sword_def; attack_sound hacksword_slash; defend_sound blade2_mail"
+claim = "bas bas_4"
 sources = ["c-tourtrap_qip_desert_mining_guard_still_2"]
 status = "settled"
+
+[[facts]]
+id = "tourtrap_qip_desert_mining_guard_still_2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_sword_slash; defend_anim human_sword_def; attack_sound hacksword_slash; defend_sound blade2_mail"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "tourtrap_qip_desert_mining_guard_still_2-spawns"
@@ -2641,14 +4097,23 @@ status = "settled"
 [[facts]]
 id = "tourtrap_qip_desert_mining_guard_still_3-identity"
 section = "identity"
-claim = "name 'Guard'; ops: 1=Talk-to, 2=Attack; size 1; wander 1; max range 1; respawn 100 ticks"
+claim = "name 'Guard'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-tourtrap_qip_desert_mining_guard_still_3"]
 status = "settled"
 
 [[facts]]
+id = "tourtrap_qip_desert_mining_guard_still_3-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 1; max range 1; respawn 100 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
 id = "tourtrap_qip_desert_mining_guard_still_3-combat"
 section = "combat"
-claim = "level 45; hitpoints 600; attack 32; defence 39; strength 32; magic 0; ranged 0; attackbonus 9; strengthbonus 14; stabdefence 17; slashdefence 15; crushdefence 19; magicdefence -3; rangedefence 19; damagetype ^slash_style"
+claim = "level 45; attackbonus 9; strengthbonus 14; stabdefence 17; slashdefence 15; crushdefence 19; magicdefence -3; rangedefence 19"
 sources = ["c-tourtrap_qip_desert_mining_guard_still_3"]
 status = "settled"
 
@@ -2675,33 +4140,38 @@ claim = "2011 wiki Guard lists levels 19, 21, 22"
 sources = ["wiki-guard"]
 
 [[facts]]
-id = "tourtrap_qip_desert_mining_guard_still_3-lp-conflict"
+id = "tourtrap_qip_desert_mining_guard_still_3-lp"
 section = "combat"
-claim = "life points of tourtrap_qip_desert_mining_guard_still_3"
-status = "conflict"
+claim = "Life points 220."
+sources = ["wiki-guard"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 600; the 2011 wiki Guard lists LP 220."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "tourtrap_qip_desert_mining_guard_still_3-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 32; defence 39; strength 32; magic 0; ranged 0; damagetype ^slash_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 600"
-sources = ["c-tourtrap_qip_desert_mining_guard_still_3"]
-[[facts.alternatives]]
-claim = "2011 wiki Guard lists LP 220"
-sources = ["wiki-guard"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 600"
-sources = ["c-tourtrap_qip_desert_mining_guard_still_3"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Guard lists LP 220"
-sources = ["wiki-guard"]
 
 [[facts]]
 id = "tourtrap_qip_desert_mining_guard_still_3-anims"
 section = "animations"
-claim = "bas bas_4; attack_anim human_sword_slash; defend_anim human_sword_def; attack_sound hacksword_slash; defend_sound blade2_mail"
+claim = "bas bas_4"
 sources = ["c-tourtrap_qip_desert_mining_guard_still_3"]
 status = "settled"
+
+[[facts]]
+id = "tourtrap_qip_desert_mining_guard_still_3-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_sword_slash; defend_anim human_sword_def; attack_sound hacksword_slash; defend_sound blade2_mail"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "tourtrap_qip_desert_mining_guard_still_3-spawns"
@@ -2713,14 +4183,23 @@ status = "settled"
 [[facts]]
 id = "tourtrap_qip_rowdy_desert_mining_guard_1-identity"
 section = "identity"
-claim = "name 'Guard'; ops: 1=Talk-to, 2=Attack; size 1; wander 3; max range 40; huntmode cowardly; huntrange 1"
+claim = "name 'Guard'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-tourtrap_qip_rowdy_desert_mining_guard_1"]
 status = "settled"
 
 [[facts]]
+id = "tourtrap_qip_rowdy_desert_mining_guard_1-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 3; max range 40; huntmode cowardly; huntrange 1"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
 id = "tourtrap_qip_rowdy_desert_mining_guard_1-combat"
 section = "combat"
-claim = "level 45; hitpoints 600; attack 32; defence 32; strength 32; magic 0; ranged 0; attackbonus 9; strengthbonus 14; stabdefence 17; slashdefence 15; crushdefence 19; magicdefence -3; rangedefence 19; damagetype ^slash_style"
+claim = "level 45; attackbonus 9; strengthbonus 14; stabdefence 17; slashdefence 15; crushdefence 19; magicdefence -3; rangedefence 19"
 sources = ["c-tourtrap_qip_rowdy_desert_mining_guard_1"]
 status = "settled"
 
@@ -2747,33 +4226,38 @@ claim = "2011 wiki Guard lists levels 19, 21, 22"
 sources = ["wiki-guard"]
 
 [[facts]]
-id = "tourtrap_qip_rowdy_desert_mining_guard_1-lp-conflict"
+id = "tourtrap_qip_rowdy_desert_mining_guard_1-lp"
 section = "combat"
-claim = "life points of tourtrap_qip_rowdy_desert_mining_guard_1"
-status = "conflict"
+claim = "Life points 220."
+sources = ["wiki-guard"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 600; the 2011 wiki Guard lists LP 220."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "tourtrap_qip_rowdy_desert_mining_guard_1-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 32; defence 32; strength 32; magic 0; ranged 0; damagetype ^slash_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 600"
-sources = ["c-tourtrap_qip_rowdy_desert_mining_guard_1"]
-[[facts.alternatives]]
-claim = "2011 wiki Guard lists LP 220"
-sources = ["wiki-guard"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 600"
-sources = ["c-tourtrap_qip_rowdy_desert_mining_guard_1"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Guard lists LP 220"
-sources = ["wiki-guard"]
 
 [[facts]]
 id = "tourtrap_qip_rowdy_desert_mining_guard_1-anims"
 section = "animations"
-claim = "bas bas_4; attack_anim human_sword_slash; defend_anim human_sword_def; attack_sound hacksword_slash; defend_sound blade2_mail"
+claim = "bas bas_4"
 sources = ["c-tourtrap_qip_rowdy_desert_mining_guard_1"]
 status = "settled"
+
+[[facts]]
+id = "tourtrap_qip_rowdy_desert_mining_guard_1-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_sword_slash; defend_anim human_sword_def; attack_sound hacksword_slash; defend_sound blade2_mail"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "tourtrap_qip_rowdy_desert_mining_guard_1-spawns"
@@ -2785,9 +4269,18 @@ status = "settled"
 [[facts]]
 id = "frisd_izso_viking_shouter-identity"
 section = "identity"
-claim = "name 'Guard'; examine 'A guard on insult duty.'; ops: 1=Talk-to, 3=Watch-shouting; size 1"
+claim = "name 'Guard'; ops: 1=Talk-to, 3=Watch-shouting; size 1"
 sources = ["c-frisd_izso_viking_shouter"]
 status = "settled"
+
+[[facts]]
+id = "frisd_izso_viking_shouter-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A guard on insult duty.\"; the 2011 wiki Guard lists 1 examine texts and none is this one: \"Varies, refer below.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "frisd_izso_viking_shouter-spawns"
@@ -2799,9 +4292,18 @@ status = "settled"
 [[facts]]
 id = "frisd_iznot_viking_shouter-identity"
 section = "identity"
-claim = "name 'Guard'; ops: 1=Talk-to, 3=Watch-shouting; size 1; wander 0"
+claim = "name 'Guard'; ops: 1=Talk-to, 3=Watch-shouting; size 1"
 sources = ["c-frisd_iznot_viking_shouter"]
 status = "settled"
+
+[[facts]]
+id = "frisd_iznot_viking_shouter-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
 
 [[facts]]
 id = "frisd_iznot_viking_shouter-spawns"
@@ -2827,9 +4329,18 @@ status = "settled"
 [[facts]]
 id = "fris_r_guardizso2-identity"
 section = "identity"
-claim = "name 'Guard'; examine 'One of King Sorvott's militia.'; ops: 1=Talk-to; size 1"
+claim = "name 'Guard'; ops: 1=Talk-to; size 1"
 sources = ["c-fris_r_guardizso2"]
 status = "settled"
+
+[[facts]]
+id = "fris_r_guardizso2-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"One of King Sorvott's militia.\"; the 2011 wiki Guard lists 1 examine texts and none is this one: \"Varies, refer below.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "fris_r_guardizso2-spawns"
@@ -2841,9 +4352,18 @@ status = "settled"
 [[facts]]
 id = "dorgesh_guard1-identity"
 section = "identity"
-claim = "name 'Guard'; examine 'He keeps order in the city.'; ops: 1=Talk-to, 2=Attack; size 1"
+claim = "name 'Guard'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-dorgesh_guard1"]
 status = "settled"
+
+[[facts]]
+id = "dorgesh_guard1-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"He keeps order in the city.\"; the 2011 wiki Guard lists 1 examine texts and none is this one: \"Varies, refer below.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "dorgesh_guard1-anims"
@@ -2851,7 +4371,15 @@ section = "animations"
 claim = "bas bas_214"
 sources = ["c-dorgesh_guard1"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1383; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1383; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1383 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "dorgesh_guard1-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1383; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1383; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1383 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "dorgesh_guard1-spawns"
@@ -2863,9 +4391,18 @@ status = "settled"
 [[facts]]
 id = "dorgesh_guard2-identity"
 section = "identity"
-claim = "name 'Guard'; examine 'He keeps order in the city.'; ops: 1=Talk-to, 2=Attack; size 1"
+claim = "name 'Guard'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-dorgesh_guard2"]
 status = "settled"
+
+[[facts]]
+id = "dorgesh_guard2-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"He keeps order in the city.\"; the 2011 wiki Guard lists 1 examine texts and none is this one: \"Varies, refer below.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "dorgesh_guard2-anims"
@@ -2873,7 +4410,15 @@ section = "animations"
 claim = "bas bas_214"
 sources = ["c-dorgesh_guard2"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1383; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1383; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1383 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "dorgesh_guard2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1383; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1383; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1383 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "dorgesh_guard2-spawns"
@@ -2885,9 +4430,18 @@ status = "settled"
 [[facts]]
 id = "fai_varrock_guard-identity"
 section = "identity"
-claim = "name 'Guard'; examine 'He tries to keep order around here. His bizarre uniform isn't helping.'; ops: 2=Attack; size 1"
+claim = "name 'Guard'; ops: 2=Attack; size 1"
 sources = ["c-fai_varrock_guard"]
 status = "settled"
+
+[[facts]]
+id = "fai_varrock_guard-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"He tries to keep order around here. His bizarre uniform isn't helping.\"; the 2011 wiki Guard lists 1 examine texts and none is this one: \"Varies, refer below.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "fai_varrock_guard-spawns"
@@ -2913,9 +4467,18 @@ status = "settled"
 [[facts]]
 id = "kr_court_house_guard_01-identity"
 section = "identity"
-claim = "name 'Guard'; examine 'An officer of the law.'; ops: 1=Talk-to; size 1"
+claim = "name 'Guard'; ops: 1=Talk-to; size 1"
 sources = ["c-kr_court_house_guard_01"]
 status = "settled"
+
+[[facts]]
+id = "kr_court_house_guard_01-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"An officer of the law.\"; the 2011 wiki Guard lists 1 examine texts and none is this one: \"Varies, refer below.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "kr_court_house_guard_01-spawns"
@@ -2927,9 +4490,18 @@ status = "settled"
 [[facts]]
 id = "kr_court_house_guard_02-identity"
 section = "identity"
-claim = "name 'Guard'; examine 'An officer of the law.'; ops: 1=Talk-to; size 1"
+claim = "name 'Guard'; ops: 1=Talk-to; size 1"
 sources = ["c-kr_court_house_guard_02"]
 status = "settled"
+
+[[facts]]
+id = "kr_court_house_guard_02-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"An officer of the law.\"; the 2011 wiki Guard lists 1 examine texts and none is this one: \"Varies, refer below.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "kr_court_house_guard_02-spawns"
@@ -2941,9 +4513,27 @@ status = "settled"
 [[facts]]
 id = "kr_keep_guard_hair-identity"
 section = "identity"
-claim = "name 'Guard'; examine 'Primping with combs and hair clips.'; ops: none; size 1; wander 0"
+claim = "name 'Guard'; ops: none; size 1"
 sources = ["c-kr_keep_guard_hair"]
 status = "settled"
+
+[[facts]]
+id = "kr_keep_guard_hair-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "kr_keep_guard_hair-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"Primping with combs and hair clips.\"; the 2011 wiki Guard lists 1 examine texts and none is this one: \"Varies, refer below.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "kr_keep_guard_hair-spawns"
@@ -2955,9 +4545,27 @@ status = "settled"
 [[facts]]
 id = "lotg_goblin_guard_blue-identity"
 section = "identity"
-claim = "name 'Guard'; examine 'A guard wearing blue armour.'; ops: 1=Talk-to; size 1; wander 0"
+claim = "name 'Guard'; ops: 1=Talk-to; size 1"
 sources = ["c-lotg_goblin_guard_blue"]
 status = "settled"
+
+[[facts]]
+id = "lotg_goblin_guard_blue-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "lotg_goblin_guard_blue-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A guard wearing blue armour.\"; the 2011 wiki Guard lists 1 examine texts and none is this one: \"Varies, refer below.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "lotg_goblin_guard_blue-spawns"
@@ -2969,9 +4577,27 @@ status = "settled"
 [[facts]]
 id = "lotg_goblin_guard_orange-identity"
 section = "identity"
-claim = "name 'Guard'; examine 'A guard wearing orange armour.'; ops: 1=Talk-to; size 1; wander 0"
+claim = "name 'Guard'; ops: 1=Talk-to; size 1"
 sources = ["c-lotg_goblin_guard_orange"]
 status = "settled"
+
+[[facts]]
+id = "lotg_goblin_guard_orange-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "lotg_goblin_guard_orange-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A guard wearing orange armour.\"; the 2011 wiki Guard lists 1 examine texts and none is this one: \"Varies, refer below.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "lotg_goblin_guard_orange-spawns"
@@ -2983,9 +4609,27 @@ status = "settled"
 [[facts]]
 id = "lotg_goblin_guard_black-identity"
 section = "identity"
-claim = "name 'Guard'; examine 'A guard wearing black armour.'; ops: 1=Talk-to; size 1; wander 0"
+claim = "name 'Guard'; ops: 1=Talk-to; size 1"
 sources = ["c-lotg_goblin_guard_black"]
 status = "settled"
+
+[[facts]]
+id = "lotg_goblin_guard_black-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "lotg_goblin_guard_black-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A guard wearing black armour.\"; the 2011 wiki Guard lists 1 examine texts and none is this one: \"Varies, refer below.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "lotg_goblin_guard_black-spawns"
@@ -2997,9 +4641,27 @@ status = "settled"
 [[facts]]
 id = "lotg_goblin_guard_white-identity"
 section = "identity"
-claim = "name 'Guard'; examine 'A guard wearing white armour.'; ops: 1=Talk-to; size 1; wander 0"
+claim = "name 'Guard'; ops: 1=Talk-to; size 1"
 sources = ["c-lotg_goblin_guard_white"]
 status = "settled"
+
+[[facts]]
+id = "lotg_goblin_guard_white-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "lotg_goblin_guard_white-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A guard wearing white armour.\"; the 2011 wiki Guard lists 1 examine texts and none is this one: \"Varies, refer below.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "lotg_goblin_guard_white-spawns"
@@ -3011,9 +4673,27 @@ status = "settled"
 [[facts]]
 id = "lotg_goblin_guard_purple-identity"
 section = "identity"
-claim = "name 'Guard'; examine 'A guard wearing purple armour.'; ops: 1=Talk-to; size 1; wander 0"
+claim = "name 'Guard'; ops: 1=Talk-to; size 1"
 sources = ["c-lotg_goblin_guard_purple"]
 status = "settled"
+
+[[facts]]
+id = "lotg_goblin_guard_purple-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "lotg_goblin_guard_purple-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A guard wearing purple armour.\"; the 2011 wiki Guard lists 1 examine texts and none is this one: \"Varies, refer below.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "lotg_goblin_guard_purple-spawns"
@@ -3025,9 +4705,27 @@ status = "settled"
 [[facts]]
 id = "lotg_goblin_guard_yellow-identity"
 section = "identity"
-claim = "name 'Guard'; examine 'A guard wearing yellow armour.'; ops: 1=Talk-to; size 1; wander 0"
+claim = "name 'Guard'; ops: 1=Talk-to; size 1"
 sources = ["c-lotg_goblin_guard_yellow"]
 status = "settled"
+
+[[facts]]
+id = "lotg_goblin_guard_yellow-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "lotg_goblin_guard_yellow-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A guard wearing yellow armour.\"; the 2011 wiki Guard lists 1 examine texts and none is this one: \"Varies, refer below.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "lotg_goblin_guard_yellow-spawns"
@@ -3039,9 +4737,18 @@ status = "settled"
 [[facts]]
 id = "sops_guardian-identity"
 section = "identity"
-claim = "name 'Guard'; examine 'He thumps people who cheat.'; ops: 1=Talk-to; size 1"
+claim = "name 'Guard'; ops: 1=Talk-to; size 1"
 sources = ["c-sops_guardian"]
 status = "settled"
+
+[[facts]]
+id = "sops_guardian-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"He thumps people who cheat.\"; the 2011 wiki Guard lists 1 examine texts and none is this one: \"Varies, refer below.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "sops_guardian-spawns"
@@ -3053,23 +4760,59 @@ status = "settled"
 [[facts]]
 id = "zemo_fai_varrock_guard-identity"
 section = "identity"
-claim = "name 'Guard'; ops: 2=Attack, 3=Pickpocket; size 1; category guard; wander 2; max range 7; respawn 100 ticks"
+claim = "name 'Guard'; ops: 2=Attack, 3=Pickpocket; size 1"
 sources = ["c-zemo_fai_varrock_guard"]
 status = "settled"
+
+[[facts]]
+id = "zemo_fai_varrock_guard-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category guard; wander 2; max range 7; respawn 100 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
 
 [[facts]]
 id = "zemo_fai_varrock_guard-combat"
 section = "combat"
-claim = "level 21; hitpoints 220; attack 19; defence 14; strength 18; attackbonus 4; strengthbonus 5; stabdefence 18; slashdefence 25; crushdefence 19; magicdefence -4; rangedefence 20; damagetype ^stab_style"
+claim = "level 21; attackbonus 4; strengthbonus 5; stabdefence 18; slashdefence 25; crushdefence 19; magicdefence -4; rangedefence 20"
 sources = ["c-zemo_fai_varrock_guard"]
 status = "settled"
 
 [[facts]]
+id = "zemo_fai_varrock_guard-lp"
+section = "combat"
+claim = "Life points 220."
+sources = ["wiki-guard"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 220"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "zemo_fai_varrock_guard-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 19; defence 14; strength 18; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "zemo_fai_varrock_guard-anims"
 section = "animations"
-claim = "bas bas_95; attack_anim human_sword_stab; defend_anim human_unarmedblock; death_anim human_death; attack_sound farmersfork_stab; defend_sound blade4"
+claim = "bas bas_95"
 sources = ["c-zemo_fai_varrock_guard"]
 status = "settled"
+
+[[facts]]
+id = "zemo_fai_varrock_guard-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_sword_stab; defend_anim human_unarmedblock; death_anim human_death; attack_sound farmersfork_stab; defend_sound blade4"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "zemo_fai_varrock_guard-spawns"
@@ -3333,9 +5076,27 @@ status = "settled"
 [[facts]]
 id = "thigui_registryguard-identity"
 section = "identity"
-claim = "name 'Guard'; examine 'The key to the vault lever hangs from his belt.'; ops: 1=Talk-to, 3=Steal-from, 4=Lure, 5=Knock-out; size 1; wander 0"
+claim = "name 'Guard'; ops: 1=Talk-to, 3=Steal-from, 4=Lure, 5=Knock-out; size 1"
 sources = ["c-thigui_registryguard"]
 status = "settled"
+
+[[facts]]
+id = "thigui_registryguard-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "thigui_registryguard-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"The key to the vault lever hangs from his belt.\"; the 2011 wiki Guard lists 1 examine texts and none is this one: \"Varies, refer below.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "thigui_registryguard-spawns"

@@ -206,7 +206,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Spider after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -223,16 +223,52 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "spider-identity"
 section = "identity"
-claim = "name 'Spider'; examine 'Incey wincey.'; ops: 2=Attack; size 1; wander 8; max range 10; respawn 70 ticks"
+claim = "name 'Spider'; ops: 2=Attack; size 1"
 sources = ["c-spider"]
 status = "settled"
 
 [[facts]]
+id = "spider-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 8; max range 10; respawn 70 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "spider-examine"
+section = "identity"
+claim = "Examine text \"Incey wincey.\"."
+sources = ["wiki-spider"]
+status = "single"
+note = "The 2011 wiki writes \"Incey wincey. (level 1)\"; the bracketed end is the wiki's own annotation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "spider-combat"
 section = "combat"
-claim = "level 1; hitpoints 20; attackbonus -35; strengthbonus -58; stabdefence -53; slashdefence -53; crushdefence -53; magicdefence -53; rangedefence -53; damagetype ^stab_style"
+claim = "level 1; attackbonus -35; strengthbonus -58; stabdefence -53; slashdefence -53; crushdefence -53; magicdefence -53; rangedefence -53"
 sources = ["c-spider"]
 status = "settled"
+
+[[facts]]
+id = "spider-lp"
+section = "combat"
+claim = "Life points: one of 20, 220 (the wiki page covers several variants)."
+sources = ["wiki-spider"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 20"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "spider-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "spider-void"
@@ -245,9 +281,18 @@ needs = "a May 2011 source; Void is 634"
 [[facts]]
 id = "spider-anims"
 section = "animations"
-claim = "bas bas_99; attack_anim small_spider_update_attack; defend_anim small_spider_update_defend; death_anim small_spider_update_death; attack_sound small_spider_attack; defend_sound small_spider_hit; death_sound small_spider_death"
+claim = "bas bas_99"
 sources = ["c-spider"]
 status = "settled"
+
+[[facts]]
+id = "spider-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim small_spider_update_attack; defend_anim small_spider_update_defend; death_anim small_spider_update_death; attack_sound small_spider_attack; defend_sound small_spider_hit; death_sound small_spider_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "spider-spawns"
@@ -259,23 +304,68 @@ status = "settled"
 [[facts]]
 id = "upass_little_spider-identity"
 section = "identity"
-claim = "name 'Spider'; examine 'Incey wincey.'; ops: 2=Attack; size 1; wander 8; max range 10; respawn 70 ticks"
+claim = "name 'Spider'; ops: 2=Attack; size 1"
 sources = ["c-upass_little_spider"]
 status = "settled"
+
+[[facts]]
+id = "upass_little_spider-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 8; max range 10; respawn 70 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "upass_little_spider-examine"
+section = "identity"
+claim = "Examine text \"Incey wincey.\"."
+sources = ["wiki-spider"]
+status = "single"
+note = "The 2011 wiki writes \"Incey wincey. (level 1)\"; the bracketed end is the wiki's own annotation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "upass_little_spider-combat"
 section = "combat"
-claim = "level 1; hitpoints 20; attackbonus -35; strengthbonus -58; stabdefence -53; slashdefence -53; crushdefence -53; magicdefence -53; rangedefence -53; damagetype ^stab_style"
+claim = "level 1; attackbonus -35; strengthbonus -58; stabdefence -53; slashdefence -53; crushdefence -53; magicdefence -53; rangedefence -53"
 sources = ["c-upass_little_spider"]
 status = "settled"
 
 [[facts]]
+id = "upass_little_spider-lp"
+section = "combat"
+claim = "Life points: one of 20, 220 (the wiki page covers several variants)."
+sources = ["wiki-spider"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 20"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "upass_little_spider-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "upass_little_spider-anims"
 section = "animations"
-claim = "bas bas_99; attack_anim small_spider_update_attack; defend_anim small_spider_update_defend; death_anim small_spider_update_death; attack_sound small_spider_attack; defend_sound small_spider_hit; death_sound small_spider_death"
+claim = "bas bas_99"
 sources = ["c-upass_little_spider"]
 status = "settled"
+
+[[facts]]
+id = "upass_little_spider-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim small_spider_update_attack; defend_anim small_spider_update_defend; death_anim small_spider_update_death; attack_sound small_spider_attack; defend_sound small_spider_hit; death_sound small_spider_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "upass_little_spider-spawns"
@@ -287,9 +377,27 @@ status = "settled"
 [[facts]]
 id = "vampire_spider-identity"
 section = "identity"
-claim = "name 'Spider'; examine 'Nasty little creature.'; ops: none; size 1; wander 14; max range 16; huntmode aggressive_ranged; huntrange 2"
+claim = "name 'Spider'; ops: none; size 1"
 sources = ["c-vampire_spider"]
 status = "settled"
+
+[[facts]]
+id = "vampire_spider-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 14; max range 16; huntmode aggressive_ranged; huntrange 2"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "vampire_spider-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"Nasty little creature.\"; the 2011 wiki Spider lists 3 examine texts and none is this one: \"Incey wincey. (level 1)\" | \"Incey wincey... with a nasty bite. (level 24)\" | \"It's an extremely small brown spider, probably very poisonous. (Ape Atoll)\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "vampire_spider-spawns"
@@ -301,23 +409,68 @@ status = "settled"
 [[facts]]
 id = "mm_warehouse_spider-identity"
 section = "identity"
-claim = "name 'Spider'; examine 'It's an extremely small brown spider, probably very poisonous.'; ops: 2=Attack; size 1; wander 8; max range 10; respawn 70 ticks"
+claim = "name 'Spider'; ops: 2=Attack; size 1"
 sources = ["c-mm_warehouse_spider"]
 status = "settled"
+
+[[facts]]
+id = "mm_warehouse_spider-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 8; max range 10; respawn 70 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "mm_warehouse_spider-examine"
+section = "identity"
+claim = "Examine text \"It's an extremely small brown spider, probably very poisonous.\"."
+sources = ["wiki-spider"]
+status = "single"
+note = "The 2011 wiki writes \"It's an extremely small brown spider, probably very poisonous. (Ape Atoll)\"; the bracketed end is the wiki's own annotation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "mm_warehouse_spider-combat"
 section = "combat"
-claim = "level 1; hitpoints 20; attackbonus -35; strengthbonus -58; stabdefence -53; slashdefence -53; crushdefence -53; magicdefence -53; rangedefence -53; damagetype ^stab_style"
+claim = "level 1; attackbonus -35; strengthbonus -58; stabdefence -53; slashdefence -53; crushdefence -53; magicdefence -53; rangedefence -53"
 sources = ["c-mm_warehouse_spider"]
 status = "settled"
 
 [[facts]]
+id = "mm_warehouse_spider-lp"
+section = "combat"
+claim = "Life points: one of 20, 220 (the wiki page covers several variants)."
+sources = ["wiki-spider"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 20"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "mm_warehouse_spider-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "mm_warehouse_spider-anims"
 section = "animations"
-claim = "bas bas_99; attack_anim small_spider_update_attack; defend_anim small_spider_update_defend; death_anim small_spider_update_death; attack_sound small_spider_attack; defend_sound small_spider_hit; death_sound small_spider_death"
+claim = "bas bas_99"
 sources = ["c-mm_warehouse_spider"]
 status = "settled"
+
+[[facts]]
+id = "mm_warehouse_spider-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim small_spider_update_attack; defend_anim small_spider_update_defend; death_anim small_spider_update_death; attack_sound small_spider_attack; defend_sound small_spider_hit; death_sound small_spider_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "mm_warehouse_spider-spawns"
@@ -329,9 +482,27 @@ status = "settled"
 [[facts]]
 id = "mm_cutscene_spider-identity"
 section = "identity"
-claim = "name 'Spider'; examine 'It's an extremely small brown spider, probably very poisonous.'; ops: none; size 1; wander 10"
+claim = "name 'Spider'; ops: none; size 1"
 sources = ["c-mm_cutscene_spider"]
 status = "settled"
+
+[[facts]]
+id = "mm_cutscene_spider-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 10"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "mm_cutscene_spider-examine"
+section = "identity"
+claim = "Examine text \"It's an extremely small brown spider, probably very poisonous.\"."
+sources = ["wiki-spider"]
+status = "single"
+note = "The 2011 wiki writes \"It's an extremely small brown spider, probably very poisonous. (Ape Atoll)\"; the bracketed end is the wiki's own annotation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "mm_cutscene_spider-spawns"
@@ -343,16 +514,34 @@ status = "settled"
 [[facts]]
 id = "sos_pest_spider-identity"
 section = "identity"
-claim = "name 'Spider'; examine 'Incey wincey... with a nasty bite.'; ops: 2=Attack; size 1"
+claim = "name 'Spider'; ops: 2=Attack; size 1"
 sources = ["c-sos_pest_spider"]
 status = "settled"
 
 [[facts]]
+id = "sos_pest_spider-examine"
+section = "identity"
+claim = "Examine text \"Incey wincey... with a nasty bite.\"."
+sources = ["wiki-spider"]
+status = "single"
+note = "The 2011 wiki writes \"Incey wincey... with a nasty bite. (level 24)\"; the bracketed end is the wiki's own annotation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "sos_pest_spider-anims"
 section = "animations"
-claim = "bas bas_99; attack_anim small_spider_update_attack; defend_anim small_spider_update_defend; death_anim small_spider_update_death; attack_sound small_spider_attack; defend_sound small_spider_hit; death_sound small_spider_death"
+claim = "bas bas_99"
 sources = ["c-sos_pest_spider"]
 status = "settled"
+
+[[facts]]
+id = "sos_pest_spider-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim small_spider_update_attack; defend_anim small_spider_update_defend; death_anim small_spider_update_death; attack_sound small_spider_attack; defend_sound small_spider_hit; death_sound small_spider_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "sos_pest_spider-spawns"
@@ -364,9 +553,18 @@ status = "settled"
 [[facts]]
 id = "easter08_spider-identity"
 section = "identity"
-claim = "name 'Spider'; examine 'It's searching for crumbs of chocolate.'; ops: none; size 1"
+claim = "name 'Spider'; ops: none; size 1"
 sources = ["c-easter08_spider"]
 status = "settled"
+
+[[facts]]
+id = "easter08_spider-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"It's searching for crumbs of chocolate.\"; the 2011 wiki Spider lists 3 examine texts and none is this one: \"Incey wincey. (level 1)\" | \"Incey wincey... with a nasty bite. (level 24)\" | \"It's an extremely small brown spider, probably very poisonous. (Ape Atoll)\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "easter08_spider-spawns"
@@ -378,9 +576,18 @@ status = "settled"
 [[facts]]
 id = "hw09_spider_in_bath_there-identity"
 section = "identity"
-claim = "name 'Spider'; examine 'This spider is not budging from the bathtub.'; ops: 1=Talk-to; size 2"
+claim = "name 'Spider'; ops: 1=Talk-to; size 2"
 sources = ["c-hw09_spider_in_bath_there"]
 status = "settled"
+
+[[facts]]
+id = "hw09_spider_in_bath_there-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"This spider is not budging from the bathtub.\"; the 2011 wiki Spider lists 3 examine texts and none is this one: \"Incey wincey. (level 1)\" | \"Incey wincey... with a nasty bite. (level 24)\" | \"It's an extremely small brown spider, probably very poisonous. (Ape Atoll)\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "hw09_spider_in_bath_there-spawns"

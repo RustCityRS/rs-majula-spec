@@ -251,7 +251,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Rat after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -268,16 +268,51 @@ gapkind = "wiki drop item missing from our table"
 [[facts]]
 id = "rat-identity"
 section = "identity"
-claim = "name 'Rat'; examine 'A popular dwarven delicacy.'; ops: 2=Attack; size 1; wander 15; max range 17; respawn 4 ticks; defaultmode wander"
+claim = "name 'Rat'; ops: 2=Attack; size 1"
 sources = ["c-rat"]
 status = "settled"
 
 [[facts]]
+id = "rat-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 15; max range 17; respawn 4 ticks; defaultmode wander"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "rat-examine"
+section = "identity"
+claim = "Examine text \"A popular dwarven delicacy.\"."
+sources = ["wiki-rat"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "rat-combat"
 section = "combat"
-claim = "level 1; hitpoints 20; attackbonus -47; strengthbonus -53; stabdefence -42; slashdefence -42; crushdefence -42; magicdefence -42; rangedefence -42; damagetype ^crush_style"
+claim = "level 1; attackbonus -47; strengthbonus -53; stabdefence -42; slashdefence -42; crushdefence -42; magicdefence -42; rangedefence -42"
 sources = ["c-rat"]
 status = "settled"
+
+[[facts]]
+id = "rat-lp"
+section = "combat"
+claim = "Life points 20."
+sources = ["wiki-rat"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 20"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "rat-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "rat-void"
@@ -290,9 +325,18 @@ needs = "a May 2011 source; Void is 634"
 [[facts]]
 id = "rat-anims"
 section = "animations"
-claim = "bas bas_101; attack_anim seq_2705; defend_anim seq_2706; death_anim seq_2707; attack_sound rat_attack; defend_sound rat_hit; death_sound rat_death"
+claim = "bas bas_101"
 sources = ["c-rat"]
 status = "settled"
+
+[[facts]]
+id = "rat-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim seq_2705; defend_anim seq_2706; death_anim seq_2707; attack_sound rat_attack; defend_sound rat_hit; death_sound rat_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rat-spawns"
@@ -304,23 +348,68 @@ status = "settled"
 [[facts]]
 id = "rat_indoors-identity"
 section = "identity"
-claim = "name 'Rat'; ops: 2=Attack; size 1; wander 15; max range 17; respawn 140 ticks; defaultmode wander"
+claim = "name 'Rat'; ops: 2=Attack; size 1"
 sources = ["c-rat_indoors"]
 status = "settled"
+
+[[facts]]
+id = "rat_indoors-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 15; max range 17; respawn 140 ticks; defaultmode wander"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "rat_indoors-examine"
+section = "identity"
+claim = "Examine text \"A popular dwarven delicacy.\"."
+sources = ["wiki-rat"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "rat_indoors-combat"
 section = "combat"
-claim = "level 1; hitpoints 20; attackbonus -47; strengthbonus -53; stabdefence -42; slashdefence -42; crushdefence -42; magicdefence -42; rangedefence -42; damagetype ^crush_style"
+claim = "level 1; attackbonus -47; strengthbonus -53; stabdefence -42; slashdefence -42; crushdefence -42; magicdefence -42; rangedefence -42"
 sources = ["c-rat_indoors"]
 status = "settled"
 
 [[facts]]
+id = "rat_indoors-lp"
+section = "combat"
+claim = "Life points 20."
+sources = ["wiki-rat"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 20"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "rat_indoors-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "rat_indoors-anims"
 section = "animations"
-claim = "bas bas_101; attack_anim seq_2705; defend_anim seq_2706; death_anim seq_2707; attack_sound rat_attack; defend_sound rat_hit; death_sound rat_death"
+claim = "bas bas_101"
 sources = ["c-rat_indoors"]
 status = "settled"
+
+[[facts]]
+id = "rat_indoors-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim seq_2705; defend_anim seq_2706; death_anim seq_2707; attack_sound rat_attack; defend_sound rat_hit; death_sound rat_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rat_indoors-spawns"
@@ -332,9 +421,27 @@ status = "settled"
 [[facts]]
 id = "vc_rat-identity"
 section = "identity"
-claim = "name 'Rat'; ops: 2=Attack; size 1; wander 15; max range 17; respawn 140 ticks; defaultmode wander"
+claim = "name 'Rat'; ops: 2=Attack; size 1"
 sources = ["c-vc_rat"]
 status = "settled"
+
+[[facts]]
+id = "vc_rat-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 15; max range 17; respawn 140 ticks; defaultmode wander"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "vc_rat-examine"
+section = "identity"
+claim = "Examine text \"A popular dwarven delicacy.\"."
+sources = ["wiki-rat"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "vc_rat-anims"
@@ -342,7 +449,15 @@ section = "animations"
 claim = "bas bas_1628"
 sources = ["c-vc_rat"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 326; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 326; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 326 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "vc_rat-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 326; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 326; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 326 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "vc_rat-spawns"
@@ -354,9 +469,27 @@ status = "settled"
 [[facts]]
 id = "pitrat_keldagrim_def-identity"
 section = "identity"
-claim = "name 'Rat'; ops: none; size 1; wander 15; max range 17; respawn 140 ticks; defaultmode wander"
+claim = "name 'Rat'; ops: none; size 1"
 sources = ["c-pitrat_keldagrim_def"]
 status = "settled"
+
+[[facts]]
+id = "pitrat_keldagrim_def-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 15; max range 17; respawn 140 ticks; defaultmode wander"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "pitrat_keldagrim_def-examine"
+section = "identity"
+claim = "Examine text \"A popular dwarven delicacy.\"."
+sources = ["wiki-rat"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "pitrat_keldagrim_def-spawns"
@@ -368,9 +501,27 @@ status = "settled"
 [[facts]]
 id = "pitrat_keldagrim_agr-identity"
 section = "identity"
-claim = "name 'Rat'; ops: none; size 1; wander 15; max range 17; respawn 140 ticks; defaultmode wander"
+claim = "name 'Rat'; ops: none; size 1"
 sources = ["c-pitrat_keldagrim_agr"]
 status = "settled"
+
+[[facts]]
+id = "pitrat_keldagrim_agr-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 15; max range 17; respawn 140 ticks; defaultmode wander"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "pitrat_keldagrim_agr-examine"
+section = "identity"
+claim = "Examine text \"A popular dwarven delicacy.\"."
+sources = ["wiki-rat"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "pitrat_keldagrim_agr-spawns"
@@ -382,9 +533,27 @@ status = "settled"
 [[facts]]
 id = "pitrat_keldagrim_neu-identity"
 section = "identity"
-claim = "name 'Rat'; ops: none; size 1; wander 15; max range 17; respawn 140 ticks; defaultmode wander"
+claim = "name 'Rat'; ops: none; size 1"
 sources = ["c-pitrat_keldagrim_neu"]
 status = "settled"
+
+[[facts]]
+id = "pitrat_keldagrim_neu-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 15; max range 17; respawn 140 ticks; defaultmode wander"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "pitrat_keldagrim_neu-examine"
+section = "identity"
+claim = "Examine text \"A popular dwarven delicacy.\"."
+sources = ["wiki-rat"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "pitrat_keldagrim_neu-spawns"
@@ -396,9 +565,27 @@ status = "settled"
 [[facts]]
 id = "pitrat_sarim_def-identity"
 section = "identity"
-claim = "name 'Rat'; ops: none; size 1; wander 15; max range 17; respawn 140 ticks; defaultmode wander"
+claim = "name 'Rat'; ops: none; size 1"
 sources = ["c-pitrat_sarim_def"]
 status = "settled"
+
+[[facts]]
+id = "pitrat_sarim_def-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 15; max range 17; respawn 140 ticks; defaultmode wander"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "pitrat_sarim_def-examine"
+section = "identity"
+claim = "Examine text \"A popular dwarven delicacy.\"."
+sources = ["wiki-rat"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "pitrat_sarim_def-spawns"
@@ -410,9 +597,27 @@ status = "settled"
 [[facts]]
 id = "pitrat_sarim_agr-identity"
 section = "identity"
-claim = "name 'Rat'; ops: none; size 1; wander 15; max range 17; respawn 140 ticks; defaultmode wander"
+claim = "name 'Rat'; ops: none; size 1"
 sources = ["c-pitrat_sarim_agr"]
 status = "settled"
+
+[[facts]]
+id = "pitrat_sarim_agr-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 15; max range 17; respawn 140 ticks; defaultmode wander"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "pitrat_sarim_agr-examine"
+section = "identity"
+claim = "Examine text \"A popular dwarven delicacy.\"."
+sources = ["wiki-rat"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "pitrat_sarim_agr-spawns"
@@ -424,9 +629,27 @@ status = "settled"
 [[facts]]
 id = "pitrat_sarim_neu-identity"
 section = "identity"
-claim = "name 'Rat'; ops: none; size 1; wander 15; max range 17; respawn 140 ticks; defaultmode wander"
+claim = "name 'Rat'; ops: none; size 1"
 sources = ["c-pitrat_sarim_neu"]
 status = "settled"
+
+[[facts]]
+id = "pitrat_sarim_neu-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 15; max range 17; respawn 140 ticks; defaultmode wander"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "pitrat_sarim_neu-examine"
+section = "identity"
+claim = "Examine text \"A popular dwarven delicacy.\"."
+sources = ["wiki-rat"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "pitrat_sarim_neu-spawns"
@@ -438,9 +661,27 @@ status = "settled"
 [[facts]]
 id = "pitrat_varrock_def-identity"
 section = "identity"
-claim = "name 'Rat'; ops: none; size 1; wander 15; max range 17; respawn 140 ticks; defaultmode wander"
+claim = "name 'Rat'; ops: none; size 1"
 sources = ["c-pitrat_varrock_def"]
 status = "settled"
+
+[[facts]]
+id = "pitrat_varrock_def-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 15; max range 17; respawn 140 ticks; defaultmode wander"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "pitrat_varrock_def-examine"
+section = "identity"
+claim = "Examine text \"A popular dwarven delicacy.\"."
+sources = ["wiki-rat"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "pitrat_varrock_def-spawns"
@@ -452,9 +693,27 @@ status = "settled"
 [[facts]]
 id = "pitrat_varrock_agr-identity"
 section = "identity"
-claim = "name 'Rat'; ops: none; size 1; wander 15; max range 17; respawn 140 ticks; defaultmode wander"
+claim = "name 'Rat'; ops: none; size 1"
 sources = ["c-pitrat_varrock_agr"]
 status = "settled"
+
+[[facts]]
+id = "pitrat_varrock_agr-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 15; max range 17; respawn 140 ticks; defaultmode wander"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "pitrat_varrock_agr-examine"
+section = "identity"
+claim = "Examine text \"A popular dwarven delicacy.\"."
+sources = ["wiki-rat"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "pitrat_varrock_agr-spawns"
@@ -466,9 +725,27 @@ status = "settled"
 [[facts]]
 id = "pitrat_varrock_neu-identity"
 section = "identity"
-claim = "name 'Rat'; ops: none; size 1; wander 15; max range 17; respawn 140 ticks; defaultmode wander"
+claim = "name 'Rat'; ops: none; size 1"
 sources = ["c-pitrat_varrock_neu"]
 status = "settled"
+
+[[facts]]
+id = "pitrat_varrock_neu-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 15; max range 17; respawn 140 ticks; defaultmode wander"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "pitrat_varrock_neu-examine"
+section = "identity"
+claim = "Examine text \"A popular dwarven delicacy.\"."
+sources = ["wiki-rat"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "pitrat_varrock_neu-spawns"
@@ -480,23 +757,68 @@ status = "settled"
 [[facts]]
 id = "sos_fam_rat-identity"
 section = "identity"
-claim = "name 'Rat'; ops: 2=Attack; size 1; wander 15; max range 17; respawn 140 ticks; defaultmode wander"
+claim = "name 'Rat'; ops: 2=Attack; size 1"
 sources = ["c-sos_fam_rat"]
 status = "settled"
+
+[[facts]]
+id = "sos_fam_rat-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 15; max range 17; respawn 140 ticks; defaultmode wander"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "sos_fam_rat-examine"
+section = "identity"
+claim = "Examine text \"A popular dwarven delicacy.\"."
+sources = ["wiki-rat"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "sos_fam_rat-combat"
 section = "combat"
-claim = "level 1; hitpoints 20; attackbonus -47; strengthbonus -53; stabdefence -42; slashdefence -42; crushdefence -42; magicdefence -42; rangedefence -42; damagetype ^crush_style"
+claim = "level 1; attackbonus -47; strengthbonus -53; stabdefence -42; slashdefence -42; crushdefence -42; magicdefence -42; rangedefence -42"
 sources = ["c-sos_fam_rat"]
 status = "settled"
 
 [[facts]]
+id = "sos_fam_rat-lp"
+section = "combat"
+claim = "Life points 20."
+sources = ["wiki-rat"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 20"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "sos_fam_rat-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "sos_fam_rat-anims"
 section = "animations"
-claim = "bas bas_101; attack_anim seq_2705; defend_anim seq_2706; death_anim seq_2707; attack_sound rat_attack; defend_sound rat_hit; death_sound rat_death"
+claim = "bas bas_101"
 sources = ["c-sos_fam_rat"]
 status = "settled"
+
+[[facts]]
+id = "sos_fam_rat-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim seq_2705; defend_anim seq_2706; death_anim seq_2707; attack_sound rat_attack; defend_sound rat_hit; death_sound rat_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "sos_fam_rat-spawns"
@@ -508,23 +830,68 @@ status = "settled"
 [[facts]]
 id = "sos_war_rat-identity"
 section = "identity"
-claim = "name 'Rat'; ops: 2=Attack; size 1; wander 15; max range 17; respawn 140 ticks; defaultmode wander"
+claim = "name 'Rat'; ops: 2=Attack; size 1"
 sources = ["c-sos_war_rat"]
 status = "settled"
+
+[[facts]]
+id = "sos_war_rat-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 15; max range 17; respawn 140 ticks; defaultmode wander"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "sos_war_rat-examine"
+section = "identity"
+claim = "Examine text \"A popular dwarven delicacy.\"."
+sources = ["wiki-rat"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "sos_war_rat-combat"
 section = "combat"
-claim = "level 1; hitpoints 20; attackbonus -47; strengthbonus -53; stabdefence -42; slashdefence -42; crushdefence -42; magicdefence -42; rangedefence -42; damagetype ^crush_style"
+claim = "level 1; attackbonus -47; strengthbonus -53; stabdefence -42; slashdefence -42; crushdefence -42; magicdefence -42; rangedefence -42"
 sources = ["c-sos_war_rat"]
 status = "settled"
 
 [[facts]]
+id = "sos_war_rat-lp"
+section = "combat"
+claim = "Life points 20."
+sources = ["wiki-rat"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 20"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "sos_war_rat-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "sos_war_rat-anims"
 section = "animations"
-claim = "bas bas_101; attack_anim seq_2705; defend_anim seq_2706; death_anim seq_2707; attack_sound rat_attack; defend_sound rat_hit; death_sound rat_death"
+claim = "bas bas_101"
 sources = ["c-sos_war_rat"]
 status = "settled"
+
+[[facts]]
+id = "sos_war_rat-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim seq_2705; defend_anim seq_2706; death_anim seq_2707; attack_sound rat_attack; defend_sound rat_hit; death_sound rat_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "sos_war_rat-spawns"
@@ -536,9 +903,27 @@ status = "settled"
 [[facts]]
 id = "easter08_rat-identity"
 section = "identity"
-claim = "name 'Rat'; examine 'It has chocolate all round its mouth.'; ops: none; size 1; wander 15; max range 17; respawn 140 ticks"
+claim = "name 'Rat'; ops: none; size 1"
 sources = ["c-easter08_rat"]
 status = "settled"
+
+[[facts]]
+id = "easter08_rat-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 15; max range 17; respawn 140 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "easter08_rat-examine"
+section = "identity"
+claim = "Examine text \"A popular dwarven delicacy.\"."
+sources = ["wiki-rat"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"It has chocolate all round its mouth.\"; the 2011 wiki writes \"A popular dwarven delicacy.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "easter08_rat-spawns"
@@ -550,9 +935,27 @@ status = "settled"
 [[facts]]
 id = "easter08_rat3-identity"
 section = "identity"
-claim = "name 'Rat'; examine 'It's had more than its fair share of chocolate this Easter.'; ops: none; size 1; wander 15; max range 17; respawn 140 ticks"
+claim = "name 'Rat'; ops: none; size 1"
 sources = ["c-easter08_rat3"]
 status = "settled"
+
+[[facts]]
+id = "easter08_rat3-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 15; max range 17; respawn 140 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "easter08_rat3-examine"
+section = "identity"
+claim = "Examine text \"A popular dwarven delicacy.\"."
+sources = ["wiki-rat"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"It's had more than its fair share of chocolate this Easter.\"; the 2011 wiki writes \"A popular dwarven delicacy.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "easter08_rat3-spawns"
@@ -564,9 +967,27 @@ status = "settled"
 [[facts]]
 id = "easter08_rat2-identity"
 section = "identity"
-claim = "name 'Rat'; examine 'It seems to be searching for chocolate.'; ops: none; size 1; wander 15; max range 17; respawn 140 ticks"
+claim = "name 'Rat'; ops: none; size 1"
 sources = ["c-easter08_rat2"]
 status = "settled"
+
+[[facts]]
+id = "easter08_rat2-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 15; max range 17; respawn 140 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "easter08_rat2-examine"
+section = "identity"
+claim = "Examine text \"A popular dwarven delicacy.\"."
+sources = ["wiki-rat"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"It seems to be searching for chocolate.\"; the 2011 wiki writes \"A popular dwarven delicacy.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "easter08_rat2-spawns"

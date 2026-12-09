@@ -61,10 +61,19 @@ url = "https://wiki.runescape.tylertelis.com/index.php?oldid=562360"
 [[facts]]
 id = "watering_can_8-id"
 section = "identity"
-claim = "name \"Watering can (8)\"; examine \"This watering can is completely full.\"; members."
+claim = "name \"Watering can (8)\"; members."
 sources = ["c.watering_can_8"]
 status = "settled"
 ref = "obj:watering_can_8"
+
+[[facts]]
+id = "watering_can_8-examine-text"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"This watering can is completely full.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "watering_can_8-ops"
@@ -98,7 +107,7 @@ status = "settled"
 [[facts]]
 id = "mourning_ogre_bellows_yellow-id"
 section = "identity"
-claim = "name \"Yellow dye bellows\"; examine \"A large pair of ogre bellows filled with yellow dye.\"; members; cost 20; tradeable no."
+claim = "name \"Yellow dye bellows\"; members; cost 20."
 sources = ["c.mourning_ogre_bellows_yellow"]
 status = "settled"
 ref = "obj:mourning_ogre_bellows_yellow"
@@ -114,8 +123,18 @@ status = "settled"
 id = "mourning_ogre_bellows_yellow-examine"
 section = "identity"
 claim = "Examine text \"A large pair of ogre bellows filled with yellow dye.\"."
-sources = ["c.mourning_ogre_bellows_yellow", "w.mourning_ogre_bellows_yellow"]
-status = "settled"
+sources = ["w.mourning_ogre_bellows_yellow"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
+id = "mourning_ogre_bellows_yellow-tradeable"
+section = "identity"
+claim = "Tradeable: No."
+sources = ["w.mourning_ogre_bellows_yellow"]
+status = "single"
+note = "647 server config (not a 2011 source): tradeable no"
+needs = "a second 2011 source for tradeability (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "mourning_ogre_bellows_yellow-ops"
@@ -127,7 +146,7 @@ status = "settled"
 [[facts]]
 id = "rand_pushing_blocks_yellow_vial-id"
 section = "identity"
-claim = "name \"Yellow vial\"; examine \"A vial of yellow-coloured liquid.\"; free-to-play."
+claim = "name \"Yellow vial\"; free-to-play."
 sources = ["c.rand_pushing_blocks_yellow_vial"]
 status = "settled"
 ref = "obj:rand_pushing_blocks_yellow_vial"
@@ -152,8 +171,9 @@ sources = ["w.rand_pushing_blocks_yellow_vial"]
 id = "rand_pushing_blocks_yellow_vial-examine"
 section = "identity"
 claim = "Examine text \"A vial of yellow-coloured liquid.\"."
-sources = ["c.rand_pushing_blocks_yellow_vial", "w.rand_pushing_blocks_yellow_vial"]
-status = "settled"
+sources = ["w.rand_pushing_blocks_yellow_vial"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "rand_pushing_blocks_yellow_vial-ops"
@@ -173,10 +193,11 @@ status = "settled"
 id = "watering_can_8-examine"
 element = "obj:watering_can_8"
 action = "Examine (held, option 10)"
-outcome = "Shows the examine text \"This watering can is completely full.\"."
-sources = ["c.watering_can_8"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
+sources = []
 
 [[interactions]]
 id = "watering_can_8-take"
@@ -191,10 +212,11 @@ impl = "content/647/scripts/player/scripts/pickup.rs2:6"
 id = "watering_can_8-gexamine"
 element = "obj:watering_can_8"
 action = "Examine (ground)"
-outcome = "Shows the examine text \"This watering can is completely full.\"."
-sources = ["c.watering_can_8"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "rs-engine/src/handlers/opobj.rs:97"
+sources = []
 
 [[interactions]]
 id = "watering_can_8-use-default"
@@ -212,8 +234,8 @@ element = "obj:poh_flatpack_telescope1"
 action = "Examine (held, option 10)"
 outcome = "unknown"
 status = "unknown"
-impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 sources = []
 
 [[interactions]]
@@ -231,8 +253,8 @@ element = "obj:poh_flatpack_telescope1"
 action = "Examine (ground)"
 outcome = "unknown"
 status = "unknown"
-impl = "rs-engine/src/handlers/opobj.rs:97"
 needs = "a 2011 source for this outcome"
+impl = "rs-engine/src/handlers/opobj.rs:97"
 sources = []
 
 [[interactions]]
@@ -250,8 +272,9 @@ id = "mourning_ogre_bellows_yellow-examine-2"
 element = "obj:mourning_ogre_bellows_yellow"
 action = "Examine (held, option 10)"
 outcome = "Shows the examine text \"A large pair of ogre bellows filled with yellow dye.\"."
-sources = ["c.mourning_ogre_bellows_yellow"]
-status = "settled"
+sources = ["w.mourning_ogre_bellows_yellow"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -268,8 +291,9 @@ id = "mourning_ogre_bellows_yellow-gexamine"
 element = "obj:mourning_ogre_bellows_yellow"
 action = "Examine (ground)"
 outcome = "Shows the examine text \"A large pair of ogre bellows filled with yellow dye.\"."
-sources = ["c.mourning_ogre_bellows_yellow"]
-status = "settled"
+sources = ["w.mourning_ogre_bellows_yellow"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -287,8 +311,9 @@ id = "rand_pushing_blocks_yellow_vial-examine-2"
 element = "obj:rand_pushing_blocks_yellow_vial"
 action = "Examine (held, option 10)"
 outcome = "Shows the examine text \"A vial of yellow-coloured liquid.\"."
-sources = ["c.rand_pushing_blocks_yellow_vial"]
-status = "settled"
+sources = ["w.rand_pushing_blocks_yellow_vial"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -305,8 +330,9 @@ id = "rand_pushing_blocks_yellow_vial-gexamine"
 element = "obj:rand_pushing_blocks_yellow_vial"
 action = "Examine (ground)"
 outcome = "Shows the examine text \"A vial of yellow-coloured liquid.\"."
-sources = ["c.rand_pushing_blocks_yellow_vial"]
-status = "settled"
+sources = ["w.rand_pushing_blocks_yellow_vial"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]

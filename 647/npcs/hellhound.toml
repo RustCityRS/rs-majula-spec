@@ -217,7 +217,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Hellhound after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -234,16 +234,52 @@ gapkind = "wiki drop item missing from our table"
 [[facts]]
 id = "hellhound-identity"
 section = "identity"
-claim = "name 'Hellhound'; examine 'From the maws of hell.'; ops: 2=Attack; size 2; wander 3; max range 5; respawn 178 ticks; huntmode cowardly; huntrange 2"
+claim = "name 'Hellhound'; ops: 2=Attack; size 2"
 sources = ["c-hellhound"]
 status = "settled"
 
 [[facts]]
+id = "hellhound-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 3; max range 5; respawn 178 ticks; huntmode cowardly; huntrange 2"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "hellhound-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"From the maws of hell.\"; the 2011 wiki Hellhound lists 1 examine texts and none is this one: \"(Level 122) :Hello, nice doggy... (Level 127) :From the maws of hell.\""
+needs = "a 2011 source for the examine text"
+sources = []
+
+[[facts]]
 id = "hellhound-combat"
 section = "combat"
-claim = "level 122; hitpoints 1160; attack 105; defence 102; strength 104; damagetype ^stab_style"
+claim = "level 122"
 sources = ["c-hellhound"]
 status = "settled"
+
+[[facts]]
+id = "hellhound-lp"
+section = "combat"
+claim = "Life points: one of 1150, 1160 (the wiki page covers several variants)."
+sources = ["wiki-hellhound"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 1160"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "hellhound-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 105; defence 102; strength 104; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "hellhound-void"
@@ -256,9 +292,18 @@ needs = "a May 2011 source; Void is 634"
 [[facts]]
 id = "hellhound-anims"
 section = "animations"
-claim = "bas bas_96; attack_anim dog_update_hellhound_godwars_attack; defend_anim dog_update_skeleton_hellhound_defend; death_anim dog_update_hellhound_godwars_death; attack_sound dog_attack; defend_sound dog_hit; death_sound dog_death"
+claim = "bas bas_96"
 sources = ["c-hellhound"]
 status = "settled"
+
+[[facts]]
+id = "hellhound-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim dog_update_hellhound_godwars_attack; defend_anim dog_update_skeleton_hellhound_defend; death_anim dog_update_hellhound_godwars_death; attack_sound dog_attack; defend_sound dog_hit; death_sound dog_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "hellhound-spawns"
@@ -280,7 +325,15 @@ section = "animations"
 claim = "bas bas_96"
 sources = ["c-poh_hellhound"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1491; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1491; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1491 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "poh_hellhound-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1491; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1491; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1491 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "poh_hellhound-spawns"
@@ -292,23 +345,68 @@ status = "settled"
 [[facts]]
 id = "godwars_ancient_hellhound-identity"
 section = "identity"
-claim = "name 'Hellhound'; examine 'From the maws of hell.'; ops: 2=Attack; size 2; wander 3; max range 5; respawn 178 ticks; huntmode cowardly; huntrange 2"
+claim = "name 'Hellhound'; ops: 2=Attack; size 2"
 sources = ["c-godwars_ancient_hellhound"]
 status = "settled"
+
+[[facts]]
+id = "godwars_ancient_hellhound-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 3; max range 5; respawn 178 ticks; huntmode cowardly; huntrange 2"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "godwars_ancient_hellhound-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"From the maws of hell.\"; the 2011 wiki Hellhound lists 1 examine texts and none is this one: \"(Level 122) :Hello, nice doggy... (Level 127) :From the maws of hell.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "godwars_ancient_hellhound-combat"
 section = "combat"
-claim = "level 127; hitpoints 1160; attack 105; defence 102; strength 104; damagetype ^stab_style"
+claim = "level 127"
 sources = ["c-godwars_ancient_hellhound"]
 status = "settled"
 
 [[facts]]
+id = "godwars_ancient_hellhound-lp"
+section = "combat"
+claim = "Life points: one of 1150, 1160 (the wiki page covers several variants)."
+sources = ["wiki-hellhound"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 1160"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "godwars_ancient_hellhound-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 105; defence 102; strength 104; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "godwars_ancient_hellhound-anims"
 section = "animations"
-claim = "bas bas_229; attack_anim dog_update_hellhound_godwars_attack; defend_anim dog_update_skeleton_hellhound_defend; death_anim dog_update_hellhound_godwars_death; attack_sound dog_attack; defend_sound dog_hit; death_sound dog_death"
+claim = "bas bas_229"
 sources = ["c-godwars_ancient_hellhound"]
 status = "settled"
+
+[[facts]]
+id = "godwars_ancient_hellhound-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim dog_update_hellhound_godwars_attack; defend_anim dog_update_skeleton_hellhound_defend; death_anim dog_update_hellhound_godwars_death; attack_sound dog_attack; defend_sound dog_hit; death_sound dog_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "godwars_ancient_hellhound-spawns"
@@ -327,9 +425,18 @@ status = "settled"
 [[facts]]
 id = "hellhound_10188-anims"
 section = "animations"
-claim = "bas bas_96; attack_anim dog_update_hellhound_godwars_attack; defend_anim dog_update_skeleton_hellhound_defend; death_anim dog_update_hellhound_godwars_death; attack_sound dog_attack; defend_sound dog_hit; death_sound dog_death"
+claim = "bas bas_96"
 sources = ["c-hellhound_10188"]
 status = "settled"
+
+[[facts]]
+id = "hellhound_10188-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim dog_update_hellhound_godwars_attack; defend_anim dog_update_skeleton_hellhound_defend; death_anim dog_update_hellhound_godwars_death; attack_sound dog_attack; defend_sound dog_hit; death_sound dog_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "hellhound_10188-spawns"
@@ -348,9 +455,18 @@ status = "settled"
 [[facts]]
 id = "hellhound_10189-anims"
 section = "animations"
-claim = "bas bas_96; attack_anim dog_update_hellhound_godwars_attack; defend_anim dog_update_skeleton_hellhound_defend; death_anim dog_update_hellhound_godwars_death; attack_sound dog_attack; defend_sound dog_hit; death_sound dog_death"
+claim = "bas bas_96"
 sources = ["c-hellhound_10189"]
 status = "settled"
+
+[[facts]]
+id = "hellhound_10189-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim dog_update_hellhound_godwars_attack; defend_anim dog_update_skeleton_hellhound_defend; death_anim dog_update_hellhound_godwars_death; attack_sound dog_attack; defend_sound dog_hit; death_sound dog_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "hellhound_10189-spawns"
@@ -369,9 +485,18 @@ status = "settled"
 [[facts]]
 id = "hellhound_10190-anims"
 section = "animations"
-claim = "bas bas_96; attack_anim dog_update_hellhound_godwars_attack; defend_anim dog_update_skeleton_hellhound_defend; death_anim dog_update_hellhound_godwars_death; attack_sound dog_attack; defend_sound dog_hit; death_sound dog_death"
+claim = "bas bas_96"
 sources = ["c-hellhound_10190"]
 status = "settled"
+
+[[facts]]
+id = "hellhound_10190-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim dog_update_hellhound_godwars_attack; defend_anim dog_update_skeleton_hellhound_defend; death_anim dog_update_hellhound_godwars_death; attack_sound dog_attack; defend_sound dog_hit; death_sound dog_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "hellhound_10190-spawns"
@@ -390,9 +515,18 @@ status = "settled"
 [[facts]]
 id = "hellhound_10191-anims"
 section = "animations"
-claim = "bas bas_96; attack_anim dog_update_hellhound_godwars_attack; defend_anim dog_update_skeleton_hellhound_defend; death_anim dog_update_hellhound_godwars_death; attack_sound dog_attack; defend_sound dog_hit; death_sound dog_death"
+claim = "bas bas_96"
 sources = ["c-hellhound_10191"]
 status = "settled"
+
+[[facts]]
+id = "hellhound_10191-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim dog_update_hellhound_godwars_attack; defend_anim dog_update_skeleton_hellhound_defend; death_anim dog_update_hellhound_godwars_death; attack_sound dog_attack; defend_sound dog_hit; death_sound dog_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "hellhound_10191-spawns"
@@ -411,9 +545,18 @@ status = "settled"
 [[facts]]
 id = "hellhound_10192-anims"
 section = "animations"
-claim = "bas bas_96; attack_anim dog_update_hellhound_godwars_attack; defend_anim dog_update_skeleton_hellhound_defend; death_anim dog_update_hellhound_godwars_death; attack_sound dog_attack; defend_sound dog_hit; death_sound dog_death"
+claim = "bas bas_96"
 sources = ["c-hellhound_10192"]
 status = "settled"
+
+[[facts]]
+id = "hellhound_10192-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim dog_update_hellhound_godwars_attack; defend_anim dog_update_skeleton_hellhound_defend; death_anim dog_update_hellhound_godwars_death; attack_sound dog_attack; defend_sound dog_hit; death_sound dog_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "hellhound_10192-spawns"
@@ -432,9 +575,18 @@ status = "settled"
 [[facts]]
 id = "hellhound_10193-anims"
 section = "animations"
-claim = "bas bas_96; attack_anim dog_update_hellhound_godwars_attack; defend_anim dog_update_skeleton_hellhound_defend; death_anim dog_update_hellhound_godwars_death; attack_sound dog_attack; defend_sound dog_hit; death_sound dog_death"
+claim = "bas bas_96"
 sources = ["c-hellhound_10193"]
 status = "settled"
+
+[[facts]]
+id = "hellhound_10193-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim dog_update_hellhound_godwars_attack; defend_anim dog_update_skeleton_hellhound_defend; death_anim dog_update_hellhound_godwars_death; attack_sound dog_attack; defend_sound dog_hit; death_sound dog_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "hellhound_10193-spawns"
@@ -453,9 +605,18 @@ status = "settled"
 [[facts]]
 id = "hellhound_10194-anims"
 section = "animations"
-claim = "bas bas_96; attack_anim dog_update_hellhound_godwars_attack; defend_anim dog_update_skeleton_hellhound_defend; death_anim dog_update_hellhound_godwars_death; attack_sound dog_attack; defend_sound dog_hit; death_sound dog_death"
+claim = "bas bas_96"
 sources = ["c-hellhound_10194"]
 status = "settled"
+
+[[facts]]
+id = "hellhound_10194-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim dog_update_hellhound_godwars_attack; defend_anim dog_update_skeleton_hellhound_defend; death_anim dog_update_hellhound_godwars_death; attack_sound dog_attack; defend_sound dog_hit; death_sound dog_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "hellhound_10194-spawns"
@@ -474,9 +635,18 @@ status = "settled"
 [[facts]]
 id = "hellhound_10195-anims"
 section = "animations"
-claim = "bas bas_96; attack_anim dog_update_hellhound_godwars_attack; defend_anim dog_update_skeleton_hellhound_defend; death_anim dog_update_hellhound_godwars_death; attack_sound dog_attack; defend_sound dog_hit; death_sound dog_death"
+claim = "bas bas_96"
 sources = ["c-hellhound_10195"]
 status = "settled"
+
+[[facts]]
+id = "hellhound_10195-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim dog_update_hellhound_godwars_attack; defend_anim dog_update_skeleton_hellhound_defend; death_anim dog_update_hellhound_godwars_death; attack_sound dog_attack; defend_sound dog_hit; death_sound dog_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "hellhound_10195-spawns"

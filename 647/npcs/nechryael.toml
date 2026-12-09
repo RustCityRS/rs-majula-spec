@@ -167,7 +167,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Nechryael after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -184,9 +184,17 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "slayer_nechryael-identity"
 section = "identity"
-claim = "name 'Nechryael'; examine 'An evil death demon.'; ops: 2=Attack; size 1"
+claim = "name 'Nechryael'; ops: 2=Attack; size 1"
 sources = ["c-slayer_nechryael"]
 status = "settled"
+
+[[facts]]
+id = "slayer_nechryael-examine"
+section = "identity"
+claim = "Examine text \"An evil death demon.\"."
+sources = ["wiki-nechryael"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "slayer_nechryael-anims"
@@ -194,7 +202,15 @@ section = "animations"
 claim = "bas bas_635"
 sources = ["c-slayer_nechryael"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 338; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 338; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 338 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "slayer_nechryael-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 338; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 338; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 338 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "slayer_nechryael-spawns"
@@ -211,12 +227,29 @@ sources = ["c-nechryael_10702"]
 status = "settled"
 
 [[facts]]
+id = "nechryael_10702-examine"
+section = "identity"
+claim = "Examine text \"An evil death demon.\"."
+sources = ["wiki-nechryael"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "nechryael_10702-anims"
 section = "animations"
 claim = "bas bas_635"
 sources = ["c-nechryael_10702"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 338; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 338; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 338 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "nechryael_10702-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 338; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 338; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 338 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "nechryael_10702-spawns"

@@ -65,30 +65,74 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Ogre guard after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "ogre_guard-identity"
 section = "identity"
-claim = "name 'Ogre guard'; examine 'An ogre that guards.'; ops: 1=Talk-to; size 2; respawn 100 ticks"
+claim = "name 'Ogre guard'; ops: 1=Talk-to; size 2"
 sources = ["c-ogre_guard"]
 status = "settled"
+
+[[facts]]
+id = "ogre_guard-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): respawn 100 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "ogre_guard-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"An ogre that guards.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "ogre_guard-combat"
 section = "combat"
-claim = "level 0; hitpoints 800; attack 70; defence 70; strength 70; attackbonus 9; strengthbonus 13; stabdefence 13; slashdefence 24; crushdefence 19; damagetype ^crush_style"
+claim = "level 0; attackbonus 9; strengthbonus 13; stabdefence 13; slashdefence 24; crushdefence 19"
 sources = ["c-ogre_guard"]
 status = "settled"
 
 [[facts]]
+id = "ogre_guard-lp"
+section = "combat"
+claim = "Life points."
+status = "unknown"
+note = "647 server config (not a 2011 source): hitpoints 800"
+needs = "a 2011 source for this npc's life points"
+sources = []
+
+[[facts]]
+id = "ogre_guard-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 70; defence 70; strength 70; damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "ogre_guard-anims"
 section = "animations"
-claim = "bas bas_1476; attack_anim ogre_attack; defend_anim ogre_block; death_anim ogre_death; attack_sound giant_attack; defend_sound giant_hit; death_sound giant_death"
+claim = "bas bas_1476"
 sources = ["c-ogre_guard"]
 status = "settled"
-note = "IMPL BUG: attack_anim ogre_attack is on skeleton base 321; the npc model is base 1905; defend_anim ogre_block is on skeleton base 321; the npc model is base 1905 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "ogre_guard-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: attack_anim ogre_attack is on skeleton base 321; the npc model is base 1905; defend_anim ogre_block is on skeleton base 321; the npc model is base 1905 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): attack_anim ogre_attack; defend_anim ogre_block; death_anim ogre_death; attack_sound giant_attack; defend_sound giant_hit; death_sound giant_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "ogre_guard-spawns"
@@ -100,24 +144,68 @@ status = "settled"
 [[facts]]
 id = "ogre_guard1-identity"
 section = "identity"
-claim = "name 'Ogre guard'; examine 'These ogres protect the city.'; ops: 1=Talk-to; size 2; wander 2; max range 3; respawn 100 ticks"
+claim = "name 'Ogre guard'; ops: 1=Talk-to; size 2"
 sources = ["c-ogre_guard1"]
 status = "settled"
+
+[[facts]]
+id = "ogre_guard1-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 2; max range 3; respawn 100 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "ogre_guard1-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"These ogres protect the city.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "ogre_guard1-combat"
 section = "combat"
-claim = "level 0; hitpoints 800; attack 70; defence 70; strength 70; attackbonus 9; strengthbonus 13; stabdefence 13; slashdefence 24; crushdefence 19; damagetype ^crush_style"
+claim = "level 0; attackbonus 9; strengthbonus 13; stabdefence 13; slashdefence 24; crushdefence 19"
 sources = ["c-ogre_guard1"]
 status = "settled"
 
 [[facts]]
+id = "ogre_guard1-lp"
+section = "combat"
+claim = "Life points."
+status = "unknown"
+note = "647 server config (not a 2011 source): hitpoints 800"
+needs = "a 2011 source for this npc's life points"
+sources = []
+
+[[facts]]
+id = "ogre_guard1-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 70; defence 70; strength 70; damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "ogre_guard1-anims"
 section = "animations"
-claim = "bas bas_1477; attack_anim ogre_attack; defend_anim ogre_block; death_anim ogre_death; attack_sound giant_attack; defend_sound giant_hit; death_sound giant_death"
+claim = "bas bas_1477"
 sources = ["c-ogre_guard1"]
 status = "settled"
-note = "IMPL BUG: attack_anim ogre_attack is on skeleton base 321; the npc model is base 1905; defend_anim ogre_block is on skeleton base 321; the npc model is base 1905 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "ogre_guard1-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: attack_anim ogre_attack is on skeleton base 321; the npc model is base 1905; defend_anim ogre_block is on skeleton base 321; the npc model is base 1905 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): attack_anim ogre_attack; defend_anim ogre_block; death_anim ogre_death; attack_sound giant_attack; defend_sound giant_hit; death_sound giant_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "ogre_guard1-spawns"
@@ -129,24 +217,68 @@ status = "settled"
 [[facts]]
 id = "ogre_guard2-identity"
 section = "identity"
-claim = "name 'Ogre guard'; examine 'An ogre that guards.'; ops: 1=Talk-to; size 2; respawn 100 ticks"
+claim = "name 'Ogre guard'; ops: 1=Talk-to; size 2"
 sources = ["c-ogre_guard2"]
 status = "settled"
+
+[[facts]]
+id = "ogre_guard2-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): respawn 100 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "ogre_guard2-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"An ogre that guards.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "ogre_guard2-combat"
 section = "combat"
-claim = "level 0; hitpoints 800; attack 70; defence 70; strength 70; attackbonus 9; strengthbonus 13; stabdefence 13; slashdefence 24; crushdefence 19; damagetype ^crush_style"
+claim = "level 0; attackbonus 9; strengthbonus 13; stabdefence 13; slashdefence 24; crushdefence 19"
 sources = ["c-ogre_guard2"]
 status = "settled"
 
 [[facts]]
+id = "ogre_guard2-lp"
+section = "combat"
+claim = "Life points."
+status = "unknown"
+note = "647 server config (not a 2011 source): hitpoints 800"
+needs = "a 2011 source for this npc's life points"
+sources = []
+
+[[facts]]
+id = "ogre_guard2-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 70; defence 70; strength 70; damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "ogre_guard2-anims"
 section = "animations"
-claim = "bas bas_1477; attack_anim ogre_attack; defend_anim ogre_block; death_anim ogre_death; attack_sound giant_attack; defend_sound giant_hit; death_sound giant_death"
+claim = "bas bas_1477"
 sources = ["c-ogre_guard2"]
 status = "settled"
-note = "IMPL BUG: attack_anim ogre_attack is on skeleton base 321; the npc model is base 1905; defend_anim ogre_block is on skeleton base 321; the npc model is base 1905 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "ogre_guard2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: attack_anim ogre_attack is on skeleton base 321; the npc model is base 1905; defend_anim ogre_block is on skeleton base 321; the npc model is base 1905 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): attack_anim ogre_attack; defend_anim ogre_block; death_anim ogre_death; attack_sound giant_attack; defend_sound giant_hit; death_sound giant_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "ogre_guard2-spawns"
@@ -158,24 +290,68 @@ status = "settled"
 [[facts]]
 id = "ogre_guard3-identity"
 section = "identity"
-claim = "name 'Ogre guard'; examine 'An ogre that guards.'; ops: 1=Talk-to; size 2; respawn 100 ticks"
+claim = "name 'Ogre guard'; ops: 1=Talk-to; size 2"
 sources = ["c-ogre_guard3"]
 status = "settled"
+
+[[facts]]
+id = "ogre_guard3-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): respawn 100 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "ogre_guard3-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"An ogre that guards.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "ogre_guard3-combat"
 section = "combat"
-claim = "level 0; hitpoints 800; attack 70; defence 70; strength 70; attackbonus 9; strengthbonus 13; stabdefence 13; slashdefence 24; crushdefence 19; damagetype ^crush_style"
+claim = "level 0; attackbonus 9; strengthbonus 13; stabdefence 13; slashdefence 24; crushdefence 19"
 sources = ["c-ogre_guard3"]
 status = "settled"
 
 [[facts]]
+id = "ogre_guard3-lp"
+section = "combat"
+claim = "Life points."
+status = "unknown"
+note = "647 server config (not a 2011 source): hitpoints 800"
+needs = "a 2011 source for this npc's life points"
+sources = []
+
+[[facts]]
+id = "ogre_guard3-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 70; defence 70; strength 70; damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "ogre_guard3-anims"
 section = "animations"
-claim = "bas bas_1477; attack_anim ogre_attack; defend_anim ogre_block; death_anim ogre_death; attack_sound giant_attack; defend_sound giant_hit; death_sound giant_death"
+claim = "bas bas_1477"
 sources = ["c-ogre_guard3"]
 status = "settled"
-note = "IMPL BUG: attack_anim ogre_attack is on skeleton base 321; the npc model is base 1905; defend_anim ogre_block is on skeleton base 321; the npc model is base 1905 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "ogre_guard3-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: attack_anim ogre_attack is on skeleton base 321; the npc model is base 1905; defend_anim ogre_block is on skeleton base 321; the npc model is base 1905 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): attack_anim ogre_attack; defend_anim ogre_block; death_anim ogre_death; attack_sound giant_attack; defend_sound giant_hit; death_sound giant_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "ogre_guard3-spawns"
@@ -187,24 +363,68 @@ status = "settled"
 [[facts]]
 id = "ogre_guard4-identity"
 section = "identity"
-claim = "name 'Ogre guard'; examine 'An ogre that guards.'; ops: 1=Talk-to; size 2; respawn 100 ticks"
+claim = "name 'Ogre guard'; ops: 1=Talk-to; size 2"
 sources = ["c-ogre_guard4"]
 status = "settled"
+
+[[facts]]
+id = "ogre_guard4-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): respawn 100 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "ogre_guard4-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"An ogre that guards.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "ogre_guard4-combat"
 section = "combat"
-claim = "level 0; hitpoints 800; attack 70; defence 70; strength 70; attackbonus 9; strengthbonus 13; stabdefence 13; slashdefence 24; crushdefence 19; damagetype ^crush_style"
+claim = "level 0; attackbonus 9; strengthbonus 13; stabdefence 13; slashdefence 24; crushdefence 19"
 sources = ["c-ogre_guard4"]
 status = "settled"
 
 [[facts]]
+id = "ogre_guard4-lp"
+section = "combat"
+claim = "Life points."
+status = "unknown"
+note = "647 server config (not a 2011 source): hitpoints 800"
+needs = "a 2011 source for this npc's life points"
+sources = []
+
+[[facts]]
+id = "ogre_guard4-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 70; defence 70; strength 70; damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "ogre_guard4-anims"
 section = "animations"
-claim = "bas bas_1477; attack_anim ogre_attack; defend_anim ogre_block; death_anim ogre_death; attack_sound giant_attack; defend_sound giant_hit; death_sound giant_death"
+claim = "bas bas_1477"
 sources = ["c-ogre_guard4"]
 status = "settled"
-note = "IMPL BUG: attack_anim ogre_attack is on skeleton base 321; the npc model is base 1905; defend_anim ogre_block is on skeleton base 321; the npc model is base 1905 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "ogre_guard4-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: attack_anim ogre_attack is on skeleton base 321; the npc model is base 1905; defend_anim ogre_block is on skeleton base 321; the npc model is base 1905 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): attack_anim ogre_attack; defend_anim ogre_block; death_anim ogre_death; attack_sound giant_attack; defend_sound giant_hit; death_sound giant_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "ogre_guard4-spawns"

@@ -137,29 +137,74 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Khazard commander after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "khazard_commander-identity"
 section = "identity"
-claim = "name 'Khazard commander'; examine 'It's one of General Khazard's commanders.'; ops: 2=Attack; size 1; wander 2; max range 4; respawn 300 ticks; huntmode cowardly; huntrange 1"
+claim = "name 'Khazard commander'; ops: 2=Attack; size 1"
 sources = ["c-khazard_commander"]
 status = "settled"
+
+[[facts]]
+id = "khazard_commander-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 2; max range 4; respawn 300 ticks; huntmode cowardly; huntrange 1"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "khazard_commander-examine"
+section = "identity"
+claim = "Examine text \"It is one of General Khazard's Commanders\"."
+sources = ["wiki-khazard-commander"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"It's one of General Khazard's commanders.\"; the 2011 wiki writes \"It is one of General Khazard's Commanders\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "khazard_commander-combat"
 section = "combat"
-claim = "level 48; hitpoints 220; attack 50; defence 50; strength 45; damagetype ^stab_style"
+claim = "level 48"
 sources = ["c-khazard_commander"]
 status = "settled"
 
 [[facts]]
+id = "khazard_commander-lp"
+section = "combat"
+claim = "Life points 220."
+sources = ["wiki-khazard-commander"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 220"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "khazard_commander-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 50; defence 50; strength 45; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "khazard_commander-anims"
 section = "animations"
-claim = "bas bas_226; attack_anim human_spear_spike; defend_anim human_spear_block; attack_sound staff_stab; defend_sound blade2"
+claim = "bas bas_226"
 sources = ["c-khazard_commander"]
 status = "settled"
+
+[[facts]]
+id = "khazard_commander-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_spear_spike; defend_anim human_spear_block; attack_sound staff_stab; defend_sound blade2"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "khazard_commander-spawns"

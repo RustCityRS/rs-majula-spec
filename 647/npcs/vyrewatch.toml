@@ -588,7 +588,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Vyrewatch after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -605,9 +605,18 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "vyrewatch-identity"
 section = "identity"
-claim = "name 'Vyrewatch'; examine 'An evil, bloodsucking vampyre.'; ops: 1=Talk-to, 2=Attack; size 1"
+claim = "name 'Vyrewatch'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-vyrewatch"]
 status = "settled"
+
+[[facts]]
+id = "vyrewatch-examine"
+section = "identity"
+claim = "Examine text \"\"A thirsty-looking, airborne bloodsucker!\" or \"An evil, bloodsucking vampyre.\"\"."
+sources = ["wiki-vyrewatch"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"An evil, bloodsucking vampyre.\"; the 2011 wiki writes \"\"A thirsty-looking, airborne bloodsucker!\" or \"An evil, bloodsucking vampyre.\"\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "vyrewatch-void"
@@ -623,7 +632,15 @@ section = "animations"
 claim = "bas bas_1013"
 sources = ["c-vyrewatch"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1098; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1098; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1098 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "vyrewatch-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1098; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1098; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1098 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "vyrewatch-spawns"
@@ -640,12 +657,29 @@ sources = ["c-vyrewatch_4806"]
 status = "settled"
 
 [[facts]]
+id = "vyrewatch_4806-examine"
+section = "identity"
+claim = "Examine text \"\"A thirsty-looking, airborne bloodsucker!\" or \"An evil, bloodsucking vampyre.\"\"."
+sources = ["wiki-vyrewatch"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "vyrewatch_4806-anims"
 section = "animations"
 claim = "bas bas_1013"
 sources = ["c-vyrewatch_4806"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1098; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1098; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1098 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "vyrewatch_4806-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1098; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1098; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1098 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "vyrewatch_4806-spawns"
@@ -662,12 +696,29 @@ sources = ["c-vyrewatch_4807"]
 status = "settled"
 
 [[facts]]
+id = "vyrewatch_4807-examine"
+section = "identity"
+claim = "Examine text \"\"A thirsty-looking, airborne bloodsucker!\" or \"An evil, bloodsucking vampyre.\"\"."
+sources = ["wiki-vyrewatch"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "vyrewatch_4807-anims"
 section = "animations"
 claim = "bas bas_1013"
 sources = ["c-vyrewatch_4807"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1098; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1098; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1098 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "vyrewatch_4807-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1098; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1098; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1098 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "vyrewatch_4807-spawns"
@@ -684,12 +735,29 @@ sources = ["c-vyrewatch_4808"]
 status = "settled"
 
 [[facts]]
+id = "vyrewatch_4808-examine"
+section = "identity"
+claim = "Examine text \"\"A thirsty-looking, airborne bloodsucker!\" or \"An evil, bloodsucking vampyre.\"\"."
+sources = ["wiki-vyrewatch"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "vyrewatch_4808-anims"
 section = "animations"
 claim = "bas bas_1013"
 sources = ["c-vyrewatch_4808"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1098; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1098; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1098 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "vyrewatch_4808-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1098; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1098; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1098 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "vyrewatch_4808-spawns"
@@ -701,9 +769,18 @@ status = "settled"
 [[facts]]
 id = "vyrewatch_4813-identity"
 section = "identity"
-claim = "name 'Vyrewatch'; examine 'An evil, bloodsucking vampyre.'; ops: 1=Talk-to, 2=Attack; size 3"
+claim = "name 'Vyrewatch'; ops: 1=Talk-to, 2=Attack; size 3"
 sources = ["c-vyrewatch_4813"]
 status = "settled"
+
+[[facts]]
+id = "vyrewatch_4813-examine"
+section = "identity"
+claim = "Examine text \"\"A thirsty-looking, airborne bloodsucker!\" or \"An evil, bloodsucking vampyre.\"\"."
+sources = ["wiki-vyrewatch"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"An evil, bloodsucking vampyre.\"; the 2011 wiki writes \"\"A thirsty-looking, airborne bloodsucker!\" or \"An evil, bloodsucking vampyre.\"\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "vyrewatch_4813-anims"
@@ -711,7 +788,15 @@ section = "animations"
 claim = "bas bas_161"
 sources = ["c-vyrewatch_4813"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "vyrewatch_4813-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "vyrewatch_4813-spawns"
@@ -723,9 +808,18 @@ status = "settled"
 [[facts]]
 id = "vyrewatch_4814-identity"
 section = "identity"
-claim = "name 'Vyrewatch'; examine 'A thirsty-looking, airborne bloodsucker!'; ops: 1=Talk-to, 2=Attack; size 3"
+claim = "name 'Vyrewatch'; ops: 1=Talk-to, 2=Attack; size 3"
 sources = ["c-vyrewatch_4814"]
 status = "settled"
+
+[[facts]]
+id = "vyrewatch_4814-examine"
+section = "identity"
+claim = "Examine text \"\"A thirsty-looking, airborne bloodsucker!\" or \"An evil, bloodsucking vampyre.\"\"."
+sources = ["wiki-vyrewatch"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A thirsty-looking, airborne bloodsucker!\"; the 2011 wiki writes \"\"A thirsty-looking, airborne bloodsucker!\" or \"An evil, bloodsucking vampyre.\"\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "vyrewatch_4814-anims"
@@ -733,7 +827,15 @@ section = "animations"
 claim = "bas bas_161"
 sources = ["c-vyrewatch_4814"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "vyrewatch_4814-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "vyrewatch_4814-spawns"
@@ -750,12 +852,29 @@ sources = ["c-vyrewatch_4815"]
 status = "settled"
 
 [[facts]]
+id = "vyrewatch_4815-examine"
+section = "identity"
+claim = "Examine text \"\"A thirsty-looking, airborne bloodsucker!\" or \"An evil, bloodsucking vampyre.\"\"."
+sources = ["wiki-vyrewatch"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "vyrewatch_4815-anims"
 section = "animations"
 claim = "bas bas_161"
 sources = ["c-vyrewatch_4815"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "vyrewatch_4815-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "vyrewatch_4815-spawns"
@@ -772,12 +891,29 @@ sources = ["c-vyrewatch_4816"]
 status = "settled"
 
 [[facts]]
+id = "vyrewatch_4816-examine"
+section = "identity"
+claim = "Examine text \"\"A thirsty-looking, airborne bloodsucker!\" or \"An evil, bloodsucking vampyre.\"\"."
+sources = ["wiki-vyrewatch"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "vyrewatch_4816-anims"
 section = "animations"
 claim = "bas bas_161"
 sources = ["c-vyrewatch_4816"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "vyrewatch_4816-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "vyrewatch_4816-spawns"
@@ -794,12 +930,29 @@ sources = ["c-vyrewatch_4817"]
 status = "settled"
 
 [[facts]]
+id = "vyrewatch_4817-examine"
+section = "identity"
+claim = "Examine text \"\"A thirsty-looking, airborne bloodsucker!\" or \"An evil, bloodsucking vampyre.\"\"."
+sources = ["wiki-vyrewatch"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "vyrewatch_4817-anims"
 section = "animations"
 claim = "bas bas_1014"
 sources = ["c-vyrewatch_4817"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1098; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1098; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1098 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "vyrewatch_4817-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1098; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1098; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1098 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "vyrewatch_4817-spawns"
@@ -816,12 +969,29 @@ sources = ["c-vyrewatch_4818"]
 status = "settled"
 
 [[facts]]
+id = "vyrewatch_4818-examine"
+section = "identity"
+claim = "Examine text \"\"A thirsty-looking, airborne bloodsucker!\" or \"An evil, bloodsucking vampyre.\"\"."
+sources = ["wiki-vyrewatch"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "vyrewatch_4818-anims"
 section = "animations"
 claim = "bas bas_1014"
 sources = ["c-vyrewatch_4818"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1098; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1098; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1098 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "vyrewatch_4818-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1098; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1098; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1098 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "vyrewatch_4818-spawns"
@@ -838,12 +1008,29 @@ sources = ["c-vyrewatch_4819"]
 status = "settled"
 
 [[facts]]
+id = "vyrewatch_4819-examine"
+section = "identity"
+claim = "Examine text \"\"A thirsty-looking, airborne bloodsucker!\" or \"An evil, bloodsucking vampyre.\"\"."
+sources = ["wiki-vyrewatch"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "vyrewatch_4819-anims"
 section = "animations"
 claim = "bas bas_1014"
 sources = ["c-vyrewatch_4819"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1098; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1098; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1098 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "vyrewatch_4819-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1098; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1098; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1098 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "vyrewatch_4819-spawns"
@@ -860,12 +1047,29 @@ sources = ["c-vyrewatch_4820"]
 status = "settled"
 
 [[facts]]
+id = "vyrewatch_4820-examine"
+section = "identity"
+claim = "Examine text \"\"A thirsty-looking, airborne bloodsucker!\" or \"An evil, bloodsucking vampyre.\"\"."
+sources = ["wiki-vyrewatch"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "vyrewatch_4820-anims"
 section = "animations"
 claim = "bas bas_1014"
 sources = ["c-vyrewatch_4820"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1098; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1098; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1098 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "vyrewatch_4820-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1098; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1098; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1098 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "vyrewatch_4820-spawns"
@@ -882,12 +1086,29 @@ sources = ["c-vyrewatch_4821"]
 status = "settled"
 
 [[facts]]
+id = "vyrewatch_4821-examine"
+section = "identity"
+claim = "Examine text \"\"A thirsty-looking, airborne bloodsucker!\" or \"An evil, bloodsucking vampyre.\"\"."
+sources = ["wiki-vyrewatch"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "vyrewatch_4821-anims"
 section = "animations"
 claim = "bas bas_1017"
 sources = ["c-vyrewatch_4821"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "vyrewatch_4821-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "vyrewatch_4821-spawns"
@@ -904,12 +1125,29 @@ sources = ["c-vyrewatch_4822"]
 status = "settled"
 
 [[facts]]
+id = "vyrewatch_4822-examine"
+section = "identity"
+claim = "Examine text \"\"A thirsty-looking, airborne bloodsucker!\" or \"An evil, bloodsucking vampyre.\"\"."
+sources = ["wiki-vyrewatch"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "vyrewatch_4822-anims"
 section = "animations"
 claim = "bas bas_1017"
 sources = ["c-vyrewatch_4822"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "vyrewatch_4822-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "vyrewatch_4822-spawns"
@@ -926,12 +1164,29 @@ sources = ["c-vyrewatch_4823"]
 status = "settled"
 
 [[facts]]
+id = "vyrewatch_4823-examine"
+section = "identity"
+claim = "Examine text \"\"A thirsty-looking, airborne bloodsucker!\" or \"An evil, bloodsucking vampyre.\"\"."
+sources = ["wiki-vyrewatch"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "vyrewatch_4823-anims"
 section = "animations"
 claim = "bas bas_1017"
 sources = ["c-vyrewatch_4823"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "vyrewatch_4823-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "vyrewatch_4823-spawns"
@@ -948,12 +1203,29 @@ sources = ["c-vyrewatch_4824"]
 status = "settled"
 
 [[facts]]
+id = "vyrewatch_4824-examine"
+section = "identity"
+claim = "Examine text \"\"A thirsty-looking, airborne bloodsucker!\" or \"An evil, bloodsucking vampyre.\"\"."
+sources = ["wiki-vyrewatch"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "vyrewatch_4824-anims"
 section = "animations"
 claim = "bas bas_1017"
 sources = ["c-vyrewatch_4824"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "vyrewatch_4824-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "vyrewatch_4824-spawns"
@@ -970,12 +1242,29 @@ sources = ["c-vyrewatch_4825"]
 status = "settled"
 
 [[facts]]
+id = "vyrewatch_4825-examine"
+section = "identity"
+claim = "Examine text \"\"A thirsty-looking, airborne bloodsucker!\" or \"An evil, bloodsucking vampyre.\"\"."
+sources = ["wiki-vyrewatch"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "vyrewatch_4825-anims"
 section = "animations"
 claim = "bas bas_161"
 sources = ["c-vyrewatch_4825"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "vyrewatch_4825-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "vyrewatch_4825-spawns"
@@ -992,12 +1281,29 @@ sources = ["c-vyrewatch_4826"]
 status = "settled"
 
 [[facts]]
+id = "vyrewatch_4826-examine"
+section = "identity"
+claim = "Examine text \"\"A thirsty-looking, airborne bloodsucker!\" or \"An evil, bloodsucking vampyre.\"\"."
+sources = ["wiki-vyrewatch"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "vyrewatch_4826-anims"
 section = "animations"
 claim = "bas bas_161"
 sources = ["c-vyrewatch_4826"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "vyrewatch_4826-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "vyrewatch_4826-spawns"
@@ -1014,12 +1320,29 @@ sources = ["c-vyrewatch_4827"]
 status = "settled"
 
 [[facts]]
+id = "vyrewatch_4827-examine"
+section = "identity"
+claim = "Examine text \"\"A thirsty-looking, airborne bloodsucker!\" or \"An evil, bloodsucking vampyre.\"\"."
+sources = ["wiki-vyrewatch"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "vyrewatch_4827-anims"
 section = "animations"
 claim = "bas bas_161"
 sources = ["c-vyrewatch_4827"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "vyrewatch_4827-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "vyrewatch_4827-spawns"
@@ -1036,12 +1359,29 @@ sources = ["c-vyrewatch_4828"]
 status = "settled"
 
 [[facts]]
+id = "vyrewatch_4828-examine"
+section = "identity"
+claim = "Examine text \"\"A thirsty-looking, airborne bloodsucker!\" or \"An evil, bloodsucking vampyre.\"\"."
+sources = ["wiki-vyrewatch"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "vyrewatch_4828-anims"
 section = "animations"
 claim = "bas bas_161"
 sources = ["c-vyrewatch_4828"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "vyrewatch_4828-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "vyrewatch_4828-spawns"
@@ -1058,12 +1398,29 @@ sources = ["c-sang_myq3_female_flying_ns_vyrewatch_1"]
 status = "settled"
 
 [[facts]]
+id = "sang_myq3_female_flying_ns_vyrewatch_1-examine"
+section = "identity"
+claim = "Examine text \"\"A thirsty-looking, airborne bloodsucker!\" or \"An evil, bloodsucking vampyre.\"\"."
+sources = ["wiki-vyrewatch"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "sang_myq3_female_flying_ns_vyrewatch_1-anims"
 section = "animations"
 claim = "bas bas_161"
 sources = ["c-sang_myq3_female_flying_ns_vyrewatch_1"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "sang_myq3_female_flying_ns_vyrewatch_1-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "sang_myq3_female_flying_ns_vyrewatch_1-spawns"
@@ -1080,12 +1437,29 @@ sources = ["c-sang_myq3_female_flying_ns_vyrewatch_2"]
 status = "settled"
 
 [[facts]]
+id = "sang_myq3_female_flying_ns_vyrewatch_2-examine"
+section = "identity"
+claim = "Examine text \"\"A thirsty-looking, airborne bloodsucker!\" or \"An evil, bloodsucking vampyre.\"\"."
+sources = ["wiki-vyrewatch"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "sang_myq3_female_flying_ns_vyrewatch_2-anims"
 section = "animations"
 claim = "bas bas_161"
 sources = ["c-sang_myq3_female_flying_ns_vyrewatch_2"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "sang_myq3_female_flying_ns_vyrewatch_2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "sang_myq3_female_flying_ns_vyrewatch_2-spawns"
@@ -1102,12 +1476,29 @@ sources = ["c-sang_myq3_female_flying_ns_vyrewatch_3"]
 status = "settled"
 
 [[facts]]
+id = "sang_myq3_female_flying_ns_vyrewatch_3-examine"
+section = "identity"
+claim = "Examine text \"\"A thirsty-looking, airborne bloodsucker!\" or \"An evil, bloodsucking vampyre.\"\"."
+sources = ["wiki-vyrewatch"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "sang_myq3_female_flying_ns_vyrewatch_3-anims"
 section = "animations"
 claim = "bas bas_161"
 sources = ["c-sang_myq3_female_flying_ns_vyrewatch_3"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "sang_myq3_female_flying_ns_vyrewatch_3-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "sang_myq3_female_flying_ns_vyrewatch_3-spawns"
@@ -1124,12 +1515,29 @@ sources = ["c-sang_myq3_female_flying_ns_vyrewatch_4"]
 status = "settled"
 
 [[facts]]
+id = "sang_myq3_female_flying_ns_vyrewatch_4-examine"
+section = "identity"
+claim = "Examine text \"\"A thirsty-looking, airborne bloodsucker!\" or \"An evil, bloodsucking vampyre.\"\"."
+sources = ["wiki-vyrewatch"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "sang_myq3_female_flying_ns_vyrewatch_4-anims"
 section = "animations"
 claim = "bas bas_161"
 sources = ["c-sang_myq3_female_flying_ns_vyrewatch_4"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "sang_myq3_female_flying_ns_vyrewatch_4-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "sang_myq3_female_flying_ns_vyrewatch_4-spawns"
@@ -1146,12 +1554,29 @@ sources = ["c-sang_myq3_male_flying_ns_vyrewatch_1"]
 status = "settled"
 
 [[facts]]
+id = "sang_myq3_male_flying_ns_vyrewatch_1-examine"
+section = "identity"
+claim = "Examine text \"\"A thirsty-looking, airborne bloodsucker!\" or \"An evil, bloodsucking vampyre.\"\"."
+sources = ["wiki-vyrewatch"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "sang_myq3_male_flying_ns_vyrewatch_1-anims"
 section = "animations"
 claim = "bas bas_161"
 sources = ["c-sang_myq3_male_flying_ns_vyrewatch_1"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "sang_myq3_male_flying_ns_vyrewatch_1-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "sang_myq3_male_flying_ns_vyrewatch_1-spawns"
@@ -1163,9 +1588,18 @@ status = "settled"
 [[facts]]
 id = "sang_myq3_male_flying_ns_vyrewatch_2-identity"
 section = "identity"
-claim = "name 'Vyrewatch'; examine 'A thirsty-looking, airborne bloodsucker!'; ops: 1=Talk-to, 2=Attack; size 3"
+claim = "name 'Vyrewatch'; ops: 1=Talk-to, 2=Attack; size 3"
 sources = ["c-sang_myq3_male_flying_ns_vyrewatch_2"]
 status = "settled"
+
+[[facts]]
+id = "sang_myq3_male_flying_ns_vyrewatch_2-examine"
+section = "identity"
+claim = "Examine text \"\"A thirsty-looking, airborne bloodsucker!\" or \"An evil, bloodsucking vampyre.\"\"."
+sources = ["wiki-vyrewatch"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A thirsty-looking, airborne bloodsucker!\"; the 2011 wiki writes \"\"A thirsty-looking, airborne bloodsucker!\" or \"An evil, bloodsucking vampyre.\"\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "sang_myq3_male_flying_ns_vyrewatch_2-anims"
@@ -1173,7 +1607,15 @@ section = "animations"
 claim = "bas bas_161"
 sources = ["c-sang_myq3_male_flying_ns_vyrewatch_2"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "sang_myq3_male_flying_ns_vyrewatch_2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "sang_myq3_male_flying_ns_vyrewatch_2-spawns"
@@ -1190,12 +1632,29 @@ sources = ["c-sang_myq3_male_flying_ns_vyrewatch_3"]
 status = "settled"
 
 [[facts]]
+id = "sang_myq3_male_flying_ns_vyrewatch_3-examine"
+section = "identity"
+claim = "Examine text \"\"A thirsty-looking, airborne bloodsucker!\" or \"An evil, bloodsucking vampyre.\"\"."
+sources = ["wiki-vyrewatch"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "sang_myq3_male_flying_ns_vyrewatch_3-anims"
 section = "animations"
 claim = "bas bas_161"
 sources = ["c-sang_myq3_male_flying_ns_vyrewatch_3"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "sang_myq3_male_flying_ns_vyrewatch_3-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "sang_myq3_male_flying_ns_vyrewatch_3-spawns"
@@ -1212,12 +1671,29 @@ sources = ["c-sang_myq3_male_flying_ns_vyrewatch_4"]
 status = "settled"
 
 [[facts]]
+id = "sang_myq3_male_flying_ns_vyrewatch_4-examine"
+section = "identity"
+claim = "Examine text \"\"A thirsty-looking, airborne bloodsucker!\" or \"An evil, bloodsucking vampyre.\"\"."
+sources = ["wiki-vyrewatch"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "sang_myq3_male_flying_ns_vyrewatch_4-anims"
 section = "animations"
 claim = "bas bas_161"
 sources = ["c-sang_myq3_male_flying_ns_vyrewatch_4"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "sang_myq3_male_flying_ns_vyrewatch_4-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "sang_myq3_male_flying_ns_vyrewatch_4-spawns"
@@ -1234,12 +1710,29 @@ sources = ["c-sang_myq3_female_walk_ns_vyrewatch_1"]
 status = "settled"
 
 [[facts]]
+id = "sang_myq3_female_walk_ns_vyrewatch_1-examine"
+section = "identity"
+claim = "Examine text \"\"A thirsty-looking, airborne bloodsucker!\" or \"An evil, bloodsucking vampyre.\"\"."
+sources = ["wiki-vyrewatch"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "sang_myq3_female_walk_ns_vyrewatch_1-anims"
 section = "animations"
 claim = "bas bas_1013"
 sources = ["c-sang_myq3_female_walk_ns_vyrewatch_1"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1098; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1098; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1098 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "sang_myq3_female_walk_ns_vyrewatch_1-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1098; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1098; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1098 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "sang_myq3_female_walk_ns_vyrewatch_1-spawns"
@@ -1256,12 +1749,29 @@ sources = ["c-sang_myq3_female_walk_ns_vyrewatch_2"]
 status = "settled"
 
 [[facts]]
+id = "sang_myq3_female_walk_ns_vyrewatch_2-examine"
+section = "identity"
+claim = "Examine text \"\"A thirsty-looking, airborne bloodsucker!\" or \"An evil, bloodsucking vampyre.\"\"."
+sources = ["wiki-vyrewatch"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "sang_myq3_female_walk_ns_vyrewatch_2-anims"
 section = "animations"
 claim = "bas bas_1013"
 sources = ["c-sang_myq3_female_walk_ns_vyrewatch_2"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1098; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1098; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1098 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "sang_myq3_female_walk_ns_vyrewatch_2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1098; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1098; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1098 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "sang_myq3_female_walk_ns_vyrewatch_2-spawns"
@@ -1278,12 +1788,29 @@ sources = ["c-sang_myq3_female_walk_ns_vyrewatch_3"]
 status = "settled"
 
 [[facts]]
+id = "sang_myq3_female_walk_ns_vyrewatch_3-examine"
+section = "identity"
+claim = "Examine text \"\"A thirsty-looking, airborne bloodsucker!\" or \"An evil, bloodsucking vampyre.\"\"."
+sources = ["wiki-vyrewatch"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "sang_myq3_female_walk_ns_vyrewatch_3-anims"
 section = "animations"
 claim = "bas bas_1013"
 sources = ["c-sang_myq3_female_walk_ns_vyrewatch_3"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1098; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1098; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1098 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "sang_myq3_female_walk_ns_vyrewatch_3-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1098; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1098; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1098 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "sang_myq3_female_walk_ns_vyrewatch_3-spawns"
@@ -1300,12 +1827,29 @@ sources = ["c-sang_myq3_female_walk_ns_vyrewatch_4"]
 status = "settled"
 
 [[facts]]
+id = "sang_myq3_female_walk_ns_vyrewatch_4-examine"
+section = "identity"
+claim = "Examine text \"\"A thirsty-looking, airborne bloodsucker!\" or \"An evil, bloodsucking vampyre.\"\"."
+sources = ["wiki-vyrewatch"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "sang_myq3_female_walk_ns_vyrewatch_4-anims"
 section = "animations"
 claim = "bas bas_1013"
 sources = ["c-sang_myq3_female_walk_ns_vyrewatch_4"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1098; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1098; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1098 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "sang_myq3_female_walk_ns_vyrewatch_4-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1098; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1098; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1098 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "sang_myq3_female_walk_ns_vyrewatch_4-spawns"
@@ -1322,12 +1866,29 @@ sources = ["c-sang_myq3_male_walk_ns_vyrewatch_1"]
 status = "settled"
 
 [[facts]]
+id = "sang_myq3_male_walk_ns_vyrewatch_1-examine"
+section = "identity"
+claim = "Examine text \"\"A thirsty-looking, airborne bloodsucker!\" or \"An evil, bloodsucking vampyre.\"\"."
+sources = ["wiki-vyrewatch"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "sang_myq3_male_walk_ns_vyrewatch_1-anims"
 section = "animations"
 claim = "bas bas_1014"
 sources = ["c-sang_myq3_male_walk_ns_vyrewatch_1"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1098; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1098; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1098 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "sang_myq3_male_walk_ns_vyrewatch_1-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1098; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1098; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1098 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "sang_myq3_male_walk_ns_vyrewatch_1-spawns"
@@ -1344,12 +1905,29 @@ sources = ["c-sang_myq3_male_walk_ns_vyrewatch_2"]
 status = "settled"
 
 [[facts]]
+id = "sang_myq3_male_walk_ns_vyrewatch_2-examine"
+section = "identity"
+claim = "Examine text \"\"A thirsty-looking, airborne bloodsucker!\" or \"An evil, bloodsucking vampyre.\"\"."
+sources = ["wiki-vyrewatch"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "sang_myq3_male_walk_ns_vyrewatch_2-anims"
 section = "animations"
 claim = "bas bas_1014"
 sources = ["c-sang_myq3_male_walk_ns_vyrewatch_2"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1098; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1098; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1098 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "sang_myq3_male_walk_ns_vyrewatch_2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1098; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1098; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1098 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "sang_myq3_male_walk_ns_vyrewatch_2-spawns"
@@ -1366,12 +1944,29 @@ sources = ["c-sang_myq3_male_walk_ns_vyrewatch_3"]
 status = "settled"
 
 [[facts]]
+id = "sang_myq3_male_walk_ns_vyrewatch_3-examine"
+section = "identity"
+claim = "Examine text \"\"A thirsty-looking, airborne bloodsucker!\" or \"An evil, bloodsucking vampyre.\"\"."
+sources = ["wiki-vyrewatch"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "sang_myq3_male_walk_ns_vyrewatch_3-anims"
 section = "animations"
 claim = "bas bas_1014"
 sources = ["c-sang_myq3_male_walk_ns_vyrewatch_3"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1098; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1098; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1098 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "sang_myq3_male_walk_ns_vyrewatch_3-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1098; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1098; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1098 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "sang_myq3_male_walk_ns_vyrewatch_3-spawns"
@@ -1388,12 +1983,29 @@ sources = ["c-sang_myq3_male_walk_ns_vyrewatch_4"]
 status = "settled"
 
 [[facts]]
+id = "sang_myq3_male_walk_ns_vyrewatch_4-examine"
+section = "identity"
+claim = "Examine text \"\"A thirsty-looking, airborne bloodsucker!\" or \"An evil, bloodsucking vampyre.\"\"."
+sources = ["wiki-vyrewatch"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "sang_myq3_male_walk_ns_vyrewatch_4-anims"
 section = "animations"
 claim = "bas bas_1014"
 sources = ["c-sang_myq3_male_walk_ns_vyrewatch_4"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1098; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1098; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1098 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "sang_myq3_male_walk_ns_vyrewatch_4-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1098; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1098; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1098 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "sang_myq3_male_walk_ns_vyrewatch_4-spawns"
@@ -1410,12 +2022,29 @@ sources = ["c-vyrewatch_4849"]
 status = "settled"
 
 [[facts]]
+id = "vyrewatch_4849-examine"
+section = "identity"
+claim = "Examine text \"\"A thirsty-looking, airborne bloodsucker!\" or \"An evil, bloodsucking vampyre.\"\"."
+sources = ["wiki-vyrewatch"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "vyrewatch_4849-anims"
 section = "animations"
 claim = "bas bas_1017"
 sources = ["c-vyrewatch_4849"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "vyrewatch_4849-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "vyrewatch_4849-spawns"
@@ -1432,12 +2061,29 @@ sources = ["c-vyrewatch_4850"]
 status = "settled"
 
 [[facts]]
+id = "vyrewatch_4850-examine"
+section = "identity"
+claim = "Examine text \"\"A thirsty-looking, airborne bloodsucker!\" or \"An evil, bloodsucking vampyre.\"\"."
+sources = ["wiki-vyrewatch"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "vyrewatch_4850-anims"
 section = "animations"
 claim = "bas bas_1017"
 sources = ["c-vyrewatch_4850"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "vyrewatch_4850-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "vyrewatch_4850-spawns"
@@ -1454,12 +2100,29 @@ sources = ["c-vyrewatch_4851"]
 status = "settled"
 
 [[facts]]
+id = "vyrewatch_4851-examine"
+section = "identity"
+claim = "Examine text \"\"A thirsty-looking, airborne bloodsucker!\" or \"An evil, bloodsucking vampyre.\"\"."
+sources = ["wiki-vyrewatch"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "vyrewatch_4851-anims"
 section = "animations"
 claim = "bas bas_1017"
 sources = ["c-vyrewatch_4851"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "vyrewatch_4851-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "vyrewatch_4851-spawns"
@@ -1476,12 +2139,29 @@ sources = ["c-vyrewatch_4852"]
 status = "settled"
 
 [[facts]]
+id = "vyrewatch_4852-examine"
+section = "identity"
+claim = "Examine text \"\"A thirsty-looking, airborne bloodsucker!\" or \"An evil, bloodsucking vampyre.\"\"."
+sources = ["wiki-vyrewatch"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "vyrewatch_4852-anims"
 section = "animations"
 claim = "bas bas_1017"
 sources = ["c-vyrewatch_4852"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "vyrewatch_4852-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "vyrewatch_4852-spawns"
@@ -1498,12 +2178,29 @@ sources = ["c-vyrewatch_7606"]
 status = "settled"
 
 [[facts]]
+id = "vyrewatch_7606-examine"
+section = "identity"
+claim = "Examine text \"\"A thirsty-looking, airborne bloodsucker!\" or \"An evil, bloodsucking vampyre.\"\"."
+sources = ["wiki-vyrewatch"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "vyrewatch_7606-anims"
 section = "animations"
 claim = "bas bas_1019"
 sources = ["c-vyrewatch_7606"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1098; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1098; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1098 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "vyrewatch_7606-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1098; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1098; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1098 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "vyrewatch_7606-spawns"
@@ -1520,12 +2217,29 @@ sources = ["c-vyrewatch_7607"]
 status = "settled"
 
 [[facts]]
+id = "vyrewatch_7607-examine"
+section = "identity"
+claim = "Examine text \"\"A thirsty-looking, airborne bloodsucker!\" or \"An evil, bloodsucking vampyre.\"\"."
+sources = ["wiki-vyrewatch"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "vyrewatch_7607-anims"
 section = "animations"
 claim = "bas bas_1019"
 sources = ["c-vyrewatch_7607"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1098; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1098; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1098 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "vyrewatch_7607-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1098; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1098; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1098 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "vyrewatch_7607-spawns"
@@ -1542,12 +2256,29 @@ sources = ["c-vyrewatch_7608"]
 status = "settled"
 
 [[facts]]
+id = "vyrewatch_7608-examine"
+section = "identity"
+claim = "Examine text \"\"A thirsty-looking, airborne bloodsucker!\" or \"An evil, bloodsucking vampyre.\"\"."
+sources = ["wiki-vyrewatch"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "vyrewatch_7608-anims"
 section = "animations"
 claim = "bas bas_1019"
 sources = ["c-vyrewatch_7608"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1098; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1098; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1098 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "vyrewatch_7608-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1098; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1098; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1098 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "vyrewatch_7608-spawns"
@@ -1564,12 +2295,29 @@ sources = ["c-vyrewatch_7609"]
 status = "settled"
 
 [[facts]]
+id = "vyrewatch_7609-examine"
+section = "identity"
+claim = "Examine text \"\"A thirsty-looking, airborne bloodsucker!\" or \"An evil, bloodsucking vampyre.\"\"."
+sources = ["wiki-vyrewatch"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "vyrewatch_7609-anims"
 section = "animations"
 claim = "bas bas_1019"
 sources = ["c-vyrewatch_7609"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1098; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1098; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1098 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "vyrewatch_7609-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1098; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1098; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1098 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "vyrewatch_7609-spawns"
@@ -1586,12 +2334,29 @@ sources = ["c-vyrewatch_7614"]
 status = "settled"
 
 [[facts]]
+id = "vyrewatch_7614-examine"
+section = "identity"
+claim = "Examine text \"\"A thirsty-looking, airborne bloodsucker!\" or \"An evil, bloodsucking vampyre.\"\"."
+sources = ["wiki-vyrewatch"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "vyrewatch_7614-anims"
 section = "animations"
 claim = "bas bas_162"
 sources = ["c-vyrewatch_7614"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "vyrewatch_7614-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "vyrewatch_7614-spawns"
@@ -1608,12 +2373,29 @@ sources = ["c-vyrewatch_7615"]
 status = "settled"
 
 [[facts]]
+id = "vyrewatch_7615-examine"
+section = "identity"
+claim = "Examine text \"\"A thirsty-looking, airborne bloodsucker!\" or \"An evil, bloodsucking vampyre.\"\"."
+sources = ["wiki-vyrewatch"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "vyrewatch_7615-anims"
 section = "animations"
 claim = "bas bas_162"
 sources = ["c-vyrewatch_7615"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "vyrewatch_7615-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "vyrewatch_7615-spawns"
@@ -1630,12 +2412,29 @@ sources = ["c-vyrewatch_7616"]
 status = "settled"
 
 [[facts]]
+id = "vyrewatch_7616-examine"
+section = "identity"
+claim = "Examine text \"\"A thirsty-looking, airborne bloodsucker!\" or \"An evil, bloodsucking vampyre.\"\"."
+sources = ["wiki-vyrewatch"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "vyrewatch_7616-anims"
 section = "animations"
 claim = "bas bas_162"
 sources = ["c-vyrewatch_7616"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "vyrewatch_7616-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "vyrewatch_7616-spawns"
@@ -1652,12 +2451,29 @@ sources = ["c-vyrewatch_7617"]
 status = "settled"
 
 [[facts]]
+id = "vyrewatch_7617-examine"
+section = "identity"
+claim = "Examine text \"\"A thirsty-looking, airborne bloodsucker!\" or \"An evil, bloodsucking vampyre.\"\"."
+sources = ["wiki-vyrewatch"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "vyrewatch_7617-anims"
 section = "animations"
 claim = "bas bas_162"
 sources = ["c-vyrewatch_7617"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "vyrewatch_7617-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "vyrewatch_7617-spawns"
@@ -1674,12 +2490,29 @@ sources = ["c-vyrewatch_7618"]
 status = "settled"
 
 [[facts]]
+id = "vyrewatch_7618-examine"
+section = "identity"
+claim = "Examine text \"\"A thirsty-looking, airborne bloodsucker!\" or \"An evil, bloodsucking vampyre.\"\"."
+sources = ["wiki-vyrewatch"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "vyrewatch_7618-anims"
 section = "animations"
 claim = "bas bas_1019"
 sources = ["c-vyrewatch_7618"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1098; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1098; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1098 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "vyrewatch_7618-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1098; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1098; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1098 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "vyrewatch_7618-spawns"
@@ -1696,12 +2529,29 @@ sources = ["c-vyrewatch_7619"]
 status = "settled"
 
 [[facts]]
+id = "vyrewatch_7619-examine"
+section = "identity"
+claim = "Examine text \"\"A thirsty-looking, airborne bloodsucker!\" or \"An evil, bloodsucking vampyre.\"\"."
+sources = ["wiki-vyrewatch"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "vyrewatch_7619-anims"
 section = "animations"
 claim = "bas bas_1019"
 sources = ["c-vyrewatch_7619"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1098; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1098; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1098 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "vyrewatch_7619-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1098; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1098; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1098 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "vyrewatch_7619-spawns"
@@ -1718,12 +2568,29 @@ sources = ["c-vyrewatch_7620"]
 status = "settled"
 
 [[facts]]
+id = "vyrewatch_7620-examine"
+section = "identity"
+claim = "Examine text \"\"A thirsty-looking, airborne bloodsucker!\" or \"An evil, bloodsucking vampyre.\"\"."
+sources = ["wiki-vyrewatch"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "vyrewatch_7620-anims"
 section = "animations"
 claim = "bas bas_1019"
 sources = ["c-vyrewatch_7620"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1098; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1098; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1098 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "vyrewatch_7620-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1098; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1098; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1098 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "vyrewatch_7620-spawns"
@@ -1740,12 +2607,29 @@ sources = ["c-vyrewatch_7621"]
 status = "settled"
 
 [[facts]]
+id = "vyrewatch_7621-examine"
+section = "identity"
+claim = "Examine text \"\"A thirsty-looking, airborne bloodsucker!\" or \"An evil, bloodsucking vampyre.\"\"."
+sources = ["wiki-vyrewatch"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "vyrewatch_7621-anims"
 section = "animations"
 claim = "bas bas_1019"
 sources = ["c-vyrewatch_7621"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1098; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1098; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1098 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "vyrewatch_7621-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1098; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1098; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1098 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "vyrewatch_7621-spawns"
@@ -1757,9 +2641,27 @@ status = "settled"
 [[facts]]
 id = "vyrewatch_7622-identity"
 section = "identity"
-claim = "name 'Vyrewatch'; ops: 1=Talk-to, 2=Attack; size 3; wander 0"
+claim = "name 'Vyrewatch'; ops: 1=Talk-to, 2=Attack; size 3"
 sources = ["c-vyrewatch_7622"]
 status = "settled"
+
+[[facts]]
+id = "vyrewatch_7622-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "vyrewatch_7622-examine"
+section = "identity"
+claim = "Examine text \"\"A thirsty-looking, airborne bloodsucker!\" or \"An evil, bloodsucking vampyre.\"\"."
+sources = ["wiki-vyrewatch"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "vyrewatch_7622-anims"
@@ -1767,7 +2669,15 @@ section = "animations"
 claim = "bas bas_162"
 sources = ["c-vyrewatch_7622"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "vyrewatch_7622-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "vyrewatch_7622-spawns"
@@ -1784,12 +2694,29 @@ sources = ["c-vyrewatch_7623"]
 status = "settled"
 
 [[facts]]
+id = "vyrewatch_7623-examine"
+section = "identity"
+claim = "Examine text \"\"A thirsty-looking, airborne bloodsucker!\" or \"An evil, bloodsucking vampyre.\"\"."
+sources = ["wiki-vyrewatch"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "vyrewatch_7623-anims"
 section = "animations"
 claim = "bas bas_162"
 sources = ["c-vyrewatch_7623"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "vyrewatch_7623-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "vyrewatch_7623-spawns"
@@ -1806,12 +2733,29 @@ sources = ["c-vyrewatch_7624"]
 status = "settled"
 
 [[facts]]
+id = "vyrewatch_7624-examine"
+section = "identity"
+claim = "Examine text \"\"A thirsty-looking, airborne bloodsucker!\" or \"An evil, bloodsucking vampyre.\"\"."
+sources = ["wiki-vyrewatch"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "vyrewatch_7624-anims"
 section = "animations"
 claim = "bas bas_162"
 sources = ["c-vyrewatch_7624"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "vyrewatch_7624-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "vyrewatch_7624-spawns"
@@ -1828,12 +2772,29 @@ sources = ["c-vyrewatch_7625"]
 status = "settled"
 
 [[facts]]
+id = "vyrewatch_7625-examine"
+section = "identity"
+claim = "Examine text \"\"A thirsty-looking, airborne bloodsucker!\" or \"An evil, bloodsucking vampyre.\"\"."
+sources = ["wiki-vyrewatch"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "vyrewatch_7625-anims"
 section = "animations"
 claim = "bas bas_162"
 sources = ["c-vyrewatch_7625"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "vyrewatch_7625-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "vyrewatch_7625-spawns"
@@ -1850,12 +2811,29 @@ sources = ["c-vyrewatch_7626"]
 status = "settled"
 
 [[facts]]
+id = "vyrewatch_7626-examine"
+section = "identity"
+claim = "Examine text \"\"A thirsty-looking, airborne bloodsucker!\" or \"An evil, bloodsucking vampyre.\"\"."
+sources = ["wiki-vyrewatch"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "vyrewatch_7626-anims"
 section = "animations"
 claim = "bas bas_162"
 sources = ["c-vyrewatch_7626"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "vyrewatch_7626-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "vyrewatch_7626-spawns"
@@ -1872,12 +2850,29 @@ sources = ["c-vyrewatch_7627"]
 status = "settled"
 
 [[facts]]
+id = "vyrewatch_7627-examine"
+section = "identity"
+claim = "Examine text \"\"A thirsty-looking, airborne bloodsucker!\" or \"An evil, bloodsucking vampyre.\"\"."
+sources = ["wiki-vyrewatch"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "vyrewatch_7627-anims"
 section = "animations"
 claim = "bas bas_162"
 sources = ["c-vyrewatch_7627"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "vyrewatch_7627-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "vyrewatch_7627-spawns"
@@ -1894,12 +2889,29 @@ sources = ["c-vyrewatch_7628"]
 status = "settled"
 
 [[facts]]
+id = "vyrewatch_7628-examine"
+section = "identity"
+claim = "Examine text \"\"A thirsty-looking, airborne bloodsucker!\" or \"An evil, bloodsucking vampyre.\"\"."
+sources = ["wiki-vyrewatch"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "vyrewatch_7628-anims"
 section = "animations"
 claim = "bas bas_162"
 sources = ["c-vyrewatch_7628"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "vyrewatch_7628-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "vyrewatch_7628-spawns"
@@ -1916,12 +2928,29 @@ sources = ["c-vyrewatch_7629"]
 status = "settled"
 
 [[facts]]
+id = "vyrewatch_7629-examine"
+section = "identity"
+claim = "Examine text \"\"A thirsty-looking, airborne bloodsucker!\" or \"An evil, bloodsucking vampyre.\"\"."
+sources = ["wiki-vyrewatch"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "vyrewatch_7629-anims"
 section = "animations"
 claim = "bas bas_162"
 sources = ["c-vyrewatch_7629"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "vyrewatch_7629-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "vyrewatch_7629-spawns"
@@ -1938,12 +2967,29 @@ sources = ["c-vyrewatch_7630"]
 status = "settled"
 
 [[facts]]
+id = "vyrewatch_7630-examine"
+section = "identity"
+claim = "Examine text \"\"A thirsty-looking, airborne bloodsucker!\" or \"An evil, bloodsucking vampyre.\"\"."
+sources = ["wiki-vyrewatch"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "vyrewatch_7630-anims"
 section = "animations"
 claim = "bas bas_161"
 sources = ["c-vyrewatch_7630"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "vyrewatch_7630-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "vyrewatch_7630-spawns"
@@ -1960,12 +3006,29 @@ sources = ["c-vyrewatch_7631"]
 status = "settled"
 
 [[facts]]
+id = "vyrewatch_7631-examine"
+section = "identity"
+claim = "Examine text \"\"A thirsty-looking, airborne bloodsucker!\" or \"An evil, bloodsucking vampyre.\"\"."
+sources = ["wiki-vyrewatch"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "vyrewatch_7631-anims"
 section = "animations"
 claim = "bas bas_161"
 sources = ["c-vyrewatch_7631"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "vyrewatch_7631-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "vyrewatch_7631-spawns"
@@ -1982,12 +3045,29 @@ sources = ["c-vyrewatch_7632"]
 status = "settled"
 
 [[facts]]
+id = "vyrewatch_7632-examine"
+section = "identity"
+claim = "Examine text \"\"A thirsty-looking, airborne bloodsucker!\" or \"An evil, bloodsucking vampyre.\"\"."
+sources = ["wiki-vyrewatch"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "vyrewatch_7632-anims"
 section = "animations"
 claim = "bas bas_161"
 sources = ["c-vyrewatch_7632"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "vyrewatch_7632-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "vyrewatch_7632-spawns"
@@ -2004,12 +3084,29 @@ sources = ["c-vyrewatch_7633"]
 status = "settled"
 
 [[facts]]
+id = "vyrewatch_7633-examine"
+section = "identity"
+claim = "Examine text \"\"A thirsty-looking, airborne bloodsucker!\" or \"An evil, bloodsucking vampyre.\"\"."
+sources = ["wiki-vyrewatch"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "vyrewatch_7633-anims"
 section = "animations"
 claim = "bas bas_162"
 sources = ["c-vyrewatch_7633"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "vyrewatch_7633-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "vyrewatch_7633-spawns"
@@ -2026,12 +3123,29 @@ sources = ["c-vyrewatch_7634"]
 status = "settled"
 
 [[facts]]
+id = "vyrewatch_7634-examine"
+section = "identity"
+claim = "Examine text \"\"A thirsty-looking, airborne bloodsucker!\" or \"An evil, bloodsucking vampyre.\"\"."
+sources = ["wiki-vyrewatch"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "vyrewatch_7634-anims"
 section = "animations"
 claim = "bas bas_162"
 sources = ["c-vyrewatch_7634"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "vyrewatch_7634-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "vyrewatch_7634-spawns"
@@ -2048,12 +3162,29 @@ sources = ["c-vyrewatch_7635"]
 status = "settled"
 
 [[facts]]
+id = "vyrewatch_7635-examine"
+section = "identity"
+claim = "Examine text \"\"A thirsty-looking, airborne bloodsucker!\" or \"An evil, bloodsucking vampyre.\"\"."
+sources = ["wiki-vyrewatch"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "vyrewatch_7635-anims"
 section = "animations"
 claim = "bas bas_162"
 sources = ["c-vyrewatch_7635"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "vyrewatch_7635-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "vyrewatch_7635-spawns"
@@ -2070,12 +3201,29 @@ sources = ["c-vyrewatch_7682"]
 status = "settled"
 
 [[facts]]
+id = "vyrewatch_7682-examine"
+section = "identity"
+claim = "Examine text \"\"A thirsty-looking, airborne bloodsucker!\" or \"An evil, bloodsucking vampyre.\"\"."
+sources = ["wiki-vyrewatch"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "vyrewatch_7682-anims"
 section = "animations"
 claim = "bas bas_161"
 sources = ["c-vyrewatch_7682"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "vyrewatch_7682-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "vyrewatch_7682-spawns"
@@ -2092,12 +3240,29 @@ sources = ["c-vyrewatch_7683"]
 status = "settled"
 
 [[facts]]
+id = "vyrewatch_7683-examine"
+section = "identity"
+claim = "Examine text \"\"A thirsty-looking, airborne bloodsucker!\" or \"An evil, bloodsucking vampyre.\"\"."
+sources = ["wiki-vyrewatch"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "vyrewatch_7683-anims"
 section = "animations"
 claim = "bas bas_161"
 sources = ["c-vyrewatch_7683"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "vyrewatch_7683-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "vyrewatch_7683-spawns"
@@ -2114,12 +3279,29 @@ sources = ["c-vyrewatch_7691"]
 status = "settled"
 
 [[facts]]
+id = "vyrewatch_7691-examine"
+section = "identity"
+claim = "Examine text \"\"A thirsty-looking, airborne bloodsucker!\" or \"An evil, bloodsucking vampyre.\"\"."
+sources = ["wiki-vyrewatch"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "vyrewatch_7691-anims"
 section = "animations"
 claim = "bas bas_161"
 sources = ["c-vyrewatch_7691"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "vyrewatch_7691-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "vyrewatch_7691-spawns"
@@ -2136,12 +3318,29 @@ sources = ["c-vyrewatch_7692"]
 status = "settled"
 
 [[facts]]
+id = "vyrewatch_7692-examine"
+section = "identity"
+claim = "Examine text \"\"A thirsty-looking, airborne bloodsucker!\" or \"An evil, bloodsucking vampyre.\"\"."
+sources = ["wiki-vyrewatch"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "vyrewatch_7692-anims"
 section = "animations"
 claim = "bas bas_161"
 sources = ["c-vyrewatch_7692"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "vyrewatch_7692-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "vyrewatch_7692-spawns"
@@ -2158,12 +3357,29 @@ sources = ["c-vyrewatch_7693"]
 status = "settled"
 
 [[facts]]
+id = "vyrewatch_7693-examine"
+section = "identity"
+claim = "Examine text \"\"A thirsty-looking, airborne bloodsucker!\" or \"An evil, bloodsucking vampyre.\"\"."
+sources = ["wiki-vyrewatch"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "vyrewatch_7693-anims"
 section = "animations"
 claim = "bas bas_161"
 sources = ["c-vyrewatch_7693"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "vyrewatch_7693-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "vyrewatch_7693-spawns"
@@ -2180,12 +3396,29 @@ sources = ["c-vyrewatch_7694"]
 status = "settled"
 
 [[facts]]
+id = "vyrewatch_7694-examine"
+section = "identity"
+claim = "Examine text \"\"A thirsty-looking, airborne bloodsucker!\" or \"An evil, bloodsucking vampyre.\"\"."
+sources = ["wiki-vyrewatch"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "vyrewatch_7694-anims"
 section = "animations"
 claim = "bas bas_161"
 sources = ["c-vyrewatch_7694"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "vyrewatch_7694-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "vyrewatch_7694-spawns"
@@ -2202,12 +3435,29 @@ sources = ["c-vyrewatch_7695"]
 status = "settled"
 
 [[facts]]
+id = "vyrewatch_7695-examine"
+section = "identity"
+claim = "Examine text \"\"A thirsty-looking, airborne bloodsucker!\" or \"An evil, bloodsucking vampyre.\"\"."
+sources = ["wiki-vyrewatch"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "vyrewatch_7695-anims"
 section = "animations"
 claim = "bas bas_162"
 sources = ["c-vyrewatch_7695"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "vyrewatch_7695-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "vyrewatch_7695-spawns"
@@ -2224,12 +3474,29 @@ sources = ["c-vyrewatch_7696"]
 status = "settled"
 
 [[facts]]
+id = "vyrewatch_7696-examine"
+section = "identity"
+claim = "Examine text \"\"A thirsty-looking, airborne bloodsucker!\" or \"An evil, bloodsucking vampyre.\"\"."
+sources = ["wiki-vyrewatch"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "vyrewatch_7696-anims"
 section = "animations"
 claim = "bas bas_162"
 sources = ["c-vyrewatch_7696"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "vyrewatch_7696-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "vyrewatch_7696-spawns"
@@ -2246,12 +3513,29 @@ sources = ["c-vyrewatch_7697"]
 status = "settled"
 
 [[facts]]
+id = "vyrewatch_7697-examine"
+section = "identity"
+claim = "Examine text \"\"A thirsty-looking, airborne bloodsucker!\" or \"An evil, bloodsucking vampyre.\"\"."
+sources = ["wiki-vyrewatch"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "vyrewatch_7697-anims"
 section = "animations"
 claim = "bas bas_162"
 sources = ["c-vyrewatch_7697"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "vyrewatch_7697-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "vyrewatch_7697-spawns"
@@ -2268,12 +3552,29 @@ sources = ["c-vyrewatch_7698"]
 status = "settled"
 
 [[facts]]
+id = "vyrewatch_7698-examine"
+section = "identity"
+claim = "Examine text \"\"A thirsty-looking, airborne bloodsucker!\" or \"An evil, bloodsucking vampyre.\"\"."
+sources = ["wiki-vyrewatch"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "vyrewatch_7698-anims"
 section = "animations"
 claim = "bas bas_162"
 sources = ["c-vyrewatch_7698"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "vyrewatch_7698-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "vyrewatch_7698-spawns"
@@ -2290,12 +3591,29 @@ sources = ["c-vyrewatch_7699"]
 status = "settled"
 
 [[facts]]
+id = "vyrewatch_7699-examine"
+section = "identity"
+claim = "Examine text \"\"A thirsty-looking, airborne bloodsucker!\" or \"An evil, bloodsucking vampyre.\"\"."
+sources = ["wiki-vyrewatch"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "vyrewatch_7699-anims"
 section = "animations"
 claim = "bas bas_161"
 sources = ["c-vyrewatch_7699"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "vyrewatch_7699-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "vyrewatch_7699-spawns"
@@ -2312,12 +3630,29 @@ sources = ["c-vyrewatch_7700"]
 status = "settled"
 
 [[facts]]
+id = "vyrewatch_7700-examine"
+section = "identity"
+claim = "Examine text \"\"A thirsty-looking, airborne bloodsucker!\" or \"An evil, bloodsucking vampyre.\"\"."
+sources = ["wiki-vyrewatch"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "vyrewatch_7700-anims"
 section = "animations"
 claim = "bas bas_161"
 sources = ["c-vyrewatch_7700"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "vyrewatch_7700-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "vyrewatch_7700-spawns"
@@ -2334,12 +3669,29 @@ sources = ["c-vyrewatch_7701"]
 status = "settled"
 
 [[facts]]
+id = "vyrewatch_7701-examine"
+section = "identity"
+claim = "Examine text \"\"A thirsty-looking, airborne bloodsucker!\" or \"An evil, bloodsucking vampyre.\"\"."
+sources = ["wiki-vyrewatch"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "vyrewatch_7701-anims"
 section = "animations"
 claim = "bas bas_161"
 sources = ["c-vyrewatch_7701"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "vyrewatch_7701-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "vyrewatch_7701-spawns"
@@ -2356,12 +3708,29 @@ sources = ["c-vyrewatch_7702"]
 status = "settled"
 
 [[facts]]
+id = "vyrewatch_7702-examine"
+section = "identity"
+claim = "Examine text \"\"A thirsty-looking, airborne bloodsucker!\" or \"An evil, bloodsucking vampyre.\"\"."
+sources = ["wiki-vyrewatch"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "vyrewatch_7702-anims"
 section = "animations"
 claim = "bas bas_161"
 sources = ["c-vyrewatch_7702"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "vyrewatch_7702-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "vyrewatch_7702-spawns"
@@ -2378,12 +3747,29 @@ sources = ["c-vyrewatch_7703"]
 status = "settled"
 
 [[facts]]
+id = "vyrewatch_7703-examine"
+section = "identity"
+claim = "Examine text \"\"A thirsty-looking, airborne bloodsucker!\" or \"An evil, bloodsucking vampyre.\"\"."
+sources = ["wiki-vyrewatch"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "vyrewatch_7703-anims"
 section = "animations"
 claim = "bas bas_162"
 sources = ["c-vyrewatch_7703"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "vyrewatch_7703-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "vyrewatch_7703-spawns"
@@ -2400,12 +3786,29 @@ sources = ["c-vyrewatch_7704"]
 status = "settled"
 
 [[facts]]
+id = "vyrewatch_7704-examine"
+section = "identity"
+claim = "Examine text \"\"A thirsty-looking, airborne bloodsucker!\" or \"An evil, bloodsucking vampyre.\"\"."
+sources = ["wiki-vyrewatch"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "vyrewatch_7704-anims"
 section = "animations"
 claim = "bas bas_162"
 sources = ["c-vyrewatch_7704"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "vyrewatch_7704-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "vyrewatch_7704-spawns"
@@ -2422,12 +3825,29 @@ sources = ["c-vyrewatch_7705"]
 status = "settled"
 
 [[facts]]
+id = "vyrewatch_7705-examine"
+section = "identity"
+claim = "Examine text \"\"A thirsty-looking, airborne bloodsucker!\" or \"An evil, bloodsucking vampyre.\"\"."
+sources = ["wiki-vyrewatch"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "vyrewatch_7705-anims"
 section = "animations"
 claim = "bas bas_162"
 sources = ["c-vyrewatch_7705"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "vyrewatch_7705-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "vyrewatch_7705-spawns"
@@ -2444,12 +3864,29 @@ sources = ["c-vyrewatch_7706"]
 status = "settled"
 
 [[facts]]
+id = "vyrewatch_7706-examine"
+section = "identity"
+claim = "Examine text \"\"A thirsty-looking, airborne bloodsucker!\" or \"An evil, bloodsucking vampyre.\"\"."
+sources = ["wiki-vyrewatch"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "vyrewatch_7706-anims"
 section = "animations"
 claim = "bas bas_162"
 sources = ["c-vyrewatch_7706"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "vyrewatch_7706-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1097; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1097; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1097 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "vyrewatch_7706-spawns"

@@ -159,7 +159,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Shadow warrior after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -176,16 +176,51 @@ gapkind = "wiki drop item missing from our table"
 [[facts]]
 id = "shadow_warrior-identity"
 section = "identity"
-claim = "name 'Shadow warrior'; examine 'A fighter from the supernatural world. He's a shadow of his former self.'; ops: 2=Attack; size 1; wander 4; max range 6; respawn 60 ticks; huntmode cowardly; huntrange 1"
+claim = "name 'Shadow warrior'; ops: 2=Attack; size 1"
 sources = ["c-shadow_warrior"]
 status = "settled"
 
 [[facts]]
+id = "shadow_warrior-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 4; max range 6; respawn 60 ticks; huntmode cowardly; huntrange 1"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "shadow_warrior-examine"
+section = "identity"
+claim = "Examine text \"A fighter from the supernatural world. He's a shadow of his former self.\"."
+sources = ["wiki-shadow-warrior"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "shadow_warrior-combat"
 section = "combat"
-claim = "level 48; hitpoints 670; attack 36; defence 36; strength 33; magic 0; ranged 0; attackbonus 20; strengthbonus 26; stabdefence 43; slashdefence 31; crushdefence 19; magicdefence 15; rangedefence 38; damagetype ^slash_style"
+claim = "level 48; attackbonus 20; strengthbonus 26; stabdefence 43; slashdefence 31; crushdefence 19; magicdefence 15; rangedefence 38"
 sources = ["c-shadow_warrior"]
 status = "settled"
+
+[[facts]]
+id = "shadow_warrior-lp"
+section = "combat"
+claim = "Life points 670."
+sources = ["wiki-shadow-warrior"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 670"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "shadow_warrior-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 36; defence 36; strength 33; magic 0; ranged 0; damagetype ^slash_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "shadow_warrior-void"
@@ -198,9 +233,18 @@ needs = "a May 2011 source; Void is 634"
 [[facts]]
 id = "shadow_warrior-anims"
 section = "animations"
-claim = "bas bas_111; attack_anim seq_391; defend_anim human_trans_axe_def; death_anim human_transdeath; attack_sound ice_warrior_hit; defend_sound steel; death_sound ice_warrior_death"
+claim = "bas bas_111"
 sources = ["c-shadow_warrior"]
 status = "settled"
+
+[[facts]]
+id = "shadow_warrior-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim seq_391; defend_anim human_trans_axe_def; death_anim human_transdeath; attack_sound ice_warrior_hit; defend_sound steel; death_sound ice_warrior_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "shadow_warrior-spawns"

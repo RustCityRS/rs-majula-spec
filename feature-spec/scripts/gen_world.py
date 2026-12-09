@@ -588,7 +588,7 @@ class LocWriter:
                       needs=GEN_NEED)
         out_, st, ids = gen_entry(w, "examine")
         w.interaction("loc-examine", "loc:*", "Examine (client menu entry)", out_, ids, st,
-                      impl_gap="the examine text is the cache desc; no engine handler found under rs-engine/src/handlers for loc examine",
+                      impl_gap="the examine text is the 647 server-config desc (not in the 2011 client cache); no engine handler found under rs-engine/src/handlers for loc examine",
                       needs=GEN_NEED)
         h = self.h
         for sub, ref in sorted(h.by_trigger("oploct").items()):
@@ -1058,7 +1058,7 @@ def write_square(out, sq, lfiles, nfiles, ofiles, afiles, n289, o289, vnpc, vobj
             if cache_n:
                 srcs.append(w.source(f"c-npc-{nm}", "cache", ref=f"npc:{nm}"))
                 if cache_n.get("members") == "yes":
-                    note.append("all.npc members=yes, so a free world skips it (cache, not Void or 289)")
+                    note.append("all.npc members=yes, so a free world skips it (647 server config, not a 2011 source)")
             elif o or a:
                 note.append("IMPL BUG: spawn names an npc missing from all.npc" if o else "npc name not in all.npc")
             gap_srcs = [s for s in srcs if not s.startswith("c-npc")]

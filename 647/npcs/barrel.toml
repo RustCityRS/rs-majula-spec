@@ -72,15 +72,24 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Barrel after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "barrel-identity"
 section = "identity"
-claim = "name 'Barrel'; examine 'What's black and white and smells like beer?'; ops: 1=Spy-on; size 1"
+claim = "name 'Barrel'; ops: 1=Spy-on; size 1"
 sources = ["c-barrel"]
 status = "settled"
+
+[[facts]]
+id = "barrel-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"What's black and white and smells like beer?\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "barrel-spawns"
@@ -148,9 +157,18 @@ status = "settled"
 [[facts]]
 id = "vkq2_pushable_barrel-identity"
 section = "identity"
-claim = "name 'Barrel'; ops: 1=Push; size 1; wander 0"
+claim = "name 'Barrel'; ops: 1=Push; size 1"
 sources = ["c-vkq2_pushable_barrel"]
 status = "settled"
+
+[[facts]]
+id = "vkq2_pushable_barrel-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
 
 [[facts]]
 id = "vkq2_pushable_barrel-spawns"

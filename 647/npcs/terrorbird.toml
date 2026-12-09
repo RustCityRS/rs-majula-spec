@@ -181,7 +181,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Terrorbird after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -198,16 +198,51 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "terrorbird-identity"
 section = "identity"
-claim = "name 'Terrorbird'; examine 'A giant raptor.'; ops: 2=Attack; size 2; wander 12; max range 14; respawn 60 ticks"
+claim = "name 'Terrorbird'; ops: 2=Attack; size 2"
 sources = ["c-terrorbird"]
 status = "settled"
 
 [[facts]]
+id = "terrorbird-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 12; max range 14; respawn 60 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "terrorbird-examine"
+section = "identity"
+claim = "Examine text \"A giant raptor.\"."
+sources = ["wiki-terrorbird"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "terrorbird-combat"
 section = "combat"
-claim = "level 28; hitpoints 340; attack 23; defence 19; strength 23; damagetype ^stab_style"
+claim = "level 28"
 sources = ["c-terrorbird"]
 status = "settled"
+
+[[facts]]
+id = "terrorbird-lp"
+section = "combat"
+claim = "Life points 340."
+sources = ["wiki-terrorbird"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 340"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "terrorbird-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 23; defence 19; strength 23; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "terrorbird-void"
@@ -220,9 +255,18 @@ needs = "a May 2011 source; Void is 634"
 [[facts]]
 id = "terrorbird-anims"
 section = "animations"
-claim = "bas bas_15; attack_anim pog_terror_bird_attack; defend_anim pog_terror_bird_defend; death_anim pog_terror_bird_death; attack_sound terrorbird_attack; defend_sound terrorbird_hit; death_sound terrorbird_death"
+claim = "bas bas_15"
 sources = ["c-terrorbird"]
 status = "settled"
+
+[[facts]]
+id = "terrorbird-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim pog_terror_bird_attack; defend_anim pog_terror_bird_defend; death_anim pog_terror_bird_death; attack_sound terrorbird_attack; defend_sound terrorbird_hit; death_sound terrorbird_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "terrorbird-spawns"
@@ -234,23 +278,68 @@ status = "settled"
 [[facts]]
 id = "terrorbird2-identity"
 section = "identity"
-claim = "name 'Terrorbird'; examine 'Probably not a chicken.'; ops: 2=Attack; size 2; wander 12; max range 14; respawn 60 ticks"
+claim = "name 'Terrorbird'; ops: 2=Attack; size 2"
 sources = ["c-terrorbird2"]
 status = "settled"
+
+[[facts]]
+id = "terrorbird2-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 12; max range 14; respawn 60 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "terrorbird2-examine"
+section = "identity"
+claim = "Examine text \"A giant raptor.\"."
+sources = ["wiki-terrorbird"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"Probably not a chicken.\"; the 2011 wiki writes \"A giant raptor.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "terrorbird2-combat"
 section = "combat"
-claim = "level 28; hitpoints 340; attack 23; defence 19; strength 23; damagetype ^stab_style"
+claim = "level 28"
 sources = ["c-terrorbird2"]
 status = "settled"
 
 [[facts]]
+id = "terrorbird2-lp"
+section = "combat"
+claim = "Life points 340."
+sources = ["wiki-terrorbird"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 340"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "terrorbird2-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 23; defence 19; strength 23; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "terrorbird2-anims"
 section = "animations"
-claim = "bas bas_15; attack_anim pog_terror_bird_attack; defend_anim pog_terror_bird_defend; death_anim pog_terror_bird_death; attack_sound terrorbird_attack; defend_sound terrorbird_hit; death_sound terrorbird_death"
+claim = "bas bas_15"
 sources = ["c-terrorbird2"]
 status = "settled"
+
+[[facts]]
+id = "terrorbird2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim pog_terror_bird_attack; defend_anim pog_terror_bird_defend; death_anim pog_terror_bird_death; attack_sound terrorbird_attack; defend_sound terrorbird_hit; death_sound terrorbird_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "terrorbird2-spawns"
@@ -262,23 +351,68 @@ status = "settled"
 [[facts]]
 id = "terrorbird3-identity"
 section = "identity"
-claim = "name 'Terrorbird'; ops: 2=Attack; size 2; wander 12; max range 14; respawn 60 ticks"
+claim = "name 'Terrorbird'; ops: 2=Attack; size 2"
 sources = ["c-terrorbird3"]
 status = "settled"
+
+[[facts]]
+id = "terrorbird3-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 12; max range 14; respawn 60 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "terrorbird3-examine"
+section = "identity"
+claim = "Examine text \"A giant raptor.\"."
+sources = ["wiki-terrorbird"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "terrorbird3-combat"
 section = "combat"
-claim = "level 28; hitpoints 340; attack 23; defence 19; strength 23; damagetype ^stab_style"
+claim = "level 28"
 sources = ["c-terrorbird3"]
 status = "settled"
 
 [[facts]]
+id = "terrorbird3-lp"
+section = "combat"
+claim = "Life points 340."
+sources = ["wiki-terrorbird"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 340"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "terrorbird3-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 23; defence 19; strength 23; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "terrorbird3-anims"
 section = "animations"
-claim = "bas bas_15; attack_anim pog_terror_bird_attack; defend_anim pog_terror_bird_defend; death_anim pog_terror_bird_death; attack_sound terrorbird_attack; defend_sound terrorbird_hit; death_sound terrorbird_death"
+claim = "bas bas_15"
 sources = ["c-terrorbird3"]
 status = "settled"
+
+[[facts]]
+id = "terrorbird3-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim pog_terror_bird_attack; defend_anim pog_terror_bird_defend; death_anim pog_terror_bird_death; attack_sound terrorbird_attack; defend_sound terrorbird_hit; death_sound terrorbird_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "terrorbird3-spawns"

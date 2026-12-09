@@ -77,7 +77,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Soldier after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -103,23 +103,68 @@ sources = []
 [[facts]]
 id = "yanille_soldier-identity"
 section = "identity"
-claim = "name 'Soldier'; examine 'A soldier of the town of Yanille.'; ops: 2=Attack; size 1; respawn 100 ticks"
+claim = "name 'Soldier'; ops: 2=Attack; size 1"
 sources = ["c-yanille_soldier"]
 status = "settled"
+
+[[facts]]
+id = "yanille_soldier-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): respawn 100 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "yanille_soldier-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A soldier of the town of Yanille.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "yanille_soldier-combat"
 section = "combat"
-claim = "level 28; hitpoints 220; attack 26; defence 26; strength 25; attackbonus 8; strengthbonus 10; stabdefence 24; slashdefence 14; crushdefence 19; magicdefence -4; rangedefence 16; damagetype ^slash_style; attackrate 5"
+claim = "level 28; attackbonus 8; strengthbonus 10; stabdefence 24; slashdefence 14; crushdefence 19; magicdefence -4; rangedefence 16"
 sources = ["c-yanille_soldier"]
 status = "settled"
 
 [[facts]]
+id = "yanille_soldier-lp"
+section = "combat"
+claim = "Life points."
+status = "unknown"
+note = "647 server config (not a 2011 source): hitpoints 220"
+needs = "a 2011 source for this npc's life points"
+sources = []
+
+[[facts]]
+id = "yanille_soldier-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 26; defence 26; strength 25; damagetype ^slash_style; attackrate 5"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "yanille_soldier-anims"
 section = "animations"
-claim = "bas bas_4; attack_anim human_sword_slash; defend_anim human_sword_def; attack_sound hacksword_slash; defend_sound blade3_mail"
+claim = "bas bas_4"
 sources = ["c-yanille_soldier"]
 status = "settled"
+
+[[facts]]
+id = "yanille_soldier-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_sword_slash; defend_anim human_sword_def; attack_sound hacksword_slash; defend_sound blade3_mail"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "yanille_soldier-spawns"
@@ -131,9 +176,27 @@ status = "settled"
 [[facts]]
 id = "death_ig_solider_drilling-identity"
 section = "identity"
-claim = "name 'Soldier'; examine 'A soldier of the Imperial Guard.'; ops: 1=Talk-to; size 1; wander 0; defaultmode none; moverestrict nomove"
+claim = "name 'Soldier'; ops: 1=Talk-to; size 1"
 sources = ["c-death_ig_solider_drilling"]
 status = "settled"
+
+[[facts]]
+id = "death_ig_solider_drilling-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0; defaultmode none; moverestrict nomove"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "death_ig_solider_drilling-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A soldier of the Imperial Guard.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "death_ig_solider_drilling-spawns"
@@ -145,9 +208,27 @@ status = "settled"
 [[facts]]
 id = "death_ig_solider_training-identity"
 section = "identity"
-claim = "name 'Soldier'; examine 'A soldier of the Imperial Guard.'; ops: 1=Talk-to; size 1; wander 0; defaultmode none; moverestrict nomove"
+claim = "name 'Soldier'; ops: 1=Talk-to; size 1"
 sources = ["c-death_ig_solider_training"]
 status = "settled"
+
+[[facts]]
+id = "death_ig_solider_training-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0; defaultmode none; moverestrict nomove"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "death_ig_solider_training-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A soldier of the Imperial Guard.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "death_ig_solider_training-spawns"
@@ -159,23 +240,68 @@ status = "settled"
 [[facts]]
 id = "death_ig_solider_wander-identity"
 section = "identity"
-claim = "name 'Soldier'; examine 'A soldier of the Imperial Guard.'; ops: 1=Talk-to, 2=Attack; size 1; wander 5; max range 7; respawn 50 ticks"
+claim = "name 'Soldier'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-death_ig_solider_wander"]
 status = "settled"
+
+[[facts]]
+id = "death_ig_solider_wander-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 5; max range 7; respawn 50 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "death_ig_solider_wander-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A soldier of the Imperial Guard.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "death_ig_solider_wander-combat"
 section = "combat"
-claim = "level 48; hitpoints 500; attack 40; defence 40; strength 40; ranged 0; attackbonus 11; strengthbonus 12; stabdefence 15; slashdefence 23; crushdefence 21; magicdefence 6; rangedefence 14; damagetype ^slash_style"
+claim = "level 48; attackbonus 11; strengthbonus 12; stabdefence 15; slashdefence 23; crushdefence 21; magicdefence 6; rangedefence 14"
 sources = ["c-death_ig_solider_wander"]
 status = "settled"
 
 [[facts]]
+id = "death_ig_solider_wander-lp"
+section = "combat"
+claim = "Life points."
+status = "unknown"
+note = "647 server config (not a 2011 source): hitpoints 500"
+needs = "a 2011 source for this npc's life points"
+sources = []
+
+[[facts]]
+id = "death_ig_solider_wander-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 40; defence 40; strength 40; ranged 0; damagetype ^slash_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "death_ig_solider_wander-anims"
 section = "animations"
-claim = "bas bas_4; attack_anim human_axe_chop; defend_anim human_axe_block; death_anim human_death; attack_sound null; defend_sound null; death_sound null"
+claim = "bas bas_4"
 sources = ["c-death_ig_solider_wander"]
 status = "settled"
+
+[[facts]]
+id = "death_ig_solider_wander-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_axe_chop; defend_anim human_axe_block; death_anim human_death; attack_sound null; defend_sound null; death_sound null"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "death_ig_solider_wander-spawns"
@@ -187,9 +313,27 @@ status = "settled"
 [[facts]]
 id = "death_ig_solider_sitting1-identity"
 section = "identity"
-claim = "name 'Soldier'; examine 'A soldier of the Imperial Guard.'; ops: 1=Talk-to; size 1; wander 0; defaultmode none; moverestrict nomove"
+claim = "name 'Soldier'; ops: 1=Talk-to; size 1"
 sources = ["c-death_ig_solider_sitting1"]
 status = "settled"
+
+[[facts]]
+id = "death_ig_solider_sitting1-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0; defaultmode none; moverestrict nomove"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "death_ig_solider_sitting1-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A soldier of the Imperial Guard.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "death_ig_solider_sitting1-spawns"
@@ -201,9 +345,27 @@ status = "settled"
 [[facts]]
 id = "death_ig_solider_sitting2-identity"
 section = "identity"
-claim = "name 'Soldier'; examine 'A soldier of the Imperial Guard.'; ops: 1=Talk-to; size 1; wander 0; defaultmode none; moverestrict nomove"
+claim = "name 'Soldier'; ops: 1=Talk-to; size 1"
 sources = ["c-death_ig_solider_sitting2"]
 status = "settled"
+
+[[facts]]
+id = "death_ig_solider_sitting2-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0; defaultmode none; moverestrict nomove"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "death_ig_solider_sitting2-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A soldier of the Imperial Guard.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "death_ig_solider_sitting2-spawns"
@@ -215,9 +377,27 @@ status = "settled"
 [[facts]]
 id = "death_ig_solider_sitting3-identity"
 section = "identity"
-claim = "name 'Soldier'; examine 'A soldier of the Imperial Guard.'; ops: 1=Talk-to; size 1; wander 0; defaultmode none; moverestrict nomove"
+claim = "name 'Soldier'; ops: 1=Talk-to; size 1"
 sources = ["c-death_ig_solider_sitting3"]
 status = "settled"
+
+[[facts]]
+id = "death_ig_solider_sitting3-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0; defaultmode none; moverestrict nomove"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "death_ig_solider_sitting3-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A soldier of the Imperial Guard.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "death_ig_solider_sitting3-spawns"
@@ -229,9 +409,27 @@ status = "settled"
 [[facts]]
 id = "death_ig_solider_wounded-identity"
 section = "identity"
-claim = "name 'Soldier'; examine 'A soldier of the Imperial Guard.'; ops: 1=Talk-to; size 2; wander 0; defaultmode none; moverestrict nomove"
+claim = "name 'Soldier'; ops: 1=Talk-to; size 2"
 sources = ["c-death_ig_solider_wounded"]
 status = "settled"
+
+[[facts]]
+id = "death_ig_solider_wounded-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0; defaultmode none; moverestrict nomove"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "death_ig_solider_wounded-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A soldier of the Imperial Guard.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "death_ig_solider_wounded-spawns"

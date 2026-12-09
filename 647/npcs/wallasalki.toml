@@ -164,7 +164,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Wallasalki after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -181,9 +181,18 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "dungeon_dagganoth_magic_monster-identity"
 section = "identity"
-claim = "name 'Wallasalki'; examine 'A fearsome magical water creature.'; ops: 2=Attack; size 1"
+claim = "name 'Wallasalki'; ops: 2=Attack; size 1"
 sources = ["c-dungeon_dagganoth_magic_monster"]
 status = "settled"
+
+[[facts]]
+id = "dungeon_dagganoth_magic_monster-examine"
+section = "identity"
+claim = "Examine text \"A fearsome magical creature from the deep.\"."
+sources = ["wiki-wallasalki"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A fearsome magical water creature.\"; the 2011 wiki writes \"A fearsome magical creature from the deep.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "dungeon_dagganoth_magic_monster-anims"
@@ -191,7 +200,15 @@ section = "animations"
 claim = "bas bas_225"
 sources = ["c-dungeon_dagganoth_magic_monster"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 18; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 18; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 18 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "dungeon_dagganoth_magic_monster-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 18; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 18; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 18 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "dungeon_dagganoth_magic_monster-spawns"
@@ -208,12 +225,29 @@ sources = ["c-dungeon_dagganoth_magic_monster_deeper"]
 status = "settled"
 
 [[facts]]
+id = "dungeon_dagganoth_magic_monster_deeper-examine"
+section = "identity"
+claim = "Examine text \"A fearsome magical creature from the deep.\"."
+sources = ["wiki-wallasalki"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "dungeon_dagganoth_magic_monster_deeper-anims"
 section = "animations"
 claim = "bas bas_225"
 sources = ["c-dungeon_dagganoth_magic_monster_deeper"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 18; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 18; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 18 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "dungeon_dagganoth_magic_monster_deeper-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 18; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 18; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 18 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "dungeon_dagganoth_magic_monster_deeper-spawns"
@@ -230,12 +264,29 @@ sources = ["c-evq_dream_fight_magic"]
 status = "settled"
 
 [[facts]]
+id = "evq_dream_fight_magic-examine"
+section = "identity"
+claim = "Examine text \"A fearsome magical creature from the deep.\"."
+sources = ["wiki-wallasalki"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "evq_dream_fight_magic-anims"
 section = "animations"
 claim = "bas bas_225"
 sources = ["c-evq_dream_fight_magic"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 18; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 18; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 18 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "evq_dream_fight_magic-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 18; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 18; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 18 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "evq_dream_fight_magic-spawns"

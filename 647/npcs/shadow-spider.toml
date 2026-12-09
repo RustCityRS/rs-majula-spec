@@ -159,22 +159,58 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Shadow spider after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "shadow_spider-identity"
 section = "identity"
-claim = "name 'Shadow spider'; examine 'Is it a spider or is it a shadow?'; ops: 2=Attack; size 1; wander 10; max range 12; respawn 60 ticks; huntmode cowardly; huntrange 1"
+claim = "name 'Shadow spider'; ops: 2=Attack; size 1"
 sources = ["c-shadow_spider"]
 status = "settled"
 
 [[facts]]
+id = "shadow_spider-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 10; max range 12; respawn 60 ticks; huntmode cowardly; huntrange 1"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "shadow_spider-examine"
+section = "identity"
+claim = "Examine text \"Is it a shadow or is it a spider?\"."
+sources = ["wiki-shadow-spider"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"Is it a spider or is it a shadow?\"; the 2011 wiki writes \"Is it a shadow or is it a spider?\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "shadow_spider-combat"
 section = "combat"
-claim = "level 52; hitpoints 550; attack 44; defence 44; strength 42; stabdefence 20; slashdefence 15; crushdefence 10; magicdefence 15; rangedefence 15; damagetype ^stab_style"
+claim = "level 52; stabdefence 20; slashdefence 15; crushdefence 10; magicdefence 15; rangedefence 15"
 sources = ["c-shadow_spider"]
 status = "settled"
+
+[[facts]]
+id = "shadow_spider-lp"
+section = "combat"
+claim = "Life points 550."
+sources = ["wiki-shadow-spider"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 550"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "shadow_spider-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 44; defence 44; strength 42; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "shadow_spider-void"
@@ -187,10 +223,18 @@ needs = "a May 2011 source; Void is 634"
 [[facts]]
 id = "shadow_spider-anims"
 section = "animations"
-claim = "bas bas_17; attack_anim giantspider_attack; defend_anim giantspider_block; death_anim giantspider_death; attack_sound small_rock_crab_attack; defend_sound small_rock_crab_hit; death_sound small_rock_crab_death"
+claim = "bas bas_17"
 sources = ["c-shadow_spider"]
 status = "settled"
-note = "IMPL BUG: attack_anim giantspider_attack is on skeleton base 306; the npc model is base 1248; defend_anim giantspider_block is on skeleton base 306; the npc model is base 1248; death_anim giantspider_death is on skeleton base 306; the npc model is base 1248 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "shadow_spider-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: attack_anim giantspider_attack is on skeleton base 306; the npc model is base 1248; defend_anim giantspider_block is on skeleton base 306; the npc model is base 1248; death_anim giantspider_death is on skeleton base 306; the npc model is base 1248 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): attack_anim giantspider_attack; defend_anim giantspider_block; death_anim giantspider_death; attack_sound small_rock_crab_attack; defend_sound small_rock_crab_hit; death_sound small_rock_crab_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "shadow_spider-spawns"

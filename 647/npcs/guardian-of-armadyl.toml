@@ -176,7 +176,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Guardian of Armadyl after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -193,23 +193,67 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "ikov_guardianmale-identity"
 section = "identity"
-claim = "name 'Guardian of Armadyl'; examine 'A guard who has devoted their life to Armadyl.'; ops: 1=Talk-to, 2=Attack; size 1; category guardian_of_armadyl; respawn 100 ticks"
+claim = "name 'Guardian of Armadyl'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-ikov_guardianmale"]
 status = "settled"
+
+[[facts]]
+id = "ikov_guardianmale-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category guardian_of_armadyl; respawn 100 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "ikov_guardianmale-examine"
+section = "identity"
+claim = "Examine text \"A guard who has devoted their life to Armadyl.\"."
+sources = ["wiki-guardian-of-armadyl"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "ikov_guardianmale-combat"
 section = "combat"
-claim = "level 45; hitpoints 500; attack 37; defence 37; strength 37; attackbonus 14; strengthbonus 16; stabdefence 43; slashdefence 55; crushdefence 50; magicdefence -12; rangedefence 51; damagetype ^slash_style; attackrate 5"
+claim = "level 45; attackbonus 14; strengthbonus 16; stabdefence 43; slashdefence 55; crushdefence 50; magicdefence -12; rangedefence 51"
 sources = ["c-ikov_guardianmale"]
 status = "settled"
 
 [[facts]]
+id = "ikov_guardianmale-lp"
+section = "combat"
+claim = "Life points 500."
+sources = ["wiki-guardian-of-armadyl"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 500"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "ikov_guardianmale-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 37; defence 37; strength 37; damagetype ^slash_style; attackrate 5"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "ikov_guardianmale-anims"
 section = "animations"
-claim = "bas bas_4; attack_anim human_sword_slash; defend_anim human_sword_def; attack_sound armed_skeleton; defend_sound steel2"
+claim = "bas bas_4"
 sources = ["c-ikov_guardianmale"]
 status = "settled"
+
+[[facts]]
+id = "ikov_guardianmale-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_sword_slash; defend_anim human_sword_def; attack_sound armed_skeleton; defend_sound steel2"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "ikov_guardianmale-spawns"
@@ -221,14 +265,31 @@ status = "settled"
 [[facts]]
 id = "ikov_guardianfemale-identity"
 section = "identity"
-claim = "name 'Guardian of Armadyl'; examine 'A guard who has devoted their life to Armadyl.'; ops: 1=Talk-to, 2=Attack; size 1; category guardian_of_armadyl; respawn 100 ticks"
+claim = "name 'Guardian of Armadyl'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-ikov_guardianfemale"]
 status = "settled"
 
 [[facts]]
+id = "ikov_guardianfemale-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category guardian_of_armadyl; respawn 100 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "ikov_guardianfemale-examine"
+section = "identity"
+claim = "Examine text \"A guard who has devoted their life to Armadyl.\"."
+sources = ["wiki-guardian-of-armadyl"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "ikov_guardianfemale-combat"
 section = "combat"
-claim = "level 43; hitpoints 400; attack 37; defence 37; strength 37; attackbonus 14; strengthbonus 16; stabdefence 43; slashdefence 55; crushdefence 50; magicdefence -12; rangedefence 51; damagetype ^slash_style; attackrate 5"
+claim = "level 43; attackbonus 14; strengthbonus 16; stabdefence 43; slashdefence 55; crushdefence 50; magicdefence -12; rangedefence 51"
 sources = ["c-ikov_guardianfemale"]
 status = "settled"
 
@@ -255,33 +316,38 @@ claim = "2011 wiki Guardian of Armadyl lists levels 45"
 sources = ["wiki-guardian-of-armadyl"]
 
 [[facts]]
-id = "ikov_guardianfemale-lp-conflict"
+id = "ikov_guardianfemale-lp"
 section = "combat"
-claim = "life points of ikov_guardianfemale"
-status = "conflict"
+claim = "Life points 500."
+sources = ["wiki-guardian-of-armadyl"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 400; the 2011 wiki Guardian of Armadyl lists LP 500."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "ikov_guardianfemale-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 37; defence 37; strength 37; damagetype ^slash_style; attackrate 5"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 400"
-sources = ["c-ikov_guardianfemale"]
-[[facts.alternatives]]
-claim = "2011 wiki Guardian of Armadyl lists LP 500"
-sources = ["wiki-guardian-of-armadyl"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 400"
-sources = ["c-ikov_guardianfemale"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Guardian of Armadyl lists LP 500"
-sources = ["wiki-guardian-of-armadyl"]
 
 [[facts]]
 id = "ikov_guardianfemale-anims"
 section = "animations"
-claim = "bas bas_4; attack_anim human_sword_slash; defend_anim human_sword_def; attack_sound armed_skeleton; defend_sound steel2"
+claim = "bas bas_4"
 sources = ["c-ikov_guardianfemale"]
 status = "settled"
+
+[[facts]]
+id = "ikov_guardianfemale-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_sword_slash; defend_anim human_sword_def; attack_sound armed_skeleton; defend_sound steel2"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "ikov_guardianfemale-spawns"
@@ -298,6 +364,15 @@ sources = ["c-luc2_armadyl_guardian_male_messenger"]
 status = "settled"
 
 [[facts]]
+id = "luc2_armadyl_guardian_male_messenger-examine"
+section = "identity"
+claim = "Examine text \"A guard who has devoted their life to Armadyl.\"."
+sources = ["wiki-guardian-of-armadyl"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "luc2_armadyl_guardian_male_messenger-spawns"
 section = "spawns"
 claim = "no spawn of luc2_armadyl_guardian_male_messenger in maps/n*.jm2 (placed by script or not at all)"
@@ -310,6 +385,15 @@ section = "identity"
 claim = "name 'Guardian of Armadyl'; ops: 1=Talk-to; size 1"
 sources = ["c-luc2_armadyl_guardian_male"]
 status = "settled"
+
+[[facts]]
+id = "luc2_armadyl_guardian_male-examine"
+section = "identity"
+claim = "Examine text \"A guard who has devoted their life to Armadyl.\"."
+sources = ["wiki-guardian-of-armadyl"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "luc2_armadyl_guardian_male-spawns"
@@ -326,6 +410,15 @@ sources = ["c-luc2_armadyl_guardian_female"]
 status = "settled"
 
 [[facts]]
+id = "luc2_armadyl_guardian_female-examine"
+section = "identity"
+claim = "Examine text \"A guard who has devoted their life to Armadyl.\"."
+sources = ["wiki-guardian-of-armadyl"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "luc2_armadyl_guardian_female-spawns"
 section = "spawns"
 claim = "no spawn of luc2_armadyl_guardian_female in maps/n*.jm2 (placed by script or not at all)"
@@ -340,6 +433,15 @@ sources = ["c-luc2_armadyl_guardian_male_demon_fight"]
 status = "settled"
 
 [[facts]]
+id = "luc2_armadyl_guardian_male_demon_fight-examine"
+section = "identity"
+claim = "Examine text \"A guard who has devoted their life to Armadyl.\"."
+sources = ["wiki-guardian-of-armadyl"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "luc2_armadyl_guardian_male_demon_fight-spawns"
 section = "spawns"
 claim = "no spawn of luc2_armadyl_guardian_male_demon_fight in maps/n*.jm2 (placed by script or not at all)"
@@ -352,6 +454,15 @@ section = "identity"
 claim = "name 'Guardian of Armadyl'; ops: 2=Attack; size 1"
 sources = ["c-luc2_armadyl_guardian_female_demon_fight"]
 status = "settled"
+
+[[facts]]
+id = "luc2_armadyl_guardian_female_demon_fight-examine"
+section = "identity"
+claim = "Examine text \"A guard who has devoted their life to Armadyl.\"."
+sources = ["wiki-guardian-of-armadyl"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "luc2_armadyl_guardian_female_demon_fight-spawns"

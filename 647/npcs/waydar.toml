@@ -40,15 +40,24 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Waydar after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "waydar-identity"
 section = "identity"
-claim = "name 'Waydar'; examine 'Waydar is some kind of flight officer.'; ops: 1=Talk-to; size 1"
+claim = "name 'Waydar'; ops: 1=Talk-to; size 1"
 sources = ["c-waydar"]
 status = "settled"
+
+[[facts]]
+id = "waydar-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"Waydar is some kind of flight officer.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "waydar-spawns"
@@ -60,9 +69,27 @@ status = "settled"
 [[facts]]
 id = "mm_waydar_cutscene-identity"
 section = "identity"
-claim = "name 'Waydar'; examine 'Waydar is some kind of flight officer.'; ops: 1=Talk-to; size 1; wander 0"
+claim = "name 'Waydar'; ops: 1=Talk-to; size 1"
 sources = ["c-mm_waydar_cutscene"]
 status = "settled"
+
+[[facts]]
+id = "mm_waydar_cutscene-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "mm_waydar_cutscene-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"Waydar is some kind of flight officer.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "mm_waydar_cutscene-spawns"

@@ -35,22 +35,49 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Grubor after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "grubor-identity"
 section = "identity"
-claim = "name 'Grubor'; examine 'A rough looking thief.'; ops: 1=Talk-to; size 1"
+claim = "name 'Grubor'; ops: 1=Talk-to; size 1"
 sources = ["c-grubor"]
 status = "settled"
 
 [[facts]]
+id = "grubor-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A rough looking thief.\""
+needs = "a 2011 source for the examine text"
+sources = []
+
+[[facts]]
 id = "grubor-combat"
 section = "combat"
-claim = "level 0; hitpoints 120; attack 5; defence 6; strength 8; damagetype ^crush_style"
+claim = "level 0"
 sources = ["c-grubor"]
 status = "settled"
+
+[[facts]]
+id = "grubor-lp"
+section = "combat"
+claim = "Life points."
+status = "unknown"
+note = "647 server config (not a 2011 source): hitpoints 120"
+needs = "a 2011 source for this npc's life points"
+sources = []
+
+[[facts]]
+id = "grubor-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 5; defence 6; strength 8; damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "grubor-spawns"

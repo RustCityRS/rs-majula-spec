@@ -177,7 +177,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Giant spider after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -194,45 +194,67 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "giantspider1-identity"
 section = "identity"
-claim = "name 'Giant spider'; examine 'I think this spider has been magically modified.'; ops: 2=Attack; size 1; wander 10; max range 12; respawn 60 ticks; huntmode cowardly; huntrange 1"
+claim = "name 'Giant spider'; ops: 2=Attack; size 1"
 sources = ["c-giantspider1"]
 status = "settled"
+
+[[facts]]
+id = "giantspider1-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 10; max range 12; respawn 60 ticks; huntmode cowardly; huntrange 1"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "giantspider1-examine"
+section = "identity"
+claim = "Examine text \"I think this spider has been magically modified.\"."
+sources = ["wiki-giant-spider"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "giantspider1-combat"
 section = "combat"
-claim = "level 2; hitpoints 50; attackbonus -10; strengthbonus -10; stabdefence -10; slashdefence -10; crushdefence -10; magicdefence -10; rangedefence -10; damagetype ^stab_style"
+claim = "level 2; attackbonus -10; strengthbonus -10; stabdefence -10; slashdefence -10; crushdefence -10; magicdefence -10; rangedefence -10"
 sources = ["c-giantspider1"]
 status = "settled"
 
 [[facts]]
-id = "giantspider1-lp-conflict"
+id = "giantspider1-lp"
 section = "combat"
-claim = "life points of giantspider1"
-status = "conflict"
+claim = "Life points: one of 67, 220, 320, 500 (the wiki page covers several variants)."
+sources = ["wiki-giant-spider"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 50; the 2011 wiki Giant spider lists LP 67, 220, 320, 500."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "giantspider1-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 50"
-sources = ["c-giantspider1"]
-[[facts.alternatives]]
-claim = "2011 wiki Giant spider lists LP 67, 220, 320, 500"
-sources = ["wiki-giant-spider"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 50"
-sources = ["c-giantspider1"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Giant spider lists LP 67, 220, 320, 500"
-sources = ["wiki-giant-spider"]
 
 [[facts]]
 id = "giantspider1-anims"
 section = "animations"
-claim = "bas bas_17; attack_anim seq_5327; defend_anim seq_5328; death_anim seq_5329; attack_sound big_spider_attack; defend_sound big_spider_hit; death_sound big_spider_death"
+claim = "bas bas_17"
 sources = ["c-giantspider1"]
 status = "settled"
+
+[[facts]]
+id = "giantspider1-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim seq_5327; defend_anim seq_5328; death_anim seq_5329; attack_sound big_spider_attack; defend_sound big_spider_hit; death_sound big_spider_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "giantspider1-spawns"
@@ -244,24 +266,67 @@ status = "settled"
 [[facts]]
 id = "giantspider2-identity"
 section = "identity"
-claim = "name 'Giant spider'; examine 'I think this spider has been magically modified.'; ops: 2=Attack; size 1; wander 10; max range 12; respawn 60 ticks; huntmode cowardly; huntrange 1"
+claim = "name 'Giant spider'; ops: 2=Attack; size 1"
 sources = ["c-giantspider2"]
 status = "settled"
+
+[[facts]]
+id = "giantspider2-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 10; max range 12; respawn 60 ticks; huntmode cowardly; huntrange 1"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "giantspider2-examine"
+section = "identity"
+claim = "Examine text \"I think this spider has been magically modified.\"."
+sources = ["wiki-giant-spider"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "giantspider2-combat"
 section = "combat"
-claim = "level 27; hitpoints 320; attack 20; defence 21; strength 24; damagetype ^stab_style"
+claim = "level 27"
 sources = ["c-giantspider2"]
 status = "settled"
 
 [[facts]]
+id = "giantspider2-lp"
+section = "combat"
+claim = "Life points: one of 67, 220, 320, 500 (the wiki page covers several variants)."
+sources = ["wiki-giant-spider"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 320"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "giantspider2-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 20; defence 21; strength 24; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "giantspider2-anims"
 section = "animations"
-claim = "bas bas_17; attack_anim giantspider_attack; defend_anim giantspider_block; death_anim giantspider_death; attack_sound small_rock_crab_attack; defend_sound small_rock_crab_hit; death_sound small_rock_crab_death"
+claim = "bas bas_17"
 sources = ["c-giantspider2"]
 status = "settled"
-note = "IMPL BUG: attack_anim giantspider_attack is on skeleton base 306; the npc model is base 1248; defend_anim giantspider_block is on skeleton base 306; the npc model is base 1248; death_anim giantspider_death is on skeleton base 306; the npc model is base 1248 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "giantspider2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: attack_anim giantspider_attack is on skeleton base 306; the npc model is base 1248; defend_anim giantspider_block is on skeleton base 306; the npc model is base 1248; death_anim giantspider_death is on skeleton base 306; the npc model is base 1248 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): attack_anim giantspider_attack; defend_anim giantspider_block; death_anim giantspider_death; attack_sound small_rock_crab_attack; defend_sound small_rock_crab_hit; death_sound small_rock_crab_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "giantspider2-spawns"
@@ -273,9 +338,18 @@ status = "settled"
 [[facts]]
 id = "sos_pest_giantspider1-identity"
 section = "identity"
-claim = "name 'Giant spider'; examine 'I think this spider has been genetically modified.'; ops: 2=Attack; size 1"
+claim = "name 'Giant spider'; ops: 2=Attack; size 1"
 sources = ["c-sos_pest_giantspider1"]
 status = "settled"
+
+[[facts]]
+id = "sos_pest_giantspider1-examine"
+section = "identity"
+claim = "Examine text \"I think this spider has been magically modified.\"."
+sources = ["wiki-giant-spider"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"I think this spider has been genetically modified.\"; the 2011 wiki writes \"I think this spider has been magically modified.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "sos_pest_giantspider1-anims"
@@ -283,7 +357,15 @@ section = "animations"
 claim = "bas bas_17"
 sources = ["c-sos_pest_giantspider1"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1248; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1248; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1248 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "sos_pest_giantspider1-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1248; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1248; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1248 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "sos_pest_giantspider1-spawns"
@@ -295,45 +377,68 @@ status = "settled"
 [[facts]]
 id = "1st4h_giantspider1-identity"
 section = "identity"
-claim = "name 'Giant spider'; ops: 2=Attack; size 1; wander 10; max range 12; respawn 60 ticks; huntmode cowardly; huntrange 1"
+claim = "name 'Giant spider'; ops: 2=Attack; size 1"
 sources = ["c-1st4h_giantspider1"]
 status = "settled"
+
+[[facts]]
+id = "1st4h_giantspider1-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 10; max range 12; respawn 60 ticks; huntmode cowardly; huntrange 1"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "1st4h_giantspider1-examine"
+section = "identity"
+claim = "Examine text \"I think this spider has been magically modified.\"."
+sources = ["wiki-giant-spider"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "1st4h_giantspider1-combat"
 section = "combat"
-claim = "level 2; hitpoints 50; attackbonus -10; strengthbonus -10; stabdefence -10; slashdefence -10; crushdefence -10; magicdefence -10; rangedefence -10; damagetype ^stab_style"
+claim = "level 2; attackbonus -10; strengthbonus -10; stabdefence -10; slashdefence -10; crushdefence -10; magicdefence -10; rangedefence -10"
 sources = ["c-1st4h_giantspider1"]
 status = "settled"
 
 [[facts]]
-id = "1st4h_giantspider1-lp-conflict"
+id = "1st4h_giantspider1-lp"
 section = "combat"
-claim = "life points of 1st4h_giantspider1"
-status = "conflict"
+claim = "Life points: one of 67, 220, 320, 500 (the wiki page covers several variants)."
+sources = ["wiki-giant-spider"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 50; the 2011 wiki Giant spider lists LP 67, 220, 320, 500."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "1st4h_giantspider1-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 50"
-sources = ["c-1st4h_giantspider1"]
-[[facts.alternatives]]
-claim = "2011 wiki Giant spider lists LP 67, 220, 320, 500"
-sources = ["wiki-giant-spider"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 50"
-sources = ["c-1st4h_giantspider1"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Giant spider lists LP 67, 220, 320, 500"
-sources = ["wiki-giant-spider"]
 
 [[facts]]
 id = "1st4h_giantspider1-anims"
 section = "animations"
-claim = "bas bas_17; attack_anim seq_5327; defend_anim seq_5328; death_anim seq_5329; attack_sound big_spider_attack; defend_sound big_spider_hit; death_sound big_spider_death"
+claim = "bas bas_17"
 sources = ["c-1st4h_giantspider1"]
 status = "settled"
+
+[[facts]]
+id = "1st4h_giantspider1-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim seq_5327; defend_anim seq_5328; death_anim seq_5329; attack_sound big_spider_attack; defend_sound big_spider_hit; death_sound big_spider_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "1st4h_giantspider1-spawns"

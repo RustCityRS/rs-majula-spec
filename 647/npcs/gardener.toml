@@ -156,15 +156,23 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Gardener after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "falador_gardener-identity"
 section = "identity"
-claim = "name 'Gardener'; examine 'An old gardener.'; ops: 1=Talk-to, 2=Attack; size 1"
+claim = "name 'Gardener'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-falador_gardener"]
 status = "settled"
+
+[[facts]]
+id = "falador_gardener-examine"
+section = "identity"
+claim = "Examine text \"An old gardener.\"."
+sources = ["wiki-gardener"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "falador_gardener-spawns"
@@ -176,9 +184,17 @@ status = "settled"
 [[facts]]
 id = "falador_gardener2-identity"
 section = "identity"
-claim = "name 'Gardener'; examine 'An old gardener.'; ops: 1=Talk-to, 2=Attack; size 1"
+claim = "name 'Gardener'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-falador_gardener2"]
 status = "settled"
+
+[[facts]]
+id = "falador_gardener2-examine"
+section = "identity"
+claim = "Examine text \"An old gardener.\"."
+sources = ["wiki-gardener"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "falador_gardener2-spawns"
@@ -193,6 +209,15 @@ section = "identity"
 claim = "name 'Gardener'; ops: 2=Attack; size 1"
 sources = ["c-pirate_irate_gardener"]
 status = "settled"
+
+[[facts]]
+id = "pirate_irate_gardener-examine"
+section = "identity"
+claim = "Examine text \"An old gardener.\"."
+sources = ["wiki-gardener"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "pirate_irate_gardener-spawns"

@@ -203,7 +203,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Rabbit after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -219,24 +219,68 @@ sources = []
 [[facts]]
 id = "regicide_rabbit-identity"
 section = "identity"
-claim = "name 'Rabbit'; examine 'A cute bunny rabbit.'; ops: 2=Attack; size 1; category rabbit; wander 5; max range 7; respawn 50 ticks"
+claim = "name 'Rabbit'; ops: 2=Attack; size 1"
 sources = ["c-regicide_rabbit"]
 status = "settled"
+
+[[facts]]
+id = "regicide_rabbit-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category rabbit; wander 5; max range 7; respawn 50 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "regicide_rabbit-examine"
+section = "identity"
+claim = "Examine text \"Aww, how cute. A cute bunny rabbit. A hungry-looking rabbit.\"."
+sources = ["wiki-rabbit"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A cute bunny rabbit.\"; the 2011 wiki writes \"Aww, how cute. A cute bunny rabbit. A hungry-looking rabbit.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "regicide_rabbit-combat"
 section = "combat"
-claim = "level 2; hitpoints 50; attackbonus -47; strengthbonus -42; stabdefence -42; slashdefence -42; crushdefence -42; magicdefence -42; rangedefence -42; damagetype ^crush_style"
+claim = "level 2; attackbonus -47; strengthbonus -42; stabdefence -42; slashdefence -42; crushdefence -42; magicdefence -42; rangedefence -42"
 sources = ["c-regicide_rabbit"]
 status = "settled"
 
 [[facts]]
+id = "regicide_rabbit-lp"
+section = "combat"
+claim = "Life points 50."
+sources = ["wiki-rabbit"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 50"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "regicide_rabbit-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "regicide_rabbit-anims"
 section = "animations"
-claim = "bas bas_129; attack_anim rabbit_attack; defend_anim rabbit_block; death_anim rabbit_death; attack_sound rabbit_attack; defend_sound rabbit_hit; death_sound rabbit_death"
+claim = "bas bas_129"
 sources = ["c-regicide_rabbit"]
 status = "settled"
-note = "IMPL BUG: attack_anim rabbit_attack is on skeleton base 329; the npc model is base 1395; defend_anim rabbit_block is on skeleton base 329; the npc model is base 1395; death_anim rabbit_death is on skeleton base 329; the npc model is base 1395 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "regicide_rabbit-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: attack_anim rabbit_attack is on skeleton base 329; the npc model is base 1395; defend_anim rabbit_block is on skeleton base 329; the npc model is base 1395; death_anim rabbit_death is on skeleton base 329; the npc model is base 1395 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): attack_anim rabbit_attack; defend_anim rabbit_block; death_anim rabbit_death; attack_sound rabbit_attack; defend_sound rabbit_hit; death_sound rabbit_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "regicide_rabbit-spawns"
@@ -248,24 +292,68 @@ status = "settled"
 [[facts]]
 id = "regicide_bunny1-identity"
 section = "identity"
-claim = "name 'Rabbit'; examine 'Aww, how cute.'; ops: 2=Attack; size 1; category rabbit; wander 5; max range 7; respawn 50 ticks"
+claim = "name 'Rabbit'; ops: 2=Attack; size 1"
 sources = ["c-regicide_bunny1"]
 status = "settled"
+
+[[facts]]
+id = "regicide_bunny1-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category rabbit; wander 5; max range 7; respawn 50 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "regicide_bunny1-examine"
+section = "identity"
+claim = "Examine text \"Aww, how cute. A cute bunny rabbit. A hungry-looking rabbit.\"."
+sources = ["wiki-rabbit"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"Aww, how cute.\"; the 2011 wiki writes \"Aww, how cute. A cute bunny rabbit. A hungry-looking rabbit.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "regicide_bunny1-combat"
 section = "combat"
-claim = "level 2; hitpoints 50; attackbonus -47; strengthbonus -42; stabdefence -42; slashdefence -42; crushdefence -42; magicdefence -42; rangedefence -42; damagetype ^crush_style"
+claim = "level 2; attackbonus -47; strengthbonus -42; stabdefence -42; slashdefence -42; crushdefence -42; magicdefence -42; rangedefence -42"
 sources = ["c-regicide_bunny1"]
 status = "settled"
 
 [[facts]]
+id = "regicide_bunny1-lp"
+section = "combat"
+claim = "Life points 50."
+sources = ["wiki-rabbit"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 50"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "regicide_bunny1-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "regicide_bunny1-anims"
 section = "animations"
-claim = "bas bas_129; attack_anim rabbit_attack; defend_anim rabbit_block; death_anim rabbit_death; attack_sound rabbit_attack; defend_sound rabbit_hit; death_sound rabbit_death"
+claim = "bas bas_129"
 sources = ["c-regicide_bunny1"]
 status = "settled"
-note = "IMPL BUG: attack_anim rabbit_attack is on skeleton base 329; the npc model is base 1395; defend_anim rabbit_block is on skeleton base 329; the npc model is base 1395; death_anim rabbit_death is on skeleton base 329; the npc model is base 1395 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "regicide_bunny1-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: attack_anim rabbit_attack is on skeleton base 329; the npc model is base 1395; defend_anim rabbit_block is on skeleton base 329; the npc model is base 1395; death_anim rabbit_death is on skeleton base 329; the npc model is base 1395 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): attack_anim rabbit_attack; defend_anim rabbit_block; death_anim rabbit_death; attack_sound rabbit_attack; defend_sound rabbit_hit; death_sound rabbit_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "regicide_bunny1-spawns"
@@ -277,24 +365,68 @@ status = "settled"
 [[facts]]
 id = "regicide_bunny2-identity"
 section = "identity"
-claim = "name 'Rabbit'; examine 'A cute bunny rabbit.'; ops: 2=Attack; size 1; category rabbit; wander 5; max range 7; respawn 50 ticks"
+claim = "name 'Rabbit'; ops: 2=Attack; size 1"
 sources = ["c-regicide_bunny2"]
 status = "settled"
+
+[[facts]]
+id = "regicide_bunny2-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category rabbit; wander 5; max range 7; respawn 50 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "regicide_bunny2-examine"
+section = "identity"
+claim = "Examine text \"Aww, how cute. A cute bunny rabbit. A hungry-looking rabbit.\"."
+sources = ["wiki-rabbit"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A cute bunny rabbit.\"; the 2011 wiki writes \"Aww, how cute. A cute bunny rabbit. A hungry-looking rabbit.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "regicide_bunny2-combat"
 section = "combat"
-claim = "level 2; hitpoints 50; attackbonus -47; strengthbonus -42; stabdefence -42; slashdefence -42; crushdefence -42; magicdefence -42; rangedefence -42; damagetype ^crush_style"
+claim = "level 2; attackbonus -47; strengthbonus -42; stabdefence -42; slashdefence -42; crushdefence -42; magicdefence -42; rangedefence -42"
 sources = ["c-regicide_bunny2"]
 status = "settled"
 
 [[facts]]
+id = "regicide_bunny2-lp"
+section = "combat"
+claim = "Life points 50."
+sources = ["wiki-rabbit"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 50"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "regicide_bunny2-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "regicide_bunny2-anims"
 section = "animations"
-claim = "bas bas_129; attack_anim rabbit_attack; defend_anim rabbit_block; death_anim rabbit_death; attack_sound rabbit_attack; defend_sound rabbit_hit; death_sound rabbit_death"
+claim = "bas bas_129"
 sources = ["c-regicide_bunny2"]
 status = "settled"
-note = "IMPL BUG: attack_anim rabbit_attack is on skeleton base 329; the npc model is base 1395; defend_anim rabbit_block is on skeleton base 329; the npc model is base 1395; death_anim rabbit_death is on skeleton base 329; the npc model is base 1395 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "regicide_bunny2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: attack_anim rabbit_attack is on skeleton base 329; the npc model is base 1395; defend_anim rabbit_block is on skeleton base 329; the npc model is base 1395; death_anim rabbit_death is on skeleton base 329; the npc model is base 1395 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): attack_anim rabbit_attack; defend_anim rabbit_block; death_anim rabbit_death; attack_sound rabbit_attack; defend_sound rabbit_hit; death_sound rabbit_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "regicide_bunny2-spawns"
@@ -306,23 +438,59 @@ status = "settled"
 [[facts]]
 id = "misc_rabbit-identity"
 section = "identity"
-claim = "name 'Rabbit'; examine 'A cute bunny rabbit.'; ops: 2=Attack; size 1; wander 5"
+claim = "name 'Rabbit'; ops: 2=Attack; size 1"
 sources = ["c-misc_rabbit"]
 status = "settled"
+
+[[facts]]
+id = "misc_rabbit-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 5"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "misc_rabbit-examine"
+section = "identity"
+claim = "Examine text \"Aww, how cute. A cute bunny rabbit. A hungry-looking rabbit.\"."
+sources = ["wiki-rabbit"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A cute bunny rabbit.\"; the 2011 wiki writes \"Aww, how cute. A cute bunny rabbit. A hungry-looking rabbit.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "misc_rabbit-combat"
 section = "combat"
-claim = "level 2; hitpoints 50; attackbonus -47; strengthbonus -42; stabdefence -42; slashdefence -42; crushdefence -42; magicdefence -42; rangedefence -42"
+claim = "level 2; attackbonus -47; strengthbonus -42; stabdefence -42; slashdefence -42; crushdefence -42; magicdefence -42; rangedefence -42"
 sources = ["c-misc_rabbit"]
 status = "settled"
 
 [[facts]]
+id = "misc_rabbit-lp"
+section = "combat"
+claim = "Life points 50."
+sources = ["wiki-rabbit"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 50"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
 id = "misc_rabbit-anims"
 section = "animations"
-claim = "bas bas_129; attack_anim rabbit_update_attack; defend_anim rabbit_update_defend; death_anim rabbit_update_death; attack_sound rabbit_attack; defend_sound rabbit_hit; death_sound rabbit_death"
+claim = "bas bas_129"
 sources = ["c-misc_rabbit"]
 status = "settled"
+
+[[facts]]
+id = "misc_rabbit-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim rabbit_update_attack; defend_anim rabbit_update_defend; death_anim rabbit_update_death; attack_sound rabbit_attack; defend_sound rabbit_hit; death_sound rabbit_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "misc_rabbit-spawns"
@@ -334,16 +502,34 @@ status = "settled"
 [[facts]]
 id = "fairy2_rabbit1-identity"
 section = "identity"
-claim = "name 'Rabbit'; examine 'Aww, how cute.'; ops: 2=Attack; size 1"
+claim = "name 'Rabbit'; ops: 2=Attack; size 1"
 sources = ["c-fairy2_rabbit1"]
 status = "settled"
 
 [[facts]]
+id = "fairy2_rabbit1-examine"
+section = "identity"
+claim = "Examine text \"Aww, how cute. A cute bunny rabbit. A hungry-looking rabbit.\"."
+sources = ["wiki-rabbit"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"Aww, how cute.\"; the 2011 wiki writes \"Aww, how cute. A cute bunny rabbit. A hungry-looking rabbit.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "fairy2_rabbit1-anims"
 section = "animations"
-claim = "bas bas_129; attack_anim rabbit_update_attack; defend_anim rabbit_update_defend; death_anim rabbit_update_death; attack_sound rabbit_attack; defend_sound rabbit_hit; death_sound rabbit_death"
+claim = "bas bas_129"
 sources = ["c-fairy2_rabbit1"]
 status = "settled"
+
+[[facts]]
+id = "fairy2_rabbit1-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim rabbit_update_attack; defend_anim rabbit_update_defend; death_anim rabbit_update_death; attack_sound rabbit_attack; defend_sound rabbit_hit; death_sound rabbit_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "fairy2_rabbit1-spawns"
@@ -360,11 +546,29 @@ sources = ["c-fairy2_rabbit2"]
 status = "settled"
 
 [[facts]]
+id = "fairy2_rabbit2-examine"
+section = "identity"
+claim = "Examine text \"Aww, how cute. A cute bunny rabbit. A hungry-looking rabbit.\"."
+sources = ["wiki-rabbit"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "fairy2_rabbit2-anims"
 section = "animations"
-claim = "bas bas_129; attack_anim rabbit_update_attack; defend_anim rabbit_update_defend; death_anim rabbit_update_death; attack_sound rabbit_attack; defend_sound rabbit_hit; death_sound rabbit_death"
+claim = "bas bas_129"
 sources = ["c-fairy2_rabbit2"]
 status = "settled"
+
+[[facts]]
+id = "fairy2_rabbit2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim rabbit_update_attack; defend_anim rabbit_update_defend; death_anim rabbit_update_death; attack_sound rabbit_attack; defend_sound rabbit_hit; death_sound rabbit_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "fairy2_rabbit2-spawns"
@@ -381,18 +585,45 @@ sources = ["c-misc_rabbit2"]
 status = "settled"
 
 [[facts]]
+id = "misc_rabbit2-examine"
+section = "identity"
+claim = "Examine text \"Aww, how cute. A cute bunny rabbit. A hungry-looking rabbit.\"."
+sources = ["wiki-rabbit"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "misc_rabbit2-combat"
 section = "combat"
-claim = "level 2; hitpoints 50; attackbonus -47; strengthbonus -42; stabdefence -42; slashdefence -42; crushdefence -42; magicdefence -42; rangedefence -42"
+claim = "level 2; attackbonus -47; strengthbonus -42; stabdefence -42; slashdefence -42; crushdefence -42; magicdefence -42; rangedefence -42"
 sources = ["c-misc_rabbit2"]
 status = "settled"
 
 [[facts]]
+id = "misc_rabbit2-lp"
+section = "combat"
+claim = "Life points 50."
+sources = ["wiki-rabbit"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 50"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
 id = "misc_rabbit2-anims"
 section = "animations"
-claim = "bas bas_129; attack_anim rabbit_update_attack; defend_anim rabbit_update_defend; death_anim rabbit_update_death; attack_sound rabbit_attack; defend_sound rabbit_hit; death_sound rabbit_death"
+claim = "bas bas_129"
 sources = ["c-misc_rabbit2"]
 status = "settled"
+
+[[facts]]
+id = "misc_rabbit2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim rabbit_update_attack; defend_anim rabbit_update_defend; death_anim rabbit_update_death; attack_sound rabbit_attack; defend_sound rabbit_hit; death_sound rabbit_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "misc_rabbit2-spawns"
@@ -409,6 +640,15 @@ sources = ["c-rabbit_7125"]
 status = "settled"
 
 [[facts]]
+id = "rabbit_7125-examine"
+section = "identity"
+claim = "Examine text \"Aww, how cute. A cute bunny rabbit. A hungry-looking rabbit.\"."
+sources = ["wiki-rabbit"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "rabbit_7125-spawns"
 section = "spawns"
 claim = "3 spawn(s) in maps/n*.jm2 (level x,z): L0 1615,4678; L0 1631,4730; L0 1658,4705"
@@ -418,9 +658,18 @@ status = "settled"
 [[facts]]
 id = "rabbit_7126-identity"
 section = "identity"
-claim = "name 'Rabbit'; examine 'A hungry-looking rabbit.'; ops: 3=Feed; size 1"
+claim = "name 'Rabbit'; ops: 3=Feed; size 1"
 sources = ["c-rabbit_7126"]
 status = "settled"
+
+[[facts]]
+id = "rabbit_7126-examine"
+section = "identity"
+claim = "Examine text \"Aww, how cute. A cute bunny rabbit. A hungry-looking rabbit.\"."
+sources = ["wiki-rabbit"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A hungry-looking rabbit.\"; the 2011 wiki writes \"Aww, how cute. A cute bunny rabbit. A hungry-looking rabbit.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "rabbit_7126-spawns"
@@ -432,9 +681,18 @@ status = "settled"
 [[facts]]
 id = "rabbit_7127-identity"
 section = "identity"
-claim = "name 'Rabbit'; examine 'A hungry-looking rabbit.'; ops: 3=Feed; size 1"
+claim = "name 'Rabbit'; ops: 3=Feed; size 1"
 sources = ["c-rabbit_7127"]
 status = "settled"
+
+[[facts]]
+id = "rabbit_7127-examine"
+section = "identity"
+claim = "Examine text \"Aww, how cute. A cute bunny rabbit. A hungry-looking rabbit.\"."
+sources = ["wiki-rabbit"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A hungry-looking rabbit.\"; the 2011 wiki writes \"Aww, how cute. A cute bunny rabbit. A hungry-looking rabbit.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "rabbit_7127-spawns"

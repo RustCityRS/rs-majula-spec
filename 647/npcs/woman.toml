@@ -269,7 +269,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Woman after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -286,16 +286,52 @@ gapkind = "wiki drop item missing from our table"
 [[facts]]
 id = "woman-identity"
 section = "identity"
-claim = "name 'Woman'; examine 'One of Gielinor's many citizens.'; ops: 1=Talk-to, 2=Attack; size 1; category citizen; respawn 50 ticks"
+claim = "name 'Woman'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-woman"]
 status = "settled"
 
 [[facts]]
+id = "woman-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category citizen; respawn 50 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "woman-examine"
+section = "identity"
+claim = "Examine text \"One of RuneScape's many citizens.\"."
+sources = ["wiki-woman"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"One of Gielinor's many citizens.\"; the 2011 wiki writes \"One of RuneScape's many citizens.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "woman-combat"
 section = "combat"
-claim = "level 2; hitpoints 70; stabdefence -21; slashdefence -21; crushdefence -21; magicdefence -21; rangedefence -21; damagetype ^crush_style"
+claim = "level 2; stabdefence -21; slashdefence -21; crushdefence -21; magicdefence -21; rangedefence -21"
 sources = ["c-woman"]
 status = "settled"
+
+[[facts]]
+id = "woman-lp"
+section = "combat"
+claim = "Life points 70."
+sources = ["wiki-woman"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 70"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "woman-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "woman-void"
@@ -308,9 +344,18 @@ needs = "a May 2011 source; Void is 634"
 [[facts]]
 id = "woman-anims"
 section = "animations"
-claim = "bas bas_4; attack_sound unarmed_punch; defend_sound synth_506; death_sound female_death"
+claim = "bas bas_4"
 sources = ["c-woman"]
 status = "settled"
+
+[[facts]]
+id = "woman-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_sound unarmed_punch; defend_sound synth_506; death_sound female_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "woman-spawns"
@@ -322,23 +367,67 @@ status = "settled"
 [[facts]]
 id = "woman2-identity"
 section = "identity"
-claim = "name 'Woman'; examine 'One of RuneScape's many citizens.'; ops: 1=Talk-to, 2=Attack; size 1; category citizen; respawn 50 ticks"
+claim = "name 'Woman'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-woman2"]
 status = "settled"
+
+[[facts]]
+id = "woman2-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category citizen; respawn 50 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "woman2-examine"
+section = "identity"
+claim = "Examine text \"One of RuneScape's many citizens.\"."
+sources = ["wiki-woman"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "woman2-combat"
 section = "combat"
-claim = "level 2; hitpoints 70; stabdefence -21; slashdefence -21; crushdefence -21; magicdefence -21; rangedefence -21; damagetype ^crush_style"
+claim = "level 2; stabdefence -21; slashdefence -21; crushdefence -21; magicdefence -21; rangedefence -21"
 sources = ["c-woman2"]
 status = "settled"
 
 [[facts]]
+id = "woman2-lp"
+section = "combat"
+claim = "Life points 70."
+sources = ["wiki-woman"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 70"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "woman2-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "woman2-anims"
 section = "animations"
-claim = "bas bas_4; attack_sound unarmed_punch; defend_sound synth_506; death_sound female_death"
+claim = "bas bas_4"
 sources = ["c-woman2"]
 status = "settled"
+
+[[facts]]
+id = "woman2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_sound unarmed_punch; defend_sound synth_506; death_sound female_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "woman2-spawns"
@@ -350,23 +439,67 @@ status = "settled"
 [[facts]]
 id = "woman3-identity"
 section = "identity"
-claim = "name 'Woman'; examine 'One of RuneScape's many citizens.'; ops: 1=Talk-to, 2=Attack; size 1; category citizen; respawn 50 ticks"
+claim = "name 'Woman'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-woman3"]
 status = "settled"
+
+[[facts]]
+id = "woman3-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category citizen; respawn 50 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "woman3-examine"
+section = "identity"
+claim = "Examine text \"One of RuneScape's many citizens.\"."
+sources = ["wiki-woman"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "woman3-combat"
 section = "combat"
-claim = "level 2; hitpoints 70; stabdefence -21; slashdefence -21; crushdefence -21; magicdefence -21; rangedefence -21; damagetype ^crush_style"
+claim = "level 2; stabdefence -21; slashdefence -21; crushdefence -21; magicdefence -21; rangedefence -21"
 sources = ["c-woman3"]
 status = "settled"
 
 [[facts]]
+id = "woman3-lp"
+section = "combat"
+claim = "Life points 70."
+sources = ["wiki-woman"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 70"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "woman3-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "woman3-anims"
 section = "animations"
-claim = "bas bas_4; attack_sound unarmed_punch; defend_sound synth_506; death_sound female_death"
+claim = "bas bas_4"
 sources = ["c-woman3"]
 status = "settled"
+
+[[facts]]
+id = "woman3-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_sound unarmed_punch; defend_sound synth_506; death_sound female_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "woman3-spawns"
@@ -378,23 +511,68 @@ status = "settled"
 [[facts]]
 id = "ardougnian_female1-identity"
 section = "identity"
-claim = "name 'Woman'; examine 'One of Gielinor's many citizens.'; ops: 1=Talk-to, 2=Attack; size 1; respawn 50 ticks"
+claim = "name 'Woman'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-ardougnian_female1"]
 status = "settled"
+
+[[facts]]
+id = "ardougnian_female1-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): respawn 50 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "ardougnian_female1-examine"
+section = "identity"
+claim = "Examine text \"One of RuneScape's many citizens.\"."
+sources = ["wiki-woman"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"One of Gielinor's many citizens.\"; the 2011 wiki writes \"One of RuneScape's many citizens.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "ardougnian_female1-combat"
 section = "combat"
-claim = "level 2; hitpoints 70; stabdefence -21; slashdefence -21; crushdefence -21; magicdefence -21; rangedefence -21; damagetype ^crush_style"
+claim = "level 2; stabdefence -21; slashdefence -21; crushdefence -21; magicdefence -21; rangedefence -21"
 sources = ["c-ardougnian_female1"]
 status = "settled"
 
 [[facts]]
+id = "ardougnian_female1-lp"
+section = "combat"
+claim = "Life points 70."
+sources = ["wiki-woman"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 70"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "ardougnian_female1-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "ardougnian_female1-anims"
 section = "animations"
-claim = "bas bas_4; defend_sound female_hit1; death_sound female_death"
+claim = "bas bas_4"
 sources = ["c-ardougnian_female1"]
 status = "settled"
+
+[[facts]]
+id = "ardougnian_female1-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): defend_sound female_hit1; death_sound female_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "ardougnian_female1-spawns"
@@ -406,14 +584,32 @@ status = "settled"
 [[facts]]
 id = "dskin_w_ardoungecitizen2-identity"
 section = "identity"
-claim = "name 'Woman'; examine 'One of Ardougne's many citizens.'; ops: 1=Talk-to, 2=Attack; size 1; respawn 100 ticks"
+claim = "name 'Woman'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-dskin_w_ardoungecitizen2"]
 status = "settled"
 
 [[facts]]
+id = "dskin_w_ardoungecitizen2-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): respawn 100 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "dskin_w_ardoungecitizen2-examine"
+section = "identity"
+claim = "Examine text \"One of RuneScape's many citizens.\"."
+sources = ["wiki-woman"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"One of Ardougne's many citizens.\"; the 2011 wiki writes \"One of RuneScape's many citizens.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "dskin_w_ardoungecitizen2-combat"
 section = "combat"
-claim = "level 3; hitpoints 100; attack 2; stabdefence 1; slashdefence 1; crushdefence 1; damagetype ^crush_style"
+claim = "level 3; stabdefence 1; slashdefence 1; crushdefence 1"
 sources = ["c-dskin_w_ardoungecitizen2"]
 status = "settled"
 
@@ -440,33 +636,38 @@ claim = "2011 wiki Woman lists levels 2"
 sources = ["wiki-woman"]
 
 [[facts]]
-id = "dskin_w_ardoungecitizen2-lp-conflict"
+id = "dskin_w_ardoungecitizen2-lp"
 section = "combat"
-claim = "life points of dskin_w_ardoungecitizen2"
-status = "conflict"
+claim = "Life points 70."
+sources = ["wiki-woman"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 100; the 2011 wiki Woman lists LP 70."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "dskin_w_ardoungecitizen2-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 2; damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 100"
-sources = ["c-dskin_w_ardoungecitizen2"]
-[[facts.alternatives]]
-claim = "2011 wiki Woman lists LP 70"
-sources = ["wiki-woman"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 100"
-sources = ["c-dskin_w_ardoungecitizen2"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Woman lists LP 70"
-sources = ["wiki-woman"]
 
 [[facts]]
 id = "dskin_w_ardoungecitizen2-anims"
 section = "animations"
-claim = "bas bas_4; defend_sound female_hit1; death_sound female_death"
+claim = "bas bas_4"
 sources = ["c-dskin_w_ardoungecitizen2"]
 status = "settled"
+
+[[facts]]
+id = "dskin_w_ardoungecitizen2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): defend_sound female_hit1; death_sound female_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "dskin_w_ardoungecitizen2-spawns"
@@ -478,14 +679,32 @@ status = "settled"
 [[facts]]
 id = "w_ardoungecitizenlady1-identity"
 section = "identity"
-claim = "name 'Woman'; examine 'One of Ardougne's many citizens.'; ops: 1=Talk-to, 2=Attack; size 1; respawn 100 ticks"
+claim = "name 'Woman'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-w_ardoungecitizenlady1"]
 status = "settled"
 
 [[facts]]
+id = "w_ardoungecitizenlady1-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): respawn 100 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "w_ardoungecitizenlady1-examine"
+section = "identity"
+claim = "Examine text \"One of RuneScape's many citizens.\"."
+sources = ["wiki-woman"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"One of Ardougne's many citizens.\"; the 2011 wiki writes \"One of RuneScape's many citizens.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "w_ardoungecitizenlady1-combat"
 section = "combat"
-claim = "level 4; hitpoints 130; attack 2; stabdefence 1; slashdefence 1; crushdefence 1; damagetype ^crush_style"
+claim = "level 4; stabdefence 1; slashdefence 1; crushdefence 1"
 sources = ["c-w_ardoungecitizenlady1"]
 status = "settled"
 
@@ -512,33 +731,38 @@ claim = "2011 wiki Woman lists levels 2"
 sources = ["wiki-woman"]
 
 [[facts]]
-id = "w_ardoungecitizenlady1-lp-conflict"
+id = "w_ardoungecitizenlady1-lp"
 section = "combat"
-claim = "life points of w_ardoungecitizenlady1"
-status = "conflict"
+claim = "Life points 70."
+sources = ["wiki-woman"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 130; the 2011 wiki Woman lists LP 70."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "w_ardoungecitizenlady1-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 2; damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 130"
-sources = ["c-w_ardoungecitizenlady1"]
-[[facts.alternatives]]
-claim = "2011 wiki Woman lists LP 70"
-sources = ["wiki-woman"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 130"
-sources = ["c-w_ardoungecitizenlady1"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Woman lists LP 70"
-sources = ["wiki-woman"]
 
 [[facts]]
 id = "w_ardoungecitizenlady1-anims"
 section = "animations"
-claim = "bas bas_4; defend_sound female_hit1; death_sound female_death"
+claim = "bas bas_4"
 sources = ["c-w_ardoungecitizenlady1"]
 status = "settled"
+
+[[facts]]
+id = "w_ardoungecitizenlady1-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): defend_sound female_hit1; death_sound female_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "w_ardoungecitizenlady1-spawns"
@@ -550,14 +774,32 @@ status = "settled"
 [[facts]]
 id = "dskin_w_ardoungecitizenlady1-identity"
 section = "identity"
-claim = "name 'Woman'; examine 'One of Ardougne's many citizens.'; ops: 1=Talk-to, 2=Attack; size 1; respawn 100 ticks"
+claim = "name 'Woman'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-dskin_w_ardoungecitizenlady1"]
 status = "settled"
 
 [[facts]]
+id = "dskin_w_ardoungecitizenlady1-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): respawn 100 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "dskin_w_ardoungecitizenlady1-examine"
+section = "identity"
+claim = "Examine text \"One of RuneScape's many citizens.\"."
+sources = ["wiki-woman"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"One of Ardougne's many citizens.\"; the 2011 wiki writes \"One of RuneScape's many citizens.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "dskin_w_ardoungecitizenlady1-combat"
 section = "combat"
-claim = "level 3; hitpoints 100; attack 2; stabdefence 1; slashdefence 1; crushdefence 1; damagetype ^crush_style"
+claim = "level 3; stabdefence 1; slashdefence 1; crushdefence 1"
 sources = ["c-dskin_w_ardoungecitizenlady1"]
 status = "settled"
 
@@ -584,33 +826,38 @@ claim = "2011 wiki Woman lists levels 2"
 sources = ["wiki-woman"]
 
 [[facts]]
-id = "dskin_w_ardoungecitizenlady1-lp-conflict"
+id = "dskin_w_ardoungecitizenlady1-lp"
 section = "combat"
-claim = "life points of dskin_w_ardoungecitizenlady1"
-status = "conflict"
+claim = "Life points 70."
+sources = ["wiki-woman"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 100; the 2011 wiki Woman lists LP 70."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "dskin_w_ardoungecitizenlady1-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 2; damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 100"
-sources = ["c-dskin_w_ardoungecitizenlady1"]
-[[facts.alternatives]]
-claim = "2011 wiki Woman lists LP 70"
-sources = ["wiki-woman"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 100"
-sources = ["c-dskin_w_ardoungecitizenlady1"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Woman lists LP 70"
-sources = ["wiki-woman"]
 
 [[facts]]
 id = "dskin_w_ardoungecitizenlady1-anims"
 section = "animations"
-claim = "bas bas_4; defend_sound female_hit1; death_sound female_death"
+claim = "bas bas_4"
 sources = ["c-dskin_w_ardoungecitizenlady1"]
 status = "settled"
+
+[[facts]]
+id = "dskin_w_ardoungecitizenlady1-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): defend_sound female_hit1; death_sound female_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "dskin_w_ardoungecitizenlady1-spawns"
@@ -622,14 +869,32 @@ status = "settled"
 [[facts]]
 id = "dskin_w_ardoungecitizenlady3-identity"
 section = "identity"
-claim = "name 'Woman'; examine 'One of Ardougne's many citizens.'; ops: 1=Talk-to, 2=Attack; size 1; respawn 100 ticks"
+claim = "name 'Woman'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-dskin_w_ardoungecitizenlady3"]
 status = "settled"
 
 [[facts]]
+id = "dskin_w_ardoungecitizenlady3-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): respawn 100 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "dskin_w_ardoungecitizenlady3-examine"
+section = "identity"
+claim = "Examine text \"One of RuneScape's many citizens.\"."
+sources = ["wiki-woman"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"One of Ardougne's many citizens.\"; the 2011 wiki writes \"One of RuneScape's many citizens.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "dskin_w_ardoungecitizenlady3-combat"
 section = "combat"
-claim = "level 4; hitpoints 130; attack 2; stabdefence 1; slashdefence 1; crushdefence 1; damagetype ^crush_style"
+claim = "level 4; stabdefence 1; slashdefence 1; crushdefence 1"
 sources = ["c-dskin_w_ardoungecitizenlady3"]
 status = "settled"
 
@@ -656,33 +921,38 @@ claim = "2011 wiki Woman lists levels 2"
 sources = ["wiki-woman"]
 
 [[facts]]
-id = "dskin_w_ardoungecitizenlady3-lp-conflict"
+id = "dskin_w_ardoungecitizenlady3-lp"
 section = "combat"
-claim = "life points of dskin_w_ardoungecitizenlady3"
-status = "conflict"
+claim = "Life points 70."
+sources = ["wiki-woman"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 130; the 2011 wiki Woman lists LP 70."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "dskin_w_ardoungecitizenlady3-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 2; damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 130"
-sources = ["c-dskin_w_ardoungecitizenlady3"]
-[[facts.alternatives]]
-claim = "2011 wiki Woman lists LP 70"
-sources = ["wiki-woman"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 130"
-sources = ["c-dskin_w_ardoungecitizenlady3"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Woman lists LP 70"
-sources = ["wiki-woman"]
 
 [[facts]]
 id = "dskin_w_ardoungecitizenlady3-anims"
 section = "animations"
-claim = "bas bas_4; defend_sound female_hit1; death_sound female_death"
+claim = "bas bas_4"
 sources = ["c-dskin_w_ardoungecitizenlady3"]
 status = "settled"
+
+[[facts]]
+id = "dskin_w_ardoungecitizenlady3-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): defend_sound female_hit1; death_sound female_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "dskin_w_ardoungecitizenlady3-spawns"
@@ -694,14 +964,32 @@ status = "settled"
 [[facts]]
 id = "dskin_w_ardoungecitizenlady4-identity"
 section = "identity"
-claim = "name 'Woman'; examine 'One of Ardougne's many citizens.'; ops: 1=Talk-to, 2=Attack; size 1; respawn 100 ticks"
+claim = "name 'Woman'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-dskin_w_ardoungecitizenlady4"]
 status = "settled"
 
 [[facts]]
+id = "dskin_w_ardoungecitizenlady4-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): respawn 100 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "dskin_w_ardoungecitizenlady4-examine"
+section = "identity"
+claim = "Examine text \"One of RuneScape's many citizens.\"."
+sources = ["wiki-woman"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"One of Ardougne's many citizens.\"; the 2011 wiki writes \"One of RuneScape's many citizens.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "dskin_w_ardoungecitizenlady4-combat"
 section = "combat"
-claim = "level 12; hitpoints 130; attack 10; defence 10; strength 10; damagetype ^crush_style"
+claim = "level 12"
 sources = ["c-dskin_w_ardoungecitizenlady4"]
 status = "settled"
 
@@ -728,33 +1016,38 @@ claim = "2011 wiki Woman lists levels 2"
 sources = ["wiki-woman"]
 
 [[facts]]
-id = "dskin_w_ardoungecitizenlady4-lp-conflict"
+id = "dskin_w_ardoungecitizenlady4-lp"
 section = "combat"
-claim = "life points of dskin_w_ardoungecitizenlady4"
-status = "conflict"
+claim = "Life points 70."
+sources = ["wiki-woman"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 130; the 2011 wiki Woman lists LP 70."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "dskin_w_ardoungecitizenlady4-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 10; defence 10; strength 10; damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 130"
-sources = ["c-dskin_w_ardoungecitizenlady4"]
-[[facts.alternatives]]
-claim = "2011 wiki Woman lists LP 70"
-sources = ["wiki-woman"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 130"
-sources = ["c-dskin_w_ardoungecitizenlady4"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Woman lists LP 70"
-sources = ["wiki-woman"]
 
 [[facts]]
 id = "dskin_w_ardoungecitizenlady4-anims"
 section = "animations"
-claim = "bas bas_4; defend_sound female_hit1; death_sound female_death"
+claim = "bas bas_4"
 sources = ["c-dskin_w_ardoungecitizenlady4"]
 status = "settled"
+
+[[facts]]
+id = "dskin_w_ardoungecitizenlady4-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): defend_sound female_hit1; death_sound female_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "dskin_w_ardoungecitizenlady4-spawns"
@@ -766,14 +1059,32 @@ status = "settled"
 [[facts]]
 id = "w_ardoungecitizenlady2-identity"
 section = "identity"
-claim = "name 'Woman'; examine 'One of Ardougne's many citizens.'; ops: 1=Talk-to, 2=Attack; size 1; respawn 100 ticks"
+claim = "name 'Woman'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-w_ardoungecitizenlady2"]
 status = "settled"
 
 [[facts]]
+id = "w_ardoungecitizenlady2-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): respawn 100 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "w_ardoungecitizenlady2-examine"
+section = "identity"
+claim = "Examine text \"One of RuneScape's many citizens.\"."
+sources = ["wiki-woman"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"One of Ardougne's many citizens.\"; the 2011 wiki writes \"One of RuneScape's many citizens.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "w_ardoungecitizenlady2-combat"
 section = "combat"
-claim = "level 3; hitpoints 100; attack 2; damagetype ^crush_style"
+claim = "level 3"
 sources = ["c-w_ardoungecitizenlady2"]
 status = "settled"
 
@@ -800,33 +1111,38 @@ claim = "2011 wiki Woman lists levels 2"
 sources = ["wiki-woman"]
 
 [[facts]]
-id = "w_ardoungecitizenlady2-lp-conflict"
+id = "w_ardoungecitizenlady2-lp"
 section = "combat"
-claim = "life points of w_ardoungecitizenlady2"
-status = "conflict"
+claim = "Life points 70."
+sources = ["wiki-woman"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 100; the 2011 wiki Woman lists LP 70."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "w_ardoungecitizenlady2-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 2; damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 100"
-sources = ["c-w_ardoungecitizenlady2"]
-[[facts.alternatives]]
-claim = "2011 wiki Woman lists LP 70"
-sources = ["wiki-woman"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 100"
-sources = ["c-w_ardoungecitizenlady2"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Woman lists LP 70"
-sources = ["wiki-woman"]
 
 [[facts]]
 id = "w_ardoungecitizenlady2-anims"
 section = "animations"
-claim = "bas bas_4; defend_sound female_hit1; death_sound female_death"
+claim = "bas bas_4"
 sources = ["c-w_ardoungecitizenlady2"]
 status = "settled"
+
+[[facts]]
+id = "w_ardoungecitizenlady2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): defend_sound female_hit1; death_sound female_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "w_ardoungecitizenlady2-spawns"
@@ -838,14 +1154,32 @@ status = "settled"
 [[facts]]
 id = "w_ardoungecitizenlady4-identity"
 section = "identity"
-claim = "name 'Woman'; examine 'One of Ardougne's many citizens.'; ops: 1=Talk-to, 2=Attack; size 1; respawn 100 ticks"
+claim = "name 'Woman'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-w_ardoungecitizenlady4"]
 status = "settled"
 
 [[facts]]
+id = "w_ardoungecitizenlady4-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): respawn 100 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "w_ardoungecitizenlady4-examine"
+section = "identity"
+claim = "Examine text \"One of RuneScape's many citizens.\"."
+sources = ["wiki-woman"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"One of Ardougne's many citizens.\"; the 2011 wiki writes \"One of RuneScape's many citizens.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "w_ardoungecitizenlady4-combat"
 section = "combat"
-claim = "level 14; hitpoints 230; attack 10; defence 10; strength 10; damagetype ^crush_style"
+claim = "level 14"
 sources = ["c-w_ardoungecitizenlady4"]
 status = "settled"
 
@@ -872,33 +1206,38 @@ claim = "2011 wiki Woman lists levels 2"
 sources = ["wiki-woman"]
 
 [[facts]]
-id = "w_ardoungecitizenlady4-lp-conflict"
+id = "w_ardoungecitizenlady4-lp"
 section = "combat"
-claim = "life points of w_ardoungecitizenlady4"
-status = "conflict"
+claim = "Life points 70."
+sources = ["wiki-woman"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 230; the 2011 wiki Woman lists LP 70."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "w_ardoungecitizenlady4-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 10; defence 10; strength 10; damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 230"
-sources = ["c-w_ardoungecitizenlady4"]
-[[facts.alternatives]]
-claim = "2011 wiki Woman lists LP 70"
-sources = ["wiki-woman"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 230"
-sources = ["c-w_ardoungecitizenlady4"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Woman lists LP 70"
-sources = ["wiki-woman"]
 
 [[facts]]
 id = "w_ardoungecitizenlady4-anims"
 section = "animations"
-claim = "bas bas_4; defend_sound female_hit1; death_sound female_death"
+claim = "bas bas_4"
 sources = ["c-w_ardoungecitizenlady4"]
 status = "settled"
+
+[[facts]]
+id = "w_ardoungecitizenlady4-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): defend_sound female_hit1; death_sound female_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "w_ardoungecitizenlady4-spawns"
@@ -915,6 +1254,15 @@ sources = ["c-wanted_solus_fake_woman_base_config"]
 status = "settled"
 
 [[facts]]
+id = "wanted_solus_fake_woman_base_config-examine"
+section = "identity"
+claim = "Examine text \"One of RuneScape's many citizens.\"."
+sources = ["wiki-woman"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "wanted_solus_fake_woman_base_config-spawns"
 section = "spawns"
 claim = "no spawn of wanted_solus_fake_woman_base_config in maps/n*.jm2 (placed by script or not at all)"
@@ -924,16 +1272,34 @@ status = "settled"
 [[facts]]
 id = "falador_woman-identity"
 section = "identity"
-claim = "name 'Woman'; examine 'One of Gielinor's many citizens.'; ops: 1=Talk-to, 2=Attack; size 1"
+claim = "name 'Woman'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-falador_woman"]
 status = "settled"
 
 [[facts]]
+id = "falador_woman-examine"
+section = "identity"
+claim = "Examine text \"One of RuneScape's many citizens.\"."
+sources = ["wiki-woman"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"One of Gielinor's many citizens.\"; the 2011 wiki writes \"One of RuneScape's many citizens.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "falador_woman-combat"
 section = "combat"
-claim = "level 2; hitpoints 70; stabdefence -21; slashdefence -21; crushdefence -21; magicdefence -21; rangedefence -21"
+claim = "level 2; stabdefence -21; slashdefence -21; crushdefence -21; magicdefence -21; rangedefence -21"
 sources = ["c-falador_woman"]
 status = "settled"
+
+[[facts]]
+id = "falador_woman-lp"
+section = "combat"
+claim = "Life points 70."
+sources = ["wiki-woman"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 70"
+needs = "a dated 2011 recording or second source for this npc's life points"
 
 [[facts]]
 id = "falador_woman-spawns"
@@ -945,16 +1311,34 @@ status = "settled"
 [[facts]]
 id = "varrock_woman1-identity"
 section = "identity"
-claim = "name 'Woman'; examine 'One of Gielinor's many citizens.'; ops: 1=Talk-to, 2=Attack; size 1"
+claim = "name 'Woman'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-varrock_woman1"]
 status = "settled"
 
 [[facts]]
+id = "varrock_woman1-examine"
+section = "identity"
+claim = "Examine text \"One of RuneScape's many citizens.\"."
+sources = ["wiki-woman"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"One of Gielinor's many citizens.\"; the 2011 wiki writes \"One of RuneScape's many citizens.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "varrock_woman1-combat"
 section = "combat"
-claim = "level 2; hitpoints 70; stabdefence -21; slashdefence -21; crushdefence -21; magicdefence -21; rangedefence -21"
+claim = "level 2; stabdefence -21; slashdefence -21; crushdefence -21; magicdefence -21; rangedefence -21"
 sources = ["c-varrock_woman1"]
 status = "settled"
+
+[[facts]]
+id = "varrock_woman1-lp"
+section = "combat"
+claim = "Life points 70."
+sources = ["wiki-woman"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 70"
+needs = "a dated 2011 recording or second source for this npc's life points"
 
 [[facts]]
 id = "varrock_woman1-spawns"
@@ -966,23 +1350,68 @@ status = "settled"
 [[facts]]
 id = "fai_lumbridge_woman1-identity"
 section = "identity"
-claim = "name 'Woman'; examine 'A citizen of Lumbridge.'; ops: 1=Talk-to, 2=Attack; size 1; category citizen; respawn 50 ticks"
+claim = "name 'Woman'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-fai_lumbridge_woman1"]
 status = "settled"
+
+[[facts]]
+id = "fai_lumbridge_woman1-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category citizen; respawn 50 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "fai_lumbridge_woman1-examine"
+section = "identity"
+claim = "Examine text \"One of RuneScape's many citizens.\"."
+sources = ["wiki-woman"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A citizen of Lumbridge.\"; the 2011 wiki writes \"One of RuneScape's many citizens.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "fai_lumbridge_woman1-combat"
 section = "combat"
-claim = "level 2; hitpoints 70; stabdefence -21; slashdefence -21; crushdefence -21; magicdefence -21; rangedefence -21; damagetype ^crush_style"
+claim = "level 2; stabdefence -21; slashdefence -21; crushdefence -21; magicdefence -21; rangedefence -21"
 sources = ["c-fai_lumbridge_woman1"]
 status = "settled"
 
 [[facts]]
+id = "fai_lumbridge_woman1-lp"
+section = "combat"
+claim = "Life points 70."
+sources = ["wiki-woman"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 70"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "fai_lumbridge_woman1-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "fai_lumbridge_woman1-anims"
 section = "animations"
-claim = "bas bas_1426; attack_sound unarmed_punch; defend_sound synth_506; death_sound female_death"
+claim = "bas bas_1426"
 sources = ["c-fai_lumbridge_woman1"]
 status = "settled"
+
+[[facts]]
+id = "fai_lumbridge_woman1-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_sound unarmed_punch; defend_sound synth_506; death_sound female_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "fai_lumbridge_woman1-spawns"
@@ -994,23 +1423,68 @@ status = "settled"
 [[facts]]
 id = "fai_lumbridge_woman2-identity"
 section = "identity"
-claim = "name 'Woman'; ops: 1=Talk-to, 2=Attack; size 1; category citizen; respawn 50 ticks"
+claim = "name 'Woman'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-fai_lumbridge_woman2"]
 status = "settled"
+
+[[facts]]
+id = "fai_lumbridge_woman2-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category citizen; respawn 50 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "fai_lumbridge_woman2-examine"
+section = "identity"
+claim = "Examine text \"One of RuneScape's many citizens.\"."
+sources = ["wiki-woman"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "fai_lumbridge_woman2-combat"
 section = "combat"
-claim = "level 2; hitpoints 70; stabdefence -21; slashdefence -21; crushdefence -21; magicdefence -21; rangedefence -21; damagetype ^crush_style"
+claim = "level 2; stabdefence -21; slashdefence -21; crushdefence -21; magicdefence -21; rangedefence -21"
 sources = ["c-fai_lumbridge_woman2"]
 status = "settled"
 
 [[facts]]
+id = "fai_lumbridge_woman2-lp"
+section = "combat"
+claim = "Life points 70."
+sources = ["wiki-woman"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 70"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "fai_lumbridge_woman2-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "fai_lumbridge_woman2-anims"
 section = "animations"
-claim = "bas bas_1426; attack_sound unarmed_punch; defend_sound synth_506; death_sound female_death"
+claim = "bas bas_1426"
 sources = ["c-fai_lumbridge_woman2"]
 status = "settled"
+
+[[facts]]
+id = "fai_lumbridge_woman2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_sound unarmed_punch; defend_sound synth_506; death_sound female_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "fai_lumbridge_woman2-spawns"
@@ -1022,23 +1496,68 @@ status = "settled"
 [[facts]]
 id = "fai_lumbridge_woman3-identity"
 section = "identity"
-claim = "name 'Woman'; ops: 1=Talk-to, 2=Attack; size 1; category citizen; respawn 50 ticks"
+claim = "name 'Woman'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-fai_lumbridge_woman3"]
 status = "settled"
+
+[[facts]]
+id = "fai_lumbridge_woman3-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category citizen; respawn 50 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "fai_lumbridge_woman3-examine"
+section = "identity"
+claim = "Examine text \"One of RuneScape's many citizens.\"."
+sources = ["wiki-woman"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "fai_lumbridge_woman3-combat"
 section = "combat"
-claim = "level 2; hitpoints 70; stabdefence -21; slashdefence -21; crushdefence -21; magicdefence -21; rangedefence -21; damagetype ^crush_style"
+claim = "level 2; stabdefence -21; slashdefence -21; crushdefence -21; magicdefence -21; rangedefence -21"
 sources = ["c-fai_lumbridge_woman3"]
 status = "settled"
 
 [[facts]]
+id = "fai_lumbridge_woman3-lp"
+section = "combat"
+claim = "Life points 70."
+sources = ["wiki-woman"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 70"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "fai_lumbridge_woman3-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "fai_lumbridge_woman3-anims"
 section = "animations"
-claim = "bas bas_1426; attack_sound unarmed_punch; defend_sound synth_506; death_sound female_death"
+claim = "bas bas_1426"
 sources = ["c-fai_lumbridge_woman3"]
 status = "settled"
+
+[[facts]]
+id = "fai_lumbridge_woman3-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_sound unarmed_punch; defend_sound synth_506; death_sound female_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "fai_lumbridge_woman3-spawns"
@@ -1050,23 +1569,68 @@ status = "settled"
 [[facts]]
 id = "fai_lumbridge_woman4-identity"
 section = "identity"
-claim = "name 'Woman'; ops: 1=Talk-to, 2=Attack; size 1; category citizen; respawn 50 ticks"
+claim = "name 'Woman'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-fai_lumbridge_woman4"]
 status = "settled"
+
+[[facts]]
+id = "fai_lumbridge_woman4-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category citizen; respawn 50 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "fai_lumbridge_woman4-examine"
+section = "identity"
+claim = "Examine text \"One of RuneScape's many citizens.\"."
+sources = ["wiki-woman"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "fai_lumbridge_woman4-combat"
 section = "combat"
-claim = "level 2; hitpoints 70; stabdefence -21; slashdefence -21; crushdefence -21; magicdefence -21; rangedefence -21; damagetype ^crush_style"
+claim = "level 2; stabdefence -21; slashdefence -21; crushdefence -21; magicdefence -21; rangedefence -21"
 sources = ["c-fai_lumbridge_woman4"]
 status = "settled"
 
 [[facts]]
+id = "fai_lumbridge_woman4-lp"
+section = "combat"
+claim = "Life points 70."
+sources = ["wiki-woman"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 70"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "fai_lumbridge_woman4-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "fai_lumbridge_woman4-anims"
 section = "animations"
-claim = "bas bas_1426; attack_sound unarmed_punch; defend_sound synth_506; death_sound female_death"
+claim = "bas bas_1426"
 sources = ["c-fai_lumbridge_woman4"]
 status = "settled"
+
+[[facts]]
+id = "fai_lumbridge_woman4-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_sound unarmed_punch; defend_sound synth_506; death_sound female_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "fai_lumbridge_woman4-spawns"
@@ -1078,23 +1642,68 @@ status = "settled"
 [[facts]]
 id = "fai_lumbridge_woman5-identity"
 section = "identity"
-claim = "name 'Woman'; ops: 1=Talk-to, 2=Attack; size 1; category citizen; respawn 50 ticks"
+claim = "name 'Woman'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-fai_lumbridge_woman5"]
 status = "settled"
+
+[[facts]]
+id = "fai_lumbridge_woman5-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category citizen; respawn 50 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "fai_lumbridge_woman5-examine"
+section = "identity"
+claim = "Examine text \"One of RuneScape's many citizens.\"."
+sources = ["wiki-woman"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "fai_lumbridge_woman5-combat"
 section = "combat"
-claim = "level 2; hitpoints 70; stabdefence -21; slashdefence -21; crushdefence -21; magicdefence -21; rangedefence -21; damagetype ^crush_style"
+claim = "level 2; stabdefence -21; slashdefence -21; crushdefence -21; magicdefence -21; rangedefence -21"
 sources = ["c-fai_lumbridge_woman5"]
 status = "settled"
 
 [[facts]]
+id = "fai_lumbridge_woman5-lp"
+section = "combat"
+claim = "Life points 70."
+sources = ["wiki-woman"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 70"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "fai_lumbridge_woman5-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "fai_lumbridge_woman5-anims"
 section = "animations"
-claim = "bas bas_1426; attack_sound unarmed_punch; defend_sound synth_506; death_sound female_death"
+claim = "bas bas_1426"
 sources = ["c-fai_lumbridge_woman5"]
 status = "settled"
+
+[[facts]]
+id = "fai_lumbridge_woman5-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_sound unarmed_punch; defend_sound synth_506; death_sound female_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "fai_lumbridge_woman5-spawns"

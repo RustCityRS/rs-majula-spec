@@ -165,7 +165,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Snake after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -182,16 +182,51 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "snake-identity"
 section = "identity"
-claim = "name 'Snake'; examine 'A slithering serpent.'; ops: 2=Attack; size 1; wander 5; respawn 60 ticks; huntmode cowardly; huntrange 1"
+claim = "name 'Snake'; ops: 2=Attack; size 1"
 sources = ["c-snake"]
 status = "settled"
 
 [[facts]]
+id = "snake-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 5; respawn 60 ticks; huntmode cowardly; huntrange 1"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "snake-examine"
+section = "identity"
+claim = "Examine text \"A slithering serpent.\"."
+sources = ["wiki-snake"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "snake-combat"
 section = "combat"
-claim = "level 5; hitpoints 60; attack 4; defence 3; strength 5; damagetype ^stab_style"
+claim = "level 5"
 sources = ["c-snake"]
 status = "settled"
+
+[[facts]]
+id = "snake-lp"
+section = "combat"
+claim = "Life points 60."
+sources = ["wiki-snake"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 60"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "snake-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 4; defence 3; strength 5; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "snake-void"
@@ -204,9 +239,18 @@ needs = "a May 2011 source; Void is 634"
 [[facts]]
 id = "snake-anims"
 section = "animations"
-claim = "bas bas_113; attack_anim snake_attack; defend_anim snake_block; death_anim snake_death; attack_sound snake_attack; defend_sound snake_hit; death_sound snake_death"
+claim = "bas bas_113"
 sources = ["c-snake"]
 status = "settled"
+
+[[facts]]
+id = "snake-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim snake_attack; defend_anim snake_block; death_anim snake_death; attack_sound snake_attack; defend_sound snake_hit; death_sound snake_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "snake-spawns"
@@ -218,9 +262,27 @@ status = "settled"
 [[facts]]
 id = "mm_jungle_snake-identity"
 section = "identity"
-claim = "name 'Snake'; examine 'It's a camouflaged jungle snake.'; ops: 2=Attack; size 1; wander 5"
+claim = "name 'Snake'; ops: 2=Attack; size 1"
 sources = ["c-mm_jungle_snake"]
 status = "settled"
+
+[[facts]]
+id = "mm_jungle_snake-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 5"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "mm_jungle_snake-examine"
+section = "identity"
+claim = "Examine text \"A slithering serpent.\"."
+sources = ["wiki-snake"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"It's a camouflaged jungle snake.\"; the 2011 wiki writes \"A slithering serpent.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "mm_jungle_snake-anims"
@@ -228,7 +290,15 @@ section = "animations"
 claim = "bas bas_727"
 sources = ["c-mm_jungle_snake"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 340; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 340; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 340 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "mm_jungle_snake-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 340; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 340; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 340 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "mm_jungle_snake-spawns"
@@ -240,9 +310,27 @@ status = "settled"
 [[facts]]
 id = "feud_charmers_snake-identity"
 section = "identity"
-claim = "name 'Snake'; examine 'A toothless old Snake.'; ops: none; size 1; wander 0"
+claim = "name 'Snake'; ops: none; size 1"
 sources = ["c-feud_charmers_snake"]
 status = "settled"
+
+[[facts]]
+id = "feud_charmers_snake-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "feud_charmers_snake-examine"
+section = "identity"
+claim = "Examine text \"A slithering serpent.\"."
+sources = ["wiki-snake"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A toothless old Snake.\"; the 2011 wiki writes \"A slithering serpent.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "feud_charmers_snake-spawns"
@@ -259,11 +347,29 @@ sources = ["c-harmless_island_snake"]
 status = "settled"
 
 [[facts]]
+id = "harmless_island_snake-examine"
+section = "identity"
+claim = "Examine text \"A slithering serpent.\"."
+sources = ["wiki-snake"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "harmless_island_snake-anims"
 section = "animations"
-claim = "bas bas_113; attack_anim snake_attack; defend_anim snake_block; death_anim snake_death; attack_sound snake_attack; defend_sound snake_hit; death_sound snake_death"
+claim = "bas bas_113"
 sources = ["c-harmless_island_snake"]
 status = "settled"
+
+[[facts]]
+id = "harmless_island_snake-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim snake_attack; defend_anim snake_block; death_anim snake_death; attack_sound snake_attack; defend_sound snake_hit; death_sound snake_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "harmless_island_snake-spawns"

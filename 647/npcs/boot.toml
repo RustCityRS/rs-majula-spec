@@ -35,30 +35,74 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Boot after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "boot_the_dwarf-identity"
 section = "identity"
-claim = "name 'Boot'; examine 'I wonder why he's called boot.'; ops: 1=Talk-to; size 1; wander 5"
+claim = "name 'Boot'; ops: 1=Talk-to; size 1"
 sources = ["c-boot_the_dwarf"]
 status = "settled"
+
+[[facts]]
+id = "boot_the_dwarf-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 5"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "boot_the_dwarf-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"I wonder why he's called boot.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "boot_the_dwarf-combat"
 section = "combat"
-claim = "level 0; hitpoints 160; attack 8; defence 7; strength 8; strengthbonus 5; damagetype ^stab_style; attackrate 5"
+claim = "level 0; strengthbonus 5"
 sources = ["c-boot_the_dwarf"]
 status = "settled"
 
 [[facts]]
+id = "boot_the_dwarf-lp"
+section = "combat"
+claim = "Life points."
+status = "unknown"
+note = "647 server config (not a 2011 source): hitpoints 160"
+needs = "a 2011 source for this npc's life points"
+sources = []
+
+[[facts]]
+id = "boot_the_dwarf-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 8; defence 7; strength 8; damagetype ^stab_style; attackrate 5"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "boot_the_dwarf-anims"
 section = "animations"
-claim = "bas bas_2; death_anim dwarf_death"
+claim = "bas bas_2"
 sources = ["c-boot_the_dwarf"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 297; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 297 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "boot_the_dwarf-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 297; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 297 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): death_anim dwarf_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "boot_the_dwarf-spawns"

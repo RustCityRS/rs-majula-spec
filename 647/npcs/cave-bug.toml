@@ -159,15 +159,23 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Cave bug after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "swamp_cave_bug-identity"
 section = "identity"
-claim = "name 'Cave bug'; examine 'A nasty crawling critter.'; ops: 2=Attack; size 1"
+claim = "name 'Cave bug'; ops: 2=Attack; size 1"
 sources = ["c-swamp_cave_bug"]
 status = "settled"
+
+[[facts]]
+id = "swamp_cave_bug-examine"
+section = "identity"
+claim = "Examine text \"A nasty crawling critter.\"."
+sources = ["wiki-cave-bug"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "swamp_cave_bug-anims"
@@ -175,7 +183,15 @@ section = "animations"
 claim = "bas bas_651"
 sources = ["c-swamp_cave_bug"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1393; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1393; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1393 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "swamp_cave_bug-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1393; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1393; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1393 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "swamp_cave_bug-spawns"
@@ -187,9 +203,17 @@ status = "settled"
 [[facts]]
 id = "molanisk_giant_cave_bug-identity"
 section = "identity"
-claim = "name 'Cave bug'; examine 'A big, smelly cave dweller.'; ops: 2=Attack; size 2"
+claim = "name 'Cave bug'; ops: 2=Attack; size 2"
 sources = ["c-molanisk_giant_cave_bug"]
 status = "settled"
+
+[[facts]]
+id = "molanisk_giant_cave_bug-examine"
+section = "identity"
+claim = "Examine text \"A big, smelly cave dweller.\"."
+sources = ["wiki-cave-bug"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "molanisk_giant_cave_bug-anims"
@@ -197,7 +221,15 @@ section = "animations"
 claim = "bas bas_652"
 sources = ["c-molanisk_giant_cave_bug"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1393; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1393; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1393 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "molanisk_giant_cave_bug-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1393; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1393; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1393 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "molanisk_giant_cave_bug-spawns"

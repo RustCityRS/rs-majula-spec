@@ -146,29 +146,73 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Pit Scorpion after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "smallscorpion-identity"
 section = "identity"
-claim = "name 'Pit Scorpion'; examine 'Tiny, annoying, stinging thing.'; ops: 2=Attack; size 1; wander 4; max range 6; respawn 100 ticks; huntmode cowardly; huntrange 1"
+claim = "name 'Pit Scorpion'; ops: 2=Attack; size 1"
 sources = ["c-smallscorpion"]
 status = "settled"
+
+[[facts]]
+id = "smallscorpion-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 4; max range 6; respawn 100 ticks; huntmode cowardly; huntrange 1"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "smallscorpion-examine"
+section = "identity"
+claim = "Examine text \"Tiny, annoying, stinging thing.\"."
+sources = ["wiki-pit-scorpion"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "smallscorpion-combat"
 section = "combat"
-claim = "level 28; hitpoints 320; attack 23; defence 23; strength 23; slashdefence 5; crushdefence 5; damagetype ^stab_style"
+claim = "level 28; slashdefence 5; crushdefence 5"
 sources = ["c-smallscorpion"]
 status = "settled"
 
 [[facts]]
+id = "smallscorpion-lp"
+section = "combat"
+claim = "Life points 320."
+sources = ["wiki-pit-scorpion"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 320"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "smallscorpion-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 23; defence 23; strength 23; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "smallscorpion-anims"
 section = "animations"
-claim = "bas bas_1418; attack_anim small_scorpion_update_attack; defend_anim small_scorpion_update_defend; death_anim small_scorpion_update_death; attack_sound small_rock_crab_attack; defend_sound small_rock_crab_hit; death_sound small_rock_crab_death"
+claim = "bas bas_1418"
 sources = ["c-smallscorpion"]
 status = "settled"
+
+[[facts]]
+id = "smallscorpion-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim small_scorpion_update_attack; defend_anim small_scorpion_update_defend; death_anim small_scorpion_update_death; attack_sound small_rock_crab_attack; defend_sound small_rock_crab_hit; death_sound small_rock_crab_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "smallscorpion-spawns"

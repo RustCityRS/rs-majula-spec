@@ -130,29 +130,74 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Ranalph Devere after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "ranalph_devere-identity"
 section = "identity"
-claim = "name 'Ranalph Devere'; examine 'The spirit of a long-dead warrior.'; ops: 1=Talk-to, 2=Attack; size 1; wander 3; max range 40; respawn 102 ticks; huntmode aggressive_melee; huntrange 1"
+claim = "name 'Ranalph Devere'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-ranalph_devere"]
 status = "settled"
+
+[[facts]]
+id = "ranalph_devere-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 3; max range 40; respawn 102 ticks; huntmode aggressive_melee; huntrange 1"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "ranalph_devere-examine"
+section = "identity"
+claim = "Examine text \"The spirit of a long dead warrior\"."
+sources = ["wiki-ranalph-devere"]
+status = "single"
+note = "647 server desc (not a 2011 source) is \"The spirit of a long-dead warrior.\": the same words with different case or punctuation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "ranalph_devere-combat"
 section = "combat"
-claim = "level 92; hitpoints 1300; attack 66; defence 66; strength 67; magic 0; ranged 0; attackbonus 45; strengthbonus 44; stabdefence 38; slashdefence 40; crushdefence 36; rangedefence 38; damagetype ^slash_style"
+claim = "level 92; attackbonus 45; strengthbonus 44; stabdefence 38; slashdefence 40; crushdefence 36; rangedefence 38"
 sources = ["c-ranalph_devere"]
 status = "settled"
 
 [[facts]]
+id = "ranalph_devere-lp"
+section = "combat"
+claim = "Life points 1300."
+sources = ["wiki-ranalph-devere"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 1300"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "ranalph_devere-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 66; defence 66; strength 67; magic 0; ranged 0; damagetype ^slash_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "ranalph_devere-anims"
 section = "animations"
-claim = "bas bas_70; attack_anim skeleton_trans_attack; defend_anim skeleton_trans_block; death_anim skeleton_trans_death; attack_sound skeleton_attack; defend_sound skelly_hit; death_sound skeleton_death"
+claim = "bas bas_70"
 sources = ["c-ranalph_devere"]
 status = "settled"
+
+[[facts]]
+id = "ranalph_devere-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim skeleton_trans_attack; defend_anim skeleton_trans_block; death_anim skeleton_trans_death; attack_sound skeleton_attack; defend_sound skelly_hit; death_sound skeleton_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "ranalph_devere-spawns"

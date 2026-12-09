@@ -160,7 +160,7 @@ url = "https://wiki.runescape.tylertelis.com/index.php?oldid=555593"
 [[facts]]
 id = "adamnt_warhammer-id"
 section = "identity"
-claim = "name \"Adamant warhammer\"; examine \"An adamant warhammer.\"; free-to-play; cost 5356; weight 72oz; stockmarket yes; category weapon_blunt."
+claim = "name \"Adamant warhammer\"; free-to-play; cost 5356; stockmarket yes."
 sources = ["c.adamnt_warhammer"]
 status = "settled"
 ref = "obj:adamnt_warhammer"
@@ -175,18 +175,20 @@ status = "settled"
 [[facts]]
 id = "adamnt_warhammer-examine"
 section = "identity"
-claim = "Examine text."
-status = "conflict"
-needs = "a dated recording of the examine text"
-sources = []
-
-[[facts.alternatives]]
-claim = "\"An adamant warhammer.\" (cache desc)"
-sources = ["c.adamnt_warhammer"]
-
-[[facts.alternatives]]
-claim = "\"I don't think it's intended for joinery.\""
+claim = "Examine text \"I don't think it's intended for joinery.\"."
 sources = ["w.adamnt_warhammer"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"An adamant warhammer.\"; the 2011 wiki writes \"I don't think it's intended for joinery.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
+id = "adamnt_warhammer-weight"
+section = "identity"
+claim = "Weighs 2 kg."
+sources = ["w.adamnt_warhammer"]
+status = "single"
+note = "647 server config (not a 2011 source): weight 72oz"
+needs = "a second 2011 source for the weight (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "adamnt_warhammer-ops"
@@ -205,9 +207,11 @@ status = "settled"
 [[facts]]
 id = "adamnt_warhammer-wear"
 section = "items"
-claim = "Worn in wearpos righthand."
-sources = ["c.adamnt_warhammer"]
-status = "settled"
+claim = "Equipment slot: weapon."
+sources = ["wb.adamnt_warhammer"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos righthand"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "adamnt_warhammer-req"
@@ -235,21 +239,39 @@ sources = ["wb.adamnt_warhammer"]
 [[facts]]
 id = "adamnt_warhammer-weapon"
 section = "combat"
-claim = "Weapon: styles Pound (Accurate / Crush / Attack XP); Pummel (Aggressive / Crush / Strength XP); Block (Defensive / Crush / Defence XP); attack rate 6 ticks."
+claim = "Weapon: styles Pound (Accurate / Crush / Attack XP); Pummel (Aggressive / Crush / Strength XP); Block (Defensive / Crush / Defence XP)."
 sources = ["c.adamnt_warhammer"]
 status = "settled"
+
+[[facts]]
+id = "adamnt_warhammer-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate 6 ticks"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
 
 [[facts]]
 id = "adamnt_warhammer-anim"
 section = "animations"
-claim = "crushattack_anim human_blunt_pound; defend_anim human_blunt_block; render_emote bas_1430; crush_sound warhammer_crush; param_0 equip_blunt."
+claim = "render_emote bas_1430."
 sources = ["c.adamnt_warhammer"]
 status = "settled"
 
 [[facts]]
+id = "adamnt_warhammer-anim-config"
+section = "animations"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): crushattack_anim human_blunt_pound; defend_anim human_blunt_block; crush_sound warhammer_crush; param_0 equip_blunt"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
+
+[[facts]]
 id = "black_warhammer-id"
 section = "identity"
-claim = "name \"Black warhammer\"; examine \"I don't think it's intended for joinery.\"; free-to-play; cost 1274; weight 4lb; stockmarket yes; category weapon_blunt."
+claim = "name \"Black warhammer\"; free-to-play; cost 1274; stockmarket yes."
 sources = ["c.black_warhammer"]
 status = "settled"
 ref = "obj:black_warhammer"
@@ -265,8 +287,18 @@ status = "settled"
 id = "black_warhammer-examine"
 section = "identity"
 claim = "Examine text \"I don't think it's intended for joinery.\"."
-sources = ["c.black_warhammer", "w.black_warhammer"]
-status = "settled"
+sources = ["w.black_warhammer"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
+id = "black_warhammer-weight"
+section = "identity"
+claim = "Weighs 0 kg."
+sources = ["w.black_warhammer"]
+status = "single"
+note = "IMPL BUG: 647 server config weight is 4lb (1.81437 kg); the 2011 wiki gives 0 kg."
+needs = "a second 2011 source for the weight (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "black_warhammer-ops"
@@ -285,9 +317,11 @@ status = "settled"
 [[facts]]
 id = "black_warhammer-wear"
 section = "items"
-claim = "Worn in wearpos righthand."
-sources = ["c.black_warhammer"]
-status = "settled"
+claim = "Equipment slot: weapon."
+sources = ["wb.black_warhammer"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos righthand"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "black_warhammer-req"
@@ -306,21 +340,39 @@ status = "settled"
 [[facts]]
 id = "black_warhammer-weapon"
 section = "combat"
-claim = "Weapon: styles Pound (Accurate / Crush / Attack XP); Pummel (Aggressive / Crush / Strength XP); Block (Defensive / Crush / Defence XP); attack rate 6 ticks."
+claim = "Weapon: styles Pound (Accurate / Crush / Attack XP); Pummel (Aggressive / Crush / Strength XP); Block (Defensive / Crush / Defence XP)."
 sources = ["c.black_warhammer"]
 status = "settled"
+
+[[facts]]
+id = "black_warhammer-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate 6 ticks"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
 
 [[facts]]
 id = "black_warhammer-anim"
 section = "animations"
-claim = "crushattack_anim human_blunt_pound; defend_anim human_blunt_block; render_emote bas_1430; crush_sound warhammer_crush; param_0 equip_blunt."
+claim = "render_emote bas_1430."
 sources = ["c.black_warhammer"]
 status = "settled"
 
 [[facts]]
+id = "black_warhammer-anim-config"
+section = "animations"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): crushattack_anim human_blunt_pound; defend_anim human_blunt_block; crush_sound warhammer_crush; param_0 equip_blunt"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
+
+[[facts]]
 id = "bronze_warhammer-id"
 section = "identity"
-claim = "name \"Bronze warhammer\"; examine \"I don't think it's intended for joinery.\"; free-to-play; cost 61; weight 4lb; stockmarket yes; category weapon_blunt."
+claim = "name \"Bronze warhammer\"; free-to-play; cost 61; stockmarket yes."
 sources = ["c.bronze_warhammer"]
 status = "settled"
 ref = "obj:bronze_warhammer"
@@ -336,8 +388,18 @@ status = "settled"
 id = "bronze_warhammer-examine"
 section = "identity"
 claim = "Examine text \"I don't think it's intended for joinery.\"."
-sources = ["c.bronze_warhammer", "w.bronze_warhammer"]
-status = "settled"
+sources = ["w.bronze_warhammer"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
+id = "bronze_warhammer-weight"
+section = "identity"
+claim = "Weighs 1 kg."
+sources = ["w.bronze_warhammer"]
+status = "single"
+note = "IMPL BUG: 647 server config weight is 4lb (1.81437 kg); the 2011 wiki gives 1 kg."
+needs = "a second 2011 source for the weight (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "bronze_warhammer-ops"
@@ -356,9 +418,11 @@ status = "settled"
 [[facts]]
 id = "bronze_warhammer-wear"
 section = "items"
-claim = "Worn in wearpos righthand."
-sources = ["c.bronze_warhammer"]
-status = "settled"
+claim = "Equipment slot: weapon."
+sources = ["wb.bronze_warhammer"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos righthand"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "bronze_warhammer-bonus"
@@ -370,21 +434,39 @@ status = "settled"
 [[facts]]
 id = "bronze_warhammer-weapon"
 section = "combat"
-claim = "Weapon: styles Pound (Accurate / Crush / Attack XP); Pummel (Aggressive / Crush / Strength XP); Block (Defensive / Crush / Defence XP); attack rate 6 ticks."
+claim = "Weapon: styles Pound (Accurate / Crush / Attack XP); Pummel (Aggressive / Crush / Strength XP); Block (Defensive / Crush / Defence XP)."
 sources = ["c.bronze_warhammer"]
 status = "settled"
+
+[[facts]]
+id = "bronze_warhammer-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate 6 ticks"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
 
 [[facts]]
 id = "bronze_warhammer-anim"
 section = "animations"
-claim = "crushattack_anim human_blunt_pound; defend_anim human_blunt_block; render_emote bas_1430; crush_sound warhammer_crush; param_0 equip_blunt."
+claim = "render_emote bas_1430."
 sources = ["c.bronze_warhammer"]
 status = "settled"
 
 [[facts]]
+id = "bronze_warhammer-anim-config"
+section = "animations"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): crushattack_anim human_blunt_pound; defend_anim human_blunt_block; crush_sound warhammer_crush; param_0 equip_blunt"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
+
+[[facts]]
 id = "iron_warhammer-id"
 section = "identity"
-claim = "name \"Iron warhammer\"; examine \"I don't think it's intended for joinery.\"; free-to-play; cost 224; weight 4lb; stockmarket yes; category weapon_blunt."
+claim = "name \"Iron warhammer\"; free-to-play; cost 224; stockmarket yes."
 sources = ["c.iron_warhammer"]
 status = "settled"
 ref = "obj:iron_warhammer"
@@ -400,8 +482,18 @@ status = "settled"
 id = "iron_warhammer-examine"
 section = "identity"
 claim = "Examine text \"I don't think it's intended for joinery.\"."
-sources = ["c.iron_warhammer", "w.iron_warhammer"]
-status = "settled"
+sources = ["w.iron_warhammer"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
+id = "iron_warhammer-weight"
+section = "identity"
+claim = "Weighs 1.8 kg."
+sources = ["w.iron_warhammer"]
+status = "single"
+note = "647 server config (not a 2011 source): weight 4lb"
+needs = "a second 2011 source for the weight (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "iron_warhammer-ops"
@@ -420,9 +512,11 @@ status = "settled"
 [[facts]]
 id = "iron_warhammer-wear"
 section = "items"
-claim = "Worn in wearpos righthand."
-sources = ["c.iron_warhammer"]
-status = "settled"
+claim = "Equipment slot: weapon."
+sources = ["wb.iron_warhammer"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos righthand"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "iron_warhammer-bonus"
@@ -434,21 +528,39 @@ status = "settled"
 [[facts]]
 id = "iron_warhammer-weapon"
 section = "combat"
-claim = "Weapon: styles Pound (Accurate / Crush / Attack XP); Pummel (Aggressive / Crush / Strength XP); Block (Defensive / Crush / Defence XP); attack rate 6 ticks."
+claim = "Weapon: styles Pound (Accurate / Crush / Attack XP); Pummel (Aggressive / Crush / Strength XP); Block (Defensive / Crush / Defence XP)."
 sources = ["c.iron_warhammer"]
 status = "settled"
+
+[[facts]]
+id = "iron_warhammer-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate 6 ticks"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
 
 [[facts]]
 id = "iron_warhammer-anim"
 section = "animations"
-claim = "crushattack_anim human_blunt_pound; defend_anim human_blunt_block; render_emote bas_1430; crush_sound warhammer_crush; param_0 equip_blunt."
+claim = "render_emote bas_1430."
 sources = ["c.iron_warhammer"]
 status = "settled"
 
 [[facts]]
+id = "iron_warhammer-anim-config"
+section = "animations"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): crushattack_anim human_blunt_pound; defend_anim human_blunt_block; crush_sound warhammer_crush; param_0 equip_blunt"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
+
+[[facts]]
 id = "mithril_warhammer-id"
 section = "identity"
-claim = "name \"Mithril warhammer\"; examine \"A mithril warhammer.\"; free-to-play; cost 2158; weight 56oz; stockmarket yes; category weapon_blunt."
+claim = "name \"Mithril warhammer\"; free-to-play; cost 2158; stockmarket yes."
 sources = ["c.mithril_warhammer"]
 status = "settled"
 ref = "obj:mithril_warhammer"
@@ -463,18 +575,20 @@ status = "settled"
 [[facts]]
 id = "mithril_warhammer-examine"
 section = "identity"
-claim = "Examine text."
-status = "conflict"
-needs = "a dated recording of the examine text"
-sources = []
-
-[[facts.alternatives]]
-claim = "\"A mithril warhammer.\" (cache desc)"
-sources = ["c.mithril_warhammer"]
-
-[[facts.alternatives]]
-claim = "\"I don't think it's intended for joinery.\""
+claim = "Examine text \"I don't think it's intended for joinery.\"."
 sources = ["w.mithril_warhammer"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A mithril warhammer.\"; the 2011 wiki writes \"I don't think it's intended for joinery.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
+id = "mithril_warhammer-weight"
+section = "identity"
+claim = "Weighs 1.5 kg."
+sources = ["w.mithril_warhammer"]
+status = "single"
+note = "IMPL BUG: 647 server config weight is 56oz (1.58757 kg); the 2011 wiki gives 1.5 kg."
+needs = "a second 2011 source for the weight (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "mithril_warhammer-ops"
@@ -493,9 +607,11 @@ status = "settled"
 [[facts]]
 id = "mithril_warhammer-wear"
 section = "items"
-claim = "Worn in wearpos righthand."
-sources = ["c.mithril_warhammer"]
-status = "settled"
+claim = "Equipment slot: weapon."
+sources = ["wb.mithril_warhammer"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos righthand"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "mithril_warhammer-req"
@@ -514,21 +630,39 @@ status = "settled"
 [[facts]]
 id = "mithril_warhammer-weapon"
 section = "combat"
-claim = "Weapon: styles Pound (Accurate / Crush / Attack XP); Pummel (Aggressive / Crush / Strength XP); Block (Defensive / Crush / Defence XP); attack rate 6 ticks."
+claim = "Weapon: styles Pound (Accurate / Crush / Attack XP); Pummel (Aggressive / Crush / Strength XP); Block (Defensive / Crush / Defence XP)."
 sources = ["c.mithril_warhammer"]
 status = "settled"
+
+[[facts]]
+id = "mithril_warhammer-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate 6 ticks"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
 
 [[facts]]
 id = "mithril_warhammer-anim"
 section = "animations"
-claim = "crushattack_anim human_blunt_pound; defend_anim human_blunt_block; render_emote bas_1430; crush_sound warhammer_crush; param_0 equip_blunt."
+claim = "render_emote bas_1430."
 sources = ["c.mithril_warhammer"]
 status = "settled"
 
 [[facts]]
+id = "mithril_warhammer-anim-config"
+section = "animations"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): crushattack_anim human_blunt_pound; defend_anim human_blunt_block; crush_sound warhammer_crush; param_0 equip_blunt"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
+
+[[facts]]
 id = "rune_warhammer-id"
 section = "identity"
-claim = "name \"Rune warhammer\"; examine \"I don't think it's intended for joinery.\"; free-to-play; cost 41500; weight 4lb; stockmarket yes; category weapon_blunt."
+claim = "name \"Rune warhammer\"; free-to-play; cost 41500; stockmarket yes."
 sources = ["c.rune_warhammer"]
 status = "settled"
 ref = "obj:rune_warhammer"
@@ -544,8 +678,18 @@ status = "settled"
 id = "rune_warhammer-examine"
 section = "identity"
 claim = "Examine text \"I don't think it's intended for joinery.\"."
-sources = ["c.rune_warhammer", "w.rune_warhammer"]
-status = "settled"
+sources = ["w.rune_warhammer"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
+id = "rune_warhammer-weight"
+section = "identity"
+claim = "Weighs 1 kg."
+sources = ["w.rune_warhammer"]
+status = "single"
+note = "IMPL BUG: 647 server config weight is 4lb (1.81437 kg); the 2011 wiki gives 1 kg."
+needs = "a second 2011 source for the weight (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "rune_warhammer-ops"
@@ -564,9 +708,11 @@ status = "settled"
 [[facts]]
 id = "rune_warhammer-wear"
 section = "items"
-claim = "Worn in wearpos righthand."
-sources = ["c.rune_warhammer"]
-status = "settled"
+claim = "Equipment slot: weapon."
+sources = ["wb.rune_warhammer"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos righthand"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "rune_warhammer-req"
@@ -585,21 +731,39 @@ status = "settled"
 [[facts]]
 id = "rune_warhammer-weapon"
 section = "combat"
-claim = "Weapon: styles Pound (Accurate / Crush / Attack XP); Pummel (Aggressive / Crush / Strength XP); Block (Defensive / Crush / Defence XP); attack rate 6 ticks."
+claim = "Weapon: styles Pound (Accurate / Crush / Attack XP); Pummel (Aggressive / Crush / Strength XP); Block (Defensive / Crush / Defence XP)."
 sources = ["c.rune_warhammer"]
 status = "settled"
+
+[[facts]]
+id = "rune_warhammer-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate 6 ticks"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
 
 [[facts]]
 id = "rune_warhammer-anim"
 section = "animations"
-claim = "crushattack_anim human_blunt_pound; defend_anim human_blunt_block; render_emote bas_1430; crush_sound warhammer_crush; param_0 equip_blunt."
+claim = "render_emote bas_1430."
 sources = ["c.rune_warhammer"]
 status = "settled"
 
 [[facts]]
+id = "rune_warhammer-anim-config"
+section = "animations"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): crushattack_anim human_blunt_pound; defend_anim human_blunt_block; crush_sound warhammer_crush; param_0 equip_blunt"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
+
+[[facts]]
 id = "steel_warhammer-id"
 section = "identity"
-claim = "name \"Steel warhammer\"; examine \"A steel warhammer.\"; free-to-play; cost 832; weight 4lb; stockmarket yes; category weapon_blunt."
+claim = "name \"Steel warhammer\"; free-to-play; cost 832; stockmarket yes."
 sources = ["c.steel_warhammer"]
 status = "settled"
 ref = "obj:steel_warhammer"
@@ -614,18 +778,20 @@ status = "settled"
 [[facts]]
 id = "steel_warhammer-examine"
 section = "identity"
-claim = "Examine text."
-status = "conflict"
-needs = "a dated recording of the examine text"
-sources = []
-
-[[facts.alternatives]]
-claim = "\"A steel warhammer.\" (cache desc)"
-sources = ["c.steel_warhammer"]
-
-[[facts.alternatives]]
-claim = "\"I don't think it's intended for joinery.\""
+claim = "Examine text \"I don't think it's intended for joinery.\"."
 sources = ["w.steel_warhammer"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A steel warhammer.\"; the 2011 wiki writes \"I don't think it's intended for joinery.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
+id = "steel_warhammer-weight"
+section = "identity"
+claim = "Weighs 1 kg."
+sources = ["w.steel_warhammer"]
+status = "single"
+note = "IMPL BUG: 647 server config weight is 4lb (1.81437 kg); the 2011 wiki gives 1 kg."
+needs = "a second 2011 source for the weight (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "steel_warhammer-ops"
@@ -644,9 +810,11 @@ status = "settled"
 [[facts]]
 id = "steel_warhammer-wear"
 section = "items"
-claim = "Worn in wearpos righthand."
-sources = ["c.steel_warhammer"]
-status = "settled"
+claim = "Equipment slot: weapon."
+sources = ["wb.steel_warhammer"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos righthand"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "steel_warhammer-req"
@@ -665,16 +833,34 @@ status = "settled"
 [[facts]]
 id = "steel_warhammer-weapon"
 section = "combat"
-claim = "Weapon: styles Pound (Accurate / Crush / Attack XP); Pummel (Aggressive / Crush / Strength XP); Block (Defensive / Crush / Defence XP); attack rate 6 ticks."
+claim = "Weapon: styles Pound (Accurate / Crush / Attack XP); Pummel (Aggressive / Crush / Strength XP); Block (Defensive / Crush / Defence XP)."
 sources = ["c.steel_warhammer"]
 status = "settled"
 
 [[facts]]
+id = "steel_warhammer-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate 6 ticks"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
+
+[[facts]]
 id = "steel_warhammer-anim"
 section = "animations"
-claim = "crushattack_anim human_blunt_pound; defend_anim human_blunt_block; render_emote bas_1430; crush_sound warhammer_crush; param_0 equip_blunt."
+claim = "render_emote bas_1430."
 sources = ["c.steel_warhammer"]
 status = "settled"
+
+[[facts]]
+id = "steel_warhammer-anim-config"
+section = "animations"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): crushattack_anim human_blunt_pound; defend_anim human_blunt_block; crush_sound warhammer_crush; param_0 equip_blunt"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
 
 [[interactions]]
 id = "adamnt_warhammer-opheld2"
@@ -682,8 +868,8 @@ element = "obj:adamnt_warhammer"
 action = "opheld2 Wield"
 outcome = "unknown"
 status = "unknown"
-impl = "content/647/scripts/levelrequire/scripts/tier30.rs2:10"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier30.rs2:10"
 sources = []
 
 [[interactions]]
@@ -693,8 +879,8 @@ action = "opheld2 Wield below the level check @levelrequire_attack(30,)"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You are not a high enough level to use this item.\" then \"You need to have a ... level of N.\""
-impl = "content/647/scripts/levelrequire/scripts/tier30.rs2:10"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier30.rs2:10"
 sources = []
 
 [[interactions]]
@@ -704,8 +890,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -715,8 +901,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -726,17 +912,18 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
 id = "adamnt_warhammer-examine-2"
 element = "obj:adamnt_warhammer"
 action = "Examine (held, option 10)"
-outcome = "Shows the examine text \"An adamant warhammer.\"."
-sources = ["c.adamnt_warhammer"]
-status = "settled"
+outcome = "Shows the examine text \"I don't think it's intended for joinery.\"."
+sources = ["w.adamnt_warhammer"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -752,9 +939,10 @@ impl = "content/647/scripts/player/scripts/pickup.rs2:6"
 id = "adamnt_warhammer-gexamine"
 element = "obj:adamnt_warhammer"
 action = "Examine (ground)"
-outcome = "Shows the examine text \"An adamant warhammer.\"."
-sources = ["c.adamnt_warhammer"]
-status = "settled"
+outcome = "Shows the examine text \"I don't think it's intended for joinery.\"."
+sources = ["w.adamnt_warhammer"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -770,9 +958,10 @@ impl = "content/647/scripts/player/scripts/equip.rs2:40"
 id = "adamnt_warhammer-worn-10"
 element = "obj:adamnt_warhammer"
 action = "worn Examine (equipment tab, righthand)"
-outcome = "Shows the examine text \"An adamant warhammer.\"."
-sources = ["c.adamnt_warhammer"]
-status = "settled"
+outcome = "Shows the examine text \"I don't think it's intended for joinery.\"."
+sources = ["w.adamnt_warhammer"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]
@@ -791,8 +980,8 @@ element = "obj:black_warhammer"
 action = "opheld2 Wield"
 outcome = "unknown"
 status = "unknown"
-impl = "content/647/scripts/levelrequire/scripts/tier10.rs2:9"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier10.rs2:9"
 sources = []
 
 [[interactions]]
@@ -802,8 +991,8 @@ action = "opheld2 Wield below the level check @levelrequire_attack(10,)"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You are not a high enough level to use this item.\" then \"You need to have a ... level of N.\""
-impl = "content/647/scripts/levelrequire/scripts/tier10.rs2:9"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier10.rs2:9"
 sources = []
 
 [[interactions]]
@@ -813,8 +1002,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -824,8 +1013,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -835,8 +1024,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -844,8 +1033,9 @@ id = "black_warhammer-examine-2"
 element = "obj:black_warhammer"
 action = "Examine (held, option 10)"
 outcome = "Shows the examine text \"I don't think it's intended for joinery.\"."
-sources = ["c.black_warhammer"]
-status = "settled"
+sources = ["w.black_warhammer"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -862,8 +1052,9 @@ id = "black_warhammer-gexamine"
 element = "obj:black_warhammer"
 action = "Examine (ground)"
 outcome = "Shows the examine text \"I don't think it's intended for joinery.\"."
-sources = ["c.black_warhammer"]
-status = "settled"
+sources = ["w.black_warhammer"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -880,8 +1071,9 @@ id = "black_warhammer-worn-10"
 element = "obj:black_warhammer"
 action = "worn Examine (equipment tab, righthand)"
 outcome = "Shows the examine text \"I don't think it's intended for joinery.\"."
-sources = ["c.black_warhammer"]
-status = "settled"
+sources = ["w.black_warhammer"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]
@@ -900,8 +1092,8 @@ element = "obj:bronze_warhammer"
 action = "opheld2 Wield"
 outcome = "unknown"
 status = "unknown"
-impl = "content/647/scripts/levelrequire/scripts/tier1.rs2:10"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier1.rs2:10"
 sources = []
 
 [[interactions]]
@@ -911,8 +1103,8 @@ action = "opheld2 Wield below the level check @levelrequire_attack(1,)"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You are not a high enough level to use this item.\" then \"You need to have a ... level of N.\""
-impl = "content/647/scripts/levelrequire/scripts/tier1.rs2:10"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier1.rs2:10"
 sources = []
 
 [[interactions]]
@@ -922,8 +1114,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -933,8 +1125,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -944,8 +1136,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -953,8 +1145,9 @@ id = "bronze_warhammer-examine-2"
 element = "obj:bronze_warhammer"
 action = "Examine (held, option 10)"
 outcome = "Shows the examine text \"I don't think it's intended for joinery.\"."
-sources = ["c.bronze_warhammer"]
-status = "settled"
+sources = ["w.bronze_warhammer"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -971,8 +1164,9 @@ id = "bronze_warhammer-gexamine"
 element = "obj:bronze_warhammer"
 action = "Examine (ground)"
 outcome = "Shows the examine text \"I don't think it's intended for joinery.\"."
-sources = ["c.bronze_warhammer"]
-status = "settled"
+sources = ["w.bronze_warhammer"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -989,8 +1183,9 @@ id = "bronze_warhammer-worn-10"
 element = "obj:bronze_warhammer"
 action = "worn Examine (equipment tab, righthand)"
 outcome = "Shows the examine text \"I don't think it's intended for joinery.\"."
-sources = ["c.bronze_warhammer"]
-status = "settled"
+sources = ["w.bronze_warhammer"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]
@@ -1009,8 +1204,8 @@ element = "obj:iron_warhammer"
 action = "opheld2 Wield"
 outcome = "unknown"
 status = "unknown"
-impl = "content/647/scripts/levelrequire/scripts/tier1.rs2:36"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier1.rs2:36"
 sources = []
 
 [[interactions]]
@@ -1020,8 +1215,8 @@ action = "opheld2 Wield below the level check @levelrequire_attack(1,)"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You are not a high enough level to use this item.\" then \"You need to have a ... level of N.\""
-impl = "content/647/scripts/levelrequire/scripts/tier1.rs2:36"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier1.rs2:36"
 sources = []
 
 [[interactions]]
@@ -1031,8 +1226,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -1042,8 +1237,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -1053,8 +1248,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -1062,8 +1257,9 @@ id = "iron_warhammer-examine-2"
 element = "obj:iron_warhammer"
 action = "Examine (held, option 10)"
 outcome = "Shows the examine text \"I don't think it's intended for joinery.\"."
-sources = ["c.iron_warhammer"]
-status = "settled"
+sources = ["w.iron_warhammer"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -1080,8 +1276,9 @@ id = "iron_warhammer-gexamine"
 element = "obj:iron_warhammer"
 action = "Examine (ground)"
 outcome = "Shows the examine text \"I don't think it's intended for joinery.\"."
-sources = ["c.iron_warhammer"]
-status = "settled"
+sources = ["w.iron_warhammer"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -1098,8 +1295,9 @@ id = "iron_warhammer-worn-10"
 element = "obj:iron_warhammer"
 action = "worn Examine (equipment tab, righthand)"
 outcome = "Shows the examine text \"I don't think it's intended for joinery.\"."
-sources = ["c.iron_warhammer"]
-status = "settled"
+sources = ["w.iron_warhammer"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]
@@ -1118,8 +1316,8 @@ element = "obj:mithril_warhammer"
 action = "opheld2 Wield"
 outcome = "unknown"
 status = "unknown"
-impl = "content/647/scripts/levelrequire/scripts/tier20.rs2:10"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier20.rs2:10"
 sources = []
 
 [[interactions]]
@@ -1129,8 +1327,8 @@ action = "opheld2 Wield below the level check @levelrequire_attack(20,)"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You are not a high enough level to use this item.\" then \"You need to have a ... level of N.\""
-impl = "content/647/scripts/levelrequire/scripts/tier20.rs2:10"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier20.rs2:10"
 sources = []
 
 [[interactions]]
@@ -1140,8 +1338,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -1151,8 +1349,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -1162,17 +1360,18 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
 id = "mithril_warhammer-examine-2"
 element = "obj:mithril_warhammer"
 action = "Examine (held, option 10)"
-outcome = "Shows the examine text \"A mithril warhammer.\"."
-sources = ["c.mithril_warhammer"]
-status = "settled"
+outcome = "Shows the examine text \"I don't think it's intended for joinery.\"."
+sources = ["w.mithril_warhammer"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -1188,9 +1387,10 @@ impl = "content/647/scripts/player/scripts/pickup.rs2:6"
 id = "mithril_warhammer-gexamine"
 element = "obj:mithril_warhammer"
 action = "Examine (ground)"
-outcome = "Shows the examine text \"A mithril warhammer.\"."
-sources = ["c.mithril_warhammer"]
-status = "settled"
+outcome = "Shows the examine text \"I don't think it's intended for joinery.\"."
+sources = ["w.mithril_warhammer"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -1206,9 +1406,10 @@ impl = "content/647/scripts/player/scripts/equip.rs2:40"
 id = "mithril_warhammer-worn-10"
 element = "obj:mithril_warhammer"
 action = "worn Examine (equipment tab, righthand)"
-outcome = "Shows the examine text \"A mithril warhammer.\"."
-sources = ["c.mithril_warhammer"]
-status = "settled"
+outcome = "Shows the examine text \"I don't think it's intended for joinery.\"."
+sources = ["w.mithril_warhammer"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]
@@ -1227,8 +1428,8 @@ element = "obj:rune_warhammer"
 action = "opheld2 Wield"
 outcome = "unknown"
 status = "unknown"
-impl = "content/647/scripts/levelrequire/scripts/tier40.rs2:10"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier40.rs2:10"
 sources = []
 
 [[interactions]]
@@ -1238,8 +1439,8 @@ action = "opheld2 Wield below the level check @levelrequire_attack(40,)"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You are not a high enough level to use this item.\" then \"You need to have a ... level of N.\""
-impl = "content/647/scripts/levelrequire/scripts/tier40.rs2:10"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier40.rs2:10"
 sources = []
 
 [[interactions]]
@@ -1249,8 +1450,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -1260,8 +1461,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -1271,8 +1472,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -1280,8 +1481,9 @@ id = "rune_warhammer-examine-2"
 element = "obj:rune_warhammer"
 action = "Examine (held, option 10)"
 outcome = "Shows the examine text \"I don't think it's intended for joinery.\"."
-sources = ["c.rune_warhammer"]
-status = "settled"
+sources = ["w.rune_warhammer"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -1298,8 +1500,9 @@ id = "rune_warhammer-gexamine"
 element = "obj:rune_warhammer"
 action = "Examine (ground)"
 outcome = "Shows the examine text \"I don't think it's intended for joinery.\"."
-sources = ["c.rune_warhammer"]
-status = "settled"
+sources = ["w.rune_warhammer"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -1316,8 +1519,9 @@ id = "rune_warhammer-worn-10"
 element = "obj:rune_warhammer"
 action = "worn Examine (equipment tab, righthand)"
 outcome = "Shows the examine text \"I don't think it's intended for joinery.\"."
-sources = ["c.rune_warhammer"]
-status = "settled"
+sources = ["w.rune_warhammer"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]
@@ -1336,8 +1540,8 @@ element = "obj:steel_warhammer"
 action = "opheld2 Wield"
 outcome = "unknown"
 status = "unknown"
-impl = "content/647/scripts/levelrequire/scripts/tier5.rs2:10"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier5.rs2:10"
 sources = []
 
 [[interactions]]
@@ -1347,8 +1551,8 @@ action = "opheld2 Wield below the level check @levelrequire_attack(5,)"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You are not a high enough level to use this item.\" then \"You need to have a ... level of N.\""
-impl = "content/647/scripts/levelrequire/scripts/tier5.rs2:10"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier5.rs2:10"
 sources = []
 
 [[interactions]]
@@ -1358,8 +1562,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -1369,8 +1573,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -1380,17 +1584,18 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
 id = "steel_warhammer-examine-2"
 element = "obj:steel_warhammer"
 action = "Examine (held, option 10)"
-outcome = "Shows the examine text \"A steel warhammer.\"."
-sources = ["c.steel_warhammer"]
-status = "settled"
+outcome = "Shows the examine text \"I don't think it's intended for joinery.\"."
+sources = ["w.steel_warhammer"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -1406,9 +1611,10 @@ impl = "content/647/scripts/player/scripts/pickup.rs2:6"
 id = "steel_warhammer-gexamine"
 element = "obj:steel_warhammer"
 action = "Examine (ground)"
-outcome = "Shows the examine text \"A steel warhammer.\"."
-sources = ["c.steel_warhammer"]
-status = "settled"
+outcome = "Shows the examine text \"I don't think it's intended for joinery.\"."
+sources = ["w.steel_warhammer"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -1424,9 +1630,10 @@ impl = "content/647/scripts/player/scripts/equip.rs2:40"
 id = "steel_warhammer-worn-10"
 element = "obj:steel_warhammer"
 action = "worn Examine (equipment tab, righthand)"
-outcome = "Shows the examine text \"A steel warhammer.\"."
-sources = ["c.steel_warhammer"]
-status = "settled"
+outcome = "Shows the examine text \"I don't think it's intended for joinery.\"."
+sources = ["w.steel_warhammer"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]

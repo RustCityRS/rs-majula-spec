@@ -143,7 +143,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Black unicorn Foal after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -160,16 +160,51 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "black_unicorn_foal-identity"
 section = "identity"
-claim = "name 'Black unicorn Foal'; examine 'Cute but evil.'; ops: 2=Attack; size 2; wander 17; max range 19; respawn 40 ticks"
+claim = "name 'Black unicorn Foal'; ops: 2=Attack; size 2"
 sources = ["c-black_unicorn_foal"]
 status = "settled"
 
 [[facts]]
+id = "black_unicorn_foal-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 17; max range 19; respawn 40 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "black_unicorn_foal-examine"
+section = "identity"
+claim = "Examine text \"Cute but evil.\"."
+sources = ["wiki-black-unicorn-foal"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "black_unicorn_foal-combat"
 section = "combat"
-claim = "level 22; hitpoints 250; attack 18; defence 18; strength 18; damagetype ^stab_style; retreat 50"
+claim = "level 22"
 sources = ["c-black_unicorn_foal"]
 status = "settled"
+
+[[facts]]
+id = "black_unicorn_foal-lp"
+section = "combat"
+claim = "Life points 250."
+sources = ["wiki-black-unicorn-foal"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 250"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "black_unicorn_foal-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 18; defence 18; strength 18; damagetype ^stab_style; retreat 50"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "black_unicorn_foal-void"
@@ -182,9 +217,18 @@ needs = "a May 2011 source; Void is 634"
 [[facts]]
 id = "black_unicorn_foal-anims"
 section = "animations"
-claim = "bas bas_110; attack_anim unicorn_rework_attack; defend_anim unicorn_rework_defend; death_anim unicorn_rework_death; attack_sound cow_attack; defend_sound horse_hit; death_sound unicorn_death"
+claim = "bas bas_110"
 sources = ["c-black_unicorn_foal"]
 status = "settled"
+
+[[facts]]
+id = "black_unicorn_foal-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim unicorn_rework_attack; defend_anim unicorn_rework_defend; death_anim unicorn_rework_death; attack_sound cow_attack; defend_sound horse_hit; death_sound unicorn_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "black_unicorn_foal-spawns"

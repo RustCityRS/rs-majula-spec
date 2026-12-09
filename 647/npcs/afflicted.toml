@@ -154,7 +154,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Afflicted after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -171,23 +171,67 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "mort_afflicted_man-identity"
 section = "identity"
-claim = "name 'Afflicted'; examine 'A local villager of Mort'ton.'; ops: 1=Talk-to, 2=Attack; size 1; category category_348; wander 5; max range 7; respawn 25 ticks; huntmode cowardly; huntrange 1; params next_npc_type=mort_man"
+claim = "name 'Afflicted'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-mort_afflicted_man"]
 status = "settled"
+
+[[facts]]
+id = "mort_afflicted_man-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category category_348; wander 5; max range 7; respawn 25 ticks; huntmode cowardly; huntrange 1; params next_npc_type=mort_man"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "mort_afflicted_man-examine"
+section = "identity"
+claim = "Examine text \"A local villager of Mort'ton.\"."
+sources = ["wiki-afflicted"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "mort_afflicted_man-combat"
 section = "combat"
-claim = "level 37; hitpoints 300; attack 30; defence 40; strength 30; damagetype ^crush_style"
+claim = "level 37"
 sources = ["c-mort_afflicted_man"]
 status = "settled"
 
 [[facts]]
+id = "mort_afflicted_man-lp"
+section = "combat"
+claim = "Life points: one of 260, 300 (the wiki page covers several variants)."
+sources = ["wiki-afflicted"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 300"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "mort_afflicted_man-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 30; defence 40; strength 30; damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "mort_afflicted_man-anims"
 section = "animations"
-claim = "bas bas_877; attack_anim human_unarmedpunch; defend_anim human_unarmedblock; death_anim human_death; attack_sound zombie_attack; defend_sound zombie_hit; death_sound zombie_death"
+claim = "bas bas_877"
 sources = ["c-mort_afflicted_man"]
 status = "settled"
+
+[[facts]]
+id = "mort_afflicted_man-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_unarmedpunch; defend_anim human_unarmedblock; death_anim human_death; attack_sound zombie_attack; defend_sound zombie_hit; death_sound zombie_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "mort_afflicted_man-spawns"
@@ -199,45 +243,67 @@ status = "settled"
 [[facts]]
 id = "mort_afflicted_woman-identity"
 section = "identity"
-claim = "name 'Afflicted'; examine 'A local villager of Mort'ton.'; ops: 1=Talk-to, 2=Attack; size 1; category category_348; wander 5; max range 7; respawn 25 ticks; huntmode cowardly; huntrange 1; params next_npc_type=mort_woman"
+claim = "name 'Afflicted'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-mort_afflicted_woman"]
 status = "settled"
+
+[[facts]]
+id = "mort_afflicted_woman-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category category_348; wander 5; max range 7; respawn 25 ticks; huntmode cowardly; huntrange 1; params next_npc_type=mort_woman"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "mort_afflicted_woman-examine"
+section = "identity"
+claim = "Examine text \"A local villager of Mort'ton.\"."
+sources = ["wiki-afflicted"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "mort_afflicted_woman-combat"
 section = "combat"
-claim = "level 34; hitpoints 280; attack 28; defence 38; strength 28; damagetype ^crush_style"
+claim = "level 34"
 sources = ["c-mort_afflicted_woman"]
 status = "settled"
 
 [[facts]]
-id = "mort_afflicted_woman-lp-conflict"
+id = "mort_afflicted_woman-lp"
 section = "combat"
-claim = "life points of mort_afflicted_woman"
-status = "conflict"
+claim = "Life points: one of 260, 300 (the wiki page covers several variants)."
+sources = ["wiki-afflicted"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 280; the 2011 wiki Afflicted lists LP 260, 300."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "mort_afflicted_woman-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 28; defence 38; strength 28; damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 280"
-sources = ["c-mort_afflicted_woman"]
-[[facts.alternatives]]
-claim = "2011 wiki Afflicted lists LP 260, 300"
-sources = ["wiki-afflicted"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 280"
-sources = ["c-mort_afflicted_woman"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Afflicted lists LP 260, 300"
-sources = ["wiki-afflicted"]
 
 [[facts]]
 id = "mort_afflicted_woman-anims"
 section = "animations"
-claim = "bas bas_877; attack_anim human_unarmedpunch; defend_anim human_unarmedblock; death_anim human_death; attack_sound zombie_attack; defend_sound zombie_hit; death_sound zombie_death"
+claim = "bas bas_877"
 sources = ["c-mort_afflicted_woman"]
 status = "settled"
+
+[[facts]]
+id = "mort_afflicted_woman-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_unarmedpunch; defend_anim human_unarmedblock; death_anim human_death; attack_sound zombie_attack; defend_sound zombie_hit; death_sound zombie_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "mort_afflicted_woman-spawns"
@@ -249,23 +315,67 @@ status = "settled"
 [[facts]]
 id = "mort_afflicted_man2-identity"
 section = "identity"
-claim = "name 'Afflicted'; examine 'A local villager of Mort'ton.'; ops: 1=Talk-to, 2=Attack; size 1; category category_348; wander 5; max range 7; respawn 25 ticks; huntmode cowardly; huntrange 1; params next_npc_type=mort_man2"
+claim = "name 'Afflicted'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-mort_afflicted_man2"]
 status = "settled"
+
+[[facts]]
+id = "mort_afflicted_man2-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category category_348; wander 5; max range 7; respawn 25 ticks; huntmode cowardly; huntrange 1; params next_npc_type=mort_man2"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "mort_afflicted_man2-examine"
+section = "identity"
+claim = "Examine text \"A local villager of Mort'ton.\"."
+sources = ["wiki-afflicted"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "mort_afflicted_man2-combat"
 section = "combat"
-claim = "level 32; hitpoints 260; attack 26; defence 36; strength 26; damagetype ^crush_style"
+claim = "level 32"
 sources = ["c-mort_afflicted_man2"]
 status = "settled"
 
 [[facts]]
+id = "mort_afflicted_man2-lp"
+section = "combat"
+claim = "Life points: one of 260, 300 (the wiki page covers several variants)."
+sources = ["wiki-afflicted"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 260"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "mort_afflicted_man2-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 26; defence 36; strength 26; damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "mort_afflicted_man2-anims"
 section = "animations"
-claim = "bas bas_877; attack_anim human_unarmedpunch; defend_anim human_unarmedblock; death_anim human_death; attack_sound zombie_attack; defend_sound zombie_hit; death_sound zombie_death"
+claim = "bas bas_877"
 sources = ["c-mort_afflicted_man2"]
 status = "settled"
+
+[[facts]]
+id = "mort_afflicted_man2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_unarmedpunch; defend_anim human_unarmedblock; death_anim human_death; attack_sound zombie_attack; defend_sound zombie_hit; death_sound zombie_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "mort_afflicted_man2-spawns"
@@ -277,45 +387,67 @@ status = "settled"
 [[facts]]
 id = "mort_afflicted_woman2-identity"
 section = "identity"
-claim = "name 'Afflicted'; examine 'A local villager of Mort'ton.'; ops: 1=Talk-to, 2=Attack; size 1; category category_348; wander 5; max range 7; respawn 25 ticks; huntmode cowardly; huntrange 1; params next_npc_type=mort_woman2"
+claim = "name 'Afflicted'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-mort_afflicted_woman2"]
 status = "settled"
+
+[[facts]]
+id = "mort_afflicted_woman2-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category category_348; wander 5; max range 7; respawn 25 ticks; huntmode cowardly; huntrange 1; params next_npc_type=mort_woman2"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "mort_afflicted_woman2-examine"
+section = "identity"
+claim = "Examine text \"A local villager of Mort'ton.\"."
+sources = ["wiki-afflicted"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "mort_afflicted_woman2-combat"
 section = "combat"
-claim = "level 30; hitpoints 240; attack 24; defence 34; strength 24; damagetype ^crush_style"
+claim = "level 30"
 sources = ["c-mort_afflicted_woman2"]
 status = "settled"
 
 [[facts]]
-id = "mort_afflicted_woman2-lp-conflict"
+id = "mort_afflicted_woman2-lp"
 section = "combat"
-claim = "life points of mort_afflicted_woman2"
-status = "conflict"
+claim = "Life points: one of 260, 300 (the wiki page covers several variants)."
+sources = ["wiki-afflicted"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 240; the 2011 wiki Afflicted lists LP 260, 300."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "mort_afflicted_woman2-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 24; defence 34; strength 24; damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 240"
-sources = ["c-mort_afflicted_woman2"]
-[[facts.alternatives]]
-claim = "2011 wiki Afflicted lists LP 260, 300"
-sources = ["wiki-afflicted"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 240"
-sources = ["c-mort_afflicted_woman2"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Afflicted lists LP 260, 300"
-sources = ["wiki-afflicted"]
 
 [[facts]]
 id = "mort_afflicted_woman2-anims"
 section = "animations"
-claim = "bas bas_877; attack_anim human_unarmedpunch; defend_anim human_unarmedblock; death_anim human_death; attack_sound zombie_attack; defend_sound zombie_hit; death_sound zombie_death"
+claim = "bas bas_877"
 sources = ["c-mort_afflicted_woman2"]
 status = "settled"
+
+[[facts]]
+id = "mort_afflicted_woman2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_unarmedpunch; defend_anim human_unarmedblock; death_anim human_death; attack_sound zombie_attack; defend_sound zombie_hit; death_sound zombie_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "mort_afflicted_woman2-spawns"

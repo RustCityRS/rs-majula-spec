@@ -159,15 +159,24 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Me after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "quest_lunar_mirror_of_player-identity"
 section = "identity"
-claim = "name 'Me'; examine 'It's like looking in the mirror.'; ops: 2=Attack; size 1"
+claim = "name 'Me'; ops: 2=Attack; size 1"
 sources = ["c-quest_lunar_mirror_of_player"]
 status = "settled"
+
+[[facts]]
+id = "quest_lunar_mirror_of_player-examine"
+section = "identity"
+claim = "Examine text \"It's like looking into the mirror.\"."
+sources = ["wiki-me"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"It's like looking in the mirror.\"; the 2011 wiki writes \"It's like looking into the mirror.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "quest_lunar_mirror_of_player-spawns"
@@ -179,9 +188,18 @@ status = "settled"
 [[facts]]
 id = "quest_lunar_mirror_of_player_female-identity"
 section = "identity"
-claim = "name 'Me'; examine 'It's like looking in the mirror.'; ops: 2=Attack; size 1"
+claim = "name 'Me'; ops: 2=Attack; size 1"
 sources = ["c-quest_lunar_mirror_of_player_female"]
 status = "settled"
+
+[[facts]]
+id = "quest_lunar_mirror_of_player_female-examine"
+section = "identity"
+claim = "Examine text \"It's like looking into the mirror.\"."
+sources = ["wiki-me"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"It's like looking in the mirror.\"; the 2011 wiki writes \"It's like looking into the mirror.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "quest_lunar_mirror_of_player_female-spawns"

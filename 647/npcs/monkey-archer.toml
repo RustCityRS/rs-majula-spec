@@ -156,15 +156,33 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Monkey Archer after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "mm_monkey_archer-identity"
 section = "identity"
-claim = "name 'Monkey Archer'; examine 'A bow wielding ninja monkey. It looks particularly dangerous.'; ops: 2=Attack; size 1; wander 2"
+claim = "name 'Monkey Archer'; ops: 2=Attack; size 1"
 sources = ["c-mm_monkey_archer"]
 status = "settled"
+
+[[facts]]
+id = "mm_monkey_archer-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 2"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "mm_monkey_archer-examine"
+section = "identity"
+claim = "Examine text \"A bow-wielding ninja monkey.\"."
+sources = ["wiki-monkey-archer"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A bow wielding ninja monkey. It looks particularly dangerous.\"; the 2011 wiki writes \"A bow-wielding ninja monkey.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "mm_monkey_archer-anims"
@@ -172,7 +190,15 @@ section = "animations"
 claim = "bas bas_177"
 sources = ["c-mm_monkey_archer"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 588; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 588; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 588 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "mm_monkey_archer-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 588; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 588; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 588 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "mm_monkey_archer-spawns"
@@ -184,9 +210,27 @@ status = "settled"
 [[facts]]
 id = "mm_ravine_archer-identity"
 section = "identity"
-claim = "name 'Monkey Archer'; examine 'A bow wielding ninja monkey. It looks particularly dangerous.'; ops: 2=Attack; size 1; wander 2"
+claim = "name 'Monkey Archer'; ops: 2=Attack; size 1"
 sources = ["c-mm_ravine_archer"]
 status = "settled"
+
+[[facts]]
+id = "mm_ravine_archer-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 2"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "mm_ravine_archer-examine"
+section = "identity"
+claim = "Examine text \"A bow-wielding ninja monkey.\"."
+sources = ["wiki-monkey-archer"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A bow wielding ninja monkey. It looks particularly dangerous.\"; the 2011 wiki writes \"A bow-wielding ninja monkey.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "mm_ravine_archer-anims"
@@ -194,7 +238,15 @@ section = "animations"
 claim = "bas bas_177"
 sources = ["c-mm_ravine_archer"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 588; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 588; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 588 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "mm_ravine_archer-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 588; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 588; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 588 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "mm_ravine_archer-spawns"
@@ -206,9 +258,27 @@ status = "settled"
 [[facts]]
 id = "mm_posted_archer-identity"
 section = "identity"
-claim = "name 'Monkey Archer'; examine 'A bow wielding ninja monkey.'; ops: 2=Attack; size 1; wander 0"
+claim = "name 'Monkey Archer'; ops: 2=Attack; size 1"
 sources = ["c-mm_posted_archer"]
 status = "settled"
+
+[[facts]]
+id = "mm_posted_archer-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "mm_posted_archer-examine"
+section = "identity"
+claim = "Examine text \"A bow-wielding ninja monkey.\"."
+sources = ["wiki-monkey-archer"]
+status = "single"
+note = "647 server desc (not a 2011 source) is \"A bow wielding ninja monkey.\": the same words with different case or punctuation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "mm_posted_archer-anims"
@@ -216,7 +286,15 @@ section = "animations"
 claim = "bas bas_177"
 sources = ["c-mm_posted_archer"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 588; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 588; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 588 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "mm_posted_archer-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 588; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 588; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 588 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "mm_posted_archer-spawns"

@@ -161,7 +161,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Paladin after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -178,38 +178,51 @@ gapkind = "wiki drop item missing from our table"
 [[facts]]
 id = "paladin-identity"
 section = "identity"
-claim = "name 'Paladin'; examine 'A holy warrior.'; ops: 2=Attack; size 1; wander 2; max range 4; respawn 100 ticks; params market_guard=1"
+claim = "name 'Paladin'; ops: 2=Attack; size 1"
 sources = ["c-paladin"]
 status = "settled"
+
+[[facts]]
+id = "paladin-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 2; max range 4; respawn 100 ticks; params market_guard=1"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "paladin-examine"
+section = "identity"
+claim = "Examine text \"A holy warrior.\"."
+sources = ["wiki-paladin"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "paladin-combat"
 section = "combat"
-claim = "level 62; hitpoints 570; attack 54; defence 54; strength 54; attackbonus 20; strengthbonus 22; stabdefence 87; slashdefence 84; crushdefence 76; magicdefence -10; rangedefence 79; damagetype ^slash_style; attackrate 5"
+claim = "level 62; attackbonus 20; strengthbonus 22; stabdefence 87; slashdefence 84; crushdefence 76; magicdefence -10; rangedefence 79"
 sources = ["c-paladin"]
 status = "settled"
 
 [[facts]]
-id = "paladin-lp-conflict"
+id = "paladin-lp"
 section = "combat"
-claim = "life points of paladin"
-status = "conflict"
+claim = "Life points 660."
+sources = ["wiki-paladin"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 570; the 2011 wiki Paladin lists LP 660."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "paladin-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 54; defence 54; strength 54; damagetype ^slash_style; attackrate 5"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 570"
-sources = ["c-paladin"]
-[[facts.alternatives]]
-claim = "2011 wiki Paladin lists LP 660"
-sources = ["wiki-paladin"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 570"
-sources = ["c-paladin"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Paladin lists LP 660"
-sources = ["wiki-paladin"]
 
 [[facts]]
 id = "paladin-void"
@@ -222,9 +235,18 @@ needs = "a May 2011 source; Void is 634"
 [[facts]]
 id = "paladin-anims"
 section = "animations"
-claim = "bas bas_4; attack_anim human_sword_slash; defend_anim human_sword_def; attack_sound hacksword_slash; defend_sound blade3"
+claim = "bas bas_4"
 sources = ["c-paladin"]
 status = "settled"
+
+[[facts]]
+id = "paladin-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_sword_slash; defend_anim human_sword_def; attack_sound hacksword_slash; defend_sound blade3"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "paladin-spawns"
@@ -236,14 +258,32 @@ status = "settled"
 [[facts]]
 id = "ardougne_paladin2-identity"
 section = "identity"
-claim = "name 'Paladin'; examine 'A military man.'; ops: 2=Attack; size 1; respawn 100 ticks"
+claim = "name 'Paladin'; ops: 2=Attack; size 1"
 sources = ["c-ardougne_paladin2"]
 status = "settled"
 
 [[facts]]
+id = "ardougne_paladin2-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): respawn 100 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "ardougne_paladin2-examine"
+section = "identity"
+claim = "Examine text \"A holy warrior.\"."
+sources = ["wiki-paladin"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A military man.\"; the 2011 wiki writes \"A holy warrior.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "ardougne_paladin2-combat"
 section = "combat"
-claim = "level 59; hitpoints 130; attack 63; defence 63; strength 63; strengthbonus 10; stabdefence 60; slashdefence 50; crushdefence 42; damagetype ^crush_style; attackrate 5"
+claim = "level 59; strengthbonus 10; stabdefence 60; slashdefence 50; crushdefence 42"
 sources = ["c-ardougne_paladin2"]
 status = "settled"
 
@@ -270,33 +310,38 @@ claim = "2011 wiki Paladin lists levels 62"
 sources = ["wiki-paladin"]
 
 [[facts]]
-id = "ardougne_paladin2-lp-conflict"
+id = "ardougne_paladin2-lp"
 section = "combat"
-claim = "life points of ardougne_paladin2"
-status = "conflict"
+claim = "Life points 660."
+sources = ["wiki-paladin"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 130; the 2011 wiki Paladin lists LP 660."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "ardougne_paladin2-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 63; defence 63; strength 63; damagetype ^crush_style; attackrate 5"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 130"
-sources = ["c-ardougne_paladin2"]
-[[facts.alternatives]]
-claim = "2011 wiki Paladin lists LP 660"
-sources = ["wiki-paladin"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 130"
-sources = ["c-ardougne_paladin2"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Paladin lists LP 660"
-sources = ["wiki-paladin"]
 
 [[facts]]
 id = "ardougne_paladin2-anims"
 section = "animations"
-claim = "bas bas_4; attack_anim human_sword_slash; defend_anim human_sword_def; attack_sound hacksword_slash; defend_sound blade3"
+claim = "bas bas_4"
 sources = ["c-ardougne_paladin2"]
 status = "settled"
+
+[[facts]]
+id = "ardougne_paladin2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_sword_slash; defend_anim human_sword_def; attack_sound hacksword_slash; defend_sound blade3"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "ardougne_paladin2-spawns"
@@ -308,45 +353,68 @@ status = "settled"
 [[facts]]
 id = "paladin2-identity"
 section = "identity"
-claim = "name 'Paladin'; ops: 2=Attack; size 1; wander 2; max range 4; respawn 100 ticks; params market_guard=1"
+claim = "name 'Paladin'; ops: 2=Attack; size 1"
 sources = ["c-paladin2"]
 status = "settled"
+
+[[facts]]
+id = "paladin2-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 2; max range 4; respawn 100 ticks; params market_guard=1"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "paladin2-examine"
+section = "identity"
+claim = "Examine text \"A holy warrior.\"."
+sources = ["wiki-paladin"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "paladin2-combat"
 section = "combat"
-claim = "level 62; hitpoints 570; attack 54; defence 54; strength 54; attackbonus 20; strengthbonus 22; stabdefence 87; slashdefence 84; crushdefence 76; magicdefence -10; rangedefence 79; damagetype ^slash_style; attackrate 5"
+claim = "level 62; attackbonus 20; strengthbonus 22; stabdefence 87; slashdefence 84; crushdefence 76; magicdefence -10; rangedefence 79"
 sources = ["c-paladin2"]
 status = "settled"
 
 [[facts]]
-id = "paladin2-lp-conflict"
+id = "paladin2-lp"
 section = "combat"
-claim = "life points of paladin2"
-status = "conflict"
+claim = "Life points 660."
+sources = ["wiki-paladin"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 570; the 2011 wiki Paladin lists LP 660."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "paladin2-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 54; defence 54; strength 54; damagetype ^slash_style; attackrate 5"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 570"
-sources = ["c-paladin2"]
-[[facts.alternatives]]
-claim = "2011 wiki Paladin lists LP 660"
-sources = ["wiki-paladin"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 570"
-sources = ["c-paladin2"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Paladin lists LP 660"
-sources = ["wiki-paladin"]
 
 [[facts]]
 id = "paladin2-anims"
 section = "animations"
-claim = "bas bas_4; attack_anim human_sword_slash; defend_anim human_sword_def; attack_sound hacksword_slash; defend_sound blade3"
+claim = "bas bas_4"
 sources = ["c-paladin2"]
 status = "settled"
+
+[[facts]]
+id = "paladin2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_sword_slash; defend_anim human_sword_def; attack_sound hacksword_slash; defend_sound blade3"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "paladin2-spawns"

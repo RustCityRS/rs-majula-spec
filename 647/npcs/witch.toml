@@ -136,29 +136,73 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Witch after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "witch1-identity"
 section = "identity"
-claim = "name 'Witch'; examine 'The hat's a dead give away.'; ops: 2=Attack; size 1; category witch; wander 3; max range 5; respawn 100 ticks"
+claim = "name 'Witch'; ops: 2=Attack; size 1"
 sources = ["c-witch1"]
 status = "settled"
+
+[[facts]]
+id = "witch1-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category witch; wander 3; max range 5; respawn 100 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "witch1-examine"
+section = "identity"
+claim = "Examine text \"The hat's a dead give away.\"."
+sources = ["wiki-witch"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "witch1-combat"
 section = "combat"
-claim = "level 25; hitpoints 100; attack 25; defence 25; strength 25; magic 30; magicdefence 3; damagetype ^crush_style"
+claim = "level 25; magicdefence 3"
 sources = ["c-witch1"]
 status = "settled"
 
 [[facts]]
+id = "witch1-lp"
+section = "combat"
+claim = "Life points 100."
+sources = ["wiki-witch"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 100"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "witch1-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 25; defence 25; strength 25; magic 30; damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "witch1-anims"
 section = "animations"
-claim = "bas bas_4; attack_anim human_unarmedkick; attack_sound unarmed_kick; defend_sound female_hit1; death_sound female_death"
+claim = "bas bas_4"
 sources = ["c-witch1"]
 status = "settled"
+
+[[facts]]
+id = "witch1-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_unarmedkick; attack_sound unarmed_kick; defend_sound female_hit1; death_sound female_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "witch1-spawns"
@@ -170,23 +214,67 @@ status = "settled"
 [[facts]]
 id = "witch2-identity"
 section = "identity"
-claim = "name 'Witch'; examine 'The hat's a dead give away.'; ops: 2=Attack; size 1; category witch; wander 3; max range 5; respawn 100 ticks"
+claim = "name 'Witch'; ops: 2=Attack; size 1"
 sources = ["c-witch2"]
 status = "settled"
+
+[[facts]]
+id = "witch2-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category witch; wander 3; max range 5; respawn 100 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "witch2-examine"
+section = "identity"
+claim = "Examine text \"The hat's a dead give away.\"."
+sources = ["wiki-witch"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "witch2-combat"
 section = "combat"
-claim = "level 25; hitpoints 100; attack 25; defence 25; strength 25; magic 30; magicdefence 3; damagetype ^crush_style"
+claim = "level 25; magicdefence 3"
 sources = ["c-witch2"]
 status = "settled"
 
 [[facts]]
+id = "witch2-lp"
+section = "combat"
+claim = "Life points 100."
+sources = ["wiki-witch"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 100"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "witch2-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 25; defence 25; strength 25; magic 30; damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "witch2-anims"
 section = "animations"
-claim = "bas bas_4; attack_anim human_unarmedkick; attack_sound unarmed_kick; defend_sound female_hit1; death_sound female_death"
+claim = "bas bas_4"
 sources = ["c-witch2"]
 status = "settled"
+
+[[facts]]
+id = "witch2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_unarmedkick; attack_sound unarmed_kick; defend_sound female_hit1; death_sound female_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "witch2-spawns"
@@ -198,9 +286,18 @@ status = "settled"
 [[facts]]
 id = "fortwitch-identity"
 section = "identity"
-claim = "name 'Witch'; examine 'The Black Knights' resident witch.'; ops: none; size 1"
+claim = "name 'Witch'; ops: none; size 1"
 sources = ["c-fortwitch"]
 status = "settled"
+
+[[facts]]
+id = "fortwitch-examine"
+section = "identity"
+claim = "Examine text \"The hat's a dead give away.\"."
+sources = ["wiki-witch"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"The Black Knights' resident witch.\"; the 2011 wiki writes \"The hat's a dead give away.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "fortwitch-spawns"
@@ -212,9 +309,18 @@ status = "settled"
 [[facts]]
 id = "anma_witch-identity"
 section = "identity"
-claim = "name 'Witch'; examine 'The hat's a dead giveaway.'; ops: 1=Talk-to; size 1"
+claim = "name 'Witch'; ops: 1=Talk-to; size 1"
 sources = ["c-anma_witch"]
 status = "settled"
+
+[[facts]]
+id = "anma_witch-examine"
+section = "identity"
+claim = "Examine text \"The hat's a dead give away.\"."
+sources = ["wiki-witch"]
+status = "single"
+note = "647 server desc (not a 2011 source) is \"The hat's a dead giveaway.\": the same words with different case or punctuation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "anma_witch-spawns"

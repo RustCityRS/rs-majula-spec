@@ -122,30 +122,74 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Gull after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "seabird1-identity"
 section = "identity"
-claim = "name 'Gull'; examine 'A sea bird.'; ops: none; size 2; wander 8; moverestrict blocked"
+claim = "name 'Gull'; ops: none; size 2"
 sources = ["c-seabird1"]
 status = "settled"
+
+[[facts]]
+id = "seabird1-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 8; moverestrict blocked"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "seabird1-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A sea bird.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "seabird1-combat"
 section = "combat"
-claim = "level 0; hitpoints 320; attack 22; defence 17; strength 22; stabdefence 12; slashdefence 10; crushdefence 16; magicdefence 8; damagetype ^stab_style"
+claim = "level 0; stabdefence 12; slashdefence 10; crushdefence 16; magicdefence 8"
 sources = ["c-seabird1"]
 status = "settled"
 
 [[facts]]
+id = "seabird1-lp"
+section = "combat"
+claim = "Life points."
+status = "unknown"
+note = "647 server config (not a 2011 source): hitpoints 320"
+needs = "a 2011 source for this npc's life points"
+sources = []
+
+[[facts]]
+id = "seabird1-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 22; defence 17; strength 22; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "seabird1-anims"
 section = "animations"
-claim = "bas bas_83; attack_anim bird_attack; defend_anim bird_block; death_anim bird_death; attack_sound bird_attack; defend_sound bird_hit; death_sound bird_death"
+claim = "bas bas_83"
 sources = ["c-seabird1"]
 status = "settled"
-note = "IMPL BUG: attack_anim bird_attack is on skeleton base 276; the npc model is base 1538; defend_anim bird_block is on skeleton base 276; the npc model is base 1538; death_anim bird_death is on skeleton base 276; the npc model is base 1538 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "seabird1-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: attack_anim bird_attack is on skeleton base 276; the npc model is base 1538; defend_anim bird_block is on skeleton base 276; the npc model is base 1538; death_anim bird_death is on skeleton base 276; the npc model is base 1538 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): attack_anim bird_attack; defend_anim bird_block; death_anim bird_death; attack_sound bird_attack; defend_sound bird_hit; death_sound bird_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "seabird1-spawns"
@@ -157,24 +201,59 @@ status = "settled"
 [[facts]]
 id = "gull1-identity"
 section = "identity"
-claim = "name 'Gull'; examine 'A sea bird.'; ops: none; size 2"
+claim = "name 'Gull'; ops: none; size 2"
 sources = ["c-gull1"]
 status = "settled"
+
+[[facts]]
+id = "gull1-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A sea bird.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "gull1-combat"
 section = "combat"
-claim = "level 0; hitpoints 320; attack 22; defence 17; strength 22; stabdefence 12; slashdefence 10; crushdefence 16; magicdefence 8; damagetype ^stab_style"
+claim = "level 0; stabdefence 12; slashdefence 10; crushdefence 16; magicdefence 8"
 sources = ["c-gull1"]
 status = "settled"
 
 [[facts]]
+id = "gull1-lp"
+section = "combat"
+claim = "Life points."
+status = "unknown"
+note = "647 server config (not a 2011 source): hitpoints 320"
+needs = "a 2011 source for this npc's life points"
+sources = []
+
+[[facts]]
+id = "gull1-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 22; defence 17; strength 22; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "gull1-anims"
 section = "animations"
-claim = "bas bas_83; attack_anim bird_attack; defend_anim bird_block; death_anim bird_death; attack_sound bird_attack; defend_sound bird_hit; death_sound bird_death"
+claim = "bas bas_83"
 sources = ["c-gull1"]
 status = "settled"
-note = "IMPL BUG: attack_anim bird_attack is on skeleton base 276; the npc model is base 1538; defend_anim bird_block is on skeleton base 276; the npc model is base 1538; death_anim bird_death is on skeleton base 276; the npc model is base 1538 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "gull1-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: attack_anim bird_attack is on skeleton base 276; the npc model is base 1538; defend_anim bird_block is on skeleton base 276; the npc model is base 1538; death_anim bird_death is on skeleton base 276; the npc model is base 1538 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): attack_anim bird_attack; defend_anim bird_block; death_anim bird_death; attack_sound bird_attack; defend_sound bird_hit; death_sound bird_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "gull1-spawns"
@@ -186,24 +265,59 @@ status = "settled"
 [[facts]]
 id = "gull2-identity"
 section = "identity"
-claim = "name 'Gull'; examine 'A sea bird.'; ops: none; size 2"
+claim = "name 'Gull'; ops: none; size 2"
 sources = ["c-gull2"]
 status = "settled"
+
+[[facts]]
+id = "gull2-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A sea bird.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "gull2-combat"
 section = "combat"
-claim = "level 0; hitpoints 320; attack 22; defence 17; strength 22; stabdefence 12; slashdefence 10; crushdefence 16; magicdefence 8; damagetype ^stab_style"
+claim = "level 0; stabdefence 12; slashdefence 10; crushdefence 16; magicdefence 8"
 sources = ["c-gull2"]
 status = "settled"
 
 [[facts]]
+id = "gull2-lp"
+section = "combat"
+claim = "Life points."
+status = "unknown"
+note = "647 server config (not a 2011 source): hitpoints 320"
+needs = "a 2011 source for this npc's life points"
+sources = []
+
+[[facts]]
+id = "gull2-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 22; defence 17; strength 22; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "gull2-anims"
 section = "animations"
-claim = "bas bas_83; attack_anim bird_attack; defend_anim bird_block; death_anim bird_death; attack_sound bird_attack; defend_sound bird_hit; death_sound bird_death"
+claim = "bas bas_83"
 sources = ["c-gull2"]
 status = "settled"
-note = "IMPL BUG: attack_anim bird_attack is on skeleton base 276; the npc model is base 1538; defend_anim bird_block is on skeleton base 276; the npc model is base 1538; death_anim bird_death is on skeleton base 276; the npc model is base 1538 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "gull2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: attack_anim bird_attack is on skeleton base 276; the npc model is base 1538; defend_anim bird_block is on skeleton base 276; the npc model is base 1538; death_anim bird_death is on skeleton base 276; the npc model is base 1538 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): attack_anim bird_attack; defend_anim bird_block; death_anim bird_death; attack_sound bird_attack; defend_sound bird_hit; death_sound bird_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "gull2-spawns"
@@ -215,24 +329,68 @@ status = "settled"
 [[facts]]
 id = "seagull_draynor1-identity"
 section = "identity"
-claim = "name 'Gull'; examine 'A splendid tree.'; ops: none; size 1; wander 8; moverestrict blocked"
+claim = "name 'Gull'; ops: none; size 1"
 sources = ["c-seagull_draynor1"]
 status = "settled"
+
+[[facts]]
+id = "seagull_draynor1-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 8; moverestrict blocked"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "seagull_draynor1-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A splendid tree.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "seagull_draynor1-combat"
 section = "combat"
-claim = "level 0; hitpoints 320; attack 22; defence 17; strength 22; stabdefence 12; slashdefence 10; crushdefence 16; magicdefence 8; damagetype ^stab_style"
+claim = "level 0; stabdefence 12; slashdefence 10; crushdefence 16; magicdefence 8"
 sources = ["c-seagull_draynor1"]
 status = "settled"
 
 [[facts]]
+id = "seagull_draynor1-lp"
+section = "combat"
+claim = "Life points."
+status = "unknown"
+note = "647 server config (not a 2011 source): hitpoints 320"
+needs = "a 2011 source for this npc's life points"
+sources = []
+
+[[facts]]
+id = "seagull_draynor1-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 22; defence 17; strength 22; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "seagull_draynor1-anims"
 section = "animations"
-claim = "bas bas_83; attack_anim bird_attack; defend_anim bird_block; death_anim bird_death; attack_sound bird_attack; defend_sound bird_hit; death_sound bird_death"
+claim = "bas bas_83"
 sources = ["c-seagull_draynor1"]
 status = "settled"
-note = "IMPL BUG: attack_anim bird_attack is on skeleton base 276; the npc model is base 1538; defend_anim bird_block is on skeleton base 276; the npc model is base 1538; death_anim bird_death is on skeleton base 276; the npc model is base 1538 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "seagull_draynor1-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: attack_anim bird_attack is on skeleton base 276; the npc model is base 1538; defend_anim bird_block is on skeleton base 276; the npc model is base 1538; death_anim bird_death is on skeleton base 276; the npc model is base 1538 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): attack_anim bird_attack; defend_anim bird_block; death_anim bird_death; attack_sound bird_attack; defend_sound bird_hit; death_sound bird_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "seagull_draynor1-spawns"
@@ -244,24 +402,68 @@ status = "settled"
 [[facts]]
 id = "seagull_draynor2-identity"
 section = "identity"
-claim = "name 'Gull'; examine 'I bet this makes good syrup!'; ops: none; size 1; wander 8; moverestrict blocked"
+claim = "name 'Gull'; ops: none; size 1"
 sources = ["c-seagull_draynor2"]
 status = "settled"
+
+[[facts]]
+id = "seagull_draynor2-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 8; moverestrict blocked"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "seagull_draynor2-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"I bet this makes good syrup!\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "seagull_draynor2-combat"
 section = "combat"
-claim = "level 0; hitpoints 320; attack 22; defence 17; strength 22; stabdefence 12; slashdefence 10; crushdefence 16; magicdefence 8; damagetype ^stab_style"
+claim = "level 0; stabdefence 12; slashdefence 10; crushdefence 16; magicdefence 8"
 sources = ["c-seagull_draynor2"]
 status = "settled"
 
 [[facts]]
+id = "seagull_draynor2-lp"
+section = "combat"
+claim = "Life points."
+status = "unknown"
+note = "647 server config (not a 2011 source): hitpoints 320"
+needs = "a 2011 source for this npc's life points"
+sources = []
+
+[[facts]]
+id = "seagull_draynor2-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 22; defence 17; strength 22; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "seagull_draynor2-anims"
 section = "animations"
-claim = "bas bas_83; attack_anim bird_attack; defend_anim bird_block; death_anim bird_death; attack_sound bird_attack; defend_sound bird_hit; death_sound bird_death"
+claim = "bas bas_83"
 sources = ["c-seagull_draynor2"]
 status = "settled"
-note = "IMPL BUG: attack_anim bird_attack is on skeleton base 276; the npc model is base 1538; defend_anim bird_block is on skeleton base 276; the npc model is base 1538; death_anim bird_death is on skeleton base 276; the npc model is base 1538 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "seagull_draynor2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: attack_anim bird_attack is on skeleton base 276; the npc model is base 1538; defend_anim bird_block is on skeleton base 276; the npc model is base 1538; death_anim bird_death is on skeleton base 276; the npc model is base 1538 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): attack_anim bird_attack; defend_anim bird_block; death_anim bird_death; attack_sound bird_attack; defend_sound bird_hit; death_sound bird_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "seagull_draynor2-spawns"
@@ -273,24 +475,68 @@ status = "settled"
 [[facts]]
 id = "0_45_48_seabird1-identity"
 section = "identity"
-claim = "name 'Gull'; examine 'A sea bird.'; ops: none; size 2; wander 8; moverestrict blocked"
+claim = "name 'Gull'; ops: none; size 2"
 sources = ["c-0_45_48_seabird1"]
 status = "settled"
+
+[[facts]]
+id = "0_45_48_seabird1-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 8; moverestrict blocked"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "0_45_48_seabird1-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A sea bird.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "0_45_48_seabird1-combat"
 section = "combat"
-claim = "level 0; hitpoints 320; attack 22; defence 17; strength 22; stabdefence 12; slashdefence 10; crushdefence 16; magicdefence 8; damagetype ^stab_style"
+claim = "level 0; stabdefence 12; slashdefence 10; crushdefence 16; magicdefence 8"
 sources = ["c-0_45_48_seabird1"]
 status = "settled"
 
 [[facts]]
+id = "0_45_48_seabird1-lp"
+section = "combat"
+claim = "Life points."
+status = "unknown"
+note = "647 server config (not a 2011 source): hitpoints 320"
+needs = "a 2011 source for this npc's life points"
+sources = []
+
+[[facts]]
+id = "0_45_48_seabird1-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 22; defence 17; strength 22; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "0_45_48_seabird1-anims"
 section = "animations"
-claim = "bas bas_83; attack_anim bird_attack; defend_anim bird_block; death_anim bird_death; attack_sound bird_attack; defend_sound bird_hit; death_sound bird_death"
+claim = "bas bas_83"
 sources = ["c-0_45_48_seabird1"]
 status = "settled"
-note = "IMPL BUG: attack_anim bird_attack is on skeleton base 276; the npc model is base 1538; defend_anim bird_block is on skeleton base 276; the npc model is base 1538; death_anim bird_death is on skeleton base 276; the npc model is base 1538 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "0_45_48_seabird1-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: attack_anim bird_attack is on skeleton base 276; the npc model is base 1538; defend_anim bird_block is on skeleton base 276; the npc model is base 1538; death_anim bird_death is on skeleton base 276; the npc model is base 1538 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): attack_anim bird_attack; defend_anim bird_block; death_anim bird_death; attack_sound bird_attack; defend_sound bird_hit; death_sound bird_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "0_45_48_seabird1-spawns"
@@ -302,24 +548,68 @@ status = "settled"
 [[facts]]
 id = "viking_seagull-identity"
 section = "identity"
-claim = "name 'Gull'; examine 'A sea bird.'; ops: none; size 1; moverestrict blocked"
+claim = "name 'Gull'; ops: none; size 1"
 sources = ["c-viking_seagull"]
 status = "settled"
+
+[[facts]]
+id = "viking_seagull-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): moverestrict blocked"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "viking_seagull-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A sea bird.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "viking_seagull-combat"
 section = "combat"
-claim = "level 0; hitpoints 320; attack 22; defence 17; strength 22; stabdefence 12; slashdefence 10; crushdefence 16; magicdefence 8; damagetype ^stab_style"
+claim = "level 0; stabdefence 12; slashdefence 10; crushdefence 16; magicdefence 8"
 sources = ["c-viking_seagull"]
 status = "settled"
 
 [[facts]]
+id = "viking_seagull-lp"
+section = "combat"
+claim = "Life points."
+status = "unknown"
+note = "647 server config (not a 2011 source): hitpoints 320"
+needs = "a 2011 source for this npc's life points"
+sources = []
+
+[[facts]]
+id = "viking_seagull-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 22; defence 17; strength 22; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "viking_seagull-anims"
 section = "animations"
-claim = "bas bas_83; attack_anim bird_attack; defend_anim bird_block; death_anim bird_death; attack_sound bird_attack; defend_sound bird_hit; death_sound bird_death"
+claim = "bas bas_83"
 sources = ["c-viking_seagull"]
 status = "settled"
-note = "IMPL BUG: attack_anim bird_attack is on skeleton base 276; the npc model is base 1538; defend_anim bird_block is on skeleton base 276; the npc model is base 1538; death_anim bird_death is on skeleton base 276; the npc model is base 1538 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "viking_seagull-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: attack_anim bird_attack is on skeleton base 276; the npc model is base 1538; defend_anim bird_block is on skeleton base 276; the npc model is base 1538; death_anim bird_death is on skeleton base 276; the npc model is base 1538 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): attack_anim bird_attack; defend_anim bird_block; death_anim bird_death; attack_sound bird_attack; defend_sound bird_hit; death_sound bird_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "viking_seagull-spawns"
@@ -331,24 +621,68 @@ status = "settled"
 [[facts]]
 id = "viking_seagull2-identity"
 section = "identity"
-claim = "name 'Gull'; examine 'A sea bird.'; ops: none; size 1; moverestrict blocked"
+claim = "name 'Gull'; ops: none; size 1"
 sources = ["c-viking_seagull2"]
 status = "settled"
+
+[[facts]]
+id = "viking_seagull2-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): moverestrict blocked"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "viking_seagull2-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A sea bird.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "viking_seagull2-combat"
 section = "combat"
-claim = "level 0; hitpoints 320; attack 22; defence 17; strength 22; stabdefence 12; slashdefence 10; crushdefence 16; magicdefence 8; damagetype ^stab_style"
+claim = "level 0; stabdefence 12; slashdefence 10; crushdefence 16; magicdefence 8"
 sources = ["c-viking_seagull2"]
 status = "settled"
 
 [[facts]]
+id = "viking_seagull2-lp"
+section = "combat"
+claim = "Life points."
+status = "unknown"
+note = "647 server config (not a 2011 source): hitpoints 320"
+needs = "a 2011 source for this npc's life points"
+sources = []
+
+[[facts]]
+id = "viking_seagull2-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 22; defence 17; strength 22; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "viking_seagull2-anims"
 section = "animations"
-claim = "bas bas_83; attack_anim bird_attack; defend_anim bird_block; death_anim bird_death; attack_sound bird_attack; defend_sound bird_hit; death_sound bird_death"
+claim = "bas bas_83"
 sources = ["c-viking_seagull2"]
 status = "settled"
-note = "IMPL BUG: attack_anim bird_attack is on skeleton base 276; the npc model is base 1538; defend_anim bird_block is on skeleton base 276; the npc model is base 1538; death_anim bird_death is on skeleton base 276; the npc model is base 1538 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "viking_seagull2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: attack_anim bird_attack is on skeleton base 276; the npc model is base 1538; defend_anim bird_block is on skeleton base 276; the npc model is base 1538; death_anim bird_death is on skeleton base 276; the npc model is base 1538 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): attack_anim bird_attack; defend_anim bird_block; death_anim bird_death; attack_sound bird_attack; defend_sound bird_hit; death_sound bird_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "viking_seagull2-spawns"
@@ -360,24 +694,68 @@ status = "settled"
 [[facts]]
 id = "viking_seagull3-identity"
 section = "identity"
-claim = "name 'Gull'; examine 'A sea bird.'; ops: none; size 1; moverestrict blocked"
+claim = "name 'Gull'; ops: none; size 1"
 sources = ["c-viking_seagull3"]
 status = "settled"
+
+[[facts]]
+id = "viking_seagull3-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): moverestrict blocked"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "viking_seagull3-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A sea bird.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "viking_seagull3-combat"
 section = "combat"
-claim = "level 0; hitpoints 320; attack 22; defence 17; strength 22; stabdefence 12; slashdefence 10; crushdefence 16; magicdefence 8; damagetype ^stab_style"
+claim = "level 0; stabdefence 12; slashdefence 10; crushdefence 16; magicdefence 8"
 sources = ["c-viking_seagull3"]
 status = "settled"
 
 [[facts]]
+id = "viking_seagull3-lp"
+section = "combat"
+claim = "Life points."
+status = "unknown"
+note = "647 server config (not a 2011 source): hitpoints 320"
+needs = "a 2011 source for this npc's life points"
+sources = []
+
+[[facts]]
+id = "viking_seagull3-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 22; defence 17; strength 22; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "viking_seagull3-anims"
 section = "animations"
-claim = "bas bas_83; attack_anim bird_attack; defend_anim bird_block; death_anim bird_death; attack_sound bird_attack; defend_sound bird_hit; death_sound bird_death"
+claim = "bas bas_83"
 sources = ["c-viking_seagull3"]
 status = "settled"
-note = "IMPL BUG: attack_anim bird_attack is on skeleton base 276; the npc model is base 1538; defend_anim bird_block is on skeleton base 276; the npc model is base 1538; death_anim bird_death is on skeleton base 276; the npc model is base 1538 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "viking_seagull3-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: attack_anim bird_attack is on skeleton base 276; the npc model is base 1538; defend_anim bird_block is on skeleton base 276; the npc model is base 1538; death_anim bird_death is on skeleton base 276; the npc model is base 1538 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): attack_anim bird_attack; defend_anim bird_block; death_anim bird_death; attack_sound bird_attack; defend_sound bird_hit; death_sound bird_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "viking_seagull3-spawns"
@@ -389,24 +767,68 @@ status = "settled"
 [[facts]]
 id = "viking_seagull4-identity"
 section = "identity"
-claim = "name 'Gull'; examine 'A sea bird.'; ops: none; size 1; moverestrict blocked+normal"
+claim = "name 'Gull'; ops: none; size 1"
 sources = ["c-viking_seagull4"]
 status = "settled"
+
+[[facts]]
+id = "viking_seagull4-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): moverestrict blocked+normal"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "viking_seagull4-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A sea bird.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "viking_seagull4-combat"
 section = "combat"
-claim = "level 0; hitpoints 320; attack 22; defence 17; strength 22; stabdefence 12; slashdefence 10; crushdefence 16; magicdefence 8; damagetype ^stab_style"
+claim = "level 0; stabdefence 12; slashdefence 10; crushdefence 16; magicdefence 8"
 sources = ["c-viking_seagull4"]
 status = "settled"
 
 [[facts]]
+id = "viking_seagull4-lp"
+section = "combat"
+claim = "Life points."
+status = "unknown"
+note = "647 server config (not a 2011 source): hitpoints 320"
+needs = "a 2011 source for this npc's life points"
+sources = []
+
+[[facts]]
+id = "viking_seagull4-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 22; defence 17; strength 22; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "viking_seagull4-anims"
 section = "animations"
-claim = "bas bas_83; attack_anim bird_attack; defend_anim bird_block; death_anim bird_death; attack_sound bird_attack; defend_sound bird_hit; death_sound bird_death"
+claim = "bas bas_83"
 sources = ["c-viking_seagull4"]
 status = "settled"
-note = "IMPL BUG: attack_anim bird_attack is on skeleton base 276; the npc model is base 1538; defend_anim bird_block is on skeleton base 276; the npc model is base 1538; death_anim bird_death is on skeleton base 276; the npc model is base 1538 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "viking_seagull4-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: attack_anim bird_attack is on skeleton base 276; the npc model is base 1538; defend_anim bird_block is on skeleton base 276; the npc model is base 1538; death_anim bird_death is on skeleton base 276; the npc model is base 1538 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): attack_anim bird_attack; defend_anim bird_block; death_anim bird_death; attack_sound bird_attack; defend_sound bird_hit; death_sound bird_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "viking_seagull4-spawns"
@@ -418,24 +840,68 @@ status = "settled"
 [[facts]]
 id = "misc_seagull-identity"
 section = "identity"
-claim = "name 'Gull'; examine 'A sea bird.'; ops: 2=Attack; size 1; wander 8; moverestrict blocked"
+claim = "name 'Gull'; ops: 2=Attack; size 1"
 sources = ["c-misc_seagull"]
 status = "settled"
+
+[[facts]]
+id = "misc_seagull-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 8; moverestrict blocked"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "misc_seagull-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A sea bird.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "misc_seagull-combat"
 section = "combat"
-claim = "level 0; hitpoints 320; attack 22; defence 17; strength 22; stabdefence 12; slashdefence 10; crushdefence 16; magicdefence 8; damagetype ^stab_style"
+claim = "level 0; stabdefence 12; slashdefence 10; crushdefence 16; magicdefence 8"
 sources = ["c-misc_seagull"]
 status = "settled"
 
 [[facts]]
+id = "misc_seagull-lp"
+section = "combat"
+claim = "Life points."
+status = "unknown"
+note = "647 server config (not a 2011 source): hitpoints 320"
+needs = "a 2011 source for this npc's life points"
+sources = []
+
+[[facts]]
+id = "misc_seagull-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 22; defence 17; strength 22; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "misc_seagull-anims"
 section = "animations"
-claim = "bas bas_83; attack_anim bird_attack; defend_anim bird_block; death_anim bird_death; attack_sound bird_attack; defend_sound bird_hit; death_sound bird_death"
+claim = "bas bas_83"
 sources = ["c-misc_seagull"]
 status = "settled"
-note = "IMPL BUG: attack_anim bird_attack is on skeleton base 276; the npc model is base 1538; defend_anim bird_block is on skeleton base 276; the npc model is base 1538; death_anim bird_death is on skeleton base 276; the npc model is base 1538 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "misc_seagull-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: attack_anim bird_attack is on skeleton base 276; the npc model is base 1538; defend_anim bird_block is on skeleton base 276; the npc model is base 1538; death_anim bird_death is on skeleton base 276; the npc model is base 1538 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): attack_anim bird_attack; defend_anim bird_block; death_anim bird_death; attack_sound bird_attack; defend_sound bird_hit; death_sound bird_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "misc_seagull-spawns"
@@ -447,24 +913,59 @@ status = "settled"
 [[facts]]
 id = "thurgos_seagull-identity"
 section = "identity"
-claim = "name 'Gull'; ops: none; size 1; wander 8; moverestrict blocked"
+claim = "name 'Gull'; ops: none; size 1"
 sources = ["c-thurgos_seagull"]
 status = "settled"
+
+[[facts]]
+id = "thurgos_seagull-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 8; moverestrict blocked"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
 
 [[facts]]
 id = "thurgos_seagull-combat"
 section = "combat"
-claim = "level 0; hitpoints 320; attack 22; defence 17; strength 22; stabdefence 12; slashdefence 10; crushdefence 16; magicdefence 8; damagetype ^stab_style"
+claim = "level 0; stabdefence 12; slashdefence 10; crushdefence 16; magicdefence 8"
 sources = ["c-thurgos_seagull"]
 status = "settled"
 
 [[facts]]
+id = "thurgos_seagull-lp"
+section = "combat"
+claim = "Life points."
+status = "unknown"
+note = "647 server config (not a 2011 source): hitpoints 320"
+needs = "a 2011 source for this npc's life points"
+sources = []
+
+[[facts]]
+id = "thurgos_seagull-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 22; defence 17; strength 22; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "thurgos_seagull-anims"
 section = "animations"
-claim = "bas bas_83; attack_anim bird_attack; defend_anim bird_block; death_anim bird_death; attack_sound bird_attack; defend_sound bird_hit; death_sound bird_death"
+claim = "bas bas_83"
 sources = ["c-thurgos_seagull"]
 status = "settled"
-note = "IMPL BUG: attack_anim bird_attack is on skeleton base 276; the npc model is base 1538; defend_anim bird_block is on skeleton base 276; the npc model is base 1538; death_anim bird_death is on skeleton base 276; the npc model is base 1538 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "thurgos_seagull-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: attack_anim bird_attack is on skeleton base 276; the npc model is base 1538; defend_anim bird_block is on skeleton base 276; the npc model is base 1538; death_anim bird_death is on skeleton base 276; the npc model is base 1538 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): attack_anim bird_attack; defend_anim bird_block; death_anim bird_death; attack_sound bird_attack; defend_sound bird_hit; death_sound bird_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "thurgos_seagull-spawns"
@@ -476,24 +977,59 @@ status = "settled"
 [[facts]]
 id = "thurgos_seagull2-identity"
 section = "identity"
-claim = "name 'Gull'; ops: none; size 1; wander 8; moverestrict blocked"
+claim = "name 'Gull'; ops: none; size 1"
 sources = ["c-thurgos_seagull2"]
 status = "settled"
+
+[[facts]]
+id = "thurgos_seagull2-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 8; moverestrict blocked"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
 
 [[facts]]
 id = "thurgos_seagull2-combat"
 section = "combat"
-claim = "level 0; hitpoints 320; attack 22; defence 17; strength 22; stabdefence 12; slashdefence 10; crushdefence 16; magicdefence 8; damagetype ^stab_style"
+claim = "level 0; stabdefence 12; slashdefence 10; crushdefence 16; magicdefence 8"
 sources = ["c-thurgos_seagull2"]
 status = "settled"
 
 [[facts]]
+id = "thurgos_seagull2-lp"
+section = "combat"
+claim = "Life points."
+status = "unknown"
+note = "647 server config (not a 2011 source): hitpoints 320"
+needs = "a 2011 source for this npc's life points"
+sources = []
+
+[[facts]]
+id = "thurgos_seagull2-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 22; defence 17; strength 22; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "thurgos_seagull2-anims"
 section = "animations"
-claim = "bas bas_83; attack_anim bird_attack; defend_anim bird_block; death_anim bird_death; attack_sound bird_attack; defend_sound bird_hit; death_sound bird_death"
+claim = "bas bas_83"
 sources = ["c-thurgos_seagull2"]
 status = "settled"
-note = "IMPL BUG: attack_anim bird_attack is on skeleton base 276; the npc model is base 1538; defend_anim bird_block is on skeleton base 276; the npc model is base 1538; death_anim bird_death is on skeleton base 276; the npc model is base 1538 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "thurgos_seagull2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: attack_anim bird_attack is on skeleton base 276; the npc model is base 1538; defend_anim bird_block is on skeleton base 276; the npc model is base 1538; death_anim bird_death is on skeleton base 276; the npc model is base 1538 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): attack_anim bird_attack; defend_anim bird_block; death_anim bird_death; attack_sound bird_attack; defend_sound bird_hit; death_sound bird_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "thurgos_seagull2-spawns"
@@ -505,24 +1041,59 @@ status = "settled"
 [[facts]]
 id = "fever_seagull-identity"
 section = "identity"
-claim = "name 'Gull'; ops: none; size 1; wander 8; moverestrict blocked"
+claim = "name 'Gull'; ops: none; size 1"
 sources = ["c-fever_seagull"]
 status = "settled"
+
+[[facts]]
+id = "fever_seagull-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 8; moverestrict blocked"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
 
 [[facts]]
 id = "fever_seagull-combat"
 section = "combat"
-claim = "level 0; hitpoints 320; attack 22; defence 17; strength 22; stabdefence 12; slashdefence 10; crushdefence 16; magicdefence 8; damagetype ^stab_style"
+claim = "level 0; stabdefence 12; slashdefence 10; crushdefence 16; magicdefence 8"
 sources = ["c-fever_seagull"]
 status = "settled"
 
 [[facts]]
+id = "fever_seagull-lp"
+section = "combat"
+claim = "Life points."
+status = "unknown"
+note = "647 server config (not a 2011 source): hitpoints 320"
+needs = "a 2011 source for this npc's life points"
+sources = []
+
+[[facts]]
+id = "fever_seagull-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 22; defence 17; strength 22; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "fever_seagull-anims"
 section = "animations"
-claim = "bas bas_83; attack_anim bird_attack; defend_anim bird_block; death_anim bird_death; attack_sound bird_attack; defend_sound bird_hit; death_sound bird_death"
+claim = "bas bas_83"
 sources = ["c-fever_seagull"]
 status = "settled"
-note = "IMPL BUG: attack_anim bird_attack is on skeleton base 276; the npc model is base 1538; defend_anim bird_block is on skeleton base 276; the npc model is base 1538; death_anim bird_death is on skeleton base 276; the npc model is base 1538 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "fever_seagull-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: attack_anim bird_attack is on skeleton base 276; the npc model is base 1538; defend_anim bird_block is on skeleton base 276; the npc model is base 1538; death_anim bird_death is on skeleton base 276; the npc model is base 1538 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): attack_anim bird_attack; defend_anim bird_block; death_anim bird_death; attack_sound bird_attack; defend_sound bird_hit; death_sound bird_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "fever_seagull-spawns"
@@ -534,24 +1105,59 @@ status = "settled"
 [[facts]]
 id = "hayos_rocko_npc_cutscene_seagull-identity"
 section = "identity"
-claim = "name 'Gull'; ops: 2=Attack; size 1; wander 8; moverestrict blocked"
+claim = "name 'Gull'; ops: 2=Attack; size 1"
 sources = ["c-hayos_rocko_npc_cutscene_seagull"]
 status = "settled"
+
+[[facts]]
+id = "hayos_rocko_npc_cutscene_seagull-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 8; moverestrict blocked"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
 
 [[facts]]
 id = "hayos_rocko_npc_cutscene_seagull-combat"
 section = "combat"
-claim = "level 0; hitpoints 320; attack 22; defence 17; strength 22; stabdefence 12; slashdefence 10; crushdefence 16; magicdefence 8; damagetype ^stab_style"
+claim = "level 0; stabdefence 12; slashdefence 10; crushdefence 16; magicdefence 8"
 sources = ["c-hayos_rocko_npc_cutscene_seagull"]
 status = "settled"
 
 [[facts]]
+id = "hayos_rocko_npc_cutscene_seagull-lp"
+section = "combat"
+claim = "Life points."
+status = "unknown"
+note = "647 server config (not a 2011 source): hitpoints 320"
+needs = "a 2011 source for this npc's life points"
+sources = []
+
+[[facts]]
+id = "hayos_rocko_npc_cutscene_seagull-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 22; defence 17; strength 22; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "hayos_rocko_npc_cutscene_seagull-anims"
 section = "animations"
-claim = "bas bas_83; attack_anim bird_attack; defend_anim bird_block; death_anim bird_death; attack_sound bird_attack; defend_sound bird_hit; death_sound bird_death"
+claim = "bas bas_83"
 sources = ["c-hayos_rocko_npc_cutscene_seagull"]
 status = "settled"
-note = "IMPL BUG: attack_anim bird_attack is on skeleton base 276; the npc model is base 1538; defend_anim bird_block is on skeleton base 276; the npc model is base 1538; death_anim bird_death is on skeleton base 276; the npc model is base 1538 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "hayos_rocko_npc_cutscene_seagull-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: attack_anim bird_attack is on skeleton base 276; the npc model is base 1538; defend_anim bird_block is on skeleton base 276; the npc model is base 1538; death_anim bird_death is on skeleton base 276; the npc model is base 1538 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): attack_anim bird_attack; defend_anim bird_block; death_anim bird_death; attack_sound bird_attack; defend_sound bird_hit; death_sound bird_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "hayos_rocko_npc_cutscene_seagull-spawns"
@@ -563,24 +1169,59 @@ status = "settled"
 [[facts]]
 id = "evq_fleet_seagull-identity"
 section = "identity"
-claim = "name 'Gull'; ops: none; size 1; wander 8; moverestrict blocked"
+claim = "name 'Gull'; ops: none; size 1"
 sources = ["c-evq_fleet_seagull"]
 status = "settled"
+
+[[facts]]
+id = "evq_fleet_seagull-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 8; moverestrict blocked"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
 
 [[facts]]
 id = "evq_fleet_seagull-combat"
 section = "combat"
-claim = "level 0; hitpoints 320; attack 22; defence 17; strength 22; stabdefence 12; slashdefence 10; crushdefence 16; magicdefence 8; damagetype ^stab_style"
+claim = "level 0; stabdefence 12; slashdefence 10; crushdefence 16; magicdefence 8"
 sources = ["c-evq_fleet_seagull"]
 status = "settled"
 
 [[facts]]
+id = "evq_fleet_seagull-lp"
+section = "combat"
+claim = "Life points."
+status = "unknown"
+note = "647 server config (not a 2011 source): hitpoints 320"
+needs = "a 2011 source for this npc's life points"
+sources = []
+
+[[facts]]
+id = "evq_fleet_seagull-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 22; defence 17; strength 22; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "evq_fleet_seagull-anims"
 section = "animations"
-claim = "bas bas_83; attack_anim bird_attack; defend_anim bird_block; death_anim bird_death; attack_sound bird_attack; defend_sound bird_hit; death_sound bird_death"
+claim = "bas bas_83"
 sources = ["c-evq_fleet_seagull"]
 status = "settled"
-note = "IMPL BUG: attack_anim bird_attack is on skeleton base 276; the npc model is base 1538; defend_anim bird_block is on skeleton base 276; the npc model is base 1538; death_anim bird_death is on skeleton base 276; the npc model is base 1538 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "evq_fleet_seagull-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: attack_anim bird_attack is on skeleton base 276; the npc model is base 1538; defend_anim bird_block is on skeleton base 276; the npc model is base 1538; death_anim bird_death is on skeleton base 276; the npc model is base 1538 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): attack_anim bird_attack; defend_anim bird_block; death_anim bird_death; attack_sound bird_attack; defend_sound bird_hit; death_sound bird_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "evq_fleet_seagull-spawns"

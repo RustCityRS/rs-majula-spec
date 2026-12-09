@@ -146,7 +146,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Jailer after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -162,23 +162,68 @@ sources = []
 [[facts]]
 id = "jailer-identity"
 section = "identity"
-claim = "name 'Jailer'; examine 'Guards prisoners for the black knights.'; ops: 2=Attack; size 1; respawn 100 ticks"
+claim = "name 'Jailer'; ops: 2=Attack; size 1"
 sources = ["c-jailer"]
 status = "settled"
+
+[[facts]]
+id = "jailer-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): respawn 100 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "jailer-examine"
+section = "identity"
+claim = "Examine text \"Guard's prisoners for the black knights.\"."
+sources = ["wiki-jailer"]
+status = "single"
+note = "647 server desc (not a 2011 source) is \"Guards prisoners for the black knights.\": the same words with different case or punctuation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "jailer-combat"
 section = "combat"
-claim = "level 47; hitpoints 470; attack 40; defence 40; strength 40; stabdefence 79; slashdefence 63; crushdefence 47; damagetype ^crush_style"
+claim = "level 47; stabdefence 79; slashdefence 63; crushdefence 47"
 sources = ["c-jailer"]
 status = "settled"
 
 [[facts]]
+id = "jailer-lp"
+section = "combat"
+claim = "Life points 470."
+sources = ["wiki-jailer"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 470"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "jailer-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 40; defence 40; strength 40; damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "jailer-anims"
 section = "animations"
-claim = "bas bas_4; attack_anim human_unarmedkick; attack_sound unarmed_punch; defend_sound synth_513; death_sound black_knight_death"
+claim = "bas bas_4"
 sources = ["c-jailer"]
 status = "settled"
+
+[[facts]]
+id = "jailer-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_unarmedkick; attack_sound unarmed_punch; defend_sound synth_513; death_sound black_knight_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "jailer-spawns"

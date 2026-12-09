@@ -151,7 +151,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Gnome woman after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -168,23 +168,67 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "gnomefemale-identity"
 section = "identity"
-claim = "name 'Gnome woman'; examine 'A female gnome.'; ops: 1=Talk-to, 2=Attack, 3=Pickpocket; size 1; respawn 100 ticks; params proj_launch=iron_arrow_launch, proj_travel=iron_arrow_travel, proj_height=48"
+claim = "name 'Gnome woman'; ops: 1=Talk-to, 2=Attack, 3=Pickpocket; size 1"
 sources = ["c-gnomefemale"]
 status = "settled"
+
+[[facts]]
+id = "gnomefemale-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): respawn 100 ticks; params proj_launch=iron_arrow_launch, proj_travel=iron_arrow_travel, proj_height=48"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "gnomefemale-examine"
+section = "identity"
+claim = "Examine text \"A female gnome.\"."
+sources = ["wiki-gnome-woman"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "gnomefemale-combat"
 section = "combat"
-claim = "level 1; hitpoints 20; attackbonus -42; strengthbonus -42; stabdefence -42; slashdefence -42; crushdefence -42; magicdefence -42; rangedefence -42; damagetype ^crush_style"
+claim = "level 1; attackbonus -42; strengthbonus -42; stabdefence -42; slashdefence -42; crushdefence -42; magicdefence -42; rangedefence -42"
 sources = ["c-gnomefemale"]
 status = "settled"
 
 [[facts]]
+id = "gnomefemale-lp"
+section = "combat"
+claim = "Life points 20."
+sources = ["wiki-gnome-woman"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 20"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "gnomefemale-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "gnomefemale-anims"
 section = "animations"
-claim = "bas bas_108; attack_anim seq_192; defend_anim seq_193; death_anim midget_death; defend_sound gnome_hit; death_sound gnome_death; rangeattack_sound arrowlaunch2"
+claim = "bas bas_108"
 sources = ["c-gnomefemale"]
 status = "settled"
+
+[[facts]]
+id = "gnomefemale-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim seq_192; defend_anim seq_193; death_anim midget_death; defend_sound gnome_hit; death_sound gnome_death; rangeattack_sound arrowlaunch2"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "gnomefemale-spawns"
@@ -196,23 +240,67 @@ status = "settled"
 [[facts]]
 id = "gnomefemale_dskinned-identity"
 section = "identity"
-claim = "name 'Gnome woman'; examine 'A female gnome.'; ops: 1=Talk-to, 2=Attack, 3=Pickpocket; size 1; respawn 100 ticks; params proj_launch=iron_arrow_launch, proj_travel=iron_arrow_travel, proj_height=48"
+claim = "name 'Gnome woman'; ops: 1=Talk-to, 2=Attack, 3=Pickpocket; size 1"
 sources = ["c-gnomefemale_dskinned"]
 status = "settled"
+
+[[facts]]
+id = "gnomefemale_dskinned-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): respawn 100 ticks; params proj_launch=iron_arrow_launch, proj_travel=iron_arrow_travel, proj_height=48"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "gnomefemale_dskinned-examine"
+section = "identity"
+claim = "Examine text \"A female gnome.\"."
+sources = ["wiki-gnome-woman"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "gnomefemale_dskinned-combat"
 section = "combat"
-claim = "level 1; hitpoints 20; attackbonus -42; strengthbonus -42; stabdefence -42; slashdefence -42; crushdefence -42; magicdefence -42; rangedefence -42; damagetype ^crush_style"
+claim = "level 1; attackbonus -42; strengthbonus -42; stabdefence -42; slashdefence -42; crushdefence -42; magicdefence -42; rangedefence -42"
 sources = ["c-gnomefemale_dskinned"]
 status = "settled"
 
 [[facts]]
+id = "gnomefemale_dskinned-lp"
+section = "combat"
+claim = "Life points 20."
+sources = ["wiki-gnome-woman"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 20"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "gnomefemale_dskinned-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "gnomefemale_dskinned-anims"
 section = "animations"
-claim = "bas bas_108; attack_anim seq_192; defend_anim seq_193; death_anim midget_death; defend_sound gnome_hit; death_sound gnome_death; rangeattack_sound arrowlaunch2"
+claim = "bas bas_108"
 sources = ["c-gnomefemale_dskinned"]
 status = "settled"
+
+[[facts]]
+id = "gnomefemale_dskinned-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim seq_192; defend_anim seq_193; death_anim midget_death; defend_sound gnome_hit; death_sound gnome_death; rangeattack_sound arrowlaunch2"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "gnomefemale_dskinned-spawns"

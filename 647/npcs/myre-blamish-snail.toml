@@ -151,7 +151,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Myre Blamish Snail after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -168,23 +168,67 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "mmsnailround_swamp-identity"
 section = "identity"
-claim = "name 'Myre Blamish Snail'; examine 'A marsh coloured blamish snail, these types are said to spit acid.'; ops: 2=Attack; size 1; category snail; wander 20; max range 22; respawn 100 ticks"
+claim = "name 'Myre Blamish Snail'; ops: 2=Attack; size 1"
 sources = ["c-mmsnailround_swamp"]
 status = "settled"
+
+[[facts]]
+id = "mmsnailround_swamp-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category snail; wander 20; max range 22; respawn 100 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "mmsnailround_swamp-examine"
+section = "identity"
+claim = "Examine text \"A marsh coloured blamish snail, these types are said to spit acid.\"."
+sources = ["wiki-myre-blamish-snail"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "mmsnailround_swamp-combat"
 section = "combat"
-claim = "level 9; hitpoints 80; attack 0; defence 22; strength 0; ranged 5; attackbonus 10; strengthbonus 10; stabdefence 5; slashdefence 5; crushdefence 30; magicdefence 5; rangedefence 50; damagetype ^stab_style; attackrate 6"
+claim = "level 9; attackbonus 10; strengthbonus 10; stabdefence 5; slashdefence 5; crushdefence 30; magicdefence 5; rangedefence 50"
 sources = ["c-mmsnailround_swamp"]
 status = "settled"
 
 [[facts]]
+id = "mmsnailround_swamp-lp"
+section = "combat"
+claim = "Life points: one of 80, 90 (the wiki page covers several variants)."
+sources = ["wiki-myre-blamish-snail"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 80"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "mmsnailround_swamp-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 0; defence 22; strength 0; ranged 5; damagetype ^stab_style; attackrate 6"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "mmsnailround_swamp-anims"
 section = "animations"
-claim = "bas bas_305; attack_anim snail_attack; defend_anim snail_defend; death_anim snail_death; defend_sound snail_hit; death_sound snail_death; rangeattack_sound snail_spit"
+claim = "bas bas_305"
 sources = ["c-mmsnailround_swamp"]
 status = "settled"
+
+[[facts]]
+id = "mmsnailround_swamp-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim snail_attack; defend_anim snail_defend; death_anim snail_death; defend_sound snail_hit; death_sound snail_death; rangeattack_sound snail_spit"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "mmsnailround_swamp-spawns"
@@ -196,45 +240,67 @@ status = "settled"
 [[facts]]
 id = "mmsnailpoint_swamp-identity"
 section = "identity"
-claim = "name 'Myre Blamish Snail'; examine 'A marsh coloured blamish snail, these types are said to spit acid.'; ops: 2=Attack; size 1; category snail; wander 10; max range 12; respawn 100 ticks"
+claim = "name 'Myre Blamish Snail'; ops: 2=Attack; size 1"
 sources = ["c-mmsnailpoint_swamp"]
 status = "settled"
+
+[[facts]]
+id = "mmsnailpoint_swamp-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category snail; wander 10; max range 12; respawn 100 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "mmsnailpoint_swamp-examine"
+section = "identity"
+claim = "Examine text \"A marsh coloured blamish snail, these types are said to spit acid.\"."
+sources = ["wiki-myre-blamish-snail"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "mmsnailpoint_swamp-combat"
 section = "combat"
-claim = "level 10; hitpoints 130; attack 0; defence 12; strength 0; ranged 8; attackbonus 10; strengthbonus 10; stabdefence 5; slashdefence 5; crushdefence 30; magicdefence 5; rangedefence 50; damagetype ^stab_style; attackrate 6"
+claim = "level 10; attackbonus 10; strengthbonus 10; stabdefence 5; slashdefence 5; crushdefence 30; magicdefence 5; rangedefence 50"
 sources = ["c-mmsnailpoint_swamp"]
 status = "settled"
 
 [[facts]]
-id = "mmsnailpoint_swamp-lp-conflict"
+id = "mmsnailpoint_swamp-lp"
 section = "combat"
-claim = "life points of mmsnailpoint_swamp"
-status = "conflict"
+claim = "Life points: one of 80, 90 (the wiki page covers several variants)."
+sources = ["wiki-myre-blamish-snail"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 130; the 2011 wiki Myre Blamish Snail lists LP 80, 90."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "mmsnailpoint_swamp-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 0; defence 12; strength 0; ranged 8; damagetype ^stab_style; attackrate 6"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 130"
-sources = ["c-mmsnailpoint_swamp"]
-[[facts.alternatives]]
-claim = "2011 wiki Myre Blamish Snail lists LP 80, 90"
-sources = ["wiki-myre-blamish-snail"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 130"
-sources = ["c-mmsnailpoint_swamp"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Myre Blamish Snail lists LP 80, 90"
-sources = ["wiki-myre-blamish-snail"]
 
 [[facts]]
 id = "mmsnailpoint_swamp-anims"
 section = "animations"
-claim = "bas bas_305; attack_anim snail_attack; defend_anim snail_defend; death_anim snail_death; defend_sound snail_hit; death_sound snail_death; rangeattack_sound snail_spit"
+claim = "bas bas_305"
 sources = ["c-mmsnailpoint_swamp"]
 status = "settled"
+
+[[facts]]
+id = "mmsnailpoint_swamp-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim snail_attack; defend_anim snail_defend; death_anim snail_death; defend_sound snail_hit; death_sound snail_death; rangeattack_sound snail_spit"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "mmsnailpoint_swamp-spawns"

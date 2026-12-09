@@ -58,10 +58,19 @@ url = "https://wiki.runescape.tylertelis.com/index.php?oldid=549565"
 [[facts]]
 id = "chinchompa_captured-id"
 section = "identity"
-claim = "name \"Chinchompa\"; examine \"Handle with care.\"; members; cost 140; stackable yes; stockmarket yes."
+claim = "name \"Chinchompa\"; members; cost 140; stackable yes; stockmarket yes."
 sources = ["c.chinchompa_captured"]
 status = "settled"
 ref = "obj:chinchompa_captured"
+
+[[facts]]
+id = "chinchompa_captured-examine-text"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"Handle with care.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "chinchompa_captured-ops"
@@ -73,9 +82,11 @@ status = "settled"
 [[facts]]
 id = "chinchompa_captured-wear"
 section = "items"
-claim = "Worn in wearpos righthand."
-sources = ["c.chinchompa_captured"]
-status = "settled"
+claim = "Equipment slot."
+status = "unknown"
+note = "647 server config (not a 2011 source): wearpos righthand"
+needs = "a 2011 source for the equipment slot"
+sources = []
 
 [[facts]]
 id = "chinchompa_captured-req"
@@ -88,9 +99,18 @@ note = "IMPL GAP: no levelrequire tier handler for [opheld2,chinchompa_captured]
 [[facts]]
 id = "chinchompa_captured-weapon"
 section = "combat"
-claim = "Weapon: styles Short fuse (Short fuse / Ranged XP); Medium fuse (Medium fuse / Ranged XP); Long fuse (Long fuse / Ranged XP / Defence XP); attack rate: param default (4 ticks)."
+claim = "Weapon: styles Short fuse (Short fuse / Ranged XP); Medium fuse (Medium fuse / Ranged XP); Long fuse (Long fuse / Ranged XP / Defence XP)."
 sources = ["c.chinchompa_captured"]
 status = "settled"
+
+[[facts]]
+id = "chinchompa_captured-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate: param default (4 ticks)"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
 
 [[facts]]
 id = "chinchompa_captured-anim"
@@ -102,7 +122,7 @@ status = "settled"
 [[facts]]
 id = "chinchompa_big_captured-id"
 section = "identity"
-claim = "name \"Red chinchompa\"; examine \"Even more volatile than its vegetarian counterpart.\"; members; cost 160; stackable yes; stockmarket yes."
+claim = "name \"Red chinchompa\"; members; cost 160; stackable yes; stockmarket yes."
 sources = ["c.chinchompa_big_captured"]
 status = "settled"
 ref = "obj:chinchompa_big_captured"
@@ -118,8 +138,9 @@ status = "settled"
 id = "chinchompa_big_captured-examine"
 section = "identity"
 claim = "Examine text \"Even more volatile than its vegetarian counterpart.\"."
-sources = ["c.chinchompa_big_captured", "w.chinchompa_big_captured"]
-status = "settled"
+sources = ["w.chinchompa_big_captured"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "chinchompa_big_captured-ops"
@@ -131,9 +152,11 @@ status = "settled"
 [[facts]]
 id = "chinchompa_big_captured-wear"
 section = "items"
-claim = "Worn in wearpos righthand."
-sources = ["c.chinchompa_big_captured"]
-status = "settled"
+claim = "Equipment slot: weapon."
+sources = ["wb.chinchompa_big_captured"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos righthand"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "chinchompa_big_captured-req"
@@ -162,9 +185,18 @@ sources = ["wb.chinchompa_big_captured"]
 [[facts]]
 id = "chinchompa_big_captured-weapon"
 section = "combat"
-claim = "Weapon: styles Short fuse (Short fuse / Ranged XP); Medium fuse (Medium fuse / Ranged XP); Long fuse (Long fuse / Ranged XP / Defence XP); attack rate: param default (4 ticks)."
+claim = "Weapon: styles Short fuse (Short fuse / Ranged XP); Medium fuse (Medium fuse / Ranged XP); Long fuse (Long fuse / Ranged XP / Defence XP)."
 sources = ["c.chinchompa_big_captured"]
 status = "settled"
+
+[[facts]]
+id = "chinchompa_big_captured-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate: param default (4 ticks)"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
 
 [[facts]]
 id = "chinchompa_big_captured-anim"
@@ -190,8 +222,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -201,8 +233,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -212,8 +244,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -223,18 +255,19 @@ action = "opheld5 Release"
 outcome = "unknown"
 status = "unknown"
 note = "generic handler"
-impl = "content/647/scripts/player/scripts/drop.rs2:1"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/drop.rs2:1"
 sources = []
 
 [[interactions]]
 id = "chinchompa_captured-examine"
 element = "obj:chinchompa_captured"
 action = "Examine (held, option 10)"
-outcome = "Shows the examine text \"Handle with care.\"."
-sources = ["c.chinchompa_captured"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
+sources = []
 
 [[interactions]]
 id = "chinchompa_captured-take"
@@ -249,10 +282,11 @@ impl = "content/647/scripts/player/scripts/pickup.rs2:6"
 id = "chinchompa_captured-gexamine"
 element = "obj:chinchompa_captured"
 action = "Examine (ground)"
-outcome = "Shows the examine text \"Handle with care.\"."
-sources = ["c.chinchompa_captured"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "rs-engine/src/handlers/opobj.rs:97"
+sources = []
 
 [[interactions]]
 id = "chinchompa_captured-worn-1"
@@ -267,10 +301,11 @@ impl = "content/647/scripts/player/scripts/equip.rs2:40"
 id = "chinchompa_captured-worn-10"
 element = "obj:chinchompa_captured"
 action = "worn Examine (equipment tab, righthand)"
-outcome = "Shows the examine text \"Handle with care.\"."
-sources = ["c.chinchompa_captured"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
+sources = []
 
 [[interactions]]
 id = "chinchompa_captured-use-default"
@@ -299,8 +334,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -310,8 +345,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -321,8 +356,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -332,8 +367,8 @@ action = "opheld5 Release"
 outcome = "unknown"
 status = "unknown"
 note = "generic handler"
-impl = "content/647/scripts/player/scripts/drop.rs2:1"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/drop.rs2:1"
 sources = []
 
 [[interactions]]
@@ -341,8 +376,9 @@ id = "chinchompa_big_captured-examine-2"
 element = "obj:chinchompa_big_captured"
 action = "Examine (held, option 10)"
 outcome = "Shows the examine text \"Even more volatile than its vegetarian counterpart.\"."
-sources = ["c.chinchompa_big_captured"]
-status = "settled"
+sources = ["w.chinchompa_big_captured"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -359,8 +395,9 @@ id = "chinchompa_big_captured-gexamine"
 element = "obj:chinchompa_big_captured"
 action = "Examine (ground)"
 outcome = "Shows the examine text \"Even more volatile than its vegetarian counterpart.\"."
-sources = ["c.chinchompa_big_captured"]
-status = "settled"
+sources = ["w.chinchompa_big_captured"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -377,8 +414,9 @@ id = "chinchompa_big_captured-worn-10"
 element = "obj:chinchompa_big_captured"
 action = "worn Examine (equipment tab, righthand)"
 outcome = "Shows the examine text \"Even more volatile than its vegetarian counterpart.\"."
-sources = ["c.chinchompa_big_captured"]
-status = "settled"
+sources = ["w.chinchompa_big_captured"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]

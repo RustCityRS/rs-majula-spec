@@ -49,15 +49,33 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Roachey after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "fishguildshop-identity"
 section = "identity"
-claim = "name 'Roachey'; examine 'He runs the Fishing Guild shop.'; ops: 1=Talk-to, 3=Trade; size 1; category shop_keeper; params owned_shop=fishingguild, shop_sell_multiplier=1000, shop_buy_multiplier=700, shop_delta=10, shop_title=Fishing Guild Shop."
+claim = "name 'Roachey'; ops: 1=Talk-to, 3=Trade; size 1"
 sources = ["c-fishguildshop"]
 status = "settled"
+
+[[facts]]
+id = "fishguildshop-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category shop_keeper; params owned_shop=fishingguild, shop_sell_multiplier=1000, shop_buy_multiplier=700, shop_delta=10, shop_title=Fishing Guild Shop."
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "fishguildshop-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"He runs the Fishing Guild shop.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "fishguildshop-spawns"

@@ -151,7 +151,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of White wolf after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -168,14 +168,31 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "whitewolf_sentry-identity"
 section = "identity"
-claim = "name 'White wolf'; examine 'A vicious mountain wolf.'; ops: 2=Attack; size 2; wander 3; max range 5; respawn 180 ticks; huntmode cowardly; huntrange 2"
+claim = "name 'White wolf'; ops: 2=Attack; size 2"
 sources = ["c-whitewolf_sentry"]
 status = "settled"
 
 [[facts]]
+id = "whitewolf_sentry-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 3; max range 5; respawn 180 ticks; huntmode cowardly; huntrange 2"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "whitewolf_sentry-examine"
+section = "identity"
+claim = "Examine text \"A vicious mountain wolf.\"."
+sources = ["wiki-white-wolf"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "whitewolf_sentry-combat"
 section = "combat"
-claim = "level 25; hitpoints 340; attack 20; defence 22; strength 16; damagetype ^stab_style"
+claim = "level 25"
 sources = ["c-whitewolf_sentry"]
 status = "settled"
 
@@ -202,33 +219,38 @@ claim = "2011 wiki White wolf lists levels 38"
 sources = ["wiki-white-wolf"]
 
 [[facts]]
-id = "whitewolf_sentry-lp-conflict"
+id = "whitewolf_sentry-lp"
 section = "combat"
-claim = "life points of whitewolf_sentry"
-status = "conflict"
+claim = "Life points 450."
+sources = ["wiki-white-wolf"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 340; the 2011 wiki White wolf lists LP 450."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "whitewolf_sentry-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 20; defence 22; strength 16; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 340"
-sources = ["c-whitewolf_sentry"]
-[[facts.alternatives]]
-claim = "2011 wiki White wolf lists LP 450"
-sources = ["wiki-white-wolf"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 340"
-sources = ["c-whitewolf_sentry"]
-
-[[facts.alternatives]]
-claim = "2011 wiki White wolf lists LP 450"
-sources = ["wiki-white-wolf"]
 
 [[facts]]
 id = "whitewolf_sentry-anims"
 section = "animations"
-claim = "bas bas_97; attack_anim dog_update_wolf_attack; defend_anim dog_update_wolf_defend; death_anim dog_update_wolf_death; attack_sound wolf_attack; defend_sound wolf_hit; death_sound wolf_death"
+claim = "bas bas_97"
 sources = ["c-whitewolf_sentry"]
 status = "settled"
+
+[[facts]]
+id = "whitewolf_sentry-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim dog_update_wolf_attack; defend_anim dog_update_wolf_defend; death_anim dog_update_wolf_death; attack_sound wolf_attack; defend_sound wolf_hit; death_sound wolf_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "whitewolf_sentry-spawns"
@@ -240,45 +262,67 @@ status = "settled"
 [[facts]]
 id = "whitewolf-identity"
 section = "identity"
-claim = "name 'White wolf'; examine 'A vicious mountain wolf.'; ops: 2=Attack; size 2; wander 3; max range 5; respawn 180 ticks; huntmode cowardly; huntrange 2"
+claim = "name 'White wolf'; ops: 2=Attack; size 2"
 sources = ["c-whitewolf"]
 status = "settled"
+
+[[facts]]
+id = "whitewolf-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 3; max range 5; respawn 180 ticks; huntmode cowardly; huntrange 2"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "whitewolf-examine"
+section = "identity"
+claim = "Examine text \"A vicious mountain wolf.\"."
+sources = ["wiki-white-wolf"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "whitewolf-combat"
 section = "combat"
-claim = "level 38; hitpoints 440; attack 30; defence 32; strength 31; damagetype ^stab_style"
+claim = "level 38"
 sources = ["c-whitewolf"]
 status = "settled"
 
 [[facts]]
-id = "whitewolf-lp-conflict"
+id = "whitewolf-lp"
 section = "combat"
-claim = "life points of whitewolf"
-status = "conflict"
+claim = "Life points 450."
+sources = ["wiki-white-wolf"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 440; the 2011 wiki White wolf lists LP 450."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "whitewolf-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 30; defence 32; strength 31; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 440"
-sources = ["c-whitewolf"]
-[[facts.alternatives]]
-claim = "2011 wiki White wolf lists LP 450"
-sources = ["wiki-white-wolf"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 440"
-sources = ["c-whitewolf"]
-
-[[facts.alternatives]]
-claim = "2011 wiki White wolf lists LP 450"
-sources = ["wiki-white-wolf"]
 
 [[facts]]
 id = "whitewolf-anims"
 section = "animations"
-claim = "bas bas_97; attack_anim dog_update_wolf_attack; defend_anim dog_update_wolf_defend; death_anim dog_update_wolf_death; attack_sound wolf_attack; defend_sound wolf_hit; death_sound wolf_death"
+claim = "bas bas_97"
 sources = ["c-whitewolf"]
 status = "settled"
+
+[[facts]]
+id = "whitewolf-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim dog_update_wolf_attack; defend_anim dog_update_wolf_defend; death_anim dog_update_wolf_death; attack_sound wolf_attack; defend_sound wolf_hit; death_sound wolf_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "whitewolf-spawns"

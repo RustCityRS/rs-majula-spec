@@ -138,15 +138,32 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Padulah after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "mm_padulah-identity"
 section = "identity"
-claim = "name 'Padulah'; examine 'A scimitar wielding ninja monkey. He looks like he is guarding something.'; ops: 1=Talk-to, 2=Attack; size 1; wander 2"
+claim = "name 'Padulah'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-mm_padulah"]
 status = "settled"
+
+[[facts]]
+id = "mm_padulah-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 2"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "mm_padulah-examine"
+section = "identity"
+claim = "Examine text \"A scimitar wielding ninja monkey. He looks like he is guarding something.\"."
+sources = ["wiki-padulah"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "mm_padulah-anims"
@@ -154,7 +171,15 @@ section = "animations"
 claim = "bas bas_177"
 sources = ["c-mm_padulah"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 588; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 588; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 588 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "mm_padulah-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 588; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 588; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 588 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "mm_padulah-spawns"

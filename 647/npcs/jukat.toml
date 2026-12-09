@@ -49,23 +49,49 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Jukat after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "jakut-identity"
 section = "identity"
-claim = "name 'Jukat'; examine 'A being from a mysterious other realm.'; ops: 1=Talk-to, 3=Trade; size 1; category shop_keeper; wander 2; params owned_shop=dragonswordshop, shop_sell_multiplier=1000, shop_buy_multiplier=600, shop_delta=10, shop_title=jakut"
+claim = "name 'Jukat'; ops: 1=Talk-to, 3=Trade; size 1"
 sources = ["c-jakut"]
 status = "settled"
 
 [[facts]]
+id = "jakut-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category shop_keeper; wander 2; params owned_shop=dragonswordshop, shop_sell_multiplier=1000, shop_buy_multiplier=600, shop_delta=10, shop_title=jakut"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "jakut-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A being from a mysterious other realm.\""
+needs = "a 2011 source for the examine text"
+sources = []
+
+[[facts]]
 id = "jakut-anims"
 section = "animations"
-claim = "bas bas_1801; death_anim fairy_death"
+claim = "bas bas_1801"
 sources = ["c-jakut"]
 status = "settled"
-note = "IMPL BUG: death_anim fairy_death is on skeleton base 299; the npc model is base 2863 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "jakut-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: death_anim fairy_death is on skeleton base 299; the npc model is base 2863 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): death_anim fairy_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "jakut-spawns"

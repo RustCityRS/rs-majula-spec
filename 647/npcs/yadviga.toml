@@ -146,29 +146,73 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Yadviga after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "canafis_woman8-identity"
 section = "identity"
-claim = "name 'Yadviga'; examine 'A well off villager.'; ops: 1=Talk-to, 2=Attack; size 1; category canafis_citizen; wander 5; max range 20; respawn 50 ticks; params next_npc_type=canafis_werewolf_man3"
+claim = "name 'Yadviga'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-canafis_woman8"]
 status = "settled"
+
+[[facts]]
+id = "canafis_woman8-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category canafis_citizen; wander 5; max range 20; respawn 50 ticks; params next_npc_type=canafis_werewolf_man3"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "canafis_woman8-examine"
+section = "identity"
+claim = "Examine text \"A well off villager.\"."
+sources = ["wiki-yadviga"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "canafis_woman8-combat"
 section = "combat"
-claim = "level 24; hitpoints 600; attack 10; defence 10; strength 10; stabdefence -21; slashdefence -21; crushdefence -21; magicdefence -21; rangedefence -21"
+claim = "level 24; stabdefence -21; slashdefence -21; crushdefence -21; magicdefence -21; rangedefence -21"
 sources = ["c-canafis_woman8"]
 status = "settled"
 
 [[facts]]
+id = "canafis_woman8-lp"
+section = "combat"
+claim = "Life points 600."
+sources = ["wiki-yadviga"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 600"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "canafis_woman8-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 10; defence 10; strength 10"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "canafis_woman8-anims"
 section = "animations"
-claim = "bas bas_664; attack_sound half_werewolf_attack; defend_sound half_werewolf_hit; death_sound half_werewolf_death"
+claim = "bas bas_664"
 sources = ["c-canafis_woman8"]
 status = "settled"
+
+[[facts]]
+id = "canafis_woman8-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_sound half_werewolf_attack; defend_sound half_werewolf_hit; death_sound half_werewolf_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "canafis_woman8-spawns"

@@ -129,51 +129,73 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of San Tojalon after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "san_tojalon-identity"
 section = "identity"
-claim = "name 'San Tojalon'; examine 'The spirit of a long-dead warrior.'; ops: 1=Talk-to, 2=Attack; size 1; wander 10; max range 15; respawn 52 ticks; huntmode aggressive_melee; huntrange 1"
+claim = "name 'San Tojalon'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-san_tojalon"]
 status = "settled"
+
+[[facts]]
+id = "san_tojalon-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 10; max range 15; respawn 52 ticks; huntmode aggressive_melee; huntrange 1"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "san_tojalon-examine"
+section = "identity"
+claim = "Examine text \"The spirit of a long-dead warrior.\"."
+sources = ["wiki-san-tojalon"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "san_tojalon-combat"
 section = "combat"
-claim = "level 106; hitpoints 1200; attack 86; defence 86; strength 84; magic 0; ranged 0; attackbonus 16; strengthbonus 17; stabdefence 18; slashdefence 22; crushdefence 20; magicdefence -1; rangedefence 20; damagetype ^stab_style"
+claim = "level 106; attackbonus 16; strengthbonus 17; stabdefence 18; slashdefence 22; crushdefence 20; magicdefence -1; rangedefence 20"
 sources = ["c-san_tojalon"]
 status = "settled"
 
 [[facts]]
-id = "san_tojalon-lp-conflict"
+id = "san_tojalon-lp"
 section = "combat"
-claim = "life points of san_tojalon"
-status = "conflict"
+claim = "Life points 1120."
+sources = ["wiki-san-tojalon"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 1200; the 2011 wiki San Tojalon lists LP 1120."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "san_tojalon-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 86; defence 86; strength 84; magic 0; ranged 0; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 1200"
-sources = ["c-san_tojalon"]
-[[facts.alternatives]]
-claim = "2011 wiki San Tojalon lists LP 1120"
-sources = ["wiki-san-tojalon"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 1200"
-sources = ["c-san_tojalon"]
-
-[[facts.alternatives]]
-claim = "2011 wiki San Tojalon lists LP 1120"
-sources = ["wiki-san-tojalon"]
 
 [[facts]]
 id = "san_tojalon-anims"
 section = "animations"
-claim = "bas bas_70; attack_anim skeleton_trans_attack; defend_anim skeleton_trans_block; death_anim skeleton_trans_death; attack_sound skeleton_attack; defend_sound skelly_hit; death_sound skeleton_death"
+claim = "bas bas_70"
 sources = ["c-san_tojalon"]
 status = "settled"
+
+[[facts]]
+id = "san_tojalon-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim skeleton_trans_attack; defend_anim skeleton_trans_block; death_anim skeleton_trans_death; attack_sound skeleton_attack; defend_sound skelly_hit; death_sound skeleton_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "san_tojalon-spawns"

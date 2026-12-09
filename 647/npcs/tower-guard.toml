@@ -134,7 +134,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Tower guard after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -150,16 +150,51 @@ sources = []
 [[facts]]
 id = "tower_guard-identity"
 section = "identity"
-claim = "name 'Tower guard'; examine 'Tries to keep the peace.'; ops: 1=Talk-to, 2=Attack; size 1; wander 8; max range 11; respawn 100 ticks"
+claim = "name 'Tower guard'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-tower_guard"]
 status = "settled"
 
 [[facts]]
+id = "tower_guard-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 8; max range 11; respawn 100 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "tower_guard-examine"
+section = "identity"
+claim = "Examine text \"Tries to keep the peace.\"."
+sources = ["wiki-tower-guard"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "tower_guard-combat"
 section = "combat"
-claim = "level 28; hitpoints 220; attack 26; defence 26; strength 26; attackbonus 8; strengthbonus 8; stabdefence 23; slashdefence 35; crushdefence 28; damagetype ^stab_style"
+claim = "level 28; attackbonus 8; strengthbonus 8; stabdefence 23; slashdefence 35; crushdefence 28"
 sources = ["c-tower_guard"]
 status = "settled"
+
+[[facts]]
+id = "tower_guard-lp"
+section = "combat"
+claim = "Life points 220."
+sources = ["wiki-tower-guard"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 220"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "tower_guard-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 26; defence 26; strength 26; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "tower_guard-void"
@@ -172,9 +207,18 @@ needs = "a May 2011 source; Void is 634"
 [[facts]]
 id = "tower_guard-anims"
 section = "animations"
-claim = "bas bas_4; attack_anim human_sword_stab; defend_anim human_sword_def; attack_sound farmersfork_stab; defend_sound blade3_mail"
+claim = "bas bas_4"
 sources = ["c-tower_guard"]
 status = "settled"
+
+[[facts]]
+id = "tower_guard-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_sword_stab; defend_anim human_sword_def; attack_sound farmersfork_stab; defend_sound blade3_mail"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "tower_guard-spawns"

@@ -146,7 +146,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Disciple of Iban after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -163,16 +163,52 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "ibanmonk-identity"
 section = "identity"
-claim = "name 'Disciple of Iban'; examine 'A dark magic user.'; ops: 1=Talk-to, 2=Attack; size 1; wander 5; respawn 500 ticks"
+claim = "name 'Disciple of Iban'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-ibanmonk"]
 status = "settled"
 
 [[facts]]
+id = "ibanmonk-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 5; respawn 500 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "ibanmonk-examine"
+section = "identity"
+claim = "Examine text \"A follower of Iban.\"."
+sources = ["wiki-disciple-of-iban"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A dark magic user.\"; the 2011 wiki writes \"A follower of Iban.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "ibanmonk-combat"
 section = "combat"
-claim = "level 13; hitpoints 200; attack 8; defence 12; strength 8; damagetype ^crush_style"
+claim = "level 13"
 sources = ["c-ibanmonk"]
 status = "settled"
+
+[[facts]]
+id = "ibanmonk-lp"
+section = "combat"
+claim = "Life points 200."
+sources = ["wiki-disciple-of-iban"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 200"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "ibanmonk-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 8; defence 12; strength 8; damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "ibanmonk-spawns"

@@ -146,7 +146,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Dagannoth spawn after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -163,9 +163,18 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "dagganoth_critter-identity"
 section = "identity"
-claim = "name 'Dagannoth spawn'; examine 'A horror from the ocean depths...'; ops: 2=Attack; size 1"
+claim = "name 'Dagannoth spawn'; ops: 2=Attack; size 1"
 sources = ["c-dagganoth_critter"]
 status = "settled"
+
+[[facts]]
+id = "dagganoth_critter-examine"
+section = "identity"
+claim = "Examine text \"A teeny, tiny horror from the deep.\"."
+sources = ["wiki-dagannoth-spawn"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A horror from the ocean depths...\"; the 2011 wiki writes \"A teeny, tiny horror from the deep.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "dagganoth_critter-anims"
@@ -173,7 +182,15 @@ section = "animations"
 claim = "bas bas_443"
 sources = ["c-dagganoth_critter"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 538; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 538; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 538 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "dagganoth_critter-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 538; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 538; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 538 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "dagganoth_critter-spawns"

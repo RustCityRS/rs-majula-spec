@@ -179,7 +179,7 @@ url = "https://wiki.runescape.tylertelis.com/index.php?oldid=555370"
 [[facts]]
 id = "adamant_battleaxe-id"
 section = "identity"
-claim = "name \"Adamant battleaxe\"; examine \"An adamant battleaxe.\"; free-to-play; cost 4160; weight 7lb; stockmarket yes; category weapon_axe."
+claim = "name \"Adamant battleaxe\"; free-to-play; cost 4160; stockmarket yes."
 sources = ["c.adamant_battleaxe"]
 status = "settled"
 ref = "obj:adamant_battleaxe"
@@ -194,18 +194,20 @@ status = "settled"
 [[facts]]
 id = "adamant_battleaxe-examine"
 section = "identity"
-claim = "Examine text."
-status = "conflict"
-needs = "a dated recording of the examine text"
-sources = []
-
-[[facts.alternatives]]
-claim = "\"An adamant battleaxe.\" (cache desc)"
-sources = ["c.adamant_battleaxe"]
-
-[[facts.alternatives]]
-claim = "\"A vicious looking axe.\""
+claim = "Examine text \"A vicious looking axe.\"."
 sources = ["w.adamant_battleaxe"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"An adamant battleaxe.\"; the 2011 wiki writes \"A vicious looking axe.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
+id = "adamant_battleaxe-weight"
+section = "identity"
+claim = "Weighs 3 kg."
+sources = ["w.adamant_battleaxe"]
+status = "single"
+note = "647 server config (not a 2011 source): weight 7lb"
+needs = "a second 2011 source for the weight (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "adamant_battleaxe-ops"
@@ -224,9 +226,11 @@ status = "settled"
 [[facts]]
 id = "adamant_battleaxe-wear"
 section = "items"
-claim = "Worn in wearpos righthand."
-sources = ["c.adamant_battleaxe"]
-status = "settled"
+claim = "Equipment slot: weapon."
+sources = ["wb.adamant_battleaxe"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos righthand"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "adamant_battleaxe-req"
@@ -245,21 +249,32 @@ status = "settled"
 [[facts]]
 id = "adamant_battleaxe-weapon"
 section = "combat"
-claim = "Weapon: styles Chop (Accurate / Slash / Attack XP); Hack (Aggressive / Slash / Strength XP); Smash (Aggressive / Crush / Strength XP); Block (Defensive / Slash / Defence XP); attack rate 6 ticks."
+claim = "Weapon: styles Chop (Accurate / Slash / Attack XP); Hack (Aggressive / Slash / Strength XP); Smash (Aggressive / Crush / Strength XP); Block (Defensive / Slash / Defence XP)."
 sources = ["c.adamant_battleaxe"]
 status = "settled"
 
 [[facts]]
-id = "adamant_battleaxe-anim"
+id = "adamant_battleaxe-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate 6 ticks"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
+
+[[facts]]
+id = "adamant_battleaxe-anim-config"
 section = "animations"
-claim = "slashattack_anim human_axe_hack; crushattack_anim human_blunt_pound; defend_anim human_axe_block; slash_sound baxe_slash; crush_sound dwarf_attack; param_0 equip_blunt."
-sources = ["c.adamant_battleaxe"]
-status = "settled"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): slashattack_anim human_axe_hack; crushattack_anim human_blunt_pound; defend_anim human_axe_block; slash_sound baxe_slash; crush_sound dwarf_attack; param_0 equip_blunt"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
 
 [[facts]]
 id = "black_battleaxe-id"
 section = "identity"
-claim = "name \"Black battleaxe\"; examine \"A vicious looking axe.\"; free-to-play; cost 1248; weight 6lb; stockmarket yes; category weapon_axe."
+claim = "name \"Black battleaxe\"; free-to-play; cost 1248; stockmarket yes."
 sources = ["c.black_battleaxe"]
 status = "settled"
 ref = "obj:black_battleaxe"
@@ -275,8 +290,18 @@ status = "settled"
 id = "black_battleaxe-examine"
 section = "identity"
 claim = "Examine text \"A vicious looking axe.\"."
-sources = ["c.black_battleaxe", "w.black_battleaxe"]
-status = "settled"
+sources = ["w.black_battleaxe"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
+id = "black_battleaxe-weight"
+section = "identity"
+claim = "Weighs 2 kg."
+sources = ["w.black_battleaxe"]
+status = "single"
+note = "IMPL BUG: 647 server config weight is 6lb (2.72155 kg); the 2011 wiki gives 2 kg."
+needs = "a second 2011 source for the weight (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "black_battleaxe-ops"
@@ -295,9 +320,11 @@ status = "settled"
 [[facts]]
 id = "black_battleaxe-wear"
 section = "items"
-claim = "Worn in wearpos righthand."
-sources = ["c.black_battleaxe"]
-status = "settled"
+claim = "Equipment slot: weapon."
+sources = ["wb.black_battleaxe"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos righthand"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "black_battleaxe-req"
@@ -316,21 +343,32 @@ status = "settled"
 [[facts]]
 id = "black_battleaxe-weapon"
 section = "combat"
-claim = "Weapon: styles Chop (Accurate / Slash / Attack XP); Hack (Aggressive / Slash / Strength XP); Smash (Aggressive / Crush / Strength XP); Block (Defensive / Slash / Defence XP); attack rate 6 ticks."
+claim = "Weapon: styles Chop (Accurate / Slash / Attack XP); Hack (Aggressive / Slash / Strength XP); Smash (Aggressive / Crush / Strength XP); Block (Defensive / Slash / Defence XP)."
 sources = ["c.black_battleaxe"]
 status = "settled"
 
 [[facts]]
-id = "black_battleaxe-anim"
+id = "black_battleaxe-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate 6 ticks"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
+
+[[facts]]
+id = "black_battleaxe-anim-config"
 section = "animations"
-claim = "slashattack_anim human_axe_hack; crushattack_anim human_blunt_pound; defend_anim human_axe_block; slash_sound baxe_slash; crush_sound dwarf_attack; param_0 equip_blunt."
-sources = ["c.black_battleaxe"]
-status = "settled"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): slashattack_anim human_axe_hack; crushattack_anim human_blunt_pound; defend_anim human_axe_block; slash_sound baxe_slash; crush_sound dwarf_attack; param_0 equip_blunt"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
 
 [[facts]]
 id = "bronze_battleaxe-id"
 section = "identity"
-claim = "name \"Bronze battleaxe\"; examine \"A vicious looking axe.\"; free-to-play; cost 52; weight 6lb; stockmarket yes; category weapon_axe."
+claim = "name \"Bronze battleaxe\"; free-to-play; cost 52; stockmarket yes."
 sources = ["c.bronze_battleaxe"]
 status = "settled"
 ref = "obj:bronze_battleaxe"
@@ -346,8 +384,18 @@ status = "settled"
 id = "bronze_battleaxe-examine"
 section = "identity"
 claim = "Examine text \"A vicious looking axe.\"."
-sources = ["c.bronze_battleaxe", "w.bronze_battleaxe"]
-status = "settled"
+sources = ["w.bronze_battleaxe"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
+id = "bronze_battleaxe-weight"
+section = "identity"
+claim = "Weighs 2.7 kg."
+sources = ["w.bronze_battleaxe"]
+status = "single"
+note = "647 server config (not a 2011 source): weight 6lb"
+needs = "a second 2011 source for the weight (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "bronze_battleaxe-ops"
@@ -366,9 +414,11 @@ status = "settled"
 [[facts]]
 id = "bronze_battleaxe-wear"
 section = "items"
-claim = "Worn in wearpos righthand."
-sources = ["c.bronze_battleaxe"]
-status = "settled"
+claim = "Equipment slot: weapon."
+sources = ["wb.bronze_battleaxe"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos righthand"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "bronze_battleaxe-bonus"
@@ -380,21 +430,32 @@ status = "settled"
 [[facts]]
 id = "bronze_battleaxe-weapon"
 section = "combat"
-claim = "Weapon: styles Chop (Accurate / Slash / Attack XP); Hack (Aggressive / Slash / Strength XP); Smash (Aggressive / Crush / Strength XP); Block (Defensive / Slash / Defence XP); attack rate 6 ticks."
+claim = "Weapon: styles Chop (Accurate / Slash / Attack XP); Hack (Aggressive / Slash / Strength XP); Smash (Aggressive / Crush / Strength XP); Block (Defensive / Slash / Defence XP)."
 sources = ["c.bronze_battleaxe"]
 status = "settled"
 
 [[facts]]
-id = "bronze_battleaxe-anim"
+id = "bronze_battleaxe-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate 6 ticks"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
+
+[[facts]]
+id = "bronze_battleaxe-anim-config"
 section = "animations"
-claim = "slashattack_anim human_axe_hack; crushattack_anim human_blunt_pound; defend_anim human_axe_block; slash_sound baxe_slash; crush_sound dwarf_attack; param_0 equip_blunt."
-sources = ["c.bronze_battleaxe"]
-status = "settled"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): slashattack_anim human_axe_hack; crushattack_anim human_blunt_pound; defend_anim human_axe_block; slash_sound baxe_slash; crush_sound dwarf_attack; param_0 equip_blunt"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
 
 [[facts]]
 id = "dragon_battleaxe-id"
 section = "identity"
-claim = "name \"Dragon battleaxe\"; examine \"A vicious looking axe.\"; members; cost 200000; weight 6lb; stockmarket yes; category weapon_axe."
+claim = "name \"Dragon battleaxe\"; members; cost 200000; stockmarket yes."
 sources = ["c.dragon_battleaxe"]
 status = "settled"
 ref = "obj:dragon_battleaxe"
@@ -410,8 +471,18 @@ status = "settled"
 id = "dragon_battleaxe-examine"
 section = "identity"
 claim = "Examine text \"A vicious looking axe.\"."
-sources = ["c.dragon_battleaxe", "w.dragon_battleaxe"]
-status = "settled"
+sources = ["w.dragon_battleaxe"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
+id = "dragon_battleaxe-weight"
+section = "identity"
+claim = "Weighs 2.7 kg."
+sources = ["w.dragon_battleaxe"]
+status = "single"
+note = "647 server config (not a 2011 source): weight 6lb"
+needs = "a second 2011 source for the weight (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "dragon_battleaxe-ops"
@@ -430,9 +501,11 @@ status = "settled"
 [[facts]]
 id = "dragon_battleaxe-wear"
 section = "items"
-claim = "Worn in wearpos righthand."
-sources = ["c.dragon_battleaxe"]
-status = "settled"
+claim = "Equipment slot: weapon."
+sources = ["wb.dragon_battleaxe"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos righthand"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "dragon_battleaxe-req"
@@ -451,21 +524,32 @@ status = "settled"
 [[facts]]
 id = "dragon_battleaxe-weapon"
 section = "combat"
-claim = "Weapon: styles Chop (Accurate / Slash / Attack XP); Hack (Aggressive / Slash / Strength XP); Smash (Aggressive / Crush / Strength XP); Block (Defensive / Slash / Defence XP); attack rate 6 ticks; special attack ^true."
+claim = "Weapon: styles Chop (Accurate / Slash / Attack XP); Hack (Aggressive / Slash / Strength XP); Smash (Aggressive / Crush / Strength XP); Block (Defensive / Slash / Defence XP)."
 sources = ["c.dragon_battleaxe"]
 status = "settled"
 
 [[facts]]
-id = "dragon_battleaxe-anim"
+id = "dragon_battleaxe-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate 6 ticks; special attack ^true"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
+
+[[facts]]
+id = "dragon_battleaxe-anim-config"
 section = "animations"
-claim = "slashattack_anim human_axe_hack; crushattack_anim human_blunt_pound; defend_anim human_axe_block; slash_sound baxe_slash; crush_sound dwarf_attack; param_0 equip_blunt."
-sources = ["c.dragon_battleaxe"]
-status = "settled"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): slashattack_anim human_axe_hack; crushattack_anim human_blunt_pound; defend_anim human_axe_block; slash_sound baxe_slash; crush_sound dwarf_attack; param_0 equip_blunt"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
 
 [[facts]]
 id = "iron_battleaxe-id"
 section = "identity"
-claim = "name \"Iron battleaxe\"; examine \"A vicious looking axe.\"; free-to-play; cost 182; weight 6lb; stockmarket yes; category weapon_axe."
+claim = "name \"Iron battleaxe\"; free-to-play; cost 182; stockmarket yes."
 sources = ["c.iron_battleaxe"]
 status = "settled"
 ref = "obj:iron_battleaxe"
@@ -481,8 +565,18 @@ status = "settled"
 id = "iron_battleaxe-examine"
 section = "identity"
 claim = "Examine text \"A vicious looking axe.\"."
-sources = ["c.iron_battleaxe", "w.iron_battleaxe"]
-status = "settled"
+sources = ["w.iron_battleaxe"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
+id = "iron_battleaxe-weight"
+section = "identity"
+claim = "Weight."
+status = "unknown"
+note = "647 server config (not a 2011 source): weight 6lb"
+needs = "a 2011 source for the weight"
+sources = []
 
 [[facts]]
 id = "iron_battleaxe-ops"
@@ -501,9 +595,11 @@ status = "settled"
 [[facts]]
 id = "iron_battleaxe-wear"
 section = "items"
-claim = "Worn in wearpos righthand."
-sources = ["c.iron_battleaxe"]
-status = "settled"
+claim = "Equipment slot: weapon."
+sources = ["wb.iron_battleaxe"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos righthand"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "iron_battleaxe-bonus"
@@ -515,21 +611,32 @@ status = "settled"
 [[facts]]
 id = "iron_battleaxe-weapon"
 section = "combat"
-claim = "Weapon: styles Chop (Accurate / Slash / Attack XP); Hack (Aggressive / Slash / Strength XP); Smash (Aggressive / Crush / Strength XP); Block (Defensive / Slash / Defence XP); attack rate 6 ticks."
+claim = "Weapon: styles Chop (Accurate / Slash / Attack XP); Hack (Aggressive / Slash / Strength XP); Smash (Aggressive / Crush / Strength XP); Block (Defensive / Slash / Defence XP)."
 sources = ["c.iron_battleaxe"]
 status = "settled"
 
 [[facts]]
-id = "iron_battleaxe-anim"
+id = "iron_battleaxe-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate 6 ticks"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
+
+[[facts]]
+id = "iron_battleaxe-anim-config"
 section = "animations"
-claim = "slashattack_anim human_axe_hack; crushattack_anim human_blunt_pound; defend_anim human_axe_block; slash_sound baxe_slash; crush_sound dwarf_attack; param_0 equip_blunt."
-sources = ["c.iron_battleaxe"]
-status = "settled"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): slashattack_anim human_axe_hack; crushattack_anim human_blunt_pound; defend_anim human_axe_block; slash_sound baxe_slash; crush_sound dwarf_attack; param_0 equip_blunt"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
 
 [[facts]]
 id = "mithril_battleaxe-id"
 section = "identity"
-claim = "name \"Mithril battleaxe\"; examine \"A mithril battleaxe.\"; free-to-play; cost 1690; weight 5lb; stockmarket yes; category weapon_axe."
+claim = "name \"Mithril battleaxe\"; free-to-play; cost 1690; stockmarket yes."
 sources = ["c.mithril_battleaxe"]
 status = "settled"
 ref = "obj:mithril_battleaxe"
@@ -544,18 +651,20 @@ status = "settled"
 [[facts]]
 id = "mithril_battleaxe-examine"
 section = "identity"
-claim = "Examine text."
-status = "conflict"
-needs = "a dated recording of the examine text"
-sources = []
-
-[[facts.alternatives]]
-claim = "\"A mithril battleaxe.\" (cache desc)"
-sources = ["c.mithril_battleaxe"]
-
-[[facts.alternatives]]
-claim = "\"A vicious looking axe.\""
+claim = "Examine text \"A vicious looking axe.\"."
 sources = ["w.mithril_battleaxe"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A mithril battleaxe.\"; the 2011 wiki writes \"A vicious looking axe.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
+id = "mithril_battleaxe-weight"
+section = "identity"
+claim = "Weighs 2 kg."
+sources = ["w.mithril_battleaxe"]
+status = "single"
+note = "647 server config (not a 2011 source): weight 5lb"
+needs = "a second 2011 source for the weight (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "mithril_battleaxe-ops"
@@ -574,9 +683,11 @@ status = "settled"
 [[facts]]
 id = "mithril_battleaxe-wear"
 section = "items"
-claim = "Worn in wearpos righthand."
-sources = ["c.mithril_battleaxe"]
-status = "settled"
+claim = "Equipment slot: weapon."
+sources = ["wb.mithril_battleaxe"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos righthand"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "mithril_battleaxe-req"
@@ -595,21 +706,32 @@ status = "settled"
 [[facts]]
 id = "mithril_battleaxe-weapon"
 section = "combat"
-claim = "Weapon: styles Chop (Accurate / Slash / Attack XP); Hack (Aggressive / Slash / Strength XP); Smash (Aggressive / Crush / Strength XP); Block (Defensive / Slash / Defence XP); attack rate 6 ticks."
+claim = "Weapon: styles Chop (Accurate / Slash / Attack XP); Hack (Aggressive / Slash / Strength XP); Smash (Aggressive / Crush / Strength XP); Block (Defensive / Slash / Defence XP)."
 sources = ["c.mithril_battleaxe"]
 status = "settled"
 
 [[facts]]
-id = "mithril_battleaxe-anim"
+id = "mithril_battleaxe-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate 6 ticks"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
+
+[[facts]]
+id = "mithril_battleaxe-anim-config"
 section = "animations"
-claim = "slashattack_anim human_axe_hack; crushattack_anim human_blunt_pound; defend_anim human_axe_block; slash_sound baxe_slash; crush_sound dwarf_attack; param_0 equip_blunt."
-sources = ["c.mithril_battleaxe"]
-status = "settled"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): slashattack_anim human_axe_hack; crushattack_anim human_blunt_pound; defend_anim human_axe_block; slash_sound baxe_slash; crush_sound dwarf_attack; param_0 equip_blunt"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
 
 [[facts]]
 id = "rune_battleaxe-id"
 section = "identity"
-claim = "name \"Rune battleaxe\"; examine \"A rune battleaxe.\"; free-to-play; cost 41600; weight 6lb; stockmarket yes; category weapon_axe."
+claim = "name \"Rune battleaxe\"; free-to-play; cost 41600; stockmarket yes."
 sources = ["c.rune_battleaxe"]
 status = "settled"
 ref = "obj:rune_battleaxe"
@@ -624,18 +746,20 @@ status = "settled"
 [[facts]]
 id = "rune_battleaxe-examine"
 section = "identity"
-claim = "Examine text."
-status = "conflict"
-needs = "a dated recording of the examine text"
-sources = []
-
-[[facts.alternatives]]
-claim = "\"A rune battleaxe.\" (cache desc)"
-sources = ["c.rune_battleaxe"]
-
-[[facts.alternatives]]
-claim = "\"A vicious looking axe.\""
+claim = "Examine text \"A vicious looking axe.\"."
 sources = ["w.rune_battleaxe"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A rune battleaxe.\"; the 2011 wiki writes \"A vicious looking axe.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
+id = "rune_battleaxe-weight"
+section = "identity"
+claim = "Weighs 2 kg."
+sources = ["w.rune_battleaxe"]
+status = "single"
+note = "IMPL BUG: 647 server config weight is 6lb (2.72155 kg); the 2011 wiki gives 2 kg."
+needs = "a second 2011 source for the weight (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "rune_battleaxe-ops"
@@ -654,9 +778,11 @@ status = "settled"
 [[facts]]
 id = "rune_battleaxe-wear"
 section = "items"
-claim = "Worn in wearpos righthand."
-sources = ["c.rune_battleaxe"]
-status = "settled"
+claim = "Equipment slot: weapon."
+sources = ["wb.rune_battleaxe"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos righthand"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "rune_battleaxe-req"
@@ -675,21 +801,32 @@ status = "settled"
 [[facts]]
 id = "rune_battleaxe-weapon"
 section = "combat"
-claim = "Weapon: styles Chop (Accurate / Slash / Attack XP); Hack (Aggressive / Slash / Strength XP); Smash (Aggressive / Crush / Strength XP); Block (Defensive / Slash / Defence XP); attack rate 6 ticks."
+claim = "Weapon: styles Chop (Accurate / Slash / Attack XP); Hack (Aggressive / Slash / Strength XP); Smash (Aggressive / Crush / Strength XP); Block (Defensive / Slash / Defence XP)."
 sources = ["c.rune_battleaxe"]
 status = "settled"
 
 [[facts]]
-id = "rune_battleaxe-anim"
+id = "rune_battleaxe-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate 6 ticks"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
+
+[[facts]]
+id = "rune_battleaxe-anim-config"
 section = "animations"
-claim = "slashattack_anim human_axe_hack; crushattack_anim human_blunt_pound; defend_anim human_axe_block; slash_sound baxe_slash; crush_sound dwarf_attack; param_0 equip_blunt."
-sources = ["c.rune_battleaxe"]
-status = "settled"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): slashattack_anim human_axe_hack; crushattack_anim human_blunt_pound; defend_anim human_axe_block; slash_sound baxe_slash; crush_sound dwarf_attack; param_0 equip_blunt"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
 
 [[facts]]
 id = "steel_battleaxe-id"
 section = "identity"
-claim = "name \"Steel battleaxe\"; examine \"A steel battleaxe.\"; free-to-play; cost 650; weight 6lb; stockmarket yes; category weapon_axe."
+claim = "name \"Steel battleaxe\"; free-to-play; cost 650; stockmarket yes."
 sources = ["c.steel_battleaxe"]
 status = "settled"
 ref = "obj:steel_battleaxe"
@@ -704,18 +841,20 @@ status = "settled"
 [[facts]]
 id = "steel_battleaxe-examine"
 section = "identity"
-claim = "Examine text."
-status = "conflict"
-needs = "a dated recording of the examine text"
-sources = []
-
-[[facts.alternatives]]
-claim = "\"A steel battleaxe.\" (cache desc)"
-sources = ["c.steel_battleaxe"]
-
-[[facts.alternatives]]
-claim = "\"A vicious looking axe.\""
+claim = "Examine text \"A vicious looking axe.\"."
 sources = ["w.steel_battleaxe"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A steel battleaxe.\"; the 2011 wiki writes \"A vicious looking axe.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
+id = "steel_battleaxe-weight"
+section = "identity"
+claim = "Weight."
+status = "unknown"
+note = "647 server config (not a 2011 source): weight 6lb"
+needs = "a 2011 source for the weight"
+sources = []
 
 [[facts]]
 id = "steel_battleaxe-ops"
@@ -734,9 +873,11 @@ status = "settled"
 [[facts]]
 id = "steel_battleaxe-wear"
 section = "items"
-claim = "Worn in wearpos righthand."
-sources = ["c.steel_battleaxe"]
-status = "settled"
+claim = "Equipment slot: weapon."
+sources = ["wb.steel_battleaxe"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos righthand"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "steel_battleaxe-req"
@@ -755,16 +896,27 @@ status = "settled"
 [[facts]]
 id = "steel_battleaxe-weapon"
 section = "combat"
-claim = "Weapon: styles Chop (Accurate / Slash / Attack XP); Hack (Aggressive / Slash / Strength XP); Smash (Aggressive / Crush / Strength XP); Block (Defensive / Slash / Defence XP); attack rate 6 ticks."
+claim = "Weapon: styles Chop (Accurate / Slash / Attack XP); Hack (Aggressive / Slash / Strength XP); Smash (Aggressive / Crush / Strength XP); Block (Defensive / Slash / Defence XP)."
 sources = ["c.steel_battleaxe"]
 status = "settled"
 
 [[facts]]
-id = "steel_battleaxe-anim"
+id = "steel_battleaxe-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate 6 ticks"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
+
+[[facts]]
+id = "steel_battleaxe-anim-config"
 section = "animations"
-claim = "slashattack_anim human_axe_hack; crushattack_anim human_blunt_pound; defend_anim human_axe_block; slash_sound baxe_slash; crush_sound dwarf_attack; param_0 equip_blunt."
-sources = ["c.steel_battleaxe"]
-status = "settled"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): slashattack_anim human_axe_hack; crushattack_anim human_blunt_pound; defend_anim human_axe_block; slash_sound baxe_slash; crush_sound dwarf_attack; param_0 equip_blunt"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
 
 [[interactions]]
 id = "adamant_battleaxe-opheld2"
@@ -772,8 +924,8 @@ element = "obj:adamant_battleaxe"
 action = "opheld2 Wield"
 outcome = "unknown"
 status = "unknown"
-impl = "content/647/scripts/levelrequire/scripts/tier30.rs2:11"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier30.rs2:11"
 sources = []
 
 [[interactions]]
@@ -783,8 +935,8 @@ action = "opheld2 Wield below the level check @levelrequire_attack(30,)"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You are not a high enough level to use this item.\" then \"You need to have a ... level of N.\""
-impl = "content/647/scripts/levelrequire/scripts/tier30.rs2:11"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier30.rs2:11"
 sources = []
 
 [[interactions]]
@@ -794,8 +946,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -805,8 +957,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -816,17 +968,18 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
 id = "adamant_battleaxe-examine-2"
 element = "obj:adamant_battleaxe"
 action = "Examine (held, option 10)"
-outcome = "Shows the examine text \"An adamant battleaxe.\"."
-sources = ["c.adamant_battleaxe"]
-status = "settled"
+outcome = "Shows the examine text \"A vicious looking axe.\"."
+sources = ["w.adamant_battleaxe"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -842,9 +995,10 @@ impl = "content/647/scripts/player/scripts/pickup.rs2:6"
 id = "adamant_battleaxe-gexamine"
 element = "obj:adamant_battleaxe"
 action = "Examine (ground)"
-outcome = "Shows the examine text \"An adamant battleaxe.\"."
-sources = ["c.adamant_battleaxe"]
-status = "settled"
+outcome = "Shows the examine text \"A vicious looking axe.\"."
+sources = ["w.adamant_battleaxe"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -860,9 +1014,10 @@ impl = "content/647/scripts/player/scripts/equip.rs2:40"
 id = "adamant_battleaxe-worn-10"
 element = "obj:adamant_battleaxe"
 action = "worn Examine (equipment tab, righthand)"
-outcome = "Shows the examine text \"An adamant battleaxe.\"."
-sources = ["c.adamant_battleaxe"]
-status = "settled"
+outcome = "Shows the examine text \"A vicious looking axe.\"."
+sources = ["w.adamant_battleaxe"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]
@@ -881,8 +1036,8 @@ element = "obj:black_battleaxe"
 action = "opheld2 Wield"
 outcome = "unknown"
 status = "unknown"
-impl = "content/647/scripts/levelrequire/scripts/tier10.rs2:10"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier10.rs2:10"
 sources = []
 
 [[interactions]]
@@ -892,8 +1047,8 @@ action = "opheld2 Wield below the level check @levelrequire_attack(10,)"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You are not a high enough level to use this item.\" then \"You need to have a ... level of N.\""
-impl = "content/647/scripts/levelrequire/scripts/tier10.rs2:10"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier10.rs2:10"
 sources = []
 
 [[interactions]]
@@ -903,8 +1058,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -914,8 +1069,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -925,8 +1080,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -934,8 +1089,9 @@ id = "black_battleaxe-examine-2"
 element = "obj:black_battleaxe"
 action = "Examine (held, option 10)"
 outcome = "Shows the examine text \"A vicious looking axe.\"."
-sources = ["c.black_battleaxe"]
-status = "settled"
+sources = ["w.black_battleaxe"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -952,8 +1108,9 @@ id = "black_battleaxe-gexamine"
 element = "obj:black_battleaxe"
 action = "Examine (ground)"
 outcome = "Shows the examine text \"A vicious looking axe.\"."
-sources = ["c.black_battleaxe"]
-status = "settled"
+sources = ["w.black_battleaxe"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -970,8 +1127,9 @@ id = "black_battleaxe-worn-10"
 element = "obj:black_battleaxe"
 action = "worn Examine (equipment tab, righthand)"
 outcome = "Shows the examine text \"A vicious looking axe.\"."
-sources = ["c.black_battleaxe"]
-status = "settled"
+sources = ["w.black_battleaxe"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]
@@ -990,8 +1148,8 @@ element = "obj:bronze_battleaxe"
 action = "opheld2 Wield"
 outcome = "unknown"
 status = "unknown"
-impl = "content/647/scripts/levelrequire/scripts/tier1.rs2:11"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier1.rs2:11"
 sources = []
 
 [[interactions]]
@@ -1001,8 +1159,8 @@ action = "opheld2 Wield below the level check @levelrequire_attack(1,)"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You are not a high enough level to use this item.\" then \"You need to have a ... level of N.\""
-impl = "content/647/scripts/levelrequire/scripts/tier1.rs2:11"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier1.rs2:11"
 sources = []
 
 [[interactions]]
@@ -1012,8 +1170,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -1023,8 +1181,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -1034,8 +1192,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -1043,8 +1201,9 @@ id = "bronze_battleaxe-examine-2"
 element = "obj:bronze_battleaxe"
 action = "Examine (held, option 10)"
 outcome = "Shows the examine text \"A vicious looking axe.\"."
-sources = ["c.bronze_battleaxe"]
-status = "settled"
+sources = ["w.bronze_battleaxe"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -1061,8 +1220,9 @@ id = "bronze_battleaxe-gexamine"
 element = "obj:bronze_battleaxe"
 action = "Examine (ground)"
 outcome = "Shows the examine text \"A vicious looking axe.\"."
-sources = ["c.bronze_battleaxe"]
-status = "settled"
+sources = ["w.bronze_battleaxe"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -1079,8 +1239,9 @@ id = "bronze_battleaxe-worn-10"
 element = "obj:bronze_battleaxe"
 action = "worn Examine (equipment tab, righthand)"
 outcome = "Shows the examine text \"A vicious looking axe.\"."
-sources = ["c.bronze_battleaxe"]
-status = "settled"
+sources = ["w.bronze_battleaxe"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]
@@ -1099,8 +1260,8 @@ element = "obj:dragon_battleaxe"
 action = "opheld2 Wield"
 outcome = "unknown"
 status = "unknown"
-impl = "content/647/scripts/levelrequire/scripts/tier60.rs2:6"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier60.rs2:6"
 sources = []
 
 [[interactions]]
@@ -1110,8 +1271,8 @@ action = "opheld2 Wield below the level check @levelrequire_heroes_quest_attack(
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You are not a high enough level to use this item.\" then \"You need to have a ... level of N.\""
-impl = "content/647/scripts/levelrequire/scripts/tier60.rs2:6"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier60.rs2:6"
 sources = []
 
 [[interactions]]
@@ -1121,8 +1282,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -1132,8 +1293,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -1143,8 +1304,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -1152,8 +1313,9 @@ id = "dragon_battleaxe-examine-2"
 element = "obj:dragon_battleaxe"
 action = "Examine (held, option 10)"
 outcome = "Shows the examine text \"A vicious looking axe.\"."
-sources = ["c.dragon_battleaxe"]
-status = "settled"
+sources = ["w.dragon_battleaxe"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -1170,8 +1332,9 @@ id = "dragon_battleaxe-gexamine"
 element = "obj:dragon_battleaxe"
 action = "Examine (ground)"
 outcome = "Shows the examine text \"A vicious looking axe.\"."
-sources = ["c.dragon_battleaxe"]
-status = "settled"
+sources = ["w.dragon_battleaxe"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -1188,8 +1351,9 @@ id = "dragon_battleaxe-worn-10"
 element = "obj:dragon_battleaxe"
 action = "worn Examine (equipment tab, righthand)"
 outcome = "Shows the examine text \"A vicious looking axe.\"."
-sources = ["c.dragon_battleaxe"]
-status = "settled"
+sources = ["w.dragon_battleaxe"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]
@@ -1208,8 +1372,8 @@ element = "obj:iron_battleaxe"
 action = "opheld2 Wield"
 outcome = "unknown"
 status = "unknown"
-impl = "content/647/scripts/levelrequire/scripts/tier1.rs2:37"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier1.rs2:37"
 sources = []
 
 [[interactions]]
@@ -1219,8 +1383,8 @@ action = "opheld2 Wield below the level check @levelrequire_attack(1,)"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You are not a high enough level to use this item.\" then \"You need to have a ... level of N.\""
-impl = "content/647/scripts/levelrequire/scripts/tier1.rs2:37"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier1.rs2:37"
 sources = []
 
 [[interactions]]
@@ -1230,8 +1394,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -1241,8 +1405,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -1252,8 +1416,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -1261,8 +1425,9 @@ id = "iron_battleaxe-examine-2"
 element = "obj:iron_battleaxe"
 action = "Examine (held, option 10)"
 outcome = "Shows the examine text \"A vicious looking axe.\"."
-sources = ["c.iron_battleaxe"]
-status = "settled"
+sources = ["w.iron_battleaxe"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -1279,8 +1444,9 @@ id = "iron_battleaxe-gexamine"
 element = "obj:iron_battleaxe"
 action = "Examine (ground)"
 outcome = "Shows the examine text \"A vicious looking axe.\"."
-sources = ["c.iron_battleaxe"]
-status = "settled"
+sources = ["w.iron_battleaxe"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -1297,8 +1463,9 @@ id = "iron_battleaxe-worn-10"
 element = "obj:iron_battleaxe"
 action = "worn Examine (equipment tab, righthand)"
 outcome = "Shows the examine text \"A vicious looking axe.\"."
-sources = ["c.iron_battleaxe"]
-status = "settled"
+sources = ["w.iron_battleaxe"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]
@@ -1317,8 +1484,8 @@ element = "obj:mithril_battleaxe"
 action = "opheld2 Wield"
 outcome = "unknown"
 status = "unknown"
-impl = "content/647/scripts/levelrequire/scripts/tier20.rs2:11"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier20.rs2:11"
 sources = []
 
 [[interactions]]
@@ -1328,8 +1495,8 @@ action = "opheld2 Wield below the level check @levelrequire_attack(20,)"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You are not a high enough level to use this item.\" then \"You need to have a ... level of N.\""
-impl = "content/647/scripts/levelrequire/scripts/tier20.rs2:11"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier20.rs2:11"
 sources = []
 
 [[interactions]]
@@ -1339,8 +1506,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -1350,8 +1517,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -1361,17 +1528,18 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
 id = "mithril_battleaxe-examine-2"
 element = "obj:mithril_battleaxe"
 action = "Examine (held, option 10)"
-outcome = "Shows the examine text \"A mithril battleaxe.\"."
-sources = ["c.mithril_battleaxe"]
-status = "settled"
+outcome = "Shows the examine text \"A vicious looking axe.\"."
+sources = ["w.mithril_battleaxe"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -1387,9 +1555,10 @@ impl = "content/647/scripts/player/scripts/pickup.rs2:6"
 id = "mithril_battleaxe-gexamine"
 element = "obj:mithril_battleaxe"
 action = "Examine (ground)"
-outcome = "Shows the examine text \"A mithril battleaxe.\"."
-sources = ["c.mithril_battleaxe"]
-status = "settled"
+outcome = "Shows the examine text \"A vicious looking axe.\"."
+sources = ["w.mithril_battleaxe"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -1405,9 +1574,10 @@ impl = "content/647/scripts/player/scripts/equip.rs2:40"
 id = "mithril_battleaxe-worn-10"
 element = "obj:mithril_battleaxe"
 action = "worn Examine (equipment tab, righthand)"
-outcome = "Shows the examine text \"A mithril battleaxe.\"."
-sources = ["c.mithril_battleaxe"]
-status = "settled"
+outcome = "Shows the examine text \"A vicious looking axe.\"."
+sources = ["w.mithril_battleaxe"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]
@@ -1426,8 +1596,8 @@ element = "obj:rune_battleaxe"
 action = "opheld2 Wield"
 outcome = "unknown"
 status = "unknown"
-impl = "content/647/scripts/levelrequire/scripts/tier40.rs2:11"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier40.rs2:11"
 sources = []
 
 [[interactions]]
@@ -1437,8 +1607,8 @@ action = "opheld2 Wield below the level check @levelrequire_attack(40,)"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You are not a high enough level to use this item.\" then \"You need to have a ... level of N.\""
-impl = "content/647/scripts/levelrequire/scripts/tier40.rs2:11"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier40.rs2:11"
 sources = []
 
 [[interactions]]
@@ -1448,8 +1618,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -1459,8 +1629,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -1470,17 +1640,18 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
 id = "rune_battleaxe-examine-2"
 element = "obj:rune_battleaxe"
 action = "Examine (held, option 10)"
-outcome = "Shows the examine text \"A rune battleaxe.\"."
-sources = ["c.rune_battleaxe"]
-status = "settled"
+outcome = "Shows the examine text \"A vicious looking axe.\"."
+sources = ["w.rune_battleaxe"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -1496,9 +1667,10 @@ impl = "content/647/scripts/player/scripts/pickup.rs2:6"
 id = "rune_battleaxe-gexamine"
 element = "obj:rune_battleaxe"
 action = "Examine (ground)"
-outcome = "Shows the examine text \"A rune battleaxe.\"."
-sources = ["c.rune_battleaxe"]
-status = "settled"
+outcome = "Shows the examine text \"A vicious looking axe.\"."
+sources = ["w.rune_battleaxe"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -1514,9 +1686,10 @@ impl = "content/647/scripts/player/scripts/equip.rs2:40"
 id = "rune_battleaxe-worn-10"
 element = "obj:rune_battleaxe"
 action = "worn Examine (equipment tab, righthand)"
-outcome = "Shows the examine text \"A rune battleaxe.\"."
-sources = ["c.rune_battleaxe"]
-status = "settled"
+outcome = "Shows the examine text \"A vicious looking axe.\"."
+sources = ["w.rune_battleaxe"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]
@@ -1535,8 +1708,8 @@ element = "obj:steel_battleaxe"
 action = "opheld2 Wield"
 outcome = "unknown"
 status = "unknown"
-impl = "content/647/scripts/levelrequire/scripts/tier5.rs2:11"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier5.rs2:11"
 sources = []
 
 [[interactions]]
@@ -1546,8 +1719,8 @@ action = "opheld2 Wield below the level check @levelrequire_attack(5,)"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You are not a high enough level to use this item.\" then \"You need to have a ... level of N.\""
-impl = "content/647/scripts/levelrequire/scripts/tier5.rs2:11"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier5.rs2:11"
 sources = []
 
 [[interactions]]
@@ -1557,8 +1730,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -1568,8 +1741,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -1579,17 +1752,18 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
 id = "steel_battleaxe-examine-2"
 element = "obj:steel_battleaxe"
 action = "Examine (held, option 10)"
-outcome = "Shows the examine text \"A steel battleaxe.\"."
-sources = ["c.steel_battleaxe"]
-status = "settled"
+outcome = "Shows the examine text \"A vicious looking axe.\"."
+sources = ["w.steel_battleaxe"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -1605,9 +1779,10 @@ impl = "content/647/scripts/player/scripts/pickup.rs2:6"
 id = "steel_battleaxe-gexamine"
 element = "obj:steel_battleaxe"
 action = "Examine (ground)"
-outcome = "Shows the examine text \"A steel battleaxe.\"."
-sources = ["c.steel_battleaxe"]
-status = "settled"
+outcome = "Shows the examine text \"A vicious looking axe.\"."
+sources = ["w.steel_battleaxe"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -1623,9 +1798,10 @@ impl = "content/647/scripts/player/scripts/equip.rs2:40"
 id = "steel_battleaxe-worn-10"
 element = "obj:steel_battleaxe"
 action = "worn Examine (equipment tab, righthand)"
-outcome = "Shows the examine text \"A steel battleaxe.\"."
-sources = ["c.steel_battleaxe"]
-status = "settled"
+outcome = "Shows the examine text \"A vicious looking axe.\"."
+sources = ["w.steel_battleaxe"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]

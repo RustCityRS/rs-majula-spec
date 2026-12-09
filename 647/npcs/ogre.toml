@@ -197,7 +197,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Ogre after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -214,24 +214,67 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "ogre2-identity"
 section = "identity"
-claim = "name 'Ogre'; examine 'A large dim looking humanoid.'; ops: 1=Talk-To, 2=Attack; size 2; wander 3; max range 5; respawn 60 ticks; huntmode cowardly; huntrange 2"
+claim = "name 'Ogre'; ops: 1=Talk-To, 2=Attack; size 2"
 sources = ["c-ogre2"]
 status = "settled"
+
+[[facts]]
+id = "ogre2-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 3; max range 5; respawn 60 ticks; huntmode cowardly; huntrange 2"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "ogre2-examine"
+section = "identity"
+claim = "Examine text \"A large dim looking humanoid.\"."
+sources = ["wiki-ogre"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "ogre2-combat"
 section = "combat"
-claim = "level 53; hitpoints 600; attack 43; defence 43; strength 43; attackbonus 22; strengthbonus 20; damagetype ^crush_style; attackrate 6"
+claim = "level 53; attackbonus 22; strengthbonus 20"
 sources = ["c-ogre2"]
 status = "settled"
 
 [[facts]]
+id = "ogre2-lp"
+section = "combat"
+claim = "Life points: one of 600, 700 (the wiki page covers several variants)."
+sources = ["wiki-ogre"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 600"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "ogre2-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 43; defence 43; strength 43; damagetype ^crush_style; attackrate 6"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "ogre2-anims"
 section = "animations"
-claim = "bas bas_321; attack_anim ogre_attack; defend_anim ogre_block; death_anim ogre_death; attack_sound giant_attack; defend_sound mace_crush; death_sound giant_death"
+claim = "bas bas_321"
 sources = ["c-ogre2"]
 status = "settled"
-note = "IMPL BUG: attack_anim ogre_attack is on skeleton base 321; the npc model is base 1905; defend_anim ogre_block is on skeleton base 321; the npc model is base 1905 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "ogre2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: attack_anim ogre_attack is on skeleton base 321; the npc model is base 1905; defend_anim ogre_block is on skeleton base 321; the npc model is base 1905 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): attack_anim ogre_attack; defend_anim ogre_block; death_anim ogre_death; attack_sound giant_attack; defend_sound mace_crush; death_sound giant_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "ogre2-spawns"
@@ -243,23 +286,68 @@ status = "settled"
 [[facts]]
 id = "godwars_ancient_ogre-identity"
 section = "identity"
-claim = "name 'Ogre'; examine 'Ugly and bad-tempered.'; ops: 2=Attack; size 2; respawn 100 ticks; huntmode cowardly; huntrange 2"
+claim = "name 'Ogre'; ops: 2=Attack; size 2"
 sources = ["c-godwars_ancient_ogre"]
 status = "settled"
+
+[[facts]]
+id = "godwars_ancient_ogre-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): respawn 100 ticks; huntmode cowardly; huntrange 2"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "godwars_ancient_ogre-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"Ugly and bad-tempered.\"; the 2011 wiki Ogre lists 2 examine texts and none is this one: \"Big, ugly, and smelly.\" | \"A large dim looking humanoid.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "godwars_ancient_ogre-combat"
 section = "combat"
-claim = "level 58; hitpoints 700; attack 54; defence 54; strength 54; attackbonus 8; strengthbonus 6; stabdefence 19; slashdefence 23; crushdefence 24; damagetype ^crush_style"
+claim = "level 58; attackbonus 8; strengthbonus 6; stabdefence 19; slashdefence 23; crushdefence 24"
 sources = ["c-godwars_ancient_ogre"]
 status = "settled"
 
 [[facts]]
+id = "godwars_ancient_ogre-lp"
+section = "combat"
+claim = "Life points: one of 600, 700 (the wiki page covers several variants)."
+sources = ["wiki-ogre"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 700"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "godwars_ancient_ogre-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 54; defence 54; strength 54; damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "godwars_ancient_ogre-anims"
 section = "animations"
-claim = "bas bas_321; attack_anim seq_11404; defend_anim seq_11427; death_anim ogre_death; attack_sound moss_giant_attack; defend_sound giant_hit; death_sound giant_death"
+claim = "bas bas_321"
 sources = ["c-godwars_ancient_ogre"]
 status = "settled"
+
+[[facts]]
+id = "godwars_ancient_ogre-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim seq_11404; defend_anim seq_11427; death_anim ogre_death; attack_sound moss_giant_attack; defend_sound giant_hit; death_sound giant_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "godwars_ancient_ogre-spawns"
@@ -271,9 +359,17 @@ status = "settled"
 [[facts]]
 id = "lathastrainingogre-identity"
 section = "identity"
-claim = "name 'Ogre'; examine 'Big, ugly, and smelly.'; ops: 2=Attack; size 2"
+claim = "name 'Ogre'; ops: 2=Attack; size 2"
 sources = ["c-lathastrainingogre"]
 status = "settled"
+
+[[facts]]
+id = "lathastrainingogre-examine"
+section = "identity"
+claim = "Examine text \"Big, ugly, and smelly.\"."
+sources = ["wiki-ogre"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "lathastrainingogre-anims"
@@ -281,7 +377,15 @@ section = "animations"
 claim = "bas bas_1477"
 sources = ["c-lathastrainingogre"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1905; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1905; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1905 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "lathastrainingogre-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1905; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1905; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1905 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "lathastrainingogre-spawns"
@@ -293,24 +397,67 @@ status = "settled"
 [[facts]]
 id = "ogre-identity"
 section = "identity"
-claim = "name 'Ogre'; examine 'A large dim looking humanoid.'; ops: 1=Talk-To, 2=Attack; size 2; wander 3"
+claim = "name 'Ogre'; ops: 1=Talk-To, 2=Attack; size 2"
 sources = ["c-ogre"]
 status = "settled"
+
+[[facts]]
+id = "ogre-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 3"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "ogre-examine"
+section = "identity"
+claim = "Examine text \"A large dim looking humanoid.\"."
+sources = ["wiki-ogre"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "ogre-combat"
 section = "combat"
-claim = "level 53; hitpoints 600; attack 43; defence 43; strength 43; attackbonus 22; strengthbonus 20; attackrate 6"
+claim = "level 53; attackbonus 22; strengthbonus 20"
 sources = ["c-ogre"]
 status = "settled"
 
 [[facts]]
+id = "ogre-lp"
+section = "combat"
+claim = "Life points: one of 600, 700 (the wiki page covers several variants)."
+sources = ["wiki-ogre"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 600"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "ogre-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 43; defence 43; strength 43; attackrate 6"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "ogre-anims"
 section = "animations"
-claim = "bas bas_321; death_anim ogre_death; death_sound giant_death"
+claim = "bas bas_321"
 sources = ["c-ogre"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1905; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1905 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "ogre-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1905; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1905 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): death_anim ogre_death; death_sound giant_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "ogre-spawns"
@@ -322,24 +469,59 @@ status = "settled"
 [[facts]]
 id = "ogre3-identity"
 section = "identity"
-claim = "name 'Ogre'; ops: 1=Talk-To, 2=Attack; size 2; wander 3; max range 5; respawn 60 ticks; huntmode cowardly; huntrange 2"
+claim = "name 'Ogre'; ops: 1=Talk-To, 2=Attack; size 2"
 sources = ["c-ogre3"]
 status = "settled"
+
+[[facts]]
+id = "ogre3-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 3; max range 5; respawn 60 ticks; huntmode cowardly; huntrange 2"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
 
 [[facts]]
 id = "ogre3-combat"
 section = "combat"
-claim = "level 53; hitpoints 600; attack 43; defence 43; strength 43; attackbonus 22; strengthbonus 20; damagetype ^crush_style; attackrate 6"
+claim = "level 53; attackbonus 22; strengthbonus 20"
 sources = ["c-ogre3"]
 status = "settled"
 
 [[facts]]
+id = "ogre3-lp"
+section = "combat"
+claim = "Life points: one of 600, 700 (the wiki page covers several variants)."
+sources = ["wiki-ogre"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 600"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "ogre3-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 43; defence 43; strength 43; damagetype ^crush_style; attackrate 6"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "ogre3-anims"
 section = "animations"
-claim = "bas bas_321; attack_anim ogre_attack; defend_anim ogre_block; death_anim ogre_death; attack_sound giant_attack; defend_sound mace_crush; death_sound giant_death"
+claim = "bas bas_321"
 sources = ["c-ogre3"]
 status = "settled"
-note = "IMPL BUG: attack_anim ogre_attack is on skeleton base 321; the npc model is base 1905; defend_anim ogre_block is on skeleton base 321; the npc model is base 1905 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "ogre3-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: attack_anim ogre_attack is on skeleton base 321; the npc model is base 1905; defend_anim ogre_block is on skeleton base 321; the npc model is base 1905 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): attack_anim ogre_attack; defend_anim ogre_block; death_anim ogre_death; attack_sound giant_attack; defend_sound mace_crush; death_sound giant_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "ogre3-spawns"
@@ -351,24 +533,58 @@ status = "settled"
 [[facts]]
 id = "ogre4-identity"
 section = "identity"
-claim = "name 'Ogre'; examine 'A large dim looking humanoid.'; ops: 1=Talk-To, 2=Attack; size 2"
+claim = "name 'Ogre'; ops: 1=Talk-To, 2=Attack; size 2"
 sources = ["c-ogre4"]
 status = "settled"
+
+[[facts]]
+id = "ogre4-examine"
+section = "identity"
+claim = "Examine text \"A large dim looking humanoid.\"."
+sources = ["wiki-ogre"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "ogre4-combat"
 section = "combat"
-claim = "level 53; hitpoints 600; attack 43; defence 43; strength 43; attackbonus 22; strengthbonus 20; attackrate 6"
+claim = "level 53; attackbonus 22; strengthbonus 20"
 sources = ["c-ogre4"]
 status = "settled"
 
 [[facts]]
+id = "ogre4-lp"
+section = "combat"
+claim = "Life points: one of 600, 700 (the wiki page covers several variants)."
+sources = ["wiki-ogre"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 600"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "ogre4-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 43; defence 43; strength 43; attackrate 6"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "ogre4-anims"
 section = "animations"
-claim = "bas bas_321; death_anim ogre_death; death_sound giant_death"
+claim = "bas bas_321"
 sources = ["c-ogre4"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1905; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1905 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "ogre4-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1905; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1905 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): death_anim ogre_death; death_sound giant_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "ogre4-spawns"
@@ -380,23 +596,59 @@ status = "settled"
 [[facts]]
 id = "godwars_ancient_ogre2-identity"
 section = "identity"
-claim = "name 'Ogre'; ops: 2=Attack; size 2; respawn 100 ticks; huntmode cowardly; huntrange 2"
+claim = "name 'Ogre'; ops: 2=Attack; size 2"
 sources = ["c-godwars_ancient_ogre2"]
 status = "settled"
+
+[[facts]]
+id = "godwars_ancient_ogre2-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): respawn 100 ticks; huntmode cowardly; huntrange 2"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
 
 [[facts]]
 id = "godwars_ancient_ogre2-combat"
 section = "combat"
-claim = "level 58; hitpoints 700; attack 54; defence 54; strength 54; attackbonus 8; strengthbonus 6; stabdefence 19; slashdefence 23; crushdefence 24; damagetype ^crush_style"
+claim = "level 58; attackbonus 8; strengthbonus 6; stabdefence 19; slashdefence 23; crushdefence 24"
 sources = ["c-godwars_ancient_ogre2"]
 status = "settled"
 
 [[facts]]
+id = "godwars_ancient_ogre2-lp"
+section = "combat"
+claim = "Life points: one of 600, 700 (the wiki page covers several variants)."
+sources = ["wiki-ogre"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 700"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "godwars_ancient_ogre2-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 54; defence 54; strength 54; damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "godwars_ancient_ogre2-anims"
 section = "animations"
-claim = "bas bas_321; attack_anim seq_11404; defend_anim seq_11427; death_anim ogre_death; attack_sound moss_giant_attack; defend_sound giant_hit; death_sound giant_death"
+claim = "bas bas_321"
 sources = ["c-godwars_ancient_ogre2"]
 status = "settled"
+
+[[facts]]
+id = "godwars_ancient_ogre2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim seq_11404; defend_anim seq_11427; death_anim ogre_death; attack_sound moss_giant_attack; defend_sound giant_hit; death_sound giant_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "godwars_ancient_ogre2-spawns"
@@ -408,23 +660,59 @@ status = "settled"
 [[facts]]
 id = "godwars_ancient_ogre3-identity"
 section = "identity"
-claim = "name 'Ogre'; ops: 2=Attack; size 2; respawn 100 ticks; huntmode cowardly; huntrange 2"
+claim = "name 'Ogre'; ops: 2=Attack; size 2"
 sources = ["c-godwars_ancient_ogre3"]
 status = "settled"
+
+[[facts]]
+id = "godwars_ancient_ogre3-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): respawn 100 ticks; huntmode cowardly; huntrange 2"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
 
 [[facts]]
 id = "godwars_ancient_ogre3-combat"
 section = "combat"
-claim = "level 58; hitpoints 700; attack 54; defence 54; strength 54; attackbonus 8; strengthbonus 6; stabdefence 19; slashdefence 23; crushdefence 24; damagetype ^crush_style"
+claim = "level 58; attackbonus 8; strengthbonus 6; stabdefence 19; slashdefence 23; crushdefence 24"
 sources = ["c-godwars_ancient_ogre3"]
 status = "settled"
 
 [[facts]]
+id = "godwars_ancient_ogre3-lp"
+section = "combat"
+claim = "Life points: one of 600, 700 (the wiki page covers several variants)."
+sources = ["wiki-ogre"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 700"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "godwars_ancient_ogre3-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 54; defence 54; strength 54; damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "godwars_ancient_ogre3-anims"
 section = "animations"
-claim = "bas bas_321; attack_anim seq_11404; defend_anim seq_11427; death_anim ogre_death; attack_sound moss_giant_attack; defend_sound giant_hit; death_sound giant_death"
+claim = "bas bas_321"
 sources = ["c-godwars_ancient_ogre3"]
 status = "settled"
+
+[[facts]]
+id = "godwars_ancient_ogre3-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim seq_11404; defend_anim seq_11427; death_anim ogre_death; attack_sound moss_giant_attack; defend_sound giant_hit; death_sound giant_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "godwars_ancient_ogre3-spawns"

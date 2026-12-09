@@ -249,7 +249,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Fire giant after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -266,23 +266,67 @@ gapkind = "wiki drop item missing from our table"
 [[facts]]
 id = "firegiant-identity"
 section = "identity"
-claim = "name 'Fire giant'; examine 'A very large elemental adversary.'; ops: 2=Attack; size 2; wander 3; max range 5; respawn 60 ticks; huntmode cowardly; huntrange 2"
+claim = "name 'Fire giant'; ops: 2=Attack; size 2"
 sources = ["c-firegiant"]
 status = "settled"
+
+[[facts]]
+id = "firegiant-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 3; max range 5; respawn 60 ticks; huntmode cowardly; huntrange 2"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "firegiant-examine"
+section = "identity"
+claim = "Examine text \"A very large elemental adversary.\"."
+sources = ["wiki-fire-giant"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "firegiant-combat"
 section = "combat"
-claim = "level 86; hitpoints 1110; attack 65; defence 65; strength 65; attackbonus 29; strengthbonus 31; slashdefence 3; crushdefence 2; damagetype ^slash_style; attackrate 5"
+claim = "level 86; attackbonus 29; strengthbonus 31; slashdefence 3; crushdefence 2"
 sources = ["c-firegiant"]
 status = "settled"
 
 [[facts]]
+id = "firegiant-lp"
+section = "combat"
+claim = "Life points 1110."
+sources = ["wiki-fire-giant"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 1110"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "firegiant-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 65; defence 65; strength 65; damagetype ^slash_style; attackrate 5"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "firegiant-anims"
 section = "animations"
-claim = "bas bas_55; attack_anim giant_update_fire_attack; defend_anim giant_update_fire_defend; death_anim giant_update_fire_death; attack_sound moss_giant_attack; defend_sound giant_hit; death_sound giant_death"
+claim = "bas bas_55"
 sources = ["c-firegiant"]
 status = "settled"
+
+[[facts]]
+id = "firegiant-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim giant_update_fire_attack; defend_anim giant_update_fire_defend; death_anim giant_update_fire_death; attack_sound moss_giant_attack; defend_sound giant_hit; death_sound giant_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "firegiant-spawns"
@@ -294,23 +338,68 @@ status = "settled"
 [[facts]]
 id = "firegiant_big-identity"
 section = "identity"
-claim = "name 'Fire giant'; examine 'His beard seems to have a life of its own.'; ops: 2=Attack; size 2; wander 3; max range 5; respawn 60 ticks; huntmode cowardly; huntrange 2"
+claim = "name 'Fire giant'; ops: 2=Attack; size 2"
 sources = ["c-firegiant_big"]
 status = "settled"
+
+[[facts]]
+id = "firegiant_big-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 3; max range 5; respawn 60 ticks; huntmode cowardly; huntrange 2"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "firegiant_big-examine"
+section = "identity"
+claim = "Examine text \"A very large elemental adversary.\"."
+sources = ["wiki-fire-giant"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"His beard seems to have a life of its own.\"; the 2011 wiki writes \"A very large elemental adversary.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "firegiant_big-combat"
 section = "combat"
-claim = "level 86; hitpoints 1110; attack 65; defence 65; strength 65; attackbonus 29; strengthbonus 31; slashdefence 3; crushdefence 2; damagetype ^slash_style; attackrate 5"
+claim = "level 86; attackbonus 29; strengthbonus 31; slashdefence 3; crushdefence 2"
 sources = ["c-firegiant_big"]
 status = "settled"
 
 [[facts]]
+id = "firegiant_big-lp"
+section = "combat"
+claim = "Life points 1110."
+sources = ["wiki-fire-giant"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 1110"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "firegiant_big-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 65; defence 65; strength 65; damagetype ^slash_style; attackrate 5"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "firegiant_big-anims"
 section = "animations"
-claim = "bas bas_55; attack_anim giant_update_fire_attack; defend_anim giant_update_fire_defend; death_anim giant_update_fire_death; attack_sound moss_giant_attack; defend_sound giant_hit; death_sound giant_death"
+claim = "bas bas_55"
 sources = ["c-firegiant_big"]
 status = "settled"
+
+[[facts]]
+id = "firegiant_big-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim giant_update_fire_attack; defend_anim giant_update_fire_defend; death_anim giant_update_fire_death; attack_sound moss_giant_attack; defend_sound giant_hit; death_sound giant_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "firegiant_big-spawns"
@@ -322,23 +411,67 @@ status = "settled"
 [[facts]]
 id = "firegiant_big2-identity"
 section = "identity"
-claim = "name 'Fire giant'; examine 'A very large elemental adversary.'; ops: 2=Attack; size 2; wander 3; max range 5; respawn 60 ticks; huntmode cowardly; huntrange 2"
+claim = "name 'Fire giant'; ops: 2=Attack; size 2"
 sources = ["c-firegiant_big2"]
 status = "settled"
+
+[[facts]]
+id = "firegiant_big2-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 3; max range 5; respawn 60 ticks; huntmode cowardly; huntrange 2"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "firegiant_big2-examine"
+section = "identity"
+claim = "Examine text \"A very large elemental adversary.\"."
+sources = ["wiki-fire-giant"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "firegiant_big2-combat"
 section = "combat"
-claim = "level 86; hitpoints 1110; attack 65; defence 65; strength 65; attackbonus 29; strengthbonus 31; slashdefence 3; crushdefence 2; damagetype ^slash_style; attackrate 5"
+claim = "level 86; attackbonus 29; strengthbonus 31; slashdefence 3; crushdefence 2"
 sources = ["c-firegiant_big2"]
 status = "settled"
 
 [[facts]]
+id = "firegiant_big2-lp"
+section = "combat"
+claim = "Life points 1110."
+sources = ["wiki-fire-giant"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 1110"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "firegiant_big2-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 65; defence 65; strength 65; damagetype ^slash_style; attackrate 5"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "firegiant_big2-anims"
 section = "animations"
-claim = "bas bas_56; attack_anim giant_update_fire_attack; defend_anim giant_update_fire_defend; death_anim giant_update_fire_death; attack_sound moss_giant_attack; defend_sound giant_hit; death_sound giant_death"
+claim = "bas bas_56"
 sources = ["c-firegiant_big2"]
 status = "settled"
+
+[[facts]]
+id = "firegiant_big2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim giant_update_fire_attack; defend_anim giant_update_fire_defend; death_anim giant_update_fire_death; attack_sound moss_giant_attack; defend_sound giant_hit; death_sound giant_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "firegiant_big2-spawns"
@@ -350,23 +483,67 @@ status = "settled"
 [[facts]]
 id = "firegiant_big3-identity"
 section = "identity"
-claim = "name 'Fire giant'; examine 'A very large elemental adversary.'; ops: 2=Attack; size 2; wander 3; max range 5; respawn 60 ticks; huntmode cowardly; huntrange 2"
+claim = "name 'Fire giant'; ops: 2=Attack; size 2"
 sources = ["c-firegiant_big3"]
 status = "settled"
+
+[[facts]]
+id = "firegiant_big3-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 3; max range 5; respawn 60 ticks; huntmode cowardly; huntrange 2"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "firegiant_big3-examine"
+section = "identity"
+claim = "Examine text \"A very large elemental adversary.\"."
+sources = ["wiki-fire-giant"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "firegiant_big3-combat"
 section = "combat"
-claim = "level 86; hitpoints 1110; attack 65; defence 65; strength 65; attackbonus 29; strengthbonus 31; slashdefence 3; crushdefence 2; damagetype ^slash_style; attackrate 5"
+claim = "level 86; attackbonus 29; strengthbonus 31; slashdefence 3; crushdefence 2"
 sources = ["c-firegiant_big3"]
 status = "settled"
 
 [[facts]]
+id = "firegiant_big3-lp"
+section = "combat"
+claim = "Life points 1110."
+sources = ["wiki-fire-giant"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 1110"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "firegiant_big3-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 65; defence 65; strength 65; damagetype ^slash_style; attackrate 5"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "firegiant_big3-anims"
 section = "animations"
-claim = "bas bas_56; attack_anim giant_update_fire_attack; defend_anim giant_update_fire_defend; death_anim giant_update_fire_death; attack_sound moss_giant_attack; defend_sound giant_hit; death_sound giant_death"
+claim = "bas bas_56"
 sources = ["c-firegiant_big3"]
 status = "settled"
+
+[[facts]]
+id = "firegiant_big3-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim giant_update_fire_attack; defend_anim giant_update_fire_defend; death_anim giant_update_fire_death; attack_sound moss_giant_attack; defend_sound giant_hit; death_sound giant_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "firegiant_big3-spawns"
@@ -378,23 +555,67 @@ status = "settled"
 [[facts]]
 id = "firegiant2-identity"
 section = "identity"
-claim = "name 'Fire giant'; examine 'A very large elemental adversary.'; ops: 2=Attack; size 2; wander 3; max range 5; respawn 60 ticks; huntmode cowardly; huntrange 2"
+claim = "name 'Fire giant'; ops: 2=Attack; size 2"
 sources = ["c-firegiant2"]
 status = "settled"
+
+[[facts]]
+id = "firegiant2-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 3; max range 5; respawn 60 ticks; huntmode cowardly; huntrange 2"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "firegiant2-examine"
+section = "identity"
+claim = "Examine text \"A very large elemental adversary.\"."
+sources = ["wiki-fire-giant"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "firegiant2-combat"
 section = "combat"
-claim = "level 86; hitpoints 1110; attack 65; defence 65; strength 65; attackbonus 29; strengthbonus 31; slashdefence 3; crushdefence 2; damagetype ^slash_style; attackrate 5"
+claim = "level 86; attackbonus 29; strengthbonus 31; slashdefence 3; crushdefence 2"
 sources = ["c-firegiant2"]
 status = "settled"
 
 [[facts]]
+id = "firegiant2-lp"
+section = "combat"
+claim = "Life points 1110."
+sources = ["wiki-fire-giant"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 1110"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "firegiant2-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 65; defence 65; strength 65; damagetype ^slash_style; attackrate 5"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "firegiant2-anims"
 section = "animations"
-claim = "bas bas_56; attack_anim giant_update_fire_attack; defend_anim giant_update_fire_defend; death_anim giant_update_fire_death; attack_sound moss_giant_attack; defend_sound giant_hit; death_sound giant_death"
+claim = "bas bas_56"
 sources = ["c-firegiant2"]
 status = "settled"
+
+[[facts]]
+id = "firegiant2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim giant_update_fire_attack; defend_anim giant_update_fire_defend; death_anim giant_update_fire_death; attack_sound moss_giant_attack; defend_sound giant_hit; death_sound giant_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "firegiant2-spawns"
@@ -406,23 +627,67 @@ status = "settled"
 [[facts]]
 id = "firegiant3-identity"
 section = "identity"
-claim = "name 'Fire giant'; examine 'A very large elemental adversary.'; ops: 2=Attack; size 2; wander 3; max range 5; respawn 60 ticks; huntmode cowardly; huntrange 2"
+claim = "name 'Fire giant'; ops: 2=Attack; size 2"
 sources = ["c-firegiant3"]
 status = "settled"
+
+[[facts]]
+id = "firegiant3-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 3; max range 5; respawn 60 ticks; huntmode cowardly; huntrange 2"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "firegiant3-examine"
+section = "identity"
+claim = "Examine text \"A very large elemental adversary.\"."
+sources = ["wiki-fire-giant"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "firegiant3-combat"
 section = "combat"
-claim = "level 86; hitpoints 1110; attack 65; defence 65; strength 65; attackbonus 29; strengthbonus 31; slashdefence 3; crushdefence 2; damagetype ^slash_style; attackrate 5"
+claim = "level 86; attackbonus 29; strengthbonus 31; slashdefence 3; crushdefence 2"
 sources = ["c-firegiant3"]
 status = "settled"
 
 [[facts]]
+id = "firegiant3-lp"
+section = "combat"
+claim = "Life points 1110."
+sources = ["wiki-fire-giant"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 1110"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "firegiant3-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 65; defence 65; strength 65; damagetype ^slash_style; attackrate 5"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "firegiant3-anims"
 section = "animations"
-claim = "bas bas_56; attack_anim giant_update_fire_attack; defend_anim giant_update_fire_defend; death_anim giant_update_fire_death; attack_sound moss_giant_attack; defend_sound giant_hit; death_sound giant_death"
+claim = "bas bas_56"
 sources = ["c-firegiant3"]
 status = "settled"
+
+[[facts]]
+id = "firegiant3-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim giant_update_fire_attack; defend_anim giant_update_fire_defend; death_anim giant_update_fire_death; attack_sound moss_giant_attack; defend_sound giant_hit; death_sound giant_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "firegiant3-spawns"
@@ -439,18 +704,54 @@ sources = ["c-dsd_firegiant"]
 status = "settled"
 
 [[facts]]
+id = "dsd_firegiant-examine"
+section = "identity"
+claim = "Examine text \"A very large elemental adversary.\"."
+sources = ["wiki-fire-giant"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "dsd_firegiant-combat"
 section = "combat"
-claim = "level 86; hitpoints 1110; attack 65; defence 65; strength 65; attackbonus 29; strengthbonus 31; slashdefence 3; crushdefence 2; damagetype ^slash_style; attackrate 5"
+claim = "level 86; attackbonus 29; strengthbonus 31; slashdefence 3; crushdefence 2"
 sources = ["c-dsd_firegiant"]
 status = "settled"
 
 [[facts]]
+id = "dsd_firegiant-lp"
+section = "combat"
+claim = "Life points 1110."
+sources = ["wiki-fire-giant"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 1110"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "dsd_firegiant-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 65; defence 65; strength 65; damagetype ^slash_style; attackrate 5"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "dsd_firegiant-anims"
 section = "animations"
-claim = "bas bas_55; attack_anim giant_update_fire_attack; defend_anim giant_update_fire_defend; death_anim giant_update_fire_death; attack_sound moss_giant_attack; defend_sound giant_hit; death_sound giant_death"
+claim = "bas bas_55"
 sources = ["c-dsd_firegiant"]
 status = "settled"
+
+[[facts]]
+id = "dsd_firegiant-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim giant_update_fire_attack; defend_anim giant_update_fire_defend; death_anim giant_update_fire_death; attack_sound moss_giant_attack; defend_sound giant_hit; death_sound giant_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "dsd_firegiant-spawns"
@@ -467,18 +768,54 @@ sources = ["c-dsd_firegiant2"]
 status = "settled"
 
 [[facts]]
+id = "dsd_firegiant2-examine"
+section = "identity"
+claim = "Examine text \"A very large elemental adversary.\"."
+sources = ["wiki-fire-giant"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "dsd_firegiant2-combat"
 section = "combat"
-claim = "level 86; hitpoints 1110; attack 65; defence 65; strength 65; attackbonus 29; strengthbonus 31; slashdefence 3; crushdefence 2; damagetype ^slash_style; attackrate 5"
+claim = "level 86; attackbonus 29; strengthbonus 31; slashdefence 3; crushdefence 2"
 sources = ["c-dsd_firegiant2"]
 status = "settled"
 
 [[facts]]
+id = "dsd_firegiant2-lp"
+section = "combat"
+claim = "Life points 1110."
+sources = ["wiki-fire-giant"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 1110"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "dsd_firegiant2-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 65; defence 65; strength 65; damagetype ^slash_style; attackrate 5"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "dsd_firegiant2-anims"
 section = "animations"
-claim = "bas bas_56; attack_anim giant_update_fire_attack; defend_anim giant_update_fire_defend; death_anim giant_update_fire_death; attack_sound moss_giant_attack; defend_sound giant_hit; death_sound giant_death"
+claim = "bas bas_56"
 sources = ["c-dsd_firegiant2"]
 status = "settled"
+
+[[facts]]
+id = "dsd_firegiant2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim giant_update_fire_attack; defend_anim giant_update_fire_defend; death_anim giant_update_fire_death; attack_sound moss_giant_attack; defend_sound giant_hit; death_sound giant_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "dsd_firegiant2-spawns"
@@ -495,12 +832,29 @@ sources = ["c-rand_fire_giant_1"]
 status = "settled"
 
 [[facts]]
+id = "rand_fire_giant_1-examine"
+section = "identity"
+claim = "Examine text \"A very large elemental adversary.\"."
+sources = ["wiki-fire-giant"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "rand_fire_giant_1-anims"
 section = "animations"
 claim = "bas bas_55"
 sources = ["c-rand_fire_giant_1"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1081; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1081; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1081 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_fire_giant_1-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1081; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1081; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1081 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_fire_giant_1-spawns"
@@ -517,12 +871,29 @@ sources = ["c-rand_fire_giant_2"]
 status = "settled"
 
 [[facts]]
+id = "rand_fire_giant_2-examine"
+section = "identity"
+claim = "Examine text \"A very large elemental adversary.\"."
+sources = ["wiki-fire-giant"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "rand_fire_giant_2-anims"
 section = "animations"
 claim = "bas bas_55"
 sources = ["c-rand_fire_giant_2"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1081; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1081; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1081 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_fire_giant_2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1081; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1081; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1081 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_fire_giant_2-spawns"
@@ -539,12 +910,29 @@ sources = ["c-rand_fire_giant_3"]
 status = "settled"
 
 [[facts]]
+id = "rand_fire_giant_3-examine"
+section = "identity"
+claim = "Examine text \"A very large elemental adversary.\"."
+sources = ["wiki-fire-giant"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "rand_fire_giant_3-anims"
 section = "animations"
 claim = "bas bas_55"
 sources = ["c-rand_fire_giant_3"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1081; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1081; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1081 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_fire_giant_3-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1081; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1081; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1081 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_fire_giant_3-spawns"
@@ -561,12 +949,29 @@ sources = ["c-rand_fire_giant_4"]
 status = "settled"
 
 [[facts]]
+id = "rand_fire_giant_4-examine"
+section = "identity"
+claim = "Examine text \"A very large elemental adversary.\"."
+sources = ["wiki-fire-giant"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "rand_fire_giant_4-anims"
 section = "animations"
 claim = "bas bas_55"
 sources = ["c-rand_fire_giant_4"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1081; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1081; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1081 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_fire_giant_4-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1081; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1081; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1081 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_fire_giant_4-spawns"
@@ -583,12 +988,29 @@ sources = ["c-rand_fire_giant_5"]
 status = "settled"
 
 [[facts]]
+id = "rand_fire_giant_5-examine"
+section = "identity"
+claim = "Examine text \"A very large elemental adversary.\"."
+sources = ["wiki-fire-giant"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "rand_fire_giant_5-anims"
 section = "animations"
 claim = "bas bas_55"
 sources = ["c-rand_fire_giant_5"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1081; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1081; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1081 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_fire_giant_5-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1081; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1081; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1081 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_fire_giant_5-spawns"
@@ -605,12 +1027,29 @@ sources = ["c-rand_fire_giant_6"]
 status = "settled"
 
 [[facts]]
+id = "rand_fire_giant_6-examine"
+section = "identity"
+claim = "Examine text \"A very large elemental adversary.\"."
+sources = ["wiki-fire-giant"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "rand_fire_giant_6-anims"
 section = "animations"
 claim = "bas bas_55"
 sources = ["c-rand_fire_giant_6"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1081; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1081; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1081 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_fire_giant_6-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1081; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1081; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1081 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_fire_giant_6-spawns"
@@ -627,12 +1066,29 @@ sources = ["c-rand_fire_giant_7"]
 status = "settled"
 
 [[facts]]
+id = "rand_fire_giant_7-examine"
+section = "identity"
+claim = "Examine text \"A very large elemental adversary.\"."
+sources = ["wiki-fire-giant"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "rand_fire_giant_7-anims"
 section = "animations"
 claim = "bas bas_55"
 sources = ["c-rand_fire_giant_7"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1081; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1081; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1081 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_fire_giant_7-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1081; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1081; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1081 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_fire_giant_7-spawns"
@@ -649,12 +1105,29 @@ sources = ["c-rand_fire_giant_8"]
 status = "settled"
 
 [[facts]]
+id = "rand_fire_giant_8-examine"
+section = "identity"
+claim = "Examine text \"A very large elemental adversary.\"."
+sources = ["wiki-fire-giant"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "rand_fire_giant_8-anims"
 section = "animations"
 claim = "bas bas_55"
 sources = ["c-rand_fire_giant_8"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1081; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1081; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1081 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_fire_giant_8-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1081; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1081; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1081 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_fire_giant_8-spawns"

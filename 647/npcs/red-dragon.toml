@@ -217,7 +217,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Red dragon after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -234,38 +234,52 @@ gapkind = "wiki drop item missing from our table"
 [[facts]]
 id = "red_dragon-identity"
 section = "identity"
-claim = "name 'Red dragon'; examine 'Its scales seem to be made of iron.'; ops: 2=Attack; size 4; wander 10; max range 12; respawn 60 ticks; huntmode cowardly; huntrange 4"
+claim = "name 'Red dragon'; ops: 2=Attack; size 4"
 sources = ["c-red_dragon"]
 status = "settled"
+
+[[facts]]
+id = "red_dragon-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 10; max range 12; respawn 60 ticks; huntmode cowardly; huntrange 4"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "red_dragon-examine"
+section = "identity"
+claim = "Examine text \"A big powerful dragon.\"."
+sources = ["wiki-red-dragon"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"Its scales seem to be made of iron.\"; the 2011 wiki writes \"A big powerful dragon.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "red_dragon-combat"
 section = "combat"
-claim = "level 152; hitpoints 1520; attack 130; defence 130; strength 130; stabdefence 50; slashdefence 70; crushdefence 70; magicdefence 60; rangedefence 50; damagetype ^slash_style"
+claim = "level 152; stabdefence 50; slashdefence 70; crushdefence 70; magicdefence 60; rangedefence 50"
 sources = ["c-red_dragon"]
 status = "settled"
 
 [[facts]]
-id = "red_dragon-lp-conflict"
+id = "red_dragon-lp"
 section = "combat"
-claim = "life points of red_dragon"
-status = "conflict"
+claim = "Life points 1400."
+sources = ["wiki-red-dragon"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 1520; the 2011 wiki Red dragon lists LP 1400."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "red_dragon-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 130; defence 130; strength 130; damagetype ^slash_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 1520"
-sources = ["c-red_dragon"]
-[[facts.alternatives]]
-claim = "2011 wiki Red dragon lists LP 1400"
-sources = ["wiki-red-dragon"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 1520"
-sources = ["c-red_dragon"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Red dragon lists LP 1400"
-sources = ["wiki-red-dragon"]
 
 [[facts]]
 id = "red_dragon-void"
@@ -278,9 +292,18 @@ needs = "a May 2011 source; Void is 634"
 [[facts]]
 id = "red_dragon-anims"
 section = "animations"
-claim = "bas bas_1852; attack_anim dragon_attack; defend_anim dragon_block; death_anim dragon_death; attack_sound dragon_attack; defend_sound dragon_hit; death_sound dragon_death"
+claim = "bas bas_1852"
 sources = ["c-red_dragon"]
 status = "settled"
+
+[[facts]]
+id = "red_dragon-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim dragon_attack; defend_anim dragon_block; death_anim dragon_death; attack_sound dragon_attack; defend_sound dragon_hit; death_sound dragon_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "red_dragon-spawns"
@@ -292,45 +315,68 @@ status = "settled"
 [[facts]]
 id = "red_dragon2-identity"
 section = "identity"
-claim = "name 'Red dragon'; ops: 2=Attack; size 4; wander 10; max range 12; respawn 60 ticks; huntmode cowardly; huntrange 4"
+claim = "name 'Red dragon'; ops: 2=Attack; size 4"
 sources = ["c-red_dragon2"]
 status = "settled"
+
+[[facts]]
+id = "red_dragon2-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 10; max range 12; respawn 60 ticks; huntmode cowardly; huntrange 4"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "red_dragon2-examine"
+section = "identity"
+claim = "Examine text \"A big powerful dragon.\"."
+sources = ["wiki-red-dragon"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "red_dragon2-combat"
 section = "combat"
-claim = "level 152; hitpoints 1520; attack 130; defence 130; strength 130; stabdefence 50; slashdefence 70; crushdefence 70; magicdefence 60; rangedefence 50; damagetype ^slash_style"
+claim = "level 152; stabdefence 50; slashdefence 70; crushdefence 70; magicdefence 60; rangedefence 50"
 sources = ["c-red_dragon2"]
 status = "settled"
 
 [[facts]]
-id = "red_dragon2-lp-conflict"
+id = "red_dragon2-lp"
 section = "combat"
-claim = "life points of red_dragon2"
-status = "conflict"
+claim = "Life points 1400."
+sources = ["wiki-red-dragon"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 1520; the 2011 wiki Red dragon lists LP 1400."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "red_dragon2-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 130; defence 130; strength 130; damagetype ^slash_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 1520"
-sources = ["c-red_dragon2"]
-[[facts.alternatives]]
-claim = "2011 wiki Red dragon lists LP 1400"
-sources = ["wiki-red-dragon"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 1520"
-sources = ["c-red_dragon2"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Red dragon lists LP 1400"
-sources = ["wiki-red-dragon"]
 
 [[facts]]
 id = "red_dragon2-anims"
 section = "animations"
-claim = "bas bas_1852; attack_anim dragon_attack; defend_anim dragon_block; death_anim dragon_death; attack_sound dragon_attack; defend_sound dragon_hit; death_sound dragon_death"
+claim = "bas bas_1852"
 sources = ["c-red_dragon2"]
 status = "settled"
+
+[[facts]]
+id = "red_dragon2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim dragon_attack; defend_anim dragon_block; death_anim dragon_death; attack_sound dragon_attack; defend_sound dragon_hit; death_sound dragon_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "red_dragon2-spawns"
@@ -342,45 +388,68 @@ status = "settled"
 [[facts]]
 id = "red_dragon3-identity"
 section = "identity"
-claim = "name 'Red dragon'; ops: 2=Attack; size 4; wander 10; max range 12; respawn 60 ticks; huntmode cowardly; huntrange 4"
+claim = "name 'Red dragon'; ops: 2=Attack; size 4"
 sources = ["c-red_dragon3"]
 status = "settled"
+
+[[facts]]
+id = "red_dragon3-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 10; max range 12; respawn 60 ticks; huntmode cowardly; huntrange 4"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "red_dragon3-examine"
+section = "identity"
+claim = "Examine text \"A big powerful dragon.\"."
+sources = ["wiki-red-dragon"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "red_dragon3-combat"
 section = "combat"
-claim = "level 152; hitpoints 1520; attack 130; defence 130; strength 130; stabdefence 50; slashdefence 70; crushdefence 70; magicdefence 60; rangedefence 50; damagetype ^slash_style"
+claim = "level 152; stabdefence 50; slashdefence 70; crushdefence 70; magicdefence 60; rangedefence 50"
 sources = ["c-red_dragon3"]
 status = "settled"
 
 [[facts]]
-id = "red_dragon3-lp-conflict"
+id = "red_dragon3-lp"
 section = "combat"
-claim = "life points of red_dragon3"
-status = "conflict"
+claim = "Life points 1400."
+sources = ["wiki-red-dragon"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 1520; the 2011 wiki Red dragon lists LP 1400."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "red_dragon3-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 130; defence 130; strength 130; damagetype ^slash_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 1520"
-sources = ["c-red_dragon3"]
-[[facts.alternatives]]
-claim = "2011 wiki Red dragon lists LP 1400"
-sources = ["wiki-red-dragon"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 1520"
-sources = ["c-red_dragon3"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Red dragon lists LP 1400"
-sources = ["wiki-red-dragon"]
 
 [[facts]]
 id = "red_dragon3-anims"
 section = "animations"
-claim = "bas bas_1852; attack_anim dragon_attack; defend_anim dragon_block; death_anim dragon_death; attack_sound dragon_attack; defend_sound dragon_hit; death_sound dragon_death"
+claim = "bas bas_1852"
 sources = ["c-red_dragon3"]
 status = "settled"
+
+[[facts]]
+id = "red_dragon3-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim dragon_attack; defend_anim dragon_block; death_anim dragon_death; attack_sound dragon_attack; defend_sound dragon_hit; death_sound dragon_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "red_dragon3-spawns"
@@ -392,45 +461,67 @@ status = "settled"
 [[facts]]
 id = "red_dragon4-identity"
 section = "identity"
-claim = "name 'Red dragon'; examine 'A big powerful dragon.'; ops: 2=Attack; size 4; wander 10; max range 12; respawn 60 ticks; huntmode cowardly; huntrange 4"
+claim = "name 'Red dragon'; ops: 2=Attack; size 4"
 sources = ["c-red_dragon4"]
 status = "settled"
+
+[[facts]]
+id = "red_dragon4-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 10; max range 12; respawn 60 ticks; huntmode cowardly; huntrange 4"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "red_dragon4-examine"
+section = "identity"
+claim = "Examine text \"A big powerful dragon.\"."
+sources = ["wiki-red-dragon"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "red_dragon4-combat"
 section = "combat"
-claim = "level 152; hitpoints 1520; attack 130; defence 130; strength 130; stabdefence 50; slashdefence 70; crushdefence 70; magicdefence 60; rangedefence 50; damagetype ^slash_style"
+claim = "level 152; stabdefence 50; slashdefence 70; crushdefence 70; magicdefence 60; rangedefence 50"
 sources = ["c-red_dragon4"]
 status = "settled"
 
 [[facts]]
-id = "red_dragon4-lp-conflict"
+id = "red_dragon4-lp"
 section = "combat"
-claim = "life points of red_dragon4"
-status = "conflict"
+claim = "Life points 1400."
+sources = ["wiki-red-dragon"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 1520; the 2011 wiki Red dragon lists LP 1400."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "red_dragon4-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 130; defence 130; strength 130; damagetype ^slash_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 1520"
-sources = ["c-red_dragon4"]
-[[facts.alternatives]]
-claim = "2011 wiki Red dragon lists LP 1400"
-sources = ["wiki-red-dragon"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 1520"
-sources = ["c-red_dragon4"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Red dragon lists LP 1400"
-sources = ["wiki-red-dragon"]
 
 [[facts]]
 id = "red_dragon4-anims"
 section = "animations"
-claim = "bas bas_1852; attack_anim dragon_attack; defend_anim dragon_block; death_anim dragon_death; attack_sound dragon_attack; defend_sound dragon_hit; death_sound dragon_death"
+claim = "bas bas_1852"
 sources = ["c-red_dragon4"]
 status = "settled"
+
+[[facts]]
+id = "red_dragon4-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim dragon_attack; defend_anim dragon_block; death_anim dragon_death; attack_sound dragon_attack; defend_sound dragon_hit; death_sound dragon_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "red_dragon4-spawns"
@@ -442,45 +533,68 @@ status = "settled"
 [[facts]]
 id = "red_dragon5-identity"
 section = "identity"
-claim = "name 'Red dragon'; ops: 2=Attack; size 4; wander 10; max range 12; respawn 60 ticks; huntmode cowardly; huntrange 4"
+claim = "name 'Red dragon'; ops: 2=Attack; size 4"
 sources = ["c-red_dragon5"]
 status = "settled"
+
+[[facts]]
+id = "red_dragon5-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 10; max range 12; respawn 60 ticks; huntmode cowardly; huntrange 4"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "red_dragon5-examine"
+section = "identity"
+claim = "Examine text \"A big powerful dragon.\"."
+sources = ["wiki-red-dragon"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "red_dragon5-combat"
 section = "combat"
-claim = "level 152; hitpoints 1520; attack 130; defence 130; strength 130; stabdefence 50; slashdefence 70; crushdefence 70; magicdefence 60; rangedefence 50; damagetype ^slash_style"
+claim = "level 152; stabdefence 50; slashdefence 70; crushdefence 70; magicdefence 60; rangedefence 50"
 sources = ["c-red_dragon5"]
 status = "settled"
 
 [[facts]]
-id = "red_dragon5-lp-conflict"
+id = "red_dragon5-lp"
 section = "combat"
-claim = "life points of red_dragon5"
-status = "conflict"
+claim = "Life points 1400."
+sources = ["wiki-red-dragon"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 1520; the 2011 wiki Red dragon lists LP 1400."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "red_dragon5-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 130; defence 130; strength 130; damagetype ^slash_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 1520"
-sources = ["c-red_dragon5"]
-[[facts.alternatives]]
-claim = "2011 wiki Red dragon lists LP 1400"
-sources = ["wiki-red-dragon"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 1520"
-sources = ["c-red_dragon5"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Red dragon lists LP 1400"
-sources = ["wiki-red-dragon"]
 
 [[facts]]
 id = "red_dragon5-anims"
 section = "animations"
-claim = "bas bas_1852; attack_anim dragon_attack; defend_anim dragon_block; death_anim dragon_death; attack_sound dragon_attack; defend_sound dragon_hit; death_sound dragon_death"
+claim = "bas bas_1852"
 sources = ["c-red_dragon5"]
 status = "settled"
+
+[[facts]]
+id = "red_dragon5-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim dragon_attack; defend_anim dragon_block; death_anim dragon_death; attack_sound dragon_attack; defend_sound dragon_hit; death_sound dragon_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "red_dragon5-spawns"
@@ -497,12 +611,29 @@ sources = ["c-rand_red_dragon_1"]
 status = "settled"
 
 [[facts]]
+id = "rand_red_dragon_1-examine"
+section = "identity"
+claim = "Examine text \"A big powerful dragon.\"."
+sources = ["wiki-red-dragon"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "rand_red_dragon_1-anims"
 section = "animations"
 claim = "bas bas_1755"
 sources = ["c-rand_red_dragon_1"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2781; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2781; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2781 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_red_dragon_1-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2781; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2781; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2781 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_red_dragon_1-spawns"
@@ -519,12 +650,29 @@ sources = ["c-rand_red_dragon_2"]
 status = "settled"
 
 [[facts]]
+id = "rand_red_dragon_2-examine"
+section = "identity"
+claim = "Examine text \"A big powerful dragon.\"."
+sources = ["wiki-red-dragon"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "rand_red_dragon_2-anims"
 section = "animations"
 claim = "bas bas_1755"
 sources = ["c-rand_red_dragon_2"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2781; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2781; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2781 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_red_dragon_2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2781; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2781; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2781 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_red_dragon_2-spawns"
@@ -541,12 +689,29 @@ sources = ["c-rand_red_dragon_3"]
 status = "settled"
 
 [[facts]]
+id = "rand_red_dragon_3-examine"
+section = "identity"
+claim = "Examine text \"A big powerful dragon.\"."
+sources = ["wiki-red-dragon"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "rand_red_dragon_3-anims"
 section = "animations"
 claim = "bas bas_1755"
 sources = ["c-rand_red_dragon_3"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2781; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2781; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2781 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_red_dragon_3-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2781; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2781; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2781 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_red_dragon_3-spawns"
@@ -563,12 +728,29 @@ sources = ["c-rand_red_dragon_4"]
 status = "settled"
 
 [[facts]]
+id = "rand_red_dragon_4-examine"
+section = "identity"
+claim = "Examine text \"A big powerful dragon.\"."
+sources = ["wiki-red-dragon"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "rand_red_dragon_4-anims"
 section = "animations"
 claim = "bas bas_1755"
 sources = ["c-rand_red_dragon_4"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2781; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2781; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2781 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_red_dragon_4-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2781; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2781; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2781 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_red_dragon_4-spawns"
@@ -585,12 +767,29 @@ sources = ["c-rand_red_dragon_5"]
 status = "settled"
 
 [[facts]]
+id = "rand_red_dragon_5-examine"
+section = "identity"
+claim = "Examine text \"A big powerful dragon.\"."
+sources = ["wiki-red-dragon"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "rand_red_dragon_5-anims"
 section = "animations"
 claim = "bas bas_1755"
 sources = ["c-rand_red_dragon_5"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2781; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2781; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2781 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_red_dragon_5-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2781; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2781; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2781 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_red_dragon_5-spawns"
@@ -607,12 +806,29 @@ sources = ["c-rand_red_dragon_6"]
 status = "settled"
 
 [[facts]]
+id = "rand_red_dragon_6-examine"
+section = "identity"
+claim = "Examine text \"A big powerful dragon.\"."
+sources = ["wiki-red-dragon"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "rand_red_dragon_6-anims"
 section = "animations"
 claim = "bas bas_1755"
 sources = ["c-rand_red_dragon_6"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2781; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2781; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2781 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_red_dragon_6-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2781; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2781; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2781 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_red_dragon_6-spawns"

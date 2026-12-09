@@ -146,7 +146,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Dire Wolf after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -163,23 +163,67 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "direwolf-identity"
 section = "identity"
-claim = "name 'Dire Wolf'; examine 'What big teeth you have.'; ops: 2=Attack; size 2; wander 20; max range 22; respawn 180 ticks; huntmode aggressive_melee; huntrange 10"
+claim = "name 'Dire Wolf'; ops: 2=Attack; size 2"
 sources = ["c-direwolf"]
 status = "settled"
+
+[[facts]]
+id = "direwolf-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 20; max range 22; respawn 180 ticks; huntmode aggressive_melee; huntrange 10"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "direwolf-examine"
+section = "identity"
+claim = "Examine text \"What big teeth you have.\"."
+sources = ["wiki-dire-wolf"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "direwolf-combat"
 section = "combat"
-claim = "level 88; hitpoints 850; attack 75; defence 75; strength 75; damagetype ^stab_style"
+claim = "level 88"
 sources = ["c-direwolf"]
 status = "settled"
 
 [[facts]]
+id = "direwolf-lp"
+section = "combat"
+claim = "Life points 850."
+sources = ["wiki-dire-wolf"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 850"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "direwolf-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 75; defence 75; strength 75; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "direwolf-anims"
 section = "animations"
-claim = "bas bas_97; attack_anim dog_update_wolf_attack; defend_anim dog_update_wolf_defend; death_anim dog_update_wolf_death; attack_sound wolf_attack; defend_sound wolf_hit; death_sound wolf_death"
+claim = "bas bas_97"
 sources = ["c-direwolf"]
 status = "settled"
+
+[[facts]]
+id = "direwolf-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim dog_update_wolf_attack; defend_anim dog_update_wolf_defend; death_anim dog_update_wolf_death; attack_sound wolf_attack; defend_sound wolf_hit; death_sound wolf_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "direwolf-spawns"

@@ -153,7 +153,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Molanisk after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -170,9 +170,18 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "molanisk-identity"
 section = "identity"
-claim = "name 'Molanisk'; examine 'A strange mole-like being.'; ops: 2=Attack; size 1"
+claim = "name 'Molanisk'; ops: 2=Attack; size 1"
 sources = ["c-molanisk"]
 status = "settled"
+
+[[facts]]
+id = "molanisk-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A strange mole-like being.\"; the 2011 wiki Molanisk lists 1 examine texts and none is this one: \"On wall: That white dot looks like an eye! Off wall: A strange mole-like being.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "molanisk-void"
@@ -188,7 +197,15 @@ section = "animations"
 claim = "bas bas_653"
 sources = ["c-molanisk"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1392; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1392; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1392 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "molanisk-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1392; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1392; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1392 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "molanisk-spawns"

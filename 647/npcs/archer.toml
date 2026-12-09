@@ -72,29 +72,74 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Archer after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "ardougne_archer-identity"
 section = "identity"
-claim = "name 'Archer'; examine 'Good with arrows.'; ops: 2=Attack; size 1; wander 10; max range 12; respawn 50 ticks; params proj_launch=iron_arrow_launch, proj_travel=iron_arrow_travel"
+claim = "name 'Archer'; ops: 2=Attack; size 1"
 sources = ["c-ardougne_archer"]
 status = "settled"
+
+[[facts]]
+id = "ardougne_archer-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 10; max range 12; respawn 50 ticks; params proj_launch=iron_arrow_launch, proj_travel=iron_arrow_travel"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "ardougne_archer-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"Good with arrows.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "ardougne_archer-combat"
 section = "combat"
-claim = "level 37; hitpoints 500; attack 20; defence 20; strength 20; ranged 40; attackbonus 19; strengthbonus 8; stabdefence 18; slashdefence 23; crushdefence 27; magicdefence 10; rangedefence 19; rangebonus 8; damagetype ^crush_style; attackrate 6"
+claim = "level 37; attackbonus 19; strengthbonus 8; stabdefence 18; slashdefence 23; crushdefence 27; magicdefence 10; rangedefence 19; rangebonus 8"
 sources = ["c-ardougne_archer"]
 status = "settled"
 
 [[facts]]
+id = "ardougne_archer-lp"
+section = "combat"
+claim = "Life points."
+status = "unknown"
+note = "647 server config (not a 2011 source): hitpoints 500"
+needs = "a 2011 source for this npc's life points"
+sources = []
+
+[[facts]]
+id = "ardougne_archer-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 20; defence 20; strength 20; ranged 40; damagetype ^crush_style; attackrate 6"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "ardougne_archer-anims"
 section = "animations"
-claim = "bas bas_4; attack_anim human_bow; rangeattack_sound arrowlaunch2"
+claim = "bas bas_4"
 sources = ["c-ardougne_archer"]
 status = "settled"
+
+[[facts]]
+id = "ardougne_archer-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_bow; rangeattack_sound arrowlaunch2"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "ardougne_archer-spawns"
@@ -106,9 +151,18 @@ status = "settled"
 [[facts]]
 id = "archeradventurerpg-identity"
 section = "identity"
-claim = "name 'Archer'; examine 'She looks quite experienced.'; ops: 1=Talk-to; size 1"
+claim = "name 'Archer'; ops: 1=Talk-to; size 1"
 sources = ["c-archeradventurerpg"]
 status = "settled"
+
+[[facts]]
+id = "archeradventurerpg-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"She looks quite experienced.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "archeradventurerpg-spawns"
@@ -120,23 +174,68 @@ status = "settled"
 [[facts]]
 id = "death_archer1-identity"
 section = "identity"
-claim = "name 'Archer'; examine 'A Burthorpe Castle archer.'; ops: 1=Talk-to, 2=Attack; size 1; category death_archer; wander 2; max range 4; respawn 50 ticks; params proj_launch=iron_arrow_launch, proj_travel=iron_arrow_travel"
+claim = "name 'Archer'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-death_archer1"]
 status = "settled"
+
+[[facts]]
+id = "death_archer1-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category death_archer; wander 2; max range 4; respawn 50 ticks; params proj_launch=iron_arrow_launch, proj_travel=iron_arrow_travel"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "death_archer1-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A Burthorpe Castle archer.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "death_archer1-combat"
 section = "combat"
-claim = "level 42; hitpoints 500; attack 0; defence 40; strength 0; ranged 40; attackbonus 34; stabdefence 39; slashdefence 50; crushdefence 49; magicdefence 18; rangedefence 45; rangebonus 8; damagetype ^crush_style; attackrate 6"
+claim = "level 42; attackbonus 34; stabdefence 39; slashdefence 50; crushdefence 49; magicdefence 18; rangedefence 45; rangebonus 8"
 sources = ["c-death_archer1"]
 status = "settled"
 
 [[facts]]
+id = "death_archer1-lp"
+section = "combat"
+claim = "Life points."
+status = "unknown"
+note = "647 server config (not a 2011 source): hitpoints 500"
+needs = "a 2011 source for this npc's life points"
+sources = []
+
+[[facts]]
+id = "death_archer1-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 0; defence 40; strength 0; ranged 40; damagetype ^crush_style; attackrate 6"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "death_archer1-anims"
 section = "animations"
-claim = "bas bas_4; attack_anim human_bow; rangeattack_sound arrowlaunch2"
+claim = "bas bas_4"
 sources = ["c-death_archer1"]
 status = "settled"
+
+[[facts]]
+id = "death_archer1-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_bow; rangeattack_sound arrowlaunch2"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "death_archer1-spawns"
@@ -148,23 +247,68 @@ status = "settled"
 [[facts]]
 id = "death_archer2-identity"
 section = "identity"
-claim = "name 'Archer'; examine 'A Burthorpe Castle archer.'; ops: 1=Talk-to, 2=Attack; size 1; category death_archer; wander 2; max range 4; respawn 50 ticks; params proj_launch=iron_arrow_launch, proj_travel=iron_arrow_travel"
+claim = "name 'Archer'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-death_archer2"]
 status = "settled"
+
+[[facts]]
+id = "death_archer2-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category death_archer; wander 2; max range 4; respawn 50 ticks; params proj_launch=iron_arrow_launch, proj_travel=iron_arrow_travel"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "death_archer2-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A Burthorpe Castle archer.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "death_archer2-combat"
 section = "combat"
-claim = "level 42; hitpoints 500; attack 0; defence 40; strength 0; ranged 40; attackbonus 34; stabdefence 39; slashdefence 50; crushdefence 49; magicdefence 18; rangedefence 45; rangebonus 8; damagetype ^crush_style; attackrate 6"
+claim = "level 42; attackbonus 34; stabdefence 39; slashdefence 50; crushdefence 49; magicdefence 18; rangedefence 45; rangebonus 8"
 sources = ["c-death_archer2"]
 status = "settled"
 
 [[facts]]
+id = "death_archer2-lp"
+section = "combat"
+claim = "Life points."
+status = "unknown"
+note = "647 server config (not a 2011 source): hitpoints 500"
+needs = "a 2011 source for this npc's life points"
+sources = []
+
+[[facts]]
+id = "death_archer2-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 0; defence 40; strength 0; ranged 40; damagetype ^crush_style; attackrate 6"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "death_archer2-anims"
 section = "animations"
-claim = "bas bas_4; attack_anim human_bow; rangeattack_sound arrowlaunch2"
+claim = "bas bas_4"
 sources = ["c-death_archer2"]
 status = "settled"
+
+[[facts]]
+id = "death_archer2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_bow; rangeattack_sound arrowlaunch2"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "death_archer2-spawns"
@@ -176,23 +320,68 @@ status = "settled"
 [[facts]]
 id = "death_archer_trapped-identity"
 section = "identity"
-claim = "name 'Archer'; examine 'A Burthorpe Castle Archer.'; ops: 1=Talk-to, 2=Attack; size 1; category death_archer; wander 2; max range 4; respawn 50 ticks; params proj_launch=iron_arrow_launch, proj_travel=iron_arrow_travel"
+claim = "name 'Archer'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-death_archer_trapped"]
 status = "settled"
+
+[[facts]]
+id = "death_archer_trapped-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category death_archer; wander 2; max range 4; respawn 50 ticks; params proj_launch=iron_arrow_launch, proj_travel=iron_arrow_travel"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "death_archer_trapped-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A Burthorpe Castle Archer.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "death_archer_trapped-combat"
 section = "combat"
-claim = "level 42; hitpoints 500; attack 0; defence 40; strength 0; ranged 40; attackbonus 34; stabdefence 39; slashdefence 50; crushdefence 49; magicdefence 18; rangedefence 45; rangebonus 8; damagetype ^crush_style; attackrate 6"
+claim = "level 42; attackbonus 34; stabdefence 39; slashdefence 50; crushdefence 49; magicdefence 18; rangedefence 45; rangebonus 8"
 sources = ["c-death_archer_trapped"]
 status = "settled"
 
 [[facts]]
+id = "death_archer_trapped-lp"
+section = "combat"
+claim = "Life points."
+status = "unknown"
+note = "647 server config (not a 2011 source): hitpoints 500"
+needs = "a 2011 source for this npc's life points"
+sources = []
+
+[[facts]]
+id = "death_archer_trapped-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 0; defence 40; strength 0; ranged 40; damagetype ^crush_style; attackrate 6"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "death_archer_trapped-anims"
 section = "animations"
-claim = "bas bas_4; attack_anim human_bow; rangeattack_sound arrowlaunch2"
+claim = "bas bas_4"
 sources = ["c-death_archer_trapped"]
 status = "settled"
+
+[[facts]]
+id = "death_archer_trapped-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_bow; rangeattack_sound arrowlaunch2"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "death_archer_trapped-spawns"
