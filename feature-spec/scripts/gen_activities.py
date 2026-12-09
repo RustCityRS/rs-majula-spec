@@ -816,6 +816,26 @@ HOLIDAYS = [
 ]
 
 
+def holiday_members(w, page, key):
+    """members flag of a holiday event: the |members = field of its 2011 wiki page (any infobox), else unknown."""
+    m = re.search(r"(?m)^\|\s*members\s*=\s*([^\n|]+)", page[3]) if page else None
+    v = m.group(1).strip() if m else ""
+    if re.fullmatch(r"(?i)yes|no", v):
+        mem = v.lower() == "yes"
+        w.feature["members"] = mem
+        w.fact("req-members", "requirements", f"{'Members only' if mem else 'Free-to-play'}: 2011 wiki page infobox: members = {v.capitalize()}.",
+               [f"wiki-{key}"], "single", needs="a second dated source (RuneHQ or the Knowledge Base on Wayback, or a 2011 recording)")
+    elif v:
+        w.feature["members"] = False
+        w.fact("req-members", "requirements", f"Partly free-to-play: 2011 wiki page, members field: members = {v}.",
+               [f"wiki-{key}"], "single", needs="a second dated source (RuneHQ or the Knowledge Base on Wayback, or a 2011 recording)")
+    else:
+        w.fact("req-members", "requirements", "Whether free players could take part in this holiday event.", [], "unknown",
+               needs="A dated source that says free or members for the year that was live or left items in May 2011 (Knowledge Base or RuneHQ on Wayback, "
+                     "a dev blog, a recording on a free world). The 2011 wiki page, where there is one, has no members field (some are overviews of several years). "
+                     "The members = false header is a default, not a fact.")
+
+
 def gen_holidays():
     hp = G.wiki_page("Holiday events")
     for name, titles, prefixes, dirs, kb in HOLIDAYS:
@@ -826,6 +846,7 @@ def gen_holidays():
         if mention:
             w.fact("list-entry", "identity", "Holiday events page entry: " + clip(G.strip_wiki(mention.group(0)), 400), [hsid], "single", needs="A second dated source.")
         page = wiki_facts(w, titles, key)
+        holiday_members(w, page, key)
         if page:
             ib = G.template(page[3], r"Infobox Event")
             sid = f"wiki-{key}"
