@@ -275,6 +275,28 @@ def wiki_universe():
     return shops
 
 
+# Shops the wiki shop list does not match: members flag from another dated 2011 page
+# (the shop, its owner or its city). key: (page, revid, date, members, what)
+MEMBERS_2011 = {
+'amuletshop':("Davon",527811,"2011-04-23",True,"owner Davon's page: members=Yes, location Brimhaven"),
+'axeshop':("Bob's Brilliant Axes",522688,"2011-05-15",False,"shop page: members=No, location Lumbridge"),
+'battleaxeshop':("Brian's Battleaxe Bazaar",523251,"2010-12-11",False,"shop page: members=No, location Port Sarim"),
+'boozeshop':("Karamja Wines, Spirits, and Beers",539186,"2010-12-12",False,"shop page: members=No, location Karamja"),
+'cheapringshop':("Irksol",538093,"2011-05-18",True,"owner Irksol's page: members=Yes, location Zanaris market"),
+'craftingshop2_free':("Dommik's Crafting Store",528741,"2011-04-20",False,"shop page: members=No, location Al Kharid"),
+'craftingshop_free':("Rommik's Crafty Supplies",550548,"2011-04-17",False,"shop page: members=No, location Rimmington"),
+'death_pub':("Toad and Chicken",558458,"2011-04-24",True,"pub page: members=Yes, location Burthorpe"),
+'generaldwarf':("Dwarven Mine General Store",530003,"2011-02-02",False,"shop page: members=No, location Dwarven Mine"),
+'generalshop7':("Karamja General Store",539168,"2011-03-27",False,"shop page: members=No, location Musa Point (Karamja)"),
+'generalshop8':("Zanaris",562735,"2011-05-22",True,"the shop's city Zanaris: members=Yes"),
+'generalshopogre':("Ogre trader",545861,"2011-05-16",True,"owner Ogre trader's page: members=Yes, location Gu'tanoth"),
+'gnomeshop':("Bolkoy",522740,"2011-05-18",True,"owner Bolkoy's page: members=Yes, location Tree Gnome Village"),
+'impc_mizgog_amulet_shop':("Wizard Mizgog",561737,"2011-05-18",False,"owner Wizard Mizgog's page: members=No, location Wizard's Tower"),
+'memberstaffshop':("Zaff's Superior Staves",562514,"2011-03-19",False,"shop page: members=No, location Varrock"),
+'ranging_guild_bowshop_skillcape':("Ranging cape",549156,"2011-05-11",True,"Ranging cape page: members=Yes, sold by the Armour Salesman at the Ranging Guild"),
+'taxfree':("Bandit Duty Free",520552,"2011-02-02",False,"shop page: members=No, location Bandit Camp (Wilderness)"),
+}
+
 def wiki_source(w, sw):
     return sw.source(f"wiki-{norm(w['title'])[:40]}-{w['revid']}", "wiki", ref=f"{w['title']}, revid {w['revid']}",
                      date=w["date"], url=f"{WIKI_URL}{w['revid']}")
@@ -426,7 +448,10 @@ def build_inv(key, b, S, opener, comments, wmatch, wshops, L, free_variants):
     name = w["title"] if w else (shop_title.rstrip(".:!") if shop_title else key)
     wiki_members = {"yes": True, "no": False}.get(w["members"]) if w else None
     members_stock = [o for _, o, _, _ in stock if o in obj and obj[o].get("members") == "yes"]
-    members = wiki_members if wiki_members is not None else bool(members_stock)
+    m2011 = MEMBERS_2011.get(key) if wiki_members is None else None
+    if wiki_members is None and m2011 is None and key != "unlinked_trade":
+        raise SystemExit(f"{key}: no dated 2011 members source; add it to MEMBERS_2011")
+    members = wiki_members if wiki_members is not None else (m2011[3] if m2011 else bool(members_stock))
 
     sw = SpecWriter(f"shop-{key}", name, "shop", members, GEN, inv=key)
     s_inv = sw.source(f"cache-inv-{key}", "cache", ref=f"inv:{key}")
@@ -462,6 +487,11 @@ def build_inv(key, b, S, opener, comments, wmatch, wshops, L, free_variants):
     else:
         sw.fact("wiki-identity", "identity", "No page in the 2011 wiki mirror's shop list matched this inv by owner, title or stock.", [], "unknown",
                 needs="the shop's 2011 name and location (wiki page revision before 2011-05-23, RuneHQ via Wayback)")
+    if m2011:
+        page, rev, date, mem, what = m2011
+        msrc = sw.source(f"wiki-members-{rev}", "wiki", ref=f"{page}, revid {rev}", date=date, url=f"{WIKI_URL}{rev}")
+        sw.fact("members", "identity", f"{'Members-only shop.' if mem else 'Free-to-play shop.'} 2011 wiki {what}.", [msrc], "single",
+                needs="a second dated source (RuneHQ via Wayback, or a 2011 recording at the shop)")
     if members_stock:
         sw.fact("members-stock", "stock", f"{len(members_stock)} stock lines are members' items: {', '.join(members_stock[:12])}{' ...' if len(members_stock) > 12 else ''}.",
                 [s_inv], "settled")
