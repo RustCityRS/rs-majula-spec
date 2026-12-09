@@ -46,29 +46,56 @@ id = "cache-npc-kortan"
 kind = "cache"
 ref = "npc:kortan"
 
+[[sources]]
+id = "wiki-chisel-525423"
+kind = "wiki"
+ref = "Chisel, revid 525423"
+date = "2011-04-17"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=525423"
+
 [[facts]]
 id = "inv"
 section = "identity"
-claim = "Shop inv 'adventurershop': 9 stock lines, size 40, general store (allstock=yes: buys any tradeable item), restock=yes, scope=temp."
+claim = "Shop inv 'adventurershop': size 40."
 sources = ["cache-inv-adventurershop"]
 status = "settled"
 note = "cache: content/647/scripts/_unpack/all.inv:1079"
 
 [[facts]]
+id = "general"
+section = "identity"
+claim = "General store: buys any tradeable item (2011 wiki infobox general=yes)."
+sources = ["wiki-aemadsadventuringsupplies-518157"]
+status = "single"
+needs = "a second dated source (RuneHQ via Wayback, a 2011 recording of selling an unstocked item here)"
+note = "647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:1079 allstock=yes agrees."
+
+[[facts]]
+id = "restock"
+section = "identity"
+claim = "How fast the stock refills after a player buys or sells."
+status = "unknown"
+needs = "a dated 2011 recording timing a restock, or a 2011 page giving the rate"
+note = "647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:1079 restock=yes."
+sources = []
+
+[[facts]]
 id = "personalised"
 section = "identity"
 claim = "Stock is personalised: each player has their own copy, and a bought or sold item changes only that player's stock (since 2 September 2009)."
-sources = ["cache-inv-adventurershop", "wiki-shop-553252"]
-status = "settled"
-note = "cache content/647/scripts/_unpack/all.inv:1079 block: scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
+sources = ["wiki-shop-553252"]
+status = "single"
+needs = "a second dated source (a 2011 recording of two players at one shop)"
+note = "Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\" 647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:1079 scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy."
 
 [[facts]]
 id = "currency"
 section = "identity"
 claim = "Currency: coins."
-sources = ["cache-inv-adventurershop"]
-status = "settled"
-note = "Ours: %shop_currency = coins (content/647/scripts/shop/scripts/shop.rs2:43); no shop here pays in another currency."
+sources = ["wiki-aemadsadventuringsupplies-518157"]
+status = "single"
+needs = "a 2011 recording of this shop's window"
+note = "The 2011 wiki page's StoreLine prices are coin values and the page names no other currency. Ours: %shop_currency = coins (content/647/scripts/shop/scripts/shop.rs2:43)."
 
 [[facts]]
 id = "wiki-identity"
@@ -79,215 +106,172 @@ status = "single"
 needs = "a second dated source (RuneHQ via Wayback, a 2011 recording of the shop)"
 
 [[facts]]
-id = "members-stock"
-section = "stock"
-claim = "1 stock lines are members' items: papyrus."
-sources = ["cache-inv-adventurershop"]
-status = "settled"
-
-[[facts]]
 id = "provenance"
 section = "other"
-claim = "Where the cache stock list came from (the inv's own comments): empty vials could be a default stock of 300 | There is no information about the original stack size for empty vials, but in 2006 the stack size was 500 and it is very possible that this information has unchanged. | https://classic.runescape.wiki/w/East_Ardougne_Adventurers%27_Store | https://web.archive.org/web/20120207054639im_/http://runehq.com/images/cityguides/Ardougne_East/ardougne12.jpg | 58"
-sources = ["cache-inv-adventurershop"]
-status = "settled"
-note = "Comments only: a URL here is a lead, not a 2011 source. See REVIEW/shops.md for non-2011 ones."
+claim = "Where our stock list came from (the inv's own comments)."
+status = "unknown"
+needs = "a 2011 source for this shop's stock list (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): empty vials could be a default stock of 300 | There is no information about the original stack size for empty vials, but in 2006 the stack size was 500 and it is very possible that this information has unchanged. | https://classic.runescape.wiki/w/East_Ardougne_Adventurers%27_Store | https://web.archive.org/web/20120207054639im_/http://runehq.com/images/cityguides/Ardougne_East/ardougne12.jpg | 58 (a URL here is a lead, not a 2011 source; see REVIEW/shops.md for non-2011 ones)"
+sources = []
 
 [[facts]]
 id = "keeper-aemad"
 section = "npcs"
-claim = "Shopkeeper Aemad (npc:aemad) opens this shop (owned_shop param); ops: op1 Talk-to; op3 Trade."
-sources = ["cache-npc-aemad", "cache-inv-adventurershop"]
+claim = "Shopkeeper Aemad (npc:aemad): the 2011 wiki names Aemad as this shop's owner; cache ops: op1 Talk-to; op3 Trade."
+sources = ["cache-npc-aemad", "wiki-aemadsadventuringsupplies-518157"]
 status = "settled"
-note = "category=shop_keeper"
+note = "Ours: opens the shop via owned_shop param (647 server config (not a 2011 source) for the owned_shop param and category=shop_keeper)."
 
 [[facts]]
 id = "keeper-kortan"
 section = "npcs"
-claim = "Shopkeeper Kortan (npc:kortan) opens this shop (owned_shop param); ops: op1 Talk-to; op3 Trade."
-sources = ["cache-npc-kortan", "cache-inv-adventurershop"]
+claim = "Kortan (npc:kortan) has cache ops: op1 Talk-to; op3 Trade."
+sources = ["cache-npc-kortan"]
 status = "settled"
-note = "category=shop_keeper"
+note = "Ours: this npc opens the shop via owned_shop param (647 server config (not a 2011 source) for the owned_shop param and category=shop_keeper); no 2011 source here names it as the owner."
 
 [[facts]]
 id = "prices-aemad"
 section = "stock"
-claim = "Aemad: shop_sell_multiplier=1300, shop_buy_multiplier=400, shop_delta=20, title 'Aemad's Adventuring Supplies.'."
-sources = ["cache-npc-aemad"]
-status = "settled"
-note = "The shop pays cost * shop_buy_multiplier / 1000 at base stock, less shop_delta/1000 of cost per unit held over base (content/647/scripts/shop/scripts/shop.rs2:285). It sells at the item's cost up to 130% as stock runs out (content/647/scripts/shop/scripts/shop.rs2:223)."
+claim = "Aemad: what the shop pays and charges relative to the item's value."
+status = "unknown"
+needs = "a 2011 source giving this shop's buy and sell rates (wiki StoreLine Buy/Sell columns, a recording)"
+note = "647 server config (not a 2011 source): npc:aemad shop_sell_multiplier=1300, shop_buy_multiplier=400, shop_delta=20, title 'Aemad's Adventuring Supplies.'. Ours: the shop pays cost * shop_buy_multiplier / 1000 at base stock, less shop_delta/1000 of cost per unit held over base (content/647/scripts/shop/scripts/shop.rs2:285); it sells at the item's cost up to 130% as stock runs out (content/647/scripts/shop/scripts/shop.rs2:223)."
+sources = []
 
 [[facts]]
 id = "prices-kortan"
 section = "stock"
-claim = "Kortan: shop_sell_multiplier=1300, shop_buy_multiplier=400, shop_delta=20, title 'Aemad's Adventuring Supplies.'."
-sources = ["cache-npc-kortan"]
-status = "settled"
-note = "The shop pays cost * shop_buy_multiplier / 1000 at base stock, less shop_delta/1000 of cost per unit held over base (content/647/scripts/shop/scripts/shop.rs2:285). It sells at the item's cost up to 130% as stock runs out (content/647/scripts/shop/scripts/shop.rs2:223)."
+claim = "Kortan: what the shop pays and charges relative to the item's value."
+status = "unknown"
+needs = "a 2011 source giving this shop's buy and sell rates (wiki StoreLine Buy/Sell columns, a recording)"
+note = "647 server config (not a 2011 source): npc:kortan shop_sell_multiplier=1300, shop_buy_multiplier=400, shop_delta=20, title 'Aemad's Adventuring Supplies.'. Ours: the shop pays cost * shop_buy_multiplier / 1000 at base stock, less shop_delta/1000 of cost per unit held over base (content/647/scripts/shop/scripts/shop.rs2:285); it sells at the item's cost up to 130% as stock runs out (content/647/scripts/shop/scripts/shop.rs2:223)."
+sources = []
 
 [[facts]]
 id = "price-rule"
 section = "stock"
 claim = "Buying from the shop: price = item cost while the shop holds at least its base stock, rising linearly to 130% at stock 0; items with no base stock sell at cost. Selling to the shop: cost * buy multiplier, falling as the shop's stock grows past base."
-sources = ["cache-inv-adventurershop"]
-status = "settled"
-note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content/647/scripts/shop/scripts/shop.rs2:238 (selling). The 130% is from 2011's clientscript 2720 (shop.rs2 comment); the cache does not hold it."
+status = "unknown"
+needs = "a 2011 source giving the numbers (a recording of prices changing as stock is bought out or sold in)"
+note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content/647/scripts/shop/scripts/shop.rs2:238 (selling). The 130% is from 2011's clientscript 2720 (shop.rs2 comment). Wiki 'Shop' rev 553252 describes it only in words: selling many of an item to a shop pays gradually less, and buying out its stock raises the price."
+sources = []
+
+[[facts]]
+id = "chisel-price-exception"
+section = "stock"
+claim = "The 2011 Chisel page says chisels sell for 14 coins at all general stores except the ones in East and West Ardougne; this is the East Ardougne one, so the 14 does not apply here, and the page does not give the price here."
+sources = ["wiki-chisel-525423"]
+status = "single"
+needs = "a 2011 recording or page giving the chisel price in this shop"
 
 [[facts]]
 id = "stock-vial_water"
 section = "stock"
-claim = "Slot 1: Vial of water (obj:vial_water): base stock, cache 500 vs wiki 10."
-sources = ["cache-inv-adventurershop", "wiki-aemadsadventuringsupplies-518157"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Vial of water: base stock 500"
-sources = ["cache-inv-adventurershop"]
-[[facts.alternatives]]
-claim = "Vial of water: base stock 10"
+claim = "Vial of water (obj:vial_water) is stocked, base stock 10 (2011 wiki StoreLine)."
 sources = ["wiki-aemadsadventuringsupplies-518157"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=10, Buy=4. 647 server config (not a 2011 source): inv:adventurershop slot 1, base stock 500, third field 30 (content/647/scripts/_unpack/all.inv:1079). IMPL BUG: our base stock is 500, the 2011 wiki says 10."
 
 [[facts]]
 id = "stock-bronze_pickaxe"
 section = "stock"
-claim = "Slot 2: Bronze pickaxe (obj:bronze_pickaxe): base stock, cache 2 vs wiki 10."
-sources = ["cache-inv-adventurershop", "wiki-aemadsadventuringsupplies-518157"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Bronze pickaxe: base stock 2"
-sources = ["cache-inv-adventurershop"]
-[[facts.alternatives]]
-claim = "Bronze pickaxe: base stock 10"
+claim = "Bronze pickaxe (obj:bronze_pickaxe) is stocked, base stock 10 (2011 wiki StoreLine)."
 sources = ["wiki-aemadsadventuringsupplies-518157"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=1, Buy=1. 647 server config (not a 2011 source): inv:adventurershop slot 2, base stock 2, third field 100 (content/647/scripts/_unpack/all.inv:1079). IMPL BUG: our base stock is 2, the 2011 wiki says 10."
 
 [[facts]]
 id = "stock-iron_axe"
 section = "stock"
-claim = "Slot 3: Iron hatchet (obj:iron_axe): base stock, cache 2 vs wiki 10."
-sources = ["cache-inv-adventurershop", "wiki-aemadsadventuringsupplies-518157"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Iron hatchet: base stock 2"
-sources = ["cache-inv-adventurershop"]
-[[facts.alternatives]]
-claim = "Iron hatchet: base stock 10"
+claim = "Iron hatchet (obj:iron_axe) is stocked, base stock 10 (2011 wiki StoreLine)."
 sources = ["wiki-aemadsadventuringsupplies-518157"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=56, Buy=22. 647 server config (not a 2011 source): inv:adventurershop slot 3, base stock 2, third field 100 (content/647/scripts/_unpack/all.inv:1079). IMPL BUG: our base stock is 2, the 2011 wiki says 10."
 
 [[facts]]
 id = "stock-cooked_meat"
 section = "stock"
-claim = "Slot 4: Cooked meat (obj:cooked_meat): base stock, cache 2 vs wiki 10."
-sources = ["cache-inv-adventurershop", "wiki-aemadsadventuringsupplies-518157"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Cooked meat: base stock 2"
-sources = ["cache-inv-adventurershop"]
-[[facts.alternatives]]
-claim = "Cooked meat: base stock 10"
+claim = "Cooked meat (obj:cooked_meat) is stocked, base stock 10 (2011 wiki StoreLine)."
 sources = ["wiki-aemadsadventuringsupplies-518157"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=30, Buy=12. 647 server config (not a 2011 source): inv:adventurershop slot 4, base stock 2, third field 100 (content/647/scripts/_unpack/all.inv:1079). IMPL BUG: our base stock is 2, the 2011 wiki says 10."
 
 [[facts]]
 id = "stock-tinderbox"
 section = "stock"
-claim = "Slot 5: Tinderbox (obj:tinderbox): base stock, cache 2 vs wiki 10."
-sources = ["cache-inv-adventurershop", "wiki-aemadsadventuringsupplies-518157"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Tinderbox: base stock 2"
-sources = ["cache-inv-adventurershop"]
-[[facts.alternatives]]
-claim = "Tinderbox: base stock 10"
+claim = "Tinderbox (obj:tinderbox) is stocked, base stock 10 (2011 wiki StoreLine)."
 sources = ["wiki-aemadsadventuringsupplies-518157"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=1, Buy=1. 647 server config (not a 2011 source): inv:adventurershop slot 5, base stock 2, third field 100 (content/647/scripts/_unpack/all.inv:1079). IMPL BUG: our base stock is 2, the 2011 wiki says 10."
 
 [[facts]]
 id = "stock-ball_of_wool"
 section = "stock"
-claim = "Slot 6: Ball of wool (obj:ball_of_wool): base stock, cache 30 vs wiki 100."
-sources = ["cache-inv-adventurershop", "wiki-aemadsadventuringsupplies-518157"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Ball of wool: base stock 30"
-sources = ["cache-inv-adventurershop"]
-[[facts.alternatives]]
-claim = "Ball of wool: base stock 100"
+claim = "Ball of wool (obj:ball_of_wool) is stocked, base stock 100 (2011 wiki StoreLine)."
 sources = ["wiki-aemadsadventuringsupplies-518157"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=100, Sell=5, Buy=2. 647 server config (not a 2011 source): inv:adventurershop slot 6, base stock 30, third field 100 (content/647/scripts/_unpack/all.inv:1079). IMPL BUG: our base stock is 30, the 2011 wiki says 100."
 
 [[facts]]
 id = "stock-bronze_arrow"
 section = "stock"
-claim = "Slot 7: Bronze arrow (obj:bronze_arrow): base stock, cache 500 vs wiki 1000."
-sources = ["cache-inv-adventurershop", "wiki-aemadsadventuringsupplies-518157"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Bronze arrow: base stock 500"
-sources = ["cache-inv-adventurershop"]
-[[facts.alternatives]]
-claim = "Bronze arrow: base stock 1000"
+claim = "Bronze arrow (obj:bronze_arrow) is stocked, base stock 1000 (2011 wiki StoreLine)."
 sources = ["wiki-aemadsadventuringsupplies-518157"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=1000, Sell=7, Buy=2. 647 server config (not a 2011 source): inv:adventurershop slot 7, base stock 500, third field 10 (content/647/scripts/_unpack/all.inv:1079). IMPL BUG: our base stock is 500, the 2011 wiki says 1000."
 
 [[facts]]
 id = "stock-rope"
 section = "stock"
-claim = "Slot 8: Rope (obj:rope): base stock, cache 20 vs wiki 10."
-sources = ["cache-inv-adventurershop", "wiki-aemadsadventuringsupplies-518157"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Rope: base stock 20"
-sources = ["cache-inv-adventurershop"]
-[[facts.alternatives]]
-claim = "Rope: base stock 10"
+claim = "Rope (obj:rope) is stocked, base stock 10 (2011 wiki StoreLine)."
 sources = ["wiki-aemadsadventuringsupplies-518157"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=18, Buy=7. 647 server config (not a 2011 source): inv:adventurershop slot 8, base stock 20, third field 100 (content/647/scripts/_unpack/all.inv:1079). IMPL BUG: our base stock is 20, the 2011 wiki says 10."
 
 [[facts]]
 id = "stock-papyrus"
 section = "stock"
-claim = "Slot 9: Papyrus (obj:papyrus): base stock, cache 50 vs wiki 10."
-sources = ["cache-inv-adventurershop", "wiki-aemadsadventuringsupplies-518157"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Papyrus: base stock 50"
-sources = ["cache-inv-adventurershop"]
-[[facts.alternatives]]
-claim = "Papyrus: base stock 10"
+claim = "Papyrus (obj:papyrus) is stocked, base stock 10 (2011 wiki StoreLine)."
 sources = ["wiki-aemadsadventuringsupplies-518157"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=10, Buy=4. 647 server config (not a 2011 source): inv:adventurershop slot 9, base stock 50, third field 1000 (content/647/scripts/_unpack/all.inv:1079). IMPL BUG: our base stock is 50, the 2011 wiki says 10."
 
 [[facts]]
 id = "wiki-stock-vialofwaterpack"
 section = "stock"
-claim = "2011 wiki StoreLine lists Vial of water pack (Stock=6, Sell=500) but the cache inv has no such stock line."
-sources = ["wiki-aemadsadventuringsupplies-518157", "cache-inv-adventurershop"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Vial of water pack is stocked, Stock=6"
+claim = "2011 wiki StoreLine lists Vial of water pack (Stock=6, Sell=500)."
 sources = ["wiki-aemadsadventuringsupplies-518157"]
-[[facts.alternatives]]
-claim = "inv:adventurershop has no stock line for Vial of water pack"
-sources = ["cache-inv-adventurershop"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "IMPL GAP: inv:adventurershop has no stock line for Vial of water pack."
 
 [[facts]]
 id = "wiki-stock-knife"
 section = "stock"
-claim = "2011 wiki StoreLine lists Knife (Stock=10, Sell=25) but the cache inv has no such stock line."
-sources = ["wiki-aemadsadventuringsupplies-518157", "cache-inv-adventurershop"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Knife is stocked, Stock=10"
+claim = "2011 wiki StoreLine lists Knife (Stock=10, Sell=25)."
 sources = ["wiki-aemadsadventuringsupplies-518157"]
-[[facts.alternatives]]
-claim = "inv:adventurershop has no stock line for Knife"
-sources = ["cache-inv-adventurershop"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "IMPL GAP: inv:adventurershop has no stock line for Knife."
 
 [[facts]]
 id = "wiki-stock-jug"
 section = "stock"
-claim = "2011 wiki StoreLine lists Jug (Stock=10, Sell=1) but the cache inv has no such stock line."
-sources = ["wiki-aemadsadventuringsupplies-518157", "cache-inv-adventurershop"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Jug is stocked, Stock=10"
+claim = "2011 wiki StoreLine lists Jug (Stock=10, Sell=1)."
 sources = ["wiki-aemadsadventuringsupplies-518157"]
-[[facts.alternatives]]
-claim = "inv:adventurershop has no stock line for Jug"
-sources = ["cache-inv-adventurershop"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "IMPL GAP: inv:adventurershop has no stock line for Jug."
 
 [[interactions]]
 id = "aemad-op1"

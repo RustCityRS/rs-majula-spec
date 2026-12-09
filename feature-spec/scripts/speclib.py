@@ -83,7 +83,11 @@ SERVER_ONLY = {
             "defaultmode", "huntmode", "wanderrange", "maxrange", "huntrange", "attackrange", "givechase",
             "attack", "defence", "strength", "hitpoints", "ranged", "magic"},
     "loc": {"desc", "category"},
+    # rs-pack/src/pack/config/inv.rs: before rev 742 the client table gets only "size"
+    "inv": {"scope", "stackall", "restock", "allstock", "protect", "runweight", "dummyinv"},
 }
+# Whole config types with no client table in 647: every key is server config.
+SERVER_ONLY_TYPES = {"area", "category", "controller", "dbrow", "dbtable", "hunt", "mesanim", "varcon", "varobj", "vars"}
 SERVER_NOTE = "647 server config (not a 2011 source)"
 _CPARAMS = None
 

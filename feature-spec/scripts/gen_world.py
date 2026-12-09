@@ -925,9 +925,11 @@ def write_square(out, sq, lfiles, nfiles, ofiles, afiles, n289, o289, vnpc, vobj
     # ---- areas, wilderness, music
     if sq in afiles:
         n = sum(1 for l in afiles[sq].read_text().splitlines() if l and l[0] != "#")
-        s = w.source("c-area-multiway", "cache", ref="area:multiway")
-        w.fact("area-multiway", "areas", f"{n} tile(s) of this mapsquare are in the multiway area (multi-combat).", [s], "settled",
-               impl=f"{rel(afiles[sq])}:1")
+        # area configs and the a*.jm2 tile layer are 647 server config (rs-pack pack_area_map; no client table)
+        w.fact("area-multiway", "areas", "Whether any tiles of this mapsquare were multi-combat in 2011.", [], "unknown",
+               impl=f"{rel(afiles[sq])}:1",
+               note=f"{S.SERVER_NOTE}: our area layer puts {n} tile(s) of this mapsquare in area:multiway.",
+               needs="a May 2011 source for the multi-combat tiles here (wiki Multicombat area revision before 2011-05-23, a recording showing the multi-combat icon)")
     lv = wild_levels(mx, mz, zones)
     if lv:
         w.fact("area-wilderness", "areas",

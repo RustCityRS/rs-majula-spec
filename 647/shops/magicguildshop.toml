@@ -37,26 +37,46 @@ url = "https://web.archive.org/web/20110104001321/http://www.runescape.com/kbase
 [[facts]]
 id = "inv"
 section = "identity"
-claim = "Shop inv 'magicguildshop': 16 stock lines, size 16, specialist (allstock=no: buys only its own stock lines), restock=yes, scope=temp."
+claim = "Shop inv 'magicguildshop': size 16."
 sources = ["cache-inv-magicguildshop"]
 status = "settled"
 note = "cache: content/647/scripts/_unpack/all.inv:1241"
 
 [[facts]]
+id = "general"
+section = "identity"
+claim = "Is this a general store (buys any tradeable item)?"
+status = "unknown"
+needs = "a 2011 page (wiki infobox general=) or a recording of selling an unstocked item to this shop"
+note = "647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:1241 allstock=no."
+sources = []
+
+[[facts]]
+id = "restock"
+section = "identity"
+claim = "How fast the stock refills after a player buys or sells."
+status = "unknown"
+needs = "a dated 2011 recording timing a restock, or a 2011 page giving the rate"
+note = "647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:1241 restock=yes."
+sources = []
+
+[[facts]]
 id = "personalised"
 section = "identity"
 claim = "Stock is personalised: each player has their own copy, and a bought or sold item changes only that player's stock (since 2 September 2009)."
-sources = ["cache-inv-magicguildshop", "wiki-shop-553252"]
-status = "settled"
-note = "cache content/647/scripts/_unpack/all.inv:1241 block: scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
+sources = ["wiki-shop-553252"]
+status = "single"
+needs = "a second dated source (a 2011 recording of two players at one shop)"
+note = "Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\" 647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:1241 scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy."
 
 [[facts]]
 id = "currency"
 section = "identity"
 claim = "Currency: coins."
-sources = ["cache-inv-magicguildshop"]
-status = "settled"
+status = "unknown"
+needs = "a 2011 page or recording naming what this shop takes"
 note = "Ours: %shop_currency = coins (content/647/scripts/shop/scripts/shop.rs2:43); no shop here pays in another currency."
+sources = []
 
 [[facts]]
 id = "wiki-identity"
@@ -67,155 +87,183 @@ needs = "the shop's 2011 name and location (wiki page revision before 2011-05-23
 sources = []
 
 [[facts]]
-id = "members-stock"
-section = "stock"
-claim = "2 stock lines are members' items: bloodrune, soulrune."
-sources = ["cache-inv-magicguildshop"]
-status = "settled"
-
-[[facts]]
 id = "provenance"
 section = "other"
-claim = "Where the cache stock list came from (the inv's own comments): https://cdn.discordapp.com/attachments/917979227926695979/1348684974290763846/magic_guild_store_2004.jpg?ex=67d05c43&is=67cf0ac3&hm=908036fee626ad0f8930c69078261489e7ff36d7d88a96a28f73cec61a6ee38a&=&format=webp // beta 2004? | https://i.postimg.cc/HsnzTBDR/runeshop4.jpg // launch 2004? | https://web.archive.org/web/20041217082458/http://www.runehq.com/cacheguides/viewguildguide00267.htm // Apr 21, 2004 - Dec 08, 2004 | https://web.archive.org/web/20040803172352/http://www.tip.it/runescape/index.php?page=rs2gld_magic.htm // 03.august.2004 The date of the original modification of the site is unknown. | https://storage.googleapis.com/tannerdino/images/guildstore8sb.jpg // early 2005? | https://web.archive.org/web/20051130120706/http://runehq.com/RHQGuildGuidesView.php?id=00507 // May 23, 2005 - Sep 08, 2005 early 2005 slayer release or little earlier? | https://web.archive.org/web/20060508233149/http://www.tip.it/runescape/index.php?page=magic_guild.htm // after 13 June 2005 | https://oldschool.runescape.wiki/w/Wizards%27_Guild | 2011's shop holds 16 (the cache's inventory 64; void-634's list): | and no longer stocks 289's battlestaff. | 65"
-sources = ["cache-inv-magicguildshop"]
-status = "settled"
-note = "Comments only: a URL here is a lead, not a 2011 source. See REVIEW/shops.md for non-2011 ones."
+claim = "Where our stock list came from (the inv's own comments)."
+status = "unknown"
+needs = "a 2011 source for this shop's stock list (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): https://cdn.discordapp.com/attachments/917979227926695979/1348684974290763846/magic_guild_store_2004.jpg?ex=67d05c43&is=67cf0ac3&hm=908036fee626ad0f8930c69078261489e7ff36d7d88a96a28f73cec61a6ee38a&=&format=webp // beta 2004? | https://i.postimg.cc/HsnzTBDR/runeshop4.jpg // launch 2004? | https://web.archive.org/web/20041217082458/http://www.runehq.com/cacheguides/viewguildguide00267.htm // Apr 21, 2004 - Dec 08, 2004 | https://web.archive.org/web/20040803172352/http://www.tip.it/runescape/index.php?page=rs2gld_magic.htm // 03.august.2004 The date of the original modification of the site is unknown. | https://storage.googleapis.com/tannerdino/images/guildstore8sb.jpg // early 2005? | https://web.archive.org/web/20051130120706/http://runehq.com/RHQGuildGuidesView.php?id=00507 // May 23, 2005 - Sep 08, 2005 early 2005 slayer release or little earlier? | https://web.archive.org/web/20060508233149/http://www.tip.it/runescape/index.php?page=magic_guild.htm // after 13 June 2005 | https://oldschool.runescape.wiki/w/Wizards%27_Guild | 2011's shop holds 16 (the cache's inventory 64; void-634's list): | and no longer stocks 289's battlestaff. | 65 (a URL here is a lead, not a 2011 source; see REVIEW/shops.md for non-2011 ones)"
+sources = []
 
 [[facts]]
 id = "keeper-magic_store_owner"
 section = "npcs"
-claim = "Shopkeeper Magic Store owner (npc:magic_store_owner) opens this shop (owned_shop param); ops: op1 Talk-to; op3 Trade."
-sources = ["cache-npc-magic_store_owner", "cache-inv-magicguildshop"]
+claim = "Magic Store owner (npc:magic_store_owner) has cache ops: op1 Talk-to; op3 Trade."
+sources = ["cache-npc-magic_store_owner"]
 status = "settled"
-note = "category=shop_keeper"
+note = "Ours: this npc opens the shop via owned_shop param (647 server config (not a 2011 source) for the owned_shop param and category=shop_keeper); no 2011 source here names it as the owner."
 
 [[facts]]
 id = "prices-magic_store_owner"
 section = "stock"
-claim = "Magic Store owner: shop_sell_multiplier=1000, shop_buy_multiplier=600, shop_delta=10, title 'Magic Guild Store'."
-sources = ["cache-npc-magic_store_owner"]
-status = "settled"
-note = "The shop pays cost * shop_buy_multiplier / 1000 at base stock, less shop_delta/1000 of cost per unit held over base (content/647/scripts/shop/scripts/shop.rs2:285). It sells at the item's cost up to 130% as stock runs out (content/647/scripts/shop/scripts/shop.rs2:223)."
+claim = "Magic Store owner: what the shop pays and charges relative to the item's value."
+status = "unknown"
+needs = "a 2011 source giving this shop's buy and sell rates (wiki StoreLine Buy/Sell columns, a recording)"
+note = "647 server config (not a 2011 source): npc:magic_store_owner shop_sell_multiplier=1000, shop_buy_multiplier=600, shop_delta=10, title 'Magic Guild Store'. Ours: the shop pays cost * shop_buy_multiplier / 1000 at base stock, less shop_delta/1000 of cost per unit held over base (content/647/scripts/shop/scripts/shop.rs2:285); it sells at the item's cost up to 130% as stock runs out (content/647/scripts/shop/scripts/shop.rs2:223)."
+sources = []
 
 [[facts]]
 id = "price-rule"
 section = "stock"
 claim = "Buying from the shop: price = item cost while the shop holds at least its base stock, rising linearly to 130% at stock 0; items with no base stock sell at cost. Selling to the shop: cost * buy multiplier, falling as the shop's stock grows past base."
-sources = ["cache-inv-magicguildshop"]
-status = "settled"
-note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content/647/scripts/shop/scripts/shop.rs2:238 (selling). The 130% is from 2011's clientscript 2720 (shop.rs2 comment); the cache does not hold it."
+status = "unknown"
+needs = "a 2011 source giving the numbers (a recording of prices changing as stock is bought out or sold in)"
+note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content/647/scripts/shop/scripts/shop.rs2:238 (selling). The 130% is from 2011's clientscript 2720 (shop.rs2 comment). Wiki 'Shop' rev 553252 describes it only in words: selling many of an item to a shop pays gradually less, and buying out its stock raises the price."
+sources = []
 
 [[facts]]
 id = "stock-airrune"
 section = "stock"
-claim = "Slot 1: Air rune (obj:airrune), base stock 3000; the cache stock line's third field is 18."
-sources = ["cache-inv-magicguildshop"]
-status = "settled"
+claim = "Air rune (obj:airrune) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:magicguildshop slot 1, base stock 3000, third field 18 (content/647/scripts/_unpack/all.inv:1241)."
+sources = []
 
 [[facts]]
 id = "stock-waterrune"
 section = "stock"
-claim = "Slot 2: Water rune (obj:waterrune), base stock 3000; the cache stock line's third field is 18."
-sources = ["cache-inv-magicguildshop"]
-status = "settled"
+claim = "Water rune (obj:waterrune) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:magicguildshop slot 2, base stock 3000, third field 18 (content/647/scripts/_unpack/all.inv:1241)."
+sources = []
 
 [[facts]]
 id = "stock-earthrune"
 section = "stock"
-claim = "Slot 3: Earth rune (obj:earthrune), base stock 3000; the cache stock line's third field is 18."
-sources = ["cache-inv-magicguildshop"]
-status = "settled"
+claim = "Earth rune (obj:earthrune) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:magicguildshop slot 3, base stock 3000, third field 18 (content/647/scripts/_unpack/all.inv:1241)."
+sources = []
 
 [[facts]]
 id = "stock-firerune"
 section = "stock"
-claim = "Slot 4: Fire rune (obj:firerune), base stock 3000; the cache stock line's third field is 18."
-sources = ["cache-inv-magicguildshop"]
-status = "settled"
+claim = "Fire rune (obj:firerune) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:magicguildshop slot 4, base stock 3000, third field 18 (content/647/scripts/_unpack/all.inv:1241)."
+sources = []
 
 [[facts]]
 id = "stock-mindrune"
 section = "stock"
-claim = "Slot 5: Mind rune (obj:mindrune), base stock 3000; the cache stock line's third field is 18."
-sources = ["cache-inv-magicguildshop"]
-status = "settled"
+claim = "Mind rune (obj:mindrune) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:magicguildshop slot 5, base stock 3000, third field 18 (content/647/scripts/_unpack/all.inv:1241)."
+sources = []
 
 [[facts]]
 id = "stock-bodyrune"
 section = "stock"
-claim = "Slot 6: Body rune (obj:bodyrune), base stock 3000; the cache stock line's third field is 18."
-sources = ["cache-inv-magicguildshop"]
-status = "settled"
+claim = "Body rune (obj:bodyrune) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:magicguildshop slot 6, base stock 3000, third field 18 (content/647/scripts/_unpack/all.inv:1241)."
+sources = []
 
 [[facts]]
 id = "stock-chaosrune"
 section = "stock"
-claim = "Slot 7: Chaos rune (obj:chaosrune), base stock 1000; the cache stock line's third field is 100."
-sources = ["cache-inv-magicguildshop"]
-status = "settled"
+claim = "Chaos rune (obj:chaosrune) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:magicguildshop slot 7, base stock 1000, third field 100 (content/647/scripts/_unpack/all.inv:1241)."
+sources = []
 
 [[facts]]
 id = "stock-naturerune"
 section = "stock"
-claim = "Slot 8: Nature rune (obj:naturerune), base stock 1000; the cache stock line's third field is 300."
-sources = ["cache-inv-magicguildshop"]
-status = "settled"
+claim = "Nature rune (obj:naturerune) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:magicguildshop slot 8, base stock 1000, third field 300 (content/647/scripts/_unpack/all.inv:1241)."
+sources = []
 
 [[facts]]
 id = "stock-deathrune"
 section = "stock"
-claim = "Slot 9: Death rune (obj:deathrune), base stock 1000; the cache stock line's third field is 150."
-sources = ["cache-inv-magicguildshop"]
-status = "settled"
+claim = "Death rune (obj:deathrune) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:magicguildshop slot 9, base stock 1000, third field 150 (content/647/scripts/_unpack/all.inv:1241)."
+sources = []
 
 [[facts]]
 id = "stock-lawrune"
 section = "stock"
-claim = "Slot 10: Law rune (obj:lawrune), base stock 1000; the cache stock line's third field is 300."
-sources = ["cache-inv-magicguildshop"]
-status = "settled"
+claim = "Law rune (obj:lawrune) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:magicguildshop slot 10, base stock 1000, third field 300 (content/647/scripts/_unpack/all.inv:1241)."
+sources = []
 
 [[facts]]
 id = "stock-bloodrune"
 section = "stock"
-claim = "Slot 11: Blood rune (obj:bloodrune), base stock 1000; the cache stock line's third field is 300."
-sources = ["cache-inv-magicguildshop"]
-status = "settled"
+claim = "Blood rune (obj:bloodrune) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:magicguildshop slot 11, base stock 1000, third field 300 (content/647/scripts/_unpack/all.inv:1241)."
+sources = []
 
 [[facts]]
 id = "stock-soulrune"
 section = "stock"
-claim = "Slot 12: Soul rune (obj:soulrune), base stock 50; the cache stock line's third field is 100."
-sources = ["cache-inv-magicguildshop"]
-status = "settled"
+claim = "Soul rune (obj:soulrune) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:magicguildshop slot 12, base stock 50, third field 100 (content/647/scripts/_unpack/all.inv:1241)."
+sources = []
 
 [[facts]]
 id = "stock-staff_of_fire"
 section = "stock"
-claim = "Slot 13: Staff of fire (obj:staff_of_fire), base stock 2; the cache stock line's third field is 1000."
-sources = ["cache-inv-magicguildshop"]
-status = "settled"
+claim = "Staff of fire (obj:staff_of_fire) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:magicguildshop slot 13, base stock 2, third field 1000 (content/647/scripts/_unpack/all.inv:1241)."
+sources = []
 
 [[facts]]
 id = "stock-staff_of_water"
 section = "stock"
-claim = "Slot 14: Staff of water (obj:staff_of_water), base stock 2; the cache stock line's third field is 1000."
-sources = ["cache-inv-magicguildshop"]
-status = "settled"
+claim = "Staff of water (obj:staff_of_water) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:magicguildshop slot 14, base stock 2, third field 1000 (content/647/scripts/_unpack/all.inv:1241)."
+sources = []
 
 [[facts]]
 id = "stock-staff_of_air"
 section = "stock"
-claim = "Slot 15: Staff of air (obj:staff_of_air), base stock 2; the cache stock line's third field is 1000."
-sources = ["cache-inv-magicguildshop"]
-status = "settled"
+claim = "Staff of air (obj:staff_of_air) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:magicguildshop slot 15, base stock 2, third field 1000 (content/647/scripts/_unpack/all.inv:1241)."
+sources = []
 
 [[facts]]
 id = "stock-staff_of_earth"
 section = "stock"
-claim = "Slot 16: Staff of earth (obj:staff_of_earth), base stock 2; the cache stock line's third field is 1000."
-sources = ["cache-inv-magicguildshop"]
-status = "settled"
+claim = "Staff of earth (obj:staff_of_earth) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:magicguildshop slot 16, base stock 2, third field 1000 (content/647/scripts/_unpack/all.inv:1241)."
+sources = []
 
 [[interactions]]
 id = "magic_store_owner-op1"

@@ -44,26 +44,46 @@ url = "https://web.archive.org/web/20110104001321/http://www.runescape.com/kbase
 [[facts]]
 id = "inv"
 section = "identity"
-claim = "Shop inv 'staffshop': 6 stock lines, size 6, specialist (allstock=no: buys only its own stock lines), restock=yes, scope=temp."
+claim = "Shop inv 'staffshop': size 6."
 sources = ["cache-inv-staffshop"]
 status = "settled"
 note = "cache: content/647/scripts/_unpack/all.inv:212"
 
 [[facts]]
+id = "general"
+section = "identity"
+claim = "Specialist shop: buys only what it stocks (2011 wiki infobox general=no)."
+sources = ["wiki-zaffssuperiorstaves-562514"]
+status = "single"
+needs = "a second dated source (RuneHQ via Wayback, a 2011 recording of selling an unstocked item here)"
+note = "647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:212 allstock=no agrees."
+
+[[facts]]
+id = "restock"
+section = "identity"
+claim = "How fast the stock refills after a player buys or sells."
+status = "unknown"
+needs = "a dated 2011 recording timing a restock, or a 2011 page giving the rate"
+note = "647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:212 restock=yes."
+sources = []
+
+[[facts]]
 id = "personalised"
 section = "identity"
 claim = "Stock is personalised: each player has their own copy, and a bought or sold item changes only that player's stock (since 2 September 2009)."
-sources = ["cache-inv-staffshop", "wiki-shop-553252"]
-status = "settled"
-note = "cache content/647/scripts/_unpack/all.inv:212 block: scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
+sources = ["wiki-shop-553252"]
+status = "single"
+needs = "a second dated source (a 2011 recording of two players at one shop)"
+note = "Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\" 647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:212 scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy."
 
 [[facts]]
 id = "currency"
 section = "identity"
 claim = "Currency: coins."
-sources = ["cache-inv-staffshop"]
-status = "settled"
-note = "Ours: %shop_currency = coins (content/647/scripts/shop/scripts/shop.rs2:43); no shop here pays in another currency."
+sources = ["wiki-zaffssuperiorstaves-562514"]
+status = "single"
+needs = "a 2011 recording of this shop's window"
+note = "The 2011 wiki page's StoreLine prices are coin values and the page names no other currency. Ours: %shop_currency = coins (content/647/scripts/shop/scripts/shop.rs2:43)."
 
 [[facts]]
 id = "wiki-identity"
@@ -76,94 +96,100 @@ needs = "a second dated source (RuneHQ via Wayback, a 2011 recording of the shop
 [[facts]]
 id = "provenance"
 section = "other"
-claim = "Where the cache stock list came from (the inv's own comments): https://classic.runescape.wiki/w/Zaff%27s_staff_shop (differences no battlestaves.) | 2011's: base stock from the wiki's \"Zaff's Superior Staves\" rev 562514 (2011-03-19). | 10"
-sources = ["cache-inv-staffshop"]
-status = "settled"
-note = "Comments only: a URL here is a lead, not a 2011 source. See REVIEW/shops.md for non-2011 ones."
+claim = "Where our stock list came from (the inv's own comments)."
+status = "unknown"
+needs = "a 2011 source for this shop's stock list (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): https://classic.runescape.wiki/w/Zaff%27s_staff_shop (differences no battlestaves.) | 2011's: base stock from the wiki's \"Zaff's Superior Staves\" rev 562514 (2011-03-19). | 10 (a URL here is a lead, not a 2011 source; see REVIEW/shops.md for non-2011 ones)"
+sources = []
 
 [[facts]]
 id = "keeper-zaff"
 section = "npcs"
-claim = "Shopkeeper Zaff (npc:zaff) opens this shop (~openshop call at content/647/scripts/areas/area_varrock/scripts/zaff.rs2:18); ops: op1 Talk-to; op3 Trade."
-sources = ["cache-npc-zaff", "cache-inv-staffshop"]
+claim = "Shopkeeper Zaff (npc:zaff): the 2011 wiki names Zaff as this shop's owner; cache ops: op1 Talk-to; op3 Trade."
+sources = ["cache-npc-zaff", "wiki-zaffssuperiorstaves-562514"]
 status = "settled"
-note = "category=None"
+note = "Ours: opens the shop via ~openshop call at content/647/scripts/areas/area_varrock/scripts/zaff.rs2:18 (647 server config (not a 2011 source) for the owned_shop param and category=None)."
 
 [[facts]]
 id = "price-rule"
 section = "stock"
 claim = "Buying from the shop: price = item cost while the shop holds at least its base stock, rising linearly to 130% at stock 0; items with no base stock sell at cost. Selling to the shop: cost * buy multiplier, falling as the shop's stock grows past base."
-sources = ["cache-inv-staffshop"]
-status = "settled"
-note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content/647/scripts/shop/scripts/shop.rs2:238 (selling). The 130% is from 2011's clientscript 2720 (shop.rs2 comment); the cache does not hold it."
+status = "unknown"
+needs = "a 2011 source giving the numbers (a recording of prices changing as stock is bought out or sold in)"
+note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content/647/scripts/shop/scripts/shop.rs2:238 (selling). The 130% is from 2011's clientscript 2720 (shop.rs2 comment). Wiki 'Shop' rev 553252 describes it only in words: selling many of an item to a shop pays gradually less, and buying out its stock raises the price."
+sources = []
 
 [[facts]]
 id = "stock-plainstaff"
 section = "stock"
-claim = "Slot 1: Staff (obj:plainstaff), base stock 10; the cache stock line's third field is 100."
-sources = ["cache-inv-staffshop", "wiki-zaffssuperiorstaves-562514"]
-status = "settled"
-note = "Wiki StoreLine: Stock=10, Sell=15, Buy=8."
+claim = "Staff (obj:plainstaff) is stocked, base stock 10 (2011 wiki StoreLine)."
+sources = ["wiki-zaffssuperiorstaves-562514"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=15, Buy=8. 647 server config (not a 2011 source): inv:staffshop slot 1, base stock 10, third field 100 (content/647/scripts/_unpack/all.inv:212)."
 
 [[facts]]
 id = "stock-magic_staff"
 section = "stock"
-claim = "Slot 2: Magic staff (obj:magic_staff), base stock 10; the cache stock line's third field is 200."
-sources = ["cache-inv-staffshop", "wiki-zaffssuperiorstaves-562514"]
-status = "settled"
-note = "Wiki StoreLine: Stock=10, Sell=200, Buy=120."
+claim = "Magic staff (obj:magic_staff) is stocked, base stock 10 (2011 wiki StoreLine)."
+sources = ["wiki-zaffssuperiorstaves-562514"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=200, Buy=120. 647 server config (not a 2011 source): inv:staffshop slot 2, base stock 10, third field 200 (content/647/scripts/_unpack/all.inv:212)."
 
 [[facts]]
 id = "stock-staff_of_air"
 section = "stock"
-claim = "Slot 3: Staff of air (obj:staff_of_air), base stock 10; the cache stock line's third field is 1000."
-sources = ["cache-inv-staffshop", "wiki-zaffssuperiorstaves-562514"]
-status = "settled"
-note = "Wiki StoreLine: Stock=10, Sell=1500, Buy=825."
+claim = "Staff of air (obj:staff_of_air) is stocked, base stock 10 (2011 wiki StoreLine)."
+sources = ["wiki-zaffssuperiorstaves-562514"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=1500, Buy=825. 647 server config (not a 2011 source): inv:staffshop slot 3, base stock 10, third field 1000 (content/647/scripts/_unpack/all.inv:212)."
 
 [[facts]]
 id = "stock-staff_of_water"
 section = "stock"
-claim = "Slot 4: Staff of water (obj:staff_of_water), base stock 10; the cache stock line's third field is 1000."
-sources = ["cache-inv-staffshop", "wiki-zaffssuperiorstaves-562514"]
-status = "settled"
-note = "Wiki StoreLine: Stock=10, Sell=1500, Buy=825."
+claim = "Staff of water (obj:staff_of_water) is stocked, base stock 10 (2011 wiki StoreLine)."
+sources = ["wiki-zaffssuperiorstaves-562514"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=1500, Buy=825. 647 server config (not a 2011 source): inv:staffshop slot 4, base stock 10, third field 1000 (content/647/scripts/_unpack/all.inv:212)."
 
 [[facts]]
 id = "stock-staff_of_earth"
 section = "stock"
-claim = "Slot 5: Staff of earth (obj:staff_of_earth), base stock 10; the cache stock line's third field is 1000."
-sources = ["cache-inv-staffshop", "wiki-zaffssuperiorstaves-562514"]
-status = "settled"
-note = "Wiki StoreLine: Stock=10, Sell=1500, Buy=825."
+claim = "Staff of earth (obj:staff_of_earth) is stocked, base stock 10 (2011 wiki StoreLine)."
+sources = ["wiki-zaffssuperiorstaves-562514"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=1500, Buy=825. 647 server config (not a 2011 source): inv:staffshop slot 5, base stock 10, third field 1000 (content/647/scripts/_unpack/all.inv:212)."
 
 [[facts]]
 id = "stock-staff_of_fire"
 section = "stock"
-claim = "Slot 6: Staff of fire (obj:staff_of_fire), base stock 10; the cache stock line's third field is 1000."
-sources = ["cache-inv-staffshop", "wiki-zaffssuperiorstaves-562514"]
-status = "settled"
-note = "Wiki StoreLine: Stock=10, Sell=1500, Buy=825."
+claim = "Staff of fire (obj:staff_of_fire) is stocked, base stock 10 (2011 wiki StoreLine)."
+sources = ["wiki-zaffssuperiorstaves-562514"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=1500, Buy=825. 647 server config (not a 2011 source): inv:staffshop slot 6, base stock 10, third field 1000 (content/647/scripts/_unpack/all.inv:212)."
 
 [[facts]]
 id = "wiki-stock-battlestaff"
 section = "stock"
-claim = "2011 wiki StoreLine lists Battlestaff (Stock=variable, Sell=7000) but the cache inv has no such stock line."
-sources = ["wiki-zaffssuperiorstaves-562514", "cache-inv-staffshop"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Battlestaff is stocked, Stock=variable"
+claim = "2011 wiki StoreLine lists Battlestaff (Stock=variable, Sell=7000)."
 sources = ["wiki-zaffssuperiorstaves-562514"]
-[[facts.alternatives]]
-claim = "inv:staffshop has no stock line for Battlestaff"
-sources = ["cache-inv-staffshop"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "IMPL GAP: inv:staffshop has no stock line for Battlestaff."
 
 [[facts]]
 id = "variants"
 section = "stock"
-claim = "The opener picks this inv by map_members; related inv(s): memberstaffshop."
-sources = ["cache-inv-staffshop"]
-status = "settled"
+claim = "Did free and members' worlds see different stock in this shop?"
+status = "unknown"
+needs = "a 2011 source showing this shop's stock on a free world and a members' world"
+note = "Ours: the opener picks this inv by map_members; related inv(s): memberstaffshop (647 server config (not a 2011 source))."
+sources = []
 
 [[interactions]]
 id = "zaff-op1"

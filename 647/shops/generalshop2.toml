@@ -46,29 +46,85 @@ id = "cache-npc-generalassistant2"
 kind = "cache"
 ref = "npc:generalassistant2"
 
+[[sources]]
+id = "cache-obj-chisel"
+kind = "cache"
+ref = "obj:chisel"
+
+[[sources]]
+id = "wiki-chisel-525423"
+kind = "wiki"
+ref = "Chisel, revid 525423"
+date = "2011-04-17"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=525423"
+
+[[sources]]
+id = "cache-obj-hammer"
+kind = "cache"
+ref = "obj:hammer"
+
+[[sources]]
+id = "wiki-hammer-536490"
+kind = "wiki"
+ref = "Hammer, revid 536490"
+date = "2011-04-17"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=536490"
+
+[[sources]]
+id = "cache-obj-newcomer_map"
+kind = "cache"
+ref = "obj:newcomer_map"
+
+[[sources]]
+id = "wiki-newcomermap-545071"
+kind = "wiki"
+ref = "Newcomer map, revid 545071"
+date = "2011-04-17"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=545071"
+
 [[facts]]
 id = "inv"
 section = "identity"
-claim = "Shop inv 'generalshop2': 11 stock lines, size 40, general store (allstock=yes: buys any tradeable item), restock=yes, scope=temp."
+claim = "Shop inv 'generalshop2': size 40."
 sources = ["cache-inv-generalshop2"]
 status = "settled"
 note = "cache: content/647/scripts/_unpack/all.inv:75"
 
 [[facts]]
+id = "general"
+section = "identity"
+claim = "General store: buys any tradeable item (2011 wiki infobox general=yes)."
+sources = ["wiki-varrockgeneralstore-560010"]
+status = "single"
+needs = "a second dated source (RuneHQ via Wayback, a 2011 recording of selling an unstocked item here)"
+note = "647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:75 allstock=yes agrees."
+
+[[facts]]
+id = "restock"
+section = "identity"
+claim = "How fast the stock refills after a player buys or sells."
+status = "unknown"
+needs = "a dated 2011 recording timing a restock, or a 2011 page giving the rate"
+note = "647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:75 restock=yes."
+sources = []
+
+[[facts]]
 id = "personalised"
 section = "identity"
 claim = "Stock is personalised: each player has their own copy, and a bought or sold item changes only that player's stock (since 2 September 2009)."
-sources = ["cache-inv-generalshop2", "wiki-shop-553252"]
-status = "settled"
-note = "cache content/647/scripts/_unpack/all.inv:75 block: scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
+sources = ["wiki-shop-553252"]
+status = "single"
+needs = "a second dated source (a 2011 recording of two players at one shop)"
+note = "Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\" 647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:75 scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy."
 
 [[facts]]
 id = "currency"
 section = "identity"
 claim = "Currency: coins."
-sources = ["cache-inv-generalshop2"]
-status = "settled"
-note = "Ours: %shop_currency = coins (content/647/scripts/shop/scripts/shop.rs2:43); no shop here pays in another currency."
+sources = ["wiki-varrockgeneralstore-560010"]
+status = "single"
+needs = "a 2011 recording of this shop's window"
+note = "The 2011 wiki page's StoreLine prices are coin values and the page names no other currency. Ours: %shop_currency = coins (content/647/scripts/shop/scripts/shop.rs2:43)."
 
 [[facts]]
 id = "wiki-identity"
@@ -81,177 +137,189 @@ needs = "a second dated source (RuneHQ via Wayback, a 2011 recording of the shop
 [[facts]]
 id = "provenance"
 section = "other"
-claim = "Where the cache stock list came from (the inv's own comments): https://classic.runescape.wiki/w/Varrock_General_Store | https://web.archive.org/web/20111107025524im_/http://runevillage.com/images/rs2Cities/rsVarrock10.gif | 2011 stock: wiki Varrock General Store rev 560010 (2011-02-27); slot order as 742's cache, the wiki table lists the bucket, bowl and cake tin after the map | 5"
-sources = ["cache-inv-generalshop2"]
-status = "settled"
-note = "Comments only: a URL here is a lead, not a 2011 source. See REVIEW/shops.md for non-2011 ones."
+claim = "Where our stock list came from (the inv's own comments)."
+status = "unknown"
+needs = "a 2011 source for this shop's stock list (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): https://classic.runescape.wiki/w/Varrock_General_Store | https://web.archive.org/web/20111107025524im_/http://runevillage.com/images/rs2Cities/rsVarrock10.gif | 2011 stock: wiki Varrock General Store rev 560010 (2011-02-27); slot order as 742's cache, the wiki table lists the bucket, bowl and cake tin after the map | 5 (a URL here is a lead, not a 2011 source; see REVIEW/shops.md for non-2011 ones)"
+sources = []
 
 [[facts]]
 id = "keeper-generalshopkeeper2"
 section = "npcs"
-claim = "Shopkeeper Shopkeeper (npc:generalshopkeeper2) opens this shop (owned_shop param); ops: op1 Talk-to; op3 Trade."
-sources = ["cache-npc-generalshopkeeper2", "cache-inv-generalshop2"]
+claim = "Shopkeeper Shopkeeper (npc:generalshopkeeper2): the 2011 wiki names Shopkeeper as this shop's owner; cache ops: op1 Talk-to; op3 Trade."
+sources = ["cache-npc-generalshopkeeper2", "wiki-varrockgeneralstore-560010"]
 status = "settled"
-note = "category=shop_keeper"
+note = "Ours: opens the shop via owned_shop param (647 server config (not a 2011 source) for the owned_shop param and category=shop_keeper)."
 
 [[facts]]
 id = "keeper-generalassistant2"
 section = "npcs"
-claim = "Shopkeeper Shop assistant (npc:generalassistant2) opens this shop (owned_shop param); ops: op1 Talk-to; op3 Trade."
-sources = ["cache-npc-generalassistant2", "cache-inv-generalshop2"]
+claim = "Shop assistant (npc:generalassistant2) has cache ops: op1 Talk-to; op3 Trade."
+sources = ["cache-npc-generalassistant2"]
 status = "settled"
-note = "category=shop_keeper"
+note = "Ours: this npc opens the shop via owned_shop param (647 server config (not a 2011 source) for the owned_shop param and category=shop_keeper); no 2011 source here names it as the owner."
 
 [[facts]]
 id = "prices-generalshopkeeper2"
 section = "stock"
-claim = "Shopkeeper: shop_sell_multiplier=1300, shop_buy_multiplier=400, shop_delta=30, title 'Varrock General Store'."
-sources = ["cache-npc-generalshopkeeper2"]
-status = "settled"
-note = "The shop pays cost * shop_buy_multiplier / 1000 at base stock, less shop_delta/1000 of cost per unit held over base (content/647/scripts/shop/scripts/shop.rs2:285). It sells at the item's cost up to 130% as stock runs out (content/647/scripts/shop/scripts/shop.rs2:223)."
+claim = "Shopkeeper: what the shop pays and charges relative to the item's value."
+status = "unknown"
+needs = "a 2011 source giving this shop's buy and sell rates (wiki StoreLine Buy/Sell columns, a recording)"
+note = "647 server config (not a 2011 source): npc:generalshopkeeper2 shop_sell_multiplier=1300, shop_buy_multiplier=400, shop_delta=30, title 'Varrock General Store'. Ours: the shop pays cost * shop_buy_multiplier / 1000 at base stock, less shop_delta/1000 of cost per unit held over base (content/647/scripts/shop/scripts/shop.rs2:285); it sells at the item's cost up to 130% as stock runs out (content/647/scripts/shop/scripts/shop.rs2:223)."
+sources = []
 
 [[facts]]
 id = "prices-generalassistant2"
 section = "stock"
-claim = "Shop assistant: shop_sell_multiplier=1300, shop_buy_multiplier=400, shop_delta=30, title 'Varrock General Store'."
-sources = ["cache-npc-generalassistant2"]
-status = "settled"
-note = "The shop pays cost * shop_buy_multiplier / 1000 at base stock, less shop_delta/1000 of cost per unit held over base (content/647/scripts/shop/scripts/shop.rs2:285). It sells at the item's cost up to 130% as stock runs out (content/647/scripts/shop/scripts/shop.rs2:223)."
+claim = "Shop assistant: what the shop pays and charges relative to the item's value."
+status = "unknown"
+needs = "a 2011 source giving this shop's buy and sell rates (wiki StoreLine Buy/Sell columns, a recording)"
+note = "647 server config (not a 2011 source): npc:generalassistant2 shop_sell_multiplier=1300, shop_buy_multiplier=400, shop_delta=30, title 'Varrock General Store'. Ours: the shop pays cost * shop_buy_multiplier / 1000 at base stock, less shop_delta/1000 of cost per unit held over base (content/647/scripts/shop/scripts/shop.rs2:285); it sells at the item's cost up to 130% as stock runs out (content/647/scripts/shop/scripts/shop.rs2:223)."
+sources = []
 
 [[facts]]
 id = "price-rule"
 section = "stock"
 claim = "Buying from the shop: price = item cost while the shop holds at least its base stock, rising linearly to 130% at stock 0; items with no base stock sell at cost. Selling to the shop: cost * buy multiplier, falling as the shop's stock grows past base."
-sources = ["cache-inv-generalshop2"]
-status = "settled"
-note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content/647/scripts/shop/scripts/shop.rs2:238 (selling). The 130% is from 2011's clientscript 2720 (shop.rs2 comment); the cache does not hold it."
+status = "unknown"
+needs = "a 2011 source giving the numbers (a recording of prices changing as stock is bought out or sold in)"
+note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content/647/scripts/shop/scripts/shop.rs2:238 (selling). The 130% is from 2011's clientscript 2720 (shop.rs2 comment). Wiki 'Shop' rev 553252 describes it only in words: selling many of an item to a shop pays gradually less, and buying out its stock raises the price."
+sources = []
 
 [[facts]]
 id = "stock-pot_empty"
 section = "stock"
-claim = "Slot 1: Empty pot (obj:pot_empty), base stock 30; the cache stock line's third field is 100."
-sources = ["cache-inv-generalshop2", "wiki-varrockgeneralstore-560010"]
-status = "settled"
-note = "Wiki StoreLine: Stock=30, Sell=1, Buy=0."
+claim = "Empty pot (obj:pot_empty) is stocked, base stock 30 (2011 wiki StoreLine)."
+sources = ["wiki-varrockgeneralstore-560010"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=30, Sell=1, Buy=0. 647 server config (not a 2011 source): inv:generalshop2 slot 1, base stock 30, third field 100 (content/647/scripts/_unpack/all.inv:75)."
 
 [[facts]]
 id = "stock-jug_empty"
 section = "stock"
-claim = "Slot 2: Jug (obj:jug_empty), base stock 10; the cache stock line's third field is 100."
-sources = ["cache-inv-generalshop2", "wiki-varrockgeneralstore-560010"]
-status = "settled"
-note = "Wiki StoreLine: Stock=10, Sell=1, Buy=0."
+claim = "Jug (obj:jug_empty) is stocked, base stock 10 (2011 wiki StoreLine)."
+sources = ["wiki-varrockgeneralstore-560010"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=1, Buy=0. 647 server config (not a 2011 source): inv:generalshop2 slot 2, base stock 10, third field 100 (content/647/scripts/_unpack/all.inv:75)."
 
 [[facts]]
 id = "stock-shears"
 section = "stock"
-claim = "Slot 3: Shears (obj:shears), base stock 10; the cache stock line's third field is 100."
-sources = ["cache-inv-generalshop2", "wiki-varrockgeneralstore-560010"]
-status = "settled"
-note = "Wiki StoreLine: Stock=10, Sell=1, Buy=0."
+claim = "Shears (obj:shears) is stocked, base stock 10 (2011 wiki StoreLine)."
+sources = ["wiki-varrockgeneralstore-560010"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=1, Buy=0. 647 server config (not a 2011 source): inv:generalshop2 slot 3, base stock 10, third field 100 (content/647/scripts/_unpack/all.inv:75)."
 
 [[facts]]
 id = "stock-bucket_empty"
 section = "stock"
-claim = "Slot 4: Bucket (obj:bucket_empty), base stock 30; the cache stock line's third field is 100."
-sources = ["cache-inv-generalshop2", "wiki-varrockgeneralstore-560010"]
-status = "settled"
-note = "Wiki StoreLine: Stock=30, Sell=2, Buy=0."
+claim = "Bucket (obj:bucket_empty) is stocked, base stock 30 (2011 wiki StoreLine)."
+sources = ["wiki-varrockgeneralstore-560010"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=30, Sell=2, Buy=0. 647 server config (not a 2011 source): inv:generalshop2 slot 4, base stock 30, third field 100 (content/647/scripts/_unpack/all.inv:75)."
 
 [[facts]]
 id = "stock-bowl_empty"
 section = "stock"
-claim = "Slot 5: Bowl (obj:bowl_empty), base stock 10; the cache stock line's third field is 100."
-sources = ["cache-inv-generalshop2", "wiki-varrockgeneralstore-560010"]
-status = "settled"
-note = "Wiki StoreLine: Stock=10, Sell=4, Buy=1."
+claim = "Bowl (obj:bowl_empty) is stocked, base stock 10 (2011 wiki StoreLine)."
+sources = ["wiki-varrockgeneralstore-560010"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=4, Buy=1. 647 server config (not a 2011 source): inv:generalshop2 slot 5, base stock 10, third field 100 (content/647/scripts/_unpack/all.inv:75)."
 
 [[facts]]
 id = "stock-cake_tin"
 section = "stock"
-claim = "Slot 6: Cake tin (obj:cake_tin), base stock 10; the cache stock line's third field is 100."
-sources = ["cache-inv-generalshop2", "wiki-varrockgeneralstore-560010"]
-status = "settled"
-note = "Wiki StoreLine: Stock=10, Sell=10, Buy=4."
+claim = "Cake tin (obj:cake_tin) is stocked, base stock 10 (2011 wiki StoreLine)."
+sources = ["wiki-varrockgeneralstore-560010"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=10, Buy=4. 647 server config (not a 2011 source): inv:generalshop2 slot 6, base stock 10, third field 100 (content/647/scripts/_unpack/all.inv:75)."
 
 [[facts]]
 id = "stock-tinderbox"
 section = "stock"
-claim = "Slot 7: Tinderbox (obj:tinderbox), base stock 10; the cache stock line's third field is 100."
-sources = ["cache-inv-generalshop2", "wiki-varrockgeneralstore-560010"]
-status = "settled"
-note = "Wiki StoreLine: Stock=10, Sell=1, Buy=0."
+claim = "Tinderbox (obj:tinderbox) is stocked, base stock 10 (2011 wiki StoreLine)."
+sources = ["wiki-varrockgeneralstore-560010"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=1, Buy=0. 647 server config (not a 2011 source): inv:generalshop2 slot 7, base stock 10, third field 100 (content/647/scripts/_unpack/all.inv:75)."
 
 [[facts]]
 id = "stock-chisel"
 section = "stock"
-claim = "Slot 8: Chisel (obj:chisel), base stock 10; the cache stock line's third field is 100."
-sources = ["cache-inv-generalshop2", "wiki-varrockgeneralstore-560010"]
-status = "settled"
-note = "Wiki StoreLine: Stock=10, Sell=1, Buy=0."
+claim = "Chisel (obj:chisel) is stocked, base stock 10 (2011 wiki StoreLine)."
+sources = ["wiki-varrockgeneralstore-560010"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=1, Buy=0. 647 server config (not a 2011 source): inv:generalshop2 slot 8, base stock 10, third field 100 (content/647/scripts/_unpack/all.inv:75)."
 
 [[facts]]
 id = "price-chisel"
 section = "stock"
-claim = "Chisel: price when buying from the shop at full stock."
-sources = ["cache-inv-generalshop2", "wiki-varrockgeneralstore-560010"]
-status = "conflict"
+claim = "Chisel sells for 14 gp at full stock."
+sources = ["cache-obj-chisel", "wiki-chisel-525423"]
+status = "settled"
+note = "The cache obj cost is 14; the 2011 item page Chisel rev 525423 agrees (store = 14; 'sold for the price of 14 coins at all general stores except the ones in East and West Ardougne')."
 [[facts.alternatives]]
-claim = "Chisel sells for 14 gp (the item's cost; our rule)"
-sources = ["cache-inv-generalshop2"]
-[[facts.alternatives]]
-claim = "Chisel sells for 1 gp (wiki StoreLine Sell)"
+claim = "Chisel sells for 1 gp (this shop page's StoreLine Sell)"
 sources = ["wiki-varrockgeneralstore-560010"]
+rejected = "outvoted by the 2011 item pages"
 
 [[facts]]
 id = "stock-hammer"
 section = "stock"
-claim = "Slot 9: Hammer (obj:hammer), base stock 10; the cache stock line's third field is 100."
-sources = ["cache-inv-generalshop2", "wiki-varrockgeneralstore-560010"]
-status = "settled"
-note = "Wiki StoreLine: Stock=10, Sell=1, Buy=0."
+claim = "Hammer (obj:hammer) is stocked, base stock 10 (2011 wiki StoreLine)."
+sources = ["wiki-varrockgeneralstore-560010"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=1, Buy=0. 647 server config (not a 2011 source): inv:generalshop2 slot 9, base stock 10, third field 100 (content/647/scripts/_unpack/all.inv:75)."
 
 [[facts]]
 id = "price-hammer"
 section = "stock"
-claim = "Hammer: price when buying from the shop at full stock."
-sources = ["cache-inv-generalshop2", "wiki-varrockgeneralstore-560010"]
-status = "conflict"
+claim = "Hammer sells for 13 gp at full stock."
+sources = ["cache-obj-hammer", "wiki-hammer-536490"]
+status = "settled"
+note = "The cache obj cost is 13; the 2011 item page Hammer rev 536490 agrees (store = 13; 'bought ... from a general store for 13 coins')."
 [[facts.alternatives]]
-claim = "Hammer sells for 13 gp (the item's cost; our rule)"
-sources = ["cache-inv-generalshop2"]
-[[facts.alternatives]]
-claim = "Hammer sells for 1 gp (wiki StoreLine Sell)"
+claim = "Hammer sells for 1 gp (this shop page's StoreLine Sell)"
 sources = ["wiki-varrockgeneralstore-560010"]
+rejected = "outvoted by the 2011 item pages"
 
 [[facts]]
 id = "stock-newcomer_map"
 section = "stock"
-claim = "Slot 10: Newcomer map (obj:newcomer_map), base stock 10; the cache stock line's third field is 100."
-sources = ["cache-inv-generalshop2", "wiki-varrockgeneralstore-560010"]
-status = "settled"
-note = "Wiki StoreLine: Stock=10, Sell=2, Buy=0."
+claim = "Newcomer map (obj:newcomer_map) is stocked, base stock 10 (2011 wiki StoreLine)."
+sources = ["wiki-varrockgeneralstore-560010"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=2, Buy=0. 647 server config (not a 2011 source): inv:generalshop2 slot 10, base stock 10, third field 100 (content/647/scripts/_unpack/all.inv:75)."
 
 [[facts]]
 id = "price-newcomer_map"
 section = "stock"
-claim = "Newcomer map: price when buying from the shop at full stock."
-sources = ["cache-inv-generalshop2", "wiki-varrockgeneralstore-560010"]
-status = "conflict"
+claim = "Newcomer map sells for 1 gp at full stock."
+sources = ["cache-obj-newcomer_map", "wiki-newcomermap-545071"]
+status = "settled"
+note = "The cache obj cost is 1; the 2011 item page Newcomer map rev 545071 agrees (store = 1; 'sold at many general stores for one coin')."
 [[facts.alternatives]]
-claim = "Newcomer map sells for 1 gp (the item's cost; our rule)"
-sources = ["cache-inv-generalshop2"]
-[[facts.alternatives]]
-claim = "Newcomer map sells for 2 gp (wiki StoreLine Sell)"
+claim = "Newcomer map sells for 2 gp (this shop page's StoreLine Sell)"
 sources = ["wiki-varrockgeneralstore-560010"]
+rejected = "outvoted by the 2011 item pages"
 
 [[facts]]
 id = "stock-sos_security_book"
 section = "stock"
-claim = "Slot 11: Security book (obj:sos_security_book), base stock 10; the cache stock line's third field is 100."
-sources = ["cache-inv-generalshop2", "wiki-varrockgeneralstore-560010"]
-status = "settled"
-note = "Wiki StoreLine: Stock=10, Sell=2, Buy=0."
+claim = "Security book (obj:sos_security_book) is stocked, base stock 10 (2011 wiki StoreLine)."
+sources = ["wiki-varrockgeneralstore-560010"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=2, Buy=0. 647 server config (not a 2011 source): inv:generalshop2 slot 11, base stock 10, third field 100 (content/647/scripts/_unpack/all.inv:75)."
 
 [[interactions]]
 id = "generalshopkeeper2-op1"

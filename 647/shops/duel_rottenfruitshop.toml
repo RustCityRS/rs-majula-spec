@@ -37,26 +37,46 @@ ref = "npc:duel_fadli"
 [[facts]]
 id = "inv"
 section = "identity"
-claim = "Shop inv 'duel_rottenfruitshop': 1 stock lines, size 1, specialist (allstock=no: buys only its own stock lines), restock=yes, scope=temp."
+claim = "Shop inv 'duel_rottenfruitshop': size 1."
 sources = ["cache-inv-duel_rottenfruitshop"]
 status = "settled"
 note = "cache: content/647/scripts/_unpack/all.inv:2098"
 
 [[facts]]
+id = "general"
+section = "identity"
+claim = "Specialist shop: buys only what it stocks (2011 wiki infobox general=no)."
+sources = ["wiki-shopofdistaste-553256"]
+status = "single"
+needs = "a second dated source (RuneHQ via Wayback, a 2011 recording of selling an unstocked item here)"
+note = "647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:2098 allstock=no agrees."
+
+[[facts]]
+id = "restock"
+section = "identity"
+claim = "How fast the stock refills after a player buys or sells."
+status = "unknown"
+needs = "a dated 2011 recording timing a restock, or a 2011 page giving the rate"
+note = "647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:2098 restock=yes."
+sources = []
+
+[[facts]]
 id = "personalised"
 section = "identity"
 claim = "Stock is personalised: each player has their own copy, and a bought or sold item changes only that player's stock (since 2 September 2009)."
-sources = ["cache-inv-duel_rottenfruitshop", "wiki-shop-553252"]
-status = "settled"
-note = "cache content/647/scripts/_unpack/all.inv:2098 block: scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
+sources = ["wiki-shop-553252"]
+status = "single"
+needs = "a second dated source (a 2011 recording of two players at one shop)"
+note = "Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\" 647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:2098 scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy."
 
 [[facts]]
 id = "currency"
 section = "identity"
 claim = "Currency: coins."
-sources = ["cache-inv-duel_rottenfruitshop"]
-status = "settled"
+status = "unknown"
+needs = "a 2011 page or recording naming what this shop takes"
 note = "Ours: %shop_currency = coins (content/647/scripts/shop/scripts/shop.rs2:43); no shop here pays in another currency."
+sources = []
 
 [[facts]]
 id = "wiki-identity"
@@ -69,18 +89,19 @@ needs = "a second dated source (RuneHQ via Wayback, a 2011 recording of the shop
 [[facts]]
 id = "provenance"
 section = "other"
-claim = "Where the cache stock list came from (the inv's own comments): https://oldschool.runescape.wiki/w/Shop_of_Distaste | https://storage.googleapis.com/tannerdino/images/rsduel6.gif (full stocks) | 136"
-sources = ["cache-inv-duel_rottenfruitshop"]
-status = "settled"
-note = "Comments only: a URL here is a lead, not a 2011 source. See REVIEW/shops.md for non-2011 ones."
+claim = "Where our stock list came from (the inv's own comments)."
+status = "unknown"
+needs = "a 2011 source for this shop's stock list (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): https://oldschool.runescape.wiki/w/Shop_of_Distaste | https://storage.googleapis.com/tannerdino/images/rsduel6.gif (full stocks) | 136 (a URL here is a lead, not a 2011 source; see REVIEW/shops.md for non-2011 ones)"
+sources = []
 
 [[facts]]
 id = "keeper-duel_fadli"
 section = "npcs"
-claim = "Shopkeeper Fadli (npc:duel_fadli) opens this shop (owned_shop param); ops: op1 Talk-to; op3 Bank; op4 Collect; op5 Buy."
-sources = ["cache-npc-duel_fadli", "cache-inv-duel_rottenfruitshop"]
+claim = "Shopkeeper Fadli (npc:duel_fadli): the 2011 wiki names Fadli as this shop's owner; cache ops: op1 Talk-to; op3 Bank; op4 Collect; op5 Buy."
+sources = ["cache-npc-duel_fadli", "wiki-shopofdistaste-553256"]
 status = "settled"
-note = "category=None"
+note = "Ours: opens the shop via owned_shop param (647 server config (not a 2011 source) for the owned_shop param and category=None)."
 
 [[facts]]
 id = "no-trade-op-duel_fadli"
@@ -92,25 +113,29 @@ status = "settled"
 [[facts]]
 id = "prices-duel_fadli"
 section = "stock"
-claim = "Fadli: shop_sell_multiplier=1000, shop_buy_multiplier=550, shop_delta=10, title 'Shop of Distaste'."
-sources = ["cache-npc-duel_fadli"]
-status = "settled"
-note = "The shop pays cost * shop_buy_multiplier / 1000 at base stock, less shop_delta/1000 of cost per unit held over base (content/647/scripts/shop/scripts/shop.rs2:285). It sells at the item's cost up to 130% as stock runs out (content/647/scripts/shop/scripts/shop.rs2:223)."
+claim = "Fadli: what the shop pays and charges relative to the item's value."
+status = "unknown"
+needs = "a 2011 source giving this shop's buy and sell rates (wiki StoreLine Buy/Sell columns, a recording)"
+note = "647 server config (not a 2011 source): npc:duel_fadli shop_sell_multiplier=1000, shop_buy_multiplier=550, shop_delta=10, title 'Shop of Distaste'. Ours: the shop pays cost * shop_buy_multiplier / 1000 at base stock, less shop_delta/1000 of cost per unit held over base (content/647/scripts/shop/scripts/shop.rs2:285); it sells at the item's cost up to 130% as stock runs out (content/647/scripts/shop/scripts/shop.rs2:223)."
+sources = []
 
 [[facts]]
 id = "price-rule"
 section = "stock"
 claim = "Buying from the shop: price = item cost while the shop holds at least its base stock, rising linearly to 130% at stock 0; items with no base stock sell at cost. Selling to the shop: cost * buy multiplier, falling as the shop's stock grows past base."
-sources = ["cache-inv-duel_rottenfruitshop"]
-status = "settled"
-note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content/647/scripts/shop/scripts/shop.rs2:238 (selling). The 130% is from 2011's clientscript 2720 (shop.rs2 comment); the cache does not hold it."
+status = "unknown"
+needs = "a 2011 source giving the numbers (a recording of prices changing as stock is bought out or sold in)"
+note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content/647/scripts/shop/scripts/shop.rs2:238 (selling). The 130% is from 2011's clientscript 2720 (shop.rs2 comment). Wiki 'Shop' rev 553252 describes it only in words: selling many of an item to a shop pays gradually less, and buying out its stock raises the price."
+sources = []
 
 [[facts]]
 id = "stock-rotten_tomato"
 section = "stock"
-claim = "Slot 1: Rotten tomato (obj:rotten_tomato), base stock 2000; the cache stock line's third field is 10."
-sources = ["cache-inv-duel_rottenfruitshop"]
-status = "settled"
+claim = "Rotten tomato (obj:rotten_tomato) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:duel_rottenfruitshop slot 1, base stock 2000, third field 10 (content/647/scripts/_unpack/all.inv:2098)."
+sources = []
 
 [[interactions]]
 id = "duel_fadli-op1"

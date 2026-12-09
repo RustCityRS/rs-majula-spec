@@ -44,26 +44,46 @@ url = "https://web.archive.org/web/20110104001321/http://www.runescape.com/kbase
 [[facts]]
 id = "inv"
 section = "identity"
-claim = "Shop inv 'wydinstore': 12 stock lines, size 12, specialist (allstock=no: buys only its own stock lines), restock=yes, scope=temp."
+claim = "Shop inv 'wydinstore': size 12."
 sources = ["cache-inv-wydinstore"]
 status = "settled"
 note = "cache: content/647/scripts/_unpack/all.inv:1485"
 
 [[facts]]
+id = "general"
+section = "identity"
+claim = "Specialist shop: buys only what it stocks (2011 wiki infobox general=no)."
+sources = ["wiki-wydinsfoodstore-562173"]
+status = "single"
+needs = "a second dated source (RuneHQ via Wayback, a 2011 recording of selling an unstocked item here)"
+note = "647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:1485 allstock=no agrees."
+
+[[facts]]
+id = "restock"
+section = "identity"
+claim = "How fast the stock refills after a player buys or sells."
+status = "unknown"
+needs = "a dated 2011 recording timing a restock, or a 2011 page giving the rate"
+note = "647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:1485 restock=yes."
+sources = []
+
+[[facts]]
 id = "personalised"
 section = "identity"
 claim = "Stock is personalised: each player has their own copy, and a bought or sold item changes only that player's stock (since 2 September 2009)."
-sources = ["cache-inv-wydinstore", "wiki-shop-553252"]
-status = "settled"
-note = "cache content/647/scripts/_unpack/all.inv:1485 block: scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
+sources = ["wiki-shop-553252"]
+status = "single"
+needs = "a second dated source (a 2011 recording of two players at one shop)"
+note = "Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\" 647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:1485 scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy."
 
 [[facts]]
 id = "currency"
 section = "identity"
 claim = "Currency: coins."
-sources = ["cache-inv-wydinstore"]
-status = "settled"
+status = "unknown"
+needs = "a 2011 page or recording naming what this shop takes"
 note = "Ours: %shop_currency = coins (content/647/scripts/shop/scripts/shop.rs2:43); no shop here pays in another currency."
+sources = []
 
 [[facts]]
 id = "wiki-identity"
@@ -76,118 +96,145 @@ needs = "a second dated source (RuneHQ via Wayback, a 2011 recording of the shop
 [[facts]]
 id = "provenance"
 section = "other"
-claim = "Where the cache stock list came from (the inv's own comments): https://oldschool.runescape.wiki/w/Food_Store | https://web.archive.org/web/20111216182350im_/http://www.runehq.com/images/cityguides/food.jpg | 2011's: base stock from the wiki's \"Wydin's Food Store\" rev 562173 (2011-04-21). | 2011's shop holds 12 (the cache's inventory 76; void-634's list): | it adds garlic | 77"
-sources = ["cache-inv-wydinstore"]
-status = "settled"
-note = "Comments only: a URL here is a lead, not a 2011 source. See REVIEW/shops.md for non-2011 ones."
+claim = "Where our stock list came from (the inv's own comments)."
+status = "unknown"
+needs = "a 2011 source for this shop's stock list (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): https://oldschool.runescape.wiki/w/Food_Store | https://web.archive.org/web/20111216182350im_/http://www.runehq.com/images/cityguides/food.jpg | 2011's: base stock from the wiki's \"Wydin's Food Store\" rev 562173 (2011-04-21). | 2011's shop holds 12 (the cache's inventory 76; void-634's list): | it adds garlic | 77 (a URL here is a lead, not a 2011 source; see REVIEW/shops.md for non-2011 ones)"
+sources = []
 
 [[facts]]
 id = "keeper-wydin"
 section = "npcs"
-claim = "Shopkeeper Wydin (npc:wydin) opens this shop (owned_shop param); ops: op1 Talk-to; op3 Trade."
-sources = ["cache-npc-wydin", "cache-inv-wydinstore"]
+claim = "Shopkeeper Wydin (npc:wydin): the 2011 wiki names Wydin as this shop's owner; cache ops: op1 Talk-to; op3 Trade."
+sources = ["cache-npc-wydin", "wiki-wydinsfoodstore-562173"]
 status = "settled"
-note = "category=shop_keeper"
+note = "Ours: opens the shop via owned_shop param (647 server config (not a 2011 source) for the owned_shop param and category=shop_keeper)."
 
 [[facts]]
 id = "prices-wydin"
 section = "stock"
-claim = "Wydin: shop_sell_multiplier=1000, shop_buy_multiplier=700, shop_delta=10, title 'Food Store'."
-sources = ["cache-npc-wydin"]
-status = "settled"
-note = "The shop pays cost * shop_buy_multiplier / 1000 at base stock, less shop_delta/1000 of cost per unit held over base (content/647/scripts/shop/scripts/shop.rs2:285). It sells at the item's cost up to 130% as stock runs out (content/647/scripts/shop/scripts/shop.rs2:223)."
+claim = "Wydin: what the shop pays and charges relative to the item's value."
+status = "unknown"
+needs = "a 2011 source giving this shop's buy and sell rates (wiki StoreLine Buy/Sell columns, a recording)"
+note = "647 server config (not a 2011 source): npc:wydin shop_sell_multiplier=1000, shop_buy_multiplier=700, shop_delta=10, title 'Food Store'. Ours: the shop pays cost * shop_buy_multiplier / 1000 at base stock, less shop_delta/1000 of cost per unit held over base (content/647/scripts/shop/scripts/shop.rs2:285); it sells at the item's cost up to 130% as stock runs out (content/647/scripts/shop/scripts/shop.rs2:223)."
+sources = []
 
 [[facts]]
 id = "price-rule"
 section = "stock"
 claim = "Buying from the shop: price = item cost while the shop holds at least its base stock, rising linearly to 130% at stock 0; items with no base stock sell at cost. Selling to the shop: cost * buy multiplier, falling as the shop's stock grows past base."
-sources = ["cache-inv-wydinstore"]
-status = "settled"
-note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content/647/scripts/shop/scripts/shop.rs2:238 (selling). The 130% is from 2011's clientscript 2720 (shop.rs2 comment); the cache does not hold it."
+status = "unknown"
+needs = "a 2011 source giving the numbers (a recording of prices changing as stock is bought out or sold in)"
+note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content/647/scripts/shop/scripts/shop.rs2:238 (selling). The 130% is from 2011's clientscript 2720 (shop.rs2 comment). Wiki 'Shop' rev 553252 describes it only in words: selling many of an item to a shop pays gradually less, and buying out its stock raises the price."
+sources = []
 
 [[facts]]
 id = "stock-pot_flour"
 section = "stock"
-claim = "Slot 1: Pot of flour (obj:pot_flour), base stock 500; the cache stock line's third field is 100."
-sources = ["cache-inv-wydinstore"]
-status = "settled"
+claim = "Pot of flour (obj:pot_flour) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:wydinstore slot 1, base stock 500, third field 100 (content/647/scripts/_unpack/all.inv:1485)."
+sources = []
 
 [[facts]]
 id = "stock-raw_beef"
 section = "stock"
-claim = "Slot 2: Raw beef (obj:raw_beef), base stock 10; the cache stock line's third field is 100."
-sources = ["cache-inv-wydinstore"]
-status = "settled"
+claim = "Raw beef (obj:raw_beef) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:wydinstore slot 2, base stock 10, third field 100 (content/647/scripts/_unpack/all.inv:1485)."
+sources = []
 
 [[facts]]
 id = "stock-raw_chicken"
 section = "stock"
-claim = "Slot 3: Raw chicken (obj:raw_chicken), base stock 10; the cache stock line's third field is 100."
-sources = ["cache-inv-wydinstore"]
-status = "settled"
+claim = "Raw chicken (obj:raw_chicken) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:wydinstore slot 3, base stock 10, third field 100 (content/647/scripts/_unpack/all.inv:1485)."
+sources = []
 
 [[facts]]
 id = "stock-cabbage"
 section = "stock"
-claim = "Slot 4: Cabbage (obj:cabbage), base stock 10; the cache stock line's third field is 100."
-sources = ["cache-inv-wydinstore"]
-status = "settled"
+claim = "Cabbage (obj:cabbage) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:wydinstore slot 4, base stock 10, third field 100 (content/647/scripts/_unpack/all.inv:1485)."
+sources = []
 
 [[facts]]
 id = "stock-banana"
 section = "stock"
-claim = "Slot 5: Banana (obj:banana), base stock 0; the cache stock line's third field is 100."
-sources = ["cache-inv-wydinstore"]
-status = "settled"
+claim = "Banana (obj:banana) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:wydinstore slot 5, base stock 0, third field 100 (content/647/scripts/_unpack/all.inv:1485)."
+sources = []
 
 [[facts]]
 id = "stock-redberries"
 section = "stock"
-claim = "Slot 6: Redberries (obj:redberries), base stock 0; the cache stock line's third field is 100."
-sources = ["cache-inv-wydinstore"]
-status = "settled"
+claim = "Redberries (obj:redberries) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:wydinstore slot 6, base stock 0, third field 100 (content/647/scripts/_unpack/all.inv:1485)."
+sources = []
 
 [[facts]]
 id = "stock-bread"
 section = "stock"
-claim = "Slot 7: Bread (obj:bread), base stock 10; the cache stock line's third field is 100."
-sources = ["cache-inv-wydinstore"]
-status = "settled"
+claim = "Bread (obj:bread) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:wydinstore slot 7, base stock 10, third field 100 (content/647/scripts/_unpack/all.inv:1485)."
+sources = []
 
 [[facts]]
 id = "stock-chocolate_bar"
 section = "stock"
-claim = "Slot 8: Chocolate bar (obj:chocolate_bar), base stock 10; the cache stock line's third field is 100."
-sources = ["cache-inv-wydinstore"]
-status = "settled"
+claim = "Chocolate bar (obj:chocolate_bar) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:wydinstore slot 8, base stock 10, third field 100 (content/647/scripts/_unpack/all.inv:1485)."
+sources = []
 
 [[facts]]
 id = "stock-cheese"
 section = "stock"
-claim = "Slot 9: Cheese (obj:cheese), base stock 10; the cache stock line's third field is 100."
-sources = ["cache-inv-wydinstore"]
-status = "settled"
+claim = "Cheese (obj:cheese) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:wydinstore slot 9, base stock 10, third field 100 (content/647/scripts/_unpack/all.inv:1485)."
+sources = []
 
 [[facts]]
 id = "stock-tomato"
 section = "stock"
-claim = "Slot 10: Tomato (obj:tomato), base stock 10; the cache stock line's third field is 100."
-sources = ["cache-inv-wydinstore"]
-status = "settled"
+claim = "Tomato (obj:tomato) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:wydinstore slot 10, base stock 10, third field 100 (content/647/scripts/_unpack/all.inv:1485)."
+sources = []
 
 [[facts]]
 id = "stock-potato"
 section = "stock"
-claim = "Slot 11: Potato (obj:potato), base stock 10; the cache stock line's third field is 100."
-sources = ["cache-inv-wydinstore"]
-status = "settled"
+claim = "Potato (obj:potato) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:wydinstore slot 11, base stock 10, third field 100 (content/647/scripts/_unpack/all.inv:1485)."
+sources = []
 
 [[facts]]
 id = "stock-garlic"
 section = "stock"
-claim = "Slot 12: Garlic (obj:garlic), base stock 10; the cache stock line's third field is 100."
-sources = ["cache-inv-wydinstore"]
-status = "settled"
+claim = "Garlic (obj:garlic) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:wydinstore slot 12, base stock 10, third field 100 (content/647/scripts/_unpack/all.inv:1485)."
+sources = []
 
 [[interactions]]
 id = "wydin-op1"

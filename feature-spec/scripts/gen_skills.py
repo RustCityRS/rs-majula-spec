@@ -928,15 +928,34 @@ def write_parts(w, path):
 # entries where 2011 sources disagree with each other: (skill key, entry id) -> alternatives [(claim, source id)]
 # The generator turns these entries into conflicts that keep both sides; each one is also on SOURCE_CONFLICTS.
 KNOWN_CONFLICTS = {
-    ("cooking", "guide-0-9-members-karambwan"): [
-        ("Level 1 (647 skill guide 'Members: Karambwan')", "cs2-guide-cooking"),
-        ("Level 30 for Karambwan, level 1 for Poison karambwan (wiki Cooking)", "wiki-cooking")],
-    ("crafting", "method-craft-snakeskin-chaps"): [
-        ("Snakeskin chaps: level 51, 50 xp (wiki Crafting, Snakeskin table)", "wiki-crafting"),
-        ("Snakeskin chaps: level 51, 47 xp (wiki Crafting, training table)", "wiki-crafting")],
     ("hunter", "ix-wiki-copper-longtail-9"): [
         ("Copper longtail: level 9, 61.5 xp (wiki Hunter training, catch table)", "wiki-hunter-training"),
         ("Copper longtail: levels 9-19 band, 61 xp (wiki Hunter training, training guide table)", "wiki-hunter-training")],
+}
+
+
+# Former conflicts settled by reading both sources again (server-only pass, 2026-12-08).
+# (skill key, entry id) -> dict of fields to set; "extra" is a list of new facts added after the entry.
+SETTLED = {
+    ("cooking", "guide-0-9-members-karambwan"): dict(
+        claim="Level 1: Members: Karambwan. The guide entry's icon is tbwt_poorly_cooked_karambwan, so it is the poorly cooked "
+              "(poison) karambwan, which the wiki Cooking page also puts at level 1 (Poison karambwan, 80 xp).",
+        sources=["cs2-guide-cooking", "wiki-cooking"], status="settled",
+        note="content/647/scripts/skill/client/[proc,skill_advance_guide_entry_cooking].cs2:25 | not a conflict: the wiki's level 30 "
+             "is for fully cooked karambwan, which has no guide entry (see level-karambwan-cooked)",
+        extra=[dict(id="level-karambwan-cooked", section="levels",
+                    claim="Fully cooked karambwan needs Cooking level 30 and gives 190 xp (wiki Cooking, Karambwan row); "
+                          "members learn it from Tiadeche after Tai Bwo Wannai Trio. It has no skill guide entry.",
+                    sources=["wiki-cooking"], status="single",
+                    impl="content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:545",
+                    note="IMPL BUG: our config row cooking_generic_karambwan has levelrequired=1 (xp 190 matches)",
+                    needs="A dated recording, or a second dated source of a different kind.")]),
+    ("crafting", "method-craft-snakeskin-chaps"): dict(
+        claim="Training method 'craft_snakeskin_chaps': level 51 to use (647 skill guide 'Members: Snakeskin chaps'), "
+              "50 xp (wiki Crafting, Snakeskin table).",
+        sources=["cs2-guide-crafting", "wiki-crafting"], status="settled",
+        note_add="our 50 xp matches the wiki | not a conflict: the page's training table that lists 47 xp is in a section the page itself "
+                 "marks as out of date"),
 }
 
 
@@ -953,6 +972,20 @@ def apply_known_conflicts(w, key):
     for e in w.facts:
         if (key, e["id"]) in CLAIM_FIX:
             e["claim"] = CLAIM_FIX[(key, e["id"])]
+    for e in list(w.facts):
+        fix = SETTLED.get((key, e["id"]))
+        if not fix:
+            continue
+        fix = dict(fix)
+        extra = fix.pop("extra", [])
+        add = fix.pop("note_add", "")
+        e.update(fix)
+        if add:
+            e["note"] = ((e.get("note") + " | ") if e.get("note") else "") + add
+        for k_ in ("alternatives", "needs"):
+            e.pop(k_, None)
+        i = w.facts.index(e)
+        w.facts[i + 1:i + 1] = [dict(x) for x in extra]
     for e in w.facts + w.interactions:
         alts = KNOWN_CONFLICTS.get((key, e["id"]))
         if not alts:
@@ -966,10 +999,6 @@ def apply_known_conflicts(w, key):
 
 
 SOURCE_CONFLICTS = [
-    "skill:cooking:karambwan | level 1 vs 30 | 647 skill guide 'Members: Karambwan' (cs2 skill_advance_guide_entry_cooking:25) gives 1; "
-    "wiki Cooking revid 526447 (2011-05-18) gives Karambwan 30 and Poison karambwan 1 | the guide line may mean poison karambwan; decide which the guide entry is",
-    "skill:crafting:snakeskin chaps | xp 50 vs 47 | wiki Crafting revid 526889 (2011-05-18): Snakeskin table 50, training table 47; "
-    "config 50 | the page disagrees with itself",
     "skill:hunter:copper longtail | xp 61.5 vs 61 | wiki Hunter training revid 537485 (2011-05-10): catch table 61.5, "
     "training guide table 61 (9-19 band) | the page disagrees with itself; 61 looks rounded",
 ]

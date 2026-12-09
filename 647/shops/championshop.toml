@@ -44,26 +44,46 @@ url = "https://web.archive.org/web/20110104001321/http://www.runescape.com/kbase
 [[facts]]
 id = "inv"
 section = "identity"
-claim = "Shop inv 'championshop': 4 stock lines, size 40, general store (allstock=yes: buys any tradeable item), restock=yes, scope=temp."
+claim = "Shop inv 'championshop': size 40."
 sources = ["cache-inv-championshop"]
 status = "settled"
 note = "cache: content/647/scripts/_unpack/all.inv:378"
 
 [[facts]]
+id = "general"
+section = "identity"
+claim = "General store: buys any tradeable item (2011 wiki infobox general=yes)."
+sources = ["wiki-valainesshopofchampions-559908"]
+status = "single"
+needs = "a second dated source (RuneHQ via Wayback, a 2011 recording of selling an unstocked item here)"
+note = "647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:378 allstock=yes agrees."
+
+[[facts]]
+id = "restock"
+section = "identity"
+claim = "How fast the stock refills after a player buys or sells."
+status = "unknown"
+needs = "a dated 2011 recording timing a restock, or a 2011 page giving the rate"
+note = "647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:378 restock=yes."
+sources = []
+
+[[facts]]
 id = "personalised"
 section = "identity"
 claim = "Stock is personalised: each player has their own copy, and a bought or sold item changes only that player's stock (since 2 September 2009)."
-sources = ["cache-inv-championshop", "wiki-shop-553252"]
-status = "settled"
-note = "cache content/647/scripts/_unpack/all.inv:378 block: scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
+sources = ["wiki-shop-553252"]
+status = "single"
+needs = "a second dated source (a 2011 recording of two players at one shop)"
+note = "Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\" 647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:378 scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy."
 
 [[facts]]
 id = "currency"
 section = "identity"
 claim = "Currency: coins."
-sources = ["cache-inv-championshop"]
-status = "settled"
+status = "unknown"
+needs = "a 2011 page or recording naming what this shop takes"
 note = "Ours: %shop_currency = coins (content/647/scripts/shop/scripts/shop.rs2:43); no shop here pays in another currency."
+sources = []
 
 [[facts]]
 id = "wiki-identity"
@@ -76,62 +96,73 @@ needs = "a second dated source (RuneHQ via Wayback, a 2011 recording of the shop
 [[facts]]
 id = "provenance"
 section = "other"
-claim = "Where the cache stock list came from (the inv's own comments): https://classic.runescape.wiki/w/Champion%27s_Store | https://web.archive.org/web/20111107025524im_/http://runevillage.com/images/rs2Cities/rsVarrock16.gif (full stocks) | 19"
-sources = ["cache-inv-championshop"]
-status = "settled"
-note = "Comments only: a URL here is a lead, not a 2011 source. See REVIEW/shops.md for non-2011 ones."
+claim = "Where our stock list came from (the inv's own comments)."
+status = "unknown"
+needs = "a 2011 source for this shop's stock list (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): https://classic.runescape.wiki/w/Champion%27s_Store | https://web.archive.org/web/20111107025524im_/http://runevillage.com/images/rs2Cities/rsVarrock16.gif (full stocks) | 19 (a URL here is a lead, not a 2011 source; see REVIEW/shops.md for non-2011 ones)"
+sources = []
 
 [[facts]]
 id = "keeper-valaine"
 section = "npcs"
-claim = "Shopkeeper Valaine (npc:valaine) opens this shop (owned_shop param); ops: op1 Talk-to; op3 Trade."
-sources = ["cache-npc-valaine", "cache-inv-championshop"]
+claim = "Shopkeeper Valaine (npc:valaine): the 2011 wiki names Valaine as this shop's owner; cache ops: op1 Talk-to; op3 Trade."
+sources = ["cache-npc-valaine", "wiki-valainesshopofchampions-559908"]
 status = "settled"
-note = "category=shop_keeper"
+note = "Ours: opens the shop via owned_shop param (647 server config (not a 2011 source) for the owned_shop param and category=shop_keeper)."
 
 [[facts]]
 id = "prices-valaine"
 section = "stock"
-claim = "Valaine: shop_sell_multiplier=1300, shop_buy_multiplier=400, shop_delta=30, title 'Valaine's Shop of Champions.'."
-sources = ["cache-npc-valaine"]
-status = "settled"
-note = "The shop pays cost * shop_buy_multiplier / 1000 at base stock, less shop_delta/1000 of cost per unit held over base (content/647/scripts/shop/scripts/shop.rs2:285). It sells at the item's cost up to 130% as stock runs out (content/647/scripts/shop/scripts/shop.rs2:223)."
+claim = "Valaine: what the shop pays and charges relative to the item's value."
+status = "unknown"
+needs = "a 2011 source giving this shop's buy and sell rates (wiki StoreLine Buy/Sell columns, a recording)"
+note = "647 server config (not a 2011 source): npc:valaine shop_sell_multiplier=1300, shop_buy_multiplier=400, shop_delta=30, title 'Valaine's Shop of Champions.'. Ours: the shop pays cost * shop_buy_multiplier / 1000 at base stock, less shop_delta/1000 of cost per unit held over base (content/647/scripts/shop/scripts/shop.rs2:285); it sells at the item's cost up to 130% as stock runs out (content/647/scripts/shop/scripts/shop.rs2:223)."
+sources = []
 
 [[facts]]
 id = "price-rule"
 section = "stock"
 claim = "Buying from the shop: price = item cost while the shop holds at least its base stock, rising linearly to 130% at stock 0; items with no base stock sell at cost. Selling to the shop: cost * buy multiplier, falling as the shop's stock grows past base."
-sources = ["cache-inv-championshop"]
-status = "settled"
-note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content/647/scripts/shop/scripts/shop.rs2:238 (selling). The 130% is from 2011's clientscript 2720 (shop.rs2 comment); the cache does not hold it."
+status = "unknown"
+needs = "a 2011 source giving the numbers (a recording of prices changing as stock is bought out or sold in)"
+note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content/647/scripts/shop/scripts/shop.rs2:238 (selling). The 130% is from 2011's clientscript 2720 (shop.rs2 comment). Wiki 'Shop' rev 553252 describes it only in words: selling many of an item to a shop pays gradually less, and buying out its stock raises the price."
+sources = []
 
 [[facts]]
 id = "stock-blue_cape"
 section = "stock"
-claim = "Slot 1: Cape (obj:blue_cape), base stock 2; the cache stock line's third field is 1000."
-sources = ["cache-inv-championshop"]
-status = "settled"
+claim = "Cape (obj:blue_cape) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:championshop slot 1, base stock 2, third field 1000 (content/647/scripts/_unpack/all.inv:378)."
+sources = []
 
 [[facts]]
 id = "stock-black_full_helm"
 section = "stock"
-claim = "Slot 2: Black full helm (obj:black_full_helm), base stock 1; the cache stock line's third field is 1000."
-sources = ["cache-inv-championshop"]
-status = "settled"
+claim = "Black full helm (obj:black_full_helm) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:championshop slot 2, base stock 1, third field 1000 (content/647/scripts/_unpack/all.inv:378)."
+sources = []
 
 [[facts]]
 id = "stock-black_platelegs"
 section = "stock"
-claim = "Slot 3: Black platelegs (obj:black_platelegs), base stock 1; the cache stock line's third field is 20000."
-sources = ["cache-inv-championshop"]
-status = "settled"
+claim = "Black platelegs (obj:black_platelegs) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:championshop slot 3, base stock 1, third field 20000 (content/647/scripts/_unpack/all.inv:378)."
+sources = []
 
 [[facts]]
 id = "stock-adamant_platebody"
 section = "stock"
-claim = "Slot 4: Adamant platebody (obj:adamant_platebody), base stock 1; the cache stock line's third field is 8000."
-sources = ["cache-inv-championshop"]
-status = "settled"
+claim = "Adamant platebody (obj:adamant_platebody) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:championshop slot 4, base stock 1, third field 8000 (content/647/scripts/_unpack/all.inv:378)."
+sources = []
 
 [[interactions]]
 id = "valaine-op1"

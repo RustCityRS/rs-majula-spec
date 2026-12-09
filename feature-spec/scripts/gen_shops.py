@@ -24,7 +24,7 @@ import urllib.request
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from speclib import (ROOT, SCRIPTS, UNPACK, SPEC, CUTOFF, HEADER, cache, handlers, SpecWriter as _SW, _val)  # noqa: E402
+from speclib import (ROOT, SCRIPTS, UNPACK, SPEC, CUTOFF, HEADER, SERVER_NOTE, cache, handlers, SpecWriter as _SW, _val)  # noqa: E402
 
 _spec = importlib.util.spec_from_file_location("gen_spec", HERE / "gen_spec.py")
 gs = importlib.util.module_from_spec(_spec)
@@ -50,6 +50,8 @@ class SpecWriter(_SW):
                 out += ["", f"[[{table}]]"] + [f"{k} = {_val(v)}" for k, v in e.items() if k != "alternatives"]
                 for a in e.get("alternatives", []):
                     out += [f"[[{table}.alternatives]]", f"claim = {_val(a['claim'])}", f"sources = {_val(a['sources'])}"]
+                    if a.get("rejected"):
+                        out.append(f"rejected = {_val(a['rejected'])}")
         return "\n".join(out) + "\n"
 
 
@@ -406,6 +408,42 @@ def shop_interactions(sw, key, b, general, wiki_src, cache_inv, members_branch, 
            impl=f"{SHOP_RS2}:{L['m_not_here']}", note='Ours: mes("You can\'t sell this item to this shop.") because allstock=no and the item has no stockN here.')
 
 
+# item pages (latest revision before 2011-05-23) that give an item's general-store price: (title, revid, date, store, quote)
+ITEM_PAGE_PRICES = {
+    ("generalshop2", "hammer"): ("Hammer", 536490, "2011-04-17", 13, "store = 13; 'bought ... from a general store for 13 coins'"),
+    ("generalshop2", "chisel"): ("Chisel", 525423, "2011-04-17", 14, "store = 14; 'sold for the price of 14 coins at all general stores except the ones in East and West Ardougne'"),
+    ("generalshop2", "newcomer_map"): ("Newcomer map", 545071, "2011-04-17", 1, "store = 1; 'sold at many general stores for one coin'"),
+}
+# general stores where the 2011 Chisel page says the 14 coins does not apply
+CHISEL_EXCEPTION = {"upassgeneralshop": "West Ardougne", "adventurershop": "East Ardougne"}
+
+
+def price_fact(sw, key, nm, o, ws, wsrc, obj):
+    """The wiki StoreLine Sell against the item's cost (obj cost is client cache)."""
+    cost = obj[o].get("cost") if o in obj else None
+    raw = ws.get("sell", "").replace(",", "").strip()
+    if not (raw.isdigit() and cost) or int(raw) == int(cost):
+        return
+    sell, cost = int(raw), int(cost)
+    s_obj = sw.source(f"cache-obj-{o}", "cache", ref=f"obj:{o}")
+    buy = ws.get("buy", "").replace(",", "").strip()
+    page = ITEM_PAGE_PRICES.get((key, o))
+    if page and page[3] == cost:
+        title, rev, date, store, quote = page
+        psrc = sw.source(f"wiki-{norm(title)[:40]}-{rev}", "wiki", ref=f"{title}, revid {rev}", date=date, url=f"{WIKI_URL}{rev}")
+        sw.fact(f"price-{o}", "stock", f"{nm} sells for {cost} gp at full stock.", [s_obj, psrc], "settled",
+                note=f"The cache obj cost is {cost}; the 2011 item page {title} rev {rev} agrees ({quote}).",
+                alternatives=[dict(claim=f"{nm} sells for {sell} gp (this shop page's StoreLine Sell)", sources=[wsrc], rejected="outvoted by the 2011 item pages")])
+    elif buy.isdigit() and int(buy) == cost * 6 // 10:
+        sw.fact(f"price-{o}", "stock", f"{nm} sells for {cost} gp at full stock.", [s_obj, wsrc], "settled",
+                note=f"The cache obj cost is {cost}. On this 2011 wiki page Sell = cost and Buy = 60% of cost; this row's Buy {buy} = 60% of {cost}, so its Sell {sell} is a typo.",
+                alternatives=[dict(claim=f"{nm} sells for {sell} gp (wiki StoreLine Sell)", sources=[wsrc], rejected="internal typo; same row's Buy column matches cost")])
+    else:
+        sw.fact(f"price-{o}", "stock", f"{nm}: price when buying from the shop at full stock.", [s_obj, wsrc], "conflict",
+                alternatives=[dict(claim=f"{nm} sells for {cost} gp (the item's cost in the cache)", sources=[s_obj]),
+                              dict(claim=f"{nm} sells for {sell} gp (wiki StoreLine Sell)", sources=[wsrc])])
+
+
 def build_inv(key, b, S, opener, comments, wmatch, wshops, L, free_variants):
     npc, obj = cache("npc"), cache("obj")
     objname = lambda k: obj[k].get("name", k) if k in obj else k  # noqa: E731
@@ -460,27 +498,39 @@ def build_inv(key, b, S, opener, comments, wmatch, wshops, L, free_variants):
     cache_inv_ref = f"content/647/scripts/_unpack/all.inv:{cache('inv')[key].line}"
 
     # --- identity
-    sw.fact("inv", "identity", f"Shop inv '{key}': {len(stock)} stock lines, size {b.get('size')}, "
-            f"{'general store (allstock=yes: buys any tradeable item)' if general else 'specialist (allstock=no: buys only its own stock lines)'}, "
-            f"restock={b.get('restock')}, scope={b.get('scope')}.", [s_inv], "settled", note=f"cache: {cache_inv_ref}")
+    # Only the inv's size reaches the 647 client cache (rs-pack/src/pack/config/inv.rs: stock, allstock, restock and
+    # scope are server-only before rev 742). Everything else about the stock list is our own config, not a 2011 source.
+    srv = f"{SERVER_NOTE}: {cache_inv_ref}"
+    sw.fact("inv", "identity", f"Shop inv '{key}': size {b.get('size')}.", [s_inv], "settled", note=f"cache: {cache_inv_ref}")
+    general_needs = None
+    if w and w["general"] in ("yes", "no"):
+        differs = (w["general"] == "yes") != general
+        general_needs = "a 2011 recording of selling an unstocked item to this shop" if differs else "a second dated source (RuneHQ via Wayback, a 2011 recording of selling an unstocked item here)"
+        sw.fact("general", "identity", f"{'General store: buys any tradeable item' if w['general'] == 'yes' else 'Specialist shop: buys only what it stocks'} (2011 wiki infobox general={w['general']}).",
+                [wsrc], "single", needs=general_needs,
+                note=(f"IMPL BUG: our inv has allstock={b.get('allstock') or 'no'} ({srv})." if differs else f"{srv} allstock={b.get('allstock') or 'no'} agrees."))
+    else:
+        sw.fact("general", "identity", "Is this a general store (buys any tradeable item)?", [], "unknown",
+                needs="a 2011 page (wiki infobox general=) or a recording of selling an unstocked item to this shop",
+                note=f"{srv} allstock={b.get('allstock') or 'no'}.")
+    sw.fact("restock", "identity", "How fast the stock refills after a player buys or sells.", [], "unknown",
+            needs="a dated 2011 recording timing a restock, or a 2011 page giving the rate", note=f"{srv} restock={b.get('restock')}.")
     sw.fact("personalised", "identity", "Stock is personalised: each player has their own copy, and a bought or sold item changes only that player's stock "
-            "(since 2 September 2009).", [s_inv, sh_src], "settled",
-            note=f"cache {cache_inv_ref} block: scope={b.get('scope')}. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev {shop_page[1]}: \"Every store's stock is unique to each player.\"")
-    sw.fact("currency", "identity", "Currency: coins.", [s_inv], "single" if False else "settled",
-            note=f"Ours: %shop_currency = coins ({SHOP_RS2}:{L['currency']}); no shop here pays in another currency.")
+            "(since 2 September 2009).", [sh_src], "single", needs="a second dated source (a 2011 recording of two players at one shop)",
+            note=f"Wiki 'Shop' rev {shop_page[1]}: \"Every store's stock is unique to each player.\" {srv} scope={b.get('scope')}. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy.")
+    cur0 = currency_in(w["text"]) if w else []
+    if w and w["stock"] and not cur0:
+        sw.fact("currency", "identity", "Currency: coins.", [wsrc], "single", needs="a 2011 recording of this shop's window",
+                note=f"The 2011 wiki page's StoreLine prices are coin values and the page names no other currency. Ours: %shop_currency = coins ({SHOP_RS2}:{L['currency']}).")
+    else:
+        sw.fact("currency", "identity", "Currency: coins.", [], "unknown", needs="a 2011 page or recording naming what this shop takes",
+                note=f"Ours: %shop_currency = coins ({SHOP_RS2}:{L['currency']}); no shop here pays in another currency.")
     if w:
         loc, owners = w["location"], ", ".join(w["owners"]) or "unknown"
         sw.fact("wiki-identity", "identity", f"2011 wiki infobox: {'name' if w['info'].get('name') else 'no name field; page title'} '{w['iname']}', members={w['members'] or '?'}, location {loc}, owner {w['owner_text']}, "
                 f"general={w['general'] or '?'}, special {gs.strip_wiki(w['info'].get('special', '')) or '?'}.", [wsrc], "single",
                 needs="a second dated source (RuneHQ via Wayback, a 2011 recording of the shop)")
-        if w["general"] in ("yes", "no") and (w["general"] == "yes") != general:
-            sw.fact("general-conflict", "identity", f"Is this a general store? wiki '{w['general']}', cache allstock={b.get('allstock')}.", [wsrc, s_inv], "conflict",
-                    alternatives=[dict(claim=f"general = {w['general']}", sources=[wsrc]), dict(claim=f"allstock = {b.get('allstock')}", sources=[s_inv])])
-        if wiki_members is not None and members_stock and not wiki_members:
-            sw.fact("members-conflict", "identity", f"Wiki says members={w['members']}, yet the cache stock has members' items: {', '.join(members_stock[:8])}.",
-                    [wsrc, s_inv], "conflict",
-                    alternatives=[dict(claim=f"members = {w['members']}", sources=[wsrc]), dict(claim=f"stock lists members' items: {', '.join(members_stock[:8])}", sources=[s_inv])])
-        cur = currency_in(w["text"])
+        cur = cur0
         if cur:
             sw.fact("wiki-currency", "identity", f"The wiki page text names {', '.join(cur)}.", [wsrc], "single",
                     note=f"IMPL GAP: our shop takes coins only ({SHOP_RS2}:{L['currency']}).", needs="the page's own wording (Haiku check)")
@@ -492,13 +542,11 @@ def build_inv(key, b, S, opener, comments, wmatch, wshops, L, free_variants):
         msrc = sw.source(f"wiki-members-{rev}", "wiki", ref=f"{page}, revid {rev}", date=date, url=f"{WIKI_URL}{rev}")
         sw.fact("members", "identity", f"{'Members-only shop.' if mem else 'Free-to-play shop.'} 2011 wiki {what}.", [msrc], "single",
                 needs="a second dated source (RuneHQ via Wayback, or a 2011 recording at the shop)")
-    if members_stock:
-        sw.fact("members-stock", "stock", f"{len(members_stock)} stock lines are members' items: {', '.join(members_stock[:12])}{' ...' if len(members_stock) > 12 else ''}.",
-                [s_inv], "settled")
     comment = [c for c in comments.get(key, []) if c]
     if comment:
-        sw.fact("provenance", "other", "Where the cache stock list came from (the inv's own comments): " + " | ".join(comment)[:1500], [s_inv], "settled",
-                note="Comments only: a URL here is a lead, not a 2011 source. See REVIEW/shops.md for non-2011 ones.")
+        sw.fact("provenance", "other", "Where our stock list came from (the inv's own comments).", [], "unknown",
+                needs="a 2011 source for this shop's stock list (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)",
+                note=f"{SERVER_NOTE}: " + " | ".join(comment)[:1500] + " (a URL here is a lead, not a 2011 source; see REVIEW/shops.md for non-2011 ones)")
 
     # --- shopkeepers
     members_branch = False
@@ -510,8 +558,13 @@ def build_inv(key, b, S, opener, comments, wmatch, wshops, L, free_variants):
         cat = nb.get("category")
         desc = "; ".join(f"op{n} {v}" for n, v in ops.items())
         trade = [n for n, v in ops.items() if v.lower() == "trade"]
-        sw.fact(f"keeper-{npc_key}", "npcs", f"Shopkeeper {nname} (npc:{npc_key}) opens this shop ({info['via']}); ops: {desc or 'none'}.",
-                [s_npc, s_inv], "settled", note=f"category={cat}")
+        wowner = bool(w) and any(norm(o) == norm(nname) or (norm(nname) and (norm(o) in norm(nname) or norm(nname) in norm(o))) for o in w["owners"])
+        if wowner:
+            sw.fact(f"keeper-{npc_key}", "npcs", f"Shopkeeper {nname} (npc:{npc_key}): the 2011 wiki names {nname} as this shop's owner; cache ops: {desc or 'none'}.",
+                    [s_npc, wsrc], "settled", note=f"Ours: opens the shop via {info['via']} ({SERVER_NOTE} for the owned_shop param and category={cat}).")
+        else:
+            sw.fact(f"keeper-{npc_key}", "npcs", f"{nname} (npc:{npc_key}) has cache ops: {desc or 'none'}.",
+                    [s_npc], "settled", note=f"Ours: this npc opens the shop via {info['via']} ({SERVER_NOTE} for the owned_shop param and category={cat}); no 2011 source here names it as the owner.")
         for n, v in ops.items():
             trig, subj = f"opnpc{n}", None
             hk, href = npc_handler(S, npc_key, cat, n)
@@ -549,8 +602,9 @@ def build_inv(key, b, S, opener, comments, wmatch, wshops, L, free_variants):
         if not trade:
             sw.fact(f"no-trade-op-{npc_key}", "npcs", f"{nname} (npc:{npc_key}) has no Trade op in the cache: the shop opens only through dialogue.", [s_npc], "settled")
     if not keepers:
-        sw.fact("no-shopkeeper", "npcs", f"Nobody opens inv '{key}': no npc carries it as owned_shop and no script calls ~openshop with it.", [s_inv], "settled",
-                note="IMPL GAP: data rule 4 (every shop inv has a shopkeeper whose op opens it).")
+        sw.fact("no-shopkeeper", "npcs", f"Who ran this shop in 2011 (nobody opens inv '{key}' here).", [], "unknown",
+                needs="a 2011 source naming this shop's shopkeeper",
+                note="IMPL GAP: no npc carries the inv as owned_shop and no script calls ~openshop with it; data rule 4 (every shop inv has a shopkeeper whose op opens it).")
     for ref, h in handler_openers:
         if not h[0].startswith("opnpc") or h[1] in npc:
             continue
@@ -569,15 +623,24 @@ def build_inv(key, b, S, opener, comments, wmatch, wshops, L, free_variants):
         if "shop_buy_multiplier" in p or "shop_sell_multiplier" in p:
             prm[n] = p
     for n, p in prm.items():
-        s_npc = f"cache-npc-{n}"
-        sw.source(s_npc, "cache", ref=f"npc:{n}")
-        sw.fact(f"prices-{n}", "stock", f"{npc[n].get('name', n)}: shop_sell_multiplier={p.get('shop_sell_multiplier', 'default')}, "
-                f"shop_buy_multiplier={p.get('shop_buy_multiplier', 'default')}, shop_delta={p.get('shop_delta', 'default')}, title '{p.get('shop_title', '')}'.",
-                [s_npc], "settled", note="The shop pays cost * shop_buy_multiplier / 1000 at base stock, less shop_delta/1000 of cost per unit held over base "
-                f"({SHOP_RS2}:{L['calc_shop_value']}). It sells at the item's cost up to 130% as stock runs out ({SHOP_RS2}:{L['adj_buy']}).")
+        sw.fact(f"prices-{n}", "stock", f"{npc[n].get('name', n)}: what the shop pays and charges relative to the item's value.", [], "unknown",
+                needs="a 2011 source giving this shop's buy and sell rates (wiki StoreLine Buy/Sell columns, a recording)",
+                note=f"{SERVER_NOTE}: npc:{n} shop_sell_multiplier={p.get('shop_sell_multiplier', 'default')}, "
+                f"shop_buy_multiplier={p.get('shop_buy_multiplier', 'default')}, shop_delta={p.get('shop_delta', 'default')}, title '{p.get('shop_title', '')}'. "
+                f"Ours: the shop pays cost * shop_buy_multiplier / 1000 at base stock, less shop_delta/1000 of cost per unit held over base "
+                f"({SHOP_RS2}:{L['calc_shop_value']}); it sells at the item's cost up to 130% as stock runs out ({SHOP_RS2}:{L['adj_buy']}).")
     sw.fact("price-rule", "stock", "Buying from the shop: price = item cost while the shop holds at least its base stock, rising linearly to 130% at stock 0; "
             "items with no base stock sell at cost. Selling to the shop: cost * buy multiplier, falling as the shop's stock grows past base.",
-            [s_inv], "settled", note=f"Ours: {SHOP_RS2}:{L['adj_buy']} (buying) and {SHOP_RS2}:{L['adj_sell']} (selling). The 130% is from 2011's clientscript 2720 (shop.rs2 comment); the cache does not hold it.")
+            [], "unknown", needs="a 2011 source giving the numbers (a recording of prices changing as stock is bought out or sold in)",
+            note=f"Ours: {SHOP_RS2}:{L['adj_buy']} (buying) and {SHOP_RS2}:{L['adj_sell']} (selling). The 130% is from 2011's clientscript 2720 (shop.rs2 comment). "
+            f"Wiki 'Shop' rev {shop_page[1]} describes it only in words: selling many of an item to a shop pays gradually less, and buying out its stock raises the price.")
+
+    if key in CHISEL_EXCEPTION:
+        title, rev, date, store, quote = ITEM_PAGE_PRICES[("generalshop2", "chisel")]
+        csrc = sw.source(f"wiki-{norm(title)[:40]}-{rev}", "wiki", ref=f"{title}, revid {rev}", date=date, url=f"{WIKI_URL}{rev}")
+        sw.fact("chisel-price-exception", "stock", f"The 2011 Chisel page says chisels sell for 14 coins at all general stores except the ones in East and West Ardougne; "
+                f"this is the {CHISEL_EXCEPTION[key]} one, so the 14 does not apply here, and the page does not give the price here.", [csrc], "single",
+                needs="a 2011 recording or page giving the chisel price in this shop")
 
     # --- stock
     wstock = {norm(s["name"]): s for s in w["stock"]} if w else {}
@@ -588,43 +651,36 @@ def build_inv(key, b, S, opener, comments, wmatch, wshops, L, free_variants):
             walias.setdefault(norm(f"{m2.group(2)} {m2.group(1)}"), []).append(k2)
             walias.setdefault(norm(m2.group(1)), []).append(k2)
     seen = set()
+    stock_needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
     for n, o, cnt, rate in stock:
         nm = objname(o)
         key2 = norm(nm) if norm(nm) in wstock else next((a for a in walias.get(norm(nm), []) if a not in seen), None)
         ws = wstock.get(key2) if key2 else None
-        srcs = [s_inv]
-        claim = f"Slot {n}: {nm} (obj:{o}), base stock {cnt}; the cache stock line's third field is {rate}."
+        ours = f"{SERVER_NOTE}: inv:{key} slot {n}, base stock {cnt}, third field {rate} ({cache_inv_ref})."
         if ws:
             seen.add(key2)
-            srcs.append(wsrc)
-            wc = re.sub(r"[^0-9]", "", ws.get("stock", ""))
-            cost = obj[o].get("cost") if o in obj else None
-            if wc and int(wc) != cnt:
-                sw.fact(f"stock-{o}", "stock", f"Slot {n}: {nm} (obj:{o}): base stock, cache {cnt} vs wiki {wc}.", srcs, "conflict",
-                        alternatives=[dict(claim=f"{nm}: base stock {cnt}", sources=[s_inv]), dict(claim=f"{nm}: base stock {wc}", sources=[wsrc])])
-            else:
-                note = f"Wiki StoreLine: Stock={ws.get('stock', '?')}, Sell={ws.get('sell', '?')}, Buy={ws.get('buy', '?')}."
-                sw.fact(f"stock-{o}", "stock", claim, srcs, "settled", note=note)
-            sell = re.sub(r"[^0-9]", "", ws.get("sell", ""))
-            if sell and cost and ws.get("sell", "").replace(",", "").strip().isdigit() and int(sell) != int(cost):
-                sw.fact(f"price-{o}", "stock", f"{nm}: price when buying from the shop at full stock.", [s_inv, wsrc], "conflict",
-                        alternatives=[dict(claim=f"{nm} sells for {cost} gp (the item's cost; our rule)", sources=[s_inv]),
-                                      dict(claim=f"{nm} sells for {sell} gp (wiki StoreLine Sell)", sources=[wsrc])])
+            wc_raw = ws.get("stock", "?")
+            wc = re.sub(r"[^0-9]", "", wc_raw)
+            bug = f" IMPL BUG: our base stock is {cnt}, the 2011 wiki says {wc_raw}." if wc and int(wc) != cnt else ""
+            sw.fact(f"stock-{o}", "stock", f"{nm} (obj:{o}) is stocked, base stock {wc_raw} (2011 wiki StoreLine).", [wsrc], "single", needs=stock_needs,
+                    note=f"Wiki StoreLine: Stock={wc_raw}, Sell={ws.get('sell', '?')}, Buy={ws.get('buy', '?')}. {ours}{bug}")
+            price_fact(sw, key, nm, o, ws, wsrc, obj)
         else:
-            sw.fact(f"stock-{o}", "stock", claim, srcs, "settled",
-                    **({"note": "Not in the wiki page's StoreLine table (the wiki page lists none or lists others)."} if w and wstock else {}))
+            sw.fact(f"stock-{o}", "stock", f"{nm} (obj:{o}) is in this shop's stock.", [], "unknown",
+                    needs="a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)",
+                    note=ours + (" Not in the 2011 wiki page's StoreLine table (the page lists others)." if w and wstock else ""))
     for nm_n, ws in wstock.items():
         if nm_n in seen:
             continue
         free = ws.get("sell", "").lower() in ("0", "free")
         if free:
             continue
-        sw.fact(f"wiki-stock-{nm_n[:30]}", "stock", f"2011 wiki StoreLine lists {ws['name']} (Stock={ws.get('stock', '?')}, Sell={ws.get('sell', '?')}) but the cache inv has no such stock line.",
-                [wsrc, s_inv], "conflict",
-                alternatives=[dict(claim=f"{ws['name']} is stocked, Stock={ws.get('stock', '?')}", sources=[wsrc]),
-                              dict(claim=f"inv:{key} has no stock line for {ws['name']}", sources=[s_inv])])
+        sw.fact(f"wiki-stock-{nm_n[:30]}", "stock", f"2011 wiki StoreLine lists {ws['name']} (Stock={ws.get('stock', '?')}, Sell={ws.get('sell', '?')}).",
+                [wsrc], "single", needs=stock_needs, note=f"IMPL GAP: inv:{key} has no stock line for {ws['name']}.")
     if free_variants:
-        sw.fact("variants", "stock", f"The opener picks this inv by map_members; related inv(s): {', '.join(free_variants)}.", [s_inv], "settled")
+        sw.fact("variants", "stock", "Did free and members' worlds see different stock in this shop?", [], "unknown",
+                needs="a 2011 source showing this shop's stock on a free world and a members' world",
+                note=f"Ours: the opener picks this inv by map_members; related inv(s): {', '.join(free_variants)} ({SERVER_NOTE}).")
 
     has_members = bool(members_stock)
     shop_interactions(sw, key, b, general, wsrc, s_inv, members_branch, has_members, free_variants, L)
@@ -660,7 +716,18 @@ def build_wiki_only(towns, wshops, matched_titles, S):
             for s in w["stock"]:
                 sw.fact(f"{p}-stock-{norm(s['name'])[:24]}", "stock", f"{s['name']}: Stock={s.get('stock', '?')}, Sell={s.get('sell', '?')}, Buy={s.get('buy', '?')}.",
                         [wsrc], "single", needs="a second dated source")
-            if not w["stock"]:
+            if t == "The Milk Shop":
+                mt, mrev, mdate = MILK_SELLER
+                msrc = sw.source(f"wiki-{norm(mt)[:40]}-{mrev}", "wiki", ref=f"{mt}, revid {mrev}", date=mdate, url=f"{WIKI_URL}{mrev}")
+                sw.fact(f"{p}-location", "identity", "Three Milk sellers run The Milk Shop: one in the cow pen of the farm south of Falador, directly north of Port Sarim; "
+                        "one in Lumbridge, by Mill Lane Mill and Fred the Farmer's sheep farm; and one north of Seers' Village inside Sinclair Mansion (members' land).",
+                        [wsrc, msrc], "single", needs="a dated 2011 recording at one of the sellers",
+                        note="The shop page's infobox 'North of Port Sarim' and its prose 'farm south of Falador and also in Lumbridge' are the same places as the Milk seller page's list.")
+                sw.fact(f"{p}-stock", "stock", "Bucket of milk: 12 coins each, 200 in stock.", [wsrc, msrc], "single", needs="a dated 2011 recording of the shop window",
+                        note="IMPL GAP: no milk shop inv in all.inv.")
+                sw.fact(f"{p}-examine", "npcs", "The Milk seller's examine text: \"She sells milk.\"", [msrc], "single", needs="a dated 2011 recording of examining a Milk seller")
+                sw.fact(f"{p}-members", "identity", "Free-to-play shop (infobox members = No on both pages).", [wsrc, msrc], "single", needs="a dated 2011 recording on a free world")
+            elif not w["stock"]:
                 sw.fact(f"{p}-stock", "stock", "The wiki page shows its stock only as a screenshot, not a table.", [], "unknown",
                         needs="the stock list (a recording of the shop window or a RuneHQ/Wayback table)")
             keepers = []
@@ -715,10 +782,11 @@ def build_unlinked(S, covered, wiki_owner_npcs):
     return sw, n_total
 
 
-WIKI_SELF_CONFLICTS = {
-    "The Milk Shop": ["infobox: location North of Port Sarim",
-                      "same revision's prose: 'located in farm south of Falador and also in Lumbridge'"],
-}
+WIKI_SELF_CONFLICTS = {}
+
+# The Milk Shop: the infobox ("North of Port Sarim") and the prose ("farm south of Falador and also Lumbridge") name the
+# same places; the Milk seller page lists all three sellers and the shop's price, stock and examine.
+MILK_SELLER = ("Milk seller", 543066, "2011-04-05")
 
 KB_SHOPS = dict(ref="RuneScape Knowledge Base: Controls - Shops", date="2011-01-04",
                 url="https://web.archive.org/web/20110104001321/http://www.runescape.com/kbase/guid/controls_shops")
@@ -851,7 +919,7 @@ def main():
         lines = review_lines(invs, comments, wmatch)
         rev.write_text("# REVIEW: shops, values with a non-2011 source\n\n"
                        "Generated by `docs/spec/feature-spec/scripts/gen_shops.py`. Each line is a stock list whose inv comments cite a source that is not a May 2011 page "
-                       "(OSRS, the classic wiki, screenshots from 2004-2006, videos). The values are in the cache, so the spec treats them as settled; Tyler decides whether they stay.\n\n"
+                       "(OSRS, the classic wiki, screenshots from 2004-2006, videos). The stock lists are 647 server config (not client cache), so the spec does not treat them as a 2011 source; Tyler decides whether they stay.\n\n"
                        "| element | value | source (the inv's comment) | why |\n|---|---|---|---|\n" + "\n".join(lines) + "\n")
         totals["review_lines"] = len(lines)
     print(dict(totals), f"wiki shops={len(wshops)} matched={len(wmatch)} runtime={time.time() - t0:.0f}s")

@@ -4,8 +4,6 @@ No value from Void, OSRS or any post-May-2011 source is used in docs/spec/647/sk
 
 Below: places where two 2011 sources (or our config and a 2011 source) disagree. Each line is: element | value | source | why.
 
-- skill:cooking:karambwan | level 1 vs 30 | 647 skill guide 'Members: Karambwan' (cs2 skill_advance_guide_entry_cooking:25) gives 1; wiki Cooking revid 526447 (2011-05-18) gives Karambwan 30 and Poison karambwan 1 | the guide line may mean poison karambwan; decide which the guide entry is
-- skill:crafting:snakeskin chaps | xp 50 vs 47 | wiki Crafting revid 526889 (2011-05-18): Snakeskin table 50, training table 47; config 50 | the page disagrees with itself
 - skill:hunter:copper longtail | xp 61.5 vs 61 | wiki Hunter training revid 537485 (2011-05-10): catch table 61.5, training guide table 61 (9-19 band) | the page disagrees with itself; 61 looks rounded
 - skill:cooking:anchovy_topping | config xp 39.0 vs wiki xp 182 | content/647/scripts/skill_cooking/configs/cooking_inv/configs/pizza/pizza.struct:1; wiki Cooking (source wiki-cooking) | config equals wiki 182 minus 'Plain pizza' 143; the wiki does not say 182 is cumulative
 - skill:cooking:cooking_generic_drunk_dragon | config xp 60.0 vs wiki xp 160 | content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:455; wiki Cooking (source wiki-cooking) | config and dated 2011 wiki disagree; decide which is 2011

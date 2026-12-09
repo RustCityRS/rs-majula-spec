@@ -44,26 +44,46 @@ url = "https://web.archive.org/web/20110104001321/http://www.runescape.com/kbase
 [[facts]]
 id = "inv"
 section = "identity"
-claim = "Shop inv 'junglestore': 25 stock lines, size 40, general store (allstock=yes: buys any tradeable item), restock=yes, scope=temp."
+claim = "Shop inv 'junglestore': size 40."
 sources = ["cache-inv-junglestore"]
 status = "settled"
 note = "cache: content/647/scripts/_unpack/all.inv:1275"
 
 [[facts]]
+id = "general"
+section = "identity"
+claim = "General store: buys any tradeable item (2011 wiki infobox general=yes)."
+sources = ["wiki-jiminuasjunglestore-538747"]
+status = "single"
+needs = "a second dated source (RuneHQ via Wayback, a 2011 recording of selling an unstocked item here)"
+note = "647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:1275 allstock=yes agrees."
+
+[[facts]]
+id = "restock"
+section = "identity"
+claim = "How fast the stock refills after a player buys or sells."
+status = "unknown"
+needs = "a dated 2011 recording timing a restock, or a 2011 page giving the rate"
+note = "647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:1275 restock=yes."
+sources = []
+
+[[facts]]
 id = "personalised"
 section = "identity"
 claim = "Stock is personalised: each player has their own copy, and a bought or sold item changes only that player's stock (since 2 September 2009)."
-sources = ["cache-inv-junglestore", "wiki-shop-553252"]
-status = "settled"
-note = "cache content/647/scripts/_unpack/all.inv:1275 block: scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
+sources = ["wiki-shop-553252"]
+status = "single"
+needs = "a second dated source (a 2011 recording of two players at one shop)"
+note = "Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\" 647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:1275 scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy."
 
 [[facts]]
 id = "currency"
 section = "identity"
 claim = "Currency: coins."
-sources = ["cache-inv-junglestore"]
-status = "settled"
-note = "Ours: %shop_currency = coins (content/647/scripts/shop/scripts/shop.rs2:43); no shop here pays in another currency."
+sources = ["wiki-jiminuasjunglestore-538747"]
+status = "single"
+needs = "a 2011 recording of this shop's window"
+note = "The 2011 wiki page's StoreLine prices are coin values and the page names no other currency. Ours: %shop_currency = coins (content/647/scripts/shop/scripts/shop.rs2:43)."
 
 [[facts]]
 id = "wiki-identity"
@@ -74,313 +94,264 @@ status = "single"
 needs = "a second dated source (RuneHQ via Wayback, a 2011 recording of the shop)"
 
 [[facts]]
-id = "members-stock"
-section = "stock"
-claim = "6 stock lines are members' items: unlit_candle, torch_unlit, pestle_and_mortar, 3doseantipoison, papyrus, machette."
-sources = ["cache-inv-junglestore"]
-status = "settled"
-
-[[facts]]
 id = "provenance"
 section = "other"
-claim = "Where the cache stock list came from (the inv's own comments): https://oldschool.runescape.wiki/w/Jiminua%27s_Jungle_Store. | https://web.archive.org/web/20060525181155im_/http://www.runehq.com/images/cityguides/Tai_Bwo_Wannai/taibwowannaigeneralstore.png | 66"
-sources = ["cache-inv-junglestore"]
-status = "settled"
-note = "Comments only: a URL here is a lead, not a 2011 source. See REVIEW/shops.md for non-2011 ones."
+claim = "Where our stock list came from (the inv's own comments)."
+status = "unknown"
+needs = "a 2011 source for this shop's stock list (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): https://oldschool.runescape.wiki/w/Jiminua%27s_Jungle_Store. | https://web.archive.org/web/20060525181155im_/http://www.runehq.com/images/cityguides/Tai_Bwo_Wannai/taibwowannaigeneralstore.png | 66 (a URL here is a lead, not a 2011 source; see REVIEW/shops.md for non-2011 ones)"
+sources = []
 
 [[facts]]
 id = "keeper-jiminua"
 section = "npcs"
-claim = "Shopkeeper Jiminua (npc:jiminua) opens this shop (owned_shop param); ops: op1 Talk-to; op3 Trade."
-sources = ["cache-npc-jiminua", "cache-inv-junglestore"]
+claim = "Shopkeeper Jiminua (npc:jiminua): the 2011 wiki names Jiminua as this shop's owner; cache ops: op1 Talk-to; op3 Trade."
+sources = ["cache-npc-jiminua", "wiki-jiminuasjunglestore-538747"]
 status = "settled"
-note = "category=shop_keeper"
+note = "Ours: opens the shop via owned_shop param (647 server config (not a 2011 source) for the owned_shop param and category=shop_keeper)."
 
 [[facts]]
 id = "prices-jiminua"
 section = "stock"
-claim = "Jiminua: shop_sell_multiplier=1500, shop_buy_multiplier=500, shop_delta=20, title 'Jiminua's Jungle Store.'."
-sources = ["cache-npc-jiminua"]
-status = "settled"
-note = "The shop pays cost * shop_buy_multiplier / 1000 at base stock, less shop_delta/1000 of cost per unit held over base (content/647/scripts/shop/scripts/shop.rs2:285). It sells at the item's cost up to 130% as stock runs out (content/647/scripts/shop/scripts/shop.rs2:223)."
+claim = "Jiminua: what the shop pays and charges relative to the item's value."
+status = "unknown"
+needs = "a 2011 source giving this shop's buy and sell rates (wiki StoreLine Buy/Sell columns, a recording)"
+note = "647 server config (not a 2011 source): npc:jiminua shop_sell_multiplier=1500, shop_buy_multiplier=500, shop_delta=20, title 'Jiminua's Jungle Store.'. Ours: the shop pays cost * shop_buy_multiplier / 1000 at base stock, less shop_delta/1000 of cost per unit held over base (content/647/scripts/shop/scripts/shop.rs2:285); it sells at the item's cost up to 130% as stock runs out (content/647/scripts/shop/scripts/shop.rs2:223)."
+sources = []
 
 [[facts]]
 id = "price-rule"
 section = "stock"
 claim = "Buying from the shop: price = item cost while the shop holds at least its base stock, rising linearly to 130% at stock 0; items with no base stock sell at cost. Selling to the shop: cost * buy multiplier, falling as the shop's stock grows past base."
-sources = ["cache-inv-junglestore"]
-status = "settled"
-note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content/647/scripts/shop/scripts/shop.rs2:238 (selling). The 130% is from 2011's clientscript 2720 (shop.rs2 comment); the cache does not hold it."
+status = "unknown"
+needs = "a 2011 source giving the numbers (a recording of prices changing as stock is bought out or sold in)"
+note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content/647/scripts/shop/scripts/shop.rs2:238 (selling). The 130% is from 2011's clientscript 2720 (shop.rs2 comment). Wiki 'Shop' rev 553252 describes it only in words: selling many of an item to a shop pays gradually less, and buying out its stock raises the price."
+sources = []
 
 [[facts]]
 id = "stock-tinderbox"
 section = "stock"
-claim = "Slot 1: Tinderbox (obj:tinderbox): base stock, cache 2 vs wiki 10."
-sources = ["cache-inv-junglestore", "wiki-jiminuasjunglestore-538747"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Tinderbox: base stock 2"
-sources = ["cache-inv-junglestore"]
-[[facts.alternatives]]
-claim = "Tinderbox: base stock 10"
+claim = "Tinderbox (obj:tinderbox) is stocked, base stock 10 (2011 wiki StoreLine)."
 sources = ["wiki-jiminuasjunglestore-538747"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=1, Buy=. 647 server config (not a 2011 source): inv:junglestore slot 1, base stock 2, third field 500 (content/647/scripts/_unpack/all.inv:1275). IMPL BUG: our base stock is 2, the 2011 wiki says 10."
 
 [[facts]]
 id = "stock-unlit_candle"
 section = "stock"
-claim = "Slot 2: Candle (obj:unlit_candle), base stock 10; the cache stock line's third field is 500."
-sources = ["cache-inv-junglestore", "wiki-jiminuasjunglestore-538747"]
-status = "settled"
-note = "Wiki StoreLine: Stock=10, Sell=3, Buy=."
+claim = "Candle (obj:unlit_candle) is stocked, base stock 10 (2011 wiki StoreLine)."
+sources = ["wiki-jiminuasjunglestore-538747"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=3, Buy=. 647 server config (not a 2011 source): inv:junglestore slot 2, base stock 10, third field 500 (content/647/scripts/_unpack/all.inv:1275)."
 
 [[facts]]
 id = "stock-torch_unlit"
 section = "stock"
-claim = "Slot 3: Unlit torch (obj:torch_unlit), base stock 10; the cache stock line's third field is 500."
-sources = ["cache-inv-junglestore", "wiki-jiminuasjunglestore-538747"]
-status = "settled"
-note = "Wiki StoreLine: Stock=10, Sell=4, Buy=."
+claim = "Unlit torch (obj:torch_unlit) is stocked, base stock 10 (2011 wiki StoreLine)."
+sources = ["wiki-jiminuasjunglestore-538747"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=4, Buy=. 647 server config (not a 2011 source): inv:junglestore slot 3, base stock 10, third field 500 (content/647/scripts/_unpack/all.inv:1275)."
 
 [[facts]]
 id = "stock-pot_empty"
 section = "stock"
-claim = "Slot 4: Empty pot (obj:pot_empty): base stock, cache 3 vs wiki 30."
-sources = ["cache-inv-junglestore", "wiki-jiminuasjunglestore-538747"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Empty pot: base stock 3"
-sources = ["cache-inv-junglestore"]
-[[facts.alternatives]]
-claim = "Empty pot: base stock 30"
+claim = "Empty pot (obj:pot_empty) is stocked, base stock 30 (2011 wiki StoreLine)."
 sources = ["wiki-jiminuasjunglestore-538747"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=30, Sell=1, Buy=. 647 server config (not a 2011 source): inv:junglestore slot 4, base stock 3, third field 500 (content/647/scripts/_unpack/all.inv:1275). IMPL BUG: our base stock is 3, the 2011 wiki says 30."
 
 [[facts]]
 id = "stock-rope"
 section = "stock"
-claim = "Slot 5: Rope (obj:rope), base stock 10; the cache stock line's third field is 200."
-sources = ["cache-inv-junglestore", "wiki-jiminuasjunglestore-538747"]
-status = "settled"
-note = "Wiki StoreLine: Stock=10, Sell=18, Buy=."
+claim = "Rope (obj:rope) is stocked, base stock 10 (2011 wiki StoreLine)."
+sources = ["wiki-jiminuasjunglestore-538747"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=18, Buy=. 647 server config (not a 2011 source): inv:junglestore slot 5, base stock 10, third field 200 (content/647/scripts/_unpack/all.inv:1275)."
 
 [[facts]]
 id = "stock-leather_armour"
 section = "stock"
-claim = "Slot 6: Leather body (obj:leather_armour): base stock, cache 12 vs wiki 10."
-sources = ["cache-inv-junglestore", "wiki-jiminuasjunglestore-538747"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Leather body: base stock 12"
-sources = ["cache-inv-junglestore"]
-[[facts.alternatives]]
-claim = "Leather body: base stock 10"
+claim = "Leather body (obj:leather_armour) is stocked, base stock 10 (2011 wiki StoreLine)."
 sources = ["wiki-jiminuasjunglestore-538747"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=21, Buy=. 647 server config (not a 2011 source): inv:junglestore slot 6, base stock 12, third field 500 (content/647/scripts/_unpack/all.inv:1275). IMPL BUG: our base stock is 12, the 2011 wiki says 10."
 
 [[facts]]
 id = "stock-leather_gloves"
 section = "stock"
-claim = "Slot 7: Leather gloves (obj:leather_gloves), base stock 10; the cache stock line's third field is 500."
-sources = ["cache-inv-junglestore", "wiki-jiminuasjunglestore-538747"]
-status = "settled"
-note = "Wiki StoreLine: Stock=10, Sell=6, Buy=."
+claim = "Leather gloves (obj:leather_gloves) is stocked, base stock 10 (2011 wiki StoreLine)."
+sources = ["wiki-jiminuasjunglestore-538747"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=6, Buy=. 647 server config (not a 2011 source): inv:junglestore slot 7, base stock 10, third field 500 (content/647/scripts/_unpack/all.inv:1275)."
 
 [[facts]]
 id = "stock-leather_boots"
 section = "stock"
-claim = "Slot 8: Leather boots (obj:leather_boots), base stock 10; the cache stock line's third field is 500."
-sources = ["cache-inv-junglestore", "wiki-jiminuasjunglestore-538747"]
-status = "settled"
-note = "Wiki StoreLine: Stock=10, Sell=6, Buy=."
+claim = "Leather boots (obj:leather_boots) is stocked, base stock 10 (2011 wiki StoreLine)."
+sources = ["wiki-jiminuasjunglestore-538747"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=6, Buy=. 647 server config (not a 2011 source): inv:junglestore slot 8, base stock 10, third field 500 (content/647/scripts/_unpack/all.inv:1275)."
 
 [[facts]]
 id = "stock-cooked_meat"
 section = "stock"
-claim = "Slot 9: Cooked meat (obj:cooked_meat): base stock, cache 2 vs wiki 10."
-sources = ["cache-inv-junglestore", "wiki-jiminuasjunglestore-538747"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Cooked meat: base stock 2"
-sources = ["cache-inv-junglestore"]
-[[facts.alternatives]]
-claim = "Cooked meat: base stock 10"
+claim = "Cooked meat (obj:cooked_meat) is stocked, base stock 10 (2011 wiki StoreLine)."
 sources = ["wiki-jiminuasjunglestore-538747"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=30, Buy=. 647 server config (not a 2011 source): inv:junglestore slot 9, base stock 2, third field 500 (content/647/scripts/_unpack/all.inv:1275). IMPL BUG: our base stock is 2, the 2011 wiki says 10."
 
 [[facts]]
 id = "stock-bread"
 section = "stock"
-claim = "Slot 10: Bread (obj:bread), base stock 10; the cache stock line's third field is 500."
-sources = ["cache-inv-junglestore", "wiki-jiminuasjunglestore-538747"]
-status = "settled"
-note = "Wiki StoreLine: Stock=10, Sell=24, Buy=."
+claim = "Bread (obj:bread) is stocked, base stock 10 (2011 wiki StoreLine)."
+sources = ["wiki-jiminuasjunglestore-538747"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=24, Buy=. 647 server config (not a 2011 source): inv:junglestore slot 10, base stock 10, third field 500 (content/647/scripts/_unpack/all.inv:1275)."
 
 [[facts]]
 id = "stock-vial_empty"
 section = "stock"
-claim = "Slot 11: Vial (obj:vial_empty): base stock, cache 10 vs wiki 300."
-sources = ["cache-inv-junglestore", "wiki-jiminuasjunglestore-538747"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Vial: base stock 10"
-sources = ["cache-inv-junglestore"]
-[[facts.alternatives]]
-claim = "Vial: base stock 300"
+claim = "Vial (obj:vial_empty) is stocked, base stock 300 (2011 wiki StoreLine)."
 sources = ["wiki-jiminuasjunglestore-538747"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=300, Sell=5, Buy=. 647 server config (not a 2011 source): inv:junglestore slot 11, base stock 10, third field 500 (content/647/scripts/_unpack/all.inv:1275). IMPL BUG: our base stock is 10, the 2011 wiki says 300."
 
 [[facts]]
 id = "stock-vial_water"
 section = "stock"
-claim = "Slot 12: Vial of water (obj:vial_water): base stock, cache 50 vs wiki 300."
-sources = ["cache-inv-junglestore", "wiki-jiminuasjunglestore-538747"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Vial of water: base stock 50"
-sources = ["cache-inv-junglestore"]
-[[facts.alternatives]]
-claim = "Vial of water: base stock 300"
+claim = "Vial of water (obj:vial_water) is stocked, base stock 300 (2011 wiki StoreLine)."
 sources = ["wiki-jiminuasjunglestore-538747"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=300, Sell=10, Buy=. 647 server config (not a 2011 source): inv:junglestore slot 12, base stock 50, third field 200 (content/647/scripts/_unpack/all.inv:1275). IMPL BUG: our base stock is 50, the 2011 wiki says 300."
 
 [[facts]]
 id = "stock-pestle_and_mortar"
 section = "stock"
-claim = "Slot 13: Pestle and mortar (obj:pestle_and_mortar): base stock, cache 3 vs wiki 10."
-sources = ["cache-inv-junglestore", "wiki-jiminuasjunglestore-538747"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Pestle and mortar: base stock 3"
-sources = ["cache-inv-junglestore"]
-[[facts.alternatives]]
-claim = "Pestle and mortar: base stock 10"
+claim = "Pestle and mortar (obj:pestle_and_mortar) is stocked, base stock 10 (2011 wiki StoreLine)."
 sources = ["wiki-jiminuasjunglestore-538747"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=4, Buy=. 647 server config (not a 2011 source): inv:junglestore slot 13, base stock 3, third field 500 (content/647/scripts/_unpack/all.inv:1275). IMPL BUG: our base stock is 3, the 2011 wiki says 10."
 
 [[facts]]
 id = "stock-3doseantipoison"
 section = "stock"
-claim = "Slot 14: Antipoison (3) (obj:3doseantipoison), base stock 10; the cache stock line's third field is 150."
-sources = ["cache-inv-junglestore", "wiki-jiminuasjunglestore-538747"]
-status = "settled"
-note = "Wiki StoreLine: Stock=10, Sell=288, Buy=."
+claim = "Antipoison (3) (obj:3doseantipoison) is stocked, base stock 10 (2011 wiki StoreLine)."
+sources = ["wiki-jiminuasjunglestore-538747"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=288, Buy=. 647 server config (not a 2011 source): inv:junglestore slot 14, base stock 10, third field 150 (content/647/scripts/_unpack/all.inv:1275)."
 
 [[facts]]
 id = "stock-papyrus"
 section = "stock"
-claim = "Slot 15: Papyrus (obj:papyrus): base stock, cache 50 vs wiki 10."
-sources = ["cache-inv-junglestore", "wiki-jiminuasjunglestore-538747"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Papyrus: base stock 50"
-sources = ["cache-inv-junglestore"]
-[[facts.alternatives]]
-claim = "Papyrus: base stock 10"
+claim = "Papyrus (obj:papyrus) is stocked, base stock 10 (2011 wiki StoreLine)."
 sources = ["wiki-jiminuasjunglestore-538747"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=10, Buy=. 647 server config (not a 2011 source): inv:junglestore slot 15, base stock 50, third field 200 (content/647/scripts/_unpack/all.inv:1275). IMPL BUG: our base stock is 50, the 2011 wiki says 10."
 
 [[facts]]
 id = "stock-charcoal"
 section = "stock"
-claim = "Slot 16: Charcoal (obj:charcoal): base stock, cache 50 vs wiki 10."
-sources = ["cache-inv-junglestore", "wiki-jiminuasjunglestore-538747"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Charcoal: base stock 50"
-sources = ["cache-inv-junglestore"]
-[[facts.alternatives]]
-claim = "Charcoal: base stock 10"
+claim = "Charcoal (obj:charcoal) is stocked, base stock 10 (2011 wiki StoreLine)."
 sources = ["wiki-jiminuasjunglestore-538747"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=45, Buy=. 647 server config (not a 2011 source): inv:junglestore slot 16, base stock 50, third field 200 (content/647/scripts/_unpack/all.inv:1275). IMPL BUG: our base stock is 50, the 2011 wiki says 10."
 
 [[facts]]
 id = "stock-knife"
 section = "stock"
-claim = "Slot 17: Knife (obj:knife): base stock, cache 2 vs wiki 10."
-sources = ["cache-inv-junglestore", "wiki-jiminuasjunglestore-538747"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Knife: base stock 2"
-sources = ["cache-inv-junglestore"]
-[[facts.alternatives]]
-claim = "Knife: base stock 10"
+claim = "Knife (obj:knife) is stocked, base stock 10 (2011 wiki StoreLine)."
 sources = ["wiki-jiminuasjunglestore-538747"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=25, Buy=. 647 server config (not a 2011 source): inv:junglestore slot 17, base stock 2, third field 100 (content/647/scripts/_unpack/all.inv:1275). IMPL BUG: our base stock is 2, the 2011 wiki says 10."
 
 [[facts]]
 id = "stock-hammer"
 section = "stock"
-claim = "Slot 18: Hammer (obj:hammer), base stock 10; the cache stock line's third field is 500."
-sources = ["cache-inv-junglestore", "wiki-jiminuasjunglestore-538747"]
-status = "settled"
-note = "Wiki StoreLine: Stock=10, Sell=13, Buy=."
+claim = "Hammer (obj:hammer) is stocked, base stock 10 (2011 wiki StoreLine)."
+sources = ["wiki-jiminuasjunglestore-538747"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=13, Buy=. 647 server config (not a 2011 source): inv:junglestore slot 18, base stock 10, third field 500 (content/647/scripts/_unpack/all.inv:1275)."
 
 [[facts]]
 id = "stock-machette"
 section = "stock"
-claim = "Slot 19: Machete (obj:machette): base stock, cache 50 vs wiki 10."
-sources = ["cache-inv-junglestore", "wiki-jiminuasjunglestore-538747"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Machete: base stock 50"
-sources = ["cache-inv-junglestore"]
-[[facts.alternatives]]
-claim = "Machete: base stock 10"
+claim = "Machete (obj:machette) is stocked, base stock 10 (2011 wiki StoreLine)."
 sources = ["wiki-jiminuasjunglestore-538747"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=52, Buy=. 647 server config (not a 2011 source): inv:junglestore slot 19, base stock 50, third field 200 (content/647/scripts/_unpack/all.inv:1275). IMPL BUG: our base stock is 50, the 2011 wiki says 10."
 
 [[facts]]
 id = "stock-chisel"
 section = "stock"
-claim = "Slot 20: Chisel (obj:chisel), base stock 10; the cache stock line's third field is 500."
-sources = ["cache-inv-junglestore", "wiki-jiminuasjunglestore-538747"]
-status = "settled"
-note = "Wiki StoreLine: Stock=10, Sell=14, Buy=."
+claim = "Chisel (obj:chisel) is stocked, base stock 10 (2011 wiki StoreLine)."
+sources = ["wiki-jiminuasjunglestore-538747"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=14, Buy=. 647 server config (not a 2011 source): inv:junglestore slot 20, base stock 10, third field 500 (content/647/scripts/_unpack/all.inv:1275)."
 
 [[facts]]
 id = "stock-spade"
 section = "stock"
-claim = "Slot 21: Spade (obj:spade), base stock 10; the cache stock line's third field is 500."
-sources = ["cache-inv-junglestore", "wiki-jiminuasjunglestore-538747"]
-status = "settled"
-note = "Wiki StoreLine: Stock=10, Sell=3, Buy=."
+claim = "Spade (obj:spade) is stocked, base stock 10 (2011 wiki StoreLine)."
+sources = ["wiki-jiminuasjunglestore-538747"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=3, Buy=. 647 server config (not a 2011 source): inv:junglestore slot 21, base stock 10, third field 500 (content/647/scripts/_unpack/all.inv:1275)."
 
 [[facts]]
 id = "stock-bronze_axe"
 section = "stock"
-claim = "Slot 22: Bronze hatchet (obj:bronze_axe): base stock, cache 2 vs wiki 10."
-sources = ["cache-inv-junglestore", "wiki-jiminuasjunglestore-538747"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Bronze hatchet: base stock 2"
-sources = ["cache-inv-junglestore"]
-[[facts.alternatives]]
-claim = "Bronze hatchet: base stock 10"
+claim = "Bronze hatchet (obj:bronze_axe) is stocked, base stock 10 (2011 wiki StoreLine)."
 sources = ["wiki-jiminuasjunglestore-538747"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=16, Buy=. 647 server config (not a 2011 source): inv:junglestore slot 22, base stock 2, third field 500 (content/647/scripts/_unpack/all.inv:1275). IMPL BUG: our base stock is 2, the 2011 wiki says 10."
 
 [[facts]]
 id = "stock-bronze_pickaxe"
 section = "stock"
-claim = "Slot 23: Bronze pickaxe (obj:bronze_pickaxe): base stock, cache 2 vs wiki 10."
-sources = ["cache-inv-junglestore", "wiki-jiminuasjunglestore-538747"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Bronze pickaxe: base stock 2"
-sources = ["cache-inv-junglestore"]
-[[facts.alternatives]]
-claim = "Bronze pickaxe: base stock 10"
+claim = "Bronze pickaxe (obj:bronze_pickaxe) is stocked, base stock 10 (2011 wiki StoreLine)."
 sources = ["wiki-jiminuasjunglestore-538747"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=1, Buy=. 647 server config (not a 2011 source): inv:junglestore slot 23, base stock 2, third field 500 (content/647/scripts/_unpack/all.inv:1275). IMPL BUG: our base stock is 2, the 2011 wiki says 10."
 
 [[facts]]
 id = "stock-iron_axe"
 section = "stock"
-claim = "Slot 24: Iron hatchet (obj:iron_axe): base stock, cache 5 vs wiki 10."
-sources = ["cache-inv-junglestore", "wiki-jiminuasjunglestore-538747"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Iron hatchet: base stock 5"
-sources = ["cache-inv-junglestore"]
-[[facts.alternatives]]
-claim = "Iron hatchet: base stock 10"
+claim = "Iron hatchet (obj:iron_axe) is stocked, base stock 10 (2011 wiki StoreLine)."
 sources = ["wiki-jiminuasjunglestore-538747"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=56, Buy=. 647 server config (not a 2011 source): inv:junglestore slot 24, base stock 5, third field 700 (content/647/scripts/_unpack/all.inv:1275). IMPL BUG: our base stock is 5, the 2011 wiki says 10."
 
 [[facts]]
 id = "stock-bronze_bar"
 section = "stock"
-claim = "Slot 25: Bronze bar (obj:bronze_bar), base stock 10; the cache stock line's third field is 500."
-sources = ["cache-inv-junglestore"]
-status = "settled"
-note = "Not in the wiki page's StoreLine table (the wiki page lists none or lists others)."
+claim = "Bronze bar (obj:bronze_bar) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:junglestore slot 25, base stock 10, third field 500 (content/647/scripts/_unpack/all.inv:1275). Not in the 2011 wiki page's StoreLine table (the page lists others)."
+sources = []
 
 [[interactions]]
 id = "jiminua-op1"

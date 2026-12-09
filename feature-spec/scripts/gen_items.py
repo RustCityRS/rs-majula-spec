@@ -635,14 +635,19 @@ def do_item(w, key, b, grp):
         if wk:
             wb = g.template(page[3], "Infobox Bonuses")
         if bon or wb:
-            parts = [f"{k} {v}" for k, v in bon.items()]
-            claim = "Bonuses: " + (", ".join(parts) if parts else "none") + "."
-            diffs = []
+            # rule 5: the bonus params (stabattack, prayerbonus, ...) are not in the 2011 all.param, so they are 647 server
+            # params; the 2011 server held the bonuses and filled the equipment screen. The dated wiki box is the source.
+            cbon = {k: v for k, v in bon.items() if speclib.is_cache_param(k)}
+            sbon = {k: v for k, v in bon.items() if not speclib.is_cache_param(k)}
+            sparts = ", ".join(f"{k} {v}" for k, v in sbon.items())
             if wb and any(wnum(wb.get(wk_)) is not None for wk_, _ in BONUS_MAP):
+                wvals, diffs = [], []
                 for wk_, ck in BONUS_MAP:
                     wv = wnum(wb.get(wk_))
                     if wv is None:
                         continue
+                    if wv:
+                        wvals.append(f"{ck} {wv:+d}")
                     cv = int(p.get(ck, 0) or 0)
                     if wv != cv:
                         diffs.append((ck, cv, wv))
@@ -653,23 +658,28 @@ def do_item(w, key, b, grp):
                         diffs.append(("attackrate" if "attackrate" in p else "attackrate (default 4)", rate, 10 - asp))
                 wsrc = w.source(f"wb.{key}", "wiki", ref=f"{page[0]}, revid {page[1]}, Infobox Bonuses", date=page[2],
                                 url=f"{g.WIKI_URL}{page[1]}")
-                if diffs:
-                    alt_conflict(w, f"{key}-bonus", "bonuses", "Equipment bonuses.",
-                                 claim + " (cache params; attackrate in ticks)", [c],
-                                 "Wiki bonuses differ: " + "; ".join(f"{k} wiki {wv} (attack speed aspeed {10 - wv}) vs cache {cv}"
-                                                                      if k.startswith("attackrate") else f"{k} wiki {wv} vs cache {cv}"
-                                                                      for k, cv, wv in diffs), [wsrc],
-                                 needs="a dated recording of the equipment screen, or the 2011 examine/stats on RuneHQ")
+                dsum = wnum(wb.get("dsummon"))
+                extra = f" Summoning defence {dsum:+d}." if dsum else ""
+                if asp:
+                    extra += f" Attack speed (aspeed) {asp}."
+                claim = "Bonuses (2011 wiki Infobox Bonuses): " + (", ".join(wvals) + "; all others 0" if wvals else "all 0") + "." + extra
+                rdiffs = [d for d in diffs if d[0].startswith("attackrate")]
+                if not bon and len(diffs) > len(rdiffs):
+                    note = "IMPL BUG: 647 gives no bonuses; the 2011 cache holds none for this item (the 2011 server held them)."
+                    if rdiffs:
+                        note += " " + "; ".join(f"{k} 647 {cv} ticks, wiki aspeed {10 - wv}" for k, cv, wv in rdiffs) + "."
+                elif diffs:
+                    note = ("IMPL BUG: 647 server config differs from the 2011 wiki: "
+                            + "; ".join(f"{k} 647 {cv} ticks, wiki aspeed {10 - wv}" if k.startswith("attackrate") else f"{k} 647 {cv}, wiki {wv}"
+                                        for k, cv, wv in diffs) + ".")
                 else:
-                    dsum = wnum(wb.get("dsummon"))
-                    extra = (f" The wiki also lists summoning defence {dsum:+d}; no named 647 cache param holds summoning defence."
-                             if dsum else "")
-                    if not parts and asp:  # the box's attack speed is not a bonus, but the claim must not hide it
-                        extra += f" The wiki box also gives attack speed aspeed {asp}, which is not a bonus."
-                    w.fact(f"{key}-bonus", "bonuses", claim + " Matches the 2011 wiki Infobox Bonuses for these fields." + extra,
-                           [c, wsrc], "settled")
+                    note = f"{speclib.SERVER_NOTE}: " + (sparts or "no bonus params") + " (matches the wiki)."
+                w.fact(f"{key}-bonus", "bonuses", claim, [wsrc], "single", note=note,
+                       needs="a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)")
             elif bon:
-                w.fact(f"{key}-bonus", "bonuses", claim, [c], "settled")
+                w.fact(f"{key}-bonus", "bonuses", "Equipment bonuses.", [], "unknown",
+                       note=f"{speclib.SERVER_NOTE}: {sparts}",
+                       needs="a 2011 source for the bonuses (dated wiki Infobox Bonuses, recording of the equipment screen)")
         if wp == "righthand":
             sty = STYLES.get(int(p["param_686"])) if p.get("param_686", "").isdigit() else None
             bits = []

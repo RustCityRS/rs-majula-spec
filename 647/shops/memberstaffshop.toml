@@ -44,26 +44,46 @@ url = "https://wiki.runescape.tylertelis.com/index.php?oldid=562514"
 [[facts]]
 id = "inv"
 section = "identity"
-claim = "Shop inv 'memberstaffshop': 6 stock lines, size 6, specialist (allstock=no: buys only its own stock lines), restock=yes, scope=temp."
+claim = "Shop inv 'memberstaffshop': size 6."
 sources = ["cache-inv-memberstaffshop"]
 status = "settled"
 note = "cache: content/647/scripts/_unpack/all.inv:989"
 
 [[facts]]
+id = "general"
+section = "identity"
+claim = "Is this a general store (buys any tradeable item)?"
+status = "unknown"
+needs = "a 2011 page (wiki infobox general=) or a recording of selling an unstocked item to this shop"
+note = "647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:989 allstock=no."
+sources = []
+
+[[facts]]
+id = "restock"
+section = "identity"
+claim = "How fast the stock refills after a player buys or sells."
+status = "unknown"
+needs = "a dated 2011 recording timing a restock, or a 2011 page giving the rate"
+note = "647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:989 restock=yes."
+sources = []
+
+[[facts]]
 id = "personalised"
 section = "identity"
 claim = "Stock is personalised: each player has their own copy, and a bought or sold item changes only that player's stock (since 2 September 2009)."
-sources = ["cache-inv-memberstaffshop", "wiki-shop-553252"]
-status = "settled"
-note = "cache content/647/scripts/_unpack/all.inv:989 block: scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
+sources = ["wiki-shop-553252"]
+status = "single"
+needs = "a second dated source (a 2011 recording of two players at one shop)"
+note = "Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\" 647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:989 scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy."
 
 [[facts]]
 id = "currency"
 section = "identity"
 claim = "Currency: coins."
-sources = ["cache-inv-memberstaffshop"]
-status = "settled"
+status = "unknown"
+needs = "a 2011 page or recording naming what this shop takes"
 note = "Ours: %shop_currency = coins (content/647/scripts/shop/scripts/shop.rs2:43); no shop here pays in another currency."
+sources = []
 
 [[facts]]
 id = "wiki-identity"
@@ -76,75 +96,99 @@ sources = []
 [[facts]]
 id = "provenance"
 section = "other"
-claim = "Where the cache stock list came from (the inv's own comments): https://classic.runescape.wiki/w/Zaff%27s_staff_shop | https://storage.googleapis.com/tannerdino/images/varrock6.png | https://storage.googleapis.com/tannerdino/images/rsMagicVARROCKstaffs.gif (full stocks) | 2011's shop holds 6 (the cache's inventory 51; void-634's list): | and no longer stocks 289's battlestaff. | 52"
-sources = ["cache-inv-memberstaffshop"]
-status = "settled"
-note = "Comments only: a URL here is a lead, not a 2011 source. See REVIEW/shops.md for non-2011 ones."
+claim = "Where our stock list came from (the inv's own comments)."
+status = "unknown"
+needs = "a 2011 source for this shop's stock list (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): https://classic.runescape.wiki/w/Zaff%27s_staff_shop | https://storage.googleapis.com/tannerdino/images/varrock6.png | https://storage.googleapis.com/tannerdino/images/rsMagicVARROCKstaffs.gif (full stocks) | 2011's shop holds 6 (the cache's inventory 51; void-634's list): | and no longer stocks 289's battlestaff. | 52 (a URL here is a lead, not a 2011 source; see REVIEW/shops.md for non-2011 ones)"
+sources = []
 
 [[facts]]
 id = "keeper-zaff"
 section = "npcs"
-claim = "Shopkeeper Zaff (npc:zaff) opens this shop (~openshop call at content/647/scripts/areas/area_varrock/scripts/zaff.rs2:16); ops: op1 Talk-to; op3 Trade."
-sources = ["cache-npc-zaff", "cache-inv-memberstaffshop"]
+claim = "Zaff (npc:zaff) has cache ops: op1 Talk-to; op3 Trade."
+sources = ["cache-npc-zaff"]
 status = "settled"
-note = "category=None"
+note = "Ours: this npc opens the shop via ~openshop call at content/647/scripts/areas/area_varrock/scripts/zaff.rs2:16 (647 server config (not a 2011 source) for the owned_shop param and category=None); no 2011 source here names it as the owner."
 
 [[facts]]
 id = "price-rule"
 section = "stock"
 claim = "Buying from the shop: price = item cost while the shop holds at least its base stock, rising linearly to 130% at stock 0; items with no base stock sell at cost. Selling to the shop: cost * buy multiplier, falling as the shop's stock grows past base."
-sources = ["cache-inv-memberstaffshop"]
-status = "settled"
-note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content/647/scripts/shop/scripts/shop.rs2:238 (selling). The 130% is from 2011's clientscript 2720 (shop.rs2 comment); the cache does not hold it."
+status = "unknown"
+needs = "a 2011 source giving the numbers (a recording of prices changing as stock is bought out or sold in)"
+note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content/647/scripts/shop/scripts/shop.rs2:238 (selling). The 130% is from 2011's clientscript 2720 (shop.rs2 comment). Wiki 'Shop' rev 553252 describes it only in words: selling many of an item to a shop pays gradually less, and buying out its stock raises the price."
+sources = []
 
 [[facts]]
 id = "stock-plainstaff"
 section = "stock"
-claim = "Slot 1: Staff (obj:plainstaff), base stock 5; the cache stock line's third field is 100."
-sources = ["cache-inv-memberstaffshop"]
-status = "settled"
+claim = "Staff (obj:plainstaff) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:memberstaffshop slot 1, base stock 5, third field 100 (content/647/scripts/_unpack/all.inv:989)."
+sources = []
 
 [[facts]]
 id = "stock-magic_staff"
 section = "stock"
-claim = "Slot 2: Magic staff (obj:magic_staff), base stock 5; the cache stock line's third field is 200."
-sources = ["cache-inv-memberstaffshop"]
-status = "settled"
+claim = "Magic staff (obj:magic_staff) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:memberstaffshop slot 2, base stock 5, third field 200 (content/647/scripts/_unpack/all.inv:989)."
+sources = []
 
 [[facts]]
 id = "stock-staff_of_air"
 section = "stock"
-claim = "Slot 3: Staff of air (obj:staff_of_air), base stock 2; the cache stock line's third field is 1000."
-sources = ["cache-inv-memberstaffshop"]
-status = "settled"
+claim = "Staff of air (obj:staff_of_air) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:memberstaffshop slot 3, base stock 2, third field 1000 (content/647/scripts/_unpack/all.inv:989)."
+sources = []
 
 [[facts]]
 id = "stock-staff_of_water"
 section = "stock"
-claim = "Slot 4: Staff of water (obj:staff_of_water), base stock 2; the cache stock line's third field is 1000."
-sources = ["cache-inv-memberstaffshop"]
-status = "settled"
+claim = "Staff of water (obj:staff_of_water) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:memberstaffshop slot 4, base stock 2, third field 1000 (content/647/scripts/_unpack/all.inv:989)."
+sources = []
 
 [[facts]]
 id = "stock-staff_of_earth"
 section = "stock"
-claim = "Slot 5: Staff of earth (obj:staff_of_earth), base stock 2; the cache stock line's third field is 1000."
-sources = ["cache-inv-memberstaffshop"]
-status = "settled"
+claim = "Staff of earth (obj:staff_of_earth) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:memberstaffshop slot 5, base stock 2, third field 1000 (content/647/scripts/_unpack/all.inv:989)."
+sources = []
 
 [[facts]]
 id = "stock-staff_of_fire"
 section = "stock"
-claim = "Slot 6: Staff of fire (obj:staff_of_fire), base stock 2; the cache stock line's third field is 1000."
-sources = ["cache-inv-memberstaffshop"]
-status = "settled"
+claim = "Staff of fire (obj:staff_of_fire) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:memberstaffshop slot 6, base stock 2, third field 1000 (content/647/scripts/_unpack/all.inv:989)."
+sources = []
 
 [[facts]]
 id = "variants"
 section = "stock"
-claim = "The opener picks this inv by map_members; related inv(s): staffshop."
-sources = ["cache-inv-memberstaffshop"]
-status = "settled"
+claim = "Did free and members' worlds see different stock in this shop?"
+status = "unknown"
+needs = "a 2011 source showing this shop's stock on a free world and a members' world"
+note = "Ours: the opener picks this inv by map_members; related inv(s): staffshop (647 server config (not a 2011 source))."
+sources = []
+
+[[facts]]
+id = "members"
+section = "identity"
+claim = "Free-to-play shop. 2011 wiki shop page: members=No, location Varrock."
+sources = ["wiki-members-562514"]
+status = "single"
+needs = "a second dated source (RuneHQ via Wayback, or a 2011 recording at the shop)"
 
 [[interactions]]
 id = "zaff-op1"
@@ -406,11 +450,3 @@ status = "unknown"
 impl_gap = "no [opnpcu,...] handler for shopkeepers: the default 'Nothing interesting happens.' runs"
 needs = "a 2011 recording of using an item on this shopkeeper"
 sources = []
-
-[[facts]]
-id = "members"
-section = "identity"
-claim = "Free-to-play shop. 2011 wiki shop page: members=No, location Varrock."
-sources = ["wiki-members-562514"]
-status = "single"
-needs = "a second dated source (RuneHQ via Wayback, or a 2011 recording at the shop)"

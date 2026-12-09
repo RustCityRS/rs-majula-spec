@@ -41,29 +41,79 @@ ref = "RuneScape Knowledge Base: Controls - Shops"
 date = "2011-01-04"
 url = "https://web.archive.org/web/20110104001321/http://www.runescape.com/kbase/guid/controls_shops"
 
+[[sources]]
+id = "cache-obj-pot_of_cream"
+kind = "cache"
+ref = "obj:pot_of_cream"
+
+[[sources]]
+id = "cache-obj-knife"
+kind = "cache"
+ref = "obj:knife"
+
+[[sources]]
+id = "cache-obj-giannes_cook_book"
+kind = "cache"
+ref = "obj:giannes_cook_book"
+
+[[sources]]
+id = "cache-obj-batta_tin"
+kind = "cache"
+ref = "obj:batta_tin"
+
+[[sources]]
+id = "cache-obj-crunchy_tray"
+kind = "cache"
+ref = "obj:crunchy_tray"
+
+[[sources]]
+id = "cache-obj-gnomebowl_mould"
+kind = "cache"
+ref = "obj:gnomebowl_mould"
+
 [[facts]]
 id = "inv"
 section = "identity"
-claim = "Shop inv 'gnomeshop_hudo': 26 stock lines, size 26, specialist (allstock=no: buys only its own stock lines), restock=yes, scope=temp."
+claim = "Shop inv 'gnomeshop_hudo': size 26."
 sources = ["cache-inv-gnomeshop_hudo"]
 status = "settled"
 note = "cache: content/647/scripts/_unpack/all.inv:1800"
 
 [[facts]]
+id = "general"
+section = "identity"
+claim = "Specialist shop: buys only what it stocks (2011 wiki infobox general=no)."
+sources = ["wiki-grandtreegroceries-535149"]
+status = "single"
+needs = "a second dated source (RuneHQ via Wayback, a 2011 recording of selling an unstocked item here)"
+note = "647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:1800 allstock=no agrees."
+
+[[facts]]
+id = "restock"
+section = "identity"
+claim = "How fast the stock refills after a player buys or sells."
+status = "unknown"
+needs = "a dated 2011 recording timing a restock, or a 2011 page giving the rate"
+note = "647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:1800 restock=yes."
+sources = []
+
+[[facts]]
 id = "personalised"
 section = "identity"
 claim = "Stock is personalised: each player has their own copy, and a bought or sold item changes only that player's stock (since 2 September 2009)."
-sources = ["cache-inv-gnomeshop_hudo", "wiki-shop-553252"]
-status = "settled"
-note = "cache content/647/scripts/_unpack/all.inv:1800 block: scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
+sources = ["wiki-shop-553252"]
+status = "single"
+needs = "a second dated source (a 2011 recording of two players at one shop)"
+note = "Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\" 647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:1800 scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy."
 
 [[facts]]
 id = "currency"
 section = "identity"
 claim = "Currency: coins."
-sources = ["cache-inv-gnomeshop_hudo"]
-status = "settled"
-note = "Ours: %shop_currency = coins (content/647/scripts/shop/scripts/shop.rs2:43); no shop here pays in another currency."
+sources = ["wiki-grandtreegroceries-535149"]
+status = "single"
+needs = "a 2011 recording of this shop's window"
+note = "The 2011 wiki page's StoreLine prices are coin values and the page names no other currency. Ours: %shop_currency = coins (content/647/scripts/shop/scripts/shop.rs2:43)."
 
 [[facts]]
 id = "wiki-identity"
@@ -74,303 +124,229 @@ status = "single"
 needs = "a second dated source (RuneHQ via Wayback, a 2011 recording of the shop)"
 
 [[facts]]
-id = "members-stock"
-section = "stock"
-claim = "16 stock lines are members' items: gianne_dough, equa_leaves, gnome_spice, tbw_spider_on_stick_cooked, tbw_spider_on_shaft_cooked, lime, orange, lemon, pineapple, dwellberries, cocktail_shaker, pot_of_cream ...."
-sources = ["cache-inv-gnomeshop_hudo"]
-status = "settled"
-
-[[facts]]
 id = "provenance"
 section = "other"
-claim = "Where the cache stock list came from (the inv's own comments): https://classic.runescape.wiki/w/Hudo_glenfad%27s_grocery_store | https://storage.googleapis.com/tannerdino/images/rsgnome12.gif (full stocks) | 2011's shop holds 26 (the cache's inventory 89; void-634's list): | it adds spider_on_stick_6297, spider_on_shaft_6299, batta_tin, crunchy_tray, gnomebowl_mould | 90"
-sources = ["cache-inv-gnomeshop_hudo"]
-status = "settled"
-note = "Comments only: a URL here is a lead, not a 2011 source. See REVIEW/shops.md for non-2011 ones."
+claim = "Where our stock list came from (the inv's own comments)."
+status = "unknown"
+needs = "a 2011 source for this shop's stock list (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): https://classic.runescape.wiki/w/Hudo_glenfad%27s_grocery_store | https://storage.googleapis.com/tannerdino/images/rsgnome12.gif (full stocks) | 2011's shop holds 26 (the cache's inventory 89; void-634's list): | it adds spider_on_stick_6297, spider_on_shaft_6299, batta_tin, crunchy_tray, gnomebowl_mould | 90 (a URL here is a lead, not a 2011 source; see REVIEW/shops.md for non-2011 ones)"
+sources = []
 
 [[facts]]
 id = "keeper-gnome_hudo"
 section = "npcs"
-claim = "Shopkeeper Hudo (npc:gnome_hudo) opens this shop (owned_shop param); ops: op1 Talk-to; op3 Trade."
-sources = ["cache-npc-gnome_hudo", "cache-inv-gnomeshop_hudo"]
+claim = "Shopkeeper Hudo (npc:gnome_hudo): the 2011 wiki names Hudo as this shop's owner; cache ops: op1 Talk-to; op3 Trade."
+sources = ["cache-npc-gnome_hudo", "wiki-grandtreegroceries-535149"]
 status = "settled"
-note = "category=shop_keeper"
+note = "Ours: opens the shop via owned_shop param (647 server config (not a 2011 source) for the owned_shop param and category=shop_keeper)."
 
 [[facts]]
 id = "prices-gnome_hudo"
 section = "stock"
-claim = "Hudo: shop_sell_multiplier=1000, shop_buy_multiplier=550, shop_delta=10, title 'Grand Tree Groceries'."
-sources = ["cache-npc-gnome_hudo"]
-status = "settled"
-note = "The shop pays cost * shop_buy_multiplier / 1000 at base stock, less shop_delta/1000 of cost per unit held over base (content/647/scripts/shop/scripts/shop.rs2:285). It sells at the item's cost up to 130% as stock runs out (content/647/scripts/shop/scripts/shop.rs2:223)."
+claim = "Hudo: what the shop pays and charges relative to the item's value."
+status = "unknown"
+needs = "a 2011 source giving this shop's buy and sell rates (wiki StoreLine Buy/Sell columns, a recording)"
+note = "647 server config (not a 2011 source): npc:gnome_hudo shop_sell_multiplier=1000, shop_buy_multiplier=550, shop_delta=10, title 'Grand Tree Groceries'. Ours: the shop pays cost * shop_buy_multiplier / 1000 at base stock, less shop_delta/1000 of cost per unit held over base (content/647/scripts/shop/scripts/shop.rs2:285); it sells at the item's cost up to 130% as stock runs out (content/647/scripts/shop/scripts/shop.rs2:223)."
+sources = []
 
 [[facts]]
 id = "price-rule"
 section = "stock"
 claim = "Buying from the shop: price = item cost while the shop holds at least its base stock, rising linearly to 130% at stock 0; items with no base stock sell at cost. Selling to the shop: cost * buy multiplier, falling as the shop's stock grows past base."
-sources = ["cache-inv-gnomeshop_hudo"]
-status = "settled"
-note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content/647/scripts/shop/scripts/shop.rs2:238 (selling). The 130% is from 2011's clientscript 2720 (shop.rs2 comment); the cache does not hold it."
+status = "unknown"
+needs = "a 2011 source giving the numbers (a recording of prices changing as stock is bought out or sold in)"
+note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content/647/scripts/shop/scripts/shop.rs2:238 (selling). The 130% is from 2011's clientscript 2720 (shop.rs2 comment). Wiki 'Shop' rev 553252 describes it only in words: selling many of an item to a shop pays gradually less, and buying out its stock raises the price."
+sources = []
 
 [[facts]]
 id = "stock-gianne_dough"
 section = "stock"
-claim = "Slot 1: Gianne dough (obj:gianne_dough): base stock, cache 8 vs wiki 10."
-sources = ["cache-inv-gnomeshop_hudo", "wiki-grandtreegroceries-535149"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Gianne dough: base stock 8"
-sources = ["cache-inv-gnomeshop_hudo"]
-[[facts.alternatives]]
-claim = "Gianne dough: base stock 10"
+claim = "Gianne dough (obj:gianne_dough) is stocked, base stock 10 (2011 wiki StoreLine)."
 sources = ["wiki-grandtreegroceries-535149"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=2, Buy=. 647 server config (not a 2011 source): inv:gnomeshop_hudo slot 1, base stock 8, third field 100 (content/647/scripts/_unpack/all.inv:1800). IMPL BUG: our base stock is 8, the 2011 wiki says 10."
 
 [[facts]]
 id = "stock-equa_leaves"
 section = "stock"
-claim = "Slot 2: Equa leaves (obj:equa_leaves): base stock, cache 5 vs wiki 10."
-sources = ["cache-inv-gnomeshop_hudo", "wiki-grandtreegroceries-535149"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Equa leaves: base stock 5"
-sources = ["cache-inv-gnomeshop_hudo"]
-[[facts.alternatives]]
-claim = "Equa leaves: base stock 10"
+claim = "Equa leaves (obj:equa_leaves) is stocked, base stock 10 (2011 wiki StoreLine)."
 sources = ["wiki-grandtreegroceries-535149"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=2, Buy=. 647 server config (not a 2011 source): inv:gnomeshop_hudo slot 2, base stock 5, third field 100 (content/647/scripts/_unpack/all.inv:1800). IMPL BUG: our base stock is 5, the 2011 wiki says 10."
 
 [[facts]]
 id = "stock-pot_flour"
 section = "stock"
-claim = "Slot 3: Pot of flour (obj:pot_flour): base stock, cache 5 vs wiki 10."
-sources = ["cache-inv-gnomeshop_hudo", "wiki-grandtreegroceries-535149"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Pot of flour: base stock 5"
-sources = ["cache-inv-gnomeshop_hudo"]
-[[facts.alternatives]]
-claim = "Pot of flour: base stock 10"
+claim = "Pot of flour (obj:pot_flour) is stocked, base stock 10 (2011 wiki StoreLine)."
 sources = ["wiki-grandtreegroceries-535149"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=14, Buy=. 647 server config (not a 2011 source): inv:gnomeshop_hudo slot 3, base stock 5, third field 200 (content/647/scripts/_unpack/all.inv:1800). IMPL BUG: our base stock is 5, the 2011 wiki says 10."
 
 [[facts]]
 id = "stock-gnome_spice"
 section = "stock"
-claim = "Slot 4: Gnome spice (obj:gnome_spice): base stock, cache 5 vs wiki 10."
-sources = ["cache-inv-gnomeshop_hudo", "wiki-grandtreegroceries-535149"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Gnome spice: base stock 5"
-sources = ["cache-inv-gnomeshop_hudo"]
-[[facts.alternatives]]
-claim = "Gnome spice: base stock 10"
+claim = "Gnome spice (obj:gnome_spice) is stocked, base stock 10 (2011 wiki StoreLine)."
 sources = ["wiki-grandtreegroceries-535149"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=2, Buy=. 647 server config (not a 2011 source): inv:gnomeshop_hudo slot 4, base stock 5, third field 100 (content/647/scripts/_unpack/all.inv:1800). IMPL BUG: our base stock is 5, the 2011 wiki says 10."
 
 [[facts]]
 id = "stock-onion"
 section = "stock"
-claim = "Slot 5: Onion (obj:onion): base stock, cache 5 vs wiki 10."
-sources = ["cache-inv-gnomeshop_hudo", "wiki-grandtreegroceries-535149"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Onion: base stock 5"
-sources = ["cache-inv-gnomeshop_hudo"]
-[[facts.alternatives]]
-claim = "Onion: base stock 10"
+claim = "Onion (obj:onion) is stocked, base stock 10 (2011 wiki StoreLine)."
 sources = ["wiki-grandtreegroceries-535149"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=12, Buy=. 647 server config (not a 2011 source): inv:gnomeshop_hudo slot 5, base stock 5, third field 100 (content/647/scripts/_unpack/all.inv:1800). IMPL BUG: our base stock is 5, the 2011 wiki says 10."
 
 [[facts]]
 id = "stock-potato"
 section = "stock"
-claim = "Slot 6: Potato (obj:potato): base stock, cache 3 vs wiki 10."
-sources = ["cache-inv-gnomeshop_hudo", "wiki-grandtreegroceries-535149"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Potato: base stock 3"
-sources = ["cache-inv-gnomeshop_hudo"]
-[[facts.alternatives]]
-claim = "Potato: base stock 10"
+claim = "Potato (obj:potato) is stocked, base stock 10 (2011 wiki StoreLine)."
 sources = ["wiki-grandtreegroceries-535149"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=16, Buy=. 647 server config (not a 2011 source): inv:gnomeshop_hudo slot 6, base stock 3, third field 100 (content/647/scripts/_unpack/all.inv:1800). IMPL BUG: our base stock is 3, the 2011 wiki says 10."
 
 [[facts]]
 id = "stock-cabbage"
 section = "stock"
-claim = "Slot 7: Cabbage (obj:cabbage): base stock, cache 3 vs wiki 10."
-sources = ["cache-inv-gnomeshop_hudo", "wiki-grandtreegroceries-535149"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Cabbage: base stock 3"
-sources = ["cache-inv-gnomeshop_hudo"]
-[[facts.alternatives]]
-claim = "Cabbage: base stock 10"
+claim = "Cabbage (obj:cabbage) is stocked, base stock 10 (2011 wiki StoreLine)."
 sources = ["wiki-grandtreegroceries-535149"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=1, Buy=. 647 server config (not a 2011 source): inv:gnomeshop_hudo slot 7, base stock 3, third field 100 (content/647/scripts/_unpack/all.inv:1800). IMPL BUG: our base stock is 3, the 2011 wiki says 10."
 
 [[facts]]
 id = "stock-tomato"
 section = "stock"
-claim = "Slot 8: Tomato (obj:tomato): base stock, cache 5 vs wiki 10."
-sources = ["cache-inv-gnomeshop_hudo", "wiki-grandtreegroceries-535149"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Tomato: base stock 5"
-sources = ["cache-inv-gnomeshop_hudo"]
-[[facts.alternatives]]
-claim = "Tomato: base stock 10"
+claim = "Tomato (obj:tomato) is stocked, base stock 10 (2011 wiki StoreLine)."
 sources = ["wiki-grandtreegroceries-535149"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=14, Buy=. 647 server config (not a 2011 source): inv:gnomeshop_hudo slot 8, base stock 5, third field 100 (content/647/scripts/_unpack/all.inv:1800). IMPL BUG: our base stock is 5, the 2011 wiki says 10."
 
 [[facts]]
 id = "stock-cheese"
 section = "stock"
-claim = "Slot 9: Cheese (obj:cheese): base stock, cache 5 vs wiki 10."
-sources = ["cache-inv-gnomeshop_hudo", "wiki-grandtreegroceries-535149"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Cheese: base stock 5"
-sources = ["cache-inv-gnomeshop_hudo"]
-[[facts.alternatives]]
-claim = "Cheese: base stock 10"
+claim = "Cheese (obj:cheese) is stocked, base stock 10 (2011 wiki StoreLine)."
 sources = ["wiki-grandtreegroceries-535149"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=8, Buy=. 647 server config (not a 2011 source): inv:gnomeshop_hudo slot 9, base stock 5, third field 100 (content/647/scripts/_unpack/all.inv:1800). IMPL BUG: our base stock is 5, the 2011 wiki says 10."
 
 [[facts]]
 id = "stock-tbw_spider_on_stick_cooked"
 section = "stock"
-claim = "Slot 10: Spider on stick (obj:tbw_spider_on_stick_cooked), base stock 10; the cache stock line's third field is 100."
-sources = ["cache-inv-gnomeshop_hudo"]
-status = "settled"
-note = "Not in the wiki page's StoreLine table (the wiki page lists none or lists others)."
+claim = "Spider on stick (obj:tbw_spider_on_stick_cooked) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:gnomeshop_hudo slot 10, base stock 10, third field 100 (content/647/scripts/_unpack/all.inv:1800). Not in the 2011 wiki page's StoreLine table (the page lists others)."
+sources = []
 
 [[facts]]
 id = "stock-tbw_spider_on_shaft_cooked"
 section = "stock"
-claim = "Slot 11: Spider on shaft (obj:tbw_spider_on_shaft_cooked), base stock 10; the cache stock line's third field is 100."
-sources = ["cache-inv-gnomeshop_hudo"]
-status = "settled"
-note = "Not in the wiki page's StoreLine table (the wiki page lists none or lists others)."
+claim = "Spider on shaft (obj:tbw_spider_on_shaft_cooked) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:gnomeshop_hudo slot 11, base stock 10, third field 100 (content/647/scripts/_unpack/all.inv:1800). Not in the 2011 wiki page's StoreLine table (the page lists others)."
+sources = []
 
 [[facts]]
 id = "stock-lime"
 section = "stock"
-claim = "Slot 12: Lime (obj:lime): base stock, cache 5 vs wiki 10."
-sources = ["cache-inv-gnomeshop_hudo", "wiki-grandtreegroceries-535149"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Lime: base stock 5"
-sources = ["cache-inv-gnomeshop_hudo"]
-[[facts.alternatives]]
-claim = "Lime: base stock 10"
+claim = "Lime (obj:lime) is stocked, base stock 10 (2011 wiki StoreLine)."
 sources = ["wiki-grandtreegroceries-535149"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=2, Buy=. 647 server config (not a 2011 source): inv:gnomeshop_hudo slot 12, base stock 5, third field 100 (content/647/scripts/_unpack/all.inv:1800). IMPL BUG: our base stock is 5, the 2011 wiki says 10."
 
 [[facts]]
 id = "stock-orange"
 section = "stock"
-claim = "Slot 13: Orange (obj:orange): base stock, cache 5 vs wiki 10."
-sources = ["cache-inv-gnomeshop_hudo", "wiki-grandtreegroceries-535149"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Orange: base stock 5"
-sources = ["cache-inv-gnomeshop_hudo"]
-[[facts.alternatives]]
-claim = "Orange: base stock 10"
+claim = "Orange (obj:orange) is stocked, base stock 10 (2011 wiki StoreLine)."
 sources = ["wiki-grandtreegroceries-535149"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=70, Buy=. 647 server config (not a 2011 source): inv:gnomeshop_hudo slot 13, base stock 5, third field 100 (content/647/scripts/_unpack/all.inv:1800). IMPL BUG: our base stock is 5, the 2011 wiki says 10."
 
 [[facts]]
 id = "stock-lemon"
 section = "stock"
-claim = "Slot 14: Lemon (obj:lemon): base stock, cache 5 vs wiki 10."
-sources = ["cache-inv-gnomeshop_hudo", "wiki-grandtreegroceries-535149"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Lemon: base stock 5"
-sources = ["cache-inv-gnomeshop_hudo"]
-[[facts.alternatives]]
-claim = "Lemon: base stock 10"
+claim = "Lemon (obj:lemon) is stocked, base stock 10 (2011 wiki StoreLine)."
 sources = ["wiki-grandtreegroceries-535149"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=2, Buy=. 647 server config (not a 2011 source): inv:gnomeshop_hudo slot 14, base stock 5, third field 100 (content/647/scripts/_unpack/all.inv:1800). IMPL BUG: our base stock is 5, the 2011 wiki says 10."
 
 [[facts]]
 id = "stock-pineapple"
 section = "stock"
-claim = "Slot 15: Pineapple (obj:pineapple): base stock, cache 5 vs wiki 10."
-sources = ["cache-inv-gnomeshop_hudo", "wiki-grandtreegroceries-535149"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Pineapple: base stock 5"
-sources = ["cache-inv-gnomeshop_hudo"]
-[[facts.alternatives]]
-claim = "Pineapple: base stock 10"
+claim = "Pineapple (obj:pineapple) is stocked, base stock 10 (2011 wiki StoreLine)."
 sources = ["wiki-grandtreegroceries-535149"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=2, Buy=. 647 server config (not a 2011 source): inv:gnomeshop_hudo slot 15, base stock 5, third field 100 (content/647/scripts/_unpack/all.inv:1800). IMPL BUG: our base stock is 5, the 2011 wiki says 10."
 
 [[facts]]
 id = "stock-dwellberries"
 section = "stock"
-claim = "Slot 16: Dwellberries (obj:dwellberries): base stock, cache 3 vs wiki 10."
-sources = ["cache-inv-gnomeshop_hudo", "wiki-grandtreegroceries-535149"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Dwellberries: base stock 3"
-sources = ["cache-inv-gnomeshop_hudo"]
-[[facts.alternatives]]
-claim = "Dwellberries: base stock 10"
+claim = "Dwellberries (obj:dwellberries) is stocked, base stock 10 (2011 wiki StoreLine)."
 sources = ["wiki-grandtreegroceries-535149"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=4, Buy=. 647 server config (not a 2011 source): inv:gnomeshop_hudo slot 16, base stock 3, third field 100 (content/647/scripts/_unpack/all.inv:1800). IMPL BUG: our base stock is 3, the 2011 wiki says 10."
 
 [[facts]]
 id = "stock-cocktail_shaker"
 section = "stock"
-claim = "Slot 17: Cocktail shaker (obj:cocktail_shaker): base stock, cache 5 vs wiki 10."
-sources = ["cache-inv-gnomeshop_hudo", "wiki-grandtreegroceries-535149"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Cocktail shaker: base stock 5"
-sources = ["cache-inv-gnomeshop_hudo"]
-[[facts.alternatives]]
-claim = "Cocktail shaker: base stock 10"
+claim = "Cocktail shaker (obj:cocktail_shaker) is stocked, base stock 10 (2011 wiki StoreLine)."
 sources = ["wiki-grandtreegroceries-535149"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=2, Buy=. 647 server config (not a 2011 source): inv:gnomeshop_hudo slot 17, base stock 5, third field 200 (content/647/scripts/_unpack/all.inv:1800). IMPL BUG: our base stock is 5, the 2011 wiki says 10."
 
 [[facts]]
 id = "stock-chocolate_bar"
 section = "stock"
-claim = "Slot 18: Chocolate bar (obj:chocolate_bar): base stock, cache 8 vs wiki 10."
-sources = ["cache-inv-gnomeshop_hudo", "wiki-grandtreegroceries-535149"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Chocolate bar: base stock 8"
-sources = ["cache-inv-gnomeshop_hudo"]
-[[facts.alternatives]]
-claim = "Chocolate bar: base stock 10"
+claim = "Chocolate bar (obj:chocolate_bar) is stocked, base stock 10 (2011 wiki StoreLine)."
 sources = ["wiki-grandtreegroceries-535149"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=20, Buy=. 647 server config (not a 2011 source): inv:gnomeshop_hudo slot 18, base stock 8, third field 100 (content/647/scripts/_unpack/all.inv:1800). IMPL BUG: our base stock is 8, the 2011 wiki says 10."
 
 [[facts]]
 id = "stock-chocolate_dust"
 section = "stock"
-claim = "Slot 19: Chocolate dust (obj:chocolate_dust): base stock, cache 5 vs wiki 10."
-sources = ["cache-inv-gnomeshop_hudo", "wiki-grandtreegroceries-535149"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Chocolate dust: base stock 5"
-sources = ["cache-inv-gnomeshop_hudo"]
-[[facts.alternatives]]
-claim = "Chocolate dust: base stock 10"
+claim = "Chocolate dust (obj:chocolate_dust) is stocked, base stock 10 (2011 wiki StoreLine)."
 sources = ["wiki-grandtreegroceries-535149"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=20, Buy=. 647 server config (not a 2011 source): inv:gnomeshop_hudo slot 19, base stock 5, third field 100 (content/647/scripts/_unpack/all.inv:1800). IMPL BUG: our base stock is 5, the 2011 wiki says 10."
 
 [[facts]]
 id = "stock-pot_of_cream"
 section = "stock"
-claim = "Slot 20: Pot of cream (obj:pot_of_cream): base stock, cache 5 vs wiki 10."
-sources = ["cache-inv-gnomeshop_hudo", "wiki-grandtreegroceries-535149"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Pot of cream: base stock 5"
-sources = ["cache-inv-gnomeshop_hudo"]
-[[facts.alternatives]]
-claim = "Pot of cream: base stock 10"
+claim = "Pot of cream (obj:pot_of_cream) is stocked, base stock 10 (2011 wiki StoreLine)."
 sources = ["wiki-grandtreegroceries-535149"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=12, Buy=. 647 server config (not a 2011 source): inv:gnomeshop_hudo slot 20, base stock 5, third field 100 (content/647/scripts/_unpack/all.inv:1800). IMPL BUG: our base stock is 5, the 2011 wiki says 10."
 
 [[facts]]
 id = "price-pot_of_cream"
 section = "stock"
 claim = "Pot of cream: price when buying from the shop at full stock."
-sources = ["cache-inv-gnomeshop_hudo", "wiki-grandtreegroceries-535149"]
+sources = ["cache-obj-pot_of_cream", "wiki-grandtreegroceries-535149"]
 status = "conflict"
 [[facts.alternatives]]
-claim = "Pot of cream sells for 19 gp (the item's cost; our rule)"
-sources = ["cache-inv-gnomeshop_hudo"]
+claim = "Pot of cream sells for 19 gp (the item's cost in the cache)"
+sources = ["cache-obj-pot_of_cream"]
 [[facts.alternatives]]
 claim = "Pot of cream sells for 12 gp (wiki StoreLine Sell)"
 sources = ["wiki-grandtreegroceries-535149"]
@@ -378,38 +354,30 @@ sources = ["wiki-grandtreegroceries-535149"]
 [[facts]]
 id = "stock-bucket_milk"
 section = "stock"
-claim = "Slot 21: Bucket of milk (obj:bucket_milk): base stock, cache 5 vs wiki 10."
-sources = ["cache-inv-gnomeshop_hudo", "wiki-grandtreegroceries-535149"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Bucket of milk: base stock 5"
-sources = ["cache-inv-gnomeshop_hudo"]
-[[facts.alternatives]]
-claim = "Bucket of milk: base stock 10"
+claim = "Bucket of milk (obj:bucket_milk) is stocked, base stock 10 (2011 wiki StoreLine)."
 sources = ["wiki-grandtreegroceries-535149"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=12, Buy=. 647 server config (not a 2011 source): inv:gnomeshop_hudo slot 21, base stock 5, third field 100 (content/647/scripts/_unpack/all.inv:1800). IMPL BUG: our base stock is 5, the 2011 wiki says 10."
 
 [[facts]]
 id = "stock-knife"
 section = "stock"
-claim = "Slot 22: Knife (obj:knife): base stock, cache 5 vs wiki 10."
-sources = ["cache-inv-gnomeshop_hudo", "wiki-grandtreegroceries-535149"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Knife: base stock 5"
-sources = ["cache-inv-gnomeshop_hudo"]
-[[facts.alternatives]]
-claim = "Knife: base stock 10"
+claim = "Knife (obj:knife) is stocked, base stock 10 (2011 wiki StoreLine)."
 sources = ["wiki-grandtreegroceries-535149"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=12, Buy=. 647 server config (not a 2011 source): inv:gnomeshop_hudo slot 22, base stock 5, third field 200 (content/647/scripts/_unpack/all.inv:1800). IMPL BUG: our base stock is 5, the 2011 wiki says 10."
 
 [[facts]]
 id = "price-knife"
 section = "stock"
 claim = "Knife: price when buying from the shop at full stock."
-sources = ["cache-inv-gnomeshop_hudo", "wiki-grandtreegroceries-535149"]
+sources = ["cache-obj-knife", "wiki-grandtreegroceries-535149"]
 status = "conflict"
 [[facts.alternatives]]
-claim = "Knife sells for 25 gp (the item's cost; our rule)"
-sources = ["cache-inv-gnomeshop_hudo"]
+claim = "Knife sells for 25 gp (the item's cost in the cache)"
+sources = ["cache-obj-knife"]
 [[facts.alternatives]]
 claim = "Knife sells for 12 gp (wiki StoreLine Sell)"
 sources = ["wiki-grandtreegroceries-535149"]
@@ -417,25 +385,21 @@ sources = ["wiki-grandtreegroceries-535149"]
 [[facts]]
 id = "stock-giannes_cook_book"
 section = "stock"
-claim = "Slot 23: Gianne's cook book (obj:giannes_cook_book): base stock, cache 5 vs wiki 10."
-sources = ["cache-inv-gnomeshop_hudo", "wiki-grandtreegroceries-535149"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Gianne's cook book: base stock 5"
-sources = ["cache-inv-gnomeshop_hudo"]
-[[facts.alternatives]]
-claim = "Gianne's cook book: base stock 10"
+claim = "Gianne's cook book (obj:giannes_cook_book) is stocked, base stock 10 (2011 wiki StoreLine)."
 sources = ["wiki-grandtreegroceries-535149"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=12, Buy=. 647 server config (not a 2011 source): inv:gnomeshop_hudo slot 23, base stock 5, third field 100 (content/647/scripts/_unpack/all.inv:1800). IMPL BUG: our base stock is 5, the 2011 wiki says 10."
 
 [[facts]]
 id = "price-giannes_cook_book"
 section = "stock"
 claim = "Gianne's cook book: price when buying from the shop at full stock."
-sources = ["cache-inv-gnomeshop_hudo", "wiki-grandtreegroceries-535149"]
+sources = ["cache-obj-giannes_cook_book", "wiki-grandtreegroceries-535149"]
 status = "conflict"
 [[facts.alternatives]]
-claim = "Gianne's cook book sells for 2 gp (the item's cost; our rule)"
-sources = ["cache-inv-gnomeshop_hudo"]
+claim = "Gianne's cook book sells for 2 gp (the item's cost in the cache)"
+sources = ["cache-obj-giannes_cook_book"]
 [[facts.alternatives]]
 claim = "Gianne's cook book sells for 12 gp (wiki StoreLine Sell)"
 sources = ["wiki-grandtreegroceries-535149"]
@@ -443,20 +407,21 @@ sources = ["wiki-grandtreegroceries-535149"]
 [[facts]]
 id = "stock-batta_tin"
 section = "stock"
-claim = "Slot 24: Batta tin (obj:batta_tin), base stock 10; the cache stock line's third field is 100."
-sources = ["cache-inv-gnomeshop_hudo", "wiki-grandtreegroceries-535149"]
-status = "settled"
-note = "Wiki StoreLine: Stock=10, Sell=12, Buy=."
+claim = "Batta tin (obj:batta_tin) is stocked, base stock 10 (2011 wiki StoreLine)."
+sources = ["wiki-grandtreegroceries-535149"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=12, Buy=. 647 server config (not a 2011 source): inv:gnomeshop_hudo slot 24, base stock 10, third field 100 (content/647/scripts/_unpack/all.inv:1800)."
 
 [[facts]]
 id = "price-batta_tin"
 section = "stock"
 claim = "Batta tin: price when buying from the shop at full stock."
-sources = ["cache-inv-gnomeshop_hudo", "wiki-grandtreegroceries-535149"]
+sources = ["cache-obj-batta_tin", "wiki-grandtreegroceries-535149"]
 status = "conflict"
 [[facts.alternatives]]
-claim = "Batta tin sells for 10 gp (the item's cost; our rule)"
-sources = ["cache-inv-gnomeshop_hudo"]
+claim = "Batta tin sells for 10 gp (the item's cost in the cache)"
+sources = ["cache-obj-batta_tin"]
 [[facts.alternatives]]
 claim = "Batta tin sells for 12 gp (wiki StoreLine Sell)"
 sources = ["wiki-grandtreegroceries-535149"]
@@ -464,20 +429,21 @@ sources = ["wiki-grandtreegroceries-535149"]
 [[facts]]
 id = "stock-crunchy_tray"
 section = "stock"
-claim = "Slot 25: Crunchy tray (obj:crunchy_tray), base stock 10; the cache stock line's third field is 100."
-sources = ["cache-inv-gnomeshop_hudo", "wiki-grandtreegroceries-535149"]
-status = "settled"
-note = "Wiki StoreLine: Stock=10, Sell=12, Buy=."
+claim = "Crunchy tray (obj:crunchy_tray) is stocked, base stock 10 (2011 wiki StoreLine)."
+sources = ["wiki-grandtreegroceries-535149"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=12, Buy=. 647 server config (not a 2011 source): inv:gnomeshop_hudo slot 25, base stock 10, third field 100 (content/647/scripts/_unpack/all.inv:1800)."
 
 [[facts]]
 id = "price-crunchy_tray"
 section = "stock"
 claim = "Crunchy tray: price when buying from the shop at full stock."
-sources = ["cache-inv-gnomeshop_hudo", "wiki-grandtreegroceries-535149"]
+sources = ["cache-obj-crunchy_tray", "wiki-grandtreegroceries-535149"]
 status = "conflict"
 [[facts.alternatives]]
-claim = "Crunchy tray sells for 10 gp (the item's cost; our rule)"
-sources = ["cache-inv-gnomeshop_hudo"]
+claim = "Crunchy tray sells for 10 gp (the item's cost in the cache)"
+sources = ["cache-obj-crunchy_tray"]
 [[facts.alternatives]]
 claim = "Crunchy tray sells for 12 gp (wiki StoreLine Sell)"
 sources = ["wiki-grandtreegroceries-535149"]
@@ -485,20 +451,21 @@ sources = ["wiki-grandtreegroceries-535149"]
 [[facts]]
 id = "stock-gnomebowl_mould"
 section = "stock"
-claim = "Slot 26: Gnomebowl mould (obj:gnomebowl_mould), base stock 10; the cache stock line's third field is 100."
-sources = ["cache-inv-gnomeshop_hudo", "wiki-grandtreegroceries-535149"]
-status = "settled"
-note = "Wiki StoreLine: Stock=10, Sell=12, Buy=."
+claim = "Gnomebowl mould (obj:gnomebowl_mould) is stocked, base stock 10 (2011 wiki StoreLine)."
+sources = ["wiki-grandtreegroceries-535149"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=12, Buy=. 647 server config (not a 2011 source): inv:gnomeshop_hudo slot 26, base stock 10, third field 100 (content/647/scripts/_unpack/all.inv:1800)."
 
 [[facts]]
 id = "price-gnomebowl_mould"
 section = "stock"
 claim = "Gnomebowl mould: price when buying from the shop at full stock."
-sources = ["cache-inv-gnomeshop_hudo", "wiki-grandtreegroceries-535149"]
+sources = ["cache-obj-gnomebowl_mould", "wiki-grandtreegroceries-535149"]
 status = "conflict"
 [[facts.alternatives]]
-claim = "Gnomebowl mould sells for 10 gp (the item's cost; our rule)"
-sources = ["cache-inv-gnomeshop_hudo"]
+claim = "Gnomebowl mould sells for 10 gp (the item's cost in the cache)"
+sources = ["cache-obj-gnomebowl_mould"]
 [[facts.alternatives]]
 claim = "Gnomebowl mould sells for 12 gp (wiki StoreLine Sell)"
 sources = ["wiki-grandtreegroceries-535149"]
