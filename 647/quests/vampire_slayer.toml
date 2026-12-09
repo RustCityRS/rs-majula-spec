@@ -927,3 +927,374 @@ impl = "content/647/scripts/quests/quest_vampire/scripts/count_draynor.rs2:151"
 sources = ["rec-8rnPUf2QQv4"]
 note = "rec-8rnPUf2QQv4 268s (OCR 0.96, font read)"
 status = "settled"
+
+# ---------- click table: every non-dialogue click and its permutations ----------
+
+[[sources]]
+id = "rec-JZq3XNucBwE"
+kind = "recording"
+ref = "JZq3XNucBwE"
+date = "2011-03-15"
+url = "https://www.youtube.com/watch?v=JZq3XNucBwE"
+
+[[sources]]
+id = "wiki-stake"
+kind = "wiki"
+ref = "Stake, revid 555151"
+date = "2011-03-29"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=555151"
+
+[[sources]]
+id = "wiki-hammer"
+kind = "wiki"
+ref = "Stake hammer, revid 555153"
+date = "2011-05-02"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=555153"
+
+[[sources]]
+id = "wiki-garlic"
+kind = "wiki"
+ref = "Garlic, revid 533853"
+date = "2011-05-01"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=533853"
+
+[[sources]]
+id = "wiki-count"
+kind = "wiki"
+ref = "Count Draynor, revid 526762"
+date = "2011-05-18"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=526762"
+
+[[sources]]
+id = "cache-loc-coffin-novamp"
+kind = "cache"
+ref = "loc:vampire_slayer_qip_coffin_closed_novamp"
+
+[[sources]]
+id = "cache-loc-drawers"
+kind = "cache"
+ref = "loc:drawers_46250"
+
+[[sources]]
+id = "cache-loc-drawers-open"
+kind = "cache"
+ref = "loc:drawers_12961"
+
+[[sources]]
+id = "cache-obj-stake"
+kind = "cache"
+ref = "obj:stake"
+
+[[sources]]
+id = "cache-obj-hammer"
+kind = "cache"
+ref = "obj:vampire_hammer"
+
+[[interactions]]
+id = "click-coffin-open"
+element = "Coffin (loc)"
+action = "Open (op1) with the quest started"
+when = "quest in progress"
+outcome = "The coffin cutscene plays: \"You stab the vampire with the stake, but it does not go deep enough.\" and the Count rises and attacks."
+status = "settled"
+sources = ["rec-Go0RZkE-Nfc", "rec-B_nSzV6UA4A", "rec-8rnPUf2QQv4", "rec-LJsjL-Lu9cQ", "wiki-quest", "cache-loc-vampire_slayer_qip_coffin_closed_stake"]
+impl = "content/647/scripts/quests/quest_vampire/scripts/quest_vampire.rs2:19"
+
+[[interactions]]
+id = "click-coffin-nostake"
+element = "Coffin (loc)"
+action = "Open (op1) without a stake in the pack"
+when = "quest in progress, no stake"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl_gap = "No handler for the closed_nostake variant."
+needs = "2011 recording of opening the coffin with no stake; the cache has a separate closed_nostake variant with the same Open op"
+
+[[interactions]]
+id = "click-coffin-notstarted"
+element = "Coffin (loc)"
+action = "Open (op1) before the quest"
+when = "quest not started"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_vampire/scripts/quest_vampire.rs2:19"
+note = "Ours does nothing at all (silent return); 2011 text unknown."
+needs = "2011 recording of opening the coffin before starting the quest"
+
+[[interactions]]
+id = "click-coffin-complete"
+element = "Coffin (loc)"
+action = "Open (op1) after the quest"
+when = "quest complete"
+outcome = "Examine-style message \"There's only a pillow in here...\" (cache has a closed_novamp variant for this state)."
+status = "settled"
+sources = ["wiki-count", "cache-loc-coffin-novamp"]
+impl = "content/647/scripts/quests/quest_vampire/scripts/quest_vampire.rs2:19"
+note = "IMPL BUG: ours returns silently; the wiki says the pillow line shows on search after the quest."
+
+[[interactions]]
+id = "click-coffin-busy"
+element = "Coffin (loc)"
+action = "Open (op1) while another player fights the Count"
+when = "another player fighting him"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_vampire/scripts/quest_vampire.rs2:19"
+needs = "wiki Count Draynor says \"You've done enough Vampire slaying for now!\" shows to a player who attacks him; the trigger for opening is not documented"
+
+[[interactions]]
+id = "click-coffin-open-empty"
+element = "Open coffin (loc)"
+action = "Click the open, empty coffin while the Count is out"
+when = "Count out of the coffin"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl_gap = "Open coffin has no ops; nothing to handle."
+needs = "2011 recording; the cache open variant has no ops"
+
+[[interactions]]
+id = "click-count-attack-cutscene"
+element = "Count Draynor (npc)"
+action = "Attack (op2) during the coffin cutscene camera"
+when = "cutscene camera active"
+outcome = "Nothing happens until the camera returns (about 9.5s after he rises)."
+status = "settled"
+sources = ["rec-8rnPUf2QQv4", "rec-Go0RZkE-Nfc"]
+impl = "content/647/scripts/quests/quest_vampire/scripts/count_draynor.rs2:43"
+
+[[interactions]]
+id = "click-count-attack"
+element = "Count Draynor (npc)"
+action = "Attack (op2) once the camera is back"
+when = "quest in progress"
+outcome = "The fight starts and the Count strikes first as the player arrives."
+status = "settled"
+sources = ["rec-LJsjL-Lu9cQ", "rec-8rnPUf2QQv4"]
+impl = "content/647/scripts/quests/quest_vampire/scripts/count_draynor.rs2:43"
+
+[[interactions]]
+id = "click-count-garlic"
+element = "Count Draynor (npc)"
+action = "Fight him with garlic in the pack"
+when = "garlic held when the fight starts"
+outcome = "\"The garlic in your pack weakens the vampire.\""
+status = "settled"
+sources = ["rec-Go0RZkE-Nfc", "rec-B_nSzV6UA4A", "rec-8rnPUf2QQv4", "wiki-count", "wiki-garlic"]
+impl = "content/647/scripts/quests/quest_vampire/scripts/count_draynor.rs2:98"
+
+[[interactions]]
+id = "click-count-nogarlic"
+element = "Count Draynor (npc)"
+action = "Hit him for 0 without garlic"
+when = "no garlic in the pack"
+outcome = "He heals 10 life points for each hit of 0."
+status = "single"
+sources = ["wiki-quest", "wiki-count"]
+impl = "content/647/scripts/quests/quest_vampire/scripts/count_draynor.rs2:94"
+needs = "a recording that shows the heal"
+
+[[interactions]]
+id = "click-count-nostake"
+element = "Count Draynor (npc)"
+action = "Bring him to low life points with no stake or no stake hammer"
+when = "no stake and/or no hammer"
+outcome = "He heals to full health."
+status = "single"
+sources = ["wiki-count"]
+impl = "content/647/scripts/quests/quest_vampire/scripts/count_draynor.rs2:103"
+note = "Our messages \"The vampire seems to regenerate!\" and \"You're unable to push the stake far enough in!\" have no 2011 source."
+needs = "a recording; the exact chat message is unknown"
+
+[[interactions]]
+id = "click-count-stake"
+element = "Count Draynor (npc)"
+action = "Bring him to low life points with stake and stake hammer held"
+when = "stake and hammer held"
+outcome = "The stake is driven in automatically, he crumbles to dust, \"You have slain the vampire.\" shows, the stake is used up and the player says \"I should tell Morgan that I've killed the vampire!\""
+status = "settled"
+sources = ["rec-Go0RZkE-Nfc", "rec-8rnPUf2QQv4", "rec-3Njsq2Iydc4", "wiki-count", "wiki-stake"]
+impl = "content/647/scripts/quests/quest_vampire/scripts/count_draynor.rs2:120"
+
+[[interactions]]
+id = "click-stake-use-count"
+element = "Stake (item)"
+action = "Use the stake on the Count or the coffin"
+when = "quest in progress"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl_gap = "No oplocu/opnpcu handler for the stake."
+needs = "2011 recording of using the stake on him; Dr Harlow says \"try to use the stake on him\" but the 2011 reaction is not shown"
+
+[[interactions]]
+id = "click-hammer-use"
+element = "Stake hammer (item)"
+action = "Use the stake hammer on the stake or the Count"
+when = "stake and hammer held"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl_gap = "No use-on handler for the hammer."
+needs = "2011 recording of the manual use; the wiki says the blow is struck automatically"
+
+[[interactions]]
+id = "click-stake-examine"
+element = "Stake (item)"
+action = "Examine"
+when = "any"
+outcome = "\"A very pointy stick.\""
+status = "settled"
+sources = ["rec-B_nSzV6UA4A", "rec-JZq3XNucBwE", "wiki-stake"]
+impl = "content/647/scripts/_unpack/all.obj"
+
+[[interactions]]
+id = "click-hammer-examine"
+element = "Stake hammer (item)"
+action = "Examine"
+when = "any"
+outcome = "\"Specially made for driving stakes into vampires.\""
+status = "settled"
+sources = ["rec-B_nSzV6UA4A", "wiki-hammer"]
+impl = "content/647/scripts/_unpack/all.obj"
+
+[[interactions]]
+id = "click-stake-destroy"
+element = "Stake (item)"
+action = "Destroy (iop5)"
+when = "stake held"
+outcome = "\"You can get another from Dr Harlow in the Blue Moon Inn of Varrock.\""
+status = "settled"
+sources = ["wiki-stake", "cache-obj-stake"]
+impl = "content/647/scripts/player/scripts/drop.rs2:41"
+
+[[interactions]]
+id = "click-hammer-destroy"
+element = "Stake hammer (item)"
+action = "Destroy (iop5)"
+when = "hammer held"
+outcome = "\"You can get another from Dr Harlow at the Blue Moon Inn of Varrock.\""
+status = "settled"
+sources = ["wiki-hammer", "cache-obj-hammer"]
+impl = "content/647/scripts/player/scripts/drop.rs2:41"
+
+[[interactions]]
+id = "click-stake-complete"
+element = "Stake (item)"
+action = "Complete the quest with stakes in the pack and bank"
+when = "quest complete"
+outcome = "Every stake in the pack and bank vanishes."
+status = "single"
+sources = ["wiki-stake"]
+impl = "content/647/scripts/quests/quest_vampire/scripts/quest_vampire.rs2:137"
+needs = "a recording"
+
+[[interactions]]
+id = "click-drawers-search"
+element = "Morgan's drawers (loc)"
+action = "Search the opened drawers"
+when = "room above Morgan, space in pack"
+outcome = "\"You find a bulb of garlic.\" and a garlic is added."
+status = "settled"
+sources = ["rec-Go0RZkE-Nfc", "rec-B_nSzV6UA4A", "rec-8rnPUf2QQv4", "wiki-quest", "wiki-garlic", "cache-loc-drawers-open"]
+impl = "content/647/scripts/general_use/scripts/cupboards.rs2:46"
+note = "IMPL BUG: ours says \"You search the cupboard.\" and then \"You find a clove of garlic that you take.\""
+
+[[interactions]]
+id = "click-drawers-search-again"
+element = "Morgan's drawers (loc)"
+action = "Search the drawers again with garlic already held"
+when = "garlic already held"
+outcome = "Each search gives one more bulb of garlic."
+status = "single"
+sources = ["wiki-quest", "wiki-garlic"]
+impl = "content/647/scripts/general_use/scripts/cupboards.rs2:87"
+note = "IMPL BUG: ours says \"You take a clove of garlic.\""
+needs = "a recording of a second search"
+
+[[interactions]]
+id = "click-drawers-full"
+element = "Morgan's drawers (loc)"
+action = "Search the drawers with a full pack"
+when = "pack full"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/general_use/scripts/cupboards.rs2:96"
+note = "Ours: \"The cupboard contains garlic, but you don't|have room to hold it at the moment.\"; no 2011 source."
+needs = "2011 recording or wiki text"
+
+[[interactions]]
+id = "click-drawers-open"
+element = "Morgan's drawers (loc)"
+action = "Open (op1) the closed drawers"
+when = "any"
+outcome = "The drawers open (the player was told to \"open the drawers and search the drawers\")."
+status = "settled"
+sources = ["wiki-quest", "cache-loc-drawers"]
+impl = "content/647/scripts/general_use/scripts/cupboards.rs2:1"
+
+[[interactions]]
+id = "click-drawers-close"
+element = "Morgan's drawers (loc)"
+action = "Close (op2) the open drawers"
+when = "drawers open"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/general_use/scripts/cupboards.rs2:3"
+needs = "2011 recording or wiki text"
+
+[[interactions]]
+id = "click-manor-door"
+element = "Draynor Manor front door (loc)"
+action = "Open (op1) from outside"
+when = "any"
+outcome = "\"The doors slam shut behind you.\""
+status = "settled"
+sources = ["rec-Go0RZkE-Nfc", "rec-B_nSzV6UA4A", "rec-8rnPUf2QQv4"]
+impl = "content/647/scripts/quests/quest_haunted/scripts/quest_haunted.rs2:25"
+
+[[interactions]]
+id = "click-manor-stairs"
+element = "Draynor Manor basement stairs (loc)"
+action = "Walk-down (op1)"
+when = "any"
+outcome = "\"You walk down the stairs.\" and the player arrives in the basement."
+status = "settled"
+sources = ["rec-Go0RZkE-Nfc", "rec-B_nSzV6UA4A", "rec-8rnPUf2QQv4"]
+impl_gap = "Stairs handler not found; the 289 handler is commented out in ladders+stairs/scripts/stairs.rs2:411 with a different message."
+
+[[interactions]]
+id = "click-manor-stairs-up"
+element = "Draynor Manor basement stairs (loc)"
+action = "Walk-up (op1)"
+when = "any"
+outcome = "\"You walk up the steps.\""
+status = "settled"
+sources = ["rec-Go0RZkE-Nfc"]
+impl_gap = "Stairs handler not found."
+
+[[interactions]]
+id = "click-journal"
+element = "Quest journal entry"
+action = "Open Vampire Slayer in the quest list"
+when = "not started / started / spoke to Harlow / complete"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_vampire/scripts/vampire_journal.rs2:11"
+needs = "2011 recording of the journal in each stage; our text is from a non-2011 source (Indio3 images)"
+
+[[interactions]]
+id = "click-complete-scroll"
+element = "Quest complete scroll"
+action = "Tell Morgan the vampire is dead"
+when = "Count slain"
+outcome = "The scroll reads \"You have completed the Vampire Slayer quest!\" and lists \"4825 Attack XP\" (plus 3 quest points)."
+status = "settled"
+sources = ["rec-8rnPUf2QQv4", "wiki-quest"]
+impl = "content/647/scripts/quests/quest_vampire/scripts/quest_vampire.rs2:142"
