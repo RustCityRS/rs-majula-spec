@@ -4590,3 +4590,654 @@ impl = "content/647/scripts/quests/quest_prince/scripts/quest_prince.rs2:27"
 sources = ["void-LadyKeli", "rec-ZO3Fg8GlItE", "rec-I7lbQxahe_w"]
 note = "rec-ZO3Fg8GlItE 507s (OCR 0.85, ocr read); rec-I7lbQxahe_w 495s (OCR 0.94, ocr read)"
 status = "settled"
+
+[[interactions]]
+id = "princeali-click-1"
+element = "loc:fai_alkh_guard_gate"
+action = "op1 Open / talk to the border guard"
+when = "quest not finished"
+outcome = "Chat 'Can I come through this gate?'; the guard asks for a 10 coin toll; choosing 'Yes, ok.' gives game message 'You pay 10 coins and pass through the gate.' and the gate opens."
+status = "settled"
+note = "Game message 'You pay 10 coins and pass through the gate.' is read at ZRNUmNecLm8 15s and I7lbQxahe_w 7.7s (OCR 'payl coms'); the guard's own lines d002-d010 are in no recording."
+impl = "content/647/scripts/areas/area_alkharid/scripts/border_gate.rs2:7"
+sources = ["rec-ZRNUmNecLm8", "rec-I7lbQxahe_w"]
+
+[[interactions]]
+id = "princeali-click-2"
+element = "loc:fai_alkh_guard_gate"
+action = "op1 Open / talk to the border guard"
+when = "quest complete (friend of Al-Kharid)"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 recording of the guard's reply after the quest (d002 'You may pass for free, you are a friend of Al-Kharid.')"
+impl = "content/647/scripts/areas/area_alkharid/scripts/border_gate.rs2:38"
+sources = []
+
+[[interactions]]
+id = "princeali-click-3"
+element = "loc:fai_alkh_guard_gate"
+action = "op2 pay toll / menu 'No thank you, I'll walk around.' / 'Who does my money go to?' / not enough coins"
+when = "quest not finished"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 recording of the toll menu branches (d004-d010)"
+impl = "content/647/scripts/areas/area_alkharid/scripts/border_gate.rs2:13"
+sources = []
+
+[[interactions]]
+id = "princeali-click-4"
+element = "npc:hassan"
+action = "op1 Talk-to"
+when = "quest not started"
+outcome = "Greeting 'Greetings I am Hassan, Chancellor to the Emir of Al- Kharid.'; menu 'Can I help you? You must need some help here in the desert.' / 'It's just too hot here. How can you stand it?' / 'Do you mind if I just kill your warriors?'; the first choice gets 'I need the services of someone, yes. If you are interested, see the spymaster, Osman. I manage the finances here. Come to me when you need payment.' and the quest starts."
+status = "settled"
+note = "seconds: d011 rec-ZRNUmNecLm8 33s; d012 rec-erDLHwe4XWw 80s; d013 rec-erDLHwe4XWw 83s"
+impl = "content/647/scripts/areas/area_alkharid/scripts/hassan.rs2:1"
+sources = ["rec-erDLHwe4XWw", "rec-I7lbQxahe_w", "rec-ZRNUmNecLm8", "cache-npc-hassan"]
+
+[[interactions]]
+id = "princeali-click-5"
+element = "npc:hassan"
+action = "op1 Talk-to, choice 'It's just too hot here. How can you stand it?'"
+when = "quest not started"
+outcome = "Hassan hands you water (wiki: 'you can mention how hot it is in the desert, and he will give you a jug of water')."
+status = "single"
+note = "Our d015-d017 give 'We manage, in our humble way...' and a 'The chancellor hands you some water.' box; those lines are in no recording; the wiki gives only the jug of water."
+needs = "a dated recording or a second 2011 source of a different kind"
+impl = "content/647/scripts/areas/area_alkharid/scripts/hassan.rs2:1"
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "princeali-click-6"
+element = "npc:hassan"
+action = "op1 Talk-to, choice 'Do you mind if I just kill your warriors?'"
+when = "quest not started"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 recording of the reply (d018-d019)"
+impl = "content/647/scripts/areas/area_alkharid/scripts/hassan.rs2:1"
+sources = []
+
+[[interactions]]
+id = "princeali-click-7"
+element = "npc:hassan"
+action = "op1 Talk-to"
+when = "quest started, Osman not yet seen"
+outcome = "'Have you found the spymaster, Osman, yet? You cannot proceed in your task without reporting to him.'"
+status = "settled"
+note = "seconds: d020 rec-ZRNUmNecLm8 41s"
+impl = "content/647/scripts/areas/area_alkharid/scripts/hassan.rs2:1"
+sources = ["rec-ZRNUmNecLm8", "rec-erDLHwe4XWw"]
+
+[[interactions]]
+id = "princeali-click-8"
+element = "npc:hassan"
+action = "op1 Talk-to"
+when = "Osman has hired the player, prince not rescued"
+outcome = "'I understand the Spymaster has hired you. I will pay the reward only when the Prince is rescued.'"
+status = "settled"
+note = "seconds: d021 rec-erDLHwe4XWw 493s"
+impl = "content/647/scripts/areas/area_alkharid/scripts/hassan.rs2:1"
+sources = ["rec-erDLHwe4XWw"]
+
+[[interactions]]
+id = "princeali-click-9"
+element = "npc:hassan"
+action = "op1 Talk-to (hand in)"
+when = "prince saved"
+outcome = "'You have the eternal gratitude of the Emir for rescuing his son. I am authorised to pay you 700 coins.'; game message 'The chancellor pays you 700 coins.'; 'Congratulations! Quest complete!' and the scroll (c.f. click 31)."
+status = "settled"
+note = "The 700 coins are in the wiki reward list; the recording OCR reads 750 at I7lbQxahe_w 540s (garbled 'pa3S you 750 co•ns').; seconds: d022 rec-I7lbQxahe_w 539s"
+impl = "content/647/scripts/quests/quest_prince/scripts/quest_prince.rs2:61"
+sources = ["rec-I7lbQxahe_w", "wiki-quest"]
+
+[[interactions]]
+id = "princeali-click-10"
+element = "npc:hassan"
+action = "op1 Talk-to"
+when = "quest complete"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 recording of Hassan after the quest (d023-d024)"
+impl = "content/647/scripts/areas/area_alkharid/scripts/hassan.rs2:1"
+sources = []
+
+[[interactions]]
+id = "princeali-click-11"
+element = "npc:npc_5282"
+action = "op1 Talk-to (Osman, outside the palace)"
+when = "quest not started"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 recording of Osman before Hassan has sent you (d027, d030, d033-d034)"
+impl = "content/647/scripts/areas/area_alkharid/scripts/osman.rs2:4"
+sources = []
+
+[[interactions]]
+id = "princeali-click-12"
+element = "npc:npc_5282"
+action = "op1 Talk-to"
+when = "quest started, Hassan has sent the player"
+outcome = "Menu 'You don't seem very tough. Who are you?' / 'I hear wild rumours about a prince.'; 'The prince is not here. He is...away. If you can be trusted, then speak to Hassan'; with Hassan's word: 'The chancellor trusts me. I have come for instructions.' then 'Our prince is captive by the Lady Keli. We just need to make...' with the two questions: 'What is the first thing I must do?' and 'What is the second thing you need?'"
+status = "settled"
+note = "seconds: d028 rec-erDLHwe4XWw 46s; d029 rec-erDLHwe4XWw 49s; d031 rec-erDLHwe4XWw 49s"
+impl = "content/647/scripts/areas/area_alkharid/scripts/osman.rs2:4"
+sources = ["rec-erDLHwe4XWw", "rec-ZRNUmNecLm8", "rec-I7lbQxahe_w", "rec-DyoClblGcdY", "cache-npc-npc_5282"]
+
+[[interactions]]
+id = "princeali-click-13"
+element = "npc:npc_5282"
+action = "op1 Talk-to, 'What is the first thing I must do?'"
+when = "instructions given"
+outcome = "Osman: 'The prince is guarded by some stupid guards and a clever woman...', 'I think you will need to tie her up. One coil of rope should do', disguise and blonde wig and skirt; Leela near Draynor Village 'is lurking somewhere near the...'"
+status = "settled"
+note = "Prince, disguise, rope, wig, skirt, Leela lines; recordings agree.; seconds: d040 rec-erDLHwe4XWw 116s; d041 rec-DyoClblGcdY 18s; d042 rec-DyoClblGcdY 19s"
+impl = "content/647/scripts/areas/area_alkharid/scripts/osman.rs2:40"
+sources = ["rec-erDLHwe4XWw", "rec-DyoClblGcdY", "rec-ZRNUmNecLm8"]
+
+[[interactions]]
+id = "princeali-click-14"
+element = "npc:npc_5282"
+action = "op1 Talk-to, 'What is the second thing you need?'"
+when = "instructions given"
+outcome = "'We need the key, or we need a copy made. If you can get some soft clay, you can convince Lady Keli to show it to you for a moment... Bring the imprint to me, with a bar of bronze.'"
+status = "settled"
+note = "seconds: d049 rec-I7lbQxahe_w 93s; d050 rec-DyoClblGcdY 32s; d051 rec-DyoClblGcdY 33s"
+impl = "content/647/scripts/areas/area_alkharid/scripts/osman.rs2:59"
+sources = ["rec-I7lbQxahe_w", "rec-ZRNUmNecLm8", "rec-DyoClblGcdY"]
+
+[[interactions]]
+id = "princeali-click-15"
+element = "npc:npc_5282"
+action = "op1 Talk-to, 'What exactly is the second thing you need?' (from the first-thing menu)"
+when = "instructions given"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 recording of d055"
+impl = "content/647/scripts/areas/area_alkharid/scripts/osman.rs2:59"
+sources = []
+
+[[interactions]]
+id = "princeali-click-16"
+element = "npc:npc_5282"
+action = "op1 Talk-to, 'Okay, I had better go find some things.'"
+when = "instructions given"
+outcome = "'May good luck travel with you. Don't forget to find Leela. I...'"
+status = "settled"
+note = "seconds: d056 rec-DyoClblGcdY 36s; d057 rec-DyoClblGcdY 36s"
+impl = "content/647/scripts/areas/area_alkharid/scripts/osman.rs2:74"
+sources = ["rec-DyoClblGcdY", "rec-erDLHwe4XWw", "rec-I7lbQxahe_w", "rec-ZRNUmNecLm8"]
+
+[[interactions]]
+id = "princeali-click-17"
+element = "npc:npc_5282"
+action = "op1 Talk-to / use key imprint and bronze bar on Osman"
+when = "quest started, player holds the soft-clay key imprint and a bronze bar"
+outcome = "'Well done; we can make the key now.'; box 'Osman takes the key imprint and the bronze bar.'; 'Pick the key up from Leela.'"
+status = "settled"
+note = "Using the items on Osman (opnpcu) is the same handover in our script; the recordings show the dialogue, not the use-on route.; seconds: d064 rec-ZO3Fg8GlItE 315s; d065 rec-ZO3Fg8GlItE 317s; d066 rec-ZO3Fg8GlItE 318s"
+impl = "content/647/scripts/areas/area_alkharid/scripts/osman.rs2:79"
+sources = ["rec-ZO3Fg8GlItE", "rec-erDLHwe4XWw", "rec-I7lbQxahe_w", "rec-DyoClblGcdY", "rec-ZRNUmNecLm8"]
+
+[[interactions]]
+id = "princeali-click-18"
+element = "npc:npc_5282"
+action = "op1 Talk-to, 'Can you tell me what I still need to get?'"
+when = "quest started, items missing"
+outcome = "Osman checks the key (collect it from Leela), the skirt ('You have the skirt. Good.'), the rope ('Yes, you have the rope.') and 'Once you have everything, go to Leela. She must be ready to...'; the player answers 'Thank you. I will try to find the other items.'"
+status = "settled"
+note = "seconds: d069 rec-DyoClblGcdY 154s; d071 rec-erDLHwe4XWw 510s; d079 rec-erDLHwe4XWw 519s"
+impl = "content/647/scripts/areas/area_alkharid/scripts/osman.rs2:105"
+sources = ["rec-DyoClblGcdY", "rec-ZRNUmNecLm8", "rec-erDLHwe4XWw", "rec-I7lbQxahe_w"]
+
+[[interactions]]
+id = "princeali-click-19"
+element = "npc:npc_5282"
+action = "op1 Talk-to, 'I'm afraid I lost that key you gave me.'"
+when = "key lost"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 recording of the replacement key at Osman: price 15 coins, 'Foolish man!' lines (d058-d063); the wiki says Leela will replace it 'at a price'"
+impl = "content/647/scripts/areas/area_alkharid/scripts/osman.rs2:79"
+sources = []
+
+[[interactions]]
+id = "princeali-click-20"
+element = "npc:npc_5282"
+action = "op1 Talk-to"
+when = "prince saved or quest complete"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 recording of Osman after the rescue (d025-d026)"
+impl = "content/647/scripts/areas/area_alkharid/scripts/osman.rs2:4"
+sources = []
+
+[[interactions]]
+id = "princeali-click-21"
+element = "npc:leela_child"
+action = "op1 Talk-to"
+when = "quest started, Osman has hired the player"
+outcome = "'I am here to help you free the prince.' / 'Your employment is known to me. Now, do you know all that we...'; menu 'I must make a disguise. What do you suggest?' / 'I need to get the key made.' / 'What can I do with the guards?'"
+status = "settled"
+note = "seconds: d276 rec-ZO3Fg8GlItE 344s; d277 rec-ZO3Fg8GlItE 345s"
+impl = "content/647/scripts/areas/area_draynor/scripts/leela.rs2:1"
+sources = ["rec-ZO3Fg8GlItE", "rec-ZRNUmNecLm8", "rec-erDLHwe4XWw", "rec-I7lbQxahe_w", "rec-DyoClblGcdY", "cache-npc-leela_child"]
+
+[[interactions]]
+id = "princeali-click-22"
+element = "npc:leela_child"
+action = "op1 Talk-to, 'I must make a disguise. What do you suggest?'"
+when = "equipment missing"
+outcome = "'Only the lady Keli can wander about outside the jail...'; wig ('You need a wig, maybe made from wool. If you find someone who...'), 'You will need to get a pink skirt, same as Keli's.', skin colour 'We still need something to colour the Prince's skin lighter.', rope 'You will still need some rope to tie up Keli, of course.'; with items: 'You have got the skirt, good.'"
+status = "settled"
+note = "seconds: d279 rec-DyoClblGcdY 45s; d280 rec-DyoClblGcdY 46s; d282 rec-DyoClblGcdY 49s"
+impl = "content/647/scripts/areas/area_draynor/scripts/leela.rs2:63"
+sources = ["rec-DyoClblGcdY", "rec-ZRNUmNecLm8", "rec-I7lbQxahe_w"]
+
+[[interactions]]
+id = "princeali-click-23"
+element = "npc:leela_child"
+action = "op1 Talk-to, 'I need to get the key made.'"
+when = "key not yet made"
+outcome = "'Yes, that is most important. There is no way you can get the key...' and 'Get some soft clay and get her to show you the key somehow. ...'"
+status = "settled"
+note = "seconds: d291 rec-DyoClblGcdY 59s; d292 rec-ZRNUmNecLm8 182s; d293 rec-DyoClblGcdY 61s"
+impl = "content/647/scripts/areas/area_draynor/scripts/leela.rs2:95"
+sources = ["rec-ZRNUmNecLm8", "rec-erDLHwe4XWw", "rec-I7lbQxahe_w", "rec-DyoClblGcdY"]
+
+[[interactions]]
+id = "princeali-click-24"
+element = "npc:leela_child"
+action = "op1 Talk-to, 'What can I do with the guards?'"
+when = "any quest stage"
+outcome = "'Most of the guards will be easy. The disguise will get past...' and 'We can discuss this more when you have the rest of the escape equipment.'"
+status = "settled"
+note = "seconds: d295 rec-ZRNUmNecLm8 424s; d296 rec-ZRNUmNecLm8 425s; d297 rec-ZRNUmNecLm8 427s"
+impl = "content/647/scripts/areas/area_draynor/scripts/leela.rs2:101"
+sources = ["rec-ZRNUmNecLm8", "rec-erDLHwe4XWw"]
+
+[[interactions]]
+id = "princeali-click-25"
+element = "npc:leela_child"
+action = "op1 Talk-to (collect the key)"
+when = "Osman has made the key"
+outcome = "'My father sent this key for you. Be careful not to lose it.'; box 'Leela gives you a copy of the key to the prince's door.'"
+status = "settled"
+note = "seconds: d254 rec-ZO3Fg8GlItE 341s; d255 rec-ZO3Fg8GlItE 343s"
+impl = "content/647/scripts/areas/area_draynor/scripts/leela.rs2:1"
+sources = ["rec-ZO3Fg8GlItE", "rec-erDLHwe4XWw", "rec-I7lbQxahe_w", "rec-ZRNUmNecLm8"]
+
+[[interactions]]
+id = "princeali-click-26"
+element = "npc:leela_child"
+action = "op1 Talk-to, 'I will go and get the rest of the escape equipment.'"
+when = "equipment missing"
+outcome = "Leela: 'Good, I shall await your return with everything.'"
+status = "settled"
+note = "seconds: d299 rec-DyoClblGcdY 65s; d300 rec-DyoClblGcdY 66s"
+impl = "content/647/scripts/areas/area_draynor/scripts/leela.rs2:107"
+sources = ["rec-DyoClblGcdY", "rec-erDLHwe4XWw", "rec-I7lbQxahe_w", "rec-ZRNUmNecLm8"]
+
+[[interactions]]
+id = "princeali-click-27"
+element = "npc:leela_child"
+action = "op1 Talk-to (plan check)"
+when = "player holds the basic equipment"
+outcome = "'Good, you have all the basic equipment. Next to deal with the guard...' (ZRNU/erDL) / 'Ok now, you have all the basic equipment. What are your plan...'; the answer 'I hoped to get him drunk.'; 'Well, that's possible. These guards do like a drink...'; 'Good luck with the guard. When the guard is out you can tie...'"
+status = "settled"
+note = "seconds: d264 rec-ZRNUmNecLm8 641s; d265 rec-I7lbQxahe_w 442s; d270 rec-I7lbQxahe_w 446s"
+impl = "content/647/scripts/areas/area_draynor/scripts/leela.rs2:10"
+sources = ["rec-ZRNUmNecLm8", "rec-erDLHwe4XWw", "rec-I7lbQxahe_w"]
+
+[[interactions]]
+id = "princeali-click-28"
+element = "npc:leela_child"
+action = "op1 Talk-to, lost key ('I'm afraid I lost that key you gave me.' / 15 coins)"
+when = "key lost"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 recording of Leela's replacement key (d256-d263; wiki: 'Leela will replace it, at a price')"
+impl = "content/647/scripts/areas/area_draynor/scripts/leela.rs2:10"
+sources = []
+
+[[interactions]]
+id = "princeali-click-29"
+element = "npc:leela_child"
+action = "op1 Talk-to"
+when = "prince saved"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 recording of Leela after the rescue (d253)"
+impl = "content/647/scripts/areas/area_draynor/scripts/leela.rs2:1"
+sources = []
+
+[[interactions]]
+id = "princeali-click-30"
+element = "npc:ned"
+action = "op1 Talk-to, 'Ned, could you make other things from wool?' then 'Yes, I would like some rope.' / 'Okay, please sell me some rope.'"
+when = "quest started, 15 coins in the pack"
+outcome = "'I am sure I can. What are you thinking of?'; 'Well, I can sell you some rope for 15 coins. Or I can be making you some if you gets me 4 balls of wool...'; box 'You hand Ned 15 coins. Ned gives you a coil of rope.'; 'There you go, finest rope in RuneScape.'"
+status = "settled"
+note = "seconds: d307 rec-ZO3Fg8GlItE 171s; d308 rec-ZO3Fg8GlItE 173s; d311 rec-DyoClblGcdY 90s"
+impl = "content/647/scripts/areas/area_draynor/scripts/ned.rs2:31"
+sources = ["rec-ZO3Fg8GlItE", "rec-DyoClblGcdY", "rec-erDLHwe4XWw", "rec-I7lbQxahe_w", "rec-ZRNUmNecLm8", "cache-npc-ned"]
+
+[[interactions]]
+id = "princeali-click-31"
+element = "npc:ned"
+action = "op1 Talk-to, 'How about some sort of a wig?' then 'I have that now. Please, make me a wig.'"
+when = "three balls of wool in the pack"
+outcome = "Ned 'Well... That's an interesting thought. Yes, I think I could...'; box 'You hand Ned 3 balls of wool. Ned works with the wool.'; 'Here you go, how's that for a quick effort? Not bad I think!'; box 'Ned gives you a pretty good wig.'; 'Thanks Ned! There's more to you than meets the eye.'"
+status = "settled"
+note = "seconds: d335 rec-ZO3Fg8GlItE 176s; d336 rec-ZO3Fg8GlItE 177s; d339 rec-ZO3Fg8GlItE 180s"
+impl = "content/647/scripts/areas/area_draynor/scripts/ned.rs2:114"
+sources = ["rec-ZO3Fg8GlItE", "rec-erDLHwe4XWw", "rec-I7lbQxahe_w", "rec-ZRNUmNecLm8", "rec-DyoClblGcdY"]
+
+[[interactions]]
+id = "princeali-click-32"
+element = "npc:ned"
+action = "op1 Talk-to, rope with less than 15 coins, 'No thanks, Ned, I don't need any.' (d314 'You don't have enough coins to buy any rope!'), or the wool rope (4 balls) route (d321-d326)"
+when = "coins or wool missing"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 recording of these branches"
+impl = "content/647/scripts/areas/area_draynor/scripts/ned.rs2:63"
+sources = []
+
+[[interactions]]
+id = "princeali-click-33"
+element = "npc:aggie"
+action = "op1 Talk-to, 'Could you think of a way to make skin paste?'"
+when = "quest started"
+outcome = "'What can I help you with?'; 'Yes I can, I see you already have the ingredients. Would you...'; 'Yes please. Mix me some skin paste.'; 'That should be simple. Hand the things to Aggie then.'; box 'You hand the ash, water and redberries to Aggie. Aggie tips...'; box 'Aggie hands you the skin paste.'; 'There you go dearie, your skin potion. That will make you lo...'"
+status = "settled"
+note = "seconds: d083 rec-ZO3Fg8GlItE 374s; d093 rec-ZO3Fg8GlItE 377s; d094 rec-ZO3Fg8GlItE 378s"
+impl = "content/647/scripts/areas/area_draynor/scripts/aggie.rs2:168"
+sources = ["rec-ZO3Fg8GlItE", "rec-ZRNUmNecLm8", "rec-erDLHwe4XWw", "rec-I7lbQxahe_w", "cache-npc-aggie"]
+
+[[interactions]]
+id = "princeali-click-34"
+element = "npc:aggie"
+action = "op1 Talk-to, without the ingredients ('What do you need to make it?')"
+when = "skin paste ingredients missing"
+outcome = "'Why, it's one of my most popular potions. The women here, th...'; 'I can make it for you, just get me what's needed.'; 'Well dearie, you need a base for the paste. That's a mix of...'"
+status = "settled"
+note = "seconds: d096 rec-I7lbQxahe_w 181s; d097 rec-I7lbQxahe_w 182s; d098 rec-I7lbQxahe_w 183s"
+impl = "content/647/scripts/areas/area_draynor/scripts/aggie.rs2:50"
+sources = ["rec-I7lbQxahe_w"]
+
+[[interactions]]
+id = "princeali-click-35"
+element = "npc:aggie"
+action = "op3 Make-dyes / chat 'Could you make me some yellow dye, please?'"
+when = "two onions and 5 coins in the pack"
+outcome = "Box 'You hand the onions and payment to Aggie. Aggie produces a y...' (yellow dye)"
+status = "settled"
+note = "Red and blue dye (d122-d124, d129-d132) are not in any recording.; seconds: d125 rec-I7lbQxahe_w 189s; d128 rec-ZRNUmNecLm8 293s"
+impl = "content/647/scripts/areas/area_draynor/scripts/aggie.rs2:127"
+sources = ["rec-I7lbQxahe_w", "rec-ZRNUmNecLm8", "cache-npc-aggie"]
+
+[[interactions]]
+id = "princeali-click-36"
+element = "npc:aggie"
+action = "op1 Talk-to / op3 Make-dyes, other branches (insult fine d100-d109, other dyes, no coins d126, no ingredients d133-d136, refuse paste d143-d144)"
+when = "any"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 recording of each branch"
+impl = "content/647/scripts/areas/area_draynor/scripts/aggie.rs2:42"
+sources = []
+
+[[interactions]]
+id = "princeali-click-37"
+element = "obj:plainwig"
+action = "use on yellow dye (opheldu)"
+when = "wig in the pack, yellow dye in the pack"
+outcome = "Game message 'You dye the wig blonde.'; the plain wig becomes a blonde wig and the dye is used up."
+status = "settled"
+note = "OCR of the message: ZO3Fg8GlItE 202s 'You dqe the Vi9 blonde.', erDLHwe4XWw 266s, I7lbQxahe_w 370s; the object name 'wig' is partly garbled, the rest of the line is clear."
+impl = "content/647/scripts/quests/quest_prince/scripts/quest_prince.rs2:1"
+sources = ["rec-ZO3Fg8GlItE", "rec-erDLHwe4XWw", "rec-I7lbQxahe_w"]
+
+[[interactions]]
+id = "princeali-click-38"
+element = "npc:joe_916"
+action = "op1 Talk-to"
+when = "quest started, not ready (beer, rope, key missing)"
+outcome = "'Hi, I'm Joe, door guard for Lady Keli.'; player 'Hi, who are you guarding here?'; 'Can't say, all very secret. You should get out of here. I am not supposed to talk while I guard.'"
+status = "settled"
+note = "seconds: d185 rec-ZO3Fg8GlItE 439s; d186 rec-ZO3Fg8GlItE 441s; d187 rec-ZO3Fg8GlItE 442s"
+impl = "content/647/scripts/areas/area_draynor/scripts/joe_guard.rs2:84"
+sources = ["rec-ZO3Fg8GlItE", "cache-npc-joe_916"]
+
+[[interactions]]
+id = "princeali-click-39"
+element = "npc:joe_916"
+action = "op1 Talk-to, 'I have some beer here, fancy one?'"
+when = "all equipment held, three beers"
+outcome = "'Ah, that would be lovely, just one now, just to wet my throat.'; 'Of course, it must be tough being here without a drink.'; box 'You hand a beer to the guard, he drinks it in seconds.'; 'That was perfect, I can't thank you enough.'; 'How are you? Still ok? Not too drunk?'; 'Would you care for another, my friend?'; 'I better not, I don't want to be drunk on duty.'; 'Here, just keep these for later, I hate to see a thirsty gua...'; box 'You hand two more beers to the guard. He takes a sip of one,'; 'Franksh, that wash just what I need to shtay on guard. No mo...'; box 'The guard is drunk, and no longer a problem.'"
+status = "settled"
+note = "seconds: d147 rec-ZO3Fg8GlItE 477s; d148 rec-ZO3Fg8GlItE 477s; d149 rec-ZO3Fg8GlItE 480s"
+impl = "content/647/scripts/areas/area_draynor/scripts/joe_guard.rs2:22"
+sources = ["rec-ZO3Fg8GlItE", "rec-DyoClblGcdY", "rec-I7lbQxahe_w", "rec-ZRNUmNecLm8"]
+
+[[interactions]]
+id = "princeali-click-40"
+element = "npc:joe_916"
+action = "use beer on Joe (opnpcu), wrong stage"
+when = "quest not at the beer step"
+outcome = "Player says 'I don't see any need to give the guard my beer, I'll keep it for myself.'"
+status = "settled"
+note = "The recording (ZO3Fg8GlItE 463-563s) also shows 'Nothing interesting happens.' three times on other item uses before the door step.; seconds: d145 rec-ZO3Fg8GlItE 435s"
+impl = "content/647/scripts/areas/area_draynor/scripts/joe_guard.rs2:9"
+sources = ["rec-ZO3Fg8GlItE"]
+
+[[interactions]]
+id = "princeali-click-41"
+element = "npc:joe_916"
+action = "op1 Talk-to after he is drunk ('Halt! Who goes there?' / 'Thatsh a funny joke.')"
+when = "guard drunk, Keli not yet tied"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 recording of Joe once drunk (d188-d190); our text comes from a Wayback link, not a 2011 recording we hold"
+impl = "content/647/scripts/areas/area_draynor/scripts/joe_guard.rs2:89"
+sources = []
+
+[[interactions]]
+id = "princeali-click-42"
+element = "npc:joe_916"
+action = "op1 Talk-to after the rescue (d191-d194) and the other menu branches (guard life d161-d164, boy d165-d169, wages d174-d177, bribe d178-d182, leave d183-d184, one beer only d154, no beer d150)"
+when = "any"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 recording of each branch"
+impl = "content/647/scripts/areas/area_draynor/scripts/joe_guard.rs2:19"
+sources = []
+
+[[interactions]]
+id = "princeali-click-43"
+element = "npc:lady_keli"
+action = "op1 Talk-to (flatter her)"
+when = "quest started"
+outcome = "'Are you the famous Lady Keli? Leader of the toughest gang of mercenary killers around?'; 'I am Keli, you have heard of me then?'; 'The great Lady Keli, of course I have heard of you. You are...'; 'That's very kind of you to say. Reputations are not easily e...'; 'What is your latest plan then? Of course, you need not go in...'; 'Well, I can tell you I have a valuable prisoner here in my c...'; 'I can expect a high reward to be paid very soon for this guy'; 'You must have been very skillful.'; 'Yes. I did most of the work. We had to grab the Pr... Er, we had to grab him without his ten bodyguards noticing.'"
+status = "settled"
+note = "seconds: d195 rec-ZO3Fg8GlItE 238s; d196 rec-ZO3Fg8GlItE 241s; d198 rec-ZO3Fg8GlItE 245s"
+impl = "content/647/scripts/areas/area_draynor/scripts/lady_keli.rs2:1"
+sources = ["rec-ZO3Fg8GlItE", "rec-DyoClblGcdY", "rec-ZRNUmNecLm8", "rec-erDLHwe4XWw", "rec-I7lbQxahe_w", "cache-npc-lady_keli"]
+
+[[interactions]]
+id = "princeali-click-44"
+element = "npc:lady_keli"
+action = "op1 Talk-to, 'Can you be sure they will not try to get him out?' / 'Could I see the key please?'"
+when = "quest started"
+outcome = "'There is no way to release him. The only key to the door is...'; 'There is not another key like this in the world.'; 'As you put it that way I am sure you can see it. You cannot steal the key, it is on a Runite chain.'; box 'Keli shows you a small key on a strong looking chain.'"
+status = "settled"
+note = "seconds: d234 rec-ZO3Fg8GlItE 270s; d235 rec-ZO3Fg8GlItE 271s; d236 rec-ZO3Fg8GlItE 274s"
+impl = "content/647/scripts/areas/area_draynor/scripts/lady_keli.rs2:86"
+sources = ["rec-ZO3Fg8GlItE", "rec-ZRNUmNecLm8", "rec-erDLHwe4XWw", "rec-I7lbQxahe_w", "rec-DyoClblGcdY"]
+
+[[interactions]]
+id = "princeali-click-45"
+element = "npc:lady_keli"
+action = "op1 Talk-to, 'Could I touch the key a moment please?'"
+when = "soft clay in the pack, Osman has given the instructions"
+outcome = "'Only for a moment then.'; box 'You put a piece of your soft clay in your hand. As you touch the key, you take an imprint of it.'; the soft clay becomes a key imprint; 'Thank you so much, you are too kind, o great Keli.'; 'You are welcome, run along now, I am very busy.'"
+status = "settled"
+note = "seconds: d246 rec-ZO3Fg8GlItE 288s; d247 rec-ZO3Fg8GlItE 289s; d248 rec-ZO3Fg8GlItE 291s"
+impl = "content/647/scripts/areas/area_draynor/scripts/lady_keli.rs2:96"
+sources = ["rec-ZO3Fg8GlItE", "rec-ZRNUmNecLm8", "rec-erDLHwe4XWw", "rec-I7lbQxahe_w", "rec-DyoClblGcdY"]
+
+[[interactions]]
+id = "princeali-click-46"
+element = "npc:lady_keli"
+action = "op1 Talk-to, other menu branches (Katrine, rumours, trained, never heard, killers and hoodlums, pay, secrets, d197-d240) and 'Could I touch the key' without soft clay (d245)"
+when = "any"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 recording of each branch"
+impl = "content/647/scripts/areas/area_draynor/scripts/lady_keli.rs2:15"
+sources = []
+
+[[interactions]]
+id = "princeali-click-47"
+element = "npc:lady_keli"
+action = "use rope on Keli (opnpcu)"
+when = "guard drunk, all equipment held"
+outcome = "Box 'You overpower Keli, tie her up, and put her in a cupboard.'; Keli is removed from the cell block; one rope is used."
+status = "settled"
+note = "seconds: d394 rec-ZO3Fg8GlItE 507s"
+impl = "content/647/scripts/quests/quest_prince/scripts/quest_prince.rs2:14"
+sources = ["rec-ZO3Fg8GlItE", "rec-I7lbQxahe_w"]
+
+[[interactions]]
+id = "princeali-click-48"
+element = "npc:lady_keli"
+action = "op1 Talk-to after the rope"
+when = "Keli tied or prince saved"
+outcome = "Keli says over her head 'You tricked me, and tied me up, Guards kill this stranger!!'; a guard answers 'Yes M'Lady' and attacks (wiki: 'a message appears over her head... saying that you tricked her. She will tell guards to get you, in which one of the guards says, \"Yes, M'Lady\" and attacks you')."
+status = "single"
+needs = "a dated recording or a second 2011 source of a different kind"
+impl = "content/647/scripts/areas/area_draynor/scripts/lady_keli.rs2:1"
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "princeali-click-49"
+element = "npc:lady_keli"
+action = "use rope on Keli, wrong stage ('You cannot tie Keli up until you have all equipment and disabled the guard!' / 'You have rescued the prince already, you cannot use the same plan again!')"
+when = "guard not drunk, or prince saved"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 recording of these two messages"
+impl = "content/647/scripts/quests/quest_prince/scripts/quest_prince.rs2:14"
+sources = []
+
+[[interactions]]
+id = "princeali-click-50"
+element = "loc:alidoor"
+action = "use key on Prison Door (oplocu)"
+when = "key held, Keli tied, from the north side"
+outcome = "Game message 'You unlock the door.' and the door opens."
+status = "settled"
+note = "Read at ZO3Fg8GlItE 519s, DyoClblGcdY 255s, I7lbQxahe_w 502s."
+impl = "content/647/scripts/quests/quest_prince/scripts/quest_prince.rs2:34"
+sources = ["rec-ZO3Fg8GlItE", "rec-DyoClblGcdY", "rec-I7lbQxahe_w"]
+
+[[interactions]]
+id = "princeali-click-51"
+element = "loc:alidoor"
+action = "use key on Prison Door (oplocu), Keli still there"
+when = "guard drunk but Keli not tied"
+outcome = "Game message 'You'd better get rid of Lady Keli before trying to go through there.'"
+status = "settled"
+note = "Read at ZO3Fg8GlItE 463-563s, once; only one recording."
+impl = "content/647/scripts/quests/quest_prince/scripts/quest_prince.rs2:34"
+sources = ["rec-ZO3Fg8GlItE"]
+
+[[interactions]]
+id = "princeali-click-52"
+element = "loc:alidoor"
+action = "op1 Open (door locked, from the north) / pass back through"
+when = "door locked"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 recording of the plain Open message (our text 'The door is locked.')"
+impl = "content/647/scripts/quests/quest_prince/scripts/quest_prince.rs2:46"
+sources = []
+
+[[interactions]]
+id = "princeali-click-53"
+element = "npc:prince_ali"
+action = "op1 Talk-to (hand over the disguise)"
+when = "Keli tied, all disguise items in the pack"
+outcome = "'Prince, I come to rescue you.' / 'That is very very kind of you, how do I get out?' / 'With a disguise. I have removed the Lady Keli. She is tied up...' / 'Take this disguise, and this key.' / box 'You hand the disguise and the key to the prince.' / 'Thank you my friend, I must leave you now. My father will pay you well...' / 'Go to Leela, she is close to here.' / box 'The prince has escaped, well done! You are now a friend of Al-Kharid and may pass through the Al-Kharid toll gate for free.'"
+status = "settled"
+note = "seconds: d386 rec-ZO3Fg8GlItE 521s; d387 rec-ZO3Fg8GlItE 523s; d388 rec-ZO3Fg8GlItE 524s"
+impl = "content/647/scripts/areas/area_draynor/scripts/prince_ali.rs2:7"
+sources = ["rec-ZO3Fg8GlItE", "rec-unknown-2011-04-22", "rec-I7lbQxahe_w", "rec-DyoClblGcdY", "rec-ZRNUmNecLm8", "cache-npc-prince_ali"]
+
+[[interactions]]
+id = "princeali-click-54"
+element = "npc:prince_ali"
+action = "use wig, skirt or skin paste on the prince (opnpcu)"
+when = "Keli tied"
+outcome = "The same hand-over as the Talk-to route."
+status = "single"
+note = "Wiki: 'Use the key on the cell door, then talk to Prince Ali and he will use the disguise and escape.' Use-on is not named by any 2011 source."
+needs = "a dated recording or a second 2011 source of a different kind"
+impl = "content/647/scripts/areas/area_draynor/scripts/prince_ali.rs2:28"
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "princeali-click-55"
+element = "npc:prince_ali"
+action = "op1 Talk-to after the rescue"
+when = "prince respawned after the rescue"
+outcome = "'I owe you my life for that escape. You cannot help me this time, they know who you are. Go in peace, friend of Al Kharid.'"
+status = "single"
+needs = "a dated recording or a second 2011 source of a different kind"
+impl = "content/647/scripts/areas/area_draynor/scripts/prince_ali.rs2:1"
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "princeali-click-56"
+element = "npc:prince_ali"
+action = "op1 Talk-to, disguise items missing"
+when = "Keli tied, an item missing"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 recording of the prince when the player has not got everything"
+impl = "content/647/scripts/areas/area_draynor/scripts/prince_ali.rs2:7"
+sources = []
+
+[[interactions]]
+id = "princeali-click-57"
+element = "scroll"
+action = "quest complete scroll"
+when = "after Hassan pays"
+outcome = "Reward lines: 3 Quest Points, 700 coins, free passage through the Lumbridge - Al-Kharid toll gate; text 'You have completed the Prince Ali Rescue Quest!' and 'Congratulations! Quest complete!' game message."
+status = "settled"
+note = "Scroll image in ZO3F/I7lb; quest-point count from the wiki and cache quest."
+impl = "content/647/scripts/quests/quest_prince/scripts/quest_prince.rs2:61"
+sources = ["wiki-quest", "cache-quest", "rec-I7lbQxahe_w"]
+
+[[interactions]]
+id = "princeali-click-58"
+element = "journal"
+action = "quest list click"
+when = "princequest 0, started, saved, complete"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 recording of the Prince Ali Rescue journal at each stage"
+impl = "content/647/scripts/quests/quest_prince/scripts/prince_journal.rs2:1"
+sources = []
+
+[[interactions]]
+id = "princeali-click-59"
+element = "npc:hassan"
+action = "op1 Talk-to / any hand-in with a full inventory (700 coins, water, items, keys)"
+when = "inventory full"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 recording of a full-inventory hand-in"
+impl = "content/647/scripts/areas/area_alkharid/scripts/hassan.rs2:1"
+sources = []
