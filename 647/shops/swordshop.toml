@@ -46,29 +46,59 @@ id = "cache-npc-swordshop2"
 kind = "cache"
 ref = "npc:swordshop2"
 
+[[sources]]
+id = "cache-obj-steel_sword"
+kind = "cache"
+ref = "obj:steel_sword"
+
+[[sources]]
+id = "cache-obj-black_longsword"
+kind = "cache"
+ref = "obj:black_longsword"
+
 [[facts]]
 id = "inv"
 section = "identity"
-claim = "Shop inv 'swordshop': 18 stock lines, size 18, specialist (allstock=no: buys only its own stock lines), restock=yes, scope=temp."
+claim = "Shop inv 'swordshop': size 18."
 sources = ["cache-inv-swordshop"]
 status = "settled"
 note = "cache: content/647/scripts/_unpack/all.inv:118"
 
 [[facts]]
+id = "general"
+section = "identity"
+claim = "Specialist shop: buys only what it stocks (2011 wiki infobox general=no)."
+sources = ["wiki-varrockswordshop-560035"]
+status = "single"
+needs = "a second dated source (RuneHQ via Wayback, a 2011 recording of selling an unstocked item here)"
+note = "647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:118 allstock=no agrees."
+
+[[facts]]
+id = "restock"
+section = "identity"
+claim = "How fast the stock refills after a player buys or sells."
+status = "unknown"
+needs = "a dated 2011 recording timing a restock, or a 2011 page giving the rate"
+note = "647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:118 restock=yes."
+sources = []
+
+[[facts]]
 id = "personalised"
 section = "identity"
 claim = "Stock is personalised: each player has their own copy, and a bought or sold item changes only that player's stock (since 2 September 2009)."
-sources = ["cache-inv-swordshop", "wiki-shop-553252"]
-status = "settled"
-note = "cache content/647/scripts/_unpack/all.inv:118 block: scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
+sources = ["wiki-shop-553252"]
+status = "single"
+needs = "a second dated source (a 2011 recording of two players at one shop)"
+note = "Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\" 647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:118 scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy."
 
 [[facts]]
 id = "currency"
 section = "identity"
 claim = "Currency: coins."
-sources = ["cache-inv-swordshop"]
-status = "settled"
-note = "Ours: %shop_currency = coins (content/647/scripts/shop/scripts/shop.rs2:43); no shop here pays in another currency."
+sources = ["wiki-varrockswordshop-560035"]
+status = "single"
+needs = "a 2011 recording of this shop's window"
+note = "The 2011 wiki page's StoreLine prices are coin values and the page names no other currency. Ours: %shop_currency = coins (content/647/scripts/shop/scripts/shop.rs2:43)."
 
 [[facts]]
 id = "wiki-identity"
@@ -81,220 +111,240 @@ needs = "a second dated source (RuneHQ via Wayback, a 2011 recording of the shop
 [[facts]]
 id = "provenance"
 section = "other"
-claim = "Where the cache stock list came from (the inv's own comments): https://classic.runescape.wiki/w/Varrock_Swords | https://storage.googleapis.com/tannerdino/images/varrock2.png | 2011's: base stock from the wiki's \"Varrock Sword Shop\" rev 560035 (2011-04-08); its Sell=Free bronze sword line is a free sample, not stock. | 7"
-sources = ["cache-inv-swordshop"]
-status = "settled"
-note = "Comments only: a URL here is a lead, not a 2011 source. See REVIEW/shops.md for non-2011 ones."
+claim = "Where our stock list came from (the inv's own comments)."
+status = "unknown"
+needs = "a 2011 source for this shop's stock list (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): https://classic.runescape.wiki/w/Varrock_Swords | https://storage.googleapis.com/tannerdino/images/varrock2.png | 2011's: base stock from the wiki's \"Varrock Sword Shop\" rev 560035 (2011-04-08); its Sell=Free bronze sword line is a free sample, not stock. | 7 (a URL here is a lead, not a 2011 source; see REVIEW/shops.md for non-2011 ones)"
+sources = []
 
 [[facts]]
 id = "keeper-swordshop1"
 section = "npcs"
-claim = "Shopkeeper Shopkeeper (npc:swordshop1) opens this shop (owned_shop param); ops: op1 Talk-to; op3 Trade."
-sources = ["cache-npc-swordshop1", "cache-inv-swordshop"]
+claim = "Shopkeeper Shopkeeper (npc:swordshop1): the 2011 wiki names Shopkeeper as this shop's owner; cache ops: op1 Talk-to; op3 Trade."
+sources = ["cache-npc-swordshop1", "wiki-varrockswordshop-560035"]
 status = "settled"
-note = "category=shop_keeper"
+note = "Ours: opens the shop via owned_shop param (647 server config (not a 2011 source) for the owned_shop param and category=shop_keeper)."
 
 [[facts]]
 id = "keeper-swordshop2"
 section = "npcs"
-claim = "Shopkeeper Shop assistant (npc:swordshop2) opens this shop (owned_shop param); ops: op1 Talk-to; op3 Trade."
-sources = ["cache-npc-swordshop2", "cache-inv-swordshop"]
+claim = "Shop assistant (npc:swordshop2) has cache ops: op1 Talk-to; op3 Trade."
+sources = ["cache-npc-swordshop2"]
 status = "settled"
-note = "category=shop_keeper"
+note = "Ours: this npc opens the shop via owned_shop param (647 server config (not a 2011 source) for the owned_shop param and category=shop_keeper); no 2011 source here names it as the owner."
 
 [[facts]]
 id = "prices-swordshop1"
 section = "stock"
-claim = "Shopkeeper: shop_sell_multiplier=1000, shop_buy_multiplier=600, shop_delta=20, title 'Varrock Swordshop.'."
-sources = ["cache-npc-swordshop1"]
-status = "settled"
-note = "The shop pays cost * shop_buy_multiplier / 1000 at base stock, less shop_delta/1000 of cost per unit held over base (content/647/scripts/shop/scripts/shop.rs2:285). It sells at the item's cost up to 130% as stock runs out (content/647/scripts/shop/scripts/shop.rs2:223)."
+claim = "Shopkeeper: what the shop pays and charges relative to the item's value."
+status = "unknown"
+needs = "a 2011 source giving this shop's buy and sell rates (wiki StoreLine Buy/Sell columns, a recording)"
+note = "647 server config (not a 2011 source): npc:swordshop1 shop_sell_multiplier=1000, shop_buy_multiplier=600, shop_delta=20, title 'Varrock Swordshop.'. Ours: the shop pays cost * shop_buy_multiplier / 1000 at base stock, less shop_delta/1000 of cost per unit held over base (content/647/scripts/shop/scripts/shop.rs2:285); it sells at the item's cost up to 130% as stock runs out (content/647/scripts/shop/scripts/shop.rs2:223)."
+sources = []
 
 [[facts]]
 id = "prices-swordshop2"
 section = "stock"
-claim = "Shop assistant: shop_sell_multiplier=1000, shop_buy_multiplier=600, shop_delta=20, title 'Varrock Swordshop.'."
-sources = ["cache-npc-swordshop2"]
-status = "settled"
-note = "The shop pays cost * shop_buy_multiplier / 1000 at base stock, less shop_delta/1000 of cost per unit held over base (content/647/scripts/shop/scripts/shop.rs2:285). It sells at the item's cost up to 130% as stock runs out (content/647/scripts/shop/scripts/shop.rs2:223)."
+claim = "Shop assistant: what the shop pays and charges relative to the item's value."
+status = "unknown"
+needs = "a 2011 source giving this shop's buy and sell rates (wiki StoreLine Buy/Sell columns, a recording)"
+note = "647 server config (not a 2011 source): npc:swordshop2 shop_sell_multiplier=1000, shop_buy_multiplier=600, shop_delta=20, title 'Varrock Swordshop.'. Ours: the shop pays cost * shop_buy_multiplier / 1000 at base stock, less shop_delta/1000 of cost per unit held over base (content/647/scripts/shop/scripts/shop.rs2:285); it sells at the item's cost up to 130% as stock runs out (content/647/scripts/shop/scripts/shop.rs2:223)."
+sources = []
 
 [[facts]]
 id = "price-rule"
 section = "stock"
 claim = "Buying from the shop: price = item cost while the shop holds at least its base stock, rising linearly to 130% at stock 0; items with no base stock sell at cost. Selling to the shop: cost * buy multiplier, falling as the shop's stock grows past base."
-sources = ["cache-inv-swordshop"]
-status = "settled"
-note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content/647/scripts/shop/scripts/shop.rs2:238 (selling). The 130% is from 2011's clientscript 2720 (shop.rs2 comment); the cache does not hold it."
+status = "unknown"
+needs = "a 2011 source giving the numbers (a recording of prices changing as stock is bought out or sold in)"
+note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content/647/scripts/shop/scripts/shop.rs2:238 (selling). The 130% is from 2011's clientscript 2720 (shop.rs2 comment). Wiki 'Shop' rev 553252 describes it only in words: selling many of an item to a shop pays gradually less, and buying out its stock raises the price."
+sources = []
 
 [[facts]]
 id = "stock-bronze_sword"
 section = "stock"
-claim = "Slot 1: Bronze sword (obj:bronze_sword), base stock 10; the cache stock line's third field is 100."
-sources = ["cache-inv-swordshop", "wiki-varrockswordshop-560035"]
-status = "settled"
-note = "Wiki StoreLine: Stock=10, Sell=26, Buy=15."
+claim = "Bronze sword (obj:bronze_sword) is stocked, base stock 10 (2011 wiki StoreLine)."
+sources = ["wiki-varrockswordshop-560035"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=26, Buy=15. 647 server config (not a 2011 source): inv:swordshop slot 1, base stock 10, third field 100 (content/647/scripts/_unpack/all.inv:118)."
 
 [[facts]]
 id = "stock-iron_sword"
 section = "stock"
-claim = "Slot 2: Iron sword (obj:iron_sword), base stock 10; the cache stock line's third field is 200."
-sources = ["cache-inv-swordshop", "wiki-varrockswordshop-560035"]
-status = "settled"
-note = "Wiki StoreLine: Stock=10, Sell=91, Buy=54."
+claim = "Iron sword (obj:iron_sword) is stocked, base stock 10 (2011 wiki StoreLine)."
+sources = ["wiki-varrockswordshop-560035"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=91, Buy=54. 647 server config (not a 2011 source): inv:swordshop slot 2, base stock 10, third field 200 (content/647/scripts/_unpack/all.inv:118)."
 
 [[facts]]
 id = "stock-steel_sword"
 section = "stock"
-claim = "Slot 3: Steel sword (obj:steel_sword), base stock 10; the cache stock line's third field is 400."
-sources = ["cache-inv-swordshop", "wiki-varrockswordshop-560035"]
-status = "settled"
-note = "Wiki StoreLine: Stock=10, Sell=235, Buy=195."
+claim = "Steel sword (obj:steel_sword) is stocked, base stock 10 (2011 wiki StoreLine)."
+sources = ["wiki-varrockswordshop-560035"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=235, Buy=195. 647 server config (not a 2011 source): inv:swordshop slot 3, base stock 10, third field 400 (content/647/scripts/_unpack/all.inv:118)."
 
 [[facts]]
 id = "price-steel_sword"
 section = "stock"
-claim = "Steel sword: price when buying from the shop at full stock."
-sources = ["cache-inv-swordshop", "wiki-varrockswordshop-560035"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Steel sword sells for 325 gp (the item's cost; our rule)"
-sources = ["cache-inv-swordshop"]
+claim = "Steel sword sells for 325 gp at full stock."
+sources = ["cache-obj-steel_sword", "wiki-varrockswordshop-560035"]
+status = "settled"
+note = "The cache obj cost is 325. On this 2011 wiki page Sell = cost and Buy = 60% of cost; this row's Buy 195 = 60% of 325, so its Sell 235 is a typo."
 [[facts.alternatives]]
 claim = "Steel sword sells for 235 gp (wiki StoreLine Sell)"
 sources = ["wiki-varrockswordshop-560035"]
+rejected = "internal typo; same row's Buy column matches cost"
 
 [[facts]]
 id = "stock-black_sword"
 section = "stock"
-claim = "Slot 4: Black sword (obj:black_sword), base stock 10; the cache stock line's third field is 1000."
-sources = ["cache-inv-swordshop", "wiki-varrockswordshop-560035"]
-status = "settled"
-note = "Wiki StoreLine: Stock=10, Sell=624, Buy=374."
+claim = "Black sword (obj:black_sword) is stocked, base stock 10 (2011 wiki StoreLine)."
+sources = ["wiki-varrockswordshop-560035"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=624, Buy=374. 647 server config (not a 2011 source): inv:swordshop slot 4, base stock 10, third field 1000 (content/647/scripts/_unpack/all.inv:118)."
 
 [[facts]]
 id = "stock-mithril_sword"
 section = "stock"
-claim = "Slot 5: Mithril sword (obj:mithril_sword), base stock 10; the cache stock line's third field is 3000."
-sources = ["cache-inv-swordshop", "wiki-varrockswordshop-560035"]
-status = "settled"
-note = "Wiki StoreLine: Stock=10, Sell=845, Buy=507."
+claim = "Mithril sword (obj:mithril_sword) is stocked, base stock 10 (2011 wiki StoreLine)."
+sources = ["wiki-varrockswordshop-560035"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=845, Buy=507. 647 server config (not a 2011 source): inv:swordshop slot 5, base stock 10, third field 3000 (content/647/scripts/_unpack/all.inv:118)."
 
 [[facts]]
 id = "stock-adamant_sword"
 section = "stock"
-claim = "Slot 6: Adamant sword (obj:adamant_sword), base stock 10; the cache stock line's third field is 12000."
-sources = ["cache-inv-swordshop", "wiki-varrockswordshop-560035"]
-status = "settled"
-note = "Wiki StoreLine: Stock=10, Sell=2080, Buy=1248."
+claim = "Adamant sword (obj:adamant_sword) is stocked, base stock 10 (2011 wiki StoreLine)."
+sources = ["wiki-varrockswordshop-560035"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=2080, Buy=1248. 647 server config (not a 2011 source): inv:swordshop slot 6, base stock 10, third field 12000 (content/647/scripts/_unpack/all.inv:118)."
 
 [[facts]]
 id = "stock-bronze_longsword"
 section = "stock"
-claim = "Slot 7: Bronze longsword (obj:bronze_longsword), base stock 10; the cache stock line's third field is 100."
-sources = ["cache-inv-swordshop", "wiki-varrockswordshop-560035"]
-status = "settled"
-note = "Wiki StoreLine: Stock=10, Sell=40, Buy=24."
+claim = "Bronze longsword (obj:bronze_longsword) is stocked, base stock 10 (2011 wiki StoreLine)."
+sources = ["wiki-varrockswordshop-560035"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=40, Buy=24. 647 server config (not a 2011 source): inv:swordshop slot 7, base stock 10, third field 100 (content/647/scripts/_unpack/all.inv:118)."
 
 [[facts]]
 id = "stock-iron_longsword"
 section = "stock"
-claim = "Slot 8: Iron longsword (obj:iron_longsword), base stock 10; the cache stock line's third field is 200."
-sources = ["cache-inv-swordshop", "wiki-varrockswordshop-560035"]
-status = "settled"
-note = "Wiki StoreLine: Stock=10, Sell=140, Buy=84."
+claim = "Iron longsword (obj:iron_longsword) is stocked, base stock 10 (2011 wiki StoreLine)."
+sources = ["wiki-varrockswordshop-560035"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=140, Buy=84. 647 server config (not a 2011 source): inv:swordshop slot 8, base stock 10, third field 200 (content/647/scripts/_unpack/all.inv:118)."
 
 [[facts]]
 id = "stock-steel_longsword"
 section = "stock"
-claim = "Slot 9: Steel longsword (obj:steel_longsword), base stock 10; the cache stock line's third field is 400."
-sources = ["cache-inv-swordshop", "wiki-varrockswordshop-560035"]
-status = "settled"
-note = "Wiki StoreLine: Stock=10, Sell=500, Buy=300."
+claim = "Steel longsword (obj:steel_longsword) is stocked, base stock 10 (2011 wiki StoreLine)."
+sources = ["wiki-varrockswordshop-560035"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=500, Buy=300. 647 server config (not a 2011 source): inv:swordshop slot 9, base stock 10, third field 400 (content/647/scripts/_unpack/all.inv:118)."
 
 [[facts]]
 id = "stock-black_longsword"
 section = "stock"
-claim = "Slot 10: Black longsword (obj:black_longsword), base stock 10; the cache stock line's third field is 1000."
-sources = ["cache-inv-swordshop", "wiki-varrockswordshop-560035"]
-status = "settled"
-note = "Wiki StoreLine: Stock=10, Sell=624, Buy=576."
+claim = "Black longsword (obj:black_longsword) is stocked, base stock 10 (2011 wiki StoreLine)."
+sources = ["wiki-varrockswordshop-560035"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=624, Buy=576. 647 server config (not a 2011 source): inv:swordshop slot 10, base stock 10, third field 1000 (content/647/scripts/_unpack/all.inv:118)."
 
 [[facts]]
 id = "price-black_longsword"
 section = "stock"
-claim = "Black longsword: price when buying from the shop at full stock."
-sources = ["cache-inv-swordshop", "wiki-varrockswordshop-560035"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Black longsword sells for 960 gp (the item's cost; our rule)"
-sources = ["cache-inv-swordshop"]
+claim = "Black longsword sells for 960 gp at full stock."
+sources = ["cache-obj-black_longsword", "wiki-varrockswordshop-560035"]
+status = "settled"
+note = "The cache obj cost is 960. On this 2011 wiki page Sell = cost and Buy = 60% of cost; this row's Buy 576 = 60% of 960, so its Sell 624 is a typo."
 [[facts.alternatives]]
 claim = "Black longsword sells for 624 gp (wiki StoreLine Sell)"
 sources = ["wiki-varrockswordshop-560035"]
+rejected = "internal typo; same row's Buy column matches cost"
 
 [[facts]]
 id = "stock-mithril_longsword"
 section = "stock"
-claim = "Slot 11: Mithril longsword (obj:mithril_longsword), base stock 10; the cache stock line's third field is 3000."
-sources = ["cache-inv-swordshop", "wiki-varrockswordshop-560035"]
-status = "settled"
-note = "Wiki StoreLine: Stock=10, Sell=1300, Buy=780."
+claim = "Mithril longsword (obj:mithril_longsword) is stocked, base stock 10 (2011 wiki StoreLine)."
+sources = ["wiki-varrockswordshop-560035"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=1300, Buy=780. 647 server config (not a 2011 source): inv:swordshop slot 11, base stock 10, third field 3000 (content/647/scripts/_unpack/all.inv:118)."
 
 [[facts]]
 id = "stock-adamant_longsword"
 section = "stock"
-claim = "Slot 12: Adamant longsword (obj:adamant_longsword), base stock 10; the cache stock line's third field is 12000."
-sources = ["cache-inv-swordshop", "wiki-varrockswordshop-560035"]
-status = "settled"
-note = "Wiki StoreLine: Stock=10, Sell=3200, Buy=1920."
+claim = "Adamant longsword (obj:adamant_longsword) is stocked, base stock 10 (2011 wiki StoreLine)."
+sources = ["wiki-varrockswordshop-560035"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=3200, Buy=1920. 647 server config (not a 2011 source): inv:swordshop slot 12, base stock 10, third field 12000 (content/647/scripts/_unpack/all.inv:118)."
 
 [[facts]]
 id = "stock-bronze_dagger"
 section = "stock"
-claim = "Slot 13: Bronze dagger (obj:bronze_dagger), base stock 10; the cache stock line's third field is 100."
-sources = ["cache-inv-swordshop", "wiki-varrockswordshop-560035"]
-status = "settled"
-note = "Wiki StoreLine: Stock=10, Sell=10, Buy=6."
+claim = "Bronze dagger (obj:bronze_dagger) is stocked, base stock 10 (2011 wiki StoreLine)."
+sources = ["wiki-varrockswordshop-560035"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=10, Buy=6. 647 server config (not a 2011 source): inv:swordshop slot 13, base stock 10, third field 100 (content/647/scripts/_unpack/all.inv:118)."
 
 [[facts]]
 id = "stock-iron_dagger"
 section = "stock"
-claim = "Slot 14: Iron dagger (obj:iron_dagger), base stock 10; the cache stock line's third field is 200."
-sources = ["cache-inv-swordshop", "wiki-varrockswordshop-560035"]
-status = "settled"
-note = "Wiki StoreLine: Stock=10, Sell=35, Buy=21."
+claim = "Iron dagger (obj:iron_dagger) is stocked, base stock 10 (2011 wiki StoreLine)."
+sources = ["wiki-varrockswordshop-560035"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=35, Buy=21. 647 server config (not a 2011 source): inv:swordshop slot 14, base stock 10, third field 200 (content/647/scripts/_unpack/all.inv:118)."
 
 [[facts]]
 id = "stock-steel_dagger"
 section = "stock"
-claim = "Slot 15: Steel dagger (obj:steel_dagger), base stock 10; the cache stock line's third field is 400."
-sources = ["cache-inv-swordshop", "wiki-varrockswordshop-560035"]
-status = "settled"
-note = "Wiki StoreLine: Stock=10, Sell=125, Buy=75."
+claim = "Steel dagger (obj:steel_dagger) is stocked, base stock 10 (2011 wiki StoreLine)."
+sources = ["wiki-varrockswordshop-560035"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=125, Buy=75. 647 server config (not a 2011 source): inv:swordshop slot 15, base stock 10, third field 400 (content/647/scripts/_unpack/all.inv:118)."
 
 [[facts]]
 id = "stock-black_dagger"
 section = "stock"
-claim = "Slot 16: Black dagger (obj:black_dagger), base stock 10; the cache stock line's third field is 1000."
-sources = ["cache-inv-swordshop", "wiki-varrockswordshop-560035"]
-status = "settled"
-note = "Wiki StoreLine: Stock=10, Sell=240, Buy=144."
+claim = "Black dagger (obj:black_dagger) is stocked, base stock 10 (2011 wiki StoreLine)."
+sources = ["wiki-varrockswordshop-560035"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=240, Buy=144. 647 server config (not a 2011 source): inv:swordshop slot 16, base stock 10, third field 1000 (content/647/scripts/_unpack/all.inv:118)."
 
 [[facts]]
 id = "stock-mithril_dagger"
 section = "stock"
-claim = "Slot 17: Mithril dagger (obj:mithril_dagger), base stock 10; the cache stock line's third field is 3000."
-sources = ["cache-inv-swordshop", "wiki-varrockswordshop-560035"]
-status = "settled"
-note = "Wiki StoreLine: Stock=10, Sell=325, Buy=195."
+claim = "Mithril dagger (obj:mithril_dagger) is stocked, base stock 10 (2011 wiki StoreLine)."
+sources = ["wiki-varrockswordshop-560035"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=325, Buy=195. 647 server config (not a 2011 source): inv:swordshop slot 17, base stock 10, third field 3000 (content/647/scripts/_unpack/all.inv:118)."
 
 [[facts]]
 id = "stock-adamant_dagger"
 section = "stock"
-claim = "Slot 18: Adamant dagger (obj:adamant_dagger), base stock 10; the cache stock line's third field is 12000."
-sources = ["cache-inv-swordshop", "wiki-varrockswordshop-560035"]
-status = "settled"
-note = "Wiki StoreLine: Stock=10, Sell=800, Buy=480."
+claim = "Adamant dagger (obj:adamant_dagger) is stocked, base stock 10 (2011 wiki StoreLine)."
+sources = ["wiki-varrockswordshop-560035"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=800, Buy=480. 647 server config (not a 2011 source): inv:swordshop slot 18, base stock 10, third field 12000 (content/647/scripts/_unpack/all.inv:118)."
 
 [[interactions]]
 id = "swordshop1-op1"

@@ -353,14 +353,14 @@ def add_entities(w, kinds, prefixes, tally, cat_for_found=None, extra_keys=()):
             if not (ent_match(key, prefixes) or key in extra_keys):
                 continue
             src = cite_cache(w, kind, key)
-            nm = b.get("name") or b.get("desc") or key
+            nm = b.get("name")  # desc is 647 server config (speclib.SERVER_ONLY), never a fallback name
             ops = b.ops("iop") if kind == "obj" else b.ops()
             gops = b.ops("op") if kind == "obj" else {}
             optxt = "; ".join(f"op{n} {t}" for n, t in sorted(ops.items()))
             if gops:
                 optxt += ("; " if optxt else "") + "; ".join(f"ground op{n} {t}" for n, t in sorted(gops.items()))
             w.fact(f"{kind}-{key}", "npcs" if kind == "npc" else "locs" if kind == "loc" else "items",
-                   f"{kind}:{key} is '{nm}'" + (f"; ops: {optxt}." if optxt else "; no ops in the cache."), [src], "settled")
+                   (f"{kind}:{key} is '{nm}'" if nm else f"{kind}:{key} has no name in the cache") + (f"; ops: {optxt}." if optxt else "; no ops in the cache."), [src], "settled")
             tally[kind] += 1
             cat = b.get("category")
             for held, table, base in ((False, ops, TRIG[kind]),) + (((True, gops, "opobj"),) if kind == "obj" else ()):
@@ -458,7 +458,7 @@ def code_tally(w, prefixes, dirs, src_ids=()):
            needs="Not a 2011 claim: a count of our scripts, kept for the build waves.", impl=sorted(files)[0] if files else "")
 
 
-def cache_misc(w, prefixes, kinds=("varp", "varbit", "varpbit", "inv", "enum", "struct", "dbtable", "seq", "spotanim")):
+def cache_misc(w, prefixes, kinds=("varp", "varbit", "varpbit", "inv", "enum", "struct", "seq", "spotanim")):
     """One fact per cache file listing matching keys (cache, settled, capped sources)."""
     for kind in kinds:
         try:
@@ -580,10 +580,9 @@ def gen_activity(row, apage):
         wl = next((f for f in w.facts if f["id"].startswith("wiki-location")), None)
         if loc and wl:
             w.facts.remove(loc)
-            w.fact("location-2011", "areas", "Where Clan Wars was on 2011-05-23.", [], "conflict",
-                   alternatives=[dict(claim="In the eastern Wilderness, north-east of the Chaos Temple (Knowledge Base guide, Wayback capture before the move).", sources=loc["sources"]),
-                                 dict(claim="In the Gamer's Grotto, north of Falador, since the 1 February 2011 update (wiki Clan Wars).", sources=wl["sources"])],
-                   note="The Knowledge Base capture predates 1 February 2011; the wiki revision is from May 2011.")
+            w.fact("location-2011", "areas", "On 2011-05-23 Clan Wars was in the Gamer's Grotto, north of Falador, where it moved in the 1 February 2011 update (wiki Clan Wars, May 2011 revision).", wl["sources"], "single",
+                   needs="A second dated source from after 1 February 2011 (recording, RuneHQ).",
+                   note="Not a conflict: the Knowledge Base capture (" + ", ".join(loc["sources"]) + ") predates 1 February 2011 and gives the old location, in the eastern Wilderness north-east of the Chaos Temple.")
     tally = collections.Counter()
     emitted = set()
     add_entities(w, ("npc", "loc", "obj"), prefixes, tally, extra_keys=())
@@ -999,7 +998,11 @@ def gen_tasks():
         if wc != count_total:
             w.fact("task-count", "stats", "Total number of tasks in 2011.", [], "conflict",
                    alternatives=[dict(claim=f"{wc} tasks as of 4 April 2011 (Tasks page).", sources=[tsid]),
-                                 dict(claim=f"{count_total} tasks in enum_3483 of the 647 cache (all areas, including no-area-set tasks).", sources=cs)])
+                                 dict(claim=f"{count_total} tasks in enum_3483 of the 647 cache (all areas, including no-area-set tasks).", sources=cs)],
+                   note=f"Recounted: {count_total - len(byarea.get(63, []))} enum_3483 rows have an area set (param_1293) and {len(byarea.get(63, []))} have none; "
+                        f"{sum(1 for v in byarea.values() for _, _, pr in v if pr.get('param_1266') and not pr.get('param_1292'))} structs carry a name (param_1266) but no reward text (param_1292). "
+                        f"{sum(1 for v in byarea.values() for _, _, pr in v if 'part of the' in pr.get('param_1292', ''))} carry a set line ('This Task is part of the <area> set'). "
+                        "None of these counts is 428, so the gap is not explained by unused rows; some tasks may be defined elsewhere. Left open.")
         else:
             w.fact("task-count", "stats", f"{wc} tasks.", [tsid] + cs, "settled")
     w.fact("cache-areas", "areas", "Task areas named in the cache (enum_3487): " + ", ".join(f"{k}={v}" for k, v in sorted(areas.items())) + "; areas with tasks: " + ", ".join(str(a) for a in sorted(byarea)),
@@ -1040,9 +1043,10 @@ def gen_areas():
     w = new_writer("area-multiway", "Multi-combat areas (multiway)", "area", False)
     wiki_facts(w, ["Multicombat area", "Multi-combat area"], "multicombat")
     b = S.cache("area").get("multiway")
-    if b:
-        w.fact("cache-multiway", "areas", f"all.area [multiway]: colour={b.get('colour')}, trigger={b.get('trigger')}; the only area entry with fields (the other 1243 are bare).",
-               [cite_cache(w, "area", "multiway")], "settled")
+    if b:  # area configs are 647 server config (rs-pack writes no client table for them)
+        w.fact("cache-multiway", "areas", "How 2011 marked a multi-combat zone to the player.", [], "unknown",
+               note=f"{S.SERVER_NOTE}: all.area [multiway] colour={b.get('colour')}, trigger={b.get('trigger')}; the only area entry with fields.",
+               needs="a May 2011 source for how multi-combat zones showed (wiki Multicombat area revision, a recording of the multi-combat icon)")
     emitted = set()
     add_handlers(w, [], [], emitted, files_re=r"skill_combat/scripts/multiway\.rs2")
     refs = S.engine_refs("multiway", 5) or S.engine_refs("multi_way", 5)
@@ -1109,8 +1113,9 @@ def gen_areas():
     w = new_writer("area-cache-bare", "Cache areas (all.area)", "area", False)
     ar = S.cache("area")
     bare = [k for k, b in ar.items() if not b.fields]
-    srcs = [cite_cache(w, "area", k) for k in ("multiway", *bare[:3]) if k in ar]
-    w.fact("area-count", "areas", f"all.area holds {len(ar)} entries; {len(bare)} are bare ({', '.join(bare[:3])} ...) with no fields; the rest: {', '.join(k for k in ar if k not in bare)}.", srcs, "settled")
+    w.fact("area-count", "areas", "Not a 2011 claim: a count of our area configs.", [], "unknown",
+           note=f"{S.SERVER_NOTE}: all.area holds {len(ar)} entries; {len(bare)} are bare ({', '.join(bare[:3])} ...) with no fields; the rest: {', '.join(k for k in ar if k not in bare)}.",
+           needs="Nothing to find: area configs are ours; the 2011 areas come from the wiki or recordings.")
     w.interaction("area-trigger", "area:cache", "enter a cache area", "unknown", [], "unknown",
                   impl_gap="the bare area_N entries carry no data; only [area,multiway] has a handler", needs="Which map regions the bare areas cover (client map-element data).")
     STATS["bare cache areas have no data"] += 1

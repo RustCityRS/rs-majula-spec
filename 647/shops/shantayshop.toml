@@ -37,26 +37,46 @@ ref = "npc:shantay"
 [[facts]]
 id = "inv"
 section = "identity"
-claim = "Shop inv 'shantayshop': 17 stock lines, size 17, specialist (allstock=no: buys only its own stock lines), restock=yes, scope=temp."
+claim = "Shop inv 'shantayshop': size 17."
 sources = ["cache-inv-shantayshop"]
 status = "settled"
 note = "cache: content/647/scripts/_unpack/all.inv:1529"
 
 [[facts]]
+id = "general"
+section = "identity"
+claim = "Specialist shop: buys only what it stocks (2011 wiki infobox general=no)."
+sources = ["wiki-shantaypassshop-553110"]
+status = "single"
+needs = "a second dated source (RuneHQ via Wayback, a 2011 recording of selling an unstocked item here)"
+note = "647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:1529 allstock=no agrees."
+
+[[facts]]
+id = "restock"
+section = "identity"
+claim = "How fast the stock refills after a player buys or sells."
+status = "unknown"
+needs = "a dated 2011 recording timing a restock, or a 2011 page giving the rate"
+note = "647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:1529 restock=yes."
+sources = []
+
+[[facts]]
 id = "personalised"
 section = "identity"
 claim = "Stock is personalised: each player has their own copy, and a bought or sold item changes only that player's stock (since 2 September 2009)."
-sources = ["cache-inv-shantayshop", "wiki-shop-553252"]
-status = "settled"
-note = "cache content/647/scripts/_unpack/all.inv:1529 block: scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
+sources = ["wiki-shop-553252"]
+status = "single"
+needs = "a second dated source (a 2011 recording of two players at one shop)"
+note = "Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\" 647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:1529 scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy."
 
 [[facts]]
 id = "currency"
 section = "identity"
 claim = "Currency: coins."
-sources = ["cache-inv-shantayshop"]
-status = "settled"
-note = "Ours: %shop_currency = coins (content/647/scripts/shop/scripts/shop.rs2:43); no shop here pays in another currency."
+sources = ["wiki-shantaypassshop-553110"]
+status = "single"
+needs = "a 2011 recording of this shop's window"
+note = "The 2011 wiki page's StoreLine prices are coin values and the page names no other currency. Ours: %shop_currency = coins (content/647/scripts/shop/scripts/shop.rs2:43)."
 
 [[facts]]
 id = "wiki-identity"
@@ -67,27 +87,21 @@ status = "single"
 needs = "a second dated source (RuneHQ via Wayback, a 2011 recording of the shop)"
 
 [[facts]]
-id = "members-stock"
-section = "stock"
-claim = "6 stock lines are members' items: water_skin4, water_skin0, desert_shirt, desert_robe, desert_boots, shantay_pass."
-sources = ["cache-inv-shantayshop"]
-status = "settled"
-
-[[facts]]
 id = "provenance"
 section = "other"
-claim = "Where the cache stock list came from (the inv's own comments): https://web.archive.org/web/20061024054651/http://runevillage.com:80/rs2Cities/city2AlKharid.php | this has the same layout as osrs, and this page was before the tourist trap rewrite. | so the shop probably isnt identical to rsc? Unless they remade the shop for spirit of elid (rope) | which i find unlikely. Ill make it the same as osrs for now, without the rope. | 2011's shop holds 17 (the cache's inventory 78; void-634's list): | it adds rope | 79"
-sources = ["cache-inv-shantayshop"]
-status = "settled"
-note = "Comments only: a URL here is a lead, not a 2011 source. See REVIEW/shops.md for non-2011 ones."
+claim = "Where our stock list came from (the inv's own comments)."
+status = "unknown"
+needs = "a 2011 source for this shop's stock list (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): https://web.archive.org/web/20061024054651/http://runevillage.com:80/rs2Cities/city2AlKharid.php | this has the same layout as osrs, and this page was before the tourist trap rewrite. | so the shop probably isnt identical to rsc? Unless they remade the shop for spirit of elid (rope) | which i find unlikely. Ill make it the same as osrs for now, without the rope. | 2011's shop holds 17 (the cache's inventory 78; void-634's list): | it adds rope | 79 (a URL here is a lead, not a 2011 source; see REVIEW/shops.md for non-2011 ones)"
+sources = []
 
 [[facts]]
 id = "keeper-shantay"
 section = "npcs"
-claim = "Shopkeeper Shantay (npc:shantay) opens this shop (owned_shop param); ops: op1 Talk-to."
-sources = ["cache-npc-shantay", "cache-inv-shantayshop"]
+claim = "Shopkeeper Shantay (npc:shantay): the 2011 wiki names Shantay as this shop's owner; cache ops: op1 Talk-to."
+sources = ["cache-npc-shantay", "wiki-shantaypassshop-553110"]
 status = "settled"
-note = "category=None"
+note = "Ours: opens the shop via owned_shop param (647 server config (not a 2011 source) for the owned_shop param and category=None)."
 
 [[facts]]
 id = "no-trade-op-shantay"
@@ -99,194 +113,173 @@ status = "settled"
 [[facts]]
 id = "prices-shantay"
 section = "stock"
-claim = "Shantay: shop_sell_multiplier=1000, shop_buy_multiplier=700, shop_delta=10, title 'Shantay Pass Shop'."
-sources = ["cache-npc-shantay"]
-status = "settled"
-note = "The shop pays cost * shop_buy_multiplier / 1000 at base stock, less shop_delta/1000 of cost per unit held over base (content/647/scripts/shop/scripts/shop.rs2:285). It sells at the item's cost up to 130% as stock runs out (content/647/scripts/shop/scripts/shop.rs2:223)."
+claim = "Shantay: what the shop pays and charges relative to the item's value."
+status = "unknown"
+needs = "a 2011 source giving this shop's buy and sell rates (wiki StoreLine Buy/Sell columns, a recording)"
+note = "647 server config (not a 2011 source): npc:shantay shop_sell_multiplier=1000, shop_buy_multiplier=700, shop_delta=10, title 'Shantay Pass Shop'. Ours: the shop pays cost * shop_buy_multiplier / 1000 at base stock, less shop_delta/1000 of cost per unit held over base (content/647/scripts/shop/scripts/shop.rs2:285); it sells at the item's cost up to 130% as stock runs out (content/647/scripts/shop/scripts/shop.rs2:223)."
+sources = []
 
 [[facts]]
 id = "price-rule"
 section = "stock"
 claim = "Buying from the shop: price = item cost while the shop holds at least its base stock, rising linearly to 130% at stock 0; items with no base stock sell at cost. Selling to the shop: cost * buy multiplier, falling as the shop's stock grows past base."
-sources = ["cache-inv-shantayshop"]
-status = "settled"
-note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content/647/scripts/shop/scripts/shop.rs2:238 (selling). The 130% is from 2011's clientscript 2720 (shop.rs2 comment); the cache does not hold it."
+status = "unknown"
+needs = "a 2011 source giving the numbers (a recording of prices changing as stock is bought out or sold in)"
+note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content/647/scripts/shop/scripts/shop.rs2:238 (selling). The 130% is from 2011's clientscript 2720 (shop.rs2 comment). Wiki 'Shop' rev 553252 describes it only in words: selling many of an item to a shop pays gradually less, and buying out its stock raises the price."
+sources = []
 
 [[facts]]
 id = "stock-water_skin4"
 section = "stock"
-claim = "Slot 1: Waterskin (4) (obj:water_skin4): base stock, cache 100 vs wiki 30."
-sources = ["cache-inv-shantayshop", "wiki-shantaypassshop-553110"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Waterskin (4): base stock 100"
-sources = ["cache-inv-shantayshop"]
-[[facts.alternatives]]
-claim = "Waterskin (4): base stock 30"
+claim = "Waterskin (4) (obj:water_skin4) is stocked, base stock 30 (2011 wiki StoreLine)."
 sources = ["wiki-shantaypassshop-553110"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=30, Sell=30, Buy=?. 647 server config (not a 2011 source): inv:shantayshop slot 1, base stock 100, third field 10 (content/647/scripts/_unpack/all.inv:1529). IMPL BUG: our base stock is 100, the 2011 wiki says 30."
 
 [[facts]]
 id = "stock-water_skin0"
 section = "stock"
-claim = "Slot 2: Waterskin (0) (obj:water_skin0): base stock, cache 100 vs wiki 30."
-sources = ["cache-inv-shantayshop", "wiki-shantaypassshop-553110"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Waterskin (0): base stock 100"
-sources = ["cache-inv-shantayshop"]
-[[facts.alternatives]]
-claim = "Waterskin (0): base stock 30"
+claim = "Waterskin (0) (obj:water_skin0) is stocked, base stock 30 (2011 wiki StoreLine)."
 sources = ["wiki-shantaypassshop-553110"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=30, Sell=15, Buy=?. 647 server config (not a 2011 source): inv:shantayshop slot 2, base stock 100, third field 10 (content/647/scripts/_unpack/all.inv:1529). IMPL BUG: our base stock is 100, the 2011 wiki says 30."
 
 [[facts]]
 id = "stock-jug_water"
 section = "stock"
-claim = "Slot 3: Jug of water (obj:jug_water), base stock 10; the cache stock line's third field is 100."
-sources = ["cache-inv-shantayshop", "wiki-shantaypassshop-553110"]
-status = "settled"
-note = "Wiki StoreLine: Stock=10, Sell=1, Buy=1."
+claim = "Jug of water (obj:jug_water) is stocked, base stock 10 (2011 wiki StoreLine)."
+sources = ["wiki-shantaypassshop-553110"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=1, Buy=1. 647 server config (not a 2011 source): inv:shantayshop slot 3, base stock 10, third field 100 (content/647/scripts/_unpack/all.inv:1529)."
 
 [[facts]]
 id = "stock-bowl_water"
 section = "stock"
-claim = "Slot 4: Bowl of water (obj:bowl_water), base stock 10; the cache stock line's third field is 100."
-sources = ["cache-inv-shantayshop", "wiki-shantaypassshop-553110"]
-status = "settled"
-note = "Wiki StoreLine: Stock=10, Sell=4, Buy=?."
+claim = "Bowl of water (obj:bowl_water) is stocked, base stock 10 (2011 wiki StoreLine)."
+sources = ["wiki-shantaypassshop-553110"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=4, Buy=?. 647 server config (not a 2011 source): inv:shantayshop slot 4, base stock 10, third field 100 (content/647/scripts/_unpack/all.inv:1529)."
 
 [[facts]]
 id = "stock-bucket_water"
 section = "stock"
-claim = "Slot 5: Bucket of water (obj:bucket_water), base stock 10; the cache stock line's third field is 100."
-sources = ["cache-inv-shantayshop", "wiki-shantaypassshop-553110"]
-status = "settled"
-note = "Wiki StoreLine: Stock=10, Sell=6, Buy=?."
+claim = "Bucket of water (obj:bucket_water) is stocked, base stock 10 (2011 wiki StoreLine)."
+sources = ["wiki-shantaypassshop-553110"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=6, Buy=?. 647 server config (not a 2011 source): inv:shantayshop slot 5, base stock 10, third field 100 (content/647/scripts/_unpack/all.inv:1529)."
 
 [[facts]]
 id = "stock-knife"
 section = "stock"
-claim = "Slot 6: Knife (obj:knife), base stock 10; the cache stock line's third field is 100."
-sources = ["cache-inv-shantayshop", "wiki-shantaypassshop-553110"]
-status = "settled"
-note = "Wiki StoreLine: Stock=10, Sell=25, Buy=15."
+claim = "Knife (obj:knife) is stocked, base stock 10 (2011 wiki StoreLine)."
+sources = ["wiki-shantaypassshop-553110"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=25, Buy=15. 647 server config (not a 2011 source): inv:shantayshop slot 6, base stock 10, third field 100 (content/647/scripts/_unpack/all.inv:1529)."
 
 [[facts]]
 id = "stock-desert_shirt"
 section = "stock"
-claim = "Slot 7: Desert shirt (obj:desert_shirt), base stock 10; the cache stock line's third field is 500."
-sources = ["cache-inv-shantayshop", "wiki-shantaypassshop-553110"]
-status = "settled"
-note = "Wiki StoreLine: Stock=10, Sell=40, Buy=?."
+claim = "Desert shirt (obj:desert_shirt) is stocked, base stock 10 (2011 wiki StoreLine)."
+sources = ["wiki-shantaypassshop-553110"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=40, Buy=?. 647 server config (not a 2011 source): inv:shantayshop slot 7, base stock 10, third field 500 (content/647/scripts/_unpack/all.inv:1529)."
 
 [[facts]]
 id = "stock-desert_robe"
 section = "stock"
-claim = "Slot 8: Desert robe (obj:desert_robe), base stock 10; the cache stock line's third field is 500."
-sources = ["cache-inv-shantayshop", "wiki-shantaypassshop-553110"]
-status = "settled"
-note = "Wiki StoreLine: Stock=10, Sell=40, Buy=?."
+claim = "Desert robe (obj:desert_robe) is stocked, base stock 10 (2011 wiki StoreLine)."
+sources = ["wiki-shantaypassshop-553110"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=40, Buy=?. 647 server config (not a 2011 source): inv:shantayshop slot 8, base stock 10, third field 500 (content/647/scripts/_unpack/all.inv:1529)."
 
 [[facts]]
 id = "stock-desert_boots"
 section = "stock"
-claim = "Slot 9: Desert boots (obj:desert_boots), base stock 10; the cache stock line's third field is 500."
-sources = ["cache-inv-shantayshop", "wiki-shantaypassshop-553110"]
-status = "settled"
-note = "Wiki StoreLine: Stock=10, Sell=20, Buy=?."
+claim = "Desert boots (obj:desert_boots) is stocked, base stock 10 (2011 wiki StoreLine)."
+sources = ["wiki-shantaypassshop-553110"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=20, Buy=?. 647 server config (not a 2011 source): inv:shantayshop slot 9, base stock 10, third field 500 (content/647/scripts/_unpack/all.inv:1529)."
 
 [[facts]]
 id = "stock-bronze_bar"
 section = "stock"
-claim = "Slot 10: Bronze bar (obj:bronze_bar): base stock, cache 10 vs wiki 0."
-sources = ["cache-inv-shantayshop", "wiki-shantaypassshop-553110"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Bronze bar: base stock 10"
-sources = ["cache-inv-shantayshop"]
-[[facts.alternatives]]
-claim = "Bronze bar: base stock 0"
+claim = "Bronze bar (obj:bronze_bar) is stocked, base stock 0 (2011 wiki StoreLine)."
 sources = ["wiki-shantaypassshop-553110"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=0, Sell=8, Buy=?. 647 server config (not a 2011 source): inv:shantayshop slot 10, base stock 10, third field 500 (content/647/scripts/_unpack/all.inv:1529). IMPL BUG: our base stock is 10, the 2011 wiki says 0."
 
 [[facts]]
 id = "stock-feather"
 section = "stock"
-claim = "Slot 11: Feather (obj:feather): base stock, cache 500 vs wiki 1000."
-sources = ["cache-inv-shantayshop", "wiki-shantaypassshop-553110"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Feather: base stock 500"
-sources = ["cache-inv-shantayshop"]
-[[facts.alternatives]]
-claim = "Feather: base stock 1000"
+claim = "Feather (obj:feather) is stocked, base stock 1000 (2011 wiki StoreLine)."
 sources = ["wiki-shantaypassshop-553110"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=1000, Sell=6, Buy=?. 647 server config (not a 2011 source): inv:shantayshop slot 11, base stock 500, third field 50 (content/647/scripts/_unpack/all.inv:1529). IMPL BUG: our base stock is 500, the 2011 wiki says 1000."
 
 [[facts]]
 id = "stock-hammer"
 section = "stock"
-claim = "Slot 12: Hammer (obj:hammer), base stock 10; the cache stock line's third field is 500."
-sources = ["cache-inv-shantayshop", "wiki-shantaypassshop-553110"]
-status = "settled"
-note = "Wiki StoreLine: Stock=10, Sell=13, Buy=?."
+claim = "Hammer (obj:hammer) is stocked, base stock 10 (2011 wiki StoreLine)."
+sources = ["wiki-shantaypassshop-553110"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=13, Buy=?. 647 server config (not a 2011 source): inv:shantayshop slot 12, base stock 10, third field 500 (content/647/scripts/_unpack/all.inv:1529)."
 
 [[facts]]
 id = "stock-bucket_empty"
 section = "stock"
-claim = "Slot 13: Bucket (obj:bucket_empty): base stock, cache 0 vs wiki 30."
-sources = ["cache-inv-shantayshop", "wiki-shantaypassshop-553110"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Bucket: base stock 0"
-sources = ["cache-inv-shantayshop"]
-[[facts.alternatives]]
-claim = "Bucket: base stock 30"
+claim = "Bucket (obj:bucket_empty) is stocked, base stock 30 (2011 wiki StoreLine)."
 sources = ["wiki-shantaypassshop-553110"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=30, Sell=2, Buy=?. 647 server config (not a 2011 source): inv:shantayshop slot 13, base stock 0, third field 100 (content/647/scripts/_unpack/all.inv:1529). IMPL BUG: our base stock is 0, the 2011 wiki says 30."
 
 [[facts]]
 id = "stock-bowl_empty"
 section = "stock"
-claim = "Slot 14: Bowl (obj:bowl_empty): base stock, cache 0 vs wiki 10."
-sources = ["cache-inv-shantayshop", "wiki-shantaypassshop-553110"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Bowl: base stock 0"
-sources = ["cache-inv-shantayshop"]
-[[facts.alternatives]]
-claim = "Bowl: base stock 10"
+claim = "Bowl (obj:bowl_empty) is stocked, base stock 10 (2011 wiki StoreLine)."
 sources = ["wiki-shantaypassshop-553110"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=4, Buy=?. 647 server config (not a 2011 source): inv:shantayshop slot 14, base stock 0, third field 100 (content/647/scripts/_unpack/all.inv:1529). IMPL BUG: our base stock is 0, the 2011 wiki says 10."
 
 [[facts]]
 id = "stock-jug_empty"
 section = "stock"
-claim = "Slot 15: Jug (obj:jug_empty): base stock, cache 0 vs wiki 10."
-sources = ["cache-inv-shantayshop", "wiki-shantaypassshop-553110"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Jug: base stock 0"
-sources = ["cache-inv-shantayshop"]
-[[facts.alternatives]]
-claim = "Jug: base stock 10"
+claim = "Jug (obj:jug_empty) is stocked, base stock 10 (2011 wiki StoreLine)."
 sources = ["wiki-shantaypassshop-553110"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=1, Buy=1. 647 server config (not a 2011 source): inv:shantayshop slot 15, base stock 0, third field 100 (content/647/scripts/_unpack/all.inv:1529). IMPL BUG: our base stock is 0, the 2011 wiki says 10."
 
 [[facts]]
 id = "stock-shantay_pass"
 section = "stock"
-claim = "Slot 16: Shantay pass (obj:shantay_pass): base stock, cache 500 vs wiki 300."
-sources = ["cache-inv-shantayshop", "wiki-shantaypassshop-553110"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Shantay pass: base stock 500"
-sources = ["cache-inv-shantayshop"]
-[[facts.alternatives]]
-claim = "Shantay pass: base stock 300"
+claim = "Shantay pass (obj:shantay_pass) is stocked, base stock 300 (2011 wiki StoreLine)."
 sources = ["wiki-shantaypassshop-553110"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=300, Sell=5, Buy=N/A. 647 server config (not a 2011 source): inv:shantayshop slot 16, base stock 500, third field 1 (content/647/scripts/_unpack/all.inv:1529). IMPL BUG: our base stock is 500, the 2011 wiki says 300."
 
 [[facts]]
 id = "stock-rope"
 section = "stock"
-claim = "Slot 17: Rope (obj:rope), base stock 100; the cache stock line's third field is 100."
-sources = ["cache-inv-shantayshop", "wiki-shantaypassshop-553110"]
-status = "settled"
-note = "Wiki StoreLine: Stock=100, Sell=18, Buy=?."
+claim = "Rope (obj:rope) is stocked, base stock 100 (2011 wiki StoreLine)."
+sources = ["wiki-shantaypassshop-553110"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=100, Sell=18, Buy=?. 647 server config (not a 2011 source): inv:shantayshop slot 17, base stock 100, third field 100 (content/647/scripts/_unpack/all.inv:1529)."
 
 [[interactions]]
 id = "shantay-op1"

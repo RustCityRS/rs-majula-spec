@@ -44,26 +44,46 @@ url = "https://web.archive.org/web/20110104001321/http://www.runescape.com/kbase
 [[facts]]
 id = "inv"
 section = "identity"
-claim = "Shop inv 'runeshop': 8 stock lines, size 8, specialist (allstock=no: buys only its own stock lines), restock=yes, scope=temp."
+claim = "Shop inv 'runeshop': size 8."
 sources = ["cache-inv-runeshop"]
 status = "settled"
 note = "cache: content/647/scripts/_unpack/all.inv:97"
 
 [[facts]]
+id = "general"
+section = "identity"
+claim = "Specialist shop: buys only what it stocks (2011 wiki infobox general=no)."
+sources = ["wiki-auburysruneshop-520084"]
+status = "single"
+needs = "a second dated source (RuneHQ via Wayback, a 2011 recording of selling an unstocked item here)"
+note = "647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:97 allstock=no agrees."
+
+[[facts]]
+id = "restock"
+section = "identity"
+claim = "How fast the stock refills after a player buys or sells."
+status = "unknown"
+needs = "a dated 2011 recording timing a restock, or a 2011 page giving the rate"
+note = "647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:97 restock=yes."
+sources = []
+
+[[facts]]
 id = "personalised"
 section = "identity"
 claim = "Stock is personalised: each player has their own copy, and a bought or sold item changes only that player's stock (since 2 September 2009)."
-sources = ["cache-inv-runeshop", "wiki-shop-553252"]
-status = "settled"
-note = "cache content/647/scripts/_unpack/all.inv:97 block: scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
+sources = ["wiki-shop-553252"]
+status = "single"
+needs = "a second dated source (a 2011 recording of two players at one shop)"
+note = "Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\" 647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:97 scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy."
 
 [[facts]]
 id = "currency"
 section = "identity"
 claim = "Currency: coins."
-sources = ["cache-inv-runeshop"]
-status = "settled"
-note = "Ours: %shop_currency = coins (content/647/scripts/shop/scripts/shop.rs2:43); no shop here pays in another currency."
+sources = ["wiki-auburysruneshop-520084"]
+status = "single"
+needs = "a 2011 recording of this shop's window"
+note = "The 2011 wiki page's StoreLine prices are coin values and the page names no other currency. Ours: %shop_currency = coins (content/647/scripts/shop/scripts/shop.rs2:43)."
 
 [[facts]]
 id = "wiki-identity"
@@ -76,98 +96,109 @@ needs = "a second dated source (RuneHQ via Wayback, a 2011 recording of the shop
 [[facts]]
 id = "provenance"
 section = "other"
-claim = "Where the cache stock list came from (the inv's own comments): https://storage.googleapis.com/tannerdino/images/varrock12.png | change per 1.25%. Unsure on deathrunes | 2011's: base stock from the wiki's \"Aubury's Rune Shop\" rev 520084 (2011-04-11); its Sell=0 air and mind rune lines are free samples, not stock. | 2011's counts: wiki Aubury's Rune Shop rev 520084 (mirror timestamp 2011-04-11), its stock table's Stock | column (300 of each of fire, water, air and earth; 100 mind and body; 30 chaos; 10 death). 289's were 2000 and 1000 | 6"
-sources = ["cache-inv-runeshop"]
-status = "settled"
-note = "Comments only: a URL here is a lead, not a 2011 source. See REVIEW/shops.md for non-2011 ones."
+claim = "Where our stock list came from (the inv's own comments)."
+status = "unknown"
+needs = "a 2011 source for this shop's stock list (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): https://storage.googleapis.com/tannerdino/images/varrock12.png | change per 1.25%. Unsure on deathrunes | 2011's: base stock from the wiki's \"Aubury's Rune Shop\" rev 520084 (2011-04-11); its Sell=0 air and mind rune lines are free samples, not stock. | 2011's counts: wiki Aubury's Rune Shop rev 520084 (mirror timestamp 2011-04-11), its stock table's Stock | column (300 of each of fire, water, air and earth; 100 mind and body; 30 chaos; 10 death). 289's were 2000 and 1000 | 6 (a URL here is a lead, not a 2011 source; see REVIEW/shops.md for non-2011 ones)"
+sources = []
 
 [[facts]]
 id = "keeper-varrock_rune_seller"
 section = "npcs"
-claim = "Shopkeeper Aubury (npc:varrock_rune_seller) opens this shop (owned_shop param); ops: op1 Talk-to; op4 Trade; op5 Teleport."
-sources = ["cache-npc-varrock_rune_seller", "cache-inv-runeshop"]
+claim = "Shopkeeper Aubury (npc:varrock_rune_seller): the 2011 wiki names Aubury as this shop's owner; cache ops: op1 Talk-to; op4 Trade; op5 Teleport."
+sources = ["cache-npc-varrock_rune_seller", "wiki-auburysruneshop-520084"]
 status = "settled"
-note = "category=shop_keeper"
+note = "Ours: opens the shop via owned_shop param (647 server config (not a 2011 source) for the owned_shop param and category=shop_keeper)."
 
 [[facts]]
 id = "prices-varrock_rune_seller"
 section = "stock"
-claim = "Aubury: shop_sell_multiplier=1000, shop_buy_multiplier=600, shop_delta=10, title 'Aubury's Rune Shop.'."
-sources = ["cache-npc-varrock_rune_seller"]
-status = "settled"
-note = "The shop pays cost * shop_buy_multiplier / 1000 at base stock, less shop_delta/1000 of cost per unit held over base (content/647/scripts/shop/scripts/shop.rs2:285). It sells at the item's cost up to 130% as stock runs out (content/647/scripts/shop/scripts/shop.rs2:223)."
+claim = "Aubury: what the shop pays and charges relative to the item's value."
+status = "unknown"
+needs = "a 2011 source giving this shop's buy and sell rates (wiki StoreLine Buy/Sell columns, a recording)"
+note = "647 server config (not a 2011 source): npc:varrock_rune_seller shop_sell_multiplier=1000, shop_buy_multiplier=600, shop_delta=10, title 'Aubury's Rune Shop.'. Ours: the shop pays cost * shop_buy_multiplier / 1000 at base stock, less shop_delta/1000 of cost per unit held over base (content/647/scripts/shop/scripts/shop.rs2:285); it sells at the item's cost up to 130% as stock runs out (content/647/scripts/shop/scripts/shop.rs2:223)."
+sources = []
 
 [[facts]]
 id = "price-rule"
 section = "stock"
 claim = "Buying from the shop: price = item cost while the shop holds at least its base stock, rising linearly to 130% at stock 0; items with no base stock sell at cost. Selling to the shop: cost * buy multiplier, falling as the shop's stock grows past base."
-sources = ["cache-inv-runeshop"]
-status = "settled"
-note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content/647/scripts/shop/scripts/shop.rs2:238 (selling). The 130% is from 2011's clientscript 2720 (shop.rs2 comment); the cache does not hold it."
+status = "unknown"
+needs = "a 2011 source giving the numbers (a recording of prices changing as stock is bought out or sold in)"
+note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content/647/scripts/shop/scripts/shop.rs2:238 (selling). The 130% is from 2011's clientscript 2720 (shop.rs2 comment). Wiki 'Shop' rev 553252 describes it only in words: selling many of an item to a shop pays gradually less, and buying out its stock raises the price."
+sources = []
 
 [[facts]]
 id = "stock-firerune"
 section = "stock"
-claim = "Slot 1: Fire rune (obj:firerune), base stock 300; the cache stock line's third field is 10."
-sources = ["cache-inv-runeshop", "wiki-auburysruneshop-520084"]
-status = "settled"
-note = "Wiki StoreLine: Stock=300, Sell=17, Buy=10."
+claim = "Fire rune (obj:firerune) is stocked, base stock 300 (2011 wiki StoreLine)."
+sources = ["wiki-auburysruneshop-520084"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=300, Sell=17, Buy=10. 647 server config (not a 2011 source): inv:runeshop slot 1, base stock 300, third field 10 (content/647/scripts/_unpack/all.inv:97)."
 
 [[facts]]
 id = "stock-waterrune"
 section = "stock"
-claim = "Slot 2: Water rune (obj:waterrune), base stock 300; the cache stock line's third field is 10."
-sources = ["cache-inv-runeshop", "wiki-auburysruneshop-520084"]
-status = "settled"
-note = "Wiki StoreLine: Stock=300, Sell=17, Buy=10."
+claim = "Water rune (obj:waterrune) is stocked, base stock 300 (2011 wiki StoreLine)."
+sources = ["wiki-auburysruneshop-520084"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=300, Sell=17, Buy=10. 647 server config (not a 2011 source): inv:runeshop slot 2, base stock 300, third field 10 (content/647/scripts/_unpack/all.inv:97)."
 
 [[facts]]
 id = "stock-airrune"
 section = "stock"
-claim = "Slot 3: Air rune (obj:airrune), base stock 300; the cache stock line's third field is 10."
-sources = ["cache-inv-runeshop", "wiki-auburysruneshop-520084"]
-status = "settled"
-note = "Wiki StoreLine: Stock=300, Sell=17, Buy=10."
+claim = "Air rune (obj:airrune) is stocked, base stock 300 (2011 wiki StoreLine)."
+sources = ["wiki-auburysruneshop-520084"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=300, Sell=17, Buy=10. 647 server config (not a 2011 source): inv:runeshop slot 3, base stock 300, third field 10 (content/647/scripts/_unpack/all.inv:97)."
 
 [[facts]]
 id = "stock-earthrune"
 section = "stock"
-claim = "Slot 4: Earth rune (obj:earthrune), base stock 300; the cache stock line's third field is 10."
-sources = ["cache-inv-runeshop", "wiki-auburysruneshop-520084"]
-status = "settled"
-note = "Wiki StoreLine: Stock=300, Sell=17, Buy=10."
+claim = "Earth rune (obj:earthrune) is stocked, base stock 300 (2011 wiki StoreLine)."
+sources = ["wiki-auburysruneshop-520084"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=300, Sell=17, Buy=10. 647 server config (not a 2011 source): inv:runeshop slot 4, base stock 300, third field 10 (content/647/scripts/_unpack/all.inv:97)."
 
 [[facts]]
 id = "stock-mindrune"
 section = "stock"
-claim = "Slot 5: Mind rune (obj:mindrune), base stock 100; the cache stock line's third field is 10."
-sources = ["cache-inv-runeshop", "wiki-auburysruneshop-520084"]
-status = "settled"
-note = "Wiki StoreLine: Stock=100, Sell=17, Buy=10."
+claim = "Mind rune (obj:mindrune) is stocked, base stock 100 (2011 wiki StoreLine)."
+sources = ["wiki-auburysruneshop-520084"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=100, Sell=17, Buy=10. 647 server config (not a 2011 source): inv:runeshop slot 5, base stock 100, third field 10 (content/647/scripts/_unpack/all.inv:97)."
 
 [[facts]]
 id = "stock-bodyrune"
 section = "stock"
-claim = "Slot 6: Body rune (obj:bodyrune), base stock 100; the cache stock line's third field is 10."
-sources = ["cache-inv-runeshop", "wiki-auburysruneshop-520084"]
-status = "settled"
-note = "Wiki StoreLine: Stock=100, Sell=16, Buy=9."
+claim = "Body rune (obj:bodyrune) is stocked, base stock 100 (2011 wiki StoreLine)."
+sources = ["wiki-auburysruneshop-520084"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=100, Sell=16, Buy=9. 647 server config (not a 2011 source): inv:runeshop slot 6, base stock 100, third field 10 (content/647/scripts/_unpack/all.inv:97)."
 
 [[facts]]
 id = "stock-chaosrune"
 section = "stock"
-claim = "Slot 7: Chaos rune (obj:chaosrune), base stock 30; the cache stock line's third field is 100."
-sources = ["cache-inv-runeshop", "wiki-auburysruneshop-520084"]
-status = "settled"
-note = "Wiki StoreLine: Stock=30, Sell=140, Buy=84."
+claim = "Chaos rune (obj:chaosrune) is stocked, base stock 30 (2011 wiki StoreLine)."
+sources = ["wiki-auburysruneshop-520084"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=30, Sell=140, Buy=84. 647 server config (not a 2011 source): inv:runeshop slot 7, base stock 30, third field 100 (content/647/scripts/_unpack/all.inv:97)."
 
 [[facts]]
 id = "stock-deathrune"
 section = "stock"
-claim = "Slot 8: Death rune (obj:deathrune), base stock 10; the cache stock line's third field is 150."
-sources = ["cache-inv-runeshop", "wiki-auburysruneshop-520084"]
-status = "settled"
-note = "Wiki StoreLine: Stock=10, Sell=310, Buy=186."
+claim = "Death rune (obj:deathrune) is stocked, base stock 10 (2011 wiki StoreLine)."
+sources = ["wiki-auburysruneshop-520084"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=310, Buy=186. 647 server config (not a 2011 source): inv:runeshop slot 8, base stock 10, third field 150 (content/647/scripts/_unpack/all.inv:97)."
 
 [[interactions]]
 id = "varrock_rune_seller-op1"

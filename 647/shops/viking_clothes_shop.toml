@@ -44,26 +44,46 @@ url = "https://web.archive.org/web/20110104001321/http://www.runescape.com/kbase
 [[facts]]
 id = "inv"
 section = "identity"
-claim = "Shop inv 'viking_clothes_shop': 21 stock lines, size 21, specialist (allstock=no: buys only its own stock lines), restock=yes, scope=temp."
+claim = "Shop inv 'viking_clothes_shop': size 21."
 sources = ["cache-inv-viking_clothes_shop"]
 status = "settled"
 note = "cache: content/647/scripts/_unpack/all.inv:2657"
 
 [[facts]]
+id = "general"
+section = "identity"
+claim = "Specialist shop: buys only what it stocks (2011 wiki infobox general=no)."
+sources = ["wiki-yrsasaccoutrements-562474"]
+status = "single"
+needs = "a second dated source (RuneHQ via Wayback, a 2011 recording of selling an unstocked item here)"
+note = "647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:2657 allstock=no agrees."
+
+[[facts]]
+id = "restock"
+section = "identity"
+claim = "How fast the stock refills after a player buys or sells."
+status = "unknown"
+needs = "a dated 2011 recording timing a restock, or a 2011 page giving the rate"
+note = "647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:2657 restock=yes."
+sources = []
+
+[[facts]]
 id = "personalised"
 section = "identity"
 claim = "Stock is personalised: each player has their own copy, and a bought or sold item changes only that player's stock (since 2 September 2009)."
-sources = ["cache-inv-viking_clothes_shop", "wiki-shop-553252"]
-status = "settled"
-note = "cache content/647/scripts/_unpack/all.inv:2657 block: scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
+sources = ["wiki-shop-553252"]
+status = "single"
+needs = "a second dated source (a 2011 recording of two players at one shop)"
+note = "Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\" 647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:2657 scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy."
 
 [[facts]]
 id = "currency"
 section = "identity"
 claim = "Currency: coins."
-sources = ["cache-inv-viking_clothes_shop"]
-status = "settled"
+status = "unknown"
+needs = "a 2011 page or recording naming what this shop takes"
 note = "Ours: %shop_currency = coins (content/647/scripts/shop/scripts/shop.rs2:43); no shop here pays in another currency."
+sources = []
 
 [[facts]]
 id = "wiki-identity"
@@ -74,190 +94,228 @@ status = "single"
 needs = "a second dated source (RuneHQ via Wayback, a 2011 recording of the shop)"
 
 [[facts]]
-id = "members-stock"
-section = "stock"
-claim = "21 stock lines are members' items: viking_top_blue, viking_top_red, viking_top_darkbrown, viking_top_green, viking_top_beige, vikingrobetop, vikingrobebottom, vikinghat, vikingboots, vikinggloves, viking_cloak_brown, viking_cloak_lightbrown ...."
-sources = ["cache-inv-viking_clothes_shop"]
-status = "settled"
-
-[[facts]]
 id = "provenance"
 section = "other"
-claim = "Where the cache stock list came from (the inv's own comments): https://web.archive.org/web/20060518195603/http://runevillage.com/rs2Cities/city2Rellekka.php | 209"
-sources = ["cache-inv-viking_clothes_shop"]
-status = "settled"
-note = "Comments only: a URL here is a lead, not a 2011 source. See REVIEW/shops.md for non-2011 ones."
+claim = "Where our stock list came from (the inv's own comments)."
+status = "unknown"
+needs = "a 2011 source for this shop's stock list (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): https://web.archive.org/web/20060518195603/http://runevillage.com/rs2Cities/city2Rellekka.php | 209 (a URL here is a lead, not a 2011 source; see REVIEW/shops.md for non-2011 ones)"
+sources = []
 
 [[facts]]
 id = "keeper-viking_clothing_shopkeeper"
 section = "npcs"
-claim = "Shopkeeper Yrsa (npc:viking_clothing_shopkeeper) opens this shop (owned_shop param); ops: op1 Talk-to; op3 Trade; op4 Change-shoes."
-sources = ["cache-npc-viking_clothing_shopkeeper", "cache-inv-viking_clothes_shop"]
+claim = "Shopkeeper Yrsa (npc:viking_clothing_shopkeeper): the 2011 wiki names Yrsa as this shop's owner; cache ops: op1 Talk-to; op3 Trade; op4 Change-shoes."
+sources = ["cache-npc-viking_clothing_shopkeeper", "wiki-yrsasaccoutrements-562474"]
 status = "settled"
-note = "category=shop_keeper"
+note = "Ours: opens the shop via owned_shop param (647 server config (not a 2011 source) for the owned_shop param and category=shop_keeper)."
 
 [[facts]]
 id = "prices-viking_clothing_shopkeeper"
 section = "stock"
-claim = "Yrsa: shop_sell_multiplier=1300, shop_buy_multiplier=700, shop_delta=30, title 'Yrsa's Accountrements'."
-sources = ["cache-npc-viking_clothing_shopkeeper"]
-status = "settled"
-note = "The shop pays cost * shop_buy_multiplier / 1000 at base stock, less shop_delta/1000 of cost per unit held over base (content/647/scripts/shop/scripts/shop.rs2:285). It sells at the item's cost up to 130% as stock runs out (content/647/scripts/shop/scripts/shop.rs2:223)."
+claim = "Yrsa: what the shop pays and charges relative to the item's value."
+status = "unknown"
+needs = "a 2011 source giving this shop's buy and sell rates (wiki StoreLine Buy/Sell columns, a recording)"
+note = "647 server config (not a 2011 source): npc:viking_clothing_shopkeeper shop_sell_multiplier=1300, shop_buy_multiplier=700, shop_delta=30, title 'Yrsa's Accountrements'. Ours: the shop pays cost * shop_buy_multiplier / 1000 at base stock, less shop_delta/1000 of cost per unit held over base (content/647/scripts/shop/scripts/shop.rs2:285); it sells at the item's cost up to 130% as stock runs out (content/647/scripts/shop/scripts/shop.rs2:223)."
+sources = []
 
 [[facts]]
 id = "price-rule"
 section = "stock"
 claim = "Buying from the shop: price = item cost while the shop holds at least its base stock, rising linearly to 130% at stock 0; items with no base stock sell at cost. Selling to the shop: cost * buy multiplier, falling as the shop's stock grows past base."
-sources = ["cache-inv-viking_clothes_shop"]
-status = "settled"
-note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content/647/scripts/shop/scripts/shop.rs2:238 (selling). The 130% is from 2011's clientscript 2720 (shop.rs2 comment); the cache does not hold it."
+status = "unknown"
+needs = "a 2011 source giving the numbers (a recording of prices changing as stock is bought out or sold in)"
+note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content/647/scripts/shop/scripts/shop.rs2:238 (selling). The 130% is from 2011's clientscript 2720 (shop.rs2 comment). Wiki 'Shop' rev 553252 describes it only in words: selling many of an item to a shop pays gradually less, and buying out its stock raises the price."
+sources = []
 
 [[facts]]
 id = "stock-viking_top_blue"
 section = "stock"
-claim = "Slot 1: Fremennik shirt (obj:viking_top_blue), base stock 5; the cache stock line's third field is 100."
-sources = ["cache-inv-viking_clothes_shop"]
-status = "settled"
+claim = "Fremennik shirt (obj:viking_top_blue) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:viking_clothes_shop slot 1, base stock 5, third field 100 (content/647/scripts/_unpack/all.inv:2657)."
+sources = []
 
 [[facts]]
 id = "stock-viking_top_red"
 section = "stock"
-claim = "Slot 2: Fremennik shirt (obj:viking_top_red), base stock 5; the cache stock line's third field is 100."
-sources = ["cache-inv-viking_clothes_shop"]
-status = "settled"
+claim = "Fremennik shirt (obj:viking_top_red) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:viking_clothes_shop slot 2, base stock 5, third field 100 (content/647/scripts/_unpack/all.inv:2657)."
+sources = []
 
 [[facts]]
 id = "stock-viking_top_darkbrown"
 section = "stock"
-claim = "Slot 3: Fremennik shirt (obj:viking_top_darkbrown), base stock 5; the cache stock line's third field is 100."
-sources = ["cache-inv-viking_clothes_shop"]
-status = "settled"
+claim = "Fremennik shirt (obj:viking_top_darkbrown) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:viking_clothes_shop slot 3, base stock 5, third field 100 (content/647/scripts/_unpack/all.inv:2657)."
+sources = []
 
 [[facts]]
 id = "stock-viking_top_green"
 section = "stock"
-claim = "Slot 4: Fremennik shirt (obj:viking_top_green), base stock 5; the cache stock line's third field is 100."
-sources = ["cache-inv-viking_clothes_shop"]
-status = "settled"
+claim = "Fremennik shirt (obj:viking_top_green) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:viking_clothes_shop slot 4, base stock 5, third field 100 (content/647/scripts/_unpack/all.inv:2657)."
+sources = []
 
 [[facts]]
 id = "stock-viking_top_beige"
 section = "stock"
-claim = "Slot 5: Fremennik shirt (obj:viking_top_beige), base stock 5; the cache stock line's third field is 100."
-sources = ["cache-inv-viking_clothes_shop"]
-status = "settled"
+claim = "Fremennik shirt (obj:viking_top_beige) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:viking_clothes_shop slot 5, base stock 5, third field 100 (content/647/scripts/_unpack/all.inv:2657)."
+sources = []
 
 [[facts]]
 id = "stock-vikingrobetop"
 section = "stock"
-claim = "Slot 6: Fremennik robe (obj:vikingrobetop), base stock 5; the cache stock line's third field is 100."
-sources = ["cache-inv-viking_clothes_shop"]
-status = "settled"
+claim = "Fremennik robe (obj:vikingrobetop) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:viking_clothes_shop slot 6, base stock 5, third field 100 (content/647/scripts/_unpack/all.inv:2657)."
+sources = []
 
 [[facts]]
 id = "stock-vikingrobebottom"
 section = "stock"
-claim = "Slot 7: Fremennik skirt (obj:vikingrobebottom), base stock 5; the cache stock line's third field is 100."
-sources = ["cache-inv-viking_clothes_shop"]
-status = "settled"
+claim = "Fremennik skirt (obj:vikingrobebottom) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:viking_clothes_shop slot 7, base stock 5, third field 100 (content/647/scripts/_unpack/all.inv:2657)."
+sources = []
 
 [[facts]]
 id = "stock-vikinghat"
 section = "stock"
-claim = "Slot 8: Fremennik hat (obj:vikinghat), base stock 5; the cache stock line's third field is 100."
-sources = ["cache-inv-viking_clothes_shop"]
-status = "settled"
+claim = "Fremennik hat (obj:vikinghat) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:viking_clothes_shop slot 8, base stock 5, third field 100 (content/647/scripts/_unpack/all.inv:2657)."
+sources = []
 
 [[facts]]
 id = "stock-vikingboots"
 section = "stock"
-claim = "Slot 9: Fremennik boots (obj:vikingboots), base stock 5; the cache stock line's third field is 100."
-sources = ["cache-inv-viking_clothes_shop"]
-status = "settled"
+claim = "Fremennik boots (obj:vikingboots) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:viking_clothes_shop slot 9, base stock 5, third field 100 (content/647/scripts/_unpack/all.inv:2657)."
+sources = []
 
 [[facts]]
 id = "stock-vikinggloves"
 section = "stock"
-claim = "Slot 10: Gloves (obj:vikinggloves), base stock 5; the cache stock line's third field is 100."
-sources = ["cache-inv-viking_clothes_shop"]
-status = "settled"
+claim = "Gloves (obj:vikinggloves) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:viking_clothes_shop slot 10, base stock 5, third field 100 (content/647/scripts/_unpack/all.inv:2657)."
+sources = []
 
 [[facts]]
 id = "stock-viking_cloak_brown"
 section = "stock"
-claim = "Slot 11: Fremennik cloak (obj:viking_cloak_brown), base stock 5; the cache stock line's third field is 100."
-sources = ["cache-inv-viking_clothes_shop"]
-status = "settled"
+claim = "Fremennik cloak (obj:viking_cloak_brown) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:viking_clothes_shop slot 11, base stock 5, third field 100 (content/647/scripts/_unpack/all.inv:2657)."
+sources = []
 
 [[facts]]
 id = "stock-viking_cloak_lightbrown"
 section = "stock"
-claim = "Slot 12: Fremennik cloak (obj:viking_cloak_lightbrown), base stock 5; the cache stock line's third field is 100."
-sources = ["cache-inv-viking_clothes_shop"]
-status = "settled"
+claim = "Fremennik cloak (obj:viking_cloak_lightbrown) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:viking_clothes_shop slot 12, base stock 5, third field 100 (content/647/scripts/_unpack/all.inv:2657)."
+sources = []
 
 [[facts]]
 id = "stock-viking_cloak_darkbrown"
 section = "stock"
-claim = "Slot 13: Fremennik cloak (obj:viking_cloak_darkbrown), base stock 5; the cache stock line's third field is 100."
-sources = ["cache-inv-viking_clothes_shop"]
-status = "settled"
+claim = "Fremennik cloak (obj:viking_cloak_darkbrown) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:viking_clothes_shop slot 13, base stock 5, third field 100 (content/647/scripts/_unpack/all.inv:2657)."
+sources = []
 
 [[facts]]
 id = "stock-viking_cloak_green"
 section = "stock"
-claim = "Slot 14: Fremennik cloak (obj:viking_cloak_green), base stock 5; the cache stock line's third field is 100."
-sources = ["cache-inv-viking_clothes_shop"]
-status = "settled"
+claim = "Fremennik cloak (obj:viking_cloak_green) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:viking_clothes_shop slot 14, base stock 5, third field 100 (content/647/scripts/_unpack/all.inv:2657)."
+sources = []
 
 [[facts]]
 id = "stock-viking_cloak_red"
 section = "stock"
-claim = "Slot 15: Fremennik cloak (obj:viking_cloak_red), base stock 5; the cache stock line's third field is 100."
-sources = ["cache-inv-viking_clothes_shop"]
-status = "settled"
+claim = "Fremennik cloak (obj:viking_cloak_red) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:viking_clothes_shop slot 15, base stock 5, third field 100 (content/647/scripts/_unpack/all.inv:2657)."
+sources = []
 
 [[facts]]
 id = "stock-viking_cloak_grey"
 section = "stock"
-claim = "Slot 16: Fremennik cloak (obj:viking_cloak_grey), base stock 5; the cache stock line's third field is 100."
-sources = ["cache-inv-viking_clothes_shop"]
-status = "settled"
+claim = "Fremennik cloak (obj:viking_cloak_grey) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:viking_clothes_shop slot 16, base stock 5, third field 100 (content/647/scripts/_unpack/all.inv:2657)."
+sources = []
 
 [[facts]]
 id = "stock-viking_cloak_tangerine"
 section = "stock"
-claim = "Slot 17: Fremennik cloak (obj:viking_cloak_tangerine), base stock 5; the cache stock line's third field is 100."
-sources = ["cache-inv-viking_clothes_shop"]
-status = "settled"
+claim = "Fremennik cloak (obj:viking_cloak_tangerine) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:viking_clothes_shop slot 17, base stock 5, third field 100 (content/647/scripts/_unpack/all.inv:2657)."
+sources = []
 
 [[facts]]
 id = "stock-viking_cloak_ocean"
 section = "stock"
-claim = "Slot 18: Fremennik cloak (obj:viking_cloak_ocean), base stock 5; the cache stock line's third field is 100."
-sources = ["cache-inv-viking_clothes_shop"]
-status = "settled"
+claim = "Fremennik cloak (obj:viking_cloak_ocean) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:viking_clothes_shop slot 18, base stock 5, third field 100 (content/647/scripts/_unpack/all.inv:2657)."
+sources = []
 
 [[facts]]
 id = "stock-viking_cloak_purple"
 section = "stock"
-claim = "Slot 19: Fremennik cloak (obj:viking_cloak_purple), base stock 5; the cache stock line's third field is 100."
-sources = ["cache-inv-viking_clothes_shop"]
-status = "settled"
+claim = "Fremennik cloak (obj:viking_cloak_purple) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:viking_clothes_shop slot 19, base stock 5, third field 100 (content/647/scripts/_unpack/all.inv:2657)."
+sources = []
 
 [[facts]]
 id = "stock-viking_cloak_pink"
 section = "stock"
-claim = "Slot 20: Fremennik cloak (obj:viking_cloak_pink), base stock 5; the cache stock line's third field is 100."
-sources = ["cache-inv-viking_clothes_shop"]
-status = "settled"
+claim = "Fremennik cloak (obj:viking_cloak_pink) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:viking_clothes_shop slot 20, base stock 5, third field 100 (content/647/scripts/_unpack/all.inv:2657)."
+sources = []
 
 [[facts]]
 id = "stock-viking_cloak_black"
 section = "stock"
-claim = "Slot 21: Fremennik cloak (obj:viking_cloak_black), base stock 5; the cache stock line's third field is 100."
-sources = ["cache-inv-viking_clothes_shop"]
-status = "settled"
+claim = "Fremennik cloak (obj:viking_cloak_black) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:viking_clothes_shop slot 21, base stock 5, third field 100 (content/647/scripts/_unpack/all.inv:2657)."
+sources = []
 
 [[interactions]]
 id = "viking_clothing_shopkeeper-op1"

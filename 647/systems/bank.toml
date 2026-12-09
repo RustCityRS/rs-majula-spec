@@ -918,36 +918,52 @@ kind = "cache"
 ref = "npc:ashuelot_reis"
 
 [[facts]]
-id = "inv-bank-size"
+id = "inv-bank-stackall"
 section = "stats"
-claim = "Inventory 'bank' holds 516 slots, stacks all items."
-sources = ["cache-inv-bank"]
-status = "settled"
+claim = "Whether every item stacks in inventory 'bank'."
+status = "unknown"
+needs = "a 2011 source showing whether unstackable items stack here"
+note = "647 server config (not a 2011 source): inv:bank stackall=yes."
 impl = "content/647/scripts/_unpack/all.inv:1869"
+sources = []
 
 [[facts]]
 id = "inv-bank-scope"
 section = "persistence"
-claim = "Inventory 'bank' is saved over logout."
-sources = ["cache-inv-bank"]
-status = "settled"
+claim = "Whether inventory 'bank' is saved over logout."
+status = "unknown"
+needs = "a 2011 source showing whether its contents survive logout"
+note = "647 server config (not a 2011 source): inv:bank scope=perm."
 impl = "content/647/scripts/_unpack/all.inv:1869"
+sources = []
 
 [[facts]]
-id = "inv-bank-size-vs-kb-controls-banks"
+id = "inv-bank-size"
 section = "stats"
-claim = "Slot count of 'bank': cache says 516, kb-controls-banks says: Members have hundreds of spaces in their bank, while non-members have 68."
-sources = ["cache-inv-bank", "kb-controls-banks"]
-status = "conflict"
-needs = "which count 2011 used; the cache is the client's own data, a dated recording would settle it"
+claim = "Inventory 'bank' holds 516 slots: the members' maximum (438 spaces more than a non-member's 78)."
+sources = ["cache-inv-bank", "wiki-bank"]
+status = "settled"
+impl = "content/647/scripts/_unpack/all.inv:1869"
+note = "Wiki Bank: 'Members have 438 additional spaces for storage, giving a maximum of 516 spaces for storage.'"
 
-[[facts.alternatives]]
-claim = "Inventory 'bank' holds 516 slots (cache size=516)."
-sources = ["cache-inv-bank"]
+[[facts]]
+id = "bank-free-limit"
+section = "stats"
+claim = "A non-member's bank holds 68 kinds of item."
+sources = ["kb-controls-banks", "wiki-bank"]
+status = "settled"
+impl = "content/647/scripts/interface_bank/scripts/bank.rs2:318"
+note = "KB Controls - Banks: 'Members have hundreds of spaces in their bank, while non-members have 68.' Wiki Bank: non-members have 68 unless they have registered an e-mail address. The server enforces this limit; the cache inv size (516) is the members' bank."
 
-[[facts.alternatives]]
-claim = "Members have hundreds of spaces in their bank, while non-members have 68."
-sources = ["kb-controls-banks"]
+[[facts]]
+id = "bank-free-limit-email"
+section = "stats"
+claim = "Since 4 August 2010 a non-member with a registered e-mail address has 78 bank spaces; without one the limit stays 68."
+sources = ["wiki-bank"]
+status = "single"
+impl = "content/647/scripts/interface_bank/scripts/bank.rs2:318"
+needs = "a second dated source (KB capture after August 2010, a 2011 recording of a free bank with 78 spaces)"
+note = "The KB capture (2011-01-03) gives only 68."
 
 [[facts]]
 id = "var-varp-bankcert"

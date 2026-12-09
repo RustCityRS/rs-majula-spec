@@ -44,26 +44,46 @@ url = "https://web.archive.org/web/20110104001321/http://www.runescape.com/kbase
 [[facts]]
 id = "inv"
 section = "identity"
-claim = "Shop inv 'aprilfoolshorseshop': 13 stock lines, size 13, specialist (allstock=no: buys only its own stock lines), restock=yes, scope=temp."
+claim = "Shop inv 'aprilfoolshorseshop': size 13."
 sources = ["cache-inv-aprilfoolshorseshop"]
 status = "settled"
 note = "cache: content/647/scripts/_unpack/all.inv:2114"
 
 [[facts]]
+id = "general"
+section = "identity"
+claim = "Specialist shop: buys only what it stocks (2011 wiki infobox general=no)."
+sources = ["wiki-diangostoystore-528487"]
+status = "single"
+needs = "a second dated source (RuneHQ via Wayback, a 2011 recording of selling an unstocked item here)"
+note = "647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:2114 allstock=no agrees."
+
+[[facts]]
+id = "restock"
+section = "identity"
+claim = "How fast the stock refills after a player buys or sells."
+status = "unknown"
+needs = "a dated 2011 recording timing a restock, or a 2011 page giving the rate"
+note = "647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:2114 restock=yes."
+sources = []
+
+[[facts]]
 id = "personalised"
 section = "identity"
 claim = "Stock is personalised: each player has their own copy, and a bought or sold item changes only that player's stock (since 2 September 2009)."
-sources = ["cache-inv-aprilfoolshorseshop", "wiki-shop-553252"]
-status = "settled"
-note = "cache content/647/scripts/_unpack/all.inv:2114 block: scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
+sources = ["wiki-shop-553252"]
+status = "single"
+needs = "a second dated source (a 2011 recording of two players at one shop)"
+note = "Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\" 647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:2114 scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy."
 
 [[facts]]
 id = "currency"
 section = "identity"
 claim = "Currency: coins."
-sources = ["cache-inv-aprilfoolshorseshop"]
-status = "settled"
+status = "unknown"
+needs = "a 2011 page or recording naming what this shop takes"
 note = "Ours: %shop_currency = coins (content/647/scripts/shop/scripts/shop.rs2:43); no shop here pays in another currency."
+sources = []
 
 [[facts]]
 id = "wiki-identity"
@@ -76,125 +96,154 @@ needs = "a second dated source (RuneHQ via Wayback, a 2011 recording of the shop
 [[facts]]
 id = "provenance"
 section = "other"
-claim = "Where the cache stock list came from (the inv's own comments): https://storage.googleapis.com/tannerdino/images/draynordiangoshop.png // date 2006-05-24 (full stock) | 2011's: base stock from the wiki's \"Diango's Toy Store\" rev 528487 (2011-05-11). | 2011's stock: wiki Diango's Toy Store rev 528487 (mirror timestamp 2011-05-11), its table's Default Stock column, in the table's order after the | toy horseys: 10 of each toy, 100 candles, 400 firecrackers. The table's firework row reads min price 50, stock 150; the cache's price for the | 2011 firework (rowed_firework) is 150, as the Firework item page's store price (rev 532347), so that row has its two numbers the wrong way round and | its stock is 50. The table's bouquet is members-only (cache obj rowed_bouquet) and the inventory's size, 13, is the four toy horseys and these nine. | No source gives a restock rate for the new items, so they have none | 138"
-sources = ["cache-inv-aprilfoolshorseshop"]
-status = "settled"
-note = "Comments only: a URL here is a lead, not a 2011 source. See REVIEW/shops.md for non-2011 ones."
+claim = "Where our stock list came from (the inv's own comments)."
+status = "unknown"
+needs = "a 2011 source for this shop's stock list (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): https://storage.googleapis.com/tannerdino/images/draynordiangoshop.png // date 2006-05-24 (full stock) | 2011's: base stock from the wiki's \"Diango's Toy Store\" rev 528487 (2011-05-11). | 2011's stock: wiki Diango's Toy Store rev 528487 (mirror timestamp 2011-05-11), its table's Default Stock column, in the table's order after the | toy horseys: 10 of each toy, 100 candles, 400 firecrackers. The table's firework row reads min price 50, stock 150; the cache's price for the | 2011 firework (rowed_firework) is 150, as the Firework item page's store price (rev 532347), so that row has its two numbers the wrong way round and | its stock is 50. The table's bouquet is members-only (cache obj rowed_bouquet) and the inventory's size, 13, is the four toy horseys and these nine. | No source gives a restock rate for the new items, so they have none | 138 (a URL here is a lead, not a 2011 source; see REVIEW/shops.md for non-2011 ones)"
+sources = []
 
 [[facts]]
 id = "keeper-aprilfoolshorsesalesman"
 section = "npcs"
-claim = "Shopkeeper Diango (npc:aprilfoolshorsesalesman) opens this shop (owned_shop param); ops: op1 Talk-to; op3 Trade; op4 Holiday-items; op5 Redeem-code."
-sources = ["cache-npc-aprilfoolshorsesalesman", "cache-inv-aprilfoolshorseshop"]
+claim = "Shopkeeper Diango (npc:aprilfoolshorsesalesman): the 2011 wiki names Diango as this shop's owner; cache ops: op1 Talk-to; op3 Trade; op4 Holiday-items; op5 Redeem-code."
+sources = ["cache-npc-aprilfoolshorsesalesman", "wiki-diangostoystore-528487"]
 status = "settled"
-note = "category=shop_keeper"
+note = "Ours: opens the shop via owned_shop param (647 server config (not a 2011 source) for the owned_shop param and category=shop_keeper)."
 
 [[facts]]
 id = "prices-aprilfoolshorsesalesman"
 section = "stock"
-claim = "Diango: shop_sell_multiplier=1500, shop_buy_multiplier=500, shop_delta=20, title 'Diango's Toy Store'."
-sources = ["cache-npc-aprilfoolshorsesalesman"]
-status = "settled"
-note = "The shop pays cost * shop_buy_multiplier / 1000 at base stock, less shop_delta/1000 of cost per unit held over base (content/647/scripts/shop/scripts/shop.rs2:285). It sells at the item's cost up to 130% as stock runs out (content/647/scripts/shop/scripts/shop.rs2:223)."
+claim = "Diango: what the shop pays and charges relative to the item's value."
+status = "unknown"
+needs = "a 2011 source giving this shop's buy and sell rates (wiki StoreLine Buy/Sell columns, a recording)"
+note = "647 server config (not a 2011 source): npc:aprilfoolshorsesalesman shop_sell_multiplier=1500, shop_buy_multiplier=500, shop_delta=20, title 'Diango's Toy Store'. Ours: the shop pays cost * shop_buy_multiplier / 1000 at base stock, less shop_delta/1000 of cost per unit held over base (content/647/scripts/shop/scripts/shop.rs2:285); it sells at the item's cost up to 130% as stock runs out (content/647/scripts/shop/scripts/shop.rs2:223)."
+sources = []
 
 [[facts]]
 id = "price-rule"
 section = "stock"
 claim = "Buying from the shop: price = item cost while the shop holds at least its base stock, rising linearly to 130% at stock 0; items with no base stock sell at cost. Selling to the shop: cost * buy multiplier, falling as the shop's stock grows past base."
-sources = ["cache-inv-aprilfoolshorseshop"]
-status = "settled"
-note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content/647/scripts/shop/scripts/shop.rs2:238 (selling). The 130% is from 2011's clientscript 2720 (shop.rs2 comment); the cache does not hold it."
+status = "unknown"
+needs = "a 2011 source giving the numbers (a recording of prices changing as stock is bought out or sold in)"
+note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content/647/scripts/shop/scripts/shop.rs2:238 (selling). The 130% is from 2011's clientscript 2720 (shop.rs2 comment). Wiki 'Shop' rev 553252 describes it only in words: selling many of an item to a shop pays gradually less, and buying out its stock raises the price."
+sources = []
 
 [[facts]]
 id = "stock-horsey_brown"
 section = "stock"
-claim = "Slot 1: Toy horsey (obj:horsey_brown), base stock 10; the cache stock line's third field is 20."
-sources = ["cache-inv-aprilfoolshorseshop"]
-status = "settled"
+claim = "Toy horsey (obj:horsey_brown) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:aprilfoolshorseshop slot 1, base stock 10, third field 20 (content/647/scripts/_unpack/all.inv:2114)."
+sources = []
 
 [[facts]]
 id = "stock-horsey_white"
 section = "stock"
-claim = "Slot 2: Toy horsey (obj:horsey_white), base stock 10; the cache stock line's third field is 20."
-sources = ["cache-inv-aprilfoolshorseshop"]
-status = "settled"
+claim = "Toy horsey (obj:horsey_white) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:aprilfoolshorseshop slot 2, base stock 10, third field 20 (content/647/scripts/_unpack/all.inv:2114)."
+sources = []
 
 [[facts]]
 id = "stock-horsey_black"
 section = "stock"
-claim = "Slot 3: Toy horsey (obj:horsey_black), base stock 10; the cache stock line's third field is 20."
-sources = ["cache-inv-aprilfoolshorseshop"]
-status = "settled"
+claim = "Toy horsey (obj:horsey_black) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:aprilfoolshorseshop slot 3, base stock 10, third field 20 (content/647/scripts/_unpack/all.inv:2114)."
+sources = []
 
 [[facts]]
 id = "stock-horsey_grey"
 section = "stock"
-claim = "Slot 4: Toy horsey (obj:horsey_grey), base stock 10; the cache stock line's third field is 20."
-sources = ["cache-inv-aprilfoolshorseshop"]
-status = "settled"
+claim = "Toy horsey (obj:horsey_grey) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:aprilfoolshorseshop slot 4, base stock 10, third field 20 (content/647/scripts/_unpack/all.inv:2114)."
+sources = []
 
 [[facts]]
 id = "stock-spinning_plate"
 section = "stock"
-claim = "Slot 5: Spinning plate (obj:spinning_plate), base stock 10; the cache stock line's third field is 0."
-sources = ["cache-inv-aprilfoolshorseshop"]
-status = "settled"
+claim = "Spinning plate (obj:spinning_plate) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:aprilfoolshorseshop slot 5, base stock 10, third field 0 (content/647/scripts/_unpack/all.inv:2114)."
+sources = []
 
 [[facts]]
 id = "stock-apr08_dragon_kite"
 section = "stock"
-claim = "Slot 6: Toy kite (obj:apr08_dragon_kite), base stock 10; the cache stock line's third field is 0."
-sources = ["cache-inv-aprilfoolshorseshop"]
-status = "settled"
+claim = "Toy kite (obj:apr08_dragon_kite) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:aprilfoolshorseshop slot 6, base stock 10, third field 0 (content/647/scripts/_unpack/all.inv:2114)."
+sources = []
 
 [[facts]]
 id = "stock-celebration_cake"
 section = "stock"
-claim = "Slot 7: Celebration cake (obj:celebration_cake), base stock 10; the cache stock line's third field is 0."
-sources = ["cache-inv-aprilfoolshorseshop"]
-status = "settled"
+claim = "Celebration cake (obj:celebration_cake) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:aprilfoolshorseshop slot 7, base stock 10, third field 0 (content/647/scripts/_unpack/all.inv:2114)."
+sources = []
 
 [[facts]]
 id = "stock-celebration_candles"
 section = "stock"
-claim = "Slot 8: Celebration candles (obj:celebration_candles), base stock 100; the cache stock line's third field is 0."
-sources = ["cache-inv-aprilfoolshorseshop"]
-status = "settled"
+claim = "Celebration candles (obj:celebration_candles) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:aprilfoolshorseshop slot 8, base stock 100, third field 0 (content/647/scripts/_unpack/all.inv:2114)."
+sources = []
 
 [[facts]]
 id = "stock-rowed_firework"
 section = "stock"
-claim = "Slot 9: Firework (obj:rowed_firework), base stock 50; the cache stock line's third field is 0."
-sources = ["cache-inv-aprilfoolshorseshop"]
-status = "settled"
+claim = "Firework (obj:rowed_firework) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:aprilfoolshorseshop slot 9, base stock 50, third field 0 (content/647/scripts/_unpack/all.inv:2114)."
+sources = []
 
 [[facts]]
 id = "stock-rowed_firecracker"
 section = "stock"
-claim = "Slot 10: Firecracker (obj:rowed_firecracker), base stock 400; the cache stock line's third field is 0."
-sources = ["cache-inv-aprilfoolshorseshop"]
-status = "settled"
+claim = "Firecracker (obj:rowed_firecracker) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:aprilfoolshorseshop slot 10, base stock 400, third field 0 (content/647/scripts/_unpack/all.inv:2114)."
+sources = []
 
 [[facts]]
 id = "stock-rowed_bubble_maker"
 section = "stock"
-claim = "Slot 11: Bubble maker (obj:rowed_bubble_maker), base stock 10; the cache stock line's third field is 0."
-sources = ["cache-inv-aprilfoolshorseshop"]
-status = "settled"
+claim = "Bubble maker (obj:rowed_bubble_maker) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:aprilfoolshorseshop slot 11, base stock 10, third field 0 (content/647/scripts/_unpack/all.inv:2114)."
+sources = []
 
 [[facts]]
 id = "stock-rowed_confetti"
 section = "stock"
-claim = "Slot 12: Confetti (obj:rowed_confetti), base stock 10; the cache stock line's third field is 0."
-sources = ["cache-inv-aprilfoolshorseshop"]
-status = "settled"
+claim = "Confetti (obj:rowed_confetti) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:aprilfoolshorseshop slot 12, base stock 10, third field 0 (content/647/scripts/_unpack/all.inv:2114)."
+sources = []
 
 [[facts]]
 id = "stock-rowed_souvenir_mug"
 section = "stock"
-claim = "Slot 13: Souvenir mug (obj:rowed_souvenir_mug), base stock 10; the cache stock line's third field is 0."
-sources = ["cache-inv-aprilfoolshorseshop"]
-status = "settled"
+claim = "Souvenir mug (obj:rowed_souvenir_mug) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:aprilfoolshorseshop slot 13, base stock 10, third field 0 (content/647/scripts/_unpack/all.inv:2114)."
+sources = []
 
 [[interactions]]
 id = "aprilfoolshorsesalesman-op1"

@@ -44,26 +44,46 @@ url = "https://web.archive.org/web/20110104001321/http://www.runescape.com/kbase
 [[facts]]
 id = "inv"
 section = "identity"
-claim = "Shop inv 'gnomeshop_rometti': 20 stock lines, size 20, specialist (allstock=no: buys only its own stock lines), restock=yes, scope=temp."
+claim = "Shop inv 'gnomeshop_rometti': size 20."
 sources = ["cache-inv-gnomeshop_rometti"]
 status = "settled"
 note = "cache: content/647/scripts/_unpack/all.inv:1707"
 
 [[facts]]
+id = "general"
+section = "identity"
+claim = "Specialist shop: buys only what it stocks (2011 wiki infobox general=no)."
+sources = ["wiki-finefashions-532214"]
+status = "single"
+needs = "a second dated source (RuneHQ via Wayback, a 2011 recording of selling an unstocked item here)"
+note = "647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:1707 allstock=no agrees."
+
+[[facts]]
+id = "restock"
+section = "identity"
+claim = "How fast the stock refills after a player buys or sells."
+status = "unknown"
+needs = "a dated 2011 recording timing a restock, or a 2011 page giving the rate"
+note = "647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:1707 restock=yes."
+sources = []
+
+[[facts]]
 id = "personalised"
 section = "identity"
 claim = "Stock is personalised: each player has their own copy, and a bought or sold item changes only that player's stock (since 2 September 2009)."
-sources = ["cache-inv-gnomeshop_rometti", "wiki-shop-553252"]
-status = "settled"
-note = "cache content/647/scripts/_unpack/all.inv:1707 block: scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
+sources = ["wiki-shop-553252"]
+status = "single"
+needs = "a second dated source (a 2011 recording of two players at one shop)"
+note = "Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\" 647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:1707 scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy."
 
 [[facts]]
 id = "currency"
 section = "identity"
 claim = "Currency: coins."
-sources = ["cache-inv-gnomeshop_rometti"]
-status = "settled"
+status = "unknown"
+needs = "a 2011 page or recording naming what this shop takes"
 note = "Ours: %shop_currency = coins (content/647/scripts/shop/scripts/shop.rs2:43); no shop here pays in another currency."
+sources = []
 
 [[facts]]
 id = "wiki-identity"
@@ -74,183 +94,219 @@ status = "single"
 needs = "a second dated source (RuneHQ via Wayback, a 2011 recording of the shop)"
 
 [[facts]]
-id = "members-stock"
-section = "stock"
-claim = "20 stock lines are members' items: gnome_robebottoms_pink, gnome_robebottoms_green, gnome_robebottoms_blue, gnome_robebottoms_cream, gnome_robebottoms_turquoise, gnome_hat_pink, gnome_hat_green, gnome_hat_blue, gnome_hat_cream, gnome_hat_turquoise, gnome_robetop_pink, gnome_robetop_green ...."
-sources = ["cache-inv-gnomeshop_rometti"]
-status = "settled"
-
-[[facts]]
 id = "provenance"
 section = "other"
-claim = "Where the cache stock list came from (the inv's own comments): https://classic.runescape.wiki/w/Rometti%27s_fashion_outlet | https://storage.googleapis.com/tannerdino/images/rsgnome13.gif (full stocks) | 87"
-sources = ["cache-inv-gnomeshop_rometti"]
-status = "settled"
-note = "Comments only: a URL here is a lead, not a 2011 source. See REVIEW/shops.md for non-2011 ones."
+claim = "Where our stock list came from (the inv's own comments)."
+status = "unknown"
+needs = "a 2011 source for this shop's stock list (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): https://classic.runescape.wiki/w/Rometti%27s_fashion_outlet | https://storage.googleapis.com/tannerdino/images/rsgnome13.gif (full stocks) | 87 (a URL here is a lead, not a 2011 source; see REVIEW/shops.md for non-2011 ones)"
+sources = []
 
 [[facts]]
 id = "keeper-gnome_rometti"
 section = "npcs"
-claim = "Shopkeeper Rometti (npc:gnome_rometti) opens this shop (owned_shop param); ops: op1 Talk-to; op3 Trade."
-sources = ["cache-npc-gnome_rometti", "cache-inv-gnomeshop_rometti"]
+claim = "Shopkeeper Rometti (npc:gnome_rometti): the 2011 wiki names Rometti as this shop's owner; cache ops: op1 Talk-to; op3 Trade."
+sources = ["cache-npc-gnome_rometti", "wiki-finefashions-532214"]
 status = "settled"
-note = "category=shop_keeper"
+note = "Ours: opens the shop via owned_shop param (647 server config (not a 2011 source) for the owned_shop param and category=shop_keeper)."
 
 [[facts]]
 id = "prices-gnome_rometti"
 section = "stock"
-claim = "Rometti: shop_sell_multiplier=1000, shop_buy_multiplier=550, shop_delta=10, title 'Fine Fashions'."
-sources = ["cache-npc-gnome_rometti"]
-status = "settled"
-note = "The shop pays cost * shop_buy_multiplier / 1000 at base stock, less shop_delta/1000 of cost per unit held over base (content/647/scripts/shop/scripts/shop.rs2:285). It sells at the item's cost up to 130% as stock runs out (content/647/scripts/shop/scripts/shop.rs2:223)."
+claim = "Rometti: what the shop pays and charges relative to the item's value."
+status = "unknown"
+needs = "a 2011 source giving this shop's buy and sell rates (wiki StoreLine Buy/Sell columns, a recording)"
+note = "647 server config (not a 2011 source): npc:gnome_rometti shop_sell_multiplier=1000, shop_buy_multiplier=550, shop_delta=10, title 'Fine Fashions'. Ours: the shop pays cost * shop_buy_multiplier / 1000 at base stock, less shop_delta/1000 of cost per unit held over base (content/647/scripts/shop/scripts/shop.rs2:285); it sells at the item's cost up to 130% as stock runs out (content/647/scripts/shop/scripts/shop.rs2:223)."
+sources = []
 
 [[facts]]
 id = "price-rule"
 section = "stock"
 claim = "Buying from the shop: price = item cost while the shop holds at least its base stock, rising linearly to 130% at stock 0; items with no base stock sell at cost. Selling to the shop: cost * buy multiplier, falling as the shop's stock grows past base."
-sources = ["cache-inv-gnomeshop_rometti"]
-status = "settled"
-note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content/647/scripts/shop/scripts/shop.rs2:238 (selling). The 130% is from 2011's clientscript 2720 (shop.rs2 comment); the cache does not hold it."
+status = "unknown"
+needs = "a 2011 source giving the numbers (a recording of prices changing as stock is bought out or sold in)"
+note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content/647/scripts/shop/scripts/shop.rs2:238 (selling). The 130% is from 2011's clientscript 2720 (shop.rs2 comment). Wiki 'Shop' rev 553252 describes it only in words: selling many of an item to a shop pays gradually less, and buying out its stock raises the price."
+sources = []
 
 [[facts]]
 id = "stock-gnome_robebottoms_pink"
 section = "stock"
-claim = "Slot 1: Pink robe bottoms (obj:gnome_robebottoms_pink), base stock 5; the cache stock line's third field is 200."
-sources = ["cache-inv-gnomeshop_rometti"]
-status = "settled"
+claim = "Pink robe bottoms (obj:gnome_robebottoms_pink) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:gnomeshop_rometti slot 1, base stock 5, third field 200 (content/647/scripts/_unpack/all.inv:1707)."
+sources = []
 
 [[facts]]
 id = "stock-gnome_robebottoms_green"
 section = "stock"
-claim = "Slot 2: Green robe bottoms (obj:gnome_robebottoms_green), base stock 5; the cache stock line's third field is 200."
-sources = ["cache-inv-gnomeshop_rometti"]
-status = "settled"
+claim = "Green robe bottoms (obj:gnome_robebottoms_green) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:gnomeshop_rometti slot 2, base stock 5, third field 200 (content/647/scripts/_unpack/all.inv:1707)."
+sources = []
 
 [[facts]]
 id = "stock-gnome_robebottoms_blue"
 section = "stock"
-claim = "Slot 3: Blue robe bottoms (obj:gnome_robebottoms_blue), base stock 5; the cache stock line's third field is 200."
-sources = ["cache-inv-gnomeshop_rometti"]
-status = "settled"
+claim = "Blue robe bottoms (obj:gnome_robebottoms_blue) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:gnomeshop_rometti slot 3, base stock 5, third field 200 (content/647/scripts/_unpack/all.inv:1707)."
+sources = []
 
 [[facts]]
 id = "stock-gnome_robebottoms_cream"
 section = "stock"
-claim = "Slot 4: Cream robe bottoms (obj:gnome_robebottoms_cream), base stock 5; the cache stock line's third field is 200."
-sources = ["cache-inv-gnomeshop_rometti"]
-status = "settled"
+claim = "Cream robe bottoms (obj:gnome_robebottoms_cream) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:gnomeshop_rometti slot 4, base stock 5, third field 200 (content/647/scripts/_unpack/all.inv:1707)."
+sources = []
 
 [[facts]]
 id = "stock-gnome_robebottoms_turquoise"
 section = "stock"
-claim = "Slot 5: Turquoise robe bottoms (obj:gnome_robebottoms_turquoise), base stock 5; the cache stock line's third field is 200."
-sources = ["cache-inv-gnomeshop_rometti"]
-status = "settled"
+claim = "Turquoise robe bottoms (obj:gnome_robebottoms_turquoise) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:gnomeshop_rometti slot 5, base stock 5, third field 200 (content/647/scripts/_unpack/all.inv:1707)."
+sources = []
 
 [[facts]]
 id = "stock-gnome_hat_pink"
 section = "stock"
-claim = "Slot 6: Pink hat (obj:gnome_hat_pink), base stock 5; the cache stock line's third field is 200."
-sources = ["cache-inv-gnomeshop_rometti"]
-status = "settled"
+claim = "Pink hat (obj:gnome_hat_pink) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:gnomeshop_rometti slot 6, base stock 5, third field 200 (content/647/scripts/_unpack/all.inv:1707)."
+sources = []
 
 [[facts]]
 id = "stock-gnome_hat_green"
 section = "stock"
-claim = "Slot 7: Green hat (obj:gnome_hat_green), base stock 5; the cache stock line's third field is 200."
-sources = ["cache-inv-gnomeshop_rometti"]
-status = "settled"
+claim = "Green hat (obj:gnome_hat_green) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:gnomeshop_rometti slot 7, base stock 5, third field 200 (content/647/scripts/_unpack/all.inv:1707)."
+sources = []
 
 [[facts]]
 id = "stock-gnome_hat_blue"
 section = "stock"
-claim = "Slot 8: Blue hat (obj:gnome_hat_blue), base stock 5; the cache stock line's third field is 200."
-sources = ["cache-inv-gnomeshop_rometti"]
-status = "settled"
+claim = "Blue hat (obj:gnome_hat_blue) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:gnomeshop_rometti slot 8, base stock 5, third field 200 (content/647/scripts/_unpack/all.inv:1707)."
+sources = []
 
 [[facts]]
 id = "stock-gnome_hat_cream"
 section = "stock"
-claim = "Slot 9: Cream hat (obj:gnome_hat_cream), base stock 5; the cache stock line's third field is 200."
-sources = ["cache-inv-gnomeshop_rometti"]
-status = "settled"
+claim = "Cream hat (obj:gnome_hat_cream) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:gnomeshop_rometti slot 9, base stock 5, third field 200 (content/647/scripts/_unpack/all.inv:1707)."
+sources = []
 
 [[facts]]
 id = "stock-gnome_hat_turquoise"
 section = "stock"
-claim = "Slot 10: Turquoise hat (obj:gnome_hat_turquoise), base stock 5; the cache stock line's third field is 200."
-sources = ["cache-inv-gnomeshop_rometti"]
-status = "settled"
+claim = "Turquoise hat (obj:gnome_hat_turquoise) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:gnomeshop_rometti slot 10, base stock 5, third field 200 (content/647/scripts/_unpack/all.inv:1707)."
+sources = []
 
 [[facts]]
 id = "stock-gnome_robetop_pink"
 section = "stock"
-claim = "Slot 11: Pink robe top (obj:gnome_robetop_pink), base stock 5; the cache stock line's third field is 200."
-sources = ["cache-inv-gnomeshop_rometti"]
-status = "settled"
+claim = "Pink robe top (obj:gnome_robetop_pink) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:gnomeshop_rometti slot 11, base stock 5, third field 200 (content/647/scripts/_unpack/all.inv:1707)."
+sources = []
 
 [[facts]]
 id = "stock-gnome_robetop_green"
 section = "stock"
-claim = "Slot 12: Green robe top (obj:gnome_robetop_green), base stock 5; the cache stock line's third field is 200."
-sources = ["cache-inv-gnomeshop_rometti"]
-status = "settled"
+claim = "Green robe top (obj:gnome_robetop_green) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:gnomeshop_rometti slot 12, base stock 5, third field 200 (content/647/scripts/_unpack/all.inv:1707)."
+sources = []
 
 [[facts]]
 id = "stock-gnome_robetop_blue"
 section = "stock"
-claim = "Slot 13: Blue robe top (obj:gnome_robetop_blue), base stock 5; the cache stock line's third field is 200."
-sources = ["cache-inv-gnomeshop_rometti"]
-status = "settled"
+claim = "Blue robe top (obj:gnome_robetop_blue) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:gnomeshop_rometti slot 13, base stock 5, third field 200 (content/647/scripts/_unpack/all.inv:1707)."
+sources = []
 
 [[facts]]
 id = "stock-gnome_robetop_cream"
 section = "stock"
-claim = "Slot 14: Cream robe top (obj:gnome_robetop_cream), base stock 5; the cache stock line's third field is 200."
-sources = ["cache-inv-gnomeshop_rometti"]
-status = "settled"
+claim = "Cream robe top (obj:gnome_robetop_cream) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:gnomeshop_rometti slot 14, base stock 5, third field 200 (content/647/scripts/_unpack/all.inv:1707)."
+sources = []
 
 [[facts]]
 id = "stock-gnome_robetop_turquoise"
 section = "stock"
-claim = "Slot 15: Turquoise robe top (obj:gnome_robetop_turquoise), base stock 5; the cache stock line's third field is 200."
-sources = ["cache-inv-gnomeshop_rometti"]
-status = "settled"
+claim = "Turquoise robe top (obj:gnome_robetop_turquoise) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:gnomeshop_rometti slot 15, base stock 5, third field 200 (content/647/scripts/_unpack/all.inv:1707)."
+sources = []
 
 [[facts]]
 id = "stock-gnome_boots_pink"
 section = "stock"
-claim = "Slot 16: Pink boots (obj:gnome_boots_pink), base stock 5; the cache stock line's third field is 200."
-sources = ["cache-inv-gnomeshop_rometti"]
-status = "settled"
+claim = "Pink boots (obj:gnome_boots_pink) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:gnomeshop_rometti slot 16, base stock 5, third field 200 (content/647/scripts/_unpack/all.inv:1707)."
+sources = []
 
 [[facts]]
 id = "stock-gnome_boots_green"
 section = "stock"
-claim = "Slot 17: Green boots (obj:gnome_boots_green), base stock 5; the cache stock line's third field is 200."
-sources = ["cache-inv-gnomeshop_rometti"]
-status = "settled"
+claim = "Green boots (obj:gnome_boots_green) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:gnomeshop_rometti slot 17, base stock 5, third field 200 (content/647/scripts/_unpack/all.inv:1707)."
+sources = []
 
 [[facts]]
 id = "stock-gnome_boots_blue"
 section = "stock"
-claim = "Slot 18: Blue boots (obj:gnome_boots_blue), base stock 5; the cache stock line's third field is 200."
-sources = ["cache-inv-gnomeshop_rometti"]
-status = "settled"
+claim = "Blue boots (obj:gnome_boots_blue) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:gnomeshop_rometti slot 18, base stock 5, third field 200 (content/647/scripts/_unpack/all.inv:1707)."
+sources = []
 
 [[facts]]
 id = "stock-gnome_boots_cream"
 section = "stock"
-claim = "Slot 19: Cream boots (obj:gnome_boots_cream), base stock 5; the cache stock line's third field is 200."
-sources = ["cache-inv-gnomeshop_rometti"]
-status = "settled"
+claim = "Cream boots (obj:gnome_boots_cream) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:gnomeshop_rometti slot 19, base stock 5, third field 200 (content/647/scripts/_unpack/all.inv:1707)."
+sources = []
 
 [[facts]]
 id = "stock-gnome_boots_turquoise"
 section = "stock"
-claim = "Slot 20: Turquoise boots (obj:gnome_boots_turquoise), base stock 5; the cache stock line's third field is 200."
-sources = ["cache-inv-gnomeshop_rometti"]
-status = "settled"
+claim = "Turquoise boots (obj:gnome_boots_turquoise) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:gnomeshop_rometti slot 20, base stock 5, third field 200 (content/647/scripts/_unpack/all.inv:1707)."
+sources = []
 
 [[interactions]]
 id = "gnome_rometti-op1"

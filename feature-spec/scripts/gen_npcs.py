@@ -90,34 +90,9 @@ GEN_UNSOURCED = [
 
 
 class NW(S.SpecWriter):
-    """SpecWriter that also writes [[facts.alternatives]] for conflicts."""
+    """SpecWriter with a size() for the family budget."""
 
-    def text(self):
-        base = super().text().split("\n")
-        # rebuild facts with alternatives: cheaper to render the conflict entries ourselves
-        alts = {f["id"]: f["alternatives"] for f in self.facts if f.get("alternatives")}
-        if not alts:
-            return "\n".join(base)
-        out, cur, skip = [], None, False
-        i = 0
-        while i < len(base):
-            line = base[i]
-            if line.startswith("[["):
-                cur = None
-            if line.startswith("id = ") and out and out[-1] == "[[facts]]":
-                cur = json.loads(line[5:]) if line[5:].startswith('"') else None
-            if line.startswith("alternatives = "):
-                i += 1
-                continue
-            out.append(line)
-            nxt = base[i + 1] if i + 1 < len(base) else ""
-            if cur in alts and (nxt == "" or nxt.startswith("[[")):
-                for a in alts[cur]:
-                    out += ["[[facts.alternatives]]", f"claim = {S.toml_str(a['claim'])}",
-                            f"sources = {S._val(a['sources'])}"]
-                cur = None
-            i += 1
-        return "\n".join(out)
+    # SpecWriter renders [[facts.alternatives]] itself; NW used to render them a second time.
 
     def size(self):
         return self._bytes
@@ -141,6 +116,16 @@ def load_spawns():
             if r:
                 sp[r[4]].append((int(r[1]), mx * 64 + int(r[2]), mz * 64 + int(r[3])))
     return sp
+
+
+def client_npc_squares():
+    """(mx, mz) of the n groups rs-pack also puts into the client maps archive (listed in pack/map.pack)."""
+    out = set()
+    for line in (C647 / "pack/map.pack").read_text().splitlines():
+        m = re.match(r"\d+=n(\d+)_(\d+)$", line.strip())
+        if m:
+            out.add((int(m[1]), int(m[2])))
+    return out
 
 
 def script_words():
@@ -478,6 +463,7 @@ def main():
     h = S.handlers()
     B = Bodies()
     spawns = load_spawns()
+    client_sq = client_npc_squares()
     words = script_words()
     pages = wiki_pages()
     void = load_void()
@@ -755,10 +741,10 @@ def main():
             hp = int(b.get("hitpoints", 0) or 0)
             if b.get("hitpoints") or any(pn in pr for pn in COMBAT_PARAMS):
                 if wpage and w_lv and vl and vl not in w_lv:
-                    w.fact(f"{k}-level-conflict", "combat", f"combat level of {k}", [], "conflict",
-                           alternatives=[{"claim": f"cache vislevel {vl}", "sources": [cs]},
-                                         {"claim": f"2011 wiki {wpage[0]} lists levels {', '.join(map(str, w_lv))}", "sources": [f"wiki-{fs}"]}],
-                           needs="a dated 2011 recording showing this npc's level; the wiki page lists variants, so this may be a different npc")
+                    # the client shows vislevel itself, so the cache wins; a group wiki page covers other variants
+                    w.fact(f"{k}-level-conflict", "combat", f"Combat level {vl} (cache vislevel, which the 2011 client shows).", [cs], "settled",
+                           note=f"The 2011 wiki {wpage[0]} lists levels {', '.join(map(str, w_lv))}; that page covers a group, "
+                                "so those may be other variants. Not a conflict with the cache.")
                     add(500)
             if hp:
                 if wpage and w_lp:
@@ -810,10 +796,20 @@ def main():
             if sp:
                 cnt = collections.Counter(sp)
                 txt = "; ".join(f"L{lv} {x},{z}" + (f" x{n}" if n > 1 else "") for (lv, x, z), n in sorted(cnt.items()))
-                w.fact(f"{k}-spawns", "spawns", f"{len(sp)} spawn(s) in maps/n*.jm2 (level x,z): {txt}", [cs], "settled")
-                add(200 + len(txt))
+                csq = sorted({(x // 64, z // 64) for _, x, z in sp} & client_sq)
+                note = f"{S.SERVER_NOTE}: {len(sp)} spawn(s) in our maps/n*.jm2 (level x,z): {txt}"
+                if csq:
+                    note += ("; rs-pack also packs the n group of square(s) " + ", ".join(f"{a}_{b}" for a, b in csq)
+                             + " into the client maps archive (listed in pack/map.pack), and those group ids come from the 2011 cache index, "
+                             "but the text was committed in the 647 import and is not checked against the 2011 data")
+                    totals["npc with spawns in a client-archive n group"] += 1
+                w.fact(f"{k}-spawns", "spawns", f"Where {k} spawned in 2011.", [], "unknown", note=note,
+                       needs="a dated 2011 source for this npc's spawn points (wiki Locations, map recording)")
+                add(200 + len(note))
             else:
-                w.fact(f"{k}-spawns", "spawns", f"no spawn of {k} in maps/n*.jm2 (placed by script or not at all)", [cs], "settled")
+                w.fact(f"{k}-spawns", "spawns", f"Where {k} spawned in 2011.", [], "unknown",
+                       note=f"{S.SERVER_NOTE}: no spawn of {k} in our maps/n*.jm2 (placed by script or not at all)",
+                       needs="a dated 2011 source for whether and where this npc spawned")
                 add(200)
 
             # interactions

@@ -37,26 +37,46 @@ url = "https://web.archive.org/web/20110104001321/http://www.runescape.com/kbase
 [[facts]]
 id = "inv"
 section = "identity"
-claim = "Shop inv 'magearena_staffshop': 3 stock lines, size 3, specialist (allstock=no: buys only its own stock lines), restock=yes, scope=temp."
+claim = "Shop inv 'magearena_staffshop': size 3."
 sources = ["cache-inv-magearena_staffshop"]
 status = "settled"
 note = "cache: content/647/scripts/_unpack/all.inv:2074"
 
 [[facts]]
+id = "general"
+section = "identity"
+claim = "Is this a general store (buys any tradeable item)?"
+status = "unknown"
+needs = "a 2011 page (wiki infobox general=) or a recording of selling an unstocked item to this shop"
+note = "647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:2074 allstock=no."
+sources = []
+
+[[facts]]
+id = "restock"
+section = "identity"
+claim = "How fast the stock refills after a player buys or sells."
+status = "unknown"
+needs = "a dated 2011 recording timing a restock, or a 2011 page giving the rate"
+note = "647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:2074 restock=yes."
+sources = []
+
+[[facts]]
 id = "personalised"
 section = "identity"
 claim = "Stock is personalised: each player has their own copy, and a bought or sold item changes only that player's stock (since 2 September 2009)."
-sources = ["cache-inv-magearena_staffshop", "wiki-shop-553252"]
-status = "settled"
-note = "cache content/647/scripts/_unpack/all.inv:2074 block: scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
+sources = ["wiki-shop-553252"]
+status = "single"
+needs = "a second dated source (a 2011 recording of two players at one shop)"
+note = "Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\" 647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:2074 scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy."
 
 [[facts]]
 id = "currency"
 section = "identity"
 claim = "Currency: coins."
-sources = ["cache-inv-magearena_staffshop"]
-status = "settled"
+status = "unknown"
+needs = "a 2011 page or recording naming what this shop takes"
 note = "Ours: %shop_currency = coins (content/647/scripts/shop/scripts/shop.rs2:43); no shop here pays in another currency."
+sources = []
 
 [[facts]]
 id = "wiki-identity"
@@ -67,64 +87,66 @@ needs = "the shop's 2011 name and location (wiki page revision before 2011-05-23
 sources = []
 
 [[facts]]
-id = "members-stock"
-section = "stock"
-claim = "3 stock lines are members' items: saradomin_staff, guthix_staff, zamorak_staff."
-sources = ["cache-inv-magearena_staffshop"]
-status = "settled"
-
-[[facts]]
 id = "provenance"
 section = "other"
-claim = "Where the cache stock list came from (the inv's own comments): https://storage.googleapis.com/tannerdino/images/magearena6.jpg | https://classic.runescape.wiki/w/Mage_Arena_Staves | https://storage.googleapis.com/tannerdino/images/staffshop.png | 133"
-sources = ["cache-inv-magearena_staffshop"]
-status = "settled"
-note = "Comments only: a URL here is a lead, not a 2011 source. See REVIEW/shops.md for non-2011 ones."
+claim = "Where our stock list came from (the inv's own comments)."
+status = "unknown"
+needs = "a 2011 source for this shop's stock list (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): https://storage.googleapis.com/tannerdino/images/magearena6.jpg | https://classic.runescape.wiki/w/Mage_Arena_Staves | https://storage.googleapis.com/tannerdino/images/staffshop.png | 133 (a URL here is a lead, not a 2011 source; see REVIEW/shops.md for non-2011 ones)"
+sources = []
 
 [[facts]]
 id = "keeper-magearena_guardian"
 section = "npcs"
-claim = "Shopkeeper Chamber guardian (npc:magearena_guardian) opens this shop (owned_shop param); ops: op1 Talk-to; op3 Trade."
-sources = ["cache-npc-magearena_guardian", "cache-inv-magearena_staffshop"]
+claim = "Chamber guardian (npc:magearena_guardian) has cache ops: op1 Talk-to; op3 Trade."
+sources = ["cache-npc-magearena_guardian"]
 status = "settled"
-note = "category=None"
+note = "Ours: this npc opens the shop via owned_shop param (647 server config (not a 2011 source) for the owned_shop param and category=None); no 2011 source here names it as the owner."
 
 [[facts]]
 id = "prices-magearena_guardian"
 section = "stock"
-claim = "Chamber guardian: shop_sell_multiplier=1000, shop_buy_multiplier=0, shop_delta=20, title 'Mage Arena Staffs.'."
-sources = ["cache-npc-magearena_guardian"]
-status = "settled"
-note = "The shop pays cost * shop_buy_multiplier / 1000 at base stock, less shop_delta/1000 of cost per unit held over base (content/647/scripts/shop/scripts/shop.rs2:285). It sells at the item's cost up to 130% as stock runs out (content/647/scripts/shop/scripts/shop.rs2:223)."
+claim = "Chamber guardian: what the shop pays and charges relative to the item's value."
+status = "unknown"
+needs = "a 2011 source giving this shop's buy and sell rates (wiki StoreLine Buy/Sell columns, a recording)"
+note = "647 server config (not a 2011 source): npc:magearena_guardian shop_sell_multiplier=1000, shop_buy_multiplier=0, shop_delta=20, title 'Mage Arena Staffs.'. Ours: the shop pays cost * shop_buy_multiplier / 1000 at base stock, less shop_delta/1000 of cost per unit held over base (content/647/scripts/shop/scripts/shop.rs2:285); it sells at the item's cost up to 130% as stock runs out (content/647/scripts/shop/scripts/shop.rs2:223)."
+sources = []
 
 [[facts]]
 id = "price-rule"
 section = "stock"
 claim = "Buying from the shop: price = item cost while the shop holds at least its base stock, rising linearly to 130% at stock 0; items with no base stock sell at cost. Selling to the shop: cost * buy multiplier, falling as the shop's stock grows past base."
-sources = ["cache-inv-magearena_staffshop"]
-status = "settled"
-note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content/647/scripts/shop/scripts/shop.rs2:238 (selling). The 130% is from 2011's clientscript 2720 (shop.rs2 comment); the cache does not hold it."
+status = "unknown"
+needs = "a 2011 source giving the numbers (a recording of prices changing as stock is bought out or sold in)"
+note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content/647/scripts/shop/scripts/shop.rs2:238 (selling). The 130% is from 2011's clientscript 2720 (shop.rs2 comment). Wiki 'Shop' rev 553252 describes it only in words: selling many of an item to a shop pays gradually less, and buying out its stock raises the price."
+sources = []
 
 [[facts]]
 id = "stock-saradomin_staff"
 section = "stock"
-claim = "Slot 1: Saradomin staff (obj:saradomin_staff), base stock 5; the cache stock line's third field is 100."
-sources = ["cache-inv-magearena_staffshop"]
-status = "settled"
+claim = "Saradomin staff (obj:saradomin_staff) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:magearena_staffshop slot 1, base stock 5, third field 100 (content/647/scripts/_unpack/all.inv:2074)."
+sources = []
 
 [[facts]]
 id = "stock-guthix_staff"
 section = "stock"
-claim = "Slot 2: Guthix staff (obj:guthix_staff), base stock 5; the cache stock line's third field is 100."
-sources = ["cache-inv-magearena_staffshop"]
-status = "settled"
+claim = "Guthix staff (obj:guthix_staff) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:magearena_staffshop slot 2, base stock 5, third field 100 (content/647/scripts/_unpack/all.inv:2074)."
+sources = []
 
 [[facts]]
 id = "stock-zamorak_staff"
 section = "stock"
-claim = "Slot 3: Zamorak staff (obj:zamorak_staff), base stock 5; the cache stock line's third field is 100."
-sources = ["cache-inv-magearena_staffshop"]
-status = "settled"
+claim = "Zamorak staff (obj:zamorak_staff) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:magearena_staffshop slot 3, base stock 5, third field 100 (content/647/scripts/_unpack/all.inv:2074)."
+sources = []
 
 [[interactions]]
 id = "magearena_guardian-op1"

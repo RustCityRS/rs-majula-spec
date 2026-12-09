@@ -44,26 +44,46 @@ url = "https://web.archive.org/web/20110104001321/http://www.runescape.com/kbase
 [[facts]]
 id = "inv"
 section = "identity"
-claim = "Shop inv 'werewolfstore1': 8 stock lines, size 8, specialist (allstock=no: buys only its own stock lines), restock=yes, scope=temp."
+claim = "Shop inv 'werewolfstore1': size 8."
 sources = ["cache-inv-werewolfstore1"]
 status = "settled"
 note = "cache: content/647/scripts/_unpack/all.inv:2213"
 
 [[facts]]
+id = "general"
+section = "identity"
+claim = "Specialist shop: buys only what it stocks (2011 wiki infobox general=no)."
+sources = ["wiki-rufussmeatemporium-550756"]
+status = "single"
+needs = "a second dated source (RuneHQ via Wayback, a 2011 recording of selling an unstocked item here)"
+note = "647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:2213 allstock=no agrees."
+
+[[facts]]
+id = "restock"
+section = "identity"
+claim = "How fast the stock refills after a player buys or sells."
+status = "unknown"
+needs = "a dated 2011 recording timing a restock, or a 2011 page giving the rate"
+note = "647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:2213 restock=yes."
+sources = []
+
+[[facts]]
 id = "personalised"
 section = "identity"
 claim = "Stock is personalised: each player has their own copy, and a bought or sold item changes only that player's stock (since 2 September 2009)."
-sources = ["cache-inv-werewolfstore1", "wiki-shop-553252"]
-status = "settled"
-note = "cache content/647/scripts/_unpack/all.inv:2213 block: scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
+sources = ["wiki-shop-553252"]
+status = "single"
+needs = "a second dated source (a 2011 recording of two players at one shop)"
+note = "Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\" 647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:2213 scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy."
 
 [[facts]]
 id = "currency"
 section = "identity"
 claim = "Currency: coins."
-sources = ["cache-inv-werewolfstore1"]
-status = "settled"
+status = "unknown"
+needs = "a 2011 page or recording naming what this shop takes"
 note = "Ours: %shop_currency = coins (content/647/scripts/shop/scripts/shop.rs2:43); no shop here pays in another currency."
+sources = []
 
 [[facts]]
 id = "wiki-identity"
@@ -74,99 +94,111 @@ status = "single"
 needs = "a second dated source (RuneHQ via Wayback, a 2011 recording of the shop)"
 
 [[facts]]
-id = "members-stock"
-section = "stock"
-claim = "1 stock lines are members' items: raw_shark."
-sources = ["cache-inv-werewolfstore1"]
-status = "settled"
-
-[[facts]]
 id = "provenance"
 section = "other"
-claim = "Where the cache stock list came from (the inv's own comments): https://web.archive.org/web/20050204072034im_/http://www.runehq.com/images/cityguides/canifismeat.jpg | https://web.archive.org/web/20050204072034im_/http://www.runehq.com/images/cityguides/canifisrobes.jpg | 144"
-sources = ["cache-inv-werewolfstore1"]
-status = "settled"
-note = "Comments only: a URL here is a lead, not a 2011 source. See REVIEW/shops.md for non-2011 ones."
+claim = "Where our stock list came from (the inv's own comments)."
+status = "unknown"
+needs = "a 2011 source for this shop's stock list (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): https://web.archive.org/web/20050204072034im_/http://www.runehq.com/images/cityguides/canifismeat.jpg | https://web.archive.org/web/20050204072034im_/http://www.runehq.com/images/cityguides/canifisrobes.jpg | 144 (a URL here is a lead, not a 2011 source; see REVIEW/shops.md for non-2011 ones)"
+sources = []
 
 [[facts]]
 id = "keeper-werewolfshopkeeper1"
 section = "npcs"
-claim = "Shopkeeper Rufus (npc:werewolfshopkeeper1) opens this shop (owned_shop param); ops: op1 Talk-to; op3 Trade."
-sources = ["cache-npc-werewolfshopkeeper1", "cache-inv-werewolfstore1"]
+claim = "Shopkeeper Rufus (npc:werewolfshopkeeper1): the 2011 wiki names Rufus as this shop's owner; cache ops: op1 Talk-to; op3 Trade."
+sources = ["cache-npc-werewolfshopkeeper1", "wiki-rufussmeatemporium-550756"]
 status = "settled"
-note = "category=shop_keeper"
+note = "Ours: opens the shop via owned_shop param (647 server config (not a 2011 source) for the owned_shop param and category=shop_keeper)."
 
 [[facts]]
 id = "prices-werewolfshopkeeper1"
 section = "stock"
-claim = "Rufus: shop_sell_multiplier=1300, shop_buy_multiplier=700, shop_delta=30, title 'Rufus' Meat Emporium'."
-sources = ["cache-npc-werewolfshopkeeper1"]
-status = "settled"
-note = "The shop pays cost * shop_buy_multiplier / 1000 at base stock, less shop_delta/1000 of cost per unit held over base (content/647/scripts/shop/scripts/shop.rs2:285). It sells at the item's cost up to 130% as stock runs out (content/647/scripts/shop/scripts/shop.rs2:223)."
+claim = "Rufus: what the shop pays and charges relative to the item's value."
+status = "unknown"
+needs = "a 2011 source giving this shop's buy and sell rates (wiki StoreLine Buy/Sell columns, a recording)"
+note = "647 server config (not a 2011 source): npc:werewolfshopkeeper1 shop_sell_multiplier=1300, shop_buy_multiplier=700, shop_delta=30, title 'Rufus' Meat Emporium'. Ours: the shop pays cost * shop_buy_multiplier / 1000 at base stock, less shop_delta/1000 of cost per unit held over base (content/647/scripts/shop/scripts/shop.rs2:285); it sells at the item's cost up to 130% as stock runs out (content/647/scripts/shop/scripts/shop.rs2:223)."
+sources = []
 
 [[facts]]
 id = "price-rule"
 section = "stock"
 claim = "Buying from the shop: price = item cost while the shop holds at least its base stock, rising linearly to 130% at stock 0; items with no base stock sell at cost. Selling to the shop: cost * buy multiplier, falling as the shop's stock grows past base."
-sources = ["cache-inv-werewolfstore1"]
-status = "settled"
-note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content/647/scripts/shop/scripts/shop.rs2:238 (selling). The 130% is from 2011's clientscript 2720 (shop.rs2 comment); the cache does not hold it."
+status = "unknown"
+needs = "a 2011 source giving the numbers (a recording of prices changing as stock is bought out or sold in)"
+note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content/647/scripts/shop/scripts/shop.rs2:238 (selling). The 130% is from 2011's clientscript 2720 (shop.rs2 comment). Wiki 'Shop' rev 553252 describes it only in words: selling many of an item to a shop pays gradually less, and buying out its stock raises the price."
+sources = []
 
 [[facts]]
 id = "stock-raw_beef"
 section = "stock"
-claim = "Slot 1: Raw beef (obj:raw_beef), base stock 10; the cache stock line's third field is 100."
-sources = ["cache-inv-werewolfstore1"]
-status = "settled"
+claim = "Raw beef (obj:raw_beef) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:werewolfstore1 slot 1, base stock 10, third field 100 (content/647/scripts/_unpack/all.inv:2213)."
+sources = []
 
 [[facts]]
 id = "stock-raw_chicken"
 section = "stock"
-claim = "Slot 2: Raw chicken (obj:raw_chicken), base stock 10; the cache stock line's third field is 100."
-sources = ["cache-inv-werewolfstore1"]
-status = "settled"
+claim = "Raw chicken (obj:raw_chicken) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:werewolfstore1 slot 2, base stock 10, third field 100 (content/647/scripts/_unpack/all.inv:2213)."
+sources = []
 
 [[facts]]
 id = "stock-raw_rat_meat"
 section = "stock"
-claim = "Slot 3: Raw rat meat (obj:raw_rat_meat), base stock 10; the cache stock line's third field is 100."
-sources = ["cache-inv-werewolfstore1"]
-status = "settled"
+claim = "Raw rat meat (obj:raw_rat_meat) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:werewolfstore1 slot 3, base stock 10, third field 100 (content/647/scripts/_unpack/all.inv:2213)."
+sources = []
 
 [[facts]]
 id = "stock-raw_bear_meat"
 section = "stock"
-claim = "Slot 4: Raw bear meat (obj:raw_bear_meat), base stock 10; the cache stock line's third field is 100."
-sources = ["cache-inv-werewolfstore1"]
-status = "settled"
+claim = "Raw bear meat (obj:raw_bear_meat) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:werewolfstore1 slot 4, base stock 10, third field 100 (content/647/scripts/_unpack/all.inv:2213)."
+sources = []
 
 [[facts]]
 id = "stock-raw_trout"
 section = "stock"
-claim = "Slot 5: Raw trout (obj:raw_trout), base stock 5; the cache stock line's third field is 500."
-sources = ["cache-inv-werewolfstore1"]
-status = "settled"
+claim = "Raw trout (obj:raw_trout) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:werewolfstore1 slot 5, base stock 5, third field 500 (content/647/scripts/_unpack/all.inv:2213)."
+sources = []
 
 [[facts]]
 id = "stock-raw_pike"
 section = "stock"
-claim = "Slot 6: Raw pike (obj:raw_pike), base stock 5; the cache stock line's third field is 500."
-sources = ["cache-inv-werewolfstore1"]
-status = "settled"
+claim = "Raw pike (obj:raw_pike) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:werewolfstore1 slot 6, base stock 5, third field 500 (content/647/scripts/_unpack/all.inv:2213)."
+sources = []
 
 [[facts]]
 id = "stock-raw_salmon"
 section = "stock"
-claim = "Slot 7: Raw salmon (obj:raw_salmon), base stock 5; the cache stock line's third field is 500."
-sources = ["cache-inv-werewolfstore1"]
-status = "settled"
+claim = "Raw salmon (obj:raw_salmon) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:werewolfstore1 slot 7, base stock 5, third field 500 (content/647/scripts/_unpack/all.inv:2213)."
+sources = []
 
 [[facts]]
 id = "stock-raw_shark"
 section = "stock"
-claim = "Slot 8: Raw shark (obj:raw_shark), base stock 1; the cache stock line's third field is 1000."
-sources = ["cache-inv-werewolfstore1"]
-status = "settled"
+claim = "Raw shark (obj:raw_shark) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:werewolfstore1 slot 8, base stock 1, third field 1000 (content/647/scripts/_unpack/all.inv:2213)."
+sources = []
 
 [[interactions]]
 id = "werewolfshopkeeper1-op1"

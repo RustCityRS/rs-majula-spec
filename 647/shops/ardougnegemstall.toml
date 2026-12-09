@@ -44,26 +44,46 @@ url = "https://web.archive.org/web/20110104001321/http://www.runescape.com/kbase
 [[facts]]
 id = "inv"
 section = "identity"
-claim = "Shop inv 'ardougnegemstall': 4 stock lines, size 4, specialist (allstock=no: buys only its own stock lines), restock=yes, scope=temp."
+claim = "Shop inv 'ardougnegemstall': size 4."
 sources = ["cache-inv-ardougnegemstall"]
 status = "settled"
 note = "cache: content/647/scripts/_unpack/all.inv:1446"
 
 [[facts]]
+id = "general"
+section = "identity"
+claim = "Specialist shop: buys only what it stocks (2011 wiki infobox general=no)."
+sources = ["wiki-ardougnegemstall-519396"]
+status = "single"
+needs = "a second dated source (RuneHQ via Wayback, a 2011 recording of selling an unstocked item here)"
+note = "647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:1446 allstock=no agrees."
+
+[[facts]]
+id = "restock"
+section = "identity"
+claim = "How fast the stock refills after a player buys or sells."
+status = "unknown"
+needs = "a dated 2011 recording timing a restock, or a 2011 page giving the rate"
+note = "647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:1446 restock=yes."
+sources = []
+
+[[facts]]
 id = "personalised"
 section = "identity"
 claim = "Stock is personalised: each player has their own copy, and a bought or sold item changes only that player's stock (since 2 September 2009)."
-sources = ["cache-inv-ardougnegemstall", "wiki-shop-553252"]
-status = "settled"
-note = "cache content/647/scripts/_unpack/all.inv:1446 block: scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
+sources = ["wiki-shop-553252"]
+status = "single"
+needs = "a second dated source (a 2011 recording of two players at one shop)"
+note = "Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\" 647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:1446 scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy."
 
 [[facts]]
 id = "currency"
 section = "identity"
 claim = "Currency: coins."
-sources = ["cache-inv-ardougnegemstall"]
-status = "settled"
-note = "Ours: %shop_currency = coins (content/647/scripts/shop/scripts/shop.rs2:43); no shop here pays in another currency."
+sources = ["wiki-ardougnegemstall-519396"]
+status = "single"
+needs = "a 2011 recording of this shop's window"
+note = "The 2011 wiki page's StoreLine prices are coin values and the page names no other currency. Ours: %shop_currency = coins (content/647/scripts/shop/scripts/shop.rs2:43)."
 
 [[facts]]
 id = "wiki-identity"
@@ -76,81 +96,73 @@ needs = "a second dated source (RuneHQ via Wayback, a 2011 recording of the shop
 [[facts]]
 id = "provenance"
 section = "other"
-claim = "Where the cache stock list came from (the inv's own comments): https://classic.runescape.wiki/w/Gems_Stall | https://web.archive.org/web/20120207054638im_/http://runehq.com/images/cityguides/Ardougne_East/ardougne7.jpg | This store uses 2025 in the osrs side ID 429. | 74"
-sources = ["cache-inv-ardougnegemstall"]
-status = "settled"
-note = "Comments only: a URL here is a lead, not a 2011 source. See REVIEW/shops.md for non-2011 ones."
+claim = "Where our stock list came from (the inv's own comments)."
+status = "unknown"
+needs = "a 2011 source for this shop's stock list (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): https://classic.runescape.wiki/w/Gems_Stall | https://web.archive.org/web/20120207054638im_/http://runehq.com/images/cityguides/Ardougne_East/ardougne7.jpg | This store uses 2025 in the osrs side ID 429. | 74 (a URL here is a lead, not a 2011 source; see REVIEW/shops.md for non-2011 ones)"
+sources = []
 
 [[facts]]
 id = "keeper-gem_merchant"
 section = "npcs"
-claim = "Shopkeeper Gem merchant (npc:gem_merchant) opens this shop (owned_shop param); ops: op1 Talk-to; op3 Trade."
-sources = ["cache-npc-gem_merchant", "cache-inv-ardougnegemstall"]
+claim = "Shopkeeper Gem merchant (npc:gem_merchant): the 2011 wiki names Gem merchant as this shop's owner; cache ops: op1 Talk-to; op3 Trade."
+sources = ["cache-npc-gem_merchant", "wiki-ardougnegemstall-519396"]
 status = "settled"
-note = "category=shop_keeper"
+note = "Ours: opens the shop via owned_shop param (647 server config (not a 2011 source) for the owned_shop param and category=shop_keeper)."
 
 [[facts]]
 id = "prices-gem_merchant"
 section = "stock"
-claim = "Gem merchant: shop_sell_multiplier=1500, shop_buy_multiplier=800, shop_delta=30, title 'Ardougne Gem Stall.'."
-sources = ["cache-npc-gem_merchant"]
-status = "settled"
-note = "The shop pays cost * shop_buy_multiplier / 1000 at base stock, less shop_delta/1000 of cost per unit held over base (content/647/scripts/shop/scripts/shop.rs2:285). It sells at the item's cost up to 130% as stock runs out (content/647/scripts/shop/scripts/shop.rs2:223)."
+claim = "Gem merchant: what the shop pays and charges relative to the item's value."
+status = "unknown"
+needs = "a 2011 source giving this shop's buy and sell rates (wiki StoreLine Buy/Sell columns, a recording)"
+note = "647 server config (not a 2011 source): npc:gem_merchant shop_sell_multiplier=1500, shop_buy_multiplier=800, shop_delta=30, title 'Ardougne Gem Stall.'. Ours: the shop pays cost * shop_buy_multiplier / 1000 at base stock, less shop_delta/1000 of cost per unit held over base (content/647/scripts/shop/scripts/shop.rs2:285); it sells at the item's cost up to 130% as stock runs out (content/647/scripts/shop/scripts/shop.rs2:223)."
+sources = []
 
 [[facts]]
 id = "price-rule"
 section = "stock"
 claim = "Buying from the shop: price = item cost while the shop holds at least its base stock, rising linearly to 130% at stock 0; items with no base stock sell at cost. Selling to the shop: cost * buy multiplier, falling as the shop's stock grows past base."
-sources = ["cache-inv-ardougnegemstall"]
-status = "settled"
-note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content/647/scripts/shop/scripts/shop.rs2:238 (selling). The 130% is from 2011's clientscript 2720 (shop.rs2 comment); the cache does not hold it."
+status = "unknown"
+needs = "a 2011 source giving the numbers (a recording of prices changing as stock is bought out or sold in)"
+note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content/647/scripts/shop/scripts/shop.rs2:238 (selling). The 130% is from 2011's clientscript 2720 (shop.rs2 comment). Wiki 'Shop' rev 553252 describes it only in words: selling many of an item to a shop pays gradually less, and buying out its stock raises the price."
+sources = []
 
 [[facts]]
 id = "stock-sapphire"
 section = "stock"
-claim = "Slot 1: Sapphire (obj:sapphire): base stock, cache 2 vs wiki 0."
-sources = ["cache-inv-ardougnegemstall", "wiki-ardougnegemstall-519396"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Sapphire: base stock 2"
-sources = ["cache-inv-ardougnegemstall"]
-[[facts.alternatives]]
-claim = "Sapphire: base stock 0"
+claim = "Sapphire (obj:sapphire) is stocked, base stock 0 (2011 wiki StoreLine)."
 sources = ["wiki-ardougnegemstall-519396"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=0, Sell=250, Buy=150. 647 server config (not a 2011 source): inv:ardougnegemstall slot 1, base stock 2, third field 15000 (content/647/scripts/_unpack/all.inv:1446). IMPL BUG: our base stock is 2, the 2011 wiki says 0."
 
 [[facts]]
 id = "stock-emerald"
 section = "stock"
-claim = "Slot 2: Emerald (obj:emerald): base stock, cache 1 vs wiki 0."
-sources = ["cache-inv-ardougnegemstall", "wiki-ardougnegemstall-519396"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Emerald: base stock 1"
-sources = ["cache-inv-ardougnegemstall"]
-[[facts.alternatives]]
-claim = "Emerald: base stock 0"
+claim = "Emerald (obj:emerald) is stocked, base stock 0 (2011 wiki StoreLine)."
 sources = ["wiki-ardougnegemstall-519396"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=0, Sell=500, Buy=. 647 server config (not a 2011 source): inv:ardougnegemstall slot 2, base stock 1, third field 35000 (content/647/scripts/_unpack/all.inv:1446). IMPL BUG: our base stock is 1, the 2011 wiki says 0."
 
 [[facts]]
 id = "stock-ruby"
 section = "stock"
-claim = "Slot 3: Ruby (obj:ruby): base stock, cache 1 vs wiki 0."
-sources = ["cache-inv-ardougnegemstall", "wiki-ardougnegemstall-519396"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Ruby: base stock 1"
-sources = ["cache-inv-ardougnegemstall"]
-[[facts.alternatives]]
-claim = "Ruby: base stock 0"
+claim = "Ruby (obj:ruby) is stocked, base stock 0 (2011 wiki StoreLine)."
 sources = ["wiki-ardougnegemstall-519396"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=0, Sell=1000, Buy=. 647 server config (not a 2011 source): inv:ardougnegemstall slot 3, base stock 1, third field 60000 (content/647/scripts/_unpack/all.inv:1446). IMPL BUG: our base stock is 1, the 2011 wiki says 0."
 
 [[facts]]
 id = "stock-diamond"
 section = "stock"
-claim = "Slot 4: Diamond (obj:diamond), base stock 0; the cache stock line's third field is 4000."
-sources = ["cache-inv-ardougnegemstall", "wiki-ardougnegemstall-519396"]
-status = "settled"
-note = "Wiki StoreLine: Stock=0, Sell=2000, Buy=."
+claim = "Diamond (obj:diamond) is stocked, base stock 0 (2011 wiki StoreLine)."
+sources = ["wiki-ardougnegemstall-519396"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=0, Sell=2000, Buy=. 647 server config (not a 2011 source): inv:ardougnegemstall slot 4, base stock 0, third field 4000 (content/647/scripts/_unpack/all.inv:1446)."
 
 [[interactions]]
 id = "gem_merchant-op1"

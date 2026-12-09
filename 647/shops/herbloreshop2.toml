@@ -37,26 +37,46 @@ url = "https://web.archive.org/web/20110104001321/http://www.runescape.com/kbase
 [[facts]]
 id = "inv"
 section = "identity"
-claim = "Shop inv 'herbloreshop2': 5 stock lines, size 5, specialist (allstock=no: buys only its own stock lines), restock=yes, scope=temp."
+claim = "Shop inv 'herbloreshop2': size 5."
 sources = ["cache-inv-herbloreshop2"]
 status = "settled"
 note = "cache: content/647/scripts/_unpack/all.inv:972"
 
 [[facts]]
+id = "general"
+section = "identity"
+claim = "Is this a general store (buys any tradeable item)?"
+status = "unknown"
+needs = "a 2011 page (wiki infobox general=) or a recording of selling an unstocked item to this shop"
+note = "647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:972 allstock=no."
+sources = []
+
+[[facts]]
+id = "restock"
+section = "identity"
+claim = "How fast the stock refills after a player buys or sells."
+status = "unknown"
+needs = "a dated 2011 recording timing a restock, or a 2011 page giving the rate"
+note = "647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:972 restock=yes."
+sources = []
+
+[[facts]]
 id = "personalised"
 section = "identity"
 claim = "Stock is personalised: each player has their own copy, and a bought or sold item changes only that player's stock (since 2 September 2009)."
-sources = ["cache-inv-herbloreshop2", "wiki-shop-553252"]
-status = "settled"
-note = "cache content/647/scripts/_unpack/all.inv:972 block: scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
+sources = ["wiki-shop-553252"]
+status = "single"
+needs = "a second dated source (a 2011 recording of two players at one shop)"
+note = "Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\" 647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:972 scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy."
 
 [[facts]]
 id = "currency"
 section = "identity"
 claim = "Currency: coins."
-sources = ["cache-inv-herbloreshop2"]
-status = "settled"
+status = "unknown"
+needs = "a 2011 page or recording naming what this shop takes"
 note = "Ours: %shop_currency = coins (content/647/scripts/shop/scripts/shop.rs2:43); no shop here pays in another currency."
+sources = []
 
 [[facts]]
 id = "wiki-identity"
@@ -67,78 +87,84 @@ needs = "the shop's 2011 name and location (wiki page revision before 2011-05-23
 sources = []
 
 [[facts]]
-id = "members-stock"
-section = "stock"
-claim = "3 stock lines are members' items: shop_pack_vial_empty, pestle_and_mortar, shop_pack_eye_of_newt."
-sources = ["cache-inv-herbloreshop2"]
-status = "settled"
-
-[[facts]]
 id = "provenance"
 section = "other"
-claim = "Where the cache stock list came from (the inv's own comments): https://oldschool.runescape.wiki/w/Frincos%27_Fabulous_Herb_Store. | https://web.archive.org/web/20110722130514im_/http://www.runevillage.com/images/rs2Cities/rsentrana3.gif (full stocks) | 2011's shop holds 5 (the cache's inventory 50; void-634's list): | it adds vial_pack, eye_of_newt_pack | 51"
-sources = ["cache-inv-herbloreshop2"]
-status = "settled"
-note = "Comments only: a URL here is a lead, not a 2011 source. See REVIEW/shops.md for non-2011 ones."
+claim = "Where our stock list came from (the inv's own comments)."
+status = "unknown"
+needs = "a 2011 source for this shop's stock list (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): https://oldschool.runescape.wiki/w/Frincos%27_Fabulous_Herb_Store. | https://web.archive.org/web/20110722130514im_/http://www.runevillage.com/images/rs2Cities/rsentrana3.gif (full stocks) | 2011's shop holds 5 (the cache's inventory 50; void-634's list): | it adds vial_pack, eye_of_newt_pack | 51 (a URL here is a lead, not a 2011 source; see REVIEW/shops.md for non-2011 ones)"
+sources = []
 
 [[facts]]
 id = "keeper-frincos"
 section = "npcs"
-claim = "Shopkeeper Frincos (npc:frincos) opens this shop (owned_shop param); ops: op1 Talk-to; op3 Trade."
-sources = ["cache-npc-frincos", "cache-inv-herbloreshop2"]
+claim = "Frincos (npc:frincos) has cache ops: op1 Talk-to; op3 Trade."
+sources = ["cache-npc-frincos"]
 status = "settled"
-note = "category=shop_keeper"
+note = "Ours: this npc opens the shop via owned_shop param (647 server config (not a 2011 source) for the owned_shop param and category=shop_keeper); no 2011 source here names it as the owner."
 
 [[facts]]
 id = "prices-frincos"
 section = "stock"
-claim = "Frincos: shop_sell_multiplier=1000, shop_buy_multiplier=700, shop_delta=20, title 'Frincos Fabulous Herb Store.'."
-sources = ["cache-npc-frincos"]
-status = "settled"
-note = "The shop pays cost * shop_buy_multiplier / 1000 at base stock, less shop_delta/1000 of cost per unit held over base (content/647/scripts/shop/scripts/shop.rs2:285). It sells at the item's cost up to 130% as stock runs out (content/647/scripts/shop/scripts/shop.rs2:223)."
+claim = "Frincos: what the shop pays and charges relative to the item's value."
+status = "unknown"
+needs = "a 2011 source giving this shop's buy and sell rates (wiki StoreLine Buy/Sell columns, a recording)"
+note = "647 server config (not a 2011 source): npc:frincos shop_sell_multiplier=1000, shop_buy_multiplier=700, shop_delta=20, title 'Frincos Fabulous Herb Store.'. Ours: the shop pays cost * shop_buy_multiplier / 1000 at base stock, less shop_delta/1000 of cost per unit held over base (content/647/scripts/shop/scripts/shop.rs2:285); it sells at the item's cost up to 130% as stock runs out (content/647/scripts/shop/scripts/shop.rs2:223)."
+sources = []
 
 [[facts]]
 id = "price-rule"
 section = "stock"
 claim = "Buying from the shop: price = item cost while the shop holds at least its base stock, rising linearly to 130% at stock 0; items with no base stock sell at cost. Selling to the shop: cost * buy multiplier, falling as the shop's stock grows past base."
-sources = ["cache-inv-herbloreshop2"]
-status = "settled"
-note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content/647/scripts/shop/scripts/shop.rs2:238 (selling). The 130% is from 2011's clientscript 2720 (shop.rs2 comment); the cache does not hold it."
+status = "unknown"
+needs = "a 2011 source giving the numbers (a recording of prices changing as stock is bought out or sold in)"
+note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content/647/scripts/shop/scripts/shop.rs2:238 (selling). The 130% is from 2011's clientscript 2720 (shop.rs2 comment). Wiki 'Shop' rev 553252 describes it only in words: selling many of an item to a shop pays gradually less, and buying out its stock raises the price."
+sources = []
 
 [[facts]]
 id = "stock-vial_empty"
 section = "stock"
-claim = "Slot 1: Vial (obj:vial_empty), base stock 50; the cache stock line's third field is 100."
-sources = ["cache-inv-herbloreshop2"]
-status = "settled"
+claim = "Vial (obj:vial_empty) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:herbloreshop2 slot 1, base stock 50, third field 100 (content/647/scripts/_unpack/all.inv:972)."
+sources = []
 
 [[facts]]
 id = "stock-shop_pack_vial_empty"
 section = "stock"
-claim = "Slot 2: Vial pack (obj:shop_pack_vial_empty), base stock 6; the cache stock line's third field is 100."
-sources = ["cache-inv-herbloreshop2"]
-status = "settled"
+claim = "Vial pack (obj:shop_pack_vial_empty) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:herbloreshop2 slot 2, base stock 6, third field 100 (content/647/scripts/_unpack/all.inv:972)."
+sources = []
 
 [[facts]]
 id = "stock-pestle_and_mortar"
 section = "stock"
-claim = "Slot 3: Pestle and mortar (obj:pestle_and_mortar), base stock 3; the cache stock line's third field is 100."
-sources = ["cache-inv-herbloreshop2"]
-status = "settled"
+claim = "Pestle and mortar (obj:pestle_and_mortar) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:herbloreshop2 slot 3, base stock 3, third field 100 (content/647/scripts/_unpack/all.inv:972)."
+sources = []
 
 [[facts]]
 id = "stock-eye_of_newt"
 section = "stock"
-claim = "Slot 4: Eye of newt (obj:eye_of_newt), base stock 50; the cache stock line's third field is 20."
-sources = ["cache-inv-herbloreshop2"]
-status = "settled"
+claim = "Eye of newt (obj:eye_of_newt) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:herbloreshop2 slot 4, base stock 50, third field 20 (content/647/scripts/_unpack/all.inv:972)."
+sources = []
 
 [[facts]]
 id = "stock-shop_pack_eye_of_newt"
 section = "stock"
-claim = "Slot 5: Eye of newt pack (obj:shop_pack_eye_of_newt), base stock 20; the cache stock line's third field is 100."
-sources = ["cache-inv-herbloreshop2"]
-status = "settled"
+claim = "Eye of newt pack (obj:shop_pack_eye_of_newt) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:herbloreshop2 slot 5, base stock 20, third field 100 (content/647/scripts/_unpack/all.inv:972)."
+sources = []
 
 [[interactions]]
 id = "frincos-op1"

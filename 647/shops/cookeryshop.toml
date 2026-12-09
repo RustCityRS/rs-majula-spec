@@ -37,26 +37,46 @@ url = "https://web.archive.org/web/20110104001321/http://www.runescape.com/kbase
 [[facts]]
 id = "inv"
 section = "identity"
-claim = "Shop inv 'cookeryshop': 11 stock lines, size 11, specialist (allstock=no: buys only its own stock lines), restock=yes, scope=temp."
+claim = "Shop inv 'cookeryshop': size 11."
 sources = ["cache-inv-cookeryshop"]
 status = "settled"
 note = "cache: content/647/scripts/_unpack/all.inv:1341"
 
 [[facts]]
+id = "general"
+section = "identity"
+claim = "Is this a general store (buys any tradeable item)?"
+status = "unknown"
+needs = "a 2011 page (wiki infobox general=) or a recording of selling an unstocked item to this shop"
+note = "647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:1341 allstock=no."
+sources = []
+
+[[facts]]
+id = "restock"
+section = "identity"
+claim = "How fast the stock refills after a player buys or sells."
+status = "unknown"
+needs = "a dated 2011 recording timing a restock, or a 2011 page giving the rate"
+note = "647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:1341 restock=yes."
+sources = []
+
+[[facts]]
 id = "personalised"
 section = "identity"
 claim = "Stock is personalised: each player has their own copy, and a bought or sold item changes only that player's stock (since 2 September 2009)."
-sources = ["cache-inv-cookeryshop", "wiki-shop-553252"]
-status = "settled"
-note = "cache content/647/scripts/_unpack/all.inv:1341 block: scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
+sources = ["wiki-shop-553252"]
+status = "single"
+needs = "a second dated source (a 2011 recording of two players at one shop)"
+note = "Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\" 647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:1341 scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy."
 
 [[facts]]
 id = "currency"
 section = "identity"
 claim = "Currency: coins."
-sources = ["cache-inv-cookeryshop"]
-status = "settled"
+status = "unknown"
+needs = "a 2011 page or recording naming what this shop takes"
 note = "Ours: %shop_currency = coins (content/647/scripts/shop/scripts/shop.rs2:43); no shop here pays in another currency."
+sources = []
 
 [[facts]]
 id = "wiki-identity"
@@ -67,120 +87,138 @@ needs = "the shop's 2011 name and location (wiki page revision before 2011-05-23
 sources = []
 
 [[facts]]
-id = "members-stock"
-section = "stock"
-claim = "1 stock lines are members' items: cup_empty."
-sources = ["cache-inv-cookeryshop"]
-status = "settled"
-
-[[facts]]
 id = "provenance"
 section = "other"
-claim = "Where the cache stock list came from (the inv's own comments): https://classic.runescape.wiki/w/Frenita%27s_Cooking_Shop | On this site, the store's goods are listed as a text list and empty cup is not mentioned in the list. | https://web.archive.org/web/20060518195608/http://runevillage.com/rs2Cities/city2Yanille.php | https://web.archive.org/web/20110713111125im_/http://runehq.com/images/cityguides/Yanille/yanilleshop.png (full stocks xx.september.2005) | 2011's shop holds 11 (the cache's inventory 67; void-634's list): | it adds empty_cup | stock11=cup_empty,20,50 (Possible added with Ghost ahoy quest 15 February 2005) | 68"
-sources = ["cache-inv-cookeryshop"]
-status = "settled"
-note = "Comments only: a URL here is a lead, not a 2011 source. See REVIEW/shops.md for non-2011 ones."
+claim = "Where our stock list came from (the inv's own comments)."
+status = "unknown"
+needs = "a 2011 source for this shop's stock list (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): https://classic.runescape.wiki/w/Frenita%27s_Cooking_Shop | On this site, the store's goods are listed as a text list and empty cup is not mentioned in the list. | https://web.archive.org/web/20060518195608/http://runevillage.com/rs2Cities/city2Yanille.php | https://web.archive.org/web/20110713111125im_/http://runehq.com/images/cityguides/Yanille/yanilleshop.png (full stocks xx.september.2005) | 2011's shop holds 11 (the cache's inventory 67; void-634's list): | it adds empty_cup | stock11=cup_empty,20,50 (Possible added with Ghost ahoy quest 15 February 2005) | 68 (a URL here is a lead, not a 2011 source; see REVIEW/shops.md for non-2011 ones)"
+sources = []
 
 [[facts]]
 id = "keeper-frenita"
 section = "npcs"
-claim = "Shopkeeper Frenita (npc:frenita) opens this shop (owned_shop param); ops: op1 Talk-to; op3 Trade."
-sources = ["cache-npc-frenita", "cache-inv-cookeryshop"]
+claim = "Frenita (npc:frenita) has cache ops: op1 Talk-to; op3 Trade."
+sources = ["cache-npc-frenita"]
 status = "settled"
-note = "category=shop_keeper"
+note = "Ours: this npc opens the shop via owned_shop param (647 server config (not a 2011 source) for the owned_shop param and category=shop_keeper); no 2011 source here names it as the owner."
 
 [[facts]]
 id = "prices-frenita"
 section = "stock"
-claim = "Frenita: shop_sell_multiplier=1000, shop_buy_multiplier=550, shop_delta=10, title 'Frenita's Cookery Shop.'."
-sources = ["cache-npc-frenita"]
-status = "settled"
-note = "The shop pays cost * shop_buy_multiplier / 1000 at base stock, less shop_delta/1000 of cost per unit held over base (content/647/scripts/shop/scripts/shop.rs2:285). It sells at the item's cost up to 130% as stock runs out (content/647/scripts/shop/scripts/shop.rs2:223)."
+claim = "Frenita: what the shop pays and charges relative to the item's value."
+status = "unknown"
+needs = "a 2011 source giving this shop's buy and sell rates (wiki StoreLine Buy/Sell columns, a recording)"
+note = "647 server config (not a 2011 source): npc:frenita shop_sell_multiplier=1000, shop_buy_multiplier=550, shop_delta=10, title 'Frenita's Cookery Shop.'. Ours: the shop pays cost * shop_buy_multiplier / 1000 at base stock, less shop_delta/1000 of cost per unit held over base (content/647/scripts/shop/scripts/shop.rs2:285); it sells at the item's cost up to 130% as stock runs out (content/647/scripts/shop/scripts/shop.rs2:223)."
+sources = []
 
 [[facts]]
 id = "price-rule"
 section = "stock"
 claim = "Buying from the shop: price = item cost while the shop holds at least its base stock, rising linearly to 130% at stock 0; items with no base stock sell at cost. Selling to the shop: cost * buy multiplier, falling as the shop's stock grows past base."
-sources = ["cache-inv-cookeryshop"]
-status = "settled"
-note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content/647/scripts/shop/scripts/shop.rs2:238 (selling). The 130% is from 2011's clientscript 2720 (shop.rs2 comment); the cache does not hold it."
+status = "unknown"
+needs = "a 2011 source giving the numbers (a recording of prices changing as stock is bought out or sold in)"
+note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content/647/scripts/shop/scripts/shop.rs2:238 (selling). The 130% is from 2011's clientscript 2720 (shop.rs2 comment). Wiki 'Shop' rev 553252 describes it only in words: selling many of an item to a shop pays gradually less, and buying out its stock raises the price."
+sources = []
 
 [[facts]]
 id = "stock-piedish"
 section = "stock"
-claim = "Slot 1: Pie dish (obj:piedish), base stock 5; the cache stock line's third field is 200."
-sources = ["cache-inv-cookeryshop"]
-status = "settled"
+claim = "Pie dish (obj:piedish) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:cookeryshop slot 1, base stock 5, third field 200 (content/647/scripts/_unpack/all.inv:1341)."
+sources = []
 
 [[facts]]
 id = "stock-cooking_apple"
 section = "stock"
-claim = "Slot 2: Cooking apple (obj:cooking_apple), base stock 2; the cache stock line's third field is 200."
-sources = ["cache-inv-cookeryshop"]
-status = "settled"
+claim = "Cooking apple (obj:cooking_apple) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:cookeryshop slot 2, base stock 2, third field 200 (content/647/scripts/_unpack/all.inv:1341)."
+sources = []
 
 [[facts]]
 id = "stock-cake_tin"
 section = "stock"
-claim = "Slot 3: Cake tin (obj:cake_tin), base stock 2; the cache stock line's third field is 200."
-sources = ["cache-inv-cookeryshop"]
-status = "settled"
+claim = "Cake tin (obj:cake_tin) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:cookeryshop slot 3, base stock 2, third field 200 (content/647/scripts/_unpack/all.inv:1341)."
+sources = []
 
 [[facts]]
 id = "stock-bowl_empty"
 section = "stock"
-claim = "Slot 4: Bowl (obj:bowl_empty), base stock 2; the cache stock line's third field is 200."
-sources = ["cache-inv-cookeryshop"]
-status = "settled"
+claim = "Bowl (obj:bowl_empty) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:cookeryshop slot 4, base stock 2, third field 200 (content/647/scripts/_unpack/all.inv:1341)."
+sources = []
 
 [[facts]]
 id = "stock-potato"
 section = "stock"
-claim = "Slot 5: Potato (obj:potato), base stock 5; the cache stock line's third field is 200."
-sources = ["cache-inv-cookeryshop"]
-status = "settled"
+claim = "Potato (obj:potato) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:cookeryshop slot 5, base stock 5, third field 200 (content/647/scripts/_unpack/all.inv:1341)."
+sources = []
 
 [[facts]]
 id = "stock-tinderbox"
 section = "stock"
-claim = "Slot 6: Tinderbox (obj:tinderbox), base stock 4; the cache stock line's third field is 200."
-sources = ["cache-inv-cookeryshop"]
-status = "settled"
+claim = "Tinderbox (obj:tinderbox) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:cookeryshop slot 6, base stock 4, third field 200 (content/647/scripts/_unpack/all.inv:1341)."
+sources = []
 
 [[facts]]
 id = "stock-jug_empty"
 section = "stock"
-claim = "Slot 7: Jug (obj:jug_empty), base stock 1; the cache stock line's third field is 100."
-sources = ["cache-inv-cookeryshop"]
-status = "settled"
+claim = "Jug (obj:jug_empty) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:cookeryshop slot 7, base stock 1, third field 100 (content/647/scripts/_unpack/all.inv:1341)."
+sources = []
 
 [[facts]]
 id = "stock-pot_empty"
 section = "stock"
-claim = "Slot 8: Empty pot (obj:pot_empty), base stock 8; the cache stock line's third field is 100."
-sources = ["cache-inv-cookeryshop"]
-status = "settled"
+claim = "Empty pot (obj:pot_empty) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:cookeryshop slot 8, base stock 8, third field 100 (content/647/scripts/_unpack/all.inv:1341)."
+sources = []
 
 [[facts]]
 id = "stock-chocolate_bar"
 section = "stock"
-claim = "Slot 9: Chocolate bar (obj:chocolate_bar), base stock 2; the cache stock line's third field is 100."
-sources = ["cache-inv-cookeryshop"]
-status = "settled"
+claim = "Chocolate bar (obj:chocolate_bar) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:cookeryshop slot 9, base stock 2, third field 100 (content/647/scripts/_unpack/all.inv:1341)."
+sources = []
 
 [[facts]]
 id = "stock-pot_flour"
 section = "stock"
-claim = "Slot 10: Pot of flour (obj:pot_flour), base stock 8; the cache stock line's third field is 100."
-sources = ["cache-inv-cookeryshop"]
-status = "settled"
+claim = "Pot of flour (obj:pot_flour) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:cookeryshop slot 10, base stock 8, third field 100 (content/647/scripts/_unpack/all.inv:1341)."
+sources = []
 
 [[facts]]
 id = "stock-cup_empty"
 section = "stock"
-claim = "Slot 11: Empty cup (obj:cup_empty), base stock 10; the cache stock line's third field is 100."
-sources = ["cache-inv-cookeryshop"]
-status = "settled"
+claim = "Empty cup (obj:cup_empty) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:cookeryshop slot 11, base stock 10, third field 100 (content/647/scripts/_unpack/all.inv:1341)."
+sources = []
 
 [[interactions]]
 id = "frenita-op1"

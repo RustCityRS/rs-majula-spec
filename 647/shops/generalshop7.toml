@@ -49,26 +49,46 @@ url = "https://wiki.runescape.tylertelis.com/index.php?oldid=539168"
 [[facts]]
 id = "inv"
 section = "identity"
-claim = "Shop inv 'generalshop7': 9 stock lines, size 40, general store (allstock=yes: buys any tradeable item), restock=yes, scope=temp."
+claim = "Shop inv 'generalshop7': size 40."
 sources = ["cache-inv-generalshop7"]
 status = "settled"
 note = "cache: content/647/scripts/_unpack/all.inv:697"
 
 [[facts]]
+id = "general"
+section = "identity"
+claim = "Is this a general store (buys any tradeable item)?"
+status = "unknown"
+needs = "a 2011 page (wiki infobox general=) or a recording of selling an unstocked item to this shop"
+note = "647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:697 allstock=yes."
+sources = []
+
+[[facts]]
+id = "restock"
+section = "identity"
+claim = "How fast the stock refills after a player buys or sells."
+status = "unknown"
+needs = "a dated 2011 recording timing a restock, or a 2011 page giving the rate"
+note = "647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:697 restock=yes."
+sources = []
+
+[[facts]]
 id = "personalised"
 section = "identity"
 claim = "Stock is personalised: each player has their own copy, and a bought or sold item changes only that player's stock (since 2 September 2009)."
-sources = ["cache-inv-generalshop7", "wiki-shop-553252"]
-status = "settled"
-note = "cache content/647/scripts/_unpack/all.inv:697 block: scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
+sources = ["wiki-shop-553252"]
+status = "single"
+needs = "a second dated source (a 2011 recording of two players at one shop)"
+note = "Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\" 647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:697 scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy."
 
 [[facts]]
 id = "currency"
 section = "identity"
 claim = "Currency: coins."
-sources = ["cache-inv-generalshop7"]
-status = "settled"
+status = "unknown"
+needs = "a 2011 page or recording naming what this shop takes"
 note = "Ours: %shop_currency = coins (content/647/scripts/shop/scripts/shop.rs2:43); no shop here pays in another currency."
+sources = []
 
 [[facts]]
 id = "wiki-identity"
@@ -81,26 +101,27 @@ sources = []
 [[facts]]
 id = "provenance"
 section = "other"
-claim = "Where the cache stock list came from (the inv's own comments): https://web.archive.org/web/20120411154205im_/http://www.runehq.com/images/cityguides/karamjacity/karamjageneralstock.gif | https://storage.googleapis.com/tannerdino/images/karamja7.jpg (full stocks) | 2011 stock: wiki General store rev 533954 (2011-04-17) staples and Cake tin rev 524295 (2011-05-18) (a cake tin in any general store); page rev 539168 (2011-03-27) shows the stock as an image only; counts as 742's cache. No source puts a newcomer map or a security book here | 35"
-sources = ["cache-inv-generalshop7"]
-status = "settled"
-note = "Comments only: a URL here is a lead, not a 2011 source. See REVIEW/shops.md for non-2011 ones."
+claim = "Where our stock list came from (the inv's own comments)."
+status = "unknown"
+needs = "a 2011 source for this shop's stock list (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): https://web.archive.org/web/20120411154205im_/http://www.runehq.com/images/cityguides/karamjacity/karamjageneralstock.gif | https://storage.googleapis.com/tannerdino/images/karamja7.jpg (full stocks) | 2011 stock: wiki General store rev 533954 (2011-04-17) staples and Cake tin rev 524295 (2011-05-18) (a cake tin in any general store); page rev 539168 (2011-03-27) shows the stock as an image only; counts as 742's cache. No source puts a newcomer map or a security book here | 35 (a URL here is a lead, not a 2011 source; see REVIEW/shops.md for non-2011 ones)"
+sources = []
 
 [[facts]]
 id = "keeper-vkq2_kofi"
 section = "npcs"
-claim = "Shopkeeper Shopkeeper Kofi (npc:vkq2_kofi) opens this shop (owned_shop param); ops: op1 Talk-to; op3 Trade."
-sources = ["cache-npc-vkq2_kofi", "cache-inv-generalshop7"]
+claim = "Shopkeeper Kofi (npc:vkq2_kofi) has cache ops: op1 Talk-to; op3 Trade."
+sources = ["cache-npc-vkq2_kofi"]
 status = "settled"
-note = "category=shop_keeper"
+note = "Ours: this npc opens the shop via owned_shop param (647 server config (not a 2011 source) for the owned_shop param and category=shop_keeper); no 2011 source here names it as the owner."
 
 [[facts]]
 id = "keeper-vkq2_assistant"
 section = "npcs"
-claim = "Shopkeeper vkq2_assistant (npc:vkq2_assistant) opens this shop (owned_shop param); ops: none."
-sources = ["cache-npc-vkq2_assistant", "cache-inv-generalshop7"]
+claim = "vkq2_assistant (npc:vkq2_assistant) has cache ops: none."
+sources = ["cache-npc-vkq2_assistant"]
 status = "settled"
-note = "category=shop_keeper"
+note = "Ours: this npc opens the shop via owned_shop param (647 server config (not a 2011 source) for the owned_shop param and category=shop_keeper); no 2011 source here names it as the owner."
 
 [[facts]]
 id = "no-trade-op-vkq2_assistant"
@@ -112,89 +133,118 @@ status = "settled"
 [[facts]]
 id = "prices-vkq2_kofi"
 section = "stock"
-claim = "Shopkeeper Kofi: shop_sell_multiplier=1300, shop_buy_multiplier=400, shop_delta=30, title 'Karamja General Store'."
-sources = ["cache-npc-vkq2_kofi"]
-status = "settled"
-note = "The shop pays cost * shop_buy_multiplier / 1000 at base stock, less shop_delta/1000 of cost per unit held over base (content/647/scripts/shop/scripts/shop.rs2:285). It sells at the item's cost up to 130% as stock runs out (content/647/scripts/shop/scripts/shop.rs2:223)."
+claim = "Shopkeeper Kofi: what the shop pays and charges relative to the item's value."
+status = "unknown"
+needs = "a 2011 source giving this shop's buy and sell rates (wiki StoreLine Buy/Sell columns, a recording)"
+note = "647 server config (not a 2011 source): npc:vkq2_kofi shop_sell_multiplier=1300, shop_buy_multiplier=400, shop_delta=30, title 'Karamja General Store'. Ours: the shop pays cost * shop_buy_multiplier / 1000 at base stock, less shop_delta/1000 of cost per unit held over base (content/647/scripts/shop/scripts/shop.rs2:285); it sells at the item's cost up to 130% as stock runs out (content/647/scripts/shop/scripts/shop.rs2:223)."
+sources = []
 
 [[facts]]
 id = "prices-vkq2_assistant"
 section = "stock"
-claim = "vkq2_assistant: shop_sell_multiplier=1300, shop_buy_multiplier=400, shop_delta=30, title 'Karamja General Store'."
-sources = ["cache-npc-vkq2_assistant"]
-status = "settled"
-note = "The shop pays cost * shop_buy_multiplier / 1000 at base stock, less shop_delta/1000 of cost per unit held over base (content/647/scripts/shop/scripts/shop.rs2:285). It sells at the item's cost up to 130% as stock runs out (content/647/scripts/shop/scripts/shop.rs2:223)."
+claim = "vkq2_assistant: what the shop pays and charges relative to the item's value."
+status = "unknown"
+needs = "a 2011 source giving this shop's buy and sell rates (wiki StoreLine Buy/Sell columns, a recording)"
+note = "647 server config (not a 2011 source): npc:vkq2_assistant shop_sell_multiplier=1300, shop_buy_multiplier=400, shop_delta=30, title 'Karamja General Store'. Ours: the shop pays cost * shop_buy_multiplier / 1000 at base stock, less shop_delta/1000 of cost per unit held over base (content/647/scripts/shop/scripts/shop.rs2:285); it sells at the item's cost up to 130% as stock runs out (content/647/scripts/shop/scripts/shop.rs2:223)."
+sources = []
 
 [[facts]]
 id = "price-rule"
 section = "stock"
 claim = "Buying from the shop: price = item cost while the shop holds at least its base stock, rising linearly to 130% at stock 0; items with no base stock sell at cost. Selling to the shop: cost * buy multiplier, falling as the shop's stock grows past base."
-sources = ["cache-inv-generalshop7"]
-status = "settled"
-note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content/647/scripts/shop/scripts/shop.rs2:238 (selling). The 130% is from 2011's clientscript 2720 (shop.rs2 comment); the cache does not hold it."
+status = "unknown"
+needs = "a 2011 source giving the numbers (a recording of prices changing as stock is bought out or sold in)"
+note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content/647/scripts/shop/scripts/shop.rs2:238 (selling). The 130% is from 2011's clientscript 2720 (shop.rs2 comment). Wiki 'Shop' rev 553252 describes it only in words: selling many of an item to a shop pays gradually less, and buying out its stock raises the price."
+sources = []
 
 [[facts]]
 id = "stock-pot_empty"
 section = "stock"
-claim = "Slot 1: Empty pot (obj:pot_empty), base stock 30; the cache stock line's third field is 100."
-sources = ["cache-inv-generalshop7"]
-status = "settled"
+claim = "Empty pot (obj:pot_empty) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:generalshop7 slot 1, base stock 30, third field 100 (content/647/scripts/_unpack/all.inv:697)."
+sources = []
 
 [[facts]]
 id = "stock-jug_empty"
 section = "stock"
-claim = "Slot 2: Jug (obj:jug_empty), base stock 10; the cache stock line's third field is 100."
-sources = ["cache-inv-generalshop7"]
-status = "settled"
+claim = "Jug (obj:jug_empty) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:generalshop7 slot 2, base stock 10, third field 100 (content/647/scripts/_unpack/all.inv:697)."
+sources = []
 
 [[facts]]
 id = "stock-shears"
 section = "stock"
-claim = "Slot 3: Shears (obj:shears), base stock 10; the cache stock line's third field is 100."
-sources = ["cache-inv-generalshop7"]
-status = "settled"
+claim = "Shears (obj:shears) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:generalshop7 slot 3, base stock 10, third field 100 (content/647/scripts/_unpack/all.inv:697)."
+sources = []
 
 [[facts]]
 id = "stock-bucket_empty"
 section = "stock"
-claim = "Slot 4: Bucket (obj:bucket_empty), base stock 30; the cache stock line's third field is 100."
-sources = ["cache-inv-generalshop7"]
-status = "settled"
+claim = "Bucket (obj:bucket_empty) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:generalshop7 slot 4, base stock 30, third field 100 (content/647/scripts/_unpack/all.inv:697)."
+sources = []
 
 [[facts]]
 id = "stock-bowl_empty"
 section = "stock"
-claim = "Slot 5: Bowl (obj:bowl_empty), base stock 10; the cache stock line's third field is 100."
-sources = ["cache-inv-generalshop7"]
-status = "settled"
+claim = "Bowl (obj:bowl_empty) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:generalshop7 slot 5, base stock 10, third field 100 (content/647/scripts/_unpack/all.inv:697)."
+sources = []
 
 [[facts]]
 id = "stock-cake_tin"
 section = "stock"
-claim = "Slot 6: Cake tin (obj:cake_tin), base stock 10; the cache stock line's third field is 100."
-sources = ["cache-inv-generalshop7"]
-status = "settled"
+claim = "Cake tin (obj:cake_tin) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:generalshop7 slot 6, base stock 10, third field 100 (content/647/scripts/_unpack/all.inv:697)."
+sources = []
 
 [[facts]]
 id = "stock-tinderbox"
 section = "stock"
-claim = "Slot 7: Tinderbox (obj:tinderbox), base stock 10; the cache stock line's third field is 100."
-sources = ["cache-inv-generalshop7"]
-status = "settled"
+claim = "Tinderbox (obj:tinderbox) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:generalshop7 slot 7, base stock 10, third field 100 (content/647/scripts/_unpack/all.inv:697)."
+sources = []
 
 [[facts]]
 id = "stock-chisel"
 section = "stock"
-claim = "Slot 8: Chisel (obj:chisel), base stock 10; the cache stock line's third field is 100."
-sources = ["cache-inv-generalshop7"]
-status = "settled"
+claim = "Chisel (obj:chisel) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:generalshop7 slot 8, base stock 10, third field 100 (content/647/scripts/_unpack/all.inv:697)."
+sources = []
 
 [[facts]]
 id = "stock-hammer"
 section = "stock"
-claim = "Slot 9: Hammer (obj:hammer), base stock 10; the cache stock line's third field is 100."
-sources = ["cache-inv-generalshop7"]
-status = "settled"
+claim = "Hammer (obj:hammer) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:generalshop7 slot 9, base stock 10, third field 100 (content/647/scripts/_unpack/all.inv:697)."
+sources = []
+
+[[facts]]
+id = "members"
+section = "identity"
+claim = "Free-to-play shop. 2011 wiki shop page: members=No, location Musa Point (Karamja)."
+sources = ["wiki-members-539168"]
+status = "single"
+needs = "a second dated source (RuneHQ via Wayback, or a 2011 recording at the shop)"
 
 [[interactions]]
 id = "vkq2_kofi-op1"
@@ -445,11 +495,3 @@ status = "unknown"
 impl_gap = "no [opnpcu,...] handler for shopkeepers: the default 'Nothing interesting happens.' runs"
 needs = "a 2011 recording of using an item on this shopkeeper"
 sources = []
-
-[[facts]]
-id = "members"
-section = "identity"
-claim = "Free-to-play shop. 2011 wiki shop page: members=No, location Musa Point (Karamja)."
-sources = ["wiki-members-539168"]
-status = "single"
-needs = "a second dated source (RuneHQ via Wayback, or a 2011 recording at the shop)"

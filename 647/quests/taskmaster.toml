@@ -29,17 +29,21 @@ url = "http://web.archive.org/web/20110423095759id_/http://www.runescape.com:80/
 note = "Says: All Tasks in the Lumbridge/Draynor area are available to all players, both free and Members."
 
 [[sources]]
-id = "kb-karamja-tasks"
-kind = "wayback"
-ref = "RuneScape Knowledge Base, Tasks > Karamja (Wayback 20110514134129)"
-date = "2011-05-14"
-url = "http://web.archive.org/web/20110514134129id_/http://www.runescape.com/kbase/guid/karamja"
-note = "Lists the Easy to Elite Karamja Tasks with no free or members wording at all; some Easy Tasks need members areas or skills (Ardougne, Cairn Island with 15 Agility, TzHaar)."
-
-[[sources]]
 id = "cache-quest"
 kind = "cache"
 ref = "quest:taskmaster"
+
+[[sources]]
+id = "cache-struct-tasks"
+kind = "cache"
+ref = "param:param_1290"
+note = "all.param [param_1290] type=int, default=2; set to 1 on the free task structs in all.struct (each task struct's param_1292 says 'This ... Task is part of the <area> set')."
+
+[[sources]]
+id = "cache-cs2-task-requirements"
+kind = "cache"
+ref = "cs2:[proc,task_requirements]"
+note = "Client script 3995, content/647/scripts/tasks/client/[proc,task_requirements].cs2:20-21."
 
 [[facts]]
 id = "wiki-missing"
@@ -52,27 +56,30 @@ needs = "Another dated source: Wayback (RuneHQ, Jagex KB), recordings."
 [[facts]]
 id = "req-members"
 section = "requirements"
-claim = "Lumbridge and Draynor Tasks are free-to-play, and free players can also do a small part of the Varrock and Falador Tasks; Tasks in the other areas are members only, apart from the open Karamja question in req-members-karamja."
-sources = ["wiki-members"]
-status = "single"
-needs = "A second dated source (RuneHQ or Jagex KB on Wayback, or a recording on a free world); the cache quest has no members flag."
+claim = "93 of the 351 area Tasks are free-to-play: Lumbridge/Draynor 58 of 58, Varrock 21 of 62, Falador 14 of 44; Karamja 0 of 47, Ardougne 0 of 61, Seers' Village 0 of 40, Fremennik 0 of 39. A Task is free when its struct sets param_1290=1; the default 2 means members."
+sources = ["cache-struct-tasks", "cache-cs2-task-requirements", "wiki-members", "kb-lumbridge-tasks"]
+status = "settled"
+note = "Counts are the task structs whose param_1292 says 'This ... Task is part of the <area> set', grouped by area, with param_1290=1. The wiki's opening paragraph agrees: Lumbridge and Draynor plus a small part of Varrock and Falador."
 
 [[facts]]
 id = "req-members-karamja"
 section = "requirements"
-claim = "Whether free players can do any Karamja Tasks."
-sources = ["wiki-members", "kb-lumbridge-tasks", "kb-karamja-tasks"]
-status = "conflict"
-note = "The Tasks page (revid 556761) disagrees with itself: the opening paragraph and the Free Tasks list name only Lumbridge/Draynor plus a small part of Varrock and Falador, but the trivia says some Varrock, Falador and Karamja Tasks can be done by free players."
-needs = "A source that says outright whether free players could do Karamja Tasks in May 2011: RuneHQ on Wayback, a forum post, or a recording of a free player doing one. The 2011 Knowledge Base does not settle it: its Lumbridge/Draynor page says those Tasks are open to all players, while its Karamja page says nothing either way (sources kb-lumbridge-tasks and kb-karamja-tasks)."
+claim = "No Karamja Tasks are free: every Karamja task struct keeps param_1290 at its default 2, which the client's task_requirements script treats as members only."
+sources = ["cache-struct-tasks", "cache-cs2-task-requirements"]
+status = "settled"
+note = "Settled from the client cache. The Tasks page (revid 556761) trivia says some Varrock, Falador and Karamja Tasks can be done by free players; that is wrong about Karamja (rejected alternative below). The 2011 Knowledge Base Karamja page (Wayback 20110514134129, http://web.archive.org/web/20110514134129id_/http://www.runescape.com/kbase/guid/karamja) lists the Karamja Tasks with no free or members wording."
 
 [[facts.alternatives]]
-claim = "No Karamja Tasks are free; only Lumbridge/Draynor and a small part of Varrock and Falador."
+claim = "Some Karamja Tasks can be done by free players (rejected: wiki Tasks revid 556761 trivia, about line 362; wrong about Karamja, the cache gives 0 of 47)."
 sources = ["wiki-members"]
 
-[[facts.alternatives]]
-claim = "Some Karamja Tasks can be done by free players."
-sources = ["wiki-members"]
+[[facts]]
+id = "click-task-free-game"
+section = "messages"
+claim = "On a free world, selecting a members Task shows the red requirement line \"This Task cannot be completed in the free game.\""
+sources = ["cache-cs2-task-requirements"]
+status = "settled"
+note = "[proc,task_requirements]: else if (map_members = false & struct_param(enum(int, struct, enum_3483, $int0), param_1290) = 2) return(0, \"This Task cannot be completed in the free game.\", ^red)"
 
 # ---------- click table (interactions) ----------
 
