@@ -138,37 +138,82 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Thrantax the Mighty after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "thrantax-identity"
 section = "identity"
-claim = "name 'Thrantax the Mighty'; examine 'A terrifying spirit.'; ops: 2=Attack; size 1; wander 0; max range 2"
+claim = "name 'Thrantax the Mighty'; ops: 2=Attack; size 1"
 sources = ["c-thrantax"]
 status = "settled"
+
+[[facts]]
+id = "thrantax-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0; max range 2"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "thrantax-examine"
+section = "identity"
+claim = "Examine text \"A terrifying spirit.\"."
+sources = ["wiki-thrantax-the-mighty"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "thrantax-combat"
 section = "combat"
-claim = "level 92; hitpoints 800; attack 80; defence 80; strength 80; damagetype ^crush_style; undead ^true"
+claim = "level 92"
 sources = ["c-thrantax"]
 status = "settled"
+
+[[facts]]
+id = "thrantax-lp"
+section = "combat"
+claim = "Life points 800."
+sources = ["wiki-thrantax-the-mighty"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 800"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "thrantax-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 80; defence 80; strength 80; damagetype ^crush_style; undead ^true"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "thrantax-anims"
 section = "animations"
-claim = "bas bas_73; attack_anim ghost_attack; defend_anim ghost_block; death_anim ghost_death; attack_sound ghost_attack; defend_sound ghost_hit; death_sound ghost_death"
+claim = "bas bas_73"
 sources = ["c-thrantax"]
 status = "settled"
-note = "IMPL BUG: attack_anim ghost_attack is on skeleton base 301; the npc model is base 1290; defend_anim ghost_block is on skeleton base 301; the npc model is base 1290; death_anim ghost_death is on skeleton base 301; the npc model is base 1290 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "thrantax-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: attack_anim ghost_attack is on skeleton base 301; the npc model is base 1290; defend_anim ghost_block is on skeleton base 301; the npc model is base 1290; death_anim ghost_death is on skeleton base 301; the npc model is base 1290 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): attack_anim ghost_attack; defend_anim ghost_block; death_anim ghost_death; attack_sound ghost_attack; defend_sound ghost_hit; death_sound ghost_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "thrantax-spawns"
 section = "spawns"
-claim = "no spawn of thrantax in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-thrantax"]
-status = "settled"
+claim = "Where thrantax spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of thrantax in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[interactions]]
 id = "thrantax-op2"

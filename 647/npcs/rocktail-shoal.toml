@@ -35,22 +35,42 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Rocktail shoal after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "lrc_fishing_spot_rocktail-identity"
 section = "identity"
-claim = "name 'Rocktail shoal'; examine 'It looks like there are fish swimming in the water.'; ops: 1=Bait; size 2; wander 0"
+claim = "name 'Rocktail shoal'; ops: 1=Bait; size 2"
 sources = ["c-lrc_fishing_spot_rocktail"]
 status = "settled"
 
 [[facts]]
+id = "lrc_fishing_spot_rocktail-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "lrc_fishing_spot_rocktail-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"It looks like there are fish swimming in the water.\""
+needs = "a 2011 source for the examine text"
+sources = []
+
+[[facts]]
 id = "lrc_fishing_spot_rocktail-spawns"
 section = "spawns"
-claim = "6 spawn(s) in maps/n*.jm2 (level x,z): L0 3616,5088; L0 3625,5114; L0 3631,5144; L0 3645,5082; L0 3653,5141; L0 3683,5109"
-sources = ["c-lrc_fishing_spot_rocktail"]
-status = "settled"
+claim = "Where lrc_fishing_spot_rocktail spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 6 spawn(s) in our maps/n*.jm2 (level x,z): L0 3616,5088; L0 3625,5114; L0 3631,5144; L0 3645,5082; L0 3653,5141; L0 3683,5109"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "lrc_fishing_spot_rocktail-op1"

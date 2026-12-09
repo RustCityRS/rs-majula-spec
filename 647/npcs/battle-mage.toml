@@ -148,158 +148,233 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Battle mage after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "zamorak_mage-identity"
 section = "identity"
-claim = "name 'Battle mage'; examine 'He kills in the name of Zamorak.'; ops: 2=Attack; size 1; category battle_mage; max range 10; respawn 300 ticks; huntmode battle_mage_hunt; huntrange 3"
+claim = "name 'Battle mage'; ops: 2=Attack; size 1"
 sources = ["c-zamorak_mage"]
 status = "settled"
+
+[[facts]]
+id = "zamorak_mage-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category battle_mage; max range 10; respawn 300 ticks; huntmode battle_mage_hunt; huntrange 3"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "zamorak_mage-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"He kills in the name of Zamorak.\"; the 2011 wiki Battle mage lists 1 examine texts and none is this one: \"Kills in the name of Saradomin/Zamorak/Guthix\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "zamorak_mage-combat"
 section = "combat"
-claim = "level 54; hitpoints 1200; magic 50; damagetype ^crush_style"
+claim = "level 54"
 sources = ["c-zamorak_mage"]
 status = "settled"
 
 [[facts]]
-id = "zamorak_mage-lp-conflict"
+id = "zamorak_mage-lp"
 section = "combat"
-claim = "life points of zamorak_mage"
-status = "conflict"
+claim = "Life points 1000."
+sources = ["wiki-battle-mage"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 1200; the 2011 wiki Battle mage lists LP 1000."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "zamorak_mage-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): magic 50; damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 1200"
-sources = ["c-zamorak_mage"]
-[[facts.alternatives]]
-claim = "2011 wiki Battle mage lists LP 1000"
-sources = ["wiki-battle-mage"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 1200"
-sources = ["c-zamorak_mage"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Battle mage lists LP 1000"
-sources = ["wiki-battle-mage"]
 
 [[facts]]
 id = "zamorak_mage-anims"
 section = "animations"
-claim = "bas bas_4; defend_anim human_staff_block"
+claim = "bas bas_4"
 sources = ["c-zamorak_mage"]
 status = "settled"
+
+[[facts]]
+id = "zamorak_mage-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): defend_anim human_staff_block"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "zamorak_mage-spawns"
 section = "spawns"
-claim = "no spawn of zamorak_mage in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-zamorak_mage"]
-status = "settled"
+claim = "Where zamorak_mage spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of zamorak_mage in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "saradomin_mage-identity"
 section = "identity"
-claim = "name 'Battle mage'; examine 'He kills in the name of Saradomin.'; ops: 2=Attack; size 1; category battle_mage; max range 10; respawn 300 ticks; huntmode battle_mage_hunt; huntrange 3"
+claim = "name 'Battle mage'; ops: 2=Attack; size 1"
 sources = ["c-saradomin_mage"]
 status = "settled"
+
+[[facts]]
+id = "saradomin_mage-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category battle_mage; max range 10; respawn 300 ticks; huntmode battle_mage_hunt; huntrange 3"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "saradomin_mage-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"He kills in the name of Saradomin.\"; the 2011 wiki Battle mage lists 1 examine texts and none is this one: \"Kills in the name of Saradomin/Zamorak/Guthix\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "saradomin_mage-combat"
 section = "combat"
-claim = "level 54; hitpoints 1200; magic 50; damagetype ^crush_style"
+claim = "level 54"
 sources = ["c-saradomin_mage"]
 status = "settled"
 
 [[facts]]
-id = "saradomin_mage-lp-conflict"
+id = "saradomin_mage-lp"
 section = "combat"
-claim = "life points of saradomin_mage"
-status = "conflict"
+claim = "Life points 1000."
+sources = ["wiki-battle-mage"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 1200; the 2011 wiki Battle mage lists LP 1000."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "saradomin_mage-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): magic 50; damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 1200"
-sources = ["c-saradomin_mage"]
-[[facts.alternatives]]
-claim = "2011 wiki Battle mage lists LP 1000"
-sources = ["wiki-battle-mage"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 1200"
-sources = ["c-saradomin_mage"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Battle mage lists LP 1000"
-sources = ["wiki-battle-mage"]
 
 [[facts]]
 id = "saradomin_mage-anims"
 section = "animations"
-claim = "bas bas_4; defend_anim human_staff_block"
+claim = "bas bas_4"
 sources = ["c-saradomin_mage"]
 status = "settled"
+
+[[facts]]
+id = "saradomin_mage-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): defend_anim human_staff_block"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "saradomin_mage-spawns"
 section = "spawns"
-claim = "no spawn of saradomin_mage in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-saradomin_mage"]
-status = "settled"
+claim = "Where saradomin_mage spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of saradomin_mage in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "guthix_mage-identity"
 section = "identity"
-claim = "name 'Battle mage'; examine 'He kills in the name of Guthix.'; ops: 2=Attack; size 1; category battle_mage; max range 10; respawn 300 ticks; huntmode battle_mage_hunt; huntrange 3"
+claim = "name 'Battle mage'; ops: 2=Attack; size 1"
 sources = ["c-guthix_mage"]
 status = "settled"
+
+[[facts]]
+id = "guthix_mage-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category battle_mage; max range 10; respawn 300 ticks; huntmode battle_mage_hunt; huntrange 3"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "guthix_mage-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"He kills in the name of Guthix.\"; the 2011 wiki Battle mage lists 1 examine texts and none is this one: \"Kills in the name of Saradomin/Zamorak/Guthix\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "guthix_mage-combat"
 section = "combat"
-claim = "level 54; hitpoints 1200; magic 50; damagetype ^crush_style"
+claim = "level 54"
 sources = ["c-guthix_mage"]
 status = "settled"
 
 [[facts]]
-id = "guthix_mage-lp-conflict"
+id = "guthix_mage-lp"
 section = "combat"
-claim = "life points of guthix_mage"
-status = "conflict"
+claim = "Life points 1000."
+sources = ["wiki-battle-mage"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 1200; the 2011 wiki Battle mage lists LP 1000."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "guthix_mage-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): magic 50; damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 1200"
-sources = ["c-guthix_mage"]
-[[facts.alternatives]]
-claim = "2011 wiki Battle mage lists LP 1000"
-sources = ["wiki-battle-mage"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 1200"
-sources = ["c-guthix_mage"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Battle mage lists LP 1000"
-sources = ["wiki-battle-mage"]
 
 [[facts]]
 id = "guthix_mage-anims"
 section = "animations"
-claim = "bas bas_108; attack_anim midget_attackunarmed; defend_anim midget_block; death_anim midget_death; magicattack_anim midget_chanting; attack_sound gnome_attack; defend_sound gnome_hit; death_sound gnome_death"
+claim = "bas bas_108"
 sources = ["c-guthix_mage"]
 status = "settled"
 
 [[facts]]
+id = "guthix_mage-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim midget_attackunarmed; defend_anim midget_block; death_anim midget_death; magicattack_anim midget_chanting; attack_sound gnome_attack; defend_sound gnome_hit; death_sound gnome_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
+
+[[facts]]
 id = "guthix_mage-spawns"
 section = "spawns"
-claim = "no spawn of guthix_mage in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-guthix_mage"]
-status = "settled"
+claim = "Where guthix_mage spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of guthix_mage in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[interactions]]
 id = "zamorak_mage-op2"

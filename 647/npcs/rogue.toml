@@ -151,7 +151,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Rogue after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -168,30 +168,76 @@ gapkind = "wiki drop item missing from our table"
 [[facts]]
 id = "rogue-identity"
 section = "identity"
-claim = "name 'Rogue'; examine 'Rogueish.'; ops: 2=Attack; size 1; respawn 100 ticks"
+claim = "name 'Rogue'; ops: 2=Attack; size 1"
 sources = ["c-rogue"]
 status = "settled"
+
+[[facts]]
+id = "rogue-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): respawn 100 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "rogue-examine"
+section = "identity"
+claim = "Examine text \"Rogueish.\"."
+sources = ["wiki-rogue"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "rogue-combat"
 section = "combat"
-claim = "level 15; hitpoints 170; attack 13; defence 13; strength 13; attackbonus 5; strengthbonus 5; stabdefence 6; slashdefence 9; crushdefence 11; damagetype ^stab_style"
+claim = "level 15; attackbonus 5; strengthbonus 5; stabdefence 6; slashdefence 9; crushdefence 11"
 sources = ["c-rogue"]
 status = "settled"
+
+[[facts]]
+id = "rogue-lp"
+section = "combat"
+claim = "Life points 170."
+sources = ["wiki-rogue"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 170"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "rogue-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 13; defence 13; strength 13; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "rogue-anims"
 section = "animations"
-claim = "bas bas_4; attack_anim human_sword_stab; defend_anim human_sword_def; attack_sound hacksword_stab"
+claim = "bas bas_4"
 sources = ["c-rogue"]
 status = "settled"
 
 [[facts]]
+id = "rogue-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_sword_stab; defend_anim human_sword_def; attack_sound hacksword_stab"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
+
+[[facts]]
 id = "rogue-spawns"
 section = "spawns"
-claim = "no spawn of rogue in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-rogue"]
-status = "settled"
+claim = "Where rogue spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of rogue in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "sum2_rogue_prisoner-identity"
@@ -201,11 +247,22 @@ sources = ["c-sum2_rogue_prisoner"]
 status = "settled"
 
 [[facts]]
+id = "sum2_rogue_prisoner-examine"
+section = "identity"
+claim = "Examine text \"Rogueish.\"."
+sources = ["wiki-rogue"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "sum2_rogue_prisoner-spawns"
 section = "spawns"
-claim = "no spawn of sum2_rogue_prisoner in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-sum2_rogue_prisoner"]
-status = "settled"
+claim = "Where sum2_rogue_prisoner spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of sum2_rogue_prisoner in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[interactions]]
 id = "rogue-op2"

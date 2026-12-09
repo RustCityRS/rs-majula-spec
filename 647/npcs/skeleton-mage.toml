@@ -171,7 +171,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Skeleton Mage after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -188,38 +188,93 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "skeletonmage-identity"
 section = "identity"
-claim = "name 'Skeleton Mage'; examine 'An undead worker of dark magic.'; ops: 2=Attack; size 1; respawn 50 ticks"
+claim = "name 'Skeleton Mage'; ops: 2=Attack; size 1"
 sources = ["c-skeletonmage"]
 status = "settled"
+
+[[facts]]
+id = "skeletonmage-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): respawn 50 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "skeletonmage-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"An undead worker of dark magic.\"; the 2011 wiki Skeleton mage lists 1 examine texts and none is this one: \"Piscatoris Fishing Colony: Doesn't seem to want to go away. Waterfall Dungeon: An undead worker of dark magic. Rimmington: Dead, but still powerful.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "skeletonmage-combat"
 section = "combat"
-claim = "level 16; hitpoints 170; attack 14; defence 14; strength 14; magic 18; damagetype ^crush_style; undead ^true"
+claim = "level 16"
 sources = ["c-skeletonmage"]
 status = "settled"
+
+[[facts]]
+id = "skeletonmage-lp"
+section = "combat"
+claim = "Life points: one of 810, 170 (the wiki page covers several variants)."
+sources = ["wiki-skeleton-mage"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 170"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "skeletonmage-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 14; defence 14; strength 14; magic 18; damagetype ^crush_style; undead ^true"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "skeletonmage-anims"
 section = "animations"
-claim = "bas bas_71; attack_sound skeleton_attack; defend_sound skelly_hit; death_sound skeleton_death"
+claim = "bas bas_71"
 sources = ["c-skeletonmage"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1291; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1291; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1291 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "skeletonmage-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1291; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1291; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1291 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): attack_sound skeleton_attack; defend_sound skelly_hit; death_sound skeleton_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "skeletonmage-spawns"
 section = "spawns"
-claim = "4 spawn(s) in maps/n*.jm2 (level x,z): L0 2585,9878; L0 2588,9880; L0 2590,9882; L0 2592,9884"
-sources = ["c-skeletonmage"]
-status = "settled"
+claim = "Where skeletonmage spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 4 spawn(s) in our maps/n*.jm2 (level x,z): L0 2585,9878; L0 2588,9880; L0 2590,9882; L0 2592,9884"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "swan_skeleton_training-identity"
 section = "identity"
-claim = "name 'Skeleton Mage'; examine 'Doesn't seem to want to go away.'; ops: 2=Attack; size 1"
+claim = "name 'Skeleton Mage'; ops: 2=Attack; size 1"
 sources = ["c-swan_skeleton_training"]
 status = "settled"
+
+[[facts]]
+id = "swan_skeleton_training-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"Doesn't seem to want to go away.\"; the 2011 wiki Skeleton mage lists 1 examine texts and none is this one: \"Piscatoris Fishing Colony: Doesn't seem to want to go away. Waterfall Dungeon: An undead worker of dark magic. Rimmington: Dead, but still powerful.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "swan_skeleton_training-anims"
@@ -227,14 +282,24 @@ section = "animations"
 claim = "bas bas_71"
 sources = ["c-swan_skeleton_training"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1291; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1291; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1291 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "swan_skeleton_training-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1291; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1291; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1291 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "swan_skeleton_training-spawns"
 section = "spawns"
-claim = "11 spawn(s) in maps/n*.jm2 (level x,z): L0 2316,3685; L0 2316,3687; L0 2317,3689; L0 2320,3689; L0 2321,3679; L0 2321,3685; L0 2321,3687; L0 2325,3671; L0 2331,3666; L0 2331,3671; L0 2333,3671"
-sources = ["c-swan_skeleton_training"]
-status = "settled"
+claim = "Where swan_skeleton_training spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 11 spawn(s) in our maps/n*.jm2 (level x,z): L0 2316,3685; L0 2316,3687; L0 2317,3689; L0 2320,3689; L0 2321,3679; L0 2321,3685; L0 2321,3687; L0 2325,3671; L0 2331,3666; L0 2331,3671; L0 2333,3671"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "skeletonmage-op2"

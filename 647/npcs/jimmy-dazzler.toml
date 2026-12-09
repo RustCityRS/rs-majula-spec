@@ -35,22 +35,33 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Jimmy Dazzler after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "vc_jimmy_dazzler-identity"
 section = "identity"
-claim = "name 'Jimmy Dazzler'; examine 'Looks rich like an actor of sorts.'; ops: 1=Talk-to; size 1"
+claim = "name 'Jimmy Dazzler'; ops: 1=Talk-to; size 1"
 sources = ["c-vc_jimmy_dazzler"]
 status = "settled"
 
 [[facts]]
+id = "vc_jimmy_dazzler-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"Looks rich like an actor of sorts.\""
+needs = "a 2011 source for the examine text"
+sources = []
+
+[[facts]]
 id = "vc_jimmy_dazzler-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 2562,3320"
-sources = ["c-vc_jimmy_dazzler"]
-status = "settled"
+claim = "Where vc_jimmy_dazzler spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 2562,3320; rs-pack also packs the n group of square(s) 40_51 into the client maps archive (listed in pack/map.pack), and those group ids come from the 2011 cache index, but the text was committed in the 647 import and is not checked against the 2011 data"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "vc_jimmy_dazzler-op1"

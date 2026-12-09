@@ -146,7 +146,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Confused barbarian after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -163,16 +163,27 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "brut_barbarian1-identity"
 section = "identity"
-claim = "name 'Confused barbarian'; examine 'He looks about, blankly.'; ops: 2=Attack; size 1"
+claim = "name 'Confused barbarian'; ops: 2=Attack; size 1"
 sources = ["c-brut_barbarian1"]
 status = "settled"
 
 [[facts]]
+id = "brut_barbarian1-examine"
+section = "identity"
+claim = "Examine text \"He looks about, blankly\"."
+sources = ["wiki-confused-barbarian"]
+status = "single"
+note = "647 server desc (not a 2011 source) is \"He looks about, blankly.\": the same words with different case or punctuation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "brut_barbarian1-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 1767,5345"
-sources = ["c-brut_barbarian1"]
-status = "settled"
+claim = "Where brut_barbarian1 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 1767,5345"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "brut_barbarian1-op2"

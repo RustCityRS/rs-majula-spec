@@ -44,26 +44,46 @@ url = "https://web.archive.org/web/20110104001321/http://www.runescape.com/kbase
 [[facts]]
 id = "inv"
 section = "identity"
-claim = "Shop inv 'silverstall': 3 stock lines, size 3, specialist (allstock=no: buys only its own stock lines), restock=yes, scope=temp."
+claim = "Shop inv 'silverstall': size 3."
 sources = ["cache-inv-silverstall"]
 status = "settled"
 note = "cache: content/647/scripts/_unpack/all.inv:1430"
 
 [[facts]]
+id = "general"
+section = "identity"
+claim = "Specialist shop: buys only what it stocks (2011 wiki infobox general=no)."
+sources = ["wiki-ardougnesilverstall-519399"]
+status = "single"
+needs = "a second dated source (RuneHQ via Wayback, a 2011 recording of selling an unstocked item here)"
+note = "647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:1430 allstock=no agrees."
+
+[[facts]]
+id = "restock"
+section = "identity"
+claim = "How fast the stock refills after a player buys or sells."
+status = "unknown"
+needs = "a dated 2011 recording timing a restock, or a 2011 page giving the rate"
+note = "647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:1430 restock=yes."
+sources = []
+
+[[facts]]
 id = "personalised"
 section = "identity"
 claim = "Stock is personalised: each player has their own copy, and a bought or sold item changes only that player's stock (since 2 September 2009)."
-sources = ["cache-inv-silverstall", "wiki-shop-553252"]
-status = "settled"
-note = "cache content/647/scripts/_unpack/all.inv:1430 block: scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
+sources = ["wiki-shop-553252"]
+status = "single"
+needs = "a second dated source (a 2011 recording of two players at one shop)"
+note = "Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\" 647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:1430 scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy."
 
 [[facts]]
 id = "currency"
 section = "identity"
 claim = "Currency: coins."
-sources = ["cache-inv-silverstall"]
-status = "settled"
-note = "Ours: %shop_currency = coins (content/647/scripts/shop/scripts/shop.rs2:43); no shop here pays in another currency."
+sources = ["wiki-ardougnesilverstall-519399"]
+status = "single"
+needs = "a 2011 recording of this shop's window"
+note = "The 2011 wiki page's StoreLine prices are coin values and the page names no other currency. Ours: %shop_currency = coins (content/647/scripts/shop/scripts/shop.rs2:43)."
 
 [[facts]]
 id = "wiki-identity"
@@ -76,73 +96,64 @@ needs = "a second dated source (RuneHQ via Wayback, a 2011 recording of the shop
 [[facts]]
 id = "provenance"
 section = "other"
-claim = "Where the cache stock list came from (the inv's own comments): https://oldschool.runescape.wiki/w/Unused_shops | This information has been confirmed via rsproxy | that some accounts are using the ardougne silver merchant shop id 55 or 72 | depending on something x that I don't know. | ID 72 is used at least by new characters who haven't done anything in the game yet. | 73"
-sources = ["cache-inv-silverstall"]
-status = "settled"
-note = "Comments only: a URL here is a lead, not a 2011 source. See REVIEW/shops.md for non-2011 ones."
+claim = "Where our stock list came from (the inv's own comments)."
+status = "unknown"
+needs = "a 2011 source for this shop's stock list (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): https://oldschool.runescape.wiki/w/Unused_shops | This information has been confirmed via rsproxy | that some accounts are using the ardougne silver merchant shop id 55 or 72 | depending on something x that I don't know. | ID 72 is used at least by new characters who haven't done anything in the game yet. | 73 (a URL here is a lead, not a 2011 source; see REVIEW/shops.md for non-2011 ones)"
+sources = []
 
 [[facts]]
 id = "keeper-silver_merchant"
 section = "npcs"
-claim = "Shopkeeper Silver merchant (npc:silver_merchant) opens this shop (owned_shop param); ops: op1 Talk-to; op3 Trade."
-sources = ["cache-npc-silver_merchant", "cache-inv-silverstall"]
+claim = "Shopkeeper Silver merchant (npc:silver_merchant): the 2011 wiki names Silver merchant as this shop's owner; cache ops: op1 Talk-to; op3 Trade."
+sources = ["cache-npc-silver_merchant", "wiki-ardougnesilverstall-519399"]
 status = "settled"
-note = "category=shop_keeper"
+note = "Ours: opens the shop via owned_shop param (647 server config (not a 2011 source) for the owned_shop param and category=shop_keeper)."
 
 [[facts]]
 id = "prices-silver_merchant"
 section = "stock"
-claim = "Silver merchant: shop_sell_multiplier=1000, shop_buy_multiplier=700, shop_delta=20, title 'Ardougne Silver Stall.'."
-sources = ["cache-npc-silver_merchant"]
-status = "settled"
-note = "The shop pays cost * shop_buy_multiplier / 1000 at base stock, less shop_delta/1000 of cost per unit held over base (content/647/scripts/shop/scripts/shop.rs2:285). It sells at the item's cost up to 130% as stock runs out (content/647/scripts/shop/scripts/shop.rs2:223)."
+claim = "Silver merchant: what the shop pays and charges relative to the item's value."
+status = "unknown"
+needs = "a 2011 source giving this shop's buy and sell rates (wiki StoreLine Buy/Sell columns, a recording)"
+note = "647 server config (not a 2011 source): npc:silver_merchant shop_sell_multiplier=1000, shop_buy_multiplier=700, shop_delta=20, title 'Ardougne Silver Stall.'. Ours: the shop pays cost * shop_buy_multiplier / 1000 at base stock, less shop_delta/1000 of cost per unit held over base (content/647/scripts/shop/scripts/shop.rs2:285); it sells at the item's cost up to 130% as stock runs out (content/647/scripts/shop/scripts/shop.rs2:223)."
+sources = []
 
 [[facts]]
 id = "price-rule"
 section = "stock"
 claim = "Buying from the shop: price = item cost while the shop holds at least its base stock, rising linearly to 130% at stock 0; items with no base stock sell at cost. Selling to the shop: cost * buy multiplier, falling as the shop's stock grows past base."
-sources = ["cache-inv-silverstall"]
-status = "settled"
-note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content/647/scripts/shop/scripts/shop.rs2:238 (selling). The 130% is from 2011's clientscript 2720 (shop.rs2 comment); the cache does not hold it."
+status = "unknown"
+needs = "a 2011 source giving the numbers (a recording of prices changing as stock is bought out or sold in)"
+note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content/647/scripts/shop/scripts/shop.rs2:238 (selling). The 130% is from 2011's clientscript 2720 (shop.rs2 comment). Wiki 'Shop' rev 553252 describes it only in words: selling many of an item to a shop pays gradually less, and buying out its stock raises the price."
+sources = []
 
 [[facts]]
 id = "stock-nostringstar"
 section = "stock"
-claim = "Slot 1: Unstrung symbol (obj:nostringstar): base stock, cache 2 vs wiki 10."
-sources = ["cache-inv-silverstall", "wiki-ardougnesilverstall-519399"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Unstrung symbol: base stock 2"
-sources = ["cache-inv-silverstall"]
-[[facts.alternatives]]
-claim = "Unstrung symbol: base stock 10"
+claim = "Unstrung symbol (obj:nostringstar) is stocked, base stock 10 (2011 wiki StoreLine)."
 sources = ["wiki-ardougnesilverstall-519399"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=200, Buy=. 647 server config (not a 2011 source): inv:silverstall slot 1, base stock 2, third field 100 (content/647/scripts/_unpack/all.inv:1430). IMPL BUG: our base stock is 2, the 2011 wiki says 10."
 
 [[facts]]
 id = "stock-silver_ore"
 section = "stock"
-claim = "Slot 2: Silver ore (obj:silver_ore): base stock, cache 1 vs wiki 0."
-sources = ["cache-inv-silverstall", "wiki-ardougnesilverstall-519399"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Silver ore: base stock 1"
-sources = ["cache-inv-silverstall"]
-[[facts.alternatives]]
-claim = "Silver ore: base stock 0"
+claim = "Silver ore (obj:silver_ore) is stocked, base stock 0 (2011 wiki StoreLine)."
 sources = ["wiki-ardougnesilverstall-519399"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=0, Sell=75, Buy=. 647 server config (not a 2011 source): inv:silverstall slot 2, base stock 1, third field 2000 (content/647/scripts/_unpack/all.inv:1430). IMPL BUG: our base stock is 1, the 2011 wiki says 0."
 
 [[facts]]
 id = "stock-silver_bar"
 section = "stock"
-claim = "Slot 3: Silver bar (obj:silver_bar): base stock, cache 1 vs wiki 0."
-sources = ["cache-inv-silverstall", "wiki-ardougnesilverstall-519399"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Silver bar: base stock 1"
-sources = ["cache-inv-silverstall"]
-[[facts.alternatives]]
-claim = "Silver bar: base stock 0"
+claim = "Silver bar (obj:silver_bar) is stocked, base stock 0 (2011 wiki StoreLine)."
 sources = ["wiki-ardougnesilverstall-519399"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=0, Sell=150, Buy=. 647 server config (not a 2011 source): inv:silverstall slot 3, base stock 1, third field 1000 (content/647/scripts/_unpack/all.inv:1430). IMPL BUG: our base stock is 1, the 2011 wiki says 0."
 
 [[interactions]]
 id = "silver_merchant-op1"

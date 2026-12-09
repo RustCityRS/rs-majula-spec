@@ -279,7 +279,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Guard dog after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -295,30 +295,77 @@ sources = []
 [[facts]]
 id = "guarddog-identity"
 section = "identity"
-claim = "name 'Guard dog'; examine 'He doesn't seem pleased to see me.'; ops: 2=Attack; size 1; wander 3; max range 5; respawn 50 ticks; huntmode cowardly; huntrange 1"
+claim = "name 'Guard dog'; ops: 2=Attack; size 1"
 sources = ["c-guarddog"]
 status = "settled"
+
+[[facts]]
+id = "guarddog-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 3; max range 5; respawn 50 ticks; huntmode cowardly; huntrange 1"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "guarddog-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"He doesn't seem pleased to see me.\"; the 2011 wiki Guard dog lists 1 examine texts and none is this one: \"He doesn't seem pleased to see me./Beware of the dog! (Construction)\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "guarddog-combat"
 section = "combat"
-claim = "level 44; hitpoints 490; attack 35; defence 37; strength 36; damagetype ^crush_style"
+claim = "level 44"
 sources = ["c-guarddog"]
 status = "settled"
+
+[[facts]]
+id = "guarddog-lp"
+section = "combat"
+claim = "Life points 490."
+sources = ["wiki-guard-dog"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 490"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "guarddog-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 35; defence 37; strength 36; damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "guarddog-anims"
 section = "animations"
-claim = "bas bas_98; attack_anim dog_update_medium_dog_attack; defend_anim dog_update_medium_dog_defend; death_anim dog_update_medium_dog_death; attack_sound wolf_attack; defend_sound wolf_hit; death_sound wolf_death"
+claim = "bas bas_98"
 sources = ["c-guarddog"]
 status = "settled"
 
 [[facts]]
+id = "guarddog-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim dog_update_medium_dog_attack; defend_anim dog_update_medium_dog_defend; death_anim dog_update_medium_dog_death; attack_sound wolf_attack; defend_sound wolf_hit; death_sound wolf_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
+
+[[facts]]
 id = "guarddog-spawns"
 section = "spawns"
-claim = "18 spawn(s) in maps/n*.jm2 (level x,z): L0 2624,3319; L0 2624,3327; L0 2625,3502; L0 2628,3484; L0 2629,3475; L0 2631,3472; L0 2636,3503; L0 2642,3314; L0 2645,3488; L0 2646,3325; L0 2659,3478; L0 2665,3471; L0 2666,3506; L0 2669,3488; L0 2674,3504; L0 2784,3191; L0 2784,3197; L0 2787,3195"
-sources = ["c-guarddog"]
-status = "settled"
+claim = "Where guarddog spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 18 spawn(s) in our maps/n*.jm2 (level x,z): L0 2624,3319; L0 2624,3327; L0 2625,3502; L0 2628,3484; L0 2629,3475; L0 2631,3472; L0 2636,3503; L0 2642,3314; L0 2645,3488; L0 2646,3325; L0 2659,3478; L0 2665,3471; L0 2666,3506; L0 2669,3488; L0 2674,3504; L0 2784,3191; L0 2784,3197; L0 2787,3195; rs-pack also packs the n group of square(s) 41_51 into the client maps archive (listed in pack/map.pack), and those group ids come from the 2011 cache index, but the text was committed in the 647 import and is not checked against the 2011 data"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "poh_guarddog-identity"
@@ -333,14 +380,24 @@ section = "animations"
 claim = "bas bas_98"
 sources = ["c-poh_guarddog"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1491; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1491; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1491 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "poh_guarddog-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1491; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1491; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1491 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "poh_guarddog-spawns"
 section = "spawns"
-claim = "no spawn of poh_guarddog in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-poh_guarddog"]
-status = "settled"
+claim = "Where poh_guarddog spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of poh_guarddog in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "rand_guard_dog_1-identity"
@@ -355,14 +412,24 @@ section = "animations"
 claim = "bas bas_98"
 sources = ["c-rand_guard_dog_1"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1491; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1491; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1491 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_guard_dog_1-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1491; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1491; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1491 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_guard_dog_1-spawns"
 section = "spawns"
-claim = "no spawn of rand_guard_dog_1 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-rand_guard_dog_1"]
-status = "settled"
+claim = "Where rand_guard_dog_1 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of rand_guard_dog_1 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "rand_guard_dog_2-identity"
@@ -377,14 +444,24 @@ section = "animations"
 claim = "bas bas_98"
 sources = ["c-rand_guard_dog_2"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1491; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1491; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1491 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_guard_dog_2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1491; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1491; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1491 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_guard_dog_2-spawns"
 section = "spawns"
-claim = "no spawn of rand_guard_dog_2 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-rand_guard_dog_2"]
-status = "settled"
+claim = "Where rand_guard_dog_2 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of rand_guard_dog_2 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "rand_guard_dog_3-identity"
@@ -399,14 +476,24 @@ section = "animations"
 claim = "bas bas_98"
 sources = ["c-rand_guard_dog_3"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1491; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1491; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1491 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_guard_dog_3-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1491; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1491; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1491 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_guard_dog_3-spawns"
 section = "spawns"
-claim = "no spawn of rand_guard_dog_3 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-rand_guard_dog_3"]
-status = "settled"
+claim = "Where rand_guard_dog_3 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of rand_guard_dog_3 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "rand_guard_dog_4-identity"
@@ -421,14 +508,24 @@ section = "animations"
 claim = "bas bas_98"
 sources = ["c-rand_guard_dog_4"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1491; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1491; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1491 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_guard_dog_4-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1491; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1491; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1491 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_guard_dog_4-spawns"
 section = "spawns"
-claim = "no spawn of rand_guard_dog_4 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-rand_guard_dog_4"]
-status = "settled"
+claim = "Where rand_guard_dog_4 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of rand_guard_dog_4 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "rand_guard_dog_5-identity"
@@ -443,14 +540,24 @@ section = "animations"
 claim = "bas bas_98"
 sources = ["c-rand_guard_dog_5"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1491; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1491; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1491 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_guard_dog_5-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1491; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1491; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1491 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_guard_dog_5-spawns"
 section = "spawns"
-claim = "no spawn of rand_guard_dog_5 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-rand_guard_dog_5"]
-status = "settled"
+claim = "Where rand_guard_dog_5 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of rand_guard_dog_5 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "rand_guard_dog_6-identity"
@@ -465,14 +572,24 @@ section = "animations"
 claim = "bas bas_98"
 sources = ["c-rand_guard_dog_6"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1491; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1491; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1491 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_guard_dog_6-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1491; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1491; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1491 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_guard_dog_6-spawns"
 section = "spawns"
-claim = "no spawn of rand_guard_dog_6 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-rand_guard_dog_6"]
-status = "settled"
+claim = "Where rand_guard_dog_6 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of rand_guard_dog_6 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "rand_guard_dog_7-identity"
@@ -487,14 +604,24 @@ section = "animations"
 claim = "bas bas_98"
 sources = ["c-rand_guard_dog_7"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1491; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1491; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1491 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_guard_dog_7-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1491; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1491; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1491 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_guard_dog_7-spawns"
 section = "spawns"
-claim = "no spawn of rand_guard_dog_7 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-rand_guard_dog_7"]
-status = "settled"
+claim = "Where rand_guard_dog_7 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of rand_guard_dog_7 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "rand_guard_dog_8-identity"
@@ -509,14 +636,24 @@ section = "animations"
 claim = "bas bas_98"
 sources = ["c-rand_guard_dog_8"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1491; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1491; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1491 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_guard_dog_8-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1491; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1491; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1491 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_guard_dog_8-spawns"
 section = "spawns"
-claim = "no spawn of rand_guard_dog_8 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-rand_guard_dog_8"]
-status = "settled"
+claim = "Where rand_guard_dog_8 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of rand_guard_dog_8 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "rand_guard_dog_9-identity"
@@ -531,14 +668,24 @@ section = "animations"
 claim = "bas bas_98"
 sources = ["c-rand_guard_dog_9"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1491; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1491; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1491 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_guard_dog_9-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1491; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1491; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1491 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_guard_dog_9-spawns"
 section = "spawns"
-claim = "no spawn of rand_guard_dog_9 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-rand_guard_dog_9"]
-status = "settled"
+claim = "Where rand_guard_dog_9 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of rand_guard_dog_9 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "rand_guard_dog_10-identity"
@@ -553,14 +700,24 @@ section = "animations"
 claim = "bas bas_98"
 sources = ["c-rand_guard_dog_10"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1491; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1491; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1491 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_guard_dog_10-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1491; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1491; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1491 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_guard_dog_10-spawns"
 section = "spawns"
-claim = "no spawn of rand_guard_dog_10 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-rand_guard_dog_10"]
-status = "settled"
+claim = "Where rand_guard_dog_10 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of rand_guard_dog_10 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "rand_warped_guard_dog_1-identity"
@@ -575,14 +732,24 @@ section = "animations"
 claim = "bas bas_97"
 sources = ["c-rand_warped_guard_dog_1"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1491; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1491; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1491 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_warped_guard_dog_1-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1491; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1491; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1491 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_warped_guard_dog_1-spawns"
 section = "spawns"
-claim = "no spawn of rand_warped_guard_dog_1 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-rand_warped_guard_dog_1"]
-status = "settled"
+claim = "Where rand_warped_guard_dog_1 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of rand_warped_guard_dog_1 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "rand_warped_guard_dog_2-identity"
@@ -597,14 +764,24 @@ section = "animations"
 claim = "bas bas_97"
 sources = ["c-rand_warped_guard_dog_2"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1491; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1491; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1491 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_warped_guard_dog_2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1491; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1491; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1491 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_warped_guard_dog_2-spawns"
 section = "spawns"
-claim = "no spawn of rand_warped_guard_dog_2 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-rand_warped_guard_dog_2"]
-status = "settled"
+claim = "Where rand_warped_guard_dog_2 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of rand_warped_guard_dog_2 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "rand_warped_guard_dog_3-identity"
@@ -619,14 +796,24 @@ section = "animations"
 claim = "bas bas_97"
 sources = ["c-rand_warped_guard_dog_3"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1491; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1491; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1491 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_warped_guard_dog_3-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1491; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1491; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1491 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_warped_guard_dog_3-spawns"
 section = "spawns"
-claim = "no spawn of rand_warped_guard_dog_3 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-rand_warped_guard_dog_3"]
-status = "settled"
+claim = "Where rand_warped_guard_dog_3 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of rand_warped_guard_dog_3 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "rand_warped_guard_dog_4-identity"
@@ -641,14 +828,24 @@ section = "animations"
 claim = "bas bas_97"
 sources = ["c-rand_warped_guard_dog_4"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1491; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1491; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1491 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_warped_guard_dog_4-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1491; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1491; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1491 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_warped_guard_dog_4-spawns"
 section = "spawns"
-claim = "no spawn of rand_warped_guard_dog_4 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-rand_warped_guard_dog_4"]
-status = "settled"
+claim = "Where rand_warped_guard_dog_4 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of rand_warped_guard_dog_4 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "rand_warped_guard_dog_5-identity"
@@ -663,14 +860,24 @@ section = "animations"
 claim = "bas bas_97"
 sources = ["c-rand_warped_guard_dog_5"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1491; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1491; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1491 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_warped_guard_dog_5-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1491; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1491; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1491 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_warped_guard_dog_5-spawns"
 section = "spawns"
-claim = "no spawn of rand_warped_guard_dog_5 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-rand_warped_guard_dog_5"]
-status = "settled"
+claim = "Where rand_warped_guard_dog_5 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of rand_warped_guard_dog_5 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "rand_warped_guard_dog_6-identity"
@@ -685,14 +892,24 @@ section = "animations"
 claim = "bas bas_97"
 sources = ["c-rand_warped_guard_dog_6"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1491; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1491; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1491 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_warped_guard_dog_6-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1491; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1491; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1491 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_warped_guard_dog_6-spawns"
 section = "spawns"
-claim = "no spawn of rand_warped_guard_dog_6 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-rand_warped_guard_dog_6"]
-status = "settled"
+claim = "Where rand_warped_guard_dog_6 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of rand_warped_guard_dog_6 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "rand_warped_guard_dog_7-identity"
@@ -707,14 +924,24 @@ section = "animations"
 claim = "bas bas_97"
 sources = ["c-rand_warped_guard_dog_7"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1491; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1491; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1491 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_warped_guard_dog_7-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1491; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1491; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1491 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_warped_guard_dog_7-spawns"
 section = "spawns"
-claim = "no spawn of rand_warped_guard_dog_7 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-rand_warped_guard_dog_7"]
-status = "settled"
+claim = "Where rand_warped_guard_dog_7 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of rand_warped_guard_dog_7 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "rand_warped_guard_dog_8-identity"
@@ -729,14 +956,24 @@ section = "animations"
 claim = "bas bas_97"
 sources = ["c-rand_warped_guard_dog_8"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1491; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1491; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1491 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_warped_guard_dog_8-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1491; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1491; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1491 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_warped_guard_dog_8-spawns"
 section = "spawns"
-claim = "no spawn of rand_warped_guard_dog_8 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-rand_warped_guard_dog_8"]
-status = "settled"
+claim = "Where rand_warped_guard_dog_8 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of rand_warped_guard_dog_8 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "rand_warped_guard_dog_9-identity"
@@ -751,14 +988,24 @@ section = "animations"
 claim = "bas bas_97"
 sources = ["c-rand_warped_guard_dog_9"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1491; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1491; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1491 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_warped_guard_dog_9-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1491; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1491; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1491 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_warped_guard_dog_9-spawns"
 section = "spawns"
-claim = "no spawn of rand_warped_guard_dog_9 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-rand_warped_guard_dog_9"]
-status = "settled"
+claim = "Where rand_warped_guard_dog_9 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of rand_warped_guard_dog_9 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "rand_warped_guard_dog_10-identity"
@@ -773,14 +1020,24 @@ section = "animations"
 claim = "bas bas_97"
 sources = ["c-rand_warped_guard_dog_10"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1491; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1491; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1491 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_warped_guard_dog_10-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1491; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1491; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1491 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_warped_guard_dog_10-spawns"
 section = "spawns"
-claim = "no spawn of rand_warped_guard_dog_10 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-rand_warped_guard_dog_10"]
-status = "settled"
+claim = "Where rand_warped_guard_dog_10 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of rand_warped_guard_dog_10 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[interactions]]
 id = "guarddog-op2"

@@ -52,22 +52,33 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of dimintheis after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "zemo_dimintheis-identity"
 section = "identity"
-claim = "name 'Dimintheis'; examine 'A well dressed nobleman.'; ops: 1=Talk-to; size 1"
+claim = "name 'Dimintheis'; ops: 1=Talk-to; size 1"
 sources = ["c-zemo_dimintheis"]
 status = "settled"
 
 [[facts]]
+id = "zemo_dimintheis-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A well dressed nobleman.\""
+needs = "a 2011 source for the examine text"
+sources = []
+
+[[facts]]
 id = "zemo_dimintheis-spawns"
 section = "spawns"
-claim = "no spawn of zemo_dimintheis in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-zemo_dimintheis"]
-status = "settled"
+claim = "Where zemo_dimintheis spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of zemo_dimintheis in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "zemo_dimintheis_original-identity"
@@ -79,9 +90,11 @@ status = "settled"
 [[facts]]
 id = "zemo_dimintheis_original-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 3279,3404"
-sources = ["c-zemo_dimintheis_original"]
-status = "settled"
+claim = "Where zemo_dimintheis_original spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 3279,3404"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "zemo_dimintheis-op1"

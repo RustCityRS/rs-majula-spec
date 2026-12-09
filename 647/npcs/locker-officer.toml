@@ -40,22 +40,33 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Locker Officer after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "rocko_files_guard-identity"
 section = "identity"
-claim = "name 'Locker Officer'; examine 'He looks after all of the files.'; ops: 1=Talk-to; size 1"
+claim = "name 'Locker Officer'; ops: 1=Talk-to; size 1"
 sources = ["c-rocko_files_guard"]
 status = "settled"
 
 [[facts]]
+id = "rocko_files_guard-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"He looks after all of the files.\""
+needs = "a 2011 source for the examine text"
+sources = []
+
+[[facts]]
 id = "rocko_files_guard-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L2 3032,2979"
-sources = ["c-rocko_files_guard"]
-status = "settled"
+claim = "Where rocko_files_guard spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L2 3032,2979"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "rocko_files_guard_behind_door-identity"
@@ -67,9 +78,11 @@ status = "settled"
 [[facts]]
 id = "rocko_files_guard_behind_door-spawns"
 section = "spawns"
-claim = "no spawn of rocko_files_guard_behind_door in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-rocko_files_guard_behind_door"]
-status = "settled"
+claim = "Where rocko_files_guard_behind_door spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of rocko_files_guard_behind_door in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[interactions]]
 id = "rocko_files_guard-op1"

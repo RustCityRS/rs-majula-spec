@@ -146,59 +146,82 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Khazard ogre after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "arena_ogre-identity"
 section = "identity"
-claim = "name 'Khazard ogre'; examine 'Khazard's strongest ogre warrior.'; ops: 2=Attack; size 2; max range 25; respawn 100 ticks; huntmode aggressive_melee; huntrange 2"
+claim = "name 'Khazard ogre'; ops: 2=Attack; size 2"
 sources = ["c-arena_ogre"]
 status = "settled"
+
+[[facts]]
+id = "arena_ogre-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): max range 25; respawn 100 ticks; huntmode aggressive_melee; huntrange 2"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "arena_ogre-examine"
+section = "identity"
+claim = "Examine text \"Khazard's strongest ogre warrior.\"."
+sources = ["wiki-khazard-ogre"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "arena_ogre-combat"
 section = "combat"
-claim = "level 63; hitpoints 600; attack 54; defence 53; strength 53; attackbonus 22; strengthbonus 20; damagetype ^crush_style; attackrate 6"
+claim = "level 63; attackbonus 22; strengthbonus 20"
 sources = ["c-arena_ogre"]
 status = "settled"
 
 [[facts]]
-id = "arena_ogre-lp-conflict"
+id = "arena_ogre-lp"
 section = "combat"
-claim = "life points of arena_ogre"
-status = "conflict"
+claim = "Life points 740."
+sources = ["wiki-khazard-ogre"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 600; the 2011 wiki Khazard ogre lists LP 740."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "arena_ogre-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 54; defence 53; strength 53; damagetype ^crush_style; attackrate 6"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 600"
-sources = ["c-arena_ogre"]
-[[facts.alternatives]]
-claim = "2011 wiki Khazard ogre lists LP 740"
-sources = ["wiki-khazard-ogre"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 600"
-sources = ["c-arena_ogre"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Khazard ogre lists LP 740"
-sources = ["wiki-khazard-ogre"]
 
 [[facts]]
 id = "arena_ogre-anims"
 section = "animations"
-claim = "bas bas_1477; attack_anim ogre_attack; defend_anim ogre_block; death_anim ogre_death; attack_sound giant_attack; defend_sound giant_hit; death_sound giant_death"
+claim = "bas bas_1477"
 sources = ["c-arena_ogre"]
 status = "settled"
-note = "IMPL BUG: attack_anim ogre_attack is on skeleton base 321; the npc model is base 1905; defend_anim ogre_block is on skeleton base 321; the npc model is base 1905 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "arena_ogre-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: attack_anim ogre_attack is on skeleton base 321; the npc model is base 1905; defend_anim ogre_block is on skeleton base 321; the npc model is base 1905 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): attack_anim ogre_attack; defend_anim ogre_block; death_anim ogre_death; attack_sound giant_attack; defend_sound giant_hit; death_sound giant_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "arena_ogre-spawns"
 section = "spawns"
-claim = "no spawn of arena_ogre in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-arena_ogre"]
-status = "settled"
+claim = "Where arena_ogre spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of arena_ogre in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[interactions]]
 id = "arena_ogre-op2"

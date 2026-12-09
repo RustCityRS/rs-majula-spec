@@ -151,22 +151,57 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Poison Scorpion after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "poison_scorpion-identity"
 section = "identity"
-claim = "name 'Poison Scorpion'; examine 'It has a very vicious looking tail.'; ops: 2=Attack; size 2; wander 12; max range 14; respawn 50 ticks; huntmode cowardly; huntrange 2"
+claim = "name 'Poison Scorpion'; ops: 2=Attack; size 2"
 sources = ["c-poison_scorpion"]
 status = "settled"
 
 [[facts]]
+id = "poison_scorpion-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 12; max range 14; respawn 50 ticks; huntmode cowardly; huntrange 2"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "poison_scorpion-examine"
+section = "identity"
+claim = "Examine text \"It has a very vicious looking tail.\"."
+sources = ["wiki-poison-scorpion"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "poison_scorpion-combat"
 section = "combat"
-claim = "level 20; hitpoints 230; attack 16; defence 15; strength 17; stabdefence 5; slashdefence 15; crushdefence 15; rangedefence 5; damagetype ^stab_style; poison_severity 15"
+claim = "level 20; stabdefence 5; slashdefence 15; crushdefence 15; rangedefence 5"
 sources = ["c-poison_scorpion"]
 status = "settled"
+
+[[facts]]
+id = "poison_scorpion-lp"
+section = "combat"
+claim = "Life points 230."
+sources = ["wiki-poison-scorpion"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 230"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "poison_scorpion-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 16; defence 15; strength 17; damagetype ^stab_style; poison_severity 15"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "poison_scorpion-void"
@@ -179,16 +214,27 @@ needs = "a May 2011 source; Void is 634"
 [[facts]]
 id = "poison_scorpion-anims"
 section = "animations"
-claim = "bas bas_100; attack_anim scorpion_update_attack_tail; defend_anim scorpion_update_defend; death_anim scorpion_update_death; attack_sound small_rock_crab_attack; defend_sound small_rock_crab_hit; death_sound small_rock_crab_death"
+claim = "bas bas_100"
 sources = ["c-poison_scorpion"]
 status = "settled"
 
 [[facts]]
+id = "poison_scorpion-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim scorpion_update_attack_tail; defend_anim scorpion_update_defend; death_anim scorpion_update_death; attack_sound small_rock_crab_attack; defend_sound small_rock_crab_hit; death_sound small_rock_crab_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
+
+[[facts]]
 id = "poison_scorpion-spawns"
 section = "spawns"
-claim = "12 spawn(s) in maps/n*.jm2 (level x,z): L0 2715,3218; L0 2719,3223; L0 2720,3212; L0 2722,3220; L0 2724,3215; L0 2729,3224; L0 2733,3225; L0 2929,9752; L0 2934,9775; L0 2935,9758; L0 2935,9769; L0 2941,9778"
-sources = ["c-poison_scorpion"]
-status = "settled"
+claim = "Where poison_scorpion spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 12 spawn(s) in our maps/n*.jm2 (level x,z): L0 2715,3218; L0 2719,3223; L0 2720,3212; L0 2722,3220; L0 2724,3215; L0 2729,3224; L0 2733,3225; L0 2929,9752; L0 2934,9775; L0 2935,9758; L0 2935,9769; L0 2941,9778; rs-pack also packs the n group of square(s) 42_50 into the client maps archive (listed in pack/map.pack), and those group ids come from the 2011 cache index, but the text was committed in the 647 import and is not checked against the 2011 data"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "poison_scorpion-op2"

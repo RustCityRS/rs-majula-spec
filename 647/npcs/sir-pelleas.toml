@@ -141,15 +141,23 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Sir Pelleas after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "sir_pelleas-identity"
 section = "identity"
-claim = "name 'Sir Pelleas'; examine 'One of the Knights of the Round Table.'; ops: 1=Talk-to; size 1"
+claim = "name 'Sir Pelleas'; ops: 1=Talk-to; size 1"
 sources = ["c-sir_pelleas"]
 status = "settled"
+
+[[facts]]
+id = "sir_pelleas-examine"
+section = "identity"
+claim = "Examine text \"One of the Knights of the Round Table.\"."
+sources = ["wiki-sir-pelleas"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "sir_pelleas-void"
@@ -162,9 +170,11 @@ needs = "a May 2011 source; Void is 634"
 [[facts]]
 id = "sir_pelleas-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L1 2761,3503"
-sources = ["c-sir_pelleas"]
-status = "settled"
+claim = "Where sir_pelleas spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L1 2761,3503"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "kr_cam_pelleas-identity"
@@ -174,39 +184,70 @@ sources = ["c-kr_cam_pelleas"]
 status = "settled"
 
 [[facts]]
+id = "kr_cam_pelleas-examine"
+section = "identity"
+claim = "Examine text \"One of the Knights of the Round Table.\"."
+sources = ["wiki-sir-pelleas"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "kr_cam_pelleas-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L1 1692,4258"
-sources = ["c-kr_cam_pelleas"]
-status = "settled"
+claim = "Where kr_cam_pelleas spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L1 1692,4258"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "kr_cam_pelleas_jail-identity"
 section = "identity"
-claim = "name 'Sir Pelleas'; examine 'One of the Knights of the Round Table.'; ops: 1=Talk-to; size 1"
+claim = "name 'Sir Pelleas'; ops: 1=Talk-to; size 1"
 sources = ["c-kr_cam_pelleas_jail"]
 status = "settled"
+
+[[facts]]
+id = "kr_cam_pelleas_jail-examine"
+section = "identity"
+claim = "Examine text \"One of the Knights of the Round Table.\"."
+sources = ["wiki-sir-pelleas"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "kr_cam_pelleas_jail-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 1904,4279"
-sources = ["c-kr_cam_pelleas_jail"]
-status = "settled"
+claim = "Where kr_cam_pelleas_jail spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 1904,4279; rs-pack also packs the n group of square(s) 29_66 into the client maps archive (listed in pack/map.pack), and those group ids come from the 2011 cache index, but the text was committed in the 647 import and is not checked against the 2011 data"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "kr_knight2-identity"
 section = "identity"
-claim = "name 'Sir Pelleas'; examine 'One of the Knights of the Round Table.'; ops: 2=Attack; size 1"
+claim = "name 'Sir Pelleas'; ops: 2=Attack; size 1"
 sources = ["c-kr_knight2"]
 status = "settled"
 
 [[facts]]
+id = "kr_knight2-examine"
+section = "identity"
+claim = "Examine text \"One of the Knights of the Round Table.\"."
+sources = ["wiki-sir-pelleas"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "kr_knight2-spawns"
 section = "spawns"
-claim = "no spawn of kr_knight2 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-kr_knight2"]
-status = "settled"
+claim = "Where kr_knight2 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of kr_knight2 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[interactions]]
 id = "sir_pelleas-op1"

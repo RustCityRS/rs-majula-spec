@@ -35,22 +35,33 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Hassan after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "hassan-identity"
 section = "identity"
-claim = "name 'Hassan'; examine 'Chancellor to the Emir.'; ops: 1=Talk-to; size 1"
+claim = "name 'Hassan'; ops: 1=Talk-to; size 1"
 sources = ["c-hassan"]
 status = "settled"
 
 [[facts]]
+id = "hassan-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"Chancellor to the Emir.\""
+needs = "a 2011 source for the examine text"
+sources = []
+
+[[facts]]
 id = "hassan-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 3302,3163"
-sources = ["c-hassan"]
-status = "settled"
+claim = "Where hassan spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 3302,3163; rs-pack also packs the n group of square(s) 51_49 into the client maps archive (listed in pack/map.pack), and those group ids come from the 2011 cache index, but the text was committed in the 647 import and is not checked against the 2011 data"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "hassan-op1"

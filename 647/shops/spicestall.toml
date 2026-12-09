@@ -44,26 +44,46 @@ url = "https://web.archive.org/web/20110104001321/http://www.runescape.com/kbase
 [[facts]]
 id = "inv"
 section = "identity"
-claim = "Shop inv 'spicestall': 3 stock lines, size 3, specialist (allstock=no: buys only its own stock lines), restock=yes, scope=temp."
+claim = "Shop inv 'spicestall': size 3."
 sources = ["cache-inv-spicestall"]
 status = "settled"
 note = "cache: content/647/scripts/_unpack/all.inv:1461"
 
 [[facts]]
+id = "general"
+section = "identity"
+claim = "Specialist shop: buys only what it stocks (2011 wiki infobox general=no)."
+sources = ["wiki-ardougnespicestall-519400"]
+status = "single"
+needs = "a second dated source (RuneHQ via Wayback, a 2011 recording of selling an unstocked item here)"
+note = "647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:1461 allstock=no agrees."
+
+[[facts]]
+id = "restock"
+section = "identity"
+claim = "How fast the stock refills after a player buys or sells."
+status = "unknown"
+needs = "a dated 2011 recording timing a restock, or a 2011 page giving the rate"
+note = "647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:1461 restock=yes."
+sources = []
+
+[[facts]]
 id = "personalised"
 section = "identity"
 claim = "Stock is personalised: each player has their own copy, and a bought or sold item changes only that player's stock (since 2 September 2009)."
-sources = ["cache-inv-spicestall", "wiki-shop-553252"]
-status = "settled"
-note = "cache content/647/scripts/_unpack/all.inv:1461 block: scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
+sources = ["wiki-shop-553252"]
+status = "single"
+needs = "a second dated source (a 2011 recording of two players at one shop)"
+note = "Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\" 647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:1461 scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy."
 
 [[facts]]
 id = "currency"
 section = "identity"
 claim = "Currency: coins."
-sources = ["cache-inv-spicestall"]
-status = "settled"
-note = "Ours: %shop_currency = coins (content/647/scripts/shop/scripts/shop.rs2:43); no shop here pays in another currency."
+sources = ["wiki-ardougnespicestall-519400"]
+status = "single"
+needs = "a 2011 recording of this shop's window"
+note = "The 2011 wiki page's StoreLine prices are coin values and the page names no other currency. Ours: %shop_currency = coins (content/647/scripts/shop/scripts/shop.rs2:43)."
 
 [[facts]]
 id = "wiki-identity"
@@ -74,72 +94,66 @@ status = "single"
 needs = "a second dated source (RuneHQ via Wayback, a 2011 recording of the shop)"
 
 [[facts]]
-id = "members-stock"
-section = "stock"
-claim = "1 stock lines are members' items: spicespot."
-sources = ["cache-inv-spicestall"]
-status = "settled"
-
-[[facts]]
 id = "provenance"
 section = "other"
-claim = "Where the cache stock list came from (the inv's own comments): https://classic.runescape.wiki/w/Spices_Stall | https://web.archive.org/web/20120207054637im_/http://runehq.com/images/cityguides/Ardougne_East/ardougne4.jpg (full stocks) | 2011's shop holds 3 (the cache's inventory 74; void-634's list): | it adds knife, garlic | stock2=knife,1,2 | stock3=garlic,2,5 | TODO Try to find out when the knife and garlic was added to the store. | [furstall]: nothing opens it, and 2011's inventory 75 is a | 1-slot placeholder that 289's 2 stock lines do not fit. | 75"
-sources = ["cache-inv-spicestall"]
-status = "settled"
-note = "Comments only: a URL here is a lead, not a 2011 source. See REVIEW/shops.md for non-2011 ones."
+claim = "Where our stock list came from (the inv's own comments)."
+status = "unknown"
+needs = "a 2011 source for this shop's stock list (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): https://classic.runescape.wiki/w/Spices_Stall | https://web.archive.org/web/20120207054637im_/http://runehq.com/images/cityguides/Ardougne_East/ardougne4.jpg (full stocks) | 2011's shop holds 3 (the cache's inventory 74; void-634's list): | it adds knife, garlic | stock2=knife,1,2 | stock3=garlic,2,5 | TODO Try to find out when the knife and garlic was added to the store. | [furstall]: nothing opens it, and 2011's inventory 75 is a | 1-slot placeholder that 289's 2 stock lines do not fit. | 75 (a URL here is a lead, not a 2011 source; see REVIEW/shops.md for non-2011 ones)"
+sources = []
 
 [[facts]]
 id = "keeper-spice_merchant"
 section = "npcs"
-claim = "Shopkeeper Spice seller (npc:spice_merchant) opens this shop (owned_shop param); ops: op1 Talk-to; op3 Trade."
-sources = ["cache-npc-spice_merchant", "cache-inv-spicestall"]
+claim = "Shopkeeper Spice seller (npc:spice_merchant): the 2011 wiki names Spice seller as this shop's owner; cache ops: op1 Talk-to; op3 Trade."
+sources = ["cache-npc-spice_merchant", "wiki-ardougnespicestall-519400"]
 status = "settled"
-note = "category=shop_keeper"
+note = "Ours: opens the shop via owned_shop param (647 server config (not a 2011 source) for the owned_shop param and category=shop_keeper)."
 
 [[facts]]
 id = "prices-spice_merchant"
 section = "stock"
-claim = "Spice seller: shop_sell_multiplier=1000, shop_buy_multiplier=600, shop_delta=20, title 'Ardougne Spice Stall.'."
-sources = ["cache-npc-spice_merchant"]
-status = "settled"
-note = "The shop pays cost * shop_buy_multiplier / 1000 at base stock, less shop_delta/1000 of cost per unit held over base (content/647/scripts/shop/scripts/shop.rs2:285). It sells at the item's cost up to 130% as stock runs out (content/647/scripts/shop/scripts/shop.rs2:223)."
+claim = "Spice seller: what the shop pays and charges relative to the item's value."
+status = "unknown"
+needs = "a 2011 source giving this shop's buy and sell rates (wiki StoreLine Buy/Sell columns, a recording)"
+note = "647 server config (not a 2011 source): npc:spice_merchant shop_sell_multiplier=1000, shop_buy_multiplier=600, shop_delta=20, title 'Ardougne Spice Stall.'. Ours: the shop pays cost * shop_buy_multiplier / 1000 at base stock, less shop_delta/1000 of cost per unit held over base (content/647/scripts/shop/scripts/shop.rs2:285); it sells at the item's cost up to 130% as stock runs out (content/647/scripts/shop/scripts/shop.rs2:223)."
+sources = []
 
 [[facts]]
 id = "price-rule"
 section = "stock"
 claim = "Buying from the shop: price = item cost while the shop holds at least its base stock, rising linearly to 130% at stock 0; items with no base stock sell at cost. Selling to the shop: cost * buy multiplier, falling as the shop's stock grows past base."
-sources = ["cache-inv-spicestall"]
-status = "settled"
-note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content/647/scripts/shop/scripts/shop.rs2:238 (selling). The 130% is from 2011's clientscript 2720 (shop.rs2 comment); the cache does not hold it."
+status = "unknown"
+needs = "a 2011 source giving the numbers (a recording of prices changing as stock is bought out or sold in)"
+note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content/647/scripts/shop/scripts/shop.rs2:238 (selling). The 130% is from 2011's clientscript 2720 (shop.rs2 comment). Wiki 'Shop' rev 553252 describes it only in words: selling many of an item to a shop pays gradually less, and buying out its stock raises the price."
+sources = []
 
 [[facts]]
 id = "stock-spicespot"
 section = "stock"
-claim = "Slot 1: Spice (obj:spicespot): base stock, cache 1 vs wiki 10."
-sources = ["cache-inv-spicestall", "wiki-ardougnespicestall-519400"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Spice: base stock 1"
-sources = ["cache-inv-spicestall"]
-[[facts.alternatives]]
-claim = "Spice: base stock 10"
+claim = "Spice (obj:spicespot) is stocked, base stock 10 (2011 wiki StoreLine)."
 sources = ["wiki-ardougnespicestall-519400"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=230, Buy=138. 647 server config (not a 2011 source): inv:spicestall slot 1, base stock 1, third field 100 (content/647/scripts/_unpack/all.inv:1461). IMPL BUG: our base stock is 1, the 2011 wiki says 10."
 
 [[facts]]
 id = "stock-knife"
 section = "stock"
-claim = "Slot 2: Knife (obj:knife), base stock 10; the cache stock line's third field is 100."
-sources = ["cache-inv-spicestall", "wiki-ardougnespicestall-519400"]
-status = "settled"
-note = "Wiki StoreLine: Stock=10, Sell=25, Buy=15."
+claim = "Knife (obj:knife) is stocked, base stock 10 (2011 wiki StoreLine)."
+sources = ["wiki-ardougnespicestall-519400"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=25, Buy=15. 647 server config (not a 2011 source): inv:spicestall slot 2, base stock 10, third field 100 (content/647/scripts/_unpack/all.inv:1461)."
 
 [[facts]]
 id = "stock-garlic"
 section = "stock"
-claim = "Slot 3: Garlic (obj:garlic), base stock 10; the cache stock line's third field is 100."
-sources = ["cache-inv-spicestall", "wiki-ardougnespicestall-519400"]
-status = "settled"
-note = "Wiki StoreLine: Stock=10, Sell=3, Buy=1."
+claim = "Garlic (obj:garlic) is stocked, base stock 10 (2011 wiki StoreLine)."
+sources = ["wiki-ardougnespicestall-519400"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=3, Buy=1. 647 server config (not a 2011 source): inv:spicestall slot 3, base stock 10, third field 100 (content/647/scripts/_unpack/all.inv:1461)."
 
 [[interactions]]
 id = "spice_merchant-op1"

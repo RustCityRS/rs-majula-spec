@@ -110,7 +110,7 @@ url = "https://wiki.runescape.tylertelis.com/index.php?oldid=556473"
 [[facts]]
 id = "black_salamander-id"
 section = "identity"
-claim = "name \"Black salamander\"; examine \"Slightly slimy and somewhat menacing.\"; members; cost 200; stockmarket yes."
+claim = "name \"Black salamander\"; members; cost 200; stockmarket yes."
 sources = ["c.black_salamander"]
 status = "settled"
 ref = "obj:black_salamander"
@@ -126,8 +126,9 @@ status = "settled"
 id = "black_salamander-examine"
 section = "identity"
 claim = "Examine text \"Slightly slimy and somewhat menacing.\"."
-sources = ["c.black_salamander", "w.black_salamander"]
-status = "settled"
+sources = ["w.black_salamander"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "black_salamander-ops"
@@ -146,9 +147,11 @@ status = "settled"
 [[facts]]
 id = "black_salamander-wear"
 section = "items"
-claim = "Worn in wearpos righthand."
-sources = ["c.black_salamander"]
-status = "settled"
+claim = "Equipment slot: 2h."
+sources = ["wb.black_salamander"]
+status = "single"
+note = "IMPL BUG: 647 server config has wearpos righthand; the 2011 wiki slot is 2h."
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "black_salamander-req"
@@ -161,37 +164,48 @@ note = "IMPL GAP: no levelrequire tier handler for [opheld2,black_salamander]; t
 [[facts]]
 id = "black_salamander-bonus"
 section = "bonuses"
-claim = "Equipment bonuses."
-status = "conflict"
-needs = "a dated recording of the equipment screen, or the 2011 examine/stats on RuneHQ"
-sources = []
-
-[[facts.alternatives]]
-claim = "Bonuses: none. (cache params; attackrate in ticks)"
-sources = ["c.black_salamander"]
-
-[[facts.alternatives]]
-claim = "Wiki bonuses differ: slashattack wiki 59 vs cache 0; rangeattack wiki 69 vs cache 0; strengthbonus wiki 71 vs cache 0; rangebonus wiki 49 vs cache 0; attackrate (default 4) wiki 5 (attack speed aspeed 5) vs cache 4"
+claim = "Bonuses (2011 wiki Infobox Bonuses): slashattack +59, rangeattack +69, strengthbonus +71, rangebonus +49; all others 0. Attack speed (aspeed) 5."
 sources = ["wb.black_salamander"]
+status = "single"
+note = "IMPL BUG: 647 gives no bonuses; the 2011 cache holds none for this item (the 2011 server held them). attackrate (default 4) 647 4 ticks, wiki aspeed 5."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
 id = "black_salamander-weapon"
 section = "combat"
-claim = "Weapon: styles Scorch (Aggressive / Slash / Strength XP); Flare (Accurate / Ranged / Ranged XP); Blaze (Defensive / Magic / Magic XP); attack rate: param default (4 ticks)."
+claim = "Weapon: styles Scorch (Aggressive / Slash / Strength XP); Flare (Accurate / Ranged / Ranged XP); Blaze (Defensive / Magic / Magic XP)."
 sources = ["c.black_salamander"]
 status = "settled"
+
+[[facts]]
+id = "black_salamander-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate: param default (4 ticks)"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
 
 [[facts]]
 id = "black_salamander-anim"
 section = "animations"
-claim = "render_emote bas_1277; param_0 equip_salamander."
+claim = "render_emote bas_1277."
 sources = ["c.black_salamander"]
 status = "settled"
 
 [[facts]]
+id = "black_salamander-anim-config"
+section = "animations"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): param_0 equip_salamander"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
+
+[[facts]]
 id = "orange_salamander-id"
 section = "identity"
-claim = "name \"Orange salamander\"; examine \"Slightly slimy but kind of cute.\"; members; cost 100; stockmarket yes."
+claim = "name \"Orange salamander\"; members; cost 100; stockmarket yes."
 sources = ["c.orange_salamander"]
 status = "settled"
 ref = "obj:orange_salamander"
@@ -206,9 +220,11 @@ status = "settled"
 [[facts]]
 id = "orange_salamander-examine"
 section = "identity"
-claim = "Examine text \"Slightly slimy but kind of cute.\" (cache desc); the 2011 wiki writes \"Slightly slimy, but kind of cute.\", the same words with different case or punctuation."
-sources = ["c.orange_salamander", "w.orange_salamander"]
-status = "settled"
+claim = "Examine text \"Slightly slimy, but kind of cute.\"."
+sources = ["w.orange_salamander"]
+status = "single"
+note = "647 server desc (not a 2011 source) is \"Slightly slimy but kind of cute.\": the same words with different case or punctuation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "orange_salamander-ops"
@@ -227,9 +243,11 @@ status = "settled"
 [[facts]]
 id = "orange_salamander-wear"
 section = "items"
-claim = "Worn in wearpos righthand."
-sources = ["c.orange_salamander"]
-status = "settled"
+claim = "Equipment slot: 2h."
+sources = ["wb.orange_salamander"]
+status = "single"
+note = "IMPL BUG: 647 server config has wearpos righthand; the 2011 wiki slot is 2h."
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "orange_salamander-req"
@@ -242,37 +260,48 @@ note = "IMPL GAP: no levelrequire tier handler for [opheld2,orange_salamander]; 
 [[facts]]
 id = "orange_salamander-bonus"
 section = "bonuses"
-claim = "Equipment bonuses."
-status = "conflict"
-needs = "a dated recording of the equipment screen, or the 2011 examine/stats on RuneHQ"
-sources = []
-
-[[facts.alternatives]]
-claim = "Bonuses: none. (cache params; attackrate in ticks)"
-sources = ["c.orange_salamander"]
-
-[[facts.alternatives]]
-claim = "Wiki bonuses differ: slashattack wiki 19 vs cache 0; rangeattack wiki 29 vs cache 0; strengthbonus wiki 31 vs cache 0; rangebonus wiki 22 vs cache 0; attackrate (default 4) wiki 5 (attack speed aspeed 5) vs cache 4"
+claim = "Bonuses (2011 wiki Infobox Bonuses): slashattack +19, rangeattack +29, strengthbonus +31, rangebonus +22; all others 0. Attack speed (aspeed) 5."
 sources = ["wb.orange_salamander"]
+status = "single"
+note = "IMPL BUG: 647 gives no bonuses; the 2011 cache holds none for this item (the 2011 server held them). attackrate (default 4) 647 4 ticks, wiki aspeed 5."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
 id = "orange_salamander-weapon"
 section = "combat"
-claim = "Weapon: styles Scorch (Aggressive / Slash / Strength XP); Flare (Accurate / Ranged / Ranged XP); Blaze (Defensive / Magic / Magic XP); attack rate: param default (4 ticks)."
+claim = "Weapon: styles Scorch (Aggressive / Slash / Strength XP); Flare (Accurate / Ranged / Ranged XP); Blaze (Defensive / Magic / Magic XP)."
 sources = ["c.orange_salamander"]
 status = "settled"
+
+[[facts]]
+id = "orange_salamander-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate: param default (4 ticks)"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
 
 [[facts]]
 id = "orange_salamander-anim"
 section = "animations"
-claim = "render_emote bas_1277; param_0 equip_salamander."
+claim = "render_emote bas_1277."
 sources = ["c.orange_salamander"]
 status = "settled"
 
 [[facts]]
+id = "orange_salamander-anim-config"
+section = "animations"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): param_0 equip_salamander"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
+
+[[facts]]
 id = "red_salamander-id"
 section = "identity"
-claim = "name \"Red salamander\"; examine \"Slightly slimy but certainly striking.\"; members; cost 150; stockmarket yes."
+claim = "name \"Red salamander\"; members; cost 150; stockmarket yes."
 sources = ["c.red_salamander"]
 status = "settled"
 ref = "obj:red_salamander"
@@ -288,8 +317,9 @@ status = "settled"
 id = "red_salamander-examine"
 section = "identity"
 claim = "Examine text \"Slightly slimy but certainly striking.\"."
-sources = ["c.red_salamander", "w.red_salamander"]
-status = "settled"
+sources = ["w.red_salamander"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "red_salamander-ops"
@@ -308,9 +338,11 @@ status = "settled"
 [[facts]]
 id = "red_salamander-wear"
 section = "items"
-claim = "Worn in wearpos righthand."
-sources = ["c.red_salamander"]
-status = "settled"
+claim = "Equipment slot: 2h."
+sources = ["wb.red_salamander"]
+status = "single"
+note = "IMPL BUG: 647 server config has wearpos righthand; the 2011 wiki slot is 2h."
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "red_salamander-req"
@@ -323,37 +355,48 @@ note = "IMPL GAP: no levelrequire tier handler for [opheld2,red_salamander]; the
 [[facts]]
 id = "red_salamander-bonus"
 section = "bonuses"
-claim = "Equipment bonuses."
-status = "conflict"
-needs = "a dated recording of the equipment screen, or the 2011 examine/stats on RuneHQ"
-sources = []
-
-[[facts.alternatives]]
-claim = "Bonuses: none. (cache params; attackrate in ticks)"
-sources = ["c.red_salamander"]
-
-[[facts.alternatives]]
-claim = "Wiki bonuses differ: slashattack wiki 37 vs cache 0; rangeattack wiki 47 vs cache 0; strengthbonus wiki 49 vs cache 0; rangebonus wiki 31 vs cache 0; attackrate (default 4) wiki 5 (attack speed aspeed 5) vs cache 4"
+claim = "Bonuses (2011 wiki Infobox Bonuses): slashattack +37, rangeattack +47, strengthbonus +49, rangebonus +31; all others 0. Attack speed (aspeed) 5."
 sources = ["wb.red_salamander"]
+status = "single"
+note = "IMPL BUG: 647 gives no bonuses; the 2011 cache holds none for this item (the 2011 server held them). attackrate (default 4) 647 4 ticks, wiki aspeed 5."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
 id = "red_salamander-weapon"
 section = "combat"
-claim = "Weapon: styles Scorch (Aggressive / Slash / Strength XP); Flare (Accurate / Ranged / Ranged XP); Blaze (Defensive / Magic / Magic XP); attack rate: param default (4 ticks)."
+claim = "Weapon: styles Scorch (Aggressive / Slash / Strength XP); Flare (Accurate / Ranged / Ranged XP); Blaze (Defensive / Magic / Magic XP)."
 sources = ["c.red_salamander"]
 status = "settled"
+
+[[facts]]
+id = "red_salamander-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate: param default (4 ticks)"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
 
 [[facts]]
 id = "red_salamander-anim"
 section = "animations"
-claim = "render_emote bas_1277; param_0 equip_salamander."
+claim = "render_emote bas_1277."
 sources = ["c.red_salamander"]
 status = "settled"
 
 [[facts]]
+id = "red_salamander-anim-config"
+section = "animations"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): param_0 equip_salamander"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
+
+[[facts]]
 id = "green_salamander-id"
 section = "identity"
-claim = "name \"Swamp lizard\"; examine \"A very slimy and generally disgusting green lizard.\"; members; cost 50; stockmarket yes."
+claim = "name \"Swamp lizard\"; members; cost 50; stockmarket yes."
 sources = ["c.green_salamander"]
 status = "settled"
 ref = "obj:green_salamander"
@@ -369,8 +412,9 @@ status = "settled"
 id = "green_salamander-examine"
 section = "identity"
 claim = "Examine text \"A very slimy and generally disgusting green lizard.\"."
-sources = ["c.green_salamander", "w.green_salamander"]
-status = "settled"
+sources = ["w.green_salamander"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "green_salamander-ops"
@@ -389,9 +433,11 @@ status = "settled"
 [[facts]]
 id = "green_salamander-wear"
 section = "items"
-claim = "Worn in wearpos righthand."
-sources = ["c.green_salamander"]
-status = "settled"
+claim = "Equipment slot: 2h."
+sources = ["wb.green_salamander"]
+status = "single"
+note = "IMPL BUG: 647 server config has wearpos righthand; the 2011 wiki slot is 2h."
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "green_salamander-req"
@@ -404,25 +450,27 @@ note = "IMPL GAP: no levelrequire tier handler for [opheld2,green_salamander]; t
 [[facts]]
 id = "green_salamander-bonus"
 section = "bonuses"
-claim = "Equipment bonuses."
-status = "conflict"
-needs = "a dated recording of the equipment screen, or the 2011 examine/stats on RuneHQ"
-sources = []
-
-[[facts.alternatives]]
-claim = "Bonuses: none. (cache params; attackrate in ticks)"
-sources = ["c.green_salamander"]
-
-[[facts.alternatives]]
-claim = "Wiki bonuses differ: slashattack wiki 10 vs cache 0; rangeattack wiki 20 vs cache 0; strengthbonus wiki 22 vs cache 0; rangebonus wiki 16 vs cache 0; attackrate (default 4) wiki 5 (attack speed aspeed 5) vs cache 4"
+claim = "Bonuses (2011 wiki Infobox Bonuses): slashattack +10, rangeattack +20, strengthbonus +22, rangebonus +16; all others 0. Attack speed (aspeed) 5."
 sources = ["wb.green_salamander"]
+status = "single"
+note = "IMPL BUG: 647 gives no bonuses; the 2011 cache holds none for this item (the 2011 server held them). attackrate (default 4) 647 4 ticks, wiki aspeed 5."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
 id = "green_salamander-weapon"
 section = "combat"
-claim = "Weapon: styles Scorch (Aggressive / Slash / Strength XP); Flare (Accurate / Ranged / Ranged XP); Blaze (Defensive / Magic / Magic XP); attack rate: param default (4 ticks)."
+claim = "Weapon: styles Scorch (Aggressive / Slash / Strength XP); Flare (Accurate / Ranged / Ranged XP); Blaze (Defensive / Magic / Magic XP)."
 sources = ["c.green_salamander"]
 status = "settled"
+
+[[facts]]
+id = "green_salamander-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate: param default (4 ticks)"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
 
 [[facts]]
 id = "green_salamander-anim"
@@ -448,8 +496,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -459,8 +507,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -470,8 +518,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -481,8 +529,8 @@ action = "opheld5 Release"
 outcome = "unknown"
 status = "unknown"
 note = "generic handler"
-impl = "content/647/scripts/player/scripts/drop.rs2:1"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/drop.rs2:1"
 sources = []
 
 [[interactions]]
@@ -490,8 +538,9 @@ id = "black_salamander-examine-2"
 element = "obj:black_salamander"
 action = "Examine (held, option 10)"
 outcome = "Shows the examine text \"Slightly slimy and somewhat menacing.\"."
-sources = ["c.black_salamander"]
-status = "settled"
+sources = ["w.black_salamander"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -508,8 +557,9 @@ id = "black_salamander-gexamine"
 element = "obj:black_salamander"
 action = "Examine (ground)"
 outcome = "Shows the examine text \"Slightly slimy and somewhat menacing.\"."
-sources = ["c.black_salamander"]
-status = "settled"
+sources = ["w.black_salamander"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -526,8 +576,9 @@ id = "black_salamander-worn-10"
 element = "obj:black_salamander"
 action = "worn Examine (equipment tab, righthand)"
 outcome = "Shows the examine text \"Slightly slimy and somewhat menacing.\"."
-sources = ["c.black_salamander"]
-status = "settled"
+sources = ["w.black_salamander"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]
@@ -557,8 +608,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -568,8 +619,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -579,8 +630,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -590,17 +641,18 @@ action = "opheld5 Release"
 outcome = "unknown"
 status = "unknown"
 note = "generic handler"
-impl = "content/647/scripts/player/scripts/drop.rs2:1"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/drop.rs2:1"
 sources = []
 
 [[interactions]]
 id = "orange_salamander-examine-2"
 element = "obj:orange_salamander"
 action = "Examine (held, option 10)"
-outcome = "Shows the examine text \"Slightly slimy but kind of cute.\"."
-sources = ["c.orange_salamander"]
-status = "settled"
+outcome = "Shows the examine text \"Slightly slimy, but kind of cute.\"."
+sources = ["w.orange_salamander"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -616,9 +668,10 @@ impl = "content/647/scripts/player/scripts/pickup.rs2:6"
 id = "orange_salamander-gexamine"
 element = "obj:orange_salamander"
 action = "Examine (ground)"
-outcome = "Shows the examine text \"Slightly slimy but kind of cute.\"."
-sources = ["c.orange_salamander"]
-status = "settled"
+outcome = "Shows the examine text \"Slightly slimy, but kind of cute.\"."
+sources = ["w.orange_salamander"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -634,9 +687,10 @@ impl = "content/647/scripts/player/scripts/equip.rs2:40"
 id = "orange_salamander-worn-10"
 element = "obj:orange_salamander"
 action = "worn Examine (equipment tab, righthand)"
-outcome = "Shows the examine text \"Slightly slimy but kind of cute.\"."
-sources = ["c.orange_salamander"]
-status = "settled"
+outcome = "Shows the examine text \"Slightly slimy, but kind of cute.\"."
+sources = ["w.orange_salamander"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]
@@ -666,8 +720,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -677,8 +731,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -688,8 +742,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -699,8 +753,8 @@ action = "opheld5 Release"
 outcome = "unknown"
 status = "unknown"
 note = "generic handler"
-impl = "content/647/scripts/player/scripts/drop.rs2:1"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/drop.rs2:1"
 sources = []
 
 [[interactions]]
@@ -708,8 +762,9 @@ id = "red_salamander-examine-2"
 element = "obj:red_salamander"
 action = "Examine (held, option 10)"
 outcome = "Shows the examine text \"Slightly slimy but certainly striking.\"."
-sources = ["c.red_salamander"]
-status = "settled"
+sources = ["w.red_salamander"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -726,8 +781,9 @@ id = "red_salamander-gexamine"
 element = "obj:red_salamander"
 action = "Examine (ground)"
 outcome = "Shows the examine text \"Slightly slimy but certainly striking.\"."
-sources = ["c.red_salamander"]
-status = "settled"
+sources = ["w.red_salamander"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -744,8 +800,9 @@ id = "red_salamander-worn-10"
 element = "obj:red_salamander"
 action = "worn Examine (equipment tab, righthand)"
 outcome = "Shows the examine text \"Slightly slimy but certainly striking.\"."
-sources = ["c.red_salamander"]
-status = "settled"
+sources = ["w.red_salamander"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]
@@ -775,8 +832,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -786,8 +843,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -797,8 +854,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -808,8 +865,8 @@ action = "opheld5 Release"
 outcome = "unknown"
 status = "unknown"
 note = "generic handler"
-impl = "content/647/scripts/player/scripts/drop.rs2:1"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/drop.rs2:1"
 sources = []
 
 [[interactions]]
@@ -817,8 +874,9 @@ id = "green_salamander-examine-2"
 element = "obj:green_salamander"
 action = "Examine (held, option 10)"
 outcome = "Shows the examine text \"A very slimy and generally disgusting green lizard.\"."
-sources = ["c.green_salamander"]
-status = "settled"
+sources = ["w.green_salamander"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -835,8 +893,9 @@ id = "green_salamander-gexamine"
 element = "obj:green_salamander"
 action = "Examine (ground)"
 outcome = "Shows the examine text \"A very slimy and generally disgusting green lizard.\"."
-sources = ["c.green_salamander"]
-status = "settled"
+sources = ["w.green_salamander"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -853,8 +912,9 @@ id = "green_salamander-worn-10"
 element = "obj:green_salamander"
 action = "worn Examine (equipment tab, righthand)"
 outcome = "Shows the examine text \"A very slimy and generally disgusting green lizard.\"."
-sources = ["c.green_salamander"]
-status = "settled"
+sources = ["w.green_salamander"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]

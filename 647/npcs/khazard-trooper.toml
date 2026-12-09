@@ -164,7 +164,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Khazard trooper after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -181,72 +181,175 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "khazard_troop-identity"
 section = "identity"
-claim = "name 'Khazard trooper'; examine 'It's one of General Khazard's warriors.'; ops: 2=Attack; size 1; wander 8; max range 10"
+claim = "name 'Khazard trooper'; ops: 2=Attack; size 1"
 sources = ["c-khazard_troop"]
 status = "settled"
+
+[[facts]]
+id = "khazard_troop-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 8; max range 10"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "khazard_troop-examine"
+section = "identity"
+claim = "Examine text \"It's one of General Khazard's warriors.\"."
+sources = ["wiki-khazard-trooper"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "khazard_troop-combat"
 section = "combat"
-claim = "level 19; hitpoints 220; attack 17; defence 12; strength 18; attackbonus 9; strengthbonus 5; stabdefence 33; slashdefence 34; crushdefence 29; magicdefence -7; rangedefence 33; damagetype ^crush_style; attackrate 5"
+claim = "level 19; attackbonus 9; strengthbonus 5; stabdefence 33; slashdefence 34; crushdefence 29; magicdefence -7; rangedefence 33"
 sources = ["c-khazard_troop"]
 status = "settled"
+
+[[facts]]
+id = "khazard_troop-lp"
+section = "combat"
+claim = "Life points 220."
+sources = ["wiki-khazard-trooper"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 220"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "khazard_troop-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 17; defence 12; strength 18; damagetype ^crush_style; attackrate 5"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "khazard_troop-anims"
 section = "animations"
-claim = "bas bas_4; attack_anim human_blunt_pound; defend_anim human_blunt_def; attack_sound warhammer_crush; defend_sound blade2"
+claim = "bas bas_4"
 sources = ["c-khazard_troop"]
 status = "settled"
+
+[[facts]]
+id = "khazard_troop-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_blunt_pound; defend_anim human_blunt_def; attack_sound warhammer_crush; defend_sound blade2"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "khazard_troop-spawns"
 section = "spawns"
-claim = "2 spawn(s) in maps/n*.jm2 (level x,z): L0 2454,3301; L0 2458,3298"
-sources = ["c-khazard_troop"]
-status = "settled"
+claim = "Where khazard_troop spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 2 spawn(s) in our maps/n*.jm2 (level x,z): L0 2454,3301; L0 2458,3298"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "battlefield_khazard_troop-identity"
 section = "identity"
-claim = "name 'Khazard trooper'; examine 'It's one of General Khazard's warriors.'; ops: 2=Attack; size 1"
+claim = "name 'Khazard trooper'; ops: 2=Attack; size 1"
 sources = ["c-battlefield_khazard_troop"]
 status = "settled"
+
+[[facts]]
+id = "battlefield_khazard_troop-examine"
+section = "identity"
+claim = "Examine text \"It's one of General Khazard's warriors.\"."
+sources = ["wiki-khazard-trooper"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "battlefield_khazard_troop-spawns"
 section = "spawns"
-claim = "23 spawn(s) in maps/n*.jm2 (level x,z): L0 2502,3242; L0 2509,3241; L0 2511,3240; L0 2512,3246; L0 2514,3235; L0 2516,3246; L0 2517,3242; L0 2518,3248; L0 2518,3255; L0 2519,3244; L0 2519,3248; L0 2520,3242; L0 2522,3238; L0 2528,3248; L0 2529,3235; L0 2529,3252; L0 2530,3235; L0 2531,3235; L0 2536,3248; L0 2537,3241; L0 2537,3249; L0 2541,3243; L0 2543,3246"
-sources = ["c-battlefield_khazard_troop"]
-status = "settled"
+claim = "Where battlefield_khazard_troop spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 23 spawn(s) in our maps/n*.jm2 (level x,z): L0 2502,3242; L0 2509,3241; L0 2511,3240; L0 2512,3246; L0 2514,3235; L0 2516,3246; L0 2517,3242; L0 2518,3248; L0 2518,3255; L0 2519,3244; L0 2519,3248; L0 2520,3242; L0 2522,3238; L0 2528,3248; L0 2529,3235; L0 2529,3252; L0 2530,3235; L0 2531,3235; L0 2536,3248; L0 2537,3241; L0 2537,3249; L0 2541,3243; L0 2543,3246"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "battlefield_khazard_troop_spearmen-identity"
 section = "identity"
-claim = "name 'Khazard trooper'; ops: 2=Attack; size 1; wander 8; max range 10"
+claim = "name 'Khazard trooper'; ops: 2=Attack; size 1"
 sources = ["c-battlefield_khazard_troop_spearmen"]
 status = "settled"
+
+[[facts]]
+id = "battlefield_khazard_troop_spearmen-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 8; max range 10"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "battlefield_khazard_troop_spearmen-examine"
+section = "identity"
+claim = "Examine text \"It's one of General Khazard's warriors.\"."
+sources = ["wiki-khazard-trooper"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "battlefield_khazard_troop_spearmen-combat"
 section = "combat"
-claim = "level 19; hitpoints 220; attack 17; defence 13; strength 16; attackbonus 8; strengthbonus 10; stabdefence 25; slashdefence 25; crushdefence 22; magicdefence -7; rangedefence -25; damagetype ^stab_style; attackrate 6"
+claim = "level 19; attackbonus 8; strengthbonus 10; stabdefence 25; slashdefence 25; crushdefence 22; magicdefence -7; rangedefence -25"
 sources = ["c-battlefield_khazard_troop_spearmen"]
 status = "settled"
+
+[[facts]]
+id = "battlefield_khazard_troop_spearmen-lp"
+section = "combat"
+claim = "Life points 220."
+sources = ["wiki-khazard-trooper"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 220"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "battlefield_khazard_troop_spearmen-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 17; defence 13; strength 16; damagetype ^stab_style; attackrate 6"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "battlefield_khazard_troop_spearmen-anims"
 section = "animations"
-claim = "bas bas_226; attack_anim human_spear_lunge; defend_anim human_spear_def; attack_sound staff_stab; defend_sound blade5"
+claim = "bas bas_226"
 sources = ["c-battlefield_khazard_troop_spearmen"]
 status = "settled"
 
 [[facts]]
+id = "battlefield_khazard_troop_spearmen-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_spear_lunge; defend_anim human_spear_def; attack_sound staff_stab; defend_sound blade5"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
+
+[[facts]]
 id = "battlefield_khazard_troop_spearmen-spawns"
 section = "spawns"
-claim = "16 spawn(s) in maps/n*.jm2 (level x,z): L0 2512,3233; L0 2516,3236; L0 2520,3232; L0 2522,3234; L0 2527,3239; L0 2528,3237; L0 2528,3239; L0 2529,3236; L0 2529,3237; L0 2529,3239; L0 2530,3243; L0 2532,3244; L0 2534,3238; L0 2538,3241; L0 2539,3243; L0 2544,3247"
-sources = ["c-battlefield_khazard_troop_spearmen"]
-status = "settled"
+claim = "Where battlefield_khazard_troop_spearmen spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 16 spawn(s) in our maps/n*.jm2 (level x,z): L0 2512,3233; L0 2516,3236; L0 2520,3232; L0 2522,3234; L0 2527,3239; L0 2528,3237; L0 2528,3239; L0 2529,3236; L0 2529,3237; L0 2529,3239; L0 2530,3243; L0 2532,3244; L0 2534,3238; L0 2538,3241; L0 2539,3243; L0 2544,3247"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "khazard_troop-op2"

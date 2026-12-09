@@ -146,7 +146,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Sea Snake Young after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -163,9 +163,18 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "royal_sea_snake_medium-identity"
 section = "identity"
-claim = "name 'Sea Snake Young'; examine 'Snake, snake, oh, it's a young snake...'; ops: 2=Attack; size 2"
+claim = "name 'Sea Snake Young'; ops: 2=Attack; size 2"
 sources = ["c-royal_sea_snake_medium"]
 status = "settled"
+
+[[facts]]
+id = "royal_sea_snake_medium-examine"
+section = "identity"
+claim = "Examine text \"Snake, snake, oh, it's a young snake.\"."
+sources = ["wiki-sea-snake-young"]
+status = "single"
+note = "647 server desc (not a 2011 source) is \"Snake, snake, oh, it's a young snake...\": the same words with different case or punctuation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "royal_sea_snake_medium-anims"
@@ -173,14 +182,24 @@ section = "animations"
 claim = "bas bas_268"
 sources = ["c-royal_sea_snake_medium"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 641; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 641; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 641 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "royal_sea_snake_medium-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 641; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 641; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 641 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "royal_sea_snake_medium-spawns"
 section = "spawns"
-claim = "10 spawn(s) in maps/n*.jm2 (level x,z): L0 2595,10271; L0 2595,10280; L0 2597,10263; L0 2597,10275; L0 2598,10253; L0 2599,10257; L0 2599,10267; L0 2604,10247; L0 2605,10251; L0 2611,10251"
-sources = ["c-royal_sea_snake_medium"]
-status = "settled"
+claim = "Where royal_sea_snake_medium spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 10 spawn(s) in our maps/n*.jm2 (level x,z): L0 2595,10271; L0 2595,10280; L0 2597,10263; L0 2597,10275; L0 2598,10253; L0 2599,10257; L0 2599,10267; L0 2604,10247; L0 2605,10251; L0 2611,10251"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "royal_sea_snake_medium-op2"

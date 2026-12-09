@@ -191,7 +191,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of White Knight after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -208,38 +208,52 @@ gapkind = "wiki drop item missing from our table"
 [[facts]]
 id = "white_knight-identity"
 section = "identity"
-claim = "name 'White Knight'; examine 'The knight seems to be watching something.'; ops: 2=Attack; size 1; respawn 100 ticks"
+claim = "name 'White Knight'; ops: 2=Attack; size 1"
 sources = ["c-white_knight"]
 status = "settled"
+
+[[facts]]
+id = "white_knight-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): respawn 100 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "white_knight-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"The knight seems to be watching something.\"; the 2011 wiki White Knight lists 1 examine texts and none is this one: \"Shiny armour! or A White Knight (rank) or The knight seems to be watching something.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "white_knight-combat"
 section = "combat"
-claim = "level 36; hitpoints 520; attack 27; defence 21; strength 29; attackbonus 30; strengthbonus 31; stabdefence 83; slashdefence 76; crushdefence 70; magicdefence -11; rangedefence 74; damagetype ^slash_style; attackrate 7"
+claim = "level 36; attackbonus 30; strengthbonus 31; stabdefence 83; slashdefence 76; crushdefence 70; magicdefence -11; rangedefence 74"
 sources = ["c-white_knight"]
 status = "settled"
 
 [[facts]]
-id = "white_knight-lp-conflict"
+id = "white_knight-lp"
 section = "combat"
-claim = "life points of white_knight"
-status = "conflict"
+claim = "Life points 530."
+sources = ["wiki-white-knight"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 520; the 2011 wiki White Knight lists LP 530."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "white_knight-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 27; defence 21; strength 29; damagetype ^slash_style; attackrate 7"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 520"
-sources = ["c-white_knight"]
-[[facts.alternatives]]
-claim = "2011 wiki White Knight lists LP 530"
-sources = ["wiki-white-knight"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 520"
-sources = ["c-white_knight"]
-
-[[facts.alternatives]]
-claim = "2011 wiki White Knight lists LP 530"
-sources = ["wiki-white-knight"]
 
 [[facts]]
 id = "white_knight-void"
@@ -252,66 +266,102 @@ needs = "a May 2011 source; Void is 634"
 [[facts]]
 id = "white_knight-anims"
 section = "animations"
-claim = "bas bas_78; attack_anim seq_7041; defend_anim human_unarmedblock; death_anim human_death; attack_sound 2H_crush; defend_sound blade3"
+claim = "bas bas_78"
 sources = ["c-white_knight"]
 status = "settled"
+
+[[facts]]
+id = "white_knight-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim seq_7041; defend_anim human_unarmedblock; death_anim human_death; attack_sound 2H_crush; defend_sound blade3"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "white_knight-spawns"
 section = "spawns"
-claim = "35 spawn(s) in maps/n*.jm2 (level x,z): L0 2956,3337; L0 2962,3338; L0 2972,3345; L0 2973,3347; L0 2976,3339; L0 2978,3348; L0 2983,3330; L0 2983,3334; L0 2983,3343; L0 2987,3332; L0 2987,3341; L0 2996,3340; L1 2958,3341; L1 2961,3351; L1 2963,3336; L1 2969,3329; L1 2969,3338; L1 2974,3337; L1 2978,3329; L1 2982,3345; L1 2983,3335; L1 2987,3345; L1 2989,3338; L2 2957,3341; L2 2964,3352; L2 2966,3328; L2 2972,3329; L2 2975,3328; L2 2981,3339; L2 2984,3350; L2 2985,3343; L2 2990,3346; L3 2960,3338; L3 2963,3340; L3 2982,3352"
-sources = ["c-white_knight"]
-status = "settled"
+claim = "Where white_knight spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 35 spawn(s) in our maps/n*.jm2 (level x,z): L0 2956,3337; L0 2962,3338; L0 2972,3345; L0 2973,3347; L0 2976,3339; L0 2978,3348; L0 2983,3330; L0 2983,3334; L0 2983,3343; L0 2987,3332; L0 2987,3341; L0 2996,3340; L1 2958,3341; L1 2961,3351; L1 2963,3336; L1 2969,3329; L1 2969,3338; L1 2974,3337; L1 2978,3329; L1 2982,3345; L1 2983,3335; L1 2987,3345; L1 2989,3338; L2 2957,3341; L2 2964,3352; L2 2966,3328; L2 2972,3329; L2 2975,3328; L2 2981,3339; L2 2984,3350; L2 2985,3343; L2 2990,3346; L3 2960,3338; L3 2963,3340; L3 2982,3352"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "death_white_knight-identity"
 section = "identity"
-claim = "name 'White Knight'; examine 'The knight seems to be watching something.'; ops: 1=Talk-to, 2=Attack; size 1; wander 5; max range 7; respawn 100 ticks"
+claim = "name 'White Knight'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-death_white_knight"]
 status = "settled"
+
+[[facts]]
+id = "death_white_knight-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 5; max range 7; respawn 100 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "death_white_knight-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"The knight seems to be watching something.\"; the 2011 wiki White Knight lists 1 examine texts and none is this one: \"Shiny armour! or A White Knight (rank) or The knight seems to be watching something.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "death_white_knight-combat"
 section = "combat"
-claim = "level 36; hitpoints 520; attack 27; defence 21; strength 29; attackbonus 30; strengthbonus 31; stabdefence 83; slashdefence 76; crushdefence 70; magicdefence -11; rangedefence 74; damagetype ^slash_style; attackrate 7"
+claim = "level 36; attackbonus 30; strengthbonus 31; stabdefence 83; slashdefence 76; crushdefence 70; magicdefence -11; rangedefence 74"
 sources = ["c-death_white_knight"]
 status = "settled"
 
 [[facts]]
-id = "death_white_knight-lp-conflict"
+id = "death_white_knight-lp"
 section = "combat"
-claim = "life points of death_white_knight"
-status = "conflict"
+claim = "Life points 530."
+sources = ["wiki-white-knight"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 520; the 2011 wiki White Knight lists LP 530."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "death_white_knight-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 27; defence 21; strength 29; damagetype ^slash_style; attackrate 7"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 520"
-sources = ["c-death_white_knight"]
-[[facts.alternatives]]
-claim = "2011 wiki White Knight lists LP 530"
-sources = ["wiki-white-knight"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 520"
-sources = ["c-death_white_knight"]
-
-[[facts.alternatives]]
-claim = "2011 wiki White Knight lists LP 530"
-sources = ["wiki-white-knight"]
 
 [[facts]]
 id = "death_white_knight-anims"
 section = "animations"
-claim = "bas bas_78; attack_anim seq_7041; defend_anim human_unarmedblock; death_anim human_death; attack_sound 2H_stab; defend_sound steel_mail"
+claim = "bas bas_78"
 sources = ["c-death_white_knight"]
 status = "settled"
 
 [[facts]]
+id = "death_white_knight-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim seq_7041; defend_anim human_unarmedblock; death_anim human_death; attack_sound 2H_stab; defend_sound steel_mail"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
+
+[[facts]]
 id = "death_white_knight-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 2921,3514"
-sources = ["c-death_white_knight"]
-status = "settled"
+claim = "Where death_white_knight spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 2921,3514"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "white_knight_3348-identity"
@@ -323,9 +373,11 @@ status = "settled"
 [[facts]]
 id = "white_knight_3348-spawns"
 section = "spawns"
-claim = "no spawn of white_knight_3348 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-white_knight_3348"]
-status = "settled"
+claim = "Where white_knight_3348 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of white_knight_3348 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "white_knight_3349-identity"
@@ -337,9 +389,11 @@ status = "settled"
 [[facts]]
 id = "white_knight_3349-spawns"
 section = "spawns"
-claim = "no spawn of white_knight_3349 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-white_knight_3349"]
-status = "settled"
+claim = "Where white_knight_3349 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of white_knight_3349 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "white_knight_3350-identity"
@@ -351,9 +405,11 @@ status = "settled"
 [[facts]]
 id = "white_knight_3350-spawns"
 section = "spawns"
-claim = "no spawn of white_knight_3350 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-white_knight_3350"]
-status = "settled"
+claim = "Where white_knight_3350 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of white_knight_3350 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[interactions]]
 id = "white_knight-op2"

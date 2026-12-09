@@ -37,6 +37,8 @@ MAX_BYTES = 800_000
 CACHE_DIR = pathlib.Path.home() / ".cache/majula-spec"
 ANIM_PARAMS = ("attack_anim", "defend_anim", "death_anim", "spawn_anim", "magicattack_anim", "rangeattack_anim")
 SOUND_PARAMS = ("attack_sound", "defend_sound", "death_sound", "rangeattack_sound")
+BONUS_PARAMS = ("attackbonus", "strengthbonus", "stabdefence", "slashdefence", "crushdefence", "magicdefence",
+                "rangedefence", "rangebonus")
 COMBAT_PARAMS = ("attackbonus", "strengthbonus", "stabdefence", "slashdefence", "crushdefence", "magicdefence",
                  "rangedefence", "rangebonus", "damagetype", "attackrate", "retreat", "undead",
                  "demonbane_vulnerable", "poison_severity", "huntmode", "huntrange")
@@ -88,34 +90,9 @@ GEN_UNSOURCED = [
 
 
 class NW(S.SpecWriter):
-    """SpecWriter that also writes [[facts.alternatives]] for conflicts."""
+    """SpecWriter with a size() for the family budget."""
 
-    def text(self):
-        base = super().text().split("\n")
-        # rebuild facts with alternatives: cheaper to render the conflict entries ourselves
-        alts = {f["id"]: f["alternatives"] for f in self.facts if f.get("alternatives")}
-        if not alts:
-            return "\n".join(base)
-        out, cur, skip = [], None, False
-        i = 0
-        while i < len(base):
-            line = base[i]
-            if line.startswith("[["):
-                cur = None
-            if line.startswith("id = ") and out and out[-1] == "[[facts]]":
-                cur = json.loads(line[5:]) if line[5:].startswith('"') else None
-            if line.startswith("alternatives = "):
-                i += 1
-                continue
-            out.append(line)
-            nxt = base[i + 1] if i + 1 < len(base) else ""
-            if cur in alts and (nxt == "" or nxt.startswith("[[")):
-                for a in alts[cur]:
-                    out += ["[[facts.alternatives]]", f"claim = {S.toml_str(a['claim'])}",
-                            f"sources = {S._val(a['sources'])}"]
-                cur = None
-            i += 1
-        return "\n".join(out)
+    # SpecWriter renders [[facts.alternatives]] itself; NW used to render them a second time.
 
     def size(self):
         return self._bytes
@@ -139,6 +116,16 @@ def load_spawns():
             if r:
                 sp[r[4]].append((int(r[1]), mx * 64 + int(r[2]), mz * 64 + int(r[3])))
     return sp
+
+
+def client_npc_squares():
+    """(mx, mz) of the n groups rs-pack also puts into the client maps archive (listed in pack/map.pack)."""
+    out = set()
+    for line in (C647 / "pack/map.pack").read_text().splitlines():
+        m = re.match(r"\d+=n(\d+)_(\d+)$", line.strip())
+        if m:
+            out.add((int(m[1]), int(m[2])))
+    return out
 
 
 def script_words():
@@ -291,6 +278,10 @@ def wiki_pages():
             continue
         idx[key] = t
     return idx
+
+
+def norm(s):
+    return re.sub(r"[^a-z0-9]+", "", (s or "").lower())
 
 
 def infobox(text):
@@ -472,6 +463,7 @@ def main():
     h = S.handlers()
     B = Bodies()
     spawns = load_spawns()
+    client_sq = client_npc_squares()
     words = script_words()
     pages = wiki_pages()
     void = load_void()
@@ -515,6 +507,9 @@ def main():
         winfo = infobox(wpage[3]) if wpage else {}
         w_lv = nums(winfo.get("level", [])) if winfo else None
         w_lp = nums(winfo.get("lp", []) or winfo.get("hitpoints", [])) if winfo else None
+        # one infobox value may be a bullet list of variants ("*An ugly, green creature.\n*A soldier to the death.")
+        w_ex = [x for x in (G.strip_wiki(s).strip() for v in winfo.get("examine", [])
+                            for s in re.split(r"(?:^|\n)\s*\*", re.sub(r"<!--.*?-->", "", v, flags=re.S))) if x] if winfo else []
 
         part = 1
         w = None
@@ -605,7 +600,7 @@ def main():
                needs="a dated 2011 source")
         w.fact("edge-respawn", "edge_cases",
                f"Observed 2011 respawn time of {famname} after death", [], "unknown",
-               needs="a dated 2011 recording timing a respawn (cache respawnrate is the configured value)")
+               needs="a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)")
 
         # --- drops: one fact per distinct handler, listing its npcs
         drop_groups = collections.defaultdict(list)
@@ -680,56 +675,96 @@ def main():
             ops = b.ops()
             pr = b.params()
             idt = [f"name '{name}'" if b.get("name") else f"unnamed (debugname {k})"]
-            if b.get("desc"):
-                idt.append(f"examine '{b.get('desc')}'")
             idt.append("ops: " + (", ".join(f"{n}={v}" for n, v in ops.items()) or "none"))
             idt.append(f"size {b.get('size', 1)}")
-            if b.get("category"):
-                idt.append(f"category {b.get('category')}")
-            if b.get("wanderrange"):
-                idt.append(f"wander {b.get('wanderrange')}")
-            if b.get("maxrange"):
-                idt.append(f"max range {b.get('maxrange')}")
-            if b.get("respawnrate"):
-                idt.append(f"respawn {b.get('respawnrate')} ticks")
-            for fld in ("multinpc", "multivar", "defaultmode", "huntmode", "huntrange", "moverestrict"):
+            for fld in ("multinpc", "multivar"):
                 if b.get(fld):
                     idt.append(f"{fld} {b.get(fld)}")
             others = {x: v for x, v in pr.items() if x not in ANIM_PARAMS + SOUND_PARAMS + COMBAT_PARAMS and x != "death_drop"}
-            if others:
-                idt.append("params " + ", ".join(f"{x}={v}" for x, v in others.items()))
+            if any(S.is_cache_param(x) for x in others):
+                idt.append("params " + ", ".join(f"{x}={v}" for x, v in others.items() if S.is_cache_param(x)))
             c = "; ".join(idt)
             w.fact(f"{k}-identity", "identity", c, [cs], "settled")
             add(300 + len(c))
+            # 647 server config (S.SERVER_ONLY and named params): our own values, never cache evidence
+            cfg = []
+            for fld, lab in (("category", "category"), ("wanderrange", "wander"), ("maxrange", "max range"),
+                             ("respawnrate", "respawn"), ("defaultmode", "defaultmode"), ("huntmode", "huntmode"),
+                             ("huntrange", "huntrange"), ("moverestrict", "moverestrict")):
+                if b.get(fld):
+                    cfg.append(f"{lab} {b.get(fld)}" + (" ticks" if fld == "respawnrate" else ""))
+            sp_ = {x: v for x, v in others.items() if not S.is_cache_param(x)}
+            if sp_:
+                cfg.append("params " + ", ".join(f"{x}={v}" for x, v in sp_.items()))
+            if cfg:
+                c = "; ".join(cfg)
+                w.fact(f"{k}-config", "identity", "Movement, respawn, aggression and script settings.", [], "unknown",
+                       note=f"{S.SERVER_NOTE}: {c}",
+                       needs="a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression")
+                add(300 + len(c))
+            # examine: the 2011 wiki is the source; 647's desc is only compared against it
+            desc = (b.get("desc") or "").strip()
+            wsid = f"wiki-{fs}"
+            pick, praw, phow, _ = S.wiki_examine(w_ex, desc)
+            if pick:
+                note = None
+                if desc and pick != desc:
+                    note = (f'647 server desc (not a 2011 source) is "{desc}": the same words with different case or punctuation.'
+                            if phow == "case" else f'IMPL BUG: 647 server desc is "{desc}"; the 2011 wiki writes "{pick}".')
+                elif not desc:
+                    note = "647 server config has no desc for this npc."
+                if praw != pick:
+                    note = ((note + " ") if note else "") + f'The 2011 wiki writes "{praw}"; the bracketed end is the wiki\'s own annotation.'
+                w.fact(f"{k}-examine", "identity", f'Examine text "{pick}".', [wsid], "single", note=note,
+                       needs="a second 2011 source (dated recording or Knowledge Base)")
+                add(300)
+            elif desc:
+                more = (f"; the 2011 wiki {wpage[0]} lists {len(w_ex)} examine texts and none is this one: "
+                        + " | ".join(f'"{x}"' for x in w_ex)) if w_ex else ""
+                w.fact(f"{k}-examine", "identity", "Examine text.", [], "unknown",
+                       note=f'647 server desc (not a 2011 source): "{desc}"' + more,
+                       needs="a 2011 source for the examine text")
+                add(300)
 
-            # combat
+            # combat: vislevel and the bonus params stay cache; stats, hitpoints and settings are 647 server config
             cb = []
             if b.get("vislevel"):
                 cb.append(f"level {b.get('vislevel')}")
-            for fld in ("hitpoints", "attack", "defence", "strength", "magic", "ranged"):
-                if b.get(fld):
-                    cb.append(f"{fld} {b.get(fld)}")
             for pn in COMBAT_PARAMS:
-                if pn in pr:
+                if pn in pr and pn in BONUS_PARAMS:
                     cb.append(f"{pn} {pr[pn]}")
-            if b.get("hitpoints") or any(pn in pr for pn in COMBAT_PARAMS):
+            if (b.get("hitpoints") or any(pn in pr for pn in COMBAT_PARAMS)) and cb:
                 c = "; ".join(cb)
                 w.fact(f"{k}-combat", "combat", c, [cs], "settled")
                 add(300 + len(c))
-                vl = int(b.get("vislevel", 0) or 0)
-                hp = int(b.get("hitpoints", 0) or 0)
+            vl = int(b.get("vislevel", 0) or 0)
+            hp = int(b.get("hitpoints", 0) or 0)
+            if b.get("hitpoints") or any(pn in pr for pn in COMBAT_PARAMS):
                 if wpage and w_lv and vl and vl not in w_lv:
-                    w.fact(f"{k}-level-conflict", "combat", f"combat level of {k}", [], "conflict",
-                           alternatives=[{"claim": f"cache vislevel {vl}", "sources": [cs]},
-                                         {"claim": f"2011 wiki {wpage[0]} lists levels {', '.join(map(str, w_lv))}", "sources": [f"wiki-{fs}"]}],
-                           needs="a dated 2011 recording showing this npc's level; the wiki page lists variants, so this may be a different npc")
+                    # the client shows vislevel itself, so the cache wins; a group wiki page covers other variants
+                    w.fact(f"{k}-level-conflict", "combat", f"Combat level {vl} (cache vislevel, which the 2011 client shows).", [cs], "settled",
+                           note=f"The 2011 wiki {wpage[0]} lists levels {', '.join(map(str, w_lv))}; that page covers a group, "
+                                "so those may be other variants. Not a conflict with the cache.")
                     add(500)
-                if wpage and w_lp and hp and hp not in w_lp:
-                    w.fact(f"{k}-lp-conflict", "combat", f"life points of {k}", [], "conflict",
-                           alternatives=[{"claim": f"cache hitpoints {hp}", "sources": [cs]},
-                                         {"claim": f"2011 wiki {wpage[0]} lists LP {', '.join(map(str, w_lp))}", "sources": [f"wiki-{fs}"]}],
-                           needs="a dated 2011 recording or second source for this npc's life points")
-                    add(500)
+            if hp:
+                if wpage and w_lp:
+                    lp = ", ".join(map(str, w_lp))
+                    note = (f"{S.SERVER_NOTE}: hitpoints {hp}" if hp in w_lp else
+                            f"IMPL BUG: 647 server config hitpoints is {hp}; the 2011 wiki {wpage[0]} lists LP {lp}.")
+                    w.fact(f"{k}-lp", "combat", f"Life points {lp}." if len(w_lp) == 1 else
+                           f"Life points: one of {lp} (the wiki page covers several variants).", [f"wiki-{fs}"], "single",
+                           note=note, needs="a dated 2011 recording or second source for this npc's life points")
+                else:
+                    w.fact(f"{k}-lp", "combat", "Life points.", [], "unknown", note=f"{S.SERVER_NOTE}: hitpoints {hp}",
+                           needs="a 2011 source for this npc's life points")
+                add(400)
+            st = [f"{fld} {b.get(fld)}" for fld in ("attack", "defence", "strength", "magic", "ranged") if b.get(fld)]
+            st += [f"{pn} {pr[pn]}" for pn in COMBAT_PARAMS if pn in pr and pn not in BONUS_PARAMS]
+            if st:
+                c = "; ".join(st)
+                w.fact(f"{k}-stats", "combat", "Combat stats and combat settings.", [], "unknown", note=f"{S.SERVER_NOTE}: {c}",
+                       needs="a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)")
+                add(300 + len(c))
             v = void.get(k)
             if v:
                 vs = w.source(f"void-{k}", "void", ref="~/src/void/" + v[0])
@@ -739,30 +774,42 @@ def main():
                 review.append(f"- {famname} ({k}) | {vv} | {v[0]} (Void 634) | not May 2011; decide whether to use")
                 add(300)
 
-            # animations
+            # animations: bas is cache; the named anim/sound params are 647 server params
             an = [f"{pn} {pr[pn]}" for pn in ANIM_PARAMS + SOUND_PARAMS if pn in pr]
-            if b.get("bas"):
-                an.insert(0, f"bas {b.get('bas')}")
             bugs = skel.get(k)
-            if len(an) > 1 or (an and not an[0].startswith("bas ")) or bugs:
-                note = None
+            if b.get("bas") and (an or bugs):
+                w.fact(f"{k}-anims", "animations", f"bas {b.get('bas')}", [cs], "settled")
+                add(300)
+            if an or bugs:
+                note = f"{S.SERVER_NOTE}: " + ("; ".join(an) or "no animation params")
                 if bugs:
                     note = "IMPL BUG: " + "; ".join(
                         (f"no {r['param'].split()[0]} param, so the scripts play the default {r['seq']}, which is on skeleton base {r['seq_base']}"
                          if r["param"].endswith("(default)") else f"{r['param']} {r['seq']} is on skeleton base {r['seq_base']}")
-                        + f"; the npc model is base {r['model_base']}" for r in bugs) + " (skelmatch.py, spec rule 2)"
-                w.fact(f"{k}-anims", "animations", "; ".join(an) or "no animation params", [cs], "settled", note=note)
-                add(300 + len("; ".join(an)))
+                        + f"; the npc model is base {r['model_base']}" for r in bugs) + " (skelmatch.py, spec rule 2). " + note
+                w.fact(f"{k}-anim-config", "animations", "Attack, block and death animations and sounds.", [], "unknown",
+                       note=note, needs="a dated 2011 recording of this npc attacking, blocking and dying")
+                add(300 + len(note))
 
             # spawns
             sp = spawns.get(k)
             if sp:
                 cnt = collections.Counter(sp)
                 txt = "; ".join(f"L{lv} {x},{z}" + (f" x{n}" if n > 1 else "") for (lv, x, z), n in sorted(cnt.items()))
-                w.fact(f"{k}-spawns", "spawns", f"{len(sp)} spawn(s) in maps/n*.jm2 (level x,z): {txt}", [cs], "settled")
-                add(200 + len(txt))
+                csq = sorted({(x // 64, z // 64) for _, x, z in sp} & client_sq)
+                note = f"{S.SERVER_NOTE}: {len(sp)} spawn(s) in our maps/n*.jm2 (level x,z): {txt}"
+                if csq:
+                    note += ("; rs-pack also packs the n group of square(s) " + ", ".join(f"{a}_{b}" for a, b in csq)
+                             + " into the client maps archive (listed in pack/map.pack), and those group ids come from the 2011 cache index, "
+                             "but the text was committed in the 647 import and is not checked against the 2011 data")
+                    totals["npc with spawns in a client-archive n group"] += 1
+                w.fact(f"{k}-spawns", "spawns", f"Where {k} spawned in 2011.", [], "unknown", note=note,
+                       needs="a dated 2011 source for this npc's spawn points (wiki Locations, map recording)")
+                add(200 + len(note))
             else:
-                w.fact(f"{k}-spawns", "spawns", f"no spawn of {k} in maps/n*.jm2 (placed by script or not at all)", [cs], "settled")
+                w.fact(f"{k}-spawns", "spawns", f"Where {k} spawned in 2011.", [], "unknown",
+                       note=f"{S.SERVER_NOTE}: no spawn of {k} in our maps/n*.jm2 (placed by script or not at all)",
+                       needs="a dated 2011 source for whether and where this npc spawned")
                 add(200)
 
             # interactions

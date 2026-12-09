@@ -189,7 +189,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Ram after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -200,26 +200,63 @@ sources = ["c-ram"]
 status = "settled"
 
 [[facts]]
+id = "ram-examine"
+section = "identity"
+claim = "Examine text \"White and shaggy.\"."
+sources = ["wiki-ram"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "ram-anims"
 section = "animations"
 claim = "bas bas_63"
 sources = ["c-ram"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1247; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1247; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1247 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "ram-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1247; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1247; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1247 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "ram-spawns"
 section = "spawns"
-claim = "no spawn of ram in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-ram"]
-status = "settled"
+claim = "Where ram spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of ram in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "ram_3673-identity"
 section = "identity"
-claim = "name 'Ram'; examine 'White and fluffy.'; ops: 2=Attack; size 1; wander 0"
+claim = "name 'Ram'; ops: 2=Attack; size 1"
 sources = ["c-ram_3673"]
 status = "settled"
+
+[[facts]]
+id = "ram_3673-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "ram_3673-examine"
+section = "identity"
+claim = "Examine text \"White and shaggy.\"."
+sources = ["wiki-ram"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"White and fluffy.\"; the 2011 wiki writes \"White and shaggy.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "ram_3673-anims"
@@ -227,14 +264,24 @@ section = "animations"
 claim = "bas bas_64"
 sources = ["c-ram_3673"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1247; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1247; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1247 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "ram_3673-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1247; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1247; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1247 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "ram_3673-spawns"
 section = "spawns"
-claim = "4 spawn(s) in maps/n*.jm2 (level x,z): L0 2322,3189; L0 2653,4716; L0 2924,3318; L0 2924,3325"
-sources = ["c-ram_3673"]
-status = "settled"
+claim = "Where ram_3673 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 4 spawn(s) in our maps/n*.jm2 (level x,z): L0 2322,3189; L0 2653,4716; L0 2924,3318; L0 2924,3325"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "ram_5168-identity"
@@ -244,26 +291,63 @@ sources = ["c-ram_5168"]
 status = "settled"
 
 [[facts]]
+id = "ram_5168-examine"
+section = "identity"
+claim = "Examine text \"White and shaggy.\"."
+sources = ["wiki-ram"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "ram_5168-anims"
 section = "animations"
 claim = "bas bas_64"
 sources = ["c-ram_5168"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1247; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1247; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1247 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "ram_5168-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1247; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1247; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1247 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "ram_5168-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 2658,4713"
-sources = ["c-ram_5168"]
-status = "settled"
+claim = "Where ram_5168 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 2658,4713"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "ram_5169-identity"
 section = "identity"
-claim = "name 'Ram'; ops: 2=Attack; size 1; wander 0"
+claim = "name 'Ram'; ops: 2=Attack; size 1"
 sources = ["c-ram_5169"]
 status = "settled"
+
+[[facts]]
+id = "ram_5169-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "ram_5169-examine"
+section = "identity"
+claim = "Examine text \"White and shaggy.\"."
+sources = ["wiki-ram"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "ram_5169-anims"
@@ -271,21 +355,49 @@ section = "animations"
 claim = "bas bas_64"
 sources = ["c-ram_5169"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1247; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1247; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1247 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "ram_5169-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1247; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1247; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1247 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "ram_5169-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 2657,4705"
-sources = ["c-ram_5169"]
-status = "settled"
+claim = "Where ram_5169 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 2657,4705"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "ram_5170-identity"
 section = "identity"
-claim = "name 'Ram'; examine 'White and fluffy.'; ops: 2=Attack; size 1; wander 0"
+claim = "name 'Ram'; ops: 2=Attack; size 1"
 sources = ["c-ram_5170"]
 status = "settled"
+
+[[facts]]
+id = "ram_5170-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "ram_5170-examine"
+section = "identity"
+claim = "Examine text \"White and shaggy.\"."
+sources = ["wiki-ram"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"White and fluffy.\"; the 2011 wiki writes \"White and shaggy.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "ram_5170-anims"
@@ -293,21 +405,39 @@ section = "animations"
 claim = "bas bas_65"
 sources = ["c-ram_5170"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1247; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1247; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1247 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "ram_5170-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1247; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1247; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1247 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "ram_5170-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 3052,3516"
-sources = ["c-ram_5170"]
-status = "settled"
+claim = "Where ram_5170 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 3052,3516"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "ram_12369-identity"
 section = "identity"
-claim = "name 'Ram'; examine 'White and shaggy.'; ops: 2=Attack; size 1"
+claim = "name 'Ram'; ops: 2=Attack; size 1"
 sources = ["c-ram_12369"]
 status = "settled"
+
+[[facts]]
+id = "ram_12369-examine"
+section = "identity"
+claim = "Examine text \"White and shaggy.\"."
+sources = ["wiki-ram"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "ram_12369-anims"
@@ -315,14 +445,24 @@ section = "animations"
 claim = "bas bas_64"
 sources = ["c-ram_12369"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1247; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1247; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1247 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "ram_12369-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1247; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1247; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1247 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "ram_12369-spawns"
 section = "spawns"
-claim = "3 spawn(s) in maps/n*.jm2 (level x,z): L0 3196,3275; L0 3209,3262; L0 3245,3347"
-sources = ["c-ram_12369"]
-status = "settled"
+claim = "Where ram_12369 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 3 spawn(s) in our maps/n*.jm2 (level x,z): L0 3196,3275; L0 3209,3262; L0 3245,3347; rs-pack also packs the n group of square(s) 50_52 into the client maps archive (listed in pack/map.pack), and those group ids come from the 2011 cache index, but the text was committed in the 647 import and is not checked against the 2011 data"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "ram_12370-identity"
@@ -332,19 +472,38 @@ sources = ["c-ram_12370"]
 status = "settled"
 
 [[facts]]
+id = "ram_12370-examine"
+section = "identity"
+claim = "Examine text \"White and shaggy.\"."
+sources = ["wiki-ram"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "ram_12370-anims"
 section = "animations"
 claim = "bas bas_64"
 sources = ["c-ram_12370"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1247; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1247; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1247 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "ram_12370-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1247; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1247; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1247 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "ram_12370-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 3199,3270"
-sources = ["c-ram_12370"]
-status = "settled"
+claim = "Where ram_12370 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 3199,3270"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "ram_12371-identity"
@@ -354,19 +513,38 @@ sources = ["c-ram_12371"]
 status = "settled"
 
 [[facts]]
+id = "ram_12371-examine"
+section = "identity"
+claim = "Examine text \"White and shaggy.\"."
+sources = ["wiki-ram"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "ram_12371-anims"
 section = "animations"
 claim = "bas bas_64"
 sources = ["c-ram_12371"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1247; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1247; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1247 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "ram_12371-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1247; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1247; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1247 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "ram_12371-spawns"
 section = "spawns"
-claim = "2 spawn(s) in maps/n*.jm2 (level x,z): L0 3195,3265; L0 3234,3345"
-sources = ["c-ram_12371"]
-status = "settled"
+claim = "Where ram_12371 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 2 spawn(s) in our maps/n*.jm2 (level x,z): L0 3195,3265; L0 3234,3345; rs-pack also packs the n group of square(s) 50_52 into the client maps archive (listed in pack/map.pack), and those group ids come from the 2011 cache index, but the text was committed in the 647 import and is not checked against the 2011 data"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "ram-op2"

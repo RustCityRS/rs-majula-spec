@@ -35,7 +35,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of ernest multichicken after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -48,14 +48,24 @@ status = "settled"
 [[facts]]
 id = "ernest_multichicken-anims"
 section = "animations"
-claim = "bas bas_50; death_anim lore_chicken_death; death_sound chicken_death"
+claim = "bas bas_50"
 sources = ["c-ernest_multichicken"]
 status = "settled"
-note = "IMPL BUG: death_anim lore_chicken_death is on skeleton base 1255; the npc model is base 332 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "ernest_multichicken-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: death_anim lore_chicken_death is on skeleton base 1255; the npc model is base 332 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): death_anim lore_chicken_death; death_sound chicken_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "ernest_multichicken-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L2 3110,3366"
-sources = ["c-ernest_multichicken"]
-status = "settled"
+claim = "Where ernest_multichicken spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L2 3110,3366; rs-pack also packs the n group of square(s) 48_52 into the client maps archive (listed in pack/map.pack), and those group ids come from the 2011 cache index, but the text was committed in the 647 import and is not checked against the 2011 data"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []

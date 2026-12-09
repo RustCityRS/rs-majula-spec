@@ -151,7 +151,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Water wizard after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -168,9 +168,17 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "water_wizard-identity"
 section = "identity"
-claim = "name 'Water wizard'; examine 'Hydro-power!'; ops: 2=Attack; size 1"
+claim = "name 'Water wizard'; ops: 2=Attack; size 1"
 sources = ["c-water_wizard"]
 status = "settled"
+
+[[facts]]
+id = "water_wizard-examine"
+section = "identity"
+claim = "Examine text \"Hydro-power!\"."
+sources = ["wiki-water-wizard"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "water_wizard-void"
@@ -183,9 +191,11 @@ needs = "a May 2011 source; Void is 634"
 [[facts]]
 id = "water_wizard-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 3000,3266"
-sources = ["c-water_wizard"]
-status = "settled"
+claim = "Where water_wizard spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 3000,3266"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "water_wizard-op2"

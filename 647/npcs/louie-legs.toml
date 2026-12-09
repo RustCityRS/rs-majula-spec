@@ -49,22 +49,42 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Louie Legs after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "louie_legs-identity"
 section = "identity"
-claim = "name 'Louie Legs'; examine 'For the finest in armoured legware.'; ops: 1=Talk-to, 3=Trade; size 1; category shop_keeper; moverestrict indoors; params owned_shop=legsshop, shop_sell_multiplier=1000, shop_buy_multiplier=650, shop_delta=10, shop_title=Louies' Armoured Legs Bazaar."
+claim = "name 'Louie Legs'; ops: 1=Talk-to, 3=Trade; size 1"
 sources = ["c-louie_legs"]
 status = "settled"
 
 [[facts]]
+id = "louie_legs-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category shop_keeper; moverestrict indoors; params owned_shop=legsshop, shop_sell_multiplier=1000, shop_buy_multiplier=650, shop_delta=10, shop_title=Louies' Armoured Legs Bazaar."
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "louie_legs-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"For the finest in armoured legware.\""
+needs = "a 2011 source for the examine text"
+sources = []
+
+[[facts]]
 id = "louie_legs-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 3316,3175"
-sources = ["c-louie_legs"]
-status = "settled"
+claim = "Where louie_legs spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 3316,3175; rs-pack also packs the n group of square(s) 51_49 into the client maps archive (listed in pack/map.pack), and those group ids come from the 2011 cache index, but the text was committed in the 647 import and is not checked against the 2011 data"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "louie_legs-op1"

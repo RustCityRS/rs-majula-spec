@@ -42,7 +42,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Gunthor the Brave after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -58,30 +58,77 @@ sources = []
 [[facts]]
 id = "gunthor_the_brave-identity"
 section = "identity"
-claim = "name 'Gunthor the Brave'; examine 'A mighty warrior!'; ops: 1=Talk-to, 2=Attack; size 1; respawn 100 ticks"
+claim = "name 'Gunthor the Brave'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-gunthor_the_brave"]
 status = "settled"
+
+[[facts]]
+id = "gunthor_the_brave-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): respawn 100 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "gunthor_the_brave-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A mighty warrior!\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "gunthor_the_brave-combat"
 section = "combat"
-claim = "level 29; hitpoints 350; attack 22; defence 25; strength 22; attackbonus 8; strengthbonus 13; stabdefence 12; slashdefence 14; crushdefence 10; magicdefence -1; rangedefence 11; damagetype ^slash_style; attackrate 6"
+claim = "level 29; attackbonus 8; strengthbonus 13; stabdefence 12; slashdefence 14; crushdefence 10; magicdefence -1; rangedefence 11"
 sources = ["c-gunthor_the_brave"]
 status = "settled"
+
+[[facts]]
+id = "gunthor_the_brave-lp"
+section = "combat"
+claim = "Life points."
+status = "unknown"
+note = "647 server config (not a 2011 source): hitpoints 350"
+needs = "a 2011 source for this npc's life points"
+sources = []
+
+[[facts]]
+id = "gunthor_the_brave-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 22; defence 25; strength 22; damagetype ^slash_style; attackrate 6"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "gunthor_the_brave-anims"
 section = "animations"
-claim = "bas bas_4; attack_anim human_axe_hack; defend_anim human_axe_def; attack_sound baxe_slash; defend_sound swordclash2"
+claim = "bas bas_4"
 sources = ["c-gunthor_the_brave"]
 status = "settled"
 
 [[facts]]
+id = "gunthor_the_brave-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_axe_hack; defend_anim human_axe_def; attack_sound baxe_slash; defend_sound swordclash2"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
+
+[[facts]]
 id = "gunthor_the_brave-spawns"
 section = "spawns"
-claim = "no spawn of gunthor_the_brave in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-gunthor_the_brave"]
-status = "settled"
+claim = "Where gunthor_the_brave spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of gunthor_the_brave in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[interactions]]
 id = "gunthor_the_brave-op1"

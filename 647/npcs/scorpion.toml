@@ -174,7 +174,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Scorpion after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -191,16 +191,51 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "scorpion-identity"
 section = "identity"
-claim = "name 'Scorpion'; examine 'An extremely vicious scorpion.'; ops: 2=Attack; size 2; wander 12; max range 14; respawn 50 ticks; huntmode cowardly; huntrange 2"
+claim = "name 'Scorpion'; ops: 2=Attack; size 2"
 sources = ["c-scorpion"]
 status = "settled"
 
 [[facts]]
+id = "scorpion-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 12; max range 14; respawn 50 ticks; huntmode cowardly; huntrange 2"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "scorpion-examine"
+section = "identity"
+claim = "Examine text \"An extremely vicious scorpion.\"."
+sources = ["wiki-scorpion"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "scorpion-combat"
 section = "combat"
-claim = "level 14; hitpoints 170; attack 11; defence 11; strength 12; stabdefence 5; slashdefence 15; crushdefence 15; rangedefence 5; damagetype ^stab_style"
+claim = "level 14; stabdefence 5; slashdefence 15; crushdefence 15; rangedefence 5"
 sources = ["c-scorpion"]
 status = "settled"
+
+[[facts]]
+id = "scorpion-lp"
+section = "combat"
+claim = "Life points: one of 170, 370, 550 (the wiki page covers several variants)."
+sources = ["wiki-scorpion"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 170"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "scorpion-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 11; defence 11; strength 12; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "scorpion-void"
@@ -213,23 +248,52 @@ needs = "a May 2011 source; Void is 634"
 [[facts]]
 id = "scorpion-anims"
 section = "animations"
-claim = "bas bas_100; attack_anim scorpion_update_attack_tail; defend_anim scorpion_update_defend; death_anim scorpion_update_death; attack_sound scorpion_attack; defend_sound scorpion_hit; death_sound scorpion_death"
+claim = "bas bas_100"
 sources = ["c-scorpion"]
 status = "settled"
+
+[[facts]]
+id = "scorpion-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim scorpion_update_attack_tail; defend_anim scorpion_update_defend; death_anim scorpion_update_death; attack_sound scorpion_attack; defend_sound scorpion_hit; death_sound scorpion_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "scorpion-spawns"
 section = "spawns"
-claim = "64 spawn(s) in maps/n*.jm2 (level x,z): L0 2602,3267; L0 2603,3270; L0 2607,3268; L0 2637,9809; L0 2639,9814; L0 2641,9811; L0 2641,9819; L0 2644,9822; L0 2765,2978; L0 2768,2980; L0 2785,2955; L0 2786,2947; L0 2788,2948; L0 2843,3156; L0 2853,3159; L0 2861,3165; L0 2862,3180; L0 2863,3169; L0 2865,3156; L0 2870,3159; L0 3025,3568; L0 3028,3577; L0 3032,3570; L0 3038,9771; L0 3039,9790; L0 3039,9802; L0 3040,3581; L0 3041,3572; L0 3041,9781; L0 3042,9793; L0 3042,9800; L0 3044,3571; L0 3044,3581; L0 3044,9787; L0 3045,9777; L0 3046,9767; L0 3047,3567; L0 3047,9784; L0 3049,9777; L0 3054,9773; L0 3055,3574; L0 3056,3566; L0 3056,9778; L0 3062,3555; L0 3062,3570; L0 3225,3943; L0 3231,3940; L0 3235,3946; L0 3239,3942; L0 3246,3945; L0 3249,3949; L0 3251,9908; L0 3253,9903; L0 3256,3954; L0 3280,3145; L0 3292,3297; L0 3297,3298; L0 3298,3303; L0 3298,3311; L0 3299,3288; L0 3300,3315; L0 3301,3278; L0 3301,3291; L0 3302,3306"
-sources = ["c-scorpion"]
-status = "settled"
+claim = "Where scorpion spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 64 spawn(s) in our maps/n*.jm2 (level x,z): L0 2602,3267; L0 2603,3270; L0 2607,3268; L0 2637,9809; L0 2639,9814; L0 2641,9811; L0 2641,9819; L0 2644,9822; L0 2765,2978; L0 2768,2980; L0 2785,2955; L0 2786,2947; L0 2788,2948; L0 2843,3156; L0 2853,3159; L0 2861,3165; L0 2862,3180; L0 2863,3169; L0 2865,3156; L0 2870,3159; L0 3025,3568; L0 3028,3577; L0 3032,3570; L0 3038,9771; L0 3039,9790; L0 3039,9802; L0 3040,3581; L0 3041,3572; L0 3041,9781; L0 3042,9793; L0 3042,9800; L0 3044,3571; L0 3044,3581; L0 3044,9787; L0 3045,9777; L0 3046,9767; L0 3047,3567; L0 3047,9784; L0 3049,9777; L0 3054,9773; L0 3055,3574; L0 3056,3566; L0 3056,9778; L0 3062,3555; L0 3062,3570; L0 3225,3943; L0 3231,3940; L0 3235,3946; L0 3239,3942; L0 3246,3945; L0 3249,3949; L0 3251,9908; L0 3253,9903; L0 3256,3954; L0 3280,3145; L0 3292,3297; L0 3297,3298; L0 3298,3303; L0 3298,3311; L0 3299,3288; L0 3300,3315; L0 3301,3278; L0 3301,3291; L0 3302,3306; rs-pack also packs the n group of square(s) 40_51, 51_49 into the client maps archive (listed in pack/map.pack), and those group ids come from the 2011 cache index, but the text was committed in the 647 import and is not checked against the 2011 data"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "mm_jungle_scorpion-identity"
 section = "identity"
-claim = "name 'Scorpion'; examine 'It's an extremely dangerous looking scorpion.'; ops: 2=Attack; size 1; wander 5"
+claim = "name 'Scorpion'; ops: 2=Attack; size 1"
 sources = ["c-mm_jungle_scorpion"]
 status = "settled"
+
+[[facts]]
+id = "mm_jungle_scorpion-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 5"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "mm_jungle_scorpion-examine"
+section = "identity"
+claim = "Examine text \"An extremely vicious scorpion.\"."
+sources = ["wiki-scorpion"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"It's an extremely dangerous looking scorpion.\"; the 2011 wiki writes \"An extremely vicious scorpion.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "mm_jungle_scorpion-anims"
@@ -237,70 +301,172 @@ section = "animations"
 claim = "bas bas_722"
 sources = ["c-mm_jungle_scorpion"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1426; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1426; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1426 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "mm_jungle_scorpion-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1426; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1426; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1426 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "mm_jungle_scorpion-spawns"
 section = "spawns"
-claim = "17 spawn(s) in maps/n*.jm2 (level x,z): L0 2752,2762; L0 2761,2803; L0 2762,2749; L0 2766,2761; L0 2768,2739; L0 2769,2734; L0 2769,2806; L0 2772,2740; L0 2776,2764; L0 2781,2743; L0 2792,2796; L0 2793,2778; L0 2804,2797; L0 2894,2715; L0 2899,2734; L0 2901,2721; L0 2902,2727"
-sources = ["c-mm_jungle_scorpion"]
-status = "settled"
+claim = "Where mm_jungle_scorpion spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 17 spawn(s) in our maps/n*.jm2 (level x,z): L0 2752,2762; L0 2761,2803; L0 2762,2749; L0 2766,2761; L0 2768,2739; L0 2769,2734; L0 2769,2806; L0 2772,2740; L0 2776,2764; L0 2781,2743; L0 2792,2796; L0 2793,2778; L0 2804,2797; L0 2894,2715; L0 2899,2734; L0 2901,2721; L0 2902,2727"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "sos_pest_scorpion-identity"
 section = "identity"
-claim = "name 'Scorpion'; examine 'An extremely vicious scorpion.'; ops: 2=Attack; size 2; wander 12; max range 14; respawn 50 ticks; huntmode cowardly; huntrange 2"
+claim = "name 'Scorpion'; ops: 2=Attack; size 2"
 sources = ["c-sos_pest_scorpion"]
 status = "settled"
+
+[[facts]]
+id = "sos_pest_scorpion-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 12; max range 14; respawn 50 ticks; huntmode cowardly; huntrange 2"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "sos_pest_scorpion-examine"
+section = "identity"
+claim = "Examine text \"An extremely vicious scorpion.\"."
+sources = ["wiki-scorpion"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "sos_pest_scorpion-combat"
 section = "combat"
-claim = "level 59; hitpoints 550; attack 11; defence 11; strength 12; stabdefence 5; slashdefence 15; crushdefence 15; rangedefence 5; damagetype ^stab_style"
+claim = "level 59; stabdefence 5; slashdefence 15; crushdefence 15; rangedefence 5"
 sources = ["c-sos_pest_scorpion"]
 status = "settled"
+
+[[facts]]
+id = "sos_pest_scorpion-lp"
+section = "combat"
+claim = "Life points: one of 170, 370, 550 (the wiki page covers several variants)."
+sources = ["wiki-scorpion"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 550"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "sos_pest_scorpion-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 11; defence 11; strength 12; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "sos_pest_scorpion-anims"
 section = "animations"
-claim = "bas bas_100; attack_anim scorpion_update_attack_tail; defend_anim scorpion_update_defend; death_anim scorpion_update_death; attack_sound scorpion_attack; defend_sound scorpion_hit; death_sound scorpion_death"
+claim = "bas bas_100"
 sources = ["c-sos_pest_scorpion"]
 status = "settled"
+
+[[facts]]
+id = "sos_pest_scorpion-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim scorpion_update_attack_tail; defend_anim scorpion_update_defend; death_anim scorpion_update_death; attack_sound scorpion_attack; defend_sound scorpion_hit; death_sound scorpion_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "sos_pest_scorpion-spawns"
 section = "spawns"
-claim = "4 spawn(s) in maps/n*.jm2 (level x,z): L0 2169,5288; L0 2170,5285; L0 2171,5280; L0 2172,5274"
-sources = ["c-sos_pest_scorpion"]
-status = "settled"
+claim = "Where sos_pest_scorpion spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 4 spawn(s) in our maps/n*.jm2 (level x,z): L0 2169,5288; L0 2170,5285; L0 2171,5280; L0 2172,5274"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "sos_pest_scorpion2-identity"
 section = "identity"
-claim = "name 'Scorpion'; examine 'An extremely vicious scorpion.'; ops: 2=Attack; size 2; wander 12; max range 14; respawn 50 ticks; huntmode cowardly; huntrange 2"
+claim = "name 'Scorpion'; ops: 2=Attack; size 2"
 sources = ["c-sos_pest_scorpion2"]
 status = "settled"
+
+[[facts]]
+id = "sos_pest_scorpion2-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 12; max range 14; respawn 50 ticks; huntmode cowardly; huntrange 2"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "sos_pest_scorpion2-examine"
+section = "identity"
+claim = "Examine text \"An extremely vicious scorpion.\"."
+sources = ["wiki-scorpion"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "sos_pest_scorpion2-combat"
 section = "combat"
-claim = "level 37; hitpoints 370; attack 11; defence 11; strength 12; stabdefence 5; slashdefence 15; crushdefence 15; rangedefence 5; damagetype ^stab_style"
+claim = "level 37; stabdefence 5; slashdefence 15; crushdefence 15; rangedefence 5"
 sources = ["c-sos_pest_scorpion2"]
 status = "settled"
+
+[[facts]]
+id = "sos_pest_scorpion2-lp"
+section = "combat"
+claim = "Life points: one of 170, 370, 550 (the wiki page covers several variants)."
+sources = ["wiki-scorpion"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 370"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "sos_pest_scorpion2-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 11; defence 11; strength 12; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "sos_pest_scorpion2-anims"
 section = "animations"
-claim = "bas bas_100; attack_anim scorpion_update_attack_tail; defend_anim scorpion_update_defend; death_anim scorpion_update_death; attack_sound scorpion_attack; defend_sound scorpion_hit; death_sound scorpion_death"
+claim = "bas bas_100"
 sources = ["c-sos_pest_scorpion2"]
 status = "settled"
 
 [[facts]]
+id = "sos_pest_scorpion2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim scorpion_update_attack_tail; defend_anim scorpion_update_defend; death_anim scorpion_update_death; attack_sound scorpion_attack; defend_sound scorpion_hit; death_sound scorpion_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
+
+[[facts]]
 id = "sos_pest_scorpion2-spawns"
 section = "spawns"
-claim = "4 spawn(s) in maps/n*.jm2 (level x,z): L0 2170,5277; L0 2170,5288; L0 2172,5283; L0 2173,5272"
-sources = ["c-sos_pest_scorpion2"]
-status = "settled"
+claim = "Where sos_pest_scorpion2 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 4 spawn(s) in our maps/n*.jm2 (level x,z): L0 2170,5277; L0 2170,5288; L0 2172,5283; L0 2173,5272"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "scorpion-op2"

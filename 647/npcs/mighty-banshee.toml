@@ -154,7 +154,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Mighty banshee after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -171,9 +171,17 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "smki_new_banshee-identity"
 section = "identity"
-claim = "name 'Mighty banshee'; examine 'Not the best of vocalists.'; ops: 2=Attack; size 2"
+claim = "name 'Mighty banshee'; ops: 2=Attack; size 2"
 sources = ["c-smki_new_banshee"]
 status = "settled"
+
+[[facts]]
+id = "smki_new_banshee-examine"
+section = "identity"
+claim = "Examine text \"Not the best of vocalists.\"."
+sources = ["wiki-mighty-banshee"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "smki_new_banshee-anims"
@@ -181,14 +189,24 @@ section = "animations"
 claim = "bas bas_34"
 sources = ["c-smki_new_banshee"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2099; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2099; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2099 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "smki_new_banshee-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2099; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2099; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2099 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "smki_new_banshee-spawns"
 section = "spawns"
-claim = "20 spawn(s) in maps/n*.jm2 (level x,z): L0 3348,9388; L0 3350,9393; L0 3350,9400; L0 3350,9406; L0 3350,9412; L0 3351,9380; L0 3351,9420; L0 3352,9374; L0 3354,9387; L0 3356,9414; L0 3358,9378; L0 3358,9396; L0 3358,9406; L0 3358,9421; L0 3364,9424; L0 3365,9381; L0 3365,9387; L0 3365,9402; L0 3365,9416; L0 3369,9390"
-sources = ["c-smki_new_banshee"]
-status = "settled"
+claim = "Where smki_new_banshee spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 20 spawn(s) in our maps/n*.jm2 (level x,z): L0 3348,9388; L0 3350,9393; L0 3350,9400; L0 3350,9406; L0 3350,9412; L0 3351,9380; L0 3351,9420; L0 3352,9374; L0 3354,9387; L0 3356,9414; L0 3358,9378; L0 3358,9396; L0 3358,9406; L0 3358,9421; L0 3364,9424; L0 3365,9381; L0 3365,9387; L0 3365,9402; L0 3365,9416; L0 3369,9390"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "smki_new_banshee-op2"

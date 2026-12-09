@@ -190,66 +190,99 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Ogre shaman after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "forget_redaxe_shaman_cutscene_alt-identity"
 section = "identity"
-claim = "name 'Ogre shaman'; examine 'Seems intelligent... for an ogre.'; ops: 1=Listen-to; size 2; respawn 102 ticks"
+claim = "name 'Ogre shaman'; ops: 1=Listen-to; size 2"
 sources = ["c-forget_redaxe_shaman_cutscene_alt"]
 status = "settled"
+
+[[facts]]
+id = "forget_redaxe_shaman_cutscene_alt-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): respawn 102 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "forget_redaxe_shaman_cutscene_alt-examine"
+section = "identity"
+claim = "Examine text \"Seems intelligent. For an ogre.\"."
+sources = ["wiki-ogre-shaman"]
+status = "single"
+note = "647 server desc (not a 2011 source) is \"Seems intelligent... for an ogre.\": the same words with different case or punctuation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "forget_redaxe_shaman_cutscene_alt-combat"
 section = "combat"
-claim = "level 0; hitpoints 990; attack 99; defence 99; strength 99; damagetype ^crush_style"
+claim = "level 0"
 sources = ["c-forget_redaxe_shaman_cutscene_alt"]
 status = "settled"
 
 [[facts]]
-id = "forget_redaxe_shaman_cutscene_alt-lp-conflict"
+id = "forget_redaxe_shaman_cutscene_alt-lp"
 section = "combat"
-claim = "life points of forget_redaxe_shaman_cutscene_alt"
-status = "conflict"
+claim = "Life points 10."
+sources = ["wiki-ogre-shaman"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 990; the 2011 wiki Ogre shaman lists LP 10."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "forget_redaxe_shaman_cutscene_alt-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 99; defence 99; strength 99; damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 990"
-sources = ["c-forget_redaxe_shaman_cutscene_alt"]
-[[facts.alternatives]]
-claim = "2011 wiki Ogre shaman lists LP 10"
-sources = ["wiki-ogre-shaman"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 990"
-sources = ["c-forget_redaxe_shaman_cutscene_alt"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Ogre shaman lists LP 10"
-sources = ["wiki-ogre-shaman"]
 
 [[facts]]
 id = "forget_redaxe_shaman_cutscene_alt-anims"
 section = "animations"
-claim = "bas bas_321; attack_anim ogre_attack; defend_anim ogre_block; death_anim ogre_death; attack_sound giant_attack; defend_sound giant_hit; death_sound giant_death"
+claim = "bas bas_321"
 sources = ["c-forget_redaxe_shaman_cutscene_alt"]
 status = "settled"
-note = "IMPL BUG: attack_anim ogre_attack is on skeleton base 321; the npc model is base 1905; defend_anim ogre_block is on skeleton base 321; the npc model is base 1905 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "forget_redaxe_shaman_cutscene_alt-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: attack_anim ogre_attack is on skeleton base 321; the npc model is base 1905; defend_anim ogre_block is on skeleton base 321; the npc model is base 1905 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): attack_anim ogre_attack; defend_anim ogre_block; death_anim ogre_death; attack_sound giant_attack; defend_sound giant_hit; death_sound giant_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "forget_redaxe_shaman_cutscene_alt-spawns"
 section = "spawns"
-claim = "no spawn of forget_redaxe_shaman_cutscene_alt in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-forget_redaxe_shaman_cutscene_alt"]
-status = "settled"
+claim = "Where forget_redaxe_shaman_cutscene_alt spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of forget_redaxe_shaman_cutscene_alt in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "qip_watchtower_ogre_shaman_01_normal-identity"
 section = "identity"
-claim = "name 'Ogre shaman'; examine 'Seems intelligent... for an ogre.'; ops: 1=Talk-to, 2=Attack; size 2"
+claim = "name 'Ogre shaman'; ops: 1=Talk-to, 2=Attack; size 2"
 sources = ["c-qip_watchtower_ogre_shaman_01_normal"]
 status = "settled"
+
+[[facts]]
+id = "qip_watchtower_ogre_shaman_01_normal-examine"
+section = "identity"
+claim = "Examine text \"Seems intelligent. For an ogre.\"."
+sources = ["wiki-ogre-shaman"]
+status = "single"
+note = "647 server desc (not a 2011 source) is \"Seems intelligent... for an ogre.\": the same words with different case or punctuation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "qip_watchtower_ogre_shaman_01_normal-anims"
@@ -257,14 +290,24 @@ section = "animations"
 claim = "bas bas_1474"
 sources = ["c-qip_watchtower_ogre_shaman_01_normal"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2475; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2475; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2475 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "qip_watchtower_ogre_shaman_01_normal-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2475; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2475; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2475 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "qip_watchtower_ogre_shaman_01_normal-spawns"
 section = "spawns"
-claim = "no spawn of qip_watchtower_ogre_shaman_01_normal in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-qip_watchtower_ogre_shaman_01_normal"]
-status = "settled"
+claim = "Where qip_watchtower_ogre_shaman_01_normal spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of qip_watchtower_ogre_shaman_01_normal in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "qip_watchtower_ogre_shaman_02_normal-identity"
@@ -274,19 +317,38 @@ sources = ["c-qip_watchtower_ogre_shaman_02_normal"]
 status = "settled"
 
 [[facts]]
+id = "qip_watchtower_ogre_shaman_02_normal-examine"
+section = "identity"
+claim = "Examine text \"Seems intelligent. For an ogre.\"."
+sources = ["wiki-ogre-shaman"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "qip_watchtower_ogre_shaman_02_normal-anims"
 section = "animations"
 claim = "bas bas_1474"
 sources = ["c-qip_watchtower_ogre_shaman_02_normal"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2475; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2475; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2475 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "qip_watchtower_ogre_shaman_02_normal-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2475; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2475; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2475 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "qip_watchtower_ogre_shaman_02_normal-spawns"
 section = "spawns"
-claim = "no spawn of qip_watchtower_ogre_shaman_02_normal in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-qip_watchtower_ogre_shaman_02_normal"]
-status = "settled"
+claim = "Where qip_watchtower_ogre_shaman_02_normal spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of qip_watchtower_ogre_shaman_02_normal in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "qip_watchtower_ogre_shaman_03_normal-identity"
@@ -296,19 +358,38 @@ sources = ["c-qip_watchtower_ogre_shaman_03_normal"]
 status = "settled"
 
 [[facts]]
+id = "qip_watchtower_ogre_shaman_03_normal-examine"
+section = "identity"
+claim = "Examine text \"Seems intelligent. For an ogre.\"."
+sources = ["wiki-ogre-shaman"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "qip_watchtower_ogre_shaman_03_normal-anims"
 section = "animations"
 claim = "bas bas_1474"
 sources = ["c-qip_watchtower_ogre_shaman_03_normal"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2475; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2475; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2475 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "qip_watchtower_ogre_shaman_03_normal-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2475; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2475; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2475 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "qip_watchtower_ogre_shaman_03_normal-spawns"
 section = "spawns"
-claim = "no spawn of qip_watchtower_ogre_shaman_03_normal in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-qip_watchtower_ogre_shaman_03_normal"]
-status = "settled"
+claim = "Where qip_watchtower_ogre_shaman_03_normal spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of qip_watchtower_ogre_shaman_03_normal in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "qip_watchtower_ogre_shaman_04_normal-identity"
@@ -318,19 +399,38 @@ sources = ["c-qip_watchtower_ogre_shaman_04_normal"]
 status = "settled"
 
 [[facts]]
+id = "qip_watchtower_ogre_shaman_04_normal-examine"
+section = "identity"
+claim = "Examine text \"Seems intelligent. For an ogre.\"."
+sources = ["wiki-ogre-shaman"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "qip_watchtower_ogre_shaman_04_normal-anims"
 section = "animations"
 claim = "bas bas_1474"
 sources = ["c-qip_watchtower_ogre_shaman_04_normal"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2475; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2475; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2475 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "qip_watchtower_ogre_shaman_04_normal-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2475; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2475; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2475 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "qip_watchtower_ogre_shaman_04_normal-spawns"
 section = "spawns"
-claim = "no spawn of qip_watchtower_ogre_shaman_04_normal in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-qip_watchtower_ogre_shaman_04_normal"]
-status = "settled"
+claim = "Where qip_watchtower_ogre_shaman_04_normal spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of qip_watchtower_ogre_shaman_04_normal in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "qip_watchtower_ogre_shaman_05_normal-identity"
@@ -340,19 +440,38 @@ sources = ["c-qip_watchtower_ogre_shaman_05_normal"]
 status = "settled"
 
 [[facts]]
+id = "qip_watchtower_ogre_shaman_05_normal-examine"
+section = "identity"
+claim = "Examine text \"Seems intelligent. For an ogre.\"."
+sources = ["wiki-ogre-shaman"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "qip_watchtower_ogre_shaman_05_normal-anims"
 section = "animations"
 claim = "bas bas_1474"
 sources = ["c-qip_watchtower_ogre_shaman_05_normal"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2475; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2475; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2475 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "qip_watchtower_ogre_shaman_05_normal-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2475; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2475; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2475 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "qip_watchtower_ogre_shaman_05_normal-spawns"
 section = "spawns"
-claim = "no spawn of qip_watchtower_ogre_shaman_05_normal in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-qip_watchtower_ogre_shaman_05_normal"]
-status = "settled"
+claim = "Where qip_watchtower_ogre_shaman_05_normal spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of qip_watchtower_ogre_shaman_05_normal in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "qip_watchtower_ogre_shaman_06_normal-identity"
@@ -362,19 +481,38 @@ sources = ["c-qip_watchtower_ogre_shaman_06_normal"]
 status = "settled"
 
 [[facts]]
+id = "qip_watchtower_ogre_shaman_06_normal-examine"
+section = "identity"
+claim = "Examine text \"Seems intelligent. For an ogre.\"."
+sources = ["wiki-ogre-shaman"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "qip_watchtower_ogre_shaman_06_normal-anims"
 section = "animations"
 claim = "bas bas_1474"
 sources = ["c-qip_watchtower_ogre_shaman_06_normal"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2475; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2475; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2475 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "qip_watchtower_ogre_shaman_06_normal-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2475; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2475; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2475 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "qip_watchtower_ogre_shaman_06_normal-spawns"
 section = "spawns"
-claim = "no spawn of qip_watchtower_ogre_shaman_06_normal in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-qip_watchtower_ogre_shaman_06_normal"]
-status = "settled"
+claim = "Where qip_watchtower_ogre_shaman_06_normal spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of qip_watchtower_ogre_shaman_06_normal in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[interactions]]
 id = "forget_redaxe_shaman_cutscene_alt-op1"

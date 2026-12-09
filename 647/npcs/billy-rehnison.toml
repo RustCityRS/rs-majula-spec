@@ -35,30 +35,58 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Billy Rehnison after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "billy_rehnison-identity"
 section = "identity"
-claim = "name 'Billy Rehnison'; examine 'The Rehnisons' eldest son.'; ops: 1=Talk-to; size 1; moverestrict indoors"
+claim = "name 'Billy Rehnison'; ops: 1=Talk-to; size 1"
 sources = ["c-billy_rehnison"]
 status = "settled"
+
+[[facts]]
+id = "billy_rehnison-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): moverestrict indoors"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "billy_rehnison-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"The Rehnisons' eldest son.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "billy_rehnison-anims"
 section = "animations"
-claim = "bas bas_165; death_anim midget_death"
+claim = "bas bas_165"
 sources = ["c-billy_rehnison"]
 status = "settled"
-note = "IMPL BUG: death_anim midget_death is on skeleton base 2649; the npc model is base 1628 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "billy_rehnison-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: death_anim midget_death is on skeleton base 2649; the npc model is base 1628 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): death_anim midget_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "billy_rehnison-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 2530,3331"
-sources = ["c-billy_rehnison"]
-status = "settled"
+claim = "Where billy_rehnison spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 2530,3331"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "billy_rehnison-op1"

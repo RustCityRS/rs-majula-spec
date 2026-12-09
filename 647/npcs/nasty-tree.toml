@@ -35,33 +35,73 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of nasty tree after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "nasty_tree-identity"
 section = "identity"
-claim = "unnamed (debugname nasty_tree); examine 'Its bark is worse than its swipe.'; ops: none; size 1; wander 0; multinpc 0,nasty_tree_unchoppable; multivar anma_main; defaultmode none; huntmode aggressive_melee; huntrange 1; moverestrict nomove"
+claim = "unnamed (debugname nasty_tree); ops: none; size 1; multinpc 0,nasty_tree_unchoppable; multivar anma_main"
 sources = ["c-nasty_tree"]
 status = "settled"
+
+[[facts]]
+id = "nasty_tree-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0; defaultmode none; huntmode aggressive_melee; huntrange 1; moverestrict nomove"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "nasty_tree-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"Its bark is worse than its swipe.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "nasty_tree-combat"
 section = "combat"
-claim = "level 85; hitpoints 2500; attack 20; defence 40; strength 20; stabdefence 40; slashdefence 10; crushdefence 60; magicdefence 10; damagetype ^crush_style"
+claim = "level 85; stabdefence 40; slashdefence 10; crushdefence 60; magicdefence 10"
 sources = ["c-nasty_tree"]
 status = "settled"
 
 [[facts]]
-id = "nasty_tree-anims"
+id = "nasty_tree-lp"
+section = "combat"
+claim = "Life points."
+status = "unknown"
+note = "647 server config (not a 2011 source): hitpoints 2500"
+needs = "a 2011 source for this npc's life points"
+sources = []
+
+[[facts]]
+id = "nasty_tree-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 20; defence 40; strength 20; damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
+id = "nasty_tree-anim-config"
 section = "animations"
-claim = "attack_anim deadtree_attack; attack_sound nasty_tree_attack"
-sources = ["c-nasty_tree"]
-status = "settled"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim deadtree_attack; attack_sound nasty_tree_attack"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "nasty_tree-spawns"
 section = "spawns"
-claim = "14 spawn(s) in maps/n*.jm2 (level x,z): L0 3103,3347; L0 3107,3337; L0 3107,3342; L0 3107,3344; L0 3108,3346; L0 3111,3339; L0 3111,3348; L0 3115,3344; L0 3120,3344; L0 3122,3335; L0 3137,3359; L0 3138,3352; L0 3140,3360; L0 3143,3365"
-sources = ["c-nasty_tree"]
-status = "settled"
+claim = "Where nasty_tree spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 14 spawn(s) in our maps/n*.jm2 (level x,z): L0 3103,3347; L0 3107,3337; L0 3107,3342; L0 3107,3344; L0 3108,3346; L0 3111,3339; L0 3111,3348; L0 3115,3344; L0 3120,3344; L0 3122,3335; L0 3137,3359; L0 3138,3352; L0 3140,3360; L0 3143,3365; rs-pack also packs the n group of square(s) 48_52 into the client maps archive (listed in pack/map.pack), and those group ids come from the 2011 cache index, but the text was committed in the 647 import and is not checked against the 2011 data"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []

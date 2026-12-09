@@ -40,22 +40,42 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Irena after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "irena-identity"
 section = "identity"
-claim = "name 'Irena'; examine 'A resident of Al-Kharid.'; ops: 1=Talk-to; size 1; wander 2"
+claim = "name 'Irena'; ops: 1=Talk-to; size 1"
 sources = ["c-irena"]
 status = "settled"
 
 [[facts]]
+id = "irena-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 2"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "irena-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A resident of Al-Kharid.\""
+needs = "a 2011 source for the examine text"
+sources = []
+
+[[facts]]
 id = "irena-spawns"
 section = "spawns"
-claim = "no spawn of irena in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-irena"]
-status = "settled"
+claim = "Where irena spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of irena in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "tourtrap_qip_irena_happy-identity"
@@ -67,9 +87,11 @@ status = "settled"
 [[facts]]
 id = "tourtrap_qip_irena_happy-spawns"
 section = "spawns"
-claim = "no spawn of tourtrap_qip_irena_happy in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-tourtrap_qip_irena_happy"]
-status = "settled"
+claim = "Where tourtrap_qip_irena_happy spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of tourtrap_qip_irena_happy in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[interactions]]
 id = "irena-op1"

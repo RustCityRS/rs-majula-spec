@@ -189,222 +189,333 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Koschei the deathless after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "viking_enemy1-identity"
 section = "identity"
-claim = "name 'Koschei the deathless'; examine 'Your challenge awaits!'; ops: 2=Attack; size 1; wander 5; max range 20"
+claim = "name 'Koschei the deathless'; ops: 2=Attack; size 1"
 sources = ["c-viking_enemy1"]
 status = "settled"
+
+[[facts]]
+id = "viking_enemy1-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 5; max range 20"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "viking_enemy1-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"Your challenge awaits!\"; the 2011 wiki Koschei the deathless lists 1 examine texts and none is this one: \"During Fremennik Trials:Your challenge awaits! During Blood Runs Deep: He keeps on living! or He just keeps on going.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "viking_enemy1-combat"
 section = "combat"
-claim = "level 0; hitpoints 300; attack 20; defence 20; strength 20; stabdefence 20; slashdefence 20; crushdefence 20; magicdefence 20; rangedefence 20; damagetype ^slash_style"
+claim = "level 0; stabdefence 20; slashdefence 20; crushdefence 20; magicdefence 20; rangedefence 20"
 sources = ["c-viking_enemy1"]
 status = "settled"
 
 [[facts]]
-id = "viking_enemy1-lp-conflict"
+id = "viking_enemy1-lp"
 section = "combat"
-claim = "life points of viking_enemy1"
-status = "conflict"
+claim = "Life points 790."
+sources = ["wiki-koschei-the-deathless"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 300; the 2011 wiki Koschei the deathless lists LP 790."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "viking_enemy1-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 20; defence 20; strength 20; damagetype ^slash_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 300"
-sources = ["c-viking_enemy1"]
-[[facts.alternatives]]
-claim = "2011 wiki Koschei the deathless lists LP 790"
-sources = ["wiki-koschei-the-deathless"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 300"
-sources = ["c-viking_enemy1"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Koschei the deathless lists LP 790"
-sources = ["wiki-koschei-the-deathless"]
 
 [[facts]]
 id = "viking_enemy1-anims"
 section = "animations"
-claim = "bas bas_119; attack_anim human_sword_slash; defend_anim human_sword_def; attack_sound staff_stab"
+claim = "bas bas_119"
 sources = ["c-viking_enemy1"]
 status = "settled"
+
+[[facts]]
+id = "viking_enemy1-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_sword_slash; defend_anim human_sword_def; attack_sound staff_stab"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "viking_enemy1-spawns"
 section = "spawns"
-claim = "no spawn of viking_enemy1 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-viking_enemy1"]
-status = "settled"
+claim = "Where viking_enemy1 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of viking_enemy1 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "viking_enemy2-identity"
 section = "identity"
-claim = "name 'Koschei the deathless'; examine 'Your challenge awaits!'; ops: 2=Attack; size 1; wander 5; max range 20"
+claim = "name 'Koschei the deathless'; ops: 2=Attack; size 1"
 sources = ["c-viking_enemy2"]
 status = "settled"
+
+[[facts]]
+id = "viking_enemy2-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 5; max range 20"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "viking_enemy2-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"Your challenge awaits!\"; the 2011 wiki Koschei the deathless lists 1 examine texts and none is this one: \"During Fremennik Trials:Your challenge awaits! During Blood Runs Deep: He keeps on living! or He just keeps on going.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "viking_enemy2-combat"
 section = "combat"
-claim = "level 0; hitpoints 500; attack 40; defence 40; strength 40; stabdefence 40; slashdefence 40; crushdefence 40; magicdefence 40; rangedefence 40; damagetype ^slash_style"
+claim = "level 0; stabdefence 40; slashdefence 40; crushdefence 40; magicdefence 40; rangedefence 40"
 sources = ["c-viking_enemy2"]
 status = "settled"
 
 [[facts]]
-id = "viking_enemy2-lp-conflict"
+id = "viking_enemy2-lp"
 section = "combat"
-claim = "life points of viking_enemy2"
-status = "conflict"
+claim = "Life points 790."
+sources = ["wiki-koschei-the-deathless"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 500; the 2011 wiki Koschei the deathless lists LP 790."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "viking_enemy2-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 40; defence 40; strength 40; damagetype ^slash_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 500"
-sources = ["c-viking_enemy2"]
-[[facts.alternatives]]
-claim = "2011 wiki Koschei the deathless lists LP 790"
-sources = ["wiki-koschei-the-deathless"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 500"
-sources = ["c-viking_enemy2"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Koschei the deathless lists LP 790"
-sources = ["wiki-koschei-the-deathless"]
 
 [[facts]]
 id = "viking_enemy2-anims"
 section = "animations"
-claim = "bas bas_119; attack_anim human_sword_slash; defend_anim human_sword_def; attack_sound staff_stab"
+claim = "bas bas_119"
 sources = ["c-viking_enemy2"]
 status = "settled"
+
+[[facts]]
+id = "viking_enemy2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_sword_slash; defend_anim human_sword_def; attack_sound staff_stab"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "viking_enemy2-spawns"
 section = "spawns"
-claim = "no spawn of viking_enemy2 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-viking_enemy2"]
-status = "settled"
+claim = "Where viking_enemy2 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of viking_enemy2 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "viking_enemy3-identity"
 section = "identity"
-claim = "name 'Koschei the deathless'; examine 'Your challenge awaits!'; ops: 2=Attack; size 1; wander 5; max range 20"
+claim = "name 'Koschei the deathless'; ops: 2=Attack; size 1"
 sources = ["c-viking_enemy3"]
 status = "settled"
+
+[[facts]]
+id = "viking_enemy3-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 5; max range 20"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "viking_enemy3-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"Your challenge awaits!\"; the 2011 wiki Koschei the deathless lists 1 examine texts and none is this one: \"During Fremennik Trials:Your challenge awaits! During Blood Runs Deep: He keeps on living! or He just keeps on going.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "viking_enemy3-combat"
 section = "combat"
-claim = "level 0; hitpoints 700; attack 60; defence 60; strength 60; stabdefence 60; slashdefence 60; crushdefence 60; magicdefence 60; rangedefence 60; damagetype ^slash_style"
+claim = "level 0; stabdefence 60; slashdefence 60; crushdefence 60; magicdefence 60; rangedefence 60"
 sources = ["c-viking_enemy3"]
 status = "settled"
 
 [[facts]]
-id = "viking_enemy3-lp-conflict"
+id = "viking_enemy3-lp"
 section = "combat"
-claim = "life points of viking_enemy3"
-status = "conflict"
+claim = "Life points 790."
+sources = ["wiki-koschei-the-deathless"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 700; the 2011 wiki Koschei the deathless lists LP 790."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "viking_enemy3-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 60; defence 60; strength 60; damagetype ^slash_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 700"
-sources = ["c-viking_enemy3"]
-[[facts.alternatives]]
-claim = "2011 wiki Koschei the deathless lists LP 790"
-sources = ["wiki-koschei-the-deathless"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 700"
-sources = ["c-viking_enemy3"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Koschei the deathless lists LP 790"
-sources = ["wiki-koschei-the-deathless"]
 
 [[facts]]
 id = "viking_enemy3-anims"
 section = "animations"
-claim = "bas bas_119; attack_anim human_sword_slash; defend_anim human_sword_def; attack_sound staff_stab"
+claim = "bas bas_119"
 sources = ["c-viking_enemy3"]
 status = "settled"
+
+[[facts]]
+id = "viking_enemy3-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_sword_slash; defend_anim human_sword_def; attack_sound staff_stab"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "viking_enemy3-spawns"
 section = "spawns"
-claim = "no spawn of viking_enemy3 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-viking_enemy3"]
-status = "settled"
+claim = "Where viking_enemy3 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of viking_enemy3 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "viking_enemy4-identity"
 section = "identity"
-claim = "name 'Koschei the deathless'; examine 'Your challenge awaits!'; ops: 2=Attack; size 1; wander 5; max range 20"
+claim = "name 'Koschei the deathless'; ops: 2=Attack; size 1"
 sources = ["c-viking_enemy4"]
 status = "settled"
+
+[[facts]]
+id = "viking_enemy4-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 5; max range 20"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "viking_enemy4-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"Your challenge awaits!\"; the 2011 wiki Koschei the deathless lists 1 examine texts and none is this one: \"During Fremennik Trials:Your challenge awaits! During Blood Runs Deep: He keeps on living! or He just keeps on going.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "viking_enemy4-combat"
 section = "combat"
-claim = "level 0; hitpoints 2550; attack 255; defence 255; strength 5; damagetype ^slash_style; attackrate 1"
+claim = "level 0"
 sources = ["c-viking_enemy4"]
 status = "settled"
 
 [[facts]]
-id = "viking_enemy4-lp-conflict"
+id = "viking_enemy4-lp"
 section = "combat"
-claim = "life points of viking_enemy4"
-status = "conflict"
+claim = "Life points 790."
+sources = ["wiki-koschei-the-deathless"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 2550; the 2011 wiki Koschei the deathless lists LP 790."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "viking_enemy4-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 255; defence 255; strength 5; damagetype ^slash_style; attackrate 1"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 2550"
-sources = ["c-viking_enemy4"]
-[[facts.alternatives]]
-claim = "2011 wiki Koschei the deathless lists LP 790"
-sources = ["wiki-koschei-the-deathless"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 2550"
-sources = ["c-viking_enemy4"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Koschei the deathless lists LP 790"
-sources = ["wiki-koschei-the-deathless"]
 
 [[facts]]
 id = "viking_enemy4-anims"
 section = "animations"
-claim = "bas bas_119; attack_anim human_sword_slash; defend_anim human_sword_def; attack_sound staff_stab"
+claim = "bas bas_119"
 sources = ["c-viking_enemy4"]
 status = "settled"
+
+[[facts]]
+id = "viking_enemy4-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_sword_slash; defend_anim human_sword_def; attack_sound staff_stab"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "viking_enemy4-spawns"
 section = "spawns"
-claim = "no spawn of viking_enemy4 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-viking_enemy4"]
-status = "settled"
+claim = "Where viking_enemy4 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of viking_enemy4 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "evq_battle_koschei-identity"
 section = "identity"
-claim = "name 'Koschei the Deathless'; examine 'He lives again!'; ops: 1=Talk-to; size 1"
+claim = "name 'Koschei the Deathless'; ops: 1=Talk-to; size 1"
 sources = ["c-evq_battle_koschei"]
 status = "settled"
 
 [[facts]]
+id = "evq_battle_koschei-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"He lives again!\"; the 2011 wiki Koschei the deathless lists 1 examine texts and none is this one: \"During Fremennik Trials:Your challenge awaits! During Blood Runs Deep: He keeps on living! or He just keeps on going.\""
+needs = "a 2011 source for the examine text"
+sources = []
+
+[[facts]]
 id = "evq_battle_koschei-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 4518,5916"
-sources = ["c-evq_battle_koschei"]
-status = "settled"
+claim = "Where evq_battle_koschei spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 4518,5916"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "evq_hatchery_koschei-identity"
@@ -416,9 +527,11 @@ status = "settled"
 [[facts]]
 id = "evq_hatchery_koschei-spawns"
 section = "spawns"
-claim = "no spawn of evq_hatchery_koschei in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-evq_hatchery_koschei"]
-status = "settled"
+claim = "Where evq_hatchery_koschei spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of evq_hatchery_koschei in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "evq_end_koschei-identity"
@@ -430,9 +543,11 @@ status = "settled"
 [[facts]]
 id = "evq_end_koschei-spawns"
 section = "spawns"
-claim = "no spawn of evq_end_koschei in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-evq_end_koschei"]
-status = "settled"
+claim = "Where evq_end_koschei spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of evq_end_koschei in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "evq_deathcave_koschei-identity"
@@ -444,9 +559,11 @@ status = "settled"
 [[facts]]
 id = "evq_deathcave_koschei-spawns"
 section = "spawns"
-claim = "no spawn of evq_deathcave_koschei in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-evq_deathcave_koschei"]
-status = "settled"
+claim = "Where evq_deathcave_koschei spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of evq_deathcave_koschei in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[interactions]]
 id = "viking_enemy1-op2"

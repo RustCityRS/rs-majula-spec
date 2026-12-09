@@ -75,7 +75,7 @@ ref = "obj:mm_monkey_greegree_for_small_zombie_monkey"
 [[facts]]
 id = "ii_captured_impling_12-id"
 section = "identity"
-claim = "name \"Zombie impling jar\"; examine \"Zombie impling in a jar.\"; members; cost 50; stockmarket yes."
+claim = "name \"Zombie impling jar\"; members; cost 50; stockmarket yes."
 sources = ["c.ii_captured_impling_12"]
 status = "settled"
 ref = "obj:ii_captured_impling_12"
@@ -91,8 +91,9 @@ status = "settled"
 id = "ii_captured_impling_12-examine"
 section = "identity"
 claim = "Examine text \"Zombie impling in a jar.\"."
-sources = ["c.ii_captured_impling_12", "w.ii_captured_impling_12"]
-status = "settled"
+sources = ["w.ii_captured_impling_12"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "ii_captured_impling_12-ops"
@@ -111,7 +112,7 @@ status = "settled"
 [[facts]]
 id = "mm_monkey_greegree_for_large_zombie_monkey-id"
 section = "identity"
-claim = "name \"Zombie monkey greegree\"; examine \"A magical talisman in the shape of a big zombie monkey head.\"; members; cost 2000."
+claim = "name \"Zombie monkey greegree\"; members; cost 2000."
 sources = ["c.mm_monkey_greegree_for_large_zombie_monkey"]
 status = "settled"
 ref = "obj:mm_monkey_greegree_for_large_zombie_monkey"
@@ -127,17 +128,10 @@ status = "settled"
 id = "mm_monkey_greegree_for_large_zombie_monkey-examine"
 section = "identity"
 claim = "Examine text."
-status = "conflict"
-needs = "a dated recording of the examine text"
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A magical talisman in the shape of a big zombie monkey head.\"; the 2011 wiki Zombie monkey greegree lists 1 examine texts and none is this one: \"A magic talisman in the shape of a small/big zombie monkey head (it depends on whether players used the large or small zombie monkey bones).\""
+needs = "a 2011 source for the examine text"
 sources = []
-
-[[facts.alternatives]]
-claim = "\"A magical talisman in the shape of a big zombie monkey head.\" (cache desc)"
-sources = ["c.mm_monkey_greegree_for_large_zombie_monkey"]
-
-[[facts.alternatives]]
-claim = "\"A magic talisman in the shape of a small/big zombie monkey head (it depends on whether players used the large or small zombie monkey bones).\""
-sources = ["w.mm_monkey_greegree_for_large_zombie_monkey"]
 
 [[facts]]
 id = "mm_monkey_greegree_for_large_zombie_monkey-ops"
@@ -149,10 +143,19 @@ status = "settled"
 [[facts]]
 id = "mm_monkey_greegree_for_small_zombie_monkey-id"
 section = "identity"
-claim = "name \"Zombie monkey greegree\"; examine \"A magical talisman in the shape of a small zombie monkey head.\"; members; cost 500."
+claim = "name \"Zombie monkey greegree\"; members; cost 500."
 sources = ["c.mm_monkey_greegree_for_small_zombie_monkey"]
 status = "settled"
 ref = "obj:mm_monkey_greegree_for_small_zombie_monkey"
+
+[[facts]]
+id = "mm_monkey_greegree_for_small_zombie_monkey-examine-text"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A magical talisman in the shape of a small zombie monkey head.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "mm_monkey_greegree_for_small_zombie_monkey-ops"
@@ -167,8 +170,8 @@ element = "obj:ii_captured_impling_12"
 action = "opheld3 Loot"
 outcome = "unknown"
 status = "unknown"
-impl_gap = "no [opheld3,ii_captured_impling_12] or [opheld3,_category] handler; the client shows 'Loot' and the engine does nothing (rs-engine/src/handlers/opheld.rs:228)"
 needs = "a 2011 source for this outcome"
+impl_gap = "no [opheld3,ii_captured_impling_12] or [opheld3,_category] handler; the client shows 'Loot' and the engine does nothing (rs-engine/src/handlers/opheld.rs:228)"
 sources = []
 
 [[interactions]]
@@ -198,8 +201,8 @@ action = "opheld5 Destroy, confirm No"
 outcome = "unknown"
 status = "unknown"
 note = "ours: interface closes, item kept"
-impl = "content/647/scripts/player/scripts/drop.rs2:41"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/drop.rs2:41"
 sources = []
 
 [[interactions]]
@@ -207,8 +210,9 @@ id = "ii_captured_impling_12-examine-2"
 element = "obj:ii_captured_impling_12"
 action = "Examine (held, option 10)"
 outcome = "Shows the examine text \"Zombie impling in a jar.\"."
-sources = ["c.ii_captured_impling_12"]
-status = "settled"
+sources = ["w.ii_captured_impling_12"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -225,8 +229,9 @@ id = "ii_captured_impling_12-gexamine"
 element = "obj:ii_captured_impling_12"
 action = "Examine (ground)"
 outcome = "Shows the examine text \"Zombie impling in a jar.\"."
-sources = ["c.ii_captured_impling_12"]
-status = "settled"
+sources = ["w.ii_captured_impling_12"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -245,18 +250,19 @@ element = "obj:mm_monkey_greegree_for_large_zombie_monkey"
 action = "opheld2 Hold"
 outcome = "unknown"
 status = "unknown"
-impl_gap = "no [opheld2,mm_monkey_greegree_for_large_zombie_monkey] or [opheld2,_category] handler; the client shows 'Hold' and the engine does nothing (rs-engine/src/handlers/opheld.rs:228)"
 needs = "a 2011 source for this outcome"
+impl_gap = "no [opheld2,mm_monkey_greegree_for_large_zombie_monkey] or [opheld2,_category] handler; the client shows 'Hold' and the engine does nothing (rs-engine/src/handlers/opheld.rs:228)"
 sources = []
 
 [[interactions]]
 id = "mm_monkey_greegree_for_large_zombie_monkey-examine-2"
 element = "obj:mm_monkey_greegree_for_large_zombie_monkey"
 action = "Examine (held, option 10)"
-outcome = "Shows the examine text \"A magical talisman in the shape of a big zombie monkey head.\"."
-sources = ["c.mm_monkey_greegree_for_large_zombie_monkey"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
+sources = []
 
 [[interactions]]
 id = "mm_monkey_greegree_for_large_zombie_monkey-take"
@@ -271,10 +277,11 @@ impl = "content/647/scripts/player/scripts/pickup.rs2:6"
 id = "mm_monkey_greegree_for_large_zombie_monkey-gexamine"
 element = "obj:mm_monkey_greegree_for_large_zombie_monkey"
 action = "Examine (ground)"
-outcome = "Shows the examine text \"A magical talisman in the shape of a big zombie monkey head.\"."
-sources = ["c.mm_monkey_greegree_for_large_zombie_monkey"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "rs-engine/src/handlers/opobj.rs:97"
+sources = []
 
 [[interactions]]
 id = "mm_monkey_greegree_for_large_zombie_monkey-use-default"
@@ -292,18 +299,19 @@ element = "obj:mm_monkey_greegree_for_small_zombie_monkey"
 action = "opheld2 Hold"
 outcome = "unknown"
 status = "unknown"
-impl_gap = "no [opheld2,mm_monkey_greegree_for_small_zombie_monkey] or [opheld2,_category] handler; the client shows 'Hold' and the engine does nothing (rs-engine/src/handlers/opheld.rs:228)"
 needs = "a 2011 source for this outcome"
+impl_gap = "no [opheld2,mm_monkey_greegree_for_small_zombie_monkey] or [opheld2,_category] handler; the client shows 'Hold' and the engine does nothing (rs-engine/src/handlers/opheld.rs:228)"
 sources = []
 
 [[interactions]]
 id = "mm_monkey_greegree_for_small_zombie_monkey-examine"
 element = "obj:mm_monkey_greegree_for_small_zombie_monkey"
 action = "Examine (held, option 10)"
-outcome = "Shows the examine text \"A magical talisman in the shape of a small zombie monkey head.\"."
-sources = ["c.mm_monkey_greegree_for_small_zombie_monkey"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
+sources = []
 
 [[interactions]]
 id = "mm_monkey_greegree_for_small_zombie_monkey-take"
@@ -318,10 +326,11 @@ impl = "content/647/scripts/player/scripts/pickup.rs2:6"
 id = "mm_monkey_greegree_for_small_zombie_monkey-gexamine"
 element = "obj:mm_monkey_greegree_for_small_zombie_monkey"
 action = "Examine (ground)"
-outcome = "Shows the examine text \"A magical talisman in the shape of a small zombie monkey head.\"."
-sources = ["c.mm_monkey_greegree_for_small_zombie_monkey"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "rs-engine/src/handlers/opobj.rs:97"
+sources = []
 
 [[interactions]]
 id = "mm_monkey_greegree_for_small_zombie_monkey-use-default"

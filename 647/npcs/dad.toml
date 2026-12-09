@@ -146,36 +146,82 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Dad after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "troll_champion-identity"
 section = "identity"
-claim = "name 'Dad'; examine 'An unusually large troll.'; ops: 1=Talk-to, 2=Attack; size 3; wander 0; max range 30; respawn 100 ticks"
+claim = "name 'Dad'; ops: 1=Talk-to, 2=Attack; size 3"
 sources = ["c-troll_champion"]
 status = "settled"
+
+[[facts]]
+id = "troll_champion-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0; max range 30; respawn 100 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "troll_champion-examine"
+section = "identity"
+claim = "Examine text \"An unusually large troll.\"."
+sources = ["wiki-dad"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "troll_champion-combat"
 section = "combat"
-claim = "level 101; hitpoints 1200; attack 60; defence 50; strength 120; magic 0; ranged 0; attackbonus 40; strengthbonus 70; stabdefence 25; slashdefence 25; crushdefence 40; magicdefence 200; rangedefence 200; damagetype ^crush_style; attackrate 8"
+claim = "level 101; attackbonus 40; strengthbonus 70; stabdefence 25; slashdefence 25; crushdefence 40; magicdefence 200; rangedefence 200"
 sources = ["c-troll_champion"]
 status = "settled"
+
+[[facts]]
+id = "troll_champion-lp"
+section = "combat"
+claim = "Life points 1200."
+sources = ["wiki-dad"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 1200"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "troll_champion-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 60; defence 50; strength 120; magic 0; ranged 0; damagetype ^crush_style; attackrate 8"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "troll_champion-anims"
 section = "animations"
-claim = "bas bas_1981; attack_anim seq_13790; defend_anim seq_13787; death_anim seq_13785; attack_sound troll_champion_attack; defend_sound troll_champion_hit; death_sound troll_champion_death"
+claim = "bas bas_1981"
 sources = ["c-troll_champion"]
 status = "settled"
 
 [[facts]]
+id = "troll_champion-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim seq_13790; defend_anim seq_13787; death_anim seq_13785; attack_sound troll_champion_attack; defend_sound troll_champion_hit; death_sound troll_champion_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
+
+[[facts]]
 id = "troll_champion-spawns"
 section = "spawns"
-claim = "no spawn of troll_champion in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-troll_champion"]
-status = "settled"
+claim = "Where troll_champion spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of troll_champion in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[interactions]]
 id = "troll_champion-op1"

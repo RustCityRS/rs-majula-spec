@@ -187,7 +187,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Cave horror after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -209,6 +209,15 @@ sources = ["c-cave_horror"]
 status = "settled"
 
 [[facts]]
+id = "cave_horror-examine"
+section = "identity"
+claim = "Examine text \"A horrible, emaciated ape like creature with beady red eyes.\"."
+sources = ["wiki-cave-horror"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "cave_horror-void"
 section = "combat"
 claim = "Void npc data for 'cave_horror' (not a 2011 source): drop_table=cave_horror"
@@ -222,14 +231,24 @@ section = "animations"
 claim = "bas bas_577"
 sources = ["c-cave_horror"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 974; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 974; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 974 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "cave_horror-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 974; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 974; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 974 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "cave_horror-spawns"
 section = "spawns"
-claim = "no spawn of cave_horror in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-cave_horror"]
-status = "settled"
+claim = "Where cave_horror spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of cave_horror in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "cave_horror_4354-identity"
@@ -239,26 +258,53 @@ sources = ["c-cave_horror_4354"]
 status = "settled"
 
 [[facts]]
+id = "cave_horror_4354-examine"
+section = "identity"
+claim = "Examine text \"A horrible, emaciated ape like creature with beady red eyes.\"."
+sources = ["wiki-cave-horror"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "cave_horror_4354-anims"
 section = "animations"
 claim = "bas bas_577"
 sources = ["c-cave_horror_4354"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 974; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 974; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 974 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "cave_horror_4354-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 974; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 974; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 974 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "cave_horror_4354-spawns"
 section = "spawns"
-claim = "no spawn of cave_horror_4354 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-cave_horror_4354"]
-status = "settled"
+claim = "Where cave_horror_4354 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of cave_horror_4354 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "harmless_island_cave_horror_guard-identity"
 section = "identity"
-claim = "name 'Cave horror'; examine 'A horrible, emaciated ape like creature with beady red eyes.'; ops: 2=Attack; size 2"
+claim = "name 'Cave horror'; ops: 2=Attack; size 2"
 sources = ["c-harmless_island_cave_horror_guard"]
 status = "settled"
+
+[[facts]]
+id = "harmless_island_cave_horror_guard-examine"
+section = "identity"
+claim = "Examine text \"A horrible, emaciated ape like creature with beady red eyes.\"."
+sources = ["wiki-cave-horror"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "harmless_island_cave_horror_guard-anims"
@@ -266,14 +312,24 @@ section = "animations"
 claim = "bas bas_577"
 sources = ["c-harmless_island_cave_horror_guard"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 974; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 974; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 974 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "harmless_island_cave_horror_guard-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 974; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 974; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 974 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "harmless_island_cave_horror_guard-spawns"
 section = "spawns"
-claim = "27 spawn(s) in maps/n*.jm2 (level x,z): L0 3717,9423; L0 3720,9349; L0 3721,9418; L0 3724,9391; L0 3726,9399; L0 3729,9349; L0 3729,9428; L0 3729,9457; L0 3733,9353; L0 3733,9367; L0 3734,9445; L0 3737,9412; L0 3739,9442; L0 3741,9373; L0 3741,9418; L0 3741,9426; L0 3744,9463; L0 3748,9424; L0 3751,9456; L0 3754,9385; L0 3754,9439; L0 3756,9432; L0 3759,9395; L0 3762,9451; L0 3764,9434; L0 3769,9421; L0 3769,9465"
-sources = ["c-harmless_island_cave_horror_guard"]
-status = "settled"
+claim = "Where harmless_island_cave_horror_guard spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 27 spawn(s) in our maps/n*.jm2 (level x,z): L0 3717,9423; L0 3720,9349; L0 3721,9418; L0 3724,9391; L0 3726,9399; L0 3729,9349; L0 3729,9428; L0 3729,9457; L0 3733,9353; L0 3733,9367; L0 3734,9445; L0 3737,9412; L0 3739,9442; L0 3741,9373; L0 3741,9418; L0 3741,9426; L0 3744,9463; L0 3748,9424; L0 3751,9456; L0 3754,9385; L0 3754,9439; L0 3756,9432; L0 3759,9395; L0 3762,9451; L0 3764,9434; L0 3769,9421; L0 3769,9465"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "cave_horror_4356-identity"
@@ -283,19 +339,38 @@ sources = ["c-cave_horror_4356"]
 status = "settled"
 
 [[facts]]
+id = "cave_horror_4356-examine"
+section = "identity"
+claim = "Examine text \"A horrible, emaciated ape like creature with beady red eyes.\"."
+sources = ["wiki-cave-horror"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "cave_horror_4356-anims"
 section = "animations"
 claim = "bas bas_577"
 sources = ["c-cave_horror_4356"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 974; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 974; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 974 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "cave_horror_4356-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 974; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 974; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 974 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "cave_horror_4356-spawns"
 section = "spawns"
-claim = "no spawn of cave_horror_4356 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-cave_horror_4356"]
-status = "settled"
+claim = "Where cave_horror_4356 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of cave_horror_4356 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "cave_horror_4357-identity"
@@ -305,19 +380,38 @@ sources = ["c-cave_horror_4357"]
 status = "settled"
 
 [[facts]]
+id = "cave_horror_4357-examine"
+section = "identity"
+claim = "Examine text \"A horrible, emaciated ape like creature with beady red eyes.\"."
+sources = ["wiki-cave-horror"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "cave_horror_4357-anims"
 section = "animations"
 claim = "bas bas_577"
 sources = ["c-cave_horror_4357"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 974; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 974; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 974 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "cave_horror_4357-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 974; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 974; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 974 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "cave_horror_4357-spawns"
 section = "spawns"
-claim = "no spawn of cave_horror_4357 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-cave_horror_4357"]
-status = "settled"
+claim = "Where cave_horror_4357 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of cave_horror_4357 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[interactions]]
 id = "cave_horror-op2"

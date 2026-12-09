@@ -146,22 +146,32 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Possessed Priest after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "ics_little_possessedpriest-identity"
 section = "identity"
-claim = "name 'Possessed Priest'; examine 'He has a dangerous glint in his eye.'; ops: 2=Attack; size 1"
+claim = "name 'Possessed Priest'; ops: 2=Attack; size 1"
 sources = ["c-ics_little_possessedpriest"]
 status = "settled"
 
 [[facts]]
+id = "ics_little_possessedpriest-examine"
+section = "identity"
+claim = "Examine text \"He has a dangerous glint in his eye.\"."
+sources = ["wiki-possessed-priest"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "ics_little_possessedpriest-spawns"
 section = "spawns"
-claim = "no spawn of ics_little_possessedpriest in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-ics_little_possessedpriest"]
-status = "settled"
+claim = "Where ics_little_possessedpriest spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of ics_little_possessedpriest in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[interactions]]
 id = "ics_little_possessedpriest-op2"

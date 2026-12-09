@@ -121,22 +121,33 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of H.A.M. Archer after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "slice_ham_archer-identity"
 section = "identity"
-claim = "name 'H.A.M. Archer'; examine 'He looks pretty skilled with that bow.'; ops: 2=Attack; size 1"
+claim = "name 'H.A.M. Archer'; ops: 2=Attack; size 1"
 sources = ["c-slice_ham_archer"]
 status = "settled"
 
 [[facts]]
+id = "slice_ham_archer-examine"
+section = "identity"
+claim = "Examine text \"He looks pretty skilled with that bow\"."
+sources = ["wiki-h-a-m-archer"]
+status = "single"
+note = "647 server desc (not a 2011 source) is \"He looks pretty skilled with that bow.\": the same words with different case or punctuation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "slice_ham_archer-spawns"
 section = "spawns"
-claim = "no spawn of slice_ham_archer in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-slice_ham_archer"]
-status = "settled"
+claim = "Where slice_ham_archer spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of slice_ham_archer in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[interactions]]
 id = "slice_ham_archer-op2"

@@ -151,7 +151,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Myre Blamish Snail after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -168,80 +168,150 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "mmsnailround_swamp-identity"
 section = "identity"
-claim = "name 'Myre Blamish Snail'; examine 'A marsh coloured blamish snail, these types are said to spit acid.'; ops: 2=Attack; size 1; category snail; wander 20; max range 22; respawn 100 ticks"
+claim = "name 'Myre Blamish Snail'; ops: 2=Attack; size 1"
 sources = ["c-mmsnailround_swamp"]
 status = "settled"
+
+[[facts]]
+id = "mmsnailround_swamp-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category snail; wander 20; max range 22; respawn 100 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "mmsnailround_swamp-examine"
+section = "identity"
+claim = "Examine text \"A marsh coloured blamish snail, these types are said to spit acid.\"."
+sources = ["wiki-myre-blamish-snail"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "mmsnailround_swamp-combat"
 section = "combat"
-claim = "level 9; hitpoints 80; attack 0; defence 22; strength 0; ranged 5; attackbonus 10; strengthbonus 10; stabdefence 5; slashdefence 5; crushdefence 30; magicdefence 5; rangedefence 50; damagetype ^stab_style; attackrate 6"
+claim = "level 9; attackbonus 10; strengthbonus 10; stabdefence 5; slashdefence 5; crushdefence 30; magicdefence 5; rangedefence 50"
 sources = ["c-mmsnailround_swamp"]
 status = "settled"
+
+[[facts]]
+id = "mmsnailround_swamp-lp"
+section = "combat"
+claim = "Life points: one of 80, 90 (the wiki page covers several variants)."
+sources = ["wiki-myre-blamish-snail"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 80"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "mmsnailround_swamp-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 0; defence 22; strength 0; ranged 5; damagetype ^stab_style; attackrate 6"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "mmsnailround_swamp-anims"
 section = "animations"
-claim = "bas bas_305; attack_anim snail_attack; defend_anim snail_defend; death_anim snail_death; defend_sound snail_hit; death_sound snail_death; rangeattack_sound snail_spit"
+claim = "bas bas_305"
 sources = ["c-mmsnailround_swamp"]
 status = "settled"
+
+[[facts]]
+id = "mmsnailround_swamp-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim snail_attack; defend_anim snail_defend; death_anim snail_death; defend_sound snail_hit; death_sound snail_death; rangeattack_sound snail_spit"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "mmsnailround_swamp-spawns"
 section = "spawns"
-claim = "55 spawn(s) in maps/n*.jm2 (level x,z): L0 3411,3391; L0 3413,3410; L0 3414,3357; L0 3416,3362; L0 3419,3370; L0 3421,3408; L0 3423,3408; L0 3425,3317; L0 3425,3424; L0 3427,3319; L0 3427,3377; L0 3430,3291; L0 3434,3286; L0 3438,3294; L0 3441,3355; L0 3442,3405; L0 3443,3306; L0 3445,3286; L0 3451,3291; L0 3451,3309; L0 3456,3417; L0 3458,3347; L0 3460,3418; L0 3460,3424; L0 3462,3432; L0 3463,3346; L0 3466,3364; L0 3467,3345; L0 3469,3432; L0 3478,3371; L0 3481,3442; L0 3482,3444; L0 3483,3445; L0 3487,3378; L0 3493,3393; L0 3494,3380; L0 3498,3382; L0 3499,3394; L0 3500,3425; L0 3501,3382; L0 3502,3425; L0 3503,3380; L0 3504,3404; L0 3504,3422; L0 3506,3382; L0 3506,3420; L0 3511,3393; L0 3514,3405; L0 3516,3409; L0 3518,3397; L0 3524,3413; L0 3530,3441; L0 3541,3410; L0 3544,3430; L0 3563,3438"
-sources = ["c-mmsnailround_swamp"]
-status = "settled"
+claim = "Where mmsnailround_swamp spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 55 spawn(s) in our maps/n*.jm2 (level x,z): L0 3411,3391; L0 3413,3410; L0 3414,3357; L0 3416,3362; L0 3419,3370; L0 3421,3408; L0 3423,3408; L0 3425,3317; L0 3425,3424; L0 3427,3319; L0 3427,3377; L0 3430,3291; L0 3434,3286; L0 3438,3294; L0 3441,3355; L0 3442,3405; L0 3443,3306; L0 3445,3286; L0 3451,3291; L0 3451,3309; L0 3456,3417; L0 3458,3347; L0 3460,3418; L0 3460,3424; L0 3462,3432; L0 3463,3346; L0 3466,3364; L0 3467,3345; L0 3469,3432; L0 3478,3371; L0 3481,3442; L0 3482,3444; L0 3483,3445; L0 3487,3378; L0 3493,3393; L0 3494,3380; L0 3498,3382; L0 3499,3394; L0 3500,3425; L0 3501,3382; L0 3502,3425; L0 3503,3380; L0 3504,3404; L0 3504,3422; L0 3506,3382; L0 3506,3420; L0 3511,3393; L0 3514,3405; L0 3516,3409; L0 3518,3397; L0 3524,3413; L0 3530,3441; L0 3541,3410; L0 3544,3430; L0 3563,3438"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "mmsnailpoint_swamp-identity"
 section = "identity"
-claim = "name 'Myre Blamish Snail'; examine 'A marsh coloured blamish snail, these types are said to spit acid.'; ops: 2=Attack; size 1; category snail; wander 10; max range 12; respawn 100 ticks"
+claim = "name 'Myre Blamish Snail'; ops: 2=Attack; size 1"
 sources = ["c-mmsnailpoint_swamp"]
 status = "settled"
+
+[[facts]]
+id = "mmsnailpoint_swamp-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category snail; wander 10; max range 12; respawn 100 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "mmsnailpoint_swamp-examine"
+section = "identity"
+claim = "Examine text \"A marsh coloured blamish snail, these types are said to spit acid.\"."
+sources = ["wiki-myre-blamish-snail"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "mmsnailpoint_swamp-combat"
 section = "combat"
-claim = "level 10; hitpoints 130; attack 0; defence 12; strength 0; ranged 8; attackbonus 10; strengthbonus 10; stabdefence 5; slashdefence 5; crushdefence 30; magicdefence 5; rangedefence 50; damagetype ^stab_style; attackrate 6"
+claim = "level 10; attackbonus 10; strengthbonus 10; stabdefence 5; slashdefence 5; crushdefence 30; magicdefence 5; rangedefence 50"
 sources = ["c-mmsnailpoint_swamp"]
 status = "settled"
 
 [[facts]]
-id = "mmsnailpoint_swamp-lp-conflict"
+id = "mmsnailpoint_swamp-lp"
 section = "combat"
-claim = "life points of mmsnailpoint_swamp"
-status = "conflict"
+claim = "Life points: one of 80, 90 (the wiki page covers several variants)."
+sources = ["wiki-myre-blamish-snail"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 130; the 2011 wiki Myre Blamish Snail lists LP 80, 90."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "mmsnailpoint_swamp-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 0; defence 12; strength 0; ranged 8; damagetype ^stab_style; attackrate 6"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 130"
-sources = ["c-mmsnailpoint_swamp"]
-[[facts.alternatives]]
-claim = "2011 wiki Myre Blamish Snail lists LP 80, 90"
-sources = ["wiki-myre-blamish-snail"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 130"
-sources = ["c-mmsnailpoint_swamp"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Myre Blamish Snail lists LP 80, 90"
-sources = ["wiki-myre-blamish-snail"]
 
 [[facts]]
 id = "mmsnailpoint_swamp-anims"
 section = "animations"
-claim = "bas bas_305; attack_anim snail_attack; defend_anim snail_defend; death_anim snail_death; defend_sound snail_hit; death_sound snail_death; rangeattack_sound snail_spit"
+claim = "bas bas_305"
 sources = ["c-mmsnailpoint_swamp"]
 status = "settled"
 
 [[facts]]
+id = "mmsnailpoint_swamp-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim snail_attack; defend_anim snail_defend; death_anim snail_death; defend_sound snail_hit; death_sound snail_death; rangeattack_sound snail_spit"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
+
+[[facts]]
 id = "mmsnailpoint_swamp-spawns"
 section = "spawns"
-claim = "24 spawn(s) in maps/n*.jm2 (level x,z): L0 3411,3361; L0 3416,3363; L0 3416,3371; L0 3417,3368; L0 3421,3291; L0 3423,3299; L0 3426,3308; L0 3429,3299; L0 3430,3380; L0 3432,3287; L0 3437,3302; L0 3438,3290; L0 3438,3311; L0 3447,3284; L0 3447,3286; L0 3448,3300; L0 3454,3309; L0 3463,3404; L0 3471,3399; L0 3472,3415; L0 3472,3418; L0 3477,3419; L0 3481,3439; L0 3481,3441"
-sources = ["c-mmsnailpoint_swamp"]
-status = "settled"
+claim = "Where mmsnailpoint_swamp spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 24 spawn(s) in our maps/n*.jm2 (level x,z): L0 3411,3361; L0 3416,3363; L0 3416,3371; L0 3417,3368; L0 3421,3291; L0 3423,3299; L0 3426,3308; L0 3429,3299; L0 3430,3380; L0 3432,3287; L0 3437,3302; L0 3438,3290; L0 3438,3311; L0 3447,3284; L0 3447,3286; L0 3448,3300; L0 3454,3309; L0 3463,3404; L0 3471,3399; L0 3472,3415; L0 3472,3418; L0 3477,3419; L0 3481,3439; L0 3481,3441"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "mmsnailround_swamp-op2"

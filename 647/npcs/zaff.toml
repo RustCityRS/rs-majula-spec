@@ -40,36 +40,67 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Zaff after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "zaff-identity"
 section = "identity"
-claim = "name 'Zaff'; examine 'Sells superior staffs.'; ops: 1=Talk-to, 3=Trade; size 1; moverestrict indoors"
+claim = "name 'Zaff'; ops: 1=Talk-to, 3=Trade; size 1"
 sources = ["c-zaff"]
 status = "settled"
+
+[[facts]]
+id = "zaff-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): moverestrict indoors"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "zaff-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"Sells superior staffs.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "zaff-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 3203,3433"
-sources = ["c-zaff"]
-status = "settled"
+claim = "Where zaff spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 3203,3433; rs-pack also packs the n group of square(s) 50_53 into the client maps archive (listed in pack/map.pack), and those group ids come from the 2011 cache index, but the text was committed in the 647 import and is not checked against the 2011 data"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "surok_zaff-identity"
 section = "identity"
-claim = "name 'Zaff'; ops: none; size 1; wander 0"
+claim = "name 'Zaff'; ops: none; size 1"
 sources = ["c-surok_zaff"]
 status = "settled"
 
 [[facts]]
+id = "surok_zaff-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
 id = "surok_zaff-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 1879,5551"
-sources = ["c-surok_zaff"]
-status = "settled"
+claim = "Where surok_zaff spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 1879,5551"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "zaff-op1"

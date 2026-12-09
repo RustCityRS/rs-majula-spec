@@ -179,7 +179,7 @@ url = "https://wiki.runescape.tylertelis.com/index.php?oldid=555516"
 [[facts]]
 id = "adamant_mace-id"
 section = "identity"
-claim = "name \"Adamant mace\"; examine \"An adamant mace.\"; free-to-play; cost 1440; weight 72oz; stockmarket yes; category weapon_spiked."
+claim = "name \"Adamant mace\"; free-to-play; cost 1440; stockmarket yes."
 sources = ["c.adamant_mace"]
 status = "settled"
 ref = "obj:adamant_mace"
@@ -194,18 +194,20 @@ status = "settled"
 [[facts]]
 id = "adamant_mace-examine"
 section = "identity"
-claim = "Examine text."
-status = "conflict"
-needs = "a dated recording of the examine text"
-sources = []
-
-[[facts.alternatives]]
-claim = "\"An adamant mace.\" (cache desc)"
-sources = ["c.adamant_mace"]
-
-[[facts.alternatives]]
-claim = "\"A spiky mace.\""
+claim = "Examine text \"A spiky mace.\"."
 sources = ["w.adamant_mace"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"An adamant mace.\"; the 2011 wiki writes \"A spiky mace.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
+id = "adamant_mace-weight"
+section = "identity"
+claim = "Weighs 2 kg."
+sources = ["w.adamant_mace"]
+status = "single"
+note = "647 server config (not a 2011 source): weight 72oz"
+needs = "a second 2011 source for the weight (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "adamant_mace-ops"
@@ -224,9 +226,11 @@ status = "settled"
 [[facts]]
 id = "adamant_mace-wear"
 section = "items"
-claim = "Worn in wearpos righthand."
-sources = ["c.adamant_mace"]
-status = "settled"
+claim = "Equipment slot: weapon."
+sources = ["wb.adamant_mace"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos righthand"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "adamant_mace-req"
@@ -238,28 +242,41 @@ status = "settled"
 [[facts]]
 id = "adamant_mace-bonus"
 section = "bonuses"
-claim = "Bonuses: stabattack 13, slashattack -2, crushattack 25, strengthbonus 23, prayerbonus 3. Matches the 2011 wiki Infobox Bonuses for these fields."
-sources = ["c.adamant_mace", "wb.adamant_mace"]
-status = "settled"
+claim = "Bonuses (2011 wiki Infobox Bonuses): stabattack +13, slashattack -2, crushattack +25, strengthbonus +23, prayerbonus +3; all others 0. Attack speed (aspeed) 5."
+sources = ["wb.adamant_mace"]
+status = "single"
+note = "647 server config (not a 2011 source): stabattack 13, slashattack -2, crushattack 25, strengthbonus 23, prayerbonus 3 (matches the wiki)."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
 id = "adamant_mace-weapon"
 section = "combat"
-claim = "Weapon: styles Pound (Accurate / Crush / Attack XP); Pummel (Aggressive / Crush / Strength XP); Spike (Controlled / Stab / Shared XP); Block (Defensive / Crush / Defence XP); attack rate 5 ticks."
+claim = "Weapon: styles Pound (Accurate / Crush / Attack XP); Pummel (Aggressive / Crush / Strength XP); Spike (Controlled / Stab / Shared XP); Block (Defensive / Crush / Defence XP)."
 sources = ["c.adamant_mace"]
 status = "settled"
 
 [[facts]]
-id = "adamant_mace-anim"
+id = "adamant_mace-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate 5 ticks"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
+
+[[facts]]
+id = "adamant_mace-anim-config"
 section = "animations"
-claim = "stabattack_anim human_blunt_spike; crushattack_anim human_blunt_pound; defend_anim human_blunt_block; stab_sound mace_stab; crush_sound mace_crush; param_0 equip_spiked."
-sources = ["c.adamant_mace"]
-status = "settled"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): stabattack_anim human_blunt_spike; crushattack_anim human_blunt_pound; defend_anim human_blunt_block; stab_sound mace_stab; crush_sound mace_crush; param_0 equip_spiked"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
 
 [[facts]]
 id = "black_mace-id"
 section = "identity"
-claim = "name \"Black mace\"; examine \"A spiky mace.\"; free-to-play; cost 432; weight 4lb; stockmarket yes; category weapon_spiked."
+claim = "name \"Black mace\"; free-to-play; cost 432; stockmarket yes."
 sources = ["c.black_mace"]
 status = "settled"
 ref = "obj:black_mace"
@@ -275,8 +292,18 @@ status = "settled"
 id = "black_mace-examine"
 section = "identity"
 claim = "Examine text \"A spiky mace.\"."
-sources = ["c.black_mace", "w.black_mace"]
-status = "settled"
+sources = ["w.black_mace"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
+id = "black_mace-weight"
+section = "identity"
+claim = "Weighs 1.79 kg."
+sources = ["w.black_mace"]
+status = "single"
+note = "647 server config (not a 2011 source): weight 4lb"
+needs = "a second 2011 source for the weight (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "black_mace-ops"
@@ -295,9 +322,11 @@ status = "settled"
 [[facts]]
 id = "black_mace-wear"
 section = "items"
-claim = "Worn in wearpos righthand."
-sources = ["c.black_mace"]
-status = "settled"
+claim = "Equipment slot: weapon."
+sources = ["wb.black_mace"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos righthand"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "black_mace-req"
@@ -309,28 +338,41 @@ status = "settled"
 [[facts]]
 id = "black_mace-bonus"
 section = "bonuses"
-claim = "Bonuses: stabattack 8, slashattack -2, crushattack 16, strengthbonus 13, prayerbonus 2. Matches the 2011 wiki Infobox Bonuses for these fields."
-sources = ["c.black_mace", "wb.black_mace"]
-status = "settled"
+claim = "Bonuses (2011 wiki Infobox Bonuses): stabattack +8, slashattack -2, crushattack +16, strengthbonus +13, prayerbonus +2; all others 0. Attack speed (aspeed) 5."
+sources = ["wb.black_mace"]
+status = "single"
+note = "647 server config (not a 2011 source): stabattack 8, slashattack -2, crushattack 16, strengthbonus 13, prayerbonus 2 (matches the wiki)."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
 id = "black_mace-weapon"
 section = "combat"
-claim = "Weapon: styles Pound (Accurate / Crush / Attack XP); Pummel (Aggressive / Crush / Strength XP); Spike (Controlled / Stab / Shared XP); Block (Defensive / Crush / Defence XP); attack rate 5 ticks."
+claim = "Weapon: styles Pound (Accurate / Crush / Attack XP); Pummel (Aggressive / Crush / Strength XP); Spike (Controlled / Stab / Shared XP); Block (Defensive / Crush / Defence XP)."
 sources = ["c.black_mace"]
 status = "settled"
 
 [[facts]]
-id = "black_mace-anim"
+id = "black_mace-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate 5 ticks"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
+
+[[facts]]
+id = "black_mace-anim-config"
 section = "animations"
-claim = "stabattack_anim human_blunt_spike; crushattack_anim human_blunt_pound; defend_anim human_blunt_block; stab_sound mace_stab; crush_sound mace_crush; param_0 equip_spiked."
-sources = ["c.black_mace"]
-status = "settled"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): stabattack_anim human_blunt_spike; crushattack_anim human_blunt_pound; defend_anim human_blunt_block; stab_sound mace_stab; crush_sound mace_crush; param_0 equip_spiked"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
 
 [[facts]]
 id = "bronze_mace-id"
 section = "identity"
-claim = "name \"Bronze mace\"; examine \"A spiky mace.\"; free-to-play; cost 18; weight 4lb; stockmarket yes; category weapon_spiked."
+claim = "name \"Bronze mace\"; free-to-play; cost 18; stockmarket yes."
 sources = ["c.bronze_mace"]
 status = "settled"
 ref = "obj:bronze_mace"
@@ -346,8 +388,18 @@ status = "settled"
 id = "bronze_mace-examine"
 section = "identity"
 claim = "Examine text \"A spiky mace.\"."
-sources = ["c.bronze_mace", "w.bronze_mace"]
-status = "settled"
+sources = ["w.bronze_mace"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
+id = "bronze_mace-weight"
+section = "identity"
+claim = "Weighs 1.79 kg."
+sources = ["w.bronze_mace"]
+status = "single"
+note = "647 server config (not a 2011 source): weight 4lb"
+needs = "a second 2011 source for the weight (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "bronze_mace-ops"
@@ -366,35 +418,50 @@ status = "settled"
 [[facts]]
 id = "bronze_mace-wear"
 section = "items"
-claim = "Worn in wearpos righthand."
-sources = ["c.bronze_mace"]
-status = "settled"
+claim = "Equipment slot: weapon."
+sources = ["wb.bronze_mace"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos righthand"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "bronze_mace-bonus"
 section = "bonuses"
-claim = "Bonuses: stabattack 1, slashattack -2, crushattack 6, strengthbonus 5, prayerbonus 1. Matches the 2011 wiki Infobox Bonuses for these fields."
-sources = ["c.bronze_mace", "wb.bronze_mace"]
-status = "settled"
+claim = "Bonuses (2011 wiki Infobox Bonuses): stabattack +1, slashattack -2, crushattack +6, strengthbonus +5, prayerbonus +1; all others 0. Attack speed (aspeed) 5."
+sources = ["wb.bronze_mace"]
+status = "single"
+note = "647 server config (not a 2011 source): stabattack 1, slashattack -2, crushattack 6, strengthbonus 5, prayerbonus 1 (matches the wiki)."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
 id = "bronze_mace-weapon"
 section = "combat"
-claim = "Weapon: styles Pound (Accurate / Crush / Attack XP); Pummel (Aggressive / Crush / Strength XP); Spike (Controlled / Stab / Shared XP); Block (Defensive / Crush / Defence XP); attack rate 5 ticks."
+claim = "Weapon: styles Pound (Accurate / Crush / Attack XP); Pummel (Aggressive / Crush / Strength XP); Spike (Controlled / Stab / Shared XP); Block (Defensive / Crush / Defence XP)."
 sources = ["c.bronze_mace"]
 status = "settled"
 
 [[facts]]
-id = "bronze_mace-anim"
+id = "bronze_mace-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate 5 ticks"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
+
+[[facts]]
+id = "bronze_mace-anim-config"
 section = "animations"
-claim = "stabattack_anim human_blunt_spike; crushattack_anim human_blunt_pound; defend_anim human_blunt_block; stab_sound mace_stab; crush_sound mace_crush; param_0 equip_spiked."
-sources = ["c.bronze_mace"]
-status = "settled"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): stabattack_anim human_blunt_spike; crushattack_anim human_blunt_pound; defend_anim human_blunt_block; stab_sound mace_stab; crush_sound mace_crush; param_0 equip_spiked"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
 
 [[facts]]
 id = "dragon_mace-id"
 section = "identity"
-claim = "name \"Dragon mace\"; examine \"A spiky mace.\"; members; cost 50000; weight 4lb; stockmarket yes; category weapon_spiked."
+claim = "name \"Dragon mace\"; members; cost 50000; stockmarket yes."
 sources = ["c.dragon_mace"]
 status = "settled"
 ref = "obj:dragon_mace"
@@ -410,8 +477,18 @@ status = "settled"
 id = "dragon_mace-examine"
 section = "identity"
 claim = "Examine text \"A spiky mace.\"."
-sources = ["c.dragon_mace", "w.dragon_mace"]
-status = "settled"
+sources = ["w.dragon_mace"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
+id = "dragon_mace-weight"
+section = "identity"
+claim = "Weighs 1.8 kg."
+sources = ["w.dragon_mace"]
+status = "single"
+note = "647 server config (not a 2011 source): weight 4lb"
+needs = "a second 2011 source for the weight (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "dragon_mace-ops"
@@ -430,9 +507,11 @@ status = "settled"
 [[facts]]
 id = "dragon_mace-wear"
 section = "items"
-claim = "Worn in wearpos righthand."
-sources = ["c.dragon_mace"]
-status = "settled"
+claim = "Equipment slot: weapon."
+sources = ["wb.dragon_mace"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos righthand"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "dragon_mace-req"
@@ -444,28 +523,41 @@ status = "settled"
 [[facts]]
 id = "dragon_mace-bonus"
 section = "bonuses"
-claim = "Bonuses: stabattack 40, slashattack -2, crushattack 60, strengthbonus 55, prayerbonus 5. Matches the 2011 wiki Infobox Bonuses for these fields."
-sources = ["c.dragon_mace", "wb.dragon_mace"]
-status = "settled"
+claim = "Bonuses (2011 wiki Infobox Bonuses): stabattack +40, slashattack -2, crushattack +60, strengthbonus +55, prayerbonus +5; all others 0. Attack speed (aspeed) 5."
+sources = ["wb.dragon_mace"]
+status = "single"
+note = "647 server config (not a 2011 source): stabattack 40, slashattack -2, crushattack 60, strengthbonus 55, prayerbonus 5 (matches the wiki)."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
 id = "dragon_mace-weapon"
 section = "combat"
-claim = "Weapon: styles Pound (Accurate / Crush / Attack XP); Pummel (Aggressive / Crush / Strength XP); Spike (Controlled / Stab / Shared XP); Block (Defensive / Crush / Defence XP); attack rate 5 ticks; special attack ^true."
+claim = "Weapon: styles Pound (Accurate / Crush / Attack XP); Pummel (Aggressive / Crush / Strength XP); Spike (Controlled / Stab / Shared XP); Block (Defensive / Crush / Defence XP)."
 sources = ["c.dragon_mace"]
 status = "settled"
 
 [[facts]]
-id = "dragon_mace-anim"
+id = "dragon_mace-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate 5 ticks; special attack ^true"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
+
+[[facts]]
+id = "dragon_mace-anim-config"
 section = "animations"
-claim = "stabattack_anim human_blunt_spike; crushattack_anim human_blunt_pound; defend_anim human_blunt_block; stab_sound mace_stab; crush_sound mace_crush; param_0 equip_spiked."
-sources = ["c.dragon_mace"]
-status = "settled"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): stabattack_anim human_blunt_spike; crushattack_anim human_blunt_pound; defend_anim human_blunt_block; stab_sound mace_stab; crush_sound mace_crush; param_0 equip_spiked"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
 
 [[facts]]
 id = "iron_mace-id"
 section = "identity"
-claim = "name \"Iron mace\"; examine \"A spiky mace.\"; free-to-play; cost 63; weight 4lb; stockmarket yes; category weapon_spiked."
+claim = "name \"Iron mace\"; free-to-play; cost 63; stockmarket yes."
 sources = ["c.iron_mace"]
 status = "settled"
 ref = "obj:iron_mace"
@@ -481,8 +573,18 @@ status = "settled"
 id = "iron_mace-examine"
 section = "identity"
 claim = "Examine text \"A spiky mace.\"."
-sources = ["c.iron_mace", "w.iron_mace"]
-status = "settled"
+sources = ["w.iron_mace"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
+id = "iron_mace-weight"
+section = "identity"
+claim = "Weighs 1.8 kg."
+sources = ["w.iron_mace"]
+status = "single"
+note = "647 server config (not a 2011 source): weight 4lb"
+needs = "a second 2011 source for the weight (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "iron_mace-ops"
@@ -501,35 +603,50 @@ status = "settled"
 [[facts]]
 id = "iron_mace-wear"
 section = "items"
-claim = "Worn in wearpos righthand."
-sources = ["c.iron_mace"]
-status = "settled"
+claim = "Equipment slot: weapon."
+sources = ["wb.iron_mace"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos righthand"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "iron_mace-bonus"
 section = "bonuses"
-claim = "Bonuses: stabattack 4, slashattack -2, crushattack 9, strengthbonus 7, prayerbonus 1. Matches the 2011 wiki Infobox Bonuses for these fields."
-sources = ["c.iron_mace", "wb.iron_mace"]
-status = "settled"
+claim = "Bonuses (2011 wiki Infobox Bonuses): stabattack +4, slashattack -2, crushattack +9, strengthbonus +7, prayerbonus +1; all others 0. Attack speed (aspeed) 5."
+sources = ["wb.iron_mace"]
+status = "single"
+note = "647 server config (not a 2011 source): stabattack 4, slashattack -2, crushattack 9, strengthbonus 7, prayerbonus 1 (matches the wiki)."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
 id = "iron_mace-weapon"
 section = "combat"
-claim = "Weapon: styles Pound (Accurate / Crush / Attack XP); Pummel (Aggressive / Crush / Strength XP); Spike (Controlled / Stab / Shared XP); Block (Defensive / Crush / Defence XP); attack rate 5 ticks."
+claim = "Weapon: styles Pound (Accurate / Crush / Attack XP); Pummel (Aggressive / Crush / Strength XP); Spike (Controlled / Stab / Shared XP); Block (Defensive / Crush / Defence XP)."
 sources = ["c.iron_mace"]
 status = "settled"
 
 [[facts]]
-id = "iron_mace-anim"
+id = "iron_mace-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate 5 ticks"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
+
+[[facts]]
+id = "iron_mace-anim-config"
 section = "animations"
-claim = "stabattack_anim human_blunt_spike; crushattack_anim human_blunt_pound; defend_anim human_blunt_block; stab_sound mace_stab; crush_sound mace_crush; param_0 equip_spiked."
-sources = ["c.iron_mace"]
-status = "settled"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): stabattack_anim human_blunt_spike; crushattack_anim human_blunt_pound; defend_anim human_blunt_block; stab_sound mace_stab; crush_sound mace_crush; param_0 equip_spiked"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
 
 [[facts]]
 id = "mithril_mace-id"
 section = "identity"
-claim = "name \"Mithril mace\"; examine \"A mithril mace.\"; free-to-play; cost 585; weight 56oz; stockmarket yes; category weapon_spiked."
+claim = "name \"Mithril mace\"; free-to-play; cost 585; stockmarket yes."
 sources = ["c.mithril_mace"]
 status = "settled"
 ref = "obj:mithril_mace"
@@ -544,18 +661,20 @@ status = "settled"
 [[facts]]
 id = "mithril_mace-examine"
 section = "identity"
-claim = "Examine text."
-status = "conflict"
-needs = "a dated recording of the examine text"
-sources = []
-
-[[facts.alternatives]]
-claim = "\"A mithril mace.\" (cache desc)"
-sources = ["c.mithril_mace"]
-
-[[facts.alternatives]]
-claim = "\"A spiky mace.\""
+claim = "Examine text \"A spiky mace.\"."
 sources = ["w.mithril_mace"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A mithril mace.\"; the 2011 wiki writes \"A spiky mace.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
+id = "mithril_mace-weight"
+section = "identity"
+claim = "Weighs 1 kg."
+sources = ["w.mithril_mace"]
+status = "single"
+note = "IMPL BUG: 647 server config weight is 56oz (1.58757 kg); the 2011 wiki gives 1 kg."
+needs = "a second 2011 source for the weight (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "mithril_mace-ops"
@@ -574,9 +693,11 @@ status = "settled"
 [[facts]]
 id = "mithril_mace-wear"
 section = "items"
-claim = "Worn in wearpos righthand."
-sources = ["c.mithril_mace"]
-status = "settled"
+claim = "Equipment slot: weapon."
+sources = ["wb.mithril_mace"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos righthand"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "mithril_mace-req"
@@ -588,28 +709,41 @@ status = "settled"
 [[facts]]
 id = "mithril_mace-bonus"
 section = "bonuses"
-claim = "Bonuses: stabattack 11, slashattack -2, crushattack 18, strengthbonus 16, prayerbonus 3. Matches the 2011 wiki Infobox Bonuses for these fields."
-sources = ["c.mithril_mace", "wb.mithril_mace"]
-status = "settled"
+claim = "Bonuses (2011 wiki Infobox Bonuses): stabattack +11, slashattack -2, crushattack +18, strengthbonus +16, prayerbonus +3; all others 0. Attack speed (aspeed) 5."
+sources = ["wb.mithril_mace"]
+status = "single"
+note = "647 server config (not a 2011 source): stabattack 11, slashattack -2, crushattack 18, strengthbonus 16, prayerbonus 3 (matches the wiki)."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
 id = "mithril_mace-weapon"
 section = "combat"
-claim = "Weapon: styles Pound (Accurate / Crush / Attack XP); Pummel (Aggressive / Crush / Strength XP); Spike (Controlled / Stab / Shared XP); Block (Defensive / Crush / Defence XP); attack rate 5 ticks."
+claim = "Weapon: styles Pound (Accurate / Crush / Attack XP); Pummel (Aggressive / Crush / Strength XP); Spike (Controlled / Stab / Shared XP); Block (Defensive / Crush / Defence XP)."
 sources = ["c.mithril_mace"]
 status = "settled"
 
 [[facts]]
-id = "mithril_mace-anim"
+id = "mithril_mace-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate 5 ticks"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
+
+[[facts]]
+id = "mithril_mace-anim-config"
 section = "animations"
-claim = "stabattack_anim human_blunt_spike; crushattack_anim human_blunt_pound; defend_anim human_blunt_block; stab_sound mace_stab; crush_sound mace_crush; param_0 equip_spiked."
-sources = ["c.mithril_mace"]
-status = "settled"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): stabattack_anim human_blunt_spike; crushattack_anim human_blunt_pound; defend_anim human_blunt_block; stab_sound mace_stab; crush_sound mace_crush; param_0 equip_spiked"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
 
 [[facts]]
 id = "rune_mace-id"
 section = "identity"
-claim = "name \"Rune mace\"; examine \"A rune mace.\"; free-to-play; cost 14400; weight 4lb; stockmarket yes; category weapon_spiked."
+claim = "name \"Rune mace\"; free-to-play; cost 14400; stockmarket yes."
 sources = ["c.rune_mace"]
 status = "settled"
 ref = "obj:rune_mace"
@@ -624,18 +758,20 @@ status = "settled"
 [[facts]]
 id = "rune_mace-examine"
 section = "identity"
-claim = "Examine text."
-status = "conflict"
-needs = "a dated recording of the examine text"
-sources = []
-
-[[facts.alternatives]]
-claim = "\"A rune mace.\" (cache desc)"
-sources = ["c.rune_mace"]
-
-[[facts.alternatives]]
-claim = "\"A spiky mace.\""
+claim = "Examine text \"A spiky mace.\"."
 sources = ["w.rune_mace"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A rune mace.\"; the 2011 wiki writes \"A spiky mace.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
+id = "rune_mace-weight"
+section = "identity"
+claim = "Weighs 1.79 kg."
+sources = ["w.rune_mace"]
+status = "single"
+note = "647 server config (not a 2011 source): weight 4lb"
+needs = "a second 2011 source for the weight (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "rune_mace-ops"
@@ -654,9 +790,11 @@ status = "settled"
 [[facts]]
 id = "rune_mace-wear"
 section = "items"
-claim = "Worn in wearpos righthand."
-sources = ["c.rune_mace"]
-status = "settled"
+claim = "Equipment slot: weapon."
+sources = ["wb.rune_mace"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos righthand"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "rune_mace-req"
@@ -668,28 +806,41 @@ status = "settled"
 [[facts]]
 id = "rune_mace-bonus"
 section = "bonuses"
-claim = "Bonuses: stabattack 20, slashattack -2, crushattack 39, strengthbonus 36, prayerbonus 4. Matches the 2011 wiki Infobox Bonuses for these fields."
-sources = ["c.rune_mace", "wb.rune_mace"]
-status = "settled"
+claim = "Bonuses (2011 wiki Infobox Bonuses): stabattack +20, slashattack -2, crushattack +39, strengthbonus +36, prayerbonus +4; all others 0. Attack speed (aspeed) 5."
+sources = ["wb.rune_mace"]
+status = "single"
+note = "647 server config (not a 2011 source): stabattack 20, slashattack -2, crushattack 39, strengthbonus 36, prayerbonus 4 (matches the wiki)."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
 id = "rune_mace-weapon"
 section = "combat"
-claim = "Weapon: styles Pound (Accurate / Crush / Attack XP); Pummel (Aggressive / Crush / Strength XP); Spike (Controlled / Stab / Shared XP); Block (Defensive / Crush / Defence XP); attack rate 5 ticks."
+claim = "Weapon: styles Pound (Accurate / Crush / Attack XP); Pummel (Aggressive / Crush / Strength XP); Spike (Controlled / Stab / Shared XP); Block (Defensive / Crush / Defence XP)."
 sources = ["c.rune_mace"]
 status = "settled"
 
 [[facts]]
-id = "rune_mace-anim"
+id = "rune_mace-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate 5 ticks"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
+
+[[facts]]
+id = "rune_mace-anim-config"
 section = "animations"
-claim = "stabattack_anim human_blunt_spike; crushattack_anim human_blunt_pound; defend_anim human_blunt_block; stab_sound mace_stab; crush_sound mace_crush; param_0 equip_spiked."
-sources = ["c.rune_mace"]
-status = "settled"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): stabattack_anim human_blunt_spike; crushattack_anim human_blunt_pound; defend_anim human_blunt_block; stab_sound mace_stab; crush_sound mace_crush; param_0 equip_spiked"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
 
 [[facts]]
 id = "steel_mace-id"
 section = "identity"
-claim = "name \"Steel mace\"; examine \"A steel mace.\"; free-to-play; cost 225; weight 4lb; stockmarket yes; category weapon_spiked."
+claim = "name \"Steel mace\"; free-to-play; cost 225; stockmarket yes."
 sources = ["c.steel_mace"]
 status = "settled"
 ref = "obj:steel_mace"
@@ -704,18 +855,20 @@ status = "settled"
 [[facts]]
 id = "steel_mace-examine"
 section = "identity"
-claim = "Examine text."
-status = "conflict"
-needs = "a dated recording of the examine text"
-sources = []
-
-[[facts.alternatives]]
-claim = "\"A steel mace.\" (cache desc)"
-sources = ["c.steel_mace"]
-
-[[facts.alternatives]]
-claim = "\"A spiky mace.\""
+claim = "Examine text \"A spiky mace.\"."
 sources = ["w.steel_mace"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A steel mace.\"; the 2011 wiki writes \"A spiky mace.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
+id = "steel_mace-weight"
+section = "identity"
+claim = "Weighs 1.79 kg."
+sources = ["w.steel_mace"]
+status = "single"
+note = "647 server config (not a 2011 source): weight 4lb"
+needs = "a second 2011 source for the weight (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "steel_mace-ops"
@@ -734,9 +887,11 @@ status = "settled"
 [[facts]]
 id = "steel_mace-wear"
 section = "items"
-claim = "Worn in wearpos righthand."
-sources = ["c.steel_mace"]
-status = "settled"
+claim = "Equipment slot: weapon."
+sources = ["wb.steel_mace"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos righthand"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "steel_mace-req"
@@ -748,23 +903,36 @@ status = "settled"
 [[facts]]
 id = "steel_mace-bonus"
 section = "bonuses"
-claim = "Bonuses: stabattack 7, slashattack -2, crushattack 13, strengthbonus 11, prayerbonus 2. Matches the 2011 wiki Infobox Bonuses for these fields."
-sources = ["c.steel_mace", "wb.steel_mace"]
-status = "settled"
+claim = "Bonuses (2011 wiki Infobox Bonuses): stabattack +7, slashattack -2, crushattack +13, strengthbonus +11, prayerbonus +2; all others 0. Attack speed (aspeed) 5."
+sources = ["wb.steel_mace"]
+status = "single"
+note = "647 server config (not a 2011 source): stabattack 7, slashattack -2, crushattack 13, strengthbonus 11, prayerbonus 2 (matches the wiki)."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
 id = "steel_mace-weapon"
 section = "combat"
-claim = "Weapon: styles Pound (Accurate / Crush / Attack XP); Pummel (Aggressive / Crush / Strength XP); Spike (Controlled / Stab / Shared XP); Block (Defensive / Crush / Defence XP); attack rate 5 ticks."
+claim = "Weapon: styles Pound (Accurate / Crush / Attack XP); Pummel (Aggressive / Crush / Strength XP); Spike (Controlled / Stab / Shared XP); Block (Defensive / Crush / Defence XP)."
 sources = ["c.steel_mace"]
 status = "settled"
 
 [[facts]]
-id = "steel_mace-anim"
+id = "steel_mace-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate 5 ticks"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
+
+[[facts]]
+id = "steel_mace-anim-config"
 section = "animations"
-claim = "stabattack_anim human_blunt_spike; crushattack_anim human_blunt_pound; defend_anim human_blunt_block; stab_sound mace_stab; crush_sound mace_crush; param_0 equip_spiked."
-sources = ["c.steel_mace"]
-status = "settled"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): stabattack_anim human_blunt_spike; crushattack_anim human_blunt_pound; defend_anim human_blunt_block; stab_sound mace_stab; crush_sound mace_crush; param_0 equip_spiked"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
 
 [[interactions]]
 id = "adamant_mace-opheld2"
@@ -772,8 +940,8 @@ element = "obj:adamant_mace"
 action = "opheld2 Wield"
 outcome = "unknown"
 status = "unknown"
-impl = "content/647/scripts/levelrequire/scripts/tier30.rs2:6"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier30.rs2:6"
 sources = []
 
 [[interactions]]
@@ -783,8 +951,8 @@ action = "opheld2 Wield below the level check @levelrequire_attack(30,)"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You are not a high enough level to use this item.\" then \"You need to have a ... level of N.\""
-impl = "content/647/scripts/levelrequire/scripts/tier30.rs2:6"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier30.rs2:6"
 sources = []
 
 [[interactions]]
@@ -794,8 +962,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -805,8 +973,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -816,17 +984,18 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
 id = "adamant_mace-examine-2"
 element = "obj:adamant_mace"
 action = "Examine (held, option 10)"
-outcome = "Shows the examine text \"An adamant mace.\"."
-sources = ["c.adamant_mace"]
-status = "settled"
+outcome = "Shows the examine text \"A spiky mace.\"."
+sources = ["w.adamant_mace"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -842,9 +1011,10 @@ impl = "content/647/scripts/player/scripts/pickup.rs2:6"
 id = "adamant_mace-gexamine"
 element = "obj:adamant_mace"
 action = "Examine (ground)"
-outcome = "Shows the examine text \"An adamant mace.\"."
-sources = ["c.adamant_mace"]
-status = "settled"
+outcome = "Shows the examine text \"A spiky mace.\"."
+sources = ["w.adamant_mace"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -860,9 +1030,10 @@ impl = "content/647/scripts/player/scripts/equip.rs2:40"
 id = "adamant_mace-worn-10"
 element = "obj:adamant_mace"
 action = "worn Examine (equipment tab, righthand)"
-outcome = "Shows the examine text \"An adamant mace.\"."
-sources = ["c.adamant_mace"]
-status = "settled"
+outcome = "Shows the examine text \"A spiky mace.\"."
+sources = ["w.adamant_mace"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]
@@ -881,8 +1052,8 @@ element = "obj:black_mace"
 action = "opheld2 Wield"
 outcome = "unknown"
 status = "unknown"
-impl = "content/647/scripts/levelrequire/scripts/tier10.rs2:5"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier10.rs2:5"
 sources = []
 
 [[interactions]]
@@ -892,8 +1063,8 @@ action = "opheld2 Wield below the level check @levelrequire_attack(10,)"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You are not a high enough level to use this item.\" then \"You need to have a ... level of N.\""
-impl = "content/647/scripts/levelrequire/scripts/tier10.rs2:5"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier10.rs2:5"
 sources = []
 
 [[interactions]]
@@ -903,8 +1074,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -914,8 +1085,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -925,8 +1096,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -934,8 +1105,9 @@ id = "black_mace-examine-2"
 element = "obj:black_mace"
 action = "Examine (held, option 10)"
 outcome = "Shows the examine text \"A spiky mace.\"."
-sources = ["c.black_mace"]
-status = "settled"
+sources = ["w.black_mace"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -952,8 +1124,9 @@ id = "black_mace-gexamine"
 element = "obj:black_mace"
 action = "Examine (ground)"
 outcome = "Shows the examine text \"A spiky mace.\"."
-sources = ["c.black_mace"]
-status = "settled"
+sources = ["w.black_mace"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -970,8 +1143,9 @@ id = "black_mace-worn-10"
 element = "obj:black_mace"
 action = "worn Examine (equipment tab, righthand)"
 outcome = "Shows the examine text \"A spiky mace.\"."
-sources = ["c.black_mace"]
-status = "settled"
+sources = ["w.black_mace"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]
@@ -990,8 +1164,8 @@ element = "obj:bronze_mace"
 action = "opheld2 Wield"
 outcome = "unknown"
 status = "unknown"
-impl = "content/647/scripts/levelrequire/scripts/tier1.rs2:6"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier1.rs2:6"
 sources = []
 
 [[interactions]]
@@ -1001,8 +1175,8 @@ action = "opheld2 Wield below the level check @levelrequire_attack(1,)"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You are not a high enough level to use this item.\" then \"You need to have a ... level of N.\""
-impl = "content/647/scripts/levelrequire/scripts/tier1.rs2:6"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier1.rs2:6"
 sources = []
 
 [[interactions]]
@@ -1012,8 +1186,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -1023,8 +1197,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -1034,8 +1208,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -1043,8 +1217,9 @@ id = "bronze_mace-examine-2"
 element = "obj:bronze_mace"
 action = "Examine (held, option 10)"
 outcome = "Shows the examine text \"A spiky mace.\"."
-sources = ["c.bronze_mace"]
-status = "settled"
+sources = ["w.bronze_mace"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -1061,8 +1236,9 @@ id = "bronze_mace-gexamine"
 element = "obj:bronze_mace"
 action = "Examine (ground)"
 outcome = "Shows the examine text \"A spiky mace.\"."
-sources = ["c.bronze_mace"]
-status = "settled"
+sources = ["w.bronze_mace"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -1079,8 +1255,9 @@ id = "bronze_mace-worn-10"
 element = "obj:bronze_mace"
 action = "worn Examine (equipment tab, righthand)"
 outcome = "Shows the examine text \"A spiky mace.\"."
-sources = ["c.bronze_mace"]
-status = "settled"
+sources = ["w.bronze_mace"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]
@@ -1099,8 +1276,8 @@ element = "obj:dragon_mace"
 action = "opheld2 Wield"
 outcome = "unknown"
 status = "unknown"
-impl = "content/647/scripts/levelrequire/scripts/tier60.rs2:4"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier60.rs2:4"
 sources = []
 
 [[interactions]]
@@ -1110,8 +1287,8 @@ action = "opheld2 Wield below the level check @levelrequire_heroes_quest_attack(
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You are not a high enough level to use this item.\" then \"You need to have a ... level of N.\""
-impl = "content/647/scripts/levelrequire/scripts/tier60.rs2:4"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier60.rs2:4"
 sources = []
 
 [[interactions]]
@@ -1121,8 +1298,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -1132,8 +1309,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -1143,8 +1320,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -1152,8 +1329,9 @@ id = "dragon_mace-examine-2"
 element = "obj:dragon_mace"
 action = "Examine (held, option 10)"
 outcome = "Shows the examine text \"A spiky mace.\"."
-sources = ["c.dragon_mace"]
-status = "settled"
+sources = ["w.dragon_mace"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -1170,8 +1348,9 @@ id = "dragon_mace-gexamine"
 element = "obj:dragon_mace"
 action = "Examine (ground)"
 outcome = "Shows the examine text \"A spiky mace.\"."
-sources = ["c.dragon_mace"]
-status = "settled"
+sources = ["w.dragon_mace"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -1188,8 +1367,9 @@ id = "dragon_mace-worn-10"
 element = "obj:dragon_mace"
 action = "worn Examine (equipment tab, righthand)"
 outcome = "Shows the examine text \"A spiky mace.\"."
-sources = ["c.dragon_mace"]
-status = "settled"
+sources = ["w.dragon_mace"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]
@@ -1208,8 +1388,8 @@ element = "obj:iron_mace"
 action = "opheld2 Wield"
 outcome = "unknown"
 status = "unknown"
-impl = "content/647/scripts/levelrequire/scripts/tier1.rs2:32"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier1.rs2:32"
 sources = []
 
 [[interactions]]
@@ -1219,8 +1399,8 @@ action = "opheld2 Wield below the level check @levelrequire_attack(1,)"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You are not a high enough level to use this item.\" then \"You need to have a ... level of N.\""
-impl = "content/647/scripts/levelrequire/scripts/tier1.rs2:32"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier1.rs2:32"
 sources = []
 
 [[interactions]]
@@ -1230,8 +1410,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -1241,8 +1421,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -1252,8 +1432,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -1261,8 +1441,9 @@ id = "iron_mace-examine-2"
 element = "obj:iron_mace"
 action = "Examine (held, option 10)"
 outcome = "Shows the examine text \"A spiky mace.\"."
-sources = ["c.iron_mace"]
-status = "settled"
+sources = ["w.iron_mace"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -1279,8 +1460,9 @@ id = "iron_mace-gexamine"
 element = "obj:iron_mace"
 action = "Examine (ground)"
 outcome = "Shows the examine text \"A spiky mace.\"."
-sources = ["c.iron_mace"]
-status = "settled"
+sources = ["w.iron_mace"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -1297,8 +1479,9 @@ id = "iron_mace-worn-10"
 element = "obj:iron_mace"
 action = "worn Examine (equipment tab, righthand)"
 outcome = "Shows the examine text \"A spiky mace.\"."
-sources = ["c.iron_mace"]
-status = "settled"
+sources = ["w.iron_mace"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]
@@ -1317,8 +1500,8 @@ element = "obj:mithril_mace"
 action = "opheld2 Wield"
 outcome = "unknown"
 status = "unknown"
-impl = "content/647/scripts/levelrequire/scripts/tier20.rs2:6"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier20.rs2:6"
 sources = []
 
 [[interactions]]
@@ -1328,8 +1511,8 @@ action = "opheld2 Wield below the level check @levelrequire_attack(20,)"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You are not a high enough level to use this item.\" then \"You need to have a ... level of N.\""
-impl = "content/647/scripts/levelrequire/scripts/tier20.rs2:6"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier20.rs2:6"
 sources = []
 
 [[interactions]]
@@ -1339,8 +1522,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -1350,8 +1533,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -1361,17 +1544,18 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
 id = "mithril_mace-examine-2"
 element = "obj:mithril_mace"
 action = "Examine (held, option 10)"
-outcome = "Shows the examine text \"A mithril mace.\"."
-sources = ["c.mithril_mace"]
-status = "settled"
+outcome = "Shows the examine text \"A spiky mace.\"."
+sources = ["w.mithril_mace"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -1387,9 +1571,10 @@ impl = "content/647/scripts/player/scripts/pickup.rs2:6"
 id = "mithril_mace-gexamine"
 element = "obj:mithril_mace"
 action = "Examine (ground)"
-outcome = "Shows the examine text \"A mithril mace.\"."
-sources = ["c.mithril_mace"]
-status = "settled"
+outcome = "Shows the examine text \"A spiky mace.\"."
+sources = ["w.mithril_mace"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -1405,9 +1590,10 @@ impl = "content/647/scripts/player/scripts/equip.rs2:40"
 id = "mithril_mace-worn-10"
 element = "obj:mithril_mace"
 action = "worn Examine (equipment tab, righthand)"
-outcome = "Shows the examine text \"A mithril mace.\"."
-sources = ["c.mithril_mace"]
-status = "settled"
+outcome = "Shows the examine text \"A spiky mace.\"."
+sources = ["w.mithril_mace"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]
@@ -1426,8 +1612,8 @@ element = "obj:rune_mace"
 action = "opheld2 Wield"
 outcome = "unknown"
 status = "unknown"
-impl = "content/647/scripts/levelrequire/scripts/tier40.rs2:6"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier40.rs2:6"
 sources = []
 
 [[interactions]]
@@ -1437,8 +1623,8 @@ action = "opheld2 Wield below the level check @levelrequire_attack(40,)"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You are not a high enough level to use this item.\" then \"You need to have a ... level of N.\""
-impl = "content/647/scripts/levelrequire/scripts/tier40.rs2:6"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier40.rs2:6"
 sources = []
 
 [[interactions]]
@@ -1448,8 +1634,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -1459,8 +1645,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -1470,17 +1656,18 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
 id = "rune_mace-examine-2"
 element = "obj:rune_mace"
 action = "Examine (held, option 10)"
-outcome = "Shows the examine text \"A rune mace.\"."
-sources = ["c.rune_mace"]
-status = "settled"
+outcome = "Shows the examine text \"A spiky mace.\"."
+sources = ["w.rune_mace"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -1496,9 +1683,10 @@ impl = "content/647/scripts/player/scripts/pickup.rs2:6"
 id = "rune_mace-gexamine"
 element = "obj:rune_mace"
 action = "Examine (ground)"
-outcome = "Shows the examine text \"A rune mace.\"."
-sources = ["c.rune_mace"]
-status = "settled"
+outcome = "Shows the examine text \"A spiky mace.\"."
+sources = ["w.rune_mace"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -1514,9 +1702,10 @@ impl = "content/647/scripts/player/scripts/equip.rs2:40"
 id = "rune_mace-worn-10"
 element = "obj:rune_mace"
 action = "worn Examine (equipment tab, righthand)"
-outcome = "Shows the examine text \"A rune mace.\"."
-sources = ["c.rune_mace"]
-status = "settled"
+outcome = "Shows the examine text \"A spiky mace.\"."
+sources = ["w.rune_mace"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]
@@ -1535,8 +1724,8 @@ element = "obj:steel_mace"
 action = "opheld2 Wield"
 outcome = "unknown"
 status = "unknown"
-impl = "content/647/scripts/levelrequire/scripts/tier5.rs2:6"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier5.rs2:6"
 sources = []
 
 [[interactions]]
@@ -1546,8 +1735,8 @@ action = "opheld2 Wield below the level check @levelrequire_attack(5,)"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You are not a high enough level to use this item.\" then \"You need to have a ... level of N.\""
-impl = "content/647/scripts/levelrequire/scripts/tier5.rs2:6"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier5.rs2:6"
 sources = []
 
 [[interactions]]
@@ -1557,8 +1746,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -1568,8 +1757,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -1579,17 +1768,18 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
 id = "steel_mace-examine-2"
 element = "obj:steel_mace"
 action = "Examine (held, option 10)"
-outcome = "Shows the examine text \"A steel mace.\"."
-sources = ["c.steel_mace"]
-status = "settled"
+outcome = "Shows the examine text \"A spiky mace.\"."
+sources = ["w.steel_mace"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -1605,9 +1795,10 @@ impl = "content/647/scripts/player/scripts/pickup.rs2:6"
 id = "steel_mace-gexamine"
 element = "obj:steel_mace"
 action = "Examine (ground)"
-outcome = "Shows the examine text \"A steel mace.\"."
-sources = ["c.steel_mace"]
-status = "settled"
+outcome = "Shows the examine text \"A spiky mace.\"."
+sources = ["w.steel_mace"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -1623,9 +1814,10 @@ impl = "content/647/scripts/player/scripts/equip.rs2:40"
 id = "steel_mace-worn-10"
 element = "obj:steel_mace"
 action = "worn Examine (equipment tab, righthand)"
-outcome = "Shows the examine text \"A steel mace.\"."
-sources = ["c.steel_mace"]
-status = "settled"
+outcome = "Shows the examine text \"A spiky mace.\"."
+sources = ["w.steel_mace"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]

@@ -35,22 +35,42 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Roavar after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "werewolfinnkeeper-identity"
 section = "identity"
-claim = "name 'Roavar'; examine 'Seems a jolly chap.'; ops: 1=Talk-to, 3=Trade; size 1; wander 5"
+claim = "name 'Roavar'; ops: 1=Talk-to, 3=Trade; size 1"
 sources = ["c-werewolfinnkeeper"]
 status = "settled"
 
 [[facts]]
+id = "werewolfinnkeeper-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 5"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "werewolfinnkeeper-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"Seems a jolly chap.\""
+needs = "a 2011 source for the examine text"
+sources = []
+
+[[facts]]
 id = "werewolfinnkeeper-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 3493,3471"
-sources = ["c-werewolfinnkeeper"]
-status = "settled"
+claim = "Where werewolfinnkeeper spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 3493,3471; rs-pack also packs the n group of square(s) 54_54 into the client maps archive (listed in pack/map.pack), and those group ids come from the 2011 cache index, but the text was committed in the 647 import and is not checked against the 2011 data"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "werewolfinnkeeper-op1"

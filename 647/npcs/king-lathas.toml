@@ -35,22 +35,42 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of King Lathas after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "king_lathas-identity"
 section = "identity"
-claim = "name 'King Lathas'; examine 'King Lathas of East Ardougne.'; ops: 1=Talk-to; size 1; wander 2"
+claim = "name 'King Lathas'; ops: 1=Talk-to; size 1"
 sources = ["c-king_lathas"]
 status = "settled"
 
 [[facts]]
+id = "king_lathas-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 2"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "king_lathas-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"King Lathas of East Ardougne.\""
+needs = "a 2011 source for the examine text"
+sources = []
+
+[[facts]]
 id = "king_lathas-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L1 2577,3298"
-sources = ["c-king_lathas"]
-status = "settled"
+claim = "Where king_lathas spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L1 2577,3298; rs-pack also packs the n group of square(s) 40_51 into the client maps archive (listed in pack/map.pack), and those group ids come from the 2011 cache index, but the text was committed in the 647 import and is not checked against the 2011 data"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "king_lathas-op1"

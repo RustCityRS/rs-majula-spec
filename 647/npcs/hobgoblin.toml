@@ -257,7 +257,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Hobgoblin after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -285,44 +285,126 @@ gapkind = "wiki drop item missing from our table"
 [[facts]]
 id = "hobgoblin-identity"
 section = "identity"
-claim = "name 'Hobgoblin'; examine 'An ugly, smelly creature.'; ops: 2=Attack; size 1; wander 15; max range 17; huntmode cowardly; huntrange 1"
+claim = "name 'Hobgoblin'; ops: 2=Attack; size 1"
 sources = ["c-hobgoblin"]
 status = "settled"
+
+[[facts]]
+id = "hobgoblin-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 15; max range 17; huntmode cowardly; huntrange 1"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "hobgoblin-examine"
+section = "identity"
+claim = "Examine text \"An ugly, smelly creature.\"."
+sources = ["wiki-hobgoblin"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "hobgoblin-combat"
 section = "combat"
-claim = "level 28; hitpoints 290; attack 22; defence 24; strength 24; damagetype ^crush_style"
+claim = "level 28"
 sources = ["c-hobgoblin"]
 status = "settled"
+
+[[facts]]
+id = "hobgoblin-lp"
+section = "combat"
+claim = "Life points: one of 280, 290, 490, 510 (the wiki page covers several variants)."
+sources = ["wiki-hobgoblin"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 290"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "hobgoblin-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 22; defence 24; strength 24; damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "hobgoblin-anims"
 section = "animations"
-claim = "bas bas_1631; attack_anim hobgoblin_attackunarmed; defend_anim hobgoblin_block; death_anim hobgoblin_death; attack_sound goblin_attack; defend_sound goblin_champion_attack; death_sound goblin_death"
+claim = "bas bas_1631"
 sources = ["c-hobgoblin"]
 status = "settled"
+
+[[facts]]
+id = "hobgoblin-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim hobgoblin_attackunarmed; defend_anim hobgoblin_block; death_anim hobgoblin_death; attack_sound goblin_attack; defend_sound goblin_champion_attack; death_sound goblin_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "hobgoblin-spawns"
 section = "spawns"
-claim = "65 spawn(s) in maps/n*.jm2 (level x,z): L0 2445,3362; L0 2447,3361; L0 2503,3730; L0 2513,9569; L0 2515,9568; L0 2515,9571; L0 2515,9573; L0 2519,9561; L0 2519,9571; L0 2522,9561; L0 2526,3739; L0 2529,9555; L0 2533,9556; L0 2566,9632; L0 2573,9626; L0 2576,4460; L0 2576,4462; L0 2579,4458; L0 2579,4461; L0 2579,4463; L0 2581,4460; L0 2581,4462; L0 2787,3013; L0 2791,3012; L0 2794,3012; L0 2818,3291; L0 2822,3282; L0 2822,3288; L0 2824,3298; L0 2834,3305; L0 3010,9578; L0 3010,9593; L0 3010,9595; L0 3011,9579; L0 3014,3787; L0 3015,3813; L0 3016,9578; L0 3016,9594; L0 3017,3781; L0 3017,3793; L0 3017,3803; L0 3019,3789; L0 3019,3798; L0 3020,3809; L0 3022,3805; L0 3024,3781; L0 3024,3796; L0 3024,3812; L0 3026,3791; L0 3027,3797; L0 3027,3804; L0 3028,3809; L0 3031,3795; L0 3031,3802; L0 3033,3785; L0 3033,3811; L0 3035,3806; L0 3036,3795; L0 3036,3800; L0 3038,3809; L0 3044,3802; L0 3046,3797; L0 3122,9874; L0 3126,9875; L0 3469,9797"
-sources = ["c-hobgoblin"]
-status = "settled"
+claim = "Where hobgoblin spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 65 spawn(s) in our maps/n*.jm2 (level x,z): L0 2445,3362; L0 2447,3361; L0 2503,3730; L0 2513,9569; L0 2515,9568; L0 2515,9571; L0 2515,9573; L0 2519,9561; L0 2519,9571; L0 2522,9561; L0 2526,3739; L0 2529,9555; L0 2533,9556; L0 2566,9632; L0 2573,9626; L0 2576,4460; L0 2576,4462; L0 2579,4458; L0 2579,4461; L0 2579,4463; L0 2581,4460; L0 2581,4462; L0 2787,3013; L0 2791,3012; L0 2794,3012; L0 2818,3291; L0 2822,3282; L0 2822,3288; L0 2824,3298; L0 2834,3305; L0 3010,9578; L0 3010,9593; L0 3010,9595; L0 3011,9579; L0 3014,3787; L0 3015,3813; L0 3016,9578; L0 3016,9594; L0 3017,3781; L0 3017,3793; L0 3017,3803; L0 3019,3789; L0 3019,3798; L0 3020,3809; L0 3022,3805; L0 3024,3781; L0 3024,3796; L0 3024,3812; L0 3026,3791; L0 3027,3797; L0 3027,3804; L0 3028,3809; L0 3031,3795; L0 3031,3802; L0 3033,3785; L0 3033,3811; L0 3035,3806; L0 3036,3795; L0 3036,3800; L0 3038,3809; L0 3044,3802; L0 3046,3797; L0 3122,9874; L0 3126,9875; L0 3469,9797"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "hobgoblin_armed-identity"
 section = "identity"
-claim = "name 'Hobgoblin'; examine 'An ugly, smelly creature wielding a spear.'; ops: 2=Attack; size 1; wander 3; max range 5; huntmode cowardly; huntrange 1"
+claim = "name 'Hobgoblin'; ops: 2=Attack; size 1"
 sources = ["c-hobgoblin_armed"]
 status = "settled"
 
 [[facts]]
+id = "hobgoblin_armed-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 3; max range 5; huntmode cowardly; huntrange 1"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "hobgoblin_armed-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"An ugly, smelly creature wielding a spear.\"; the 2011 wiki Hobgoblin lists 2 examine texts and none is this one: \"An ugly, smelly creature.\" | \"An ugly, smelly creature with a spear.\""
+needs = "a 2011 source for the examine text"
+sources = []
+
+[[facts]]
 id = "hobgoblin_armed-combat"
 section = "combat"
-claim = "level 42; hitpoints 490; attack 33; defence 36; strength 31; attackbonus 8; strengthbonus 10; stabdefence 1; slashdefence 1; damagetype ^stab_style; attackrate 6"
+claim = "level 42; attackbonus 8; strengthbonus 10; stabdefence 1; slashdefence 1"
 sources = ["c-hobgoblin_armed"]
 status = "settled"
+
+[[facts]]
+id = "hobgoblin_armed-lp"
+section = "combat"
+claim = "Life points: one of 280, 290, 490, 510 (the wiki page covers several variants)."
+sources = ["wiki-hobgoblin"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 490"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "hobgoblin_armed-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 33; defence 36; strength 31; damagetype ^stab_style; attackrate 6"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "hobgoblin_armed-void"
@@ -335,149 +417,332 @@ needs = "a May 2011 source; Void is 634"
 [[facts]]
 id = "hobgoblin_armed-anims"
 section = "animations"
-claim = "bas bas_1632; attack_anim hobgoblin_attack; defend_anim hobgoblin_block; death_anim hobgoblin_death; attack_sound goblin_attack; defend_sound goblin_champion_attack; death_sound goblin_death"
+claim = "bas bas_1632"
 sources = ["c-hobgoblin_armed"]
 status = "settled"
+
+[[facts]]
+id = "hobgoblin_armed-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim hobgoblin_attack; defend_anim hobgoblin_block; death_anim hobgoblin_death; attack_sound goblin_attack; defend_sound goblin_champion_attack; death_sound goblin_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "hobgoblin_armed-spawns"
 section = "spawns"
-claim = "17 spawn(s) in maps/n*.jm2 (level x,z): L0 2443,3359; L0 2445,3359; L0 2446,3357; L0 2448,3329; L0 2448,3331; L0 2451,3330; L0 2653,3720; L0 2654,3729; L0 2659,3733; L0 2669,3725; L0 2675,3731; L0 2684,3730; L0 3019,9591; L0 3118,9871; L0 3123,9879; L0 3128,9876; L0 3469,9796"
-sources = ["c-hobgoblin_armed"]
-status = "settled"
+claim = "Where hobgoblin_armed spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 17 spawn(s) in our maps/n*.jm2 (level x,z): L0 2443,3359; L0 2445,3359; L0 2446,3357; L0 2448,3329; L0 2448,3331; L0 2451,3330; L0 2653,3720; L0 2654,3729; L0 2659,3733; L0 2669,3725; L0 2675,3731; L0 2684,3730; L0 3019,9591; L0 3118,9871; L0 3123,9879; L0 3128,9876; L0 3469,9796"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "hobgoblin_2685-identity"
 section = "identity"
-claim = "name 'Hobgoblin'; ops: 2=Attack; size 1; wander 15; max range 17; huntmode cowardly; huntrange 1"
+claim = "name 'Hobgoblin'; ops: 2=Attack; size 1"
 sources = ["c-hobgoblin_2685"]
 status = "settled"
+
+[[facts]]
+id = "hobgoblin_2685-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 15; max range 17; huntmode cowardly; huntrange 1"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
 
 [[facts]]
 id = "hobgoblin_2685-combat"
 section = "combat"
-claim = "level 28; hitpoints 290; attack 22; defence 24; strength 24; damagetype ^crush_style"
+claim = "level 28"
 sources = ["c-hobgoblin_2685"]
 status = "settled"
+
+[[facts]]
+id = "hobgoblin_2685-lp"
+section = "combat"
+claim = "Life points: one of 280, 290, 490, 510 (the wiki page covers several variants)."
+sources = ["wiki-hobgoblin"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 290"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "hobgoblin_2685-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 22; defence 24; strength 24; damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "hobgoblin_2685-anims"
 section = "animations"
-claim = "bas bas_1631; attack_anim hobgoblin_attackunarmed; defend_anim hobgoblin_block; death_anim hobgoblin_death; attack_sound goblin_attack; defend_sound goblin_champion_attack; death_sound goblin_death"
+claim = "bas bas_1631"
 sources = ["c-hobgoblin_2685"]
 status = "settled"
+
+[[facts]]
+id = "hobgoblin_2685-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim hobgoblin_attackunarmed; defend_anim hobgoblin_block; death_anim hobgoblin_death; attack_sound goblin_attack; defend_sound goblin_champion_attack; death_sound goblin_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "hobgoblin_2685-spawns"
 section = "spawns"
-claim = "4 spawn(s) in maps/n*.jm2 (level x,z): L0 2905,3295; L0 2906,3288; L0 2912,3279; L0 2920,3266"
-sources = ["c-hobgoblin_2685"]
-status = "settled"
+claim = "Where hobgoblin_2685 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 4 spawn(s) in our maps/n*.jm2 (level x,z): L0 2905,3295; L0 2906,3288; L0 2912,3279; L0 2920,3266"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "hobgoblin_2686-identity"
 section = "identity"
-claim = "name 'Hobgoblin'; ops: 2=Attack; size 1; wander 15; max range 17; huntmode cowardly; huntrange 1"
+claim = "name 'Hobgoblin'; ops: 2=Attack; size 1"
 sources = ["c-hobgoblin_2686"]
 status = "settled"
+
+[[facts]]
+id = "hobgoblin_2686-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 15; max range 17; huntmode cowardly; huntrange 1"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
 
 [[facts]]
 id = "hobgoblin_2686-combat"
 section = "combat"
-claim = "level 28; hitpoints 290; attack 22; defence 24; strength 24; damagetype ^crush_style"
+claim = "level 28"
 sources = ["c-hobgoblin_2686"]
 status = "settled"
+
+[[facts]]
+id = "hobgoblin_2686-lp"
+section = "combat"
+claim = "Life points: one of 280, 290, 490, 510 (the wiki page covers several variants)."
+sources = ["wiki-hobgoblin"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 290"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "hobgoblin_2686-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 22; defence 24; strength 24; damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "hobgoblin_2686-anims"
 section = "animations"
-claim = "bas bas_1631; attack_anim hobgoblin_attackunarmed; defend_anim hobgoblin_block; death_anim hobgoblin_death; attack_sound goblin_attack; defend_sound goblin_champion_attack; death_sound goblin_death"
+claim = "bas bas_1631"
 sources = ["c-hobgoblin_2686"]
 status = "settled"
+
+[[facts]]
+id = "hobgoblin_2686-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim hobgoblin_attackunarmed; defend_anim hobgoblin_block; death_anim hobgoblin_death; attack_sound goblin_attack; defend_sound goblin_champion_attack; death_sound goblin_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "hobgoblin_2686-spawns"
 section = "spawns"
-claim = "2 spawn(s) in maps/n*.jm2 (level x,z): L0 2909,3285; L0 2915,3273"
-sources = ["c-hobgoblin_2686"]
-status = "settled"
+claim = "Where hobgoblin_2686 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 2 spawn(s) in our maps/n*.jm2 (level x,z): L0 2909,3285; L0 2915,3273"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "hobgoblin_2687-identity"
 section = "identity"
-claim = "name 'Hobgoblin'; ops: 2=Attack; size 1; wander 15; max range 17; huntmode cowardly; huntrange 1"
+claim = "name 'Hobgoblin'; ops: 2=Attack; size 1"
 sources = ["c-hobgoblin_2687"]
 status = "settled"
+
+[[facts]]
+id = "hobgoblin_2687-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 15; max range 17; huntmode cowardly; huntrange 1"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
 
 [[facts]]
 id = "hobgoblin_2687-combat"
 section = "combat"
-claim = "level 28; hitpoints 290; attack 22; defence 24; strength 24; damagetype ^crush_style"
+claim = "level 28"
 sources = ["c-hobgoblin_2687"]
 status = "settled"
+
+[[facts]]
+id = "hobgoblin_2687-lp"
+section = "combat"
+claim = "Life points: one of 280, 290, 490, 510 (the wiki page covers several variants)."
+sources = ["wiki-hobgoblin"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 290"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "hobgoblin_2687-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 22; defence 24; strength 24; damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "hobgoblin_2687-anims"
 section = "animations"
-claim = "bas bas_1631; attack_anim hobgoblin_attackunarmed; defend_anim hobgoblin_block; death_anim hobgoblin_death; attack_sound goblin_attack; defend_sound goblin_champion_attack; death_sound goblin_death"
+claim = "bas bas_1631"
 sources = ["c-hobgoblin_2687"]
 status = "settled"
+
+[[facts]]
+id = "hobgoblin_2687-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim hobgoblin_attackunarmed; defend_anim hobgoblin_block; death_anim hobgoblin_death; attack_sound goblin_attack; defend_sound goblin_champion_attack; death_sound goblin_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "hobgoblin_2687-spawns"
 section = "spawns"
-claim = "3 spawn(s) in maps/n*.jm2 (level x,z): L0 2908,3291; L0 2909,3282; L0 2917,3269"
-sources = ["c-hobgoblin_2687"]
-status = "settled"
+claim = "Where hobgoblin_2687 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 3 spawn(s) in our maps/n*.jm2 (level x,z): L0 2908,3291; L0 2909,3282; L0 2917,3269"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "hobgoblin_2688-identity"
 section = "identity"
-claim = "name 'Hobgoblin'; ops: 2=Attack; size 1; wander 3; max range 5; huntmode cowardly; huntrange 1"
+claim = "name 'Hobgoblin'; ops: 2=Attack; size 1"
 sources = ["c-hobgoblin_2688"]
 status = "settled"
+
+[[facts]]
+id = "hobgoblin_2688-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 3; max range 5; huntmode cowardly; huntrange 1"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
 
 [[facts]]
 id = "hobgoblin_2688-combat"
 section = "combat"
-claim = "level 28; hitpoints 490; attack 33; defence 36; strength 31; attackbonus 8; strengthbonus 10; stabdefence 1; slashdefence 1; damagetype ^stab_style; attackrate 6"
+claim = "level 28; attackbonus 8; strengthbonus 10; stabdefence 1; slashdefence 1"
 sources = ["c-hobgoblin_2688"]
 status = "settled"
+
+[[facts]]
+id = "hobgoblin_2688-lp"
+section = "combat"
+claim = "Life points: one of 280, 290, 490, 510 (the wiki page covers several variants)."
+sources = ["wiki-hobgoblin"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 490"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "hobgoblin_2688-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 33; defence 36; strength 31; damagetype ^stab_style; attackrate 6"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "hobgoblin_2688-anims"
 section = "animations"
-claim = "bas bas_1632; attack_anim hobgoblin_attack; defend_anim hobgoblin_block; death_anim hobgoblin_death; attack_sound goblin_attack; defend_sound goblin_champion_attack; death_sound goblin_death"
+claim = "bas bas_1632"
 sources = ["c-hobgoblin_2688"]
 status = "settled"
+
+[[facts]]
+id = "hobgoblin_2688-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim hobgoblin_attack; defend_anim hobgoblin_block; death_anim hobgoblin_death; attack_sound goblin_attack; defend_sound goblin_champion_attack; death_sound goblin_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "hobgoblin_2688-spawns"
 section = "spawns"
-claim = "9 spawn(s) in maps/n*.jm2 (level x,z): L0 2313,5103; L0 2315,5105; L0 2316,5109; L0 2318,5104; L0 2694,9687; L0 2696,9689; L0 2697,9693; L0 2699,9688; L0 2909,3294"
-sources = ["c-hobgoblin_2688"]
-status = "settled"
+claim = "Where hobgoblin_2688 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 9 spawn(s) in our maps/n*.jm2 (level x,z): L0 2313,5103; L0 2315,5105; L0 2316,5109; L0 2318,5104; L0 2694,9687; L0 2696,9689; L0 2697,9693; L0 2699,9688; L0 2909,3294"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "hobgoblin_3583-identity"
 section = "identity"
-claim = "name 'Hobgoblin'; examine 'He doesn't look very welcoming.'; ops: 2=Attack; size 1"
+claim = "name 'Hobgoblin'; ops: 2=Attack; size 1"
 sources = ["c-hobgoblin_3583"]
 status = "settled"
+
+[[facts]]
+id = "hobgoblin_3583-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"He doesn't look very welcoming.\"; the 2011 wiki Hobgoblin lists 2 examine texts and none is this one: \"An ugly, smelly creature.\" | \"An ugly, smelly creature with a spear.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "hobgoblin_3583-anims"
 section = "animations"
-claim = "bas bas_1631; attack_anim hobgoblin_attackunarmed; defend_anim hobgoblin_block; death_anim hobgoblin_death; attack_sound goblin_attack; defend_sound goblin_champion_attack; death_sound goblin_death"
+claim = "bas bas_1631"
 sources = ["c-hobgoblin_3583"]
 status = "settled"
 
 [[facts]]
+id = "hobgoblin_3583-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim hobgoblin_attackunarmed; defend_anim hobgoblin_block; death_anim hobgoblin_death; attack_sound goblin_attack; defend_sound goblin_champion_attack; death_sound goblin_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
+
+[[facts]]
 id = "hobgoblin_3583-spawns"
 section = "spawns"
-claim = "no spawn of hobgoblin_3583 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-hobgoblin_3583"]
-status = "settled"
+claim = "Where hobgoblin_3583 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of hobgoblin_3583 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "hobgoblin_4898-identity"
@@ -489,37 +754,67 @@ status = "settled"
 [[facts]]
 id = "hobgoblin_4898-anims"
 section = "animations"
-claim = "bas bas_1632; attack_anim hobgoblin_attack; defend_anim hobgoblin_block; death_anim hobgoblin_death; attack_sound goblin_attack; defend_sound goblin_champion_attack; death_sound goblin_death"
+claim = "bas bas_1632"
 sources = ["c-hobgoblin_4898"]
 status = "settled"
+
+[[facts]]
+id = "hobgoblin_4898-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim hobgoblin_attack; defend_anim hobgoblin_block; death_anim hobgoblin_death; attack_sound goblin_attack; defend_sound goblin_champion_attack; death_sound goblin_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "hobgoblin_4898-spawns"
 section = "spawns"
-claim = "no spawn of hobgoblin_4898 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-hobgoblin_4898"]
-status = "settled"
+claim = "Where hobgoblin_4898 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of hobgoblin_4898 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "hobgoblin_6275-identity"
 section = "identity"
-claim = "name 'Hobgoblin'; examine 'An ugly, smelly creature.'; ops: 2=Attack; size 1"
+claim = "name 'Hobgoblin'; ops: 2=Attack; size 1"
 sources = ["c-hobgoblin_6275"]
 status = "settled"
+
+[[facts]]
+id = "hobgoblin_6275-examine"
+section = "identity"
+claim = "Examine text \"An ugly, smelly creature.\"."
+sources = ["wiki-hobgoblin"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "hobgoblin_6275-anims"
 section = "animations"
-claim = "bas bas_1631; attack_anim hobgoblin_attackunarmed; defend_anim hobgoblin_block; death_anim hobgoblin_death; attack_sound goblin_attack; defend_sound goblin_champion_attack; death_sound goblin_death"
+claim = "bas bas_1631"
 sources = ["c-hobgoblin_6275"]
 status = "settled"
 
 [[facts]]
+id = "hobgoblin_6275-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim hobgoblin_attackunarmed; defend_anim hobgoblin_block; death_anim hobgoblin_death; attack_sound goblin_attack; defend_sound goblin_champion_attack; death_sound goblin_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
+
+[[facts]]
 id = "hobgoblin_6275-spawns"
 section = "spawns"
-claim = "11 spawn(s) in maps/n*.jm2 (level x,z): L2 2854,5313; L2 2855,5312; L2 2856,5314; L2 2869,5344; L2 2870,5343; L2 2870,5345; L2 2876,5318; L2 2878,5317; L2 2878,5319; L2 2879,5318; L2 2879,5321"
-sources = ["c-hobgoblin_6275"]
-status = "settled"
+claim = "Where hobgoblin_6275 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 11 spawn(s) in our maps/n*.jm2 (level x,z): L2 2854,5313; L2 2855,5312; L2 2856,5314; L2 2869,5344; L2 2870,5343; L2 2870,5345; L2 2876,5318; L2 2878,5317; L2 2878,5319; L2 2879,5318; L2 2879,5321"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "hobgoblin_10236-identity"
@@ -531,16 +826,27 @@ status = "settled"
 [[facts]]
 id = "hobgoblin_10236-anims"
 section = "animations"
-claim = "bas bas_1632; attack_anim hobgoblin_attack; defend_anim hobgoblin_block; death_anim hobgoblin_death; attack_sound goblin_attack; defend_sound goblin_champion_attack; death_sound goblin_death"
+claim = "bas bas_1632"
 sources = ["c-hobgoblin_10236"]
 status = "settled"
 
 [[facts]]
+id = "hobgoblin_10236-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim hobgoblin_attack; defend_anim hobgoblin_block; death_anim hobgoblin_death; attack_sound goblin_attack; defend_sound goblin_champion_attack; death_sound goblin_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
+
+[[facts]]
 id = "hobgoblin_10236-spawns"
 section = "spawns"
-claim = "no spawn of hobgoblin_10236 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-hobgoblin_10236"]
-status = "settled"
+claim = "Where hobgoblin_10236 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of hobgoblin_10236 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "hobgoblin_10237-identity"
@@ -552,16 +858,27 @@ status = "settled"
 [[facts]]
 id = "hobgoblin_10237-anims"
 section = "animations"
-claim = "bas bas_1632; attack_anim hobgoblin_attack; defend_anim hobgoblin_block; death_anim hobgoblin_death; attack_sound goblin_attack; defend_sound goblin_champion_attack; death_sound goblin_death"
+claim = "bas bas_1632"
 sources = ["c-hobgoblin_10237"]
 status = "settled"
 
 [[facts]]
+id = "hobgoblin_10237-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim hobgoblin_attack; defend_anim hobgoblin_block; death_anim hobgoblin_death; attack_sound goblin_attack; defend_sound goblin_champion_attack; death_sound goblin_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
+
+[[facts]]
 id = "hobgoblin_10237-spawns"
 section = "spawns"
-claim = "no spawn of hobgoblin_10237 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-hobgoblin_10237"]
-status = "settled"
+claim = "Where hobgoblin_10237 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of hobgoblin_10237 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "hobgoblin_10238-identity"
@@ -573,16 +890,27 @@ status = "settled"
 [[facts]]
 id = "hobgoblin_10238-anims"
 section = "animations"
-claim = "bas bas_1632; attack_anim hobgoblin_attack; defend_anim hobgoblin_block; death_anim hobgoblin_death; attack_sound goblin_attack; defend_sound goblin_champion_attack; death_sound goblin_death"
+claim = "bas bas_1632"
 sources = ["c-hobgoblin_10238"]
 status = "settled"
 
 [[facts]]
+id = "hobgoblin_10238-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim hobgoblin_attack; defend_anim hobgoblin_block; death_anim hobgoblin_death; attack_sound goblin_attack; defend_sound goblin_champion_attack; death_sound goblin_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
+
+[[facts]]
 id = "hobgoblin_10238-spawns"
 section = "spawns"
-claim = "no spawn of hobgoblin_10238 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-hobgoblin_10238"]
-status = "settled"
+claim = "Where hobgoblin_10238 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of hobgoblin_10238 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "hobgoblin_10239-identity"
@@ -594,16 +922,27 @@ status = "settled"
 [[facts]]
 id = "hobgoblin_10239-anims"
 section = "animations"
-claim = "bas bas_1632; attack_anim hobgoblin_attack; defend_anim hobgoblin_block; death_anim hobgoblin_death; attack_sound goblin_attack; defend_sound goblin_champion_attack; death_sound goblin_death"
+claim = "bas bas_1632"
 sources = ["c-hobgoblin_10239"]
 status = "settled"
 
 [[facts]]
+id = "hobgoblin_10239-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim hobgoblin_attack; defend_anim hobgoblin_block; death_anim hobgoblin_death; attack_sound goblin_attack; defend_sound goblin_champion_attack; death_sound goblin_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
+
+[[facts]]
 id = "hobgoblin_10239-spawns"
 section = "spawns"
-claim = "no spawn of hobgoblin_10239 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-hobgoblin_10239"]
-status = "settled"
+claim = "Where hobgoblin_10239 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of hobgoblin_10239 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "hobgoblin_10240-identity"
@@ -615,16 +954,27 @@ status = "settled"
 [[facts]]
 id = "hobgoblin_10240-anims"
 section = "animations"
-claim = "bas bas_1632; attack_anim hobgoblin_attack; defend_anim hobgoblin_block; death_anim hobgoblin_death; attack_sound goblin_attack; defend_sound goblin_champion_attack; death_sound goblin_death"
+claim = "bas bas_1632"
 sources = ["c-hobgoblin_10240"]
 status = "settled"
 
 [[facts]]
+id = "hobgoblin_10240-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim hobgoblin_attack; defend_anim hobgoblin_block; death_anim hobgoblin_death; attack_sound goblin_attack; defend_sound goblin_champion_attack; death_sound goblin_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
+
+[[facts]]
 id = "hobgoblin_10240-spawns"
 section = "spawns"
-claim = "no spawn of hobgoblin_10240 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-hobgoblin_10240"]
-status = "settled"
+claim = "Where hobgoblin_10240 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of hobgoblin_10240 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "hobgoblin_10241-identity"
@@ -636,16 +986,27 @@ status = "settled"
 [[facts]]
 id = "hobgoblin_10241-anims"
 section = "animations"
-claim = "bas bas_1632; attack_anim hobgoblin_attack; defend_anim hobgoblin_block; death_anim hobgoblin_death; attack_sound goblin_attack; defend_sound goblin_champion_attack; death_sound goblin_death"
+claim = "bas bas_1632"
 sources = ["c-hobgoblin_10241"]
 status = "settled"
 
 [[facts]]
+id = "hobgoblin_10241-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim hobgoblin_attack; defend_anim hobgoblin_block; death_anim hobgoblin_death; attack_sound goblin_attack; defend_sound goblin_champion_attack; death_sound goblin_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
+
+[[facts]]
 id = "hobgoblin_10241-spawns"
 section = "spawns"
-claim = "no spawn of hobgoblin_10241 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-hobgoblin_10241"]
-status = "settled"
+claim = "Where hobgoblin_10241 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of hobgoblin_10241 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "hobgoblin_10242-identity"
@@ -657,16 +1018,27 @@ status = "settled"
 [[facts]]
 id = "hobgoblin_10242-anims"
 section = "animations"
-claim = "bas bas_1632; attack_anim hobgoblin_attack; defend_anim hobgoblin_block; death_anim hobgoblin_death; attack_sound goblin_attack; defend_sound goblin_champion_attack; death_sound goblin_death"
+claim = "bas bas_1632"
 sources = ["c-hobgoblin_10242"]
 status = "settled"
 
 [[facts]]
+id = "hobgoblin_10242-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim hobgoblin_attack; defend_anim hobgoblin_block; death_anim hobgoblin_death; attack_sound goblin_attack; defend_sound goblin_champion_attack; death_sound goblin_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
+
+[[facts]]
 id = "hobgoblin_10242-spawns"
 section = "spawns"
-claim = "no spawn of hobgoblin_10242 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-hobgoblin_10242"]
-status = "settled"
+claim = "Where hobgoblin_10242 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of hobgoblin_10242 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "hobgoblin_10243-identity"
@@ -678,16 +1050,27 @@ status = "settled"
 [[facts]]
 id = "hobgoblin_10243-anims"
 section = "animations"
-claim = "bas bas_1632; attack_anim hobgoblin_attack; defend_anim hobgoblin_block; death_anim hobgoblin_death; attack_sound goblin_attack; defend_sound goblin_champion_attack; death_sound goblin_death"
+claim = "bas bas_1632"
 sources = ["c-hobgoblin_10243"]
 status = "settled"
 
 [[facts]]
+id = "hobgoblin_10243-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim hobgoblin_attack; defend_anim hobgoblin_block; death_anim hobgoblin_death; attack_sound goblin_attack; defend_sound goblin_champion_attack; death_sound goblin_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
+
+[[facts]]
 id = "hobgoblin_10243-spawns"
 section = "spawns"
-claim = "no spawn of hobgoblin_10243 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-hobgoblin_10243"]
-status = "settled"
+claim = "Where hobgoblin_10243 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of hobgoblin_10243 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "hobgoblin_10244-identity"
@@ -699,16 +1082,27 @@ status = "settled"
 [[facts]]
 id = "hobgoblin_10244-anims"
 section = "animations"
-claim = "bas bas_1632; attack_anim hobgoblin_attack; defend_anim hobgoblin_block; death_anim hobgoblin_death; attack_sound goblin_attack; defend_sound goblin_champion_attack; death_sound goblin_death"
+claim = "bas bas_1632"
 sources = ["c-hobgoblin_10244"]
 status = "settled"
 
 [[facts]]
+id = "hobgoblin_10244-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim hobgoblin_attack; defend_anim hobgoblin_block; death_anim hobgoblin_death; attack_sound goblin_attack; defend_sound goblin_champion_attack; death_sound goblin_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
+
+[[facts]]
 id = "hobgoblin_10244-spawns"
 section = "spawns"
-claim = "no spawn of hobgoblin_10244 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-hobgoblin_10244"]
-status = "settled"
+claim = "Where hobgoblin_10244 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of hobgoblin_10244 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "hobgoblin_10245-identity"
@@ -720,16 +1114,27 @@ status = "settled"
 [[facts]]
 id = "hobgoblin_10245-anims"
 section = "animations"
-claim = "bas bas_1632; attack_anim hobgoblin_attack; defend_anim hobgoblin_block; death_anim hobgoblin_death; attack_sound goblin_attack; defend_sound goblin_champion_attack; death_sound goblin_death"
+claim = "bas bas_1632"
 sources = ["c-hobgoblin_10245"]
 status = "settled"
 
 [[facts]]
+id = "hobgoblin_10245-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim hobgoblin_attack; defend_anim hobgoblin_block; death_anim hobgoblin_death; attack_sound goblin_attack; defend_sound goblin_champion_attack; death_sound goblin_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
+
+[[facts]]
 id = "hobgoblin_10245-spawns"
 section = "spawns"
-claim = "no spawn of hobgoblin_10245 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-hobgoblin_10245"]
-status = "settled"
+claim = "Where hobgoblin_10245 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of hobgoblin_10245 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[interactions]]
 id = "hobgoblin-op2"

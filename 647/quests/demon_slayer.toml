@@ -12,6 +12,14 @@ debugname = "demon_slayer"
 code = ["content/647/scripts/areas/area_draynor/scripts", "content/647/scripts/areas/area_varrock/scripts", "content/647/scripts/npc/scripts", "content/647/scripts/quests/quest_demon/scripts"]
 
 [[sources]]
+id = "wiki-f2p-quest-list"
+kind = "wiki"
+ref = "List of quests/Free-to-play, revid 540834"
+date = "2011-04-16"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=540834"
+note = "Sets the members flag above: this quest is on the free-to-play list (cache quest configs carry no members flag)."
+
+[[sources]]
 id = "cache-quest"
 kind = "cache"
 ref = "quest:demon_slayer"
@@ -226,7 +234,7 @@ impl = "content/647/scripts/quests/quest_demon/scripts/demon_slayer.rs2:67"
 id = "req-members"
 section = "requirements"
 claim = "Free-to-play quest."
-sources = ["wiki-quest"]
+sources = ["wiki-quest", "wiki-f2p-quest-list"]
 status = "single"
 needs = "A second dated source (RuneHQ or Jagex KB on Wayback, or a recording on a free world); the cache quest has no members flag."
 
@@ -3414,3 +3422,482 @@ impl = "content/647/scripts/quests/quest_demon/scripts/demon_slayer.rs2:130"
 sources = ["rec-unknown-2011-04-20", "rec-CzpxQIPYvak", "rec-KcMmuQWuJGs", "rec-pN4EMsNEtPs", "rec-bHxrbaUN3AI"]
 note = "With the comma, as the 2011-04-20 recording shows it (YouTube bHxrbaUN3AI, 344s).; rec-CzpxQIPYvak 507s (OCR 0.98, ocr read); rec-KcMmuQWuJGs 236s (OCR 1.00, ocr read); rec-pN4EMsNEtPs 279s (OCR 1.00, ocr read); rec-bHxrbaUN3AI 344s (OCR 0.96, ocr read)"
 status = "settled"
+
+[[interactions]]
+id = "demon-click-1"
+element = "loc:loc_31759 (kitchen drain)"
+action = "op Search Drain"
+when = "demonslayer_main = 0 (not started)"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 recording of searching the drain before the quest"
+impl = "content/647/scripts/quests/quest_demon/scripts/demon_slayer.rs2:67"
+
+[[interactions]]
+id = "demon-click-2"
+element = "loc:loc_31759 (kitchen drain)"
+action = "op Search Drain"
+when = "key hunt, key still in the drain, player has no bucket of water"
+outcome = "Player's lines are shown (ours: 'That must be the key Sir Prysin dropped.' then 'I don't seem to be able to reach it...')."
+status = "unknown"
+note = "The recording shows only that the menu entry is 'Search Drain' (-1fM548eOfc @229); the player's lines after it are not read."
+needs = "a 2011 recording that shows the player's lines after Search on the drain"
+impl = "content/647/scripts/quests/quest_demon/scripts/demon_slayer.rs2:67"
+
+[[interactions]]
+id = "demon-click-3"
+element = "loc:loc_31759 (kitchen drain)"
+action = "op Search Drain"
+when = "key already washed down, taken, or Silverlight owned"
+outcome = "unknown"
+status = "unknown"
+note = "Our message 'Nothing interesting seems to have been dropped down here today.' is a 289 line, not a 2011 source."
+needs = "a 2011 recording of Search on an empty drain"
+impl = "content/647/scripts/quests/quest_demon/scripts/demon_slayer.rs2:67"
+
+[[interactions]]
+id = "demon-click-4"
+element = "loc:loc_31759 (kitchen drain)"
+action = "use bucket of water on the drain"
+when = "key hunt, key in drain"
+outcome = "Message 'You pour the liquid down the drain.' The player then says: 'Okay, I think I've washed the key down into the sewer. I'd better go down and get it.'"
+status = "settled"
+note = "Message at KcMmuQWuJGs @151, CzpxQIPYvak @471; the player's line at KcMmuQWuJGs @149 and -1fM548eOfc @229. Whether the bucket becomes empty is not read."
+impl = "content/647/scripts/quests/quest_demon/scripts/demon_slayer.rs2:81"
+sources = ["rec-KcMmuQWuJGs", "rec-CzpxQIPYvak", "rec--1fM548eOfc"]
+
+[[interactions]]
+id = "demon-click-5"
+element = "loc:loc_31759 (kitchen drain)"
+action = "use jug of water on the drain"
+when = "key hunt, key in drain"
+outcome = "The jug is poured out and the key is washed down, as with the bucket."
+status = "single"
+note = "Wiki: 'Use a bucket or a jug on any water source and use the resulting filled item on the drain.' Our code also accepts a bowl of water; no 2011 source lists the bowl."
+needs = "a recording of using a jug on the drain, and of the bowl"
+impl = "content/647/scripts/quests/quest_demon/scripts/demon_slayer.rs2:81"
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "demon-click-6"
+element = "loc:loc_31759 (kitchen drain)"
+action = "use water on the drain"
+when = "quest not started, or key already washed, taken or Silverlight owned"
+outcome = "unknown"
+status = "unknown"
+note = "Our code still pours the liquid and says nothing about a key."
+needs = "a 2011 recording of pouring water down the drain with no key in it"
+impl = "content/647/scripts/quests/quest_demon/scripts/demon_slayer.rs2:81"
+
+[[interactions]]
+id = "demon-click-7"
+element = "loc:loc_31759 (kitchen drain)"
+action = "use a non-water item on the drain"
+when = "any"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 recording of using another item on the drain"
+impl = "content/647/scripts/quests/quest_demon/scripts/demon_slayer.rs2:81"
+
+[[interactions]]
+id = "demon-click-8"
+element = "loc:bucket (palace kitchen upstairs)"
+action = "take the bucket spawn"
+when = "need an empty bucket"
+outcome = "The player picks up an empty bucket."
+status = "single"
+note = "Wiki: 'there is a bucket spawn upstairs above the downstairs kitchen.'"
+needs = "a recording of the spawn location and the message"
+impl_gap = "IMPL GAP: the bucket spawn is a map spawn, not read in these scripts."
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "demon-click-9"
+element = "loc:fountain"
+action = "use bucket on a water source"
+when = "empty bucket"
+outcome = "Message 'You fill the bucket from the fountain.'"
+status = "settled"
+note = "KcMmuQWuJGs @0 and many later frames; bHxrbaUN3AI @318."
+impl_gap = "IMPL GAP: generic water-source use, not in the quest scripts; not checked."
+sources = ["rec-KcMmuQWuJGs", "rec-bHxrbaUN3AI", "rec--1fM548eOfc"]
+
+[[interactions]]
+id = "demon-click-10"
+element = "loc:loc_31759 manhole near kitchen (Varrock sewer entrance)"
+action = "op Open Manhole"
+when = "any"
+outcome = "Message 'You pull back the cover from over the manhole.' The manhole opens."
+status = "settled"
+note = "KcMmuQWuJGs @211; menu entry 'Open Manhole' at -1fM548eOfc @241."
+impl_gap = "IMPL GAP: not in the quest scripts; the Varrock manhole's handler is not located (only the Ardougne one is in content/647/scripts)."
+sources = ["rec-KcMmuQWuJGs", "rec--1fM548eOfc"]
+
+[[interactions]]
+id = "demon-click-11"
+element = "loc:open manhole"
+action = "op Climb-down"
+when = "manhole open"
+outcome = "Message 'You climb down through the manhole.' The player enters the Varrock sewer."
+status = "settled"
+note = "KcMmuQWuJGs @252; 60-ZxBEixc4 @166."
+impl_gap = "IMPL GAP: not in the quest scripts; handler not located."
+sources = ["rec-KcMmuQWuJGs", "rec-60-ZxBEixc4"]
+
+[[interactions]]
+id = "demon-click-12"
+element = "loc:loc_17431 (sewer key)"
+action = "op Take (rusty key)"
+when = "key washed down, free inventory slot"
+outcome = "A box 'You pick up an old, rusty key.' and the key enters the inventory."
+status = "settled"
+note = "KcMmuQWuJGs @236, -1fM548eOfc @255, pN4EMsNEtPs @279."
+impl = "content/647/scripts/quests/quest_demon/scripts/demon_slayer.rs2:119"
+sources = ["rec-KcMmuQWuJGs", "rec--1fM548eOfc", "rec-pN4EMsNEtPs"]
+
+[[interactions]]
+id = "demon-click-13"
+element = "loc:loc_17431 (sewer key)"
+action = "op Take (rusty key)"
+when = "key washed down, inventory full"
+outcome = "unknown"
+status = "unknown"
+note = "Our code shows the standard full-inventory message."
+needs = "a 2011 recording of taking the key with a full inventory"
+impl = "content/647/scripts/quests/quest_demon/scripts/demon_slayer.rs2:119"
+
+[[interactions]]
+id = "demon-click-14"
+element = "loc:loc_17431 (sewer key)"
+action = "op Take (rusty key)"
+when = "key not washed down yet"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 recording of clicking the sewer tile before the key is washed down"
+impl = "content/647/scripts/quests/quest_demon/scripts/demon_slayer.rs2:119"
+
+[[interactions]]
+id = "demon-click-15"
+element = "item:silverlight_key_3 (rusty key)"
+action = "lose the key (drop, die, bank-lose)"
+when = "key not owned afterwards"
+outcome = "The key is back in the drain, so the player can wash it down again."
+status = "unknown"
+note = "Our code puts it back (from the Void 634 destroy text, not a 2011 source)."
+needs = "a 2011 source for what happens when the first key is lost"
+impl = "content/647/scripts/quests/quest_demon/scripts/demon_slayer.rs2:111"
+
+[[interactions]]
+id = "demon-click-16"
+element = "npc:traiborn"
+action = "give 25 sets of bones"
+when = "asked for bones, carrying 25 unnoted bones"
+outcome = "Message box 'You give Traiborn 25 sets of bones.' then box 'Traiborn hands you a key.' The bones are removed and the key is added."
+status = "settled"
+note = "'You give Traiborn 25 sets of bones.' at KcMmuQWuJGs @326 and pN4EMsNEtPs @374; 'Traiborn hands you a key.' at KcMmuQWuJGs @333, pN4EMsNEtPs @382, bHxrbaUN3AI @419."
+impl = "content/647/scripts/areas/area_draynor/scripts/traiborn.rs2:179"
+sources = ["rec-KcMmuQWuJGs", "rec-pN4EMsNEtPs", "rec--1fM548eOfc"]
+
+[[interactions]]
+id = "demon-click-17"
+element = "npc:traiborn"
+action = "give bones in part"
+when = "carrying fewer than 25 bones"
+outcome = "Box 'You give Traiborn N sets of bones.' for the number handed in; Traiborn keeps counting."
+status = "settled"
+note = "bHxrbaUN3AI @412 shows 'You give Traiborn 1 set of bones.' (singular)."
+needs = "a second recording of a part hand-in"
+impl = "content/647/scripts/areas/area_draynor/scripts/traiborn.rs2:179"
+sources = ["rec-bHxrbaUN3AI"]
+
+[[interactions]]
+id = "demon-click-18"
+element = "npc:traiborn"
+action = "key given"
+when = "25 bones in, inventory full"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 recording of Traiborn's key with a full inventory"
+impl = "content/647/scripts/areas/area_draynor/scripts/traiborn.rs2:179"
+
+[[interactions]]
+id = "demon-click-19"
+element = "npc:traiborn"
+action = "use bones on Traiborn"
+when = "bones, quest asked"
+outcome = "unknown"
+status = "unknown"
+needs = "whether use-with bones works, or only the dialogue 'I have some bones'"
+impl = "content/647/scripts/areas/area_draynor/scripts/traiborn.rs2:48"
+
+[[interactions]]
+id = "demon-click-20"
+element = "npc:captain_rovin"
+action = "ask for the key"
+when = "stage reached; free inventory slot"
+outcome = "Box 'Captain Rovin hands you a key.' and the key enters the inventory."
+status = "settled"
+note = "CzpxQIPYvak @371, KcMmuQWuJGs @459."
+impl = "content/647/scripts/areas/area_varrock/scripts/captain_rovin.rs2:5"
+sources = ["rec-CzpxQIPYvak", "rec-KcMmuQWuJGs"]
+
+[[interactions]]
+id = "demon-click-21"
+element = "npc:captain_rovin"
+action = "ask for the key"
+when = "inventory full"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 recording of Rovin's key with a full inventory"
+impl = "content/647/scripts/areas/area_varrock/scripts/captain_rovin.rs2:5"
+
+[[interactions]]
+id = "demon-click-22"
+element = "npc:sir_prysin"
+action = "give the three keys"
+when = "carrying all three keys, free slot"
+outcome = "Prysin's sword-case animation plays; box 'Sir Prysin hands you a shiny sword.' and Silverlight enters the inventory. The three keys are taken."
+status = "settled"
+note = "'Sir Prysin hands you a shiny sword.' CzpxQIPYvak @662, KcMmuQWuJGs @508, pN4EMsNEtPs @419, bHxrbaUN3AI @483. Wiki: Silverlight given after the three keys."
+impl = "content/647/scripts/areas/area_varrock/scripts/sir_prysin.rs2:204"
+sources = ["rec-CzpxQIPYvak", "rec-KcMmuQWuJGs", "rec-pN4EMsNEtPs", "rec-bHxrbaUN3AI"]
+
+[[interactions]]
+id = "demon-click-23"
+element = "npc:sir_prysin"
+action = "give the three keys"
+when = "inventory full"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 recording of Prysin's hand-over with a full inventory"
+impl = "content/647/scripts/areas/area_varrock/scripts/sir_prysin.rs2:204"
+
+[[interactions]]
+id = "demon-click-24"
+element = "npc:sir_prysin"
+action = "ask for Silverlight again"
+when = "quest not complete, Silverlight lost"
+outcome = "He hands over Silverlight again for free, just once."
+status = "single"
+note = "Wiki: 'If you do die, you can go back to Sir Prysin and he will hand Silverlight over, just this once, for free.'"
+needs = "a recording of the replacement"
+impl = "content/647/scripts/areas/area_varrock/scripts/sir_prysin.rs2:21"
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "demon-click-25"
+element = "npc:sir_prysin"
+action = "ask for Silverlight again"
+when = "quest complete, Silverlight lost"
+outcome = "He sells a new Silverlight for 500 coins."
+status = "single"
+note = "Wiki: 'If you lose Silverlight, you can buy a new one from Sir Prysin for 500 coins.'"
+needs = "a recording of the purchase and its text"
+impl = "content/647/scripts/areas/area_varrock/scripts/sir_prysin.rs2:21"
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "demon-click-26"
+element = "npc:sir_prysin"
+action = "use Silverlight on Sir Prysin"
+when = "quest complete"
+outcome = "The player says 'I have one of the keys!' (as the wiki words it)."
+status = "single"
+note = "Wiki trivia, which says the line is the same text as for keys. Likely an old bug."
+needs = "a recording of using Silverlight on him"
+impl_gap = "IMPL GAP: no use-with handler for Silverlight on Sir Prysin."
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "demon-click-27"
+element = "npc:delrith"
+action = "attack Delrith"
+when = "not wielding Silverlight"
+outcome = "The attack is refused; the player says a line telling them to wield Silverlight first."
+status = "settled"
+note = "KcMmuQWuJGs @709 reads '...a newly summoned demon. I'd better wield Silverlight first.' The left end of the OCR line is cut off. IMPL BUG: our message is 'Maybe I'd better wield silverlight first.' with a lower-case s; the recording shows a capital S."
+impl = "content/647/scripts/skill_combat/scripts/npc/npc_combat.rs2:190"
+sources = ["rec-KcMmuQWuJGs"]
+
+[[interactions]]
+id = "demon-click-28"
+element = "zone:stone circle (Varrock south-east)"
+action = "walk into the circle"
+when = "key hunt, Silverlight owned, cutscene not seen"
+outcome = "The cutscene plays: Denath 'Arise, O Mighty Delrith! Bring destruction to this soft, weak city!', Delrith rises, Denath 'Ha ha ha! At last you are free, my demonic brother!...', then 'Not Silverlight! Delrith is not ready yet!' and 'I've got to get out of here.' The wizards then attack."
+status = "settled"
+note = "bHxrbaUN3AI @516-536, KcMmuQWuJGs and -1fM548eOfc show the same lines."
+impl = "content/647/scripts/quests/quest_demon/scripts/delrith.rs2:36"
+sources = ["rec-KcMmuQWuJGs", "rec--1fM548eOfc", "rec-bHxrbaUN3AI"]
+
+[[interactions]]
+id = "demon-click-29"
+element = "zone:stone circle"
+action = "walk into the circle"
+when = "cutscene already seen"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 recording of a second visit (cutscene skipped or replayed?)"
+impl = "content/647/scripts/quests/quest_demon/scripts/delrith.rs2:274"
+
+[[interactions]]
+id = "demon-click-30"
+element = "zone:stone circle"
+action = "walk into the circle"
+when = "not on the quest, or no Silverlight"
+outcome = "unknown"
+status = "unknown"
+note = "Wiki trivia describes an earlier version where Delrith walked there unattackable; not 2011-05."
+needs = "a 2011 recording of walking into the circle without Silverlight"
+impl = "content/647/scripts/quests/quest_demon/scripts/delrith.rs2:46"
+
+[[interactions]]
+id = "demon-click-31"
+element = "npc:delrith"
+action = "attack in melee"
+when = "wielding Silverlight"
+outcome = "Combat: level 27, 70 life points, max hit 10; the wizards (one level 20, two level 7) fight too; single-combat area."
+status = "single"
+needs = "a recording of the fight confirming the figures"
+impl = "content/647/scripts/quests/quest_demon/scripts/delrith.rs2:380"
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "demon-click-32"
+element = "npc:delrith"
+action = "attack with magic or ranged"
+when = "any"
+outcome = "The attack is not allowed."
+status = "single"
+note = "Wiki: 'You cannot attack Delrith with magic or ranged attacks.' KcMmuQWuJGs @644-653 shows autocast with 'You do not have enough air runes' only."
+needs = "the refusal message"
+impl = "content/647/scripts/skill_combat/scripts/npc/npc_combat.rs2:308"
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "demon-click-33"
+element = "npc:delrith"
+action = "Delrith reaches 0 life points"
+when = "fight won"
+outcome = "He collapses and becomes the weakened Delrith, with the Banish option."
+status = "single"
+note = "Wiki: 'he will collapse onto the ground. Click to \"Banish\" him'."
+needs = "a recording of the collapse and the menu"
+impl = "content/647/scripts/quests/quest_demon/scripts/delrith.rs2:380"
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "demon-click-34"
+element = "npc:weakened_delrith"
+action = "op Banish"
+when = "weakened, key hunt"
+outcome = "The player says 'Now, what was that incantation again?' then picks five words from a menu."
+status = "settled"
+note = "Wally's and the player's line at -1fM548eOfc @135 and similar; the recordings show the player saying the five words aloud, ending with an exclamation mark."
+impl = "content/647/scripts/quests/quest_demon/scripts/delrith.rs2:393"
+sources = ["rec-KcMmuQWuJGs", "rec-pN4EMsNEtPs", "rec-bHxrbaUN3AI"]
+
+[[interactions]]
+id = "demon-click-35"
+element = "npc:weakened_delrith"
+action = "pick the correct five words in order"
+when = "correct incantation"
+outcome = "Boxes 'Delrith is sucked into the vortex...' and '...back into the dark dimension from whence he came.' The quest completes."
+status = "settled"
+note = "Vortex: pN4EMsNEtPs @569, 60-ZxBEixc4 @415, -1fM548eOfc @437. Second box: KcMmuQWuJGs @700, bHxrbaUN3AI @584. Our second line is spelled 'dimension from which he came'; the recording reads 'whence he came'. IMPL BUG if so."
+impl = "content/647/scripts/quests/quest_demon/scripts/delrith.rs2:430"
+sources = ["rec-KcMmuQWuJGs", "rec-pN4EMsNEtPs", "rec-bHxrbaUN3AI", "rec-60-ZxBEixc4", "rec--1fM548eOfc"]
+
+[[interactions]]
+id = "demon-click-36"
+element = "npc:weakened_delrith"
+action = "pick a wrong word order"
+when = "wrong incantation"
+outcome = "Delrith is revived and the fight resumes until he is defeated again."
+status = "single"
+note = "Wiki. Our box 'The vortex collapses. That was the wrong incantation.' is not in any 2011 source."
+needs = "a recording of a wrong incantation"
+impl = "content/647/scripts/quests/quest_demon/scripts/delrith.rs2:417"
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "demon-click-37"
+element = "npc:weakened_delrith"
+action = "op Banish"
+when = "not on the quest, or no Silverlight case"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for Banish outside the quest"
+impl = "content/647/scripts/quests/quest_demon/scripts/delrith.rs2:393"
+
+[[interactions]]
+id = "demon-click-38"
+element = "scroll"
+action = "quest-complete scroll"
+when = "demonslayer_main becomes complete"
+outcome = "Chat 'Congratulations! Quest complete!' then 'Gaining a total of four Quest Points has also completed a Task!' and 'You have now completed N Tasks in total.' The scroll lists 3 Quest Points and Silverlight."
+status = "settled"
+note = "Chat lines: bHxrbaUN3AI @593 and @606, KcMmuQWuJGs @712-720. Wiki: 3 Quest Points, Silverlight. The Task line concerns the Achievement Diary tasks of the time, not this quest."
+impl = "content/647/scripts/quests/quest_demon/scripts/delrith.rs2:435"
+sources = ["rec-bHxrbaUN3AI", "rec-KcMmuQWuJGs"]
+
+[[interactions]]
+id = "demon-click-39"
+element = "journal"
+action = "quest list: Demon Slayer"
+when = "demonslayer_main = 0"
+outcome = "unknown"
+status = "unknown"
+note = "Our text is from Void 634 (DemonSlayer.kt), not a 2011 source."
+needs = "a 2011 recording of the quest list entry before starting"
+impl = "content/647/scripts/quests/quest_demon/scripts/demon_journal.rs2:2"
+
+[[interactions]]
+id = "demon-click-40"
+element = "journal"
+action = "quest list: Demon Slayer"
+when = "keys being collected, none owned"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 recording of the in-progress journal"
+impl = "content/647/scripts/quests/quest_demon/scripts/demon_journal.rs2:26"
+
+[[interactions]]
+id = "demon-click-41"
+element = "journal"
+action = "quest list: Demon Slayer"
+when = "one or two keys with the player"
+outcome = "unknown"
+status = "unknown"
+needs = "a recording showing the per-key journal text"
+impl = "content/647/scripts/quests/quest_demon/scripts/demon_journal.rs2:26"
+
+[[interactions]]
+id = "demon-click-42"
+element = "journal"
+action = "quest list: Demon Slayer"
+when = "all three keys in inventory"
+outcome = "unknown"
+status = "unknown"
+needs = "a recording of the all-keys journal text"
+impl = "content/647/scripts/quests/quest_demon/scripts/demon_journal.rs2:2"
+
+[[interactions]]
+id = "demon-click-43"
+element = "journal"
+action = "quest list: Demon Slayer"
+when = "Silverlight received, Delrith alive"
+outcome = "unknown"
+status = "unknown"
+needs = "a recording of the journal after getting Silverlight"
+impl = "content/647/scripts/quests/quest_demon/scripts/demon_journal.rs2:2"
+
+[[interactions]]
+id = "demon-click-44"
+element = "journal"
+action = "quest list: Demon Slayer"
+when = "demonslayer_main = complete"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 recording of the completed journal"
+impl = "content/647/scripts/quests/quest_demon/scripts/demon_journal.rs2:2"

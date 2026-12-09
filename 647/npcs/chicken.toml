@@ -206,10 +206,10 @@ status = "settled"
 [[facts]]
 id = "edge-aggression"
 section = "edge_cases"
-claim = "Whether Chicken is aggressive, how long its tolerance lasts and when it stops chasing"
-status = "unknown"
-needs = "a dated 2011 recording or wiki statement of aggression/tolerance for this npc"
-sources = []
+claim = "Whether Chicken is aggressive: the 2011 wiki Infobox Monster gives 'No'"
+sources = ["wiki-chicken"]
+status = "single"
+needs = "a second dated 2011 source; tolerance length and when it stops chasing are not on the wiki page"
 
 [[facts]]
 id = "edge-multicombat"
@@ -224,7 +224,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Chicken after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -241,16 +241,52 @@ gapkind = "wiki drop item missing from our table"
 [[facts]]
 id = "chicken-identity"
 section = "identity"
-claim = "name 'Chicken'; examine 'Yep. Definitely a chicken.'; ops: 2=Attack; size 1; category chicken; wander 5; respawn 50 ticks"
+claim = "name 'Chicken'; ops: 2=Attack; size 1"
 sources = ["c-chicken"]
 status = "settled"
 
 [[facts]]
+id = "chicken-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category chicken; wander 5; respawn 50 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "chicken-examine"
+section = "identity"
+claim = "Examine text \"Yep. Definitely a chicken. Daemonheim: \"Who are you calling chicken?\"\"."
+sources = ["wiki-chicken"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"Yep. Definitely a chicken.\"; the 2011 wiki writes \"Yep. Definitely a chicken. Daemonheim: \"Who are you calling chicken?\"\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "chicken-combat"
 section = "combat"
-claim = "level 1; hitpoints 30; attackbonus -47; strengthbonus -42; stabdefence -42; slashdefence -42; crushdefence -42; magicdefence -42; rangedefence -42; damagetype ^stab_style; retreat 10"
+claim = "level 1; attackbonus -47; strengthbonus -42; stabdefence -42; slashdefence -42; crushdefence -42; magicdefence -42; rangedefence -42"
 sources = ["c-chicken"]
 status = "settled"
+
+[[facts]]
+id = "chicken-lp"
+section = "combat"
+claim = "Life points 30."
+sources = ["wiki-chicken"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 30"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "chicken-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): damagetype ^stab_style; retreat 10"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "chicken-void"
@@ -263,262 +299,610 @@ needs = "a May 2011 source; Void is 634"
 [[facts]]
 id = "chicken-anims"
 section = "animations"
-claim = "bas bas_62; attack_anim lore_chicken_attack; defend_anim lore_chicken_defend; death_anim lore_chicken_death; attack_sound chicken_attack; defend_sound chicken_hit; death_sound chicken_death"
+claim = "bas bas_62"
 sources = ["c-chicken"]
 status = "settled"
+
+[[facts]]
+id = "chicken-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim lore_chicken_attack; defend_anim lore_chicken_defend; death_anim lore_chicken_death; attack_sound chicken_attack; defend_sound chicken_hit; death_sound chicken_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "chicken-spawns"
 section = "spawns"
-claim = "31 spawn(s) in maps/n*.jm2 (level x,z): L0 2184,3152; L0 2186,3153; L0 2454,4477; L0 2554,3563; L0 2650,3442; L0 2651,3441; L0 2679,3665; L0 2680,3664; L0 2691,3273; L0 2695,3274; L0 2735,3559; L0 2736,3562; L0 2780,3064; L0 2808,3067; L0 2816,3561; L0 2819,3561; L0 2846,3374; L0 2850,3368; L0 2852,3370; L0 2966,3346; L0 3109,9569; L0 3185,3278; L0 3189,3278; L0 3196,3352; L0 3197,3353; L0 3198,3355; L0 3230,3298; L0 3230,3299; L0 3231,3300; L0 3235,3298; L0 3237,3323"
-sources = ["c-chicken"]
-status = "settled"
+claim = "Where chicken spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 31 spawn(s) in our maps/n*.jm2 (level x,z): L0 2184,3152; L0 2186,3153; L0 2454,4477; L0 2554,3563; L0 2650,3442; L0 2651,3441; L0 2679,3665; L0 2680,3664; L0 2691,3273; L0 2695,3274; L0 2735,3559; L0 2736,3562; L0 2780,3064; L0 2808,3067; L0 2816,3561; L0 2819,3561; L0 2846,3374; L0 2850,3368; L0 2852,3370; L0 2966,3346; L0 3109,9569; L0 3185,3278; L0 3189,3278; L0 3196,3352; L0 3197,3353; L0 3198,3355; L0 3230,3298; L0 3230,3299; L0 3231,3300; L0 3235,3298; L0 3237,3323; rs-pack also packs the n group of square(s) 50_51 into the client maps archive (listed in pack/map.pack), and those group ids come from the 2011 cache index, but the text was committed in the 647 import and is not checked against the 2011 data"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "newbiechicken-identity"
 section = "identity"
-claim = "name 'Chicken'; examine 'Yep definitely a chicken.'; ops: 2=Attack; size 1; wander 5"
+claim = "name 'Chicken'; ops: 2=Attack; size 1"
 sources = ["c-newbiechicken"]
 status = "settled"
 
 [[facts]]
+id = "newbiechicken-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 5"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "newbiechicken-examine"
+section = "identity"
+claim = "Examine text \"Yep. Definitely a chicken. Daemonheim: \"Who are you calling chicken?\"\"."
+sources = ["wiki-chicken"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"Yep definitely a chicken.\"; the 2011 wiki writes \"Yep. Definitely a chicken. Daemonheim: \"Who are you calling chicken?\"\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "newbiechicken-combat"
 section = "combat"
-claim = "level 3; hitpoints 30; attack 3; defence 3; strength 3"
+claim = "level 3"
 sources = ["c-newbiechicken"]
 status = "settled"
 
 [[facts]]
 id = "newbiechicken-level-conflict"
 section = "combat"
-claim = "combat level of newbiechicken"
-status = "conflict"
-needs = "a dated 2011 recording showing this npc's level; the wiki page lists variants, so this may be a different npc"
+claim = "Combat level 3 (cache vislevel, which the 2011 client shows)."
+sources = ["c-newbiechicken"]
+status = "settled"
+note = "The 2011 wiki Chicken lists levels 1; that page covers a group, so those may be other variants. Not a conflict with the cache."
+
+[[facts]]
+id = "newbiechicken-lp"
+section = "combat"
+claim = "Life points 30."
+sources = ["wiki-chicken"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 30"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "newbiechicken-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 3; defence 3; strength 3"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache vislevel 3"
-sources = ["c-newbiechicken"]
-[[facts.alternatives]]
-claim = "2011 wiki Chicken lists levels 1"
-sources = ["wiki-chicken"]
-
-[[facts.alternatives]]
-claim = "cache vislevel 3"
-sources = ["c-newbiechicken"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Chicken lists levels 1"
-sources = ["wiki-chicken"]
 
 [[facts]]
 id = "newbiechicken-anims"
 section = "animations"
-claim = "bas bas_62; attack_anim lore_chicken_attack; defend_anim lore_chicken_defend; death_anim lore_chicken_death; attack_sound chicken_attack; defend_sound chicken_hit; death_sound chicken_death"
+claim = "bas bas_62"
 sources = ["c-newbiechicken"]
 status = "settled"
+
+[[facts]]
+id = "newbiechicken-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim lore_chicken_attack; defend_anim lore_chicken_defend; death_anim lore_chicken_death; attack_sound chicken_attack; defend_sound chicken_hit; death_sound chicken_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "newbiechicken-spawns"
 section = "spawns"
-claim = "5 spawn(s) in maps/n*.jm2 (level x,z): L0 3138,3093; L0 3138,3095; L0 3140,3093; L0 3140,3094; L0 3140,3096"
-sources = ["c-newbiechicken"]
-status = "settled"
+claim = "Where newbiechicken spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 5 spawn(s) in our maps/n*.jm2 (level x,z): L0 3138,3093; L0 3138,3095; L0 3140,3093; L0 3140,3094; L0 3140,3096"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "chicken_brown-identity"
 section = "identity"
-claim = "name 'Chicken'; examine 'Yep, definitely a chicken.'; ops: 2=Attack; size 1; category chicken; wander 5; respawn 50 ticks"
+claim = "name 'Chicken'; ops: 2=Attack; size 1"
 sources = ["c-chicken_brown"]
 status = "settled"
+
+[[facts]]
+id = "chicken_brown-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category chicken; wander 5; respawn 50 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "chicken_brown-examine"
+section = "identity"
+claim = "Examine text \"Yep. Definitely a chicken. Daemonheim: \"Who are you calling chicken?\"\"."
+sources = ["wiki-chicken"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"Yep, definitely a chicken.\"; the 2011 wiki writes \"Yep. Definitely a chicken. Daemonheim: \"Who are you calling chicken?\"\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "chicken_brown-combat"
 section = "combat"
-claim = "level 1; hitpoints 30; attackbonus -47; strengthbonus -42; stabdefence -42; slashdefence -42; crushdefence -42; magicdefence -42; rangedefence -42; damagetype ^stab_style; retreat 10"
+claim = "level 1; attackbonus -47; strengthbonus -42; stabdefence -42; slashdefence -42; crushdefence -42; magicdefence -42; rangedefence -42"
 sources = ["c-chicken_brown"]
 status = "settled"
+
+[[facts]]
+id = "chicken_brown-lp"
+section = "combat"
+claim = "Life points 30."
+sources = ["wiki-chicken"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 30"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "chicken_brown-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): damagetype ^stab_style; retreat 10"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "chicken_brown-anims"
 section = "animations"
-claim = "bas bas_62; attack_anim lore_chicken_attack; defend_anim lore_chicken_defend; death_anim lore_chicken_death; attack_sound chicken_attack; defend_sound chicken_hit; death_sound chicken_death"
+claim = "bas bas_62"
 sources = ["c-chicken_brown"]
 status = "settled"
+
+[[facts]]
+id = "chicken_brown-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim lore_chicken_attack; defend_anim lore_chicken_defend; death_anim lore_chicken_death; attack_sound chicken_attack; defend_sound chicken_hit; death_sound chicken_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "chicken_brown-spawns"
 section = "spawns"
-claim = "28 spawn(s) in maps/n*.jm2 (level x,z): L0 2185,3152; L0 2451,4477; L0 2553,3562; L0 2553,3565; L0 2650,3441; L0 2651,3442; L0 2679,3663; L0 2681,3663; L0 2691,3277; L0 2692,3271; L0 2738,3560; L0 2788,3061; L0 2805,3064; L0 2818,3559; L0 2819,3562; L0 2850,3371; L0 2853,3368; L0 2853,3373; L0 3187,3278; L0 3190,3278; L0 3191,3277; L0 3197,3352; L0 3198,3354; L0 3225,3300; L0 3228,3297; L0 3228,3299; L0 3231,3297; L0 3232,3299"
-sources = ["c-chicken_brown"]
-status = "settled"
+claim = "Where chicken_brown spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 28 spawn(s) in our maps/n*.jm2 (level x,z): L0 2185,3152; L0 2451,4477; L0 2553,3562; L0 2553,3565; L0 2650,3441; L0 2651,3442; L0 2679,3663; L0 2681,3663; L0 2691,3277; L0 2692,3271; L0 2738,3560; L0 2788,3061; L0 2805,3064; L0 2818,3559; L0 2819,3562; L0 2850,3371; L0 2853,3368; L0 2853,3373; L0 3187,3278; L0 3190,3278; L0 3191,3277; L0 3197,3352; L0 3198,3354; L0 3225,3300; L0 3228,3297; L0 3228,3299; L0 3231,3297; L0 3232,3299; rs-pack also packs the n group of square(s) 50_51 into the client maps archive (listed in pack/map.pack), and those group ids come from the 2011 cache index, but the text was committed in the 647 import and is not checked against the 2011 data"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "misc_chicken-identity"
 section = "identity"
-claim = "name 'Chicken'; examine 'Yep. Definitely a chicken.'; ops: 2=Attack; size 1; category chicken; wander 5; respawn 50 ticks"
+claim = "name 'Chicken'; ops: 2=Attack; size 1"
 sources = ["c-misc_chicken"]
 status = "settled"
+
+[[facts]]
+id = "misc_chicken-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category chicken; wander 5; respawn 50 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "misc_chicken-examine"
+section = "identity"
+claim = "Examine text \"Yep. Definitely a chicken. Daemonheim: \"Who are you calling chicken?\"\"."
+sources = ["wiki-chicken"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"Yep. Definitely a chicken.\"; the 2011 wiki writes \"Yep. Definitely a chicken. Daemonheim: \"Who are you calling chicken?\"\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "misc_chicken-combat"
 section = "combat"
-claim = "level 1; hitpoints 30; attackbonus -47; strengthbonus -42; stabdefence -42; slashdefence -42; crushdefence -42; magicdefence -42; rangedefence -42; damagetype ^stab_style; retreat 10"
+claim = "level 1; attackbonus -47; strengthbonus -42; stabdefence -42; slashdefence -42; crushdefence -42; magicdefence -42; rangedefence -42"
 sources = ["c-misc_chicken"]
 status = "settled"
+
+[[facts]]
+id = "misc_chicken-lp"
+section = "combat"
+claim = "Life points 30."
+sources = ["wiki-chicken"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 30"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "misc_chicken-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): damagetype ^stab_style; retreat 10"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "misc_chicken-anims"
 section = "animations"
-claim = "bas bas_62; attack_anim lore_chicken_attack; defend_anim lore_chicken_defend; death_anim lore_chicken_death; attack_sound chicken_attack; defend_sound chicken_hit; death_sound chicken_death"
+claim = "bas bas_62"
 sources = ["c-misc_chicken"]
 status = "settled"
+
+[[facts]]
+id = "misc_chicken-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim lore_chicken_attack; defend_anim lore_chicken_defend; death_anim lore_chicken_death; attack_sound chicken_attack; defend_sound chicken_hit; death_sound chicken_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "misc_chicken-spawns"
 section = "spawns"
-claim = "10 spawn(s) in maps/n*.jm2 (level x,z): L0 2512,3862; L0 2512,3867; L0 2537,3892; L0 2539,3893; L0 2545,3893; L0 2547,3893; L0 2602,3877; L0 2611,3897; L0 2612,3900; L0 2617,3897"
-sources = ["c-misc_chicken"]
-status = "settled"
+claim = "Where misc_chicken spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 10 spawn(s) in our maps/n*.jm2 (level x,z): L0 2512,3862; L0 2512,3867; L0 2537,3892; L0 2539,3893; L0 2545,3893; L0 2547,3893; L0 2602,3877; L0 2611,3897; L0 2612,3900; L0 2617,3897"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "misc_chicken_brown-identity"
 section = "identity"
-claim = "name 'Chicken'; examine 'Yep, definitely a chicken.'; ops: 2=Attack; size 1; category chicken; wander 5; respawn 50 ticks"
+claim = "name 'Chicken'; ops: 2=Attack; size 1"
 sources = ["c-misc_chicken_brown"]
 status = "settled"
+
+[[facts]]
+id = "misc_chicken_brown-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category chicken; wander 5; respawn 50 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "misc_chicken_brown-examine"
+section = "identity"
+claim = "Examine text \"Yep. Definitely a chicken. Daemonheim: \"Who are you calling chicken?\"\"."
+sources = ["wiki-chicken"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"Yep, definitely a chicken.\"; the 2011 wiki writes \"Yep. Definitely a chicken. Daemonheim: \"Who are you calling chicken?\"\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "misc_chicken_brown-combat"
 section = "combat"
-claim = "level 1; hitpoints 30; attackbonus -47; strengthbonus -42; stabdefence -42; slashdefence -42; crushdefence -42; magicdefence -42; rangedefence -42; damagetype ^stab_style; retreat 10"
+claim = "level 1; attackbonus -47; strengthbonus -42; stabdefence -42; slashdefence -42; crushdefence -42; magicdefence -42; rangedefence -42"
 sources = ["c-misc_chicken_brown"]
 status = "settled"
+
+[[facts]]
+id = "misc_chicken_brown-lp"
+section = "combat"
+claim = "Life points 30."
+sources = ["wiki-chicken"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 30"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "misc_chicken_brown-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): damagetype ^stab_style; retreat 10"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "misc_chicken_brown-anims"
 section = "animations"
-claim = "bas bas_62; attack_anim lore_chicken_attack; defend_anim lore_chicken_defend; death_anim lore_chicken_death; attack_sound chicken_attack; defend_sound chicken_hit; death_sound chicken_death"
+claim = "bas bas_62"
 sources = ["c-misc_chicken_brown"]
 status = "settled"
+
+[[facts]]
+id = "misc_chicken_brown-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim lore_chicken_attack; defend_anim lore_chicken_defend; death_anim lore_chicken_death; attack_sound chicken_attack; defend_sound chicken_hit; death_sound chicken_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "misc_chicken_brown-spawns"
 section = "spawns"
-claim = "5 spawn(s) in maps/n*.jm2 (level x,z): L0 2514,3859; L0 2516,3865; L0 2601,3874; L0 2601,3878; L0 2606,3867"
-sources = ["c-misc_chicken_brown"]
-status = "settled"
+claim = "Where misc_chicken_brown spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 5 spawn(s) in our maps/n*.jm2 (level x,z): L0 2514,3859; L0 2516,3865; L0 2601,3874; L0 2601,3878; L0 2606,3867"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "farm_chicken_brown-identity"
 section = "identity"
-claim = "name 'Chicken'; ops: 2=Attack; size 1; category chicken; respawn 50 ticks"
+claim = "name 'Chicken'; ops: 2=Attack; size 1"
 sources = ["c-farm_chicken_brown"]
 status = "settled"
+
+[[facts]]
+id = "farm_chicken_brown-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category chicken; respawn 50 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "farm_chicken_brown-examine"
+section = "identity"
+claim = "Examine text \"Yep. Definitely a chicken. Daemonheim: \"Who are you calling chicken?\"\"."
+sources = ["wiki-chicken"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "farm_chicken_brown-combat"
 section = "combat"
-claim = "level 1; hitpoints 30; attackbonus -47; strengthbonus -42; stabdefence -42; slashdefence -42; crushdefence -42; magicdefence -42; rangedefence -42; damagetype ^stab_style; retreat 10"
+claim = "level 1; attackbonus -47; strengthbonus -42; stabdefence -42; slashdefence -42; crushdefence -42; magicdefence -42; rangedefence -42"
 sources = ["c-farm_chicken_brown"]
 status = "settled"
+
+[[facts]]
+id = "farm_chicken_brown-lp"
+section = "combat"
+claim = "Life points 30."
+sources = ["wiki-chicken"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 30"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "farm_chicken_brown-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): damagetype ^stab_style; retreat 10"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "farm_chicken_brown-anims"
 section = "animations"
-claim = "bas bas_62; attack_anim lore_chicken_attack; defend_anim lore_chicken_defend; death_anim lore_chicken_death; attack_sound chicken_attack; defend_sound chicken_hit; death_sound chicken_death"
+claim = "bas bas_62"
 sources = ["c-farm_chicken_brown"]
 status = "settled"
+
+[[facts]]
+id = "farm_chicken_brown-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim lore_chicken_attack; defend_anim lore_chicken_defend; death_anim lore_chicken_death; attack_sound chicken_attack; defend_sound chicken_hit; death_sound chicken_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "farm_chicken_brown-spawns"
 section = "spawns"
-claim = "3 spawn(s) in maps/n*.jm2 (level x,z): L0 3022,3284; L0 3026,3286; L0 3029,3286"
-sources = ["c-farm_chicken_brown"]
-status = "settled"
+claim = "Where farm_chicken_brown spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 3 spawn(s) in our maps/n*.jm2 (level x,z): L0 3022,3284; L0 3026,3286; L0 3029,3286"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "farm_chicken_dark_brown-identity"
 section = "identity"
-claim = "name 'Chicken'; ops: 2=Attack; size 1; category chicken; respawn 50 ticks"
+claim = "name 'Chicken'; ops: 2=Attack; size 1"
 sources = ["c-farm_chicken_dark_brown"]
 status = "settled"
+
+[[facts]]
+id = "farm_chicken_dark_brown-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category chicken; respawn 50 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "farm_chicken_dark_brown-examine"
+section = "identity"
+claim = "Examine text \"Yep. Definitely a chicken. Daemonheim: \"Who are you calling chicken?\"\"."
+sources = ["wiki-chicken"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "farm_chicken_dark_brown-combat"
 section = "combat"
-claim = "level 1; hitpoints 30; attackbonus -47; strengthbonus -42; stabdefence -42; slashdefence -42; crushdefence -42; magicdefence -42; rangedefence -42; damagetype ^stab_style; retreat 10"
+claim = "level 1; attackbonus -47; strengthbonus -42; stabdefence -42; slashdefence -42; crushdefence -42; magicdefence -42; rangedefence -42"
 sources = ["c-farm_chicken_dark_brown"]
 status = "settled"
+
+[[facts]]
+id = "farm_chicken_dark_brown-lp"
+section = "combat"
+claim = "Life points 30."
+sources = ["wiki-chicken"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 30"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "farm_chicken_dark_brown-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): damagetype ^stab_style; retreat 10"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "farm_chicken_dark_brown-anims"
 section = "animations"
-claim = "bas bas_62; attack_anim lore_chicken_attack; defend_anim lore_chicken_defend; death_anim lore_chicken_death; attack_sound chicken_attack; defend_sound chicken_hit; death_sound chicken_death"
+claim = "bas bas_62"
 sources = ["c-farm_chicken_dark_brown"]
 status = "settled"
+
+[[facts]]
+id = "farm_chicken_dark_brown-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim lore_chicken_attack; defend_anim lore_chicken_defend; death_anim lore_chicken_death; attack_sound chicken_attack; defend_sound chicken_hit; death_sound chicken_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "farm_chicken_dark_brown-spawns"
 section = "spawns"
-claim = "4 spawn(s) in maps/n*.jm2 (level x,z): L0 3022,3287; L0 3023,3285; L0 3023,3289; L0 3031,3286"
-sources = ["c-farm_chicken_dark_brown"]
-status = "settled"
+claim = "Where farm_chicken_dark_brown spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 4 spawn(s) in our maps/n*.jm2 (level x,z): L0 3022,3287; L0 3023,3285; L0 3023,3289; L0 3031,3286"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "farm_chicken_tan-identity"
 section = "identity"
-claim = "name 'Chicken'; examine 'Yep. Definitely a chicken.'; ops: 2=Attack; size 1; category chicken; respawn 50 ticks"
+claim = "name 'Chicken'; ops: 2=Attack; size 1"
 sources = ["c-farm_chicken_tan"]
 status = "settled"
+
+[[facts]]
+id = "farm_chicken_tan-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category chicken; respawn 50 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "farm_chicken_tan-examine"
+section = "identity"
+claim = "Examine text \"Yep. Definitely a chicken. Daemonheim: \"Who are you calling chicken?\"\"."
+sources = ["wiki-chicken"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"Yep. Definitely a chicken.\"; the 2011 wiki writes \"Yep. Definitely a chicken. Daemonheim: \"Who are you calling chicken?\"\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "farm_chicken_tan-combat"
 section = "combat"
-claim = "level 1; hitpoints 30; attackbonus -47; strengthbonus -42; stabdefence -42; slashdefence -42; crushdefence -42; magicdefence -42; rangedefence -42; damagetype ^stab_style; retreat 10"
+claim = "level 1; attackbonus -47; strengthbonus -42; stabdefence -42; slashdefence -42; crushdefence -42; magicdefence -42; rangedefence -42"
 sources = ["c-farm_chicken_tan"]
 status = "settled"
+
+[[facts]]
+id = "farm_chicken_tan-lp"
+section = "combat"
+claim = "Life points 30."
+sources = ["wiki-chicken"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 30"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "farm_chicken_tan-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): damagetype ^stab_style; retreat 10"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "farm_chicken_tan-anims"
 section = "animations"
-claim = "bas bas_62; attack_anim lore_chicken_attack; defend_anim lore_chicken_defend; death_anim lore_chicken_death; attack_sound chicken_attack; defend_sound chicken_hit; death_sound chicken_death"
+claim = "bas bas_62"
 sources = ["c-farm_chicken_tan"]
 status = "settled"
+
+[[facts]]
+id = "farm_chicken_tan-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim lore_chicken_attack; defend_anim lore_chicken_defend; death_anim lore_chicken_death; attack_sound chicken_attack; defend_sound chicken_hit; death_sound chicken_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "farm_chicken_tan-spawns"
 section = "spawns"
-claim = "2 spawn(s) in maps/n*.jm2 (level x,z): L0 3019,3287; L0 3031,3288"
-sources = ["c-farm_chicken_tan"]
-status = "settled"
+claim = "Where farm_chicken_tan spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 2 spawn(s) in our maps/n*.jm2 (level x,z): L0 3019,3287; L0 3031,3288"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "rand_fremenik_camp_chicken_light-identity"
 section = "identity"
-claim = "name 'Chicken'; examine 'Yep, definitely a chicken.'; ops: none; size 1"
+claim = "name 'Chicken'; ops: none; size 1"
 sources = ["c-rand_fremenik_camp_chicken_light"]
 status = "settled"
+
+[[facts]]
+id = "rand_fremenik_camp_chicken_light-examine"
+section = "identity"
+claim = "Examine text \"Yep. Definitely a chicken. Daemonheim: \"Who are you calling chicken?\"\"."
+sources = ["wiki-chicken"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"Yep, definitely a chicken.\"; the 2011 wiki writes \"Yep. Definitely a chicken. Daemonheim: \"Who are you calling chicken?\"\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "rand_fremenik_camp_chicken_light-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 3429,3678"
-sources = ["c-rand_fremenik_camp_chicken_light"]
-status = "settled"
+claim = "Where rand_fremenik_camp_chicken_light spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 3429,3678; rs-pack also packs the n group of square(s) 53_57 into the client maps archive (listed in pack/map.pack), and those group ids come from the 2011 cache index, but the text was committed in the 647 import and is not checked against the 2011 data"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "rand_fremenik_camp_chicken_brown-identity"
 section = "identity"
-claim = "name 'Chicken'; examine 'Who are you calling chicken?'; ops: none; size 1"
+claim = "name 'Chicken'; ops: none; size 1"
 sources = ["c-rand_fremenik_camp_chicken_brown"]
 status = "settled"
 
 [[facts]]
+id = "rand_fremenik_camp_chicken_brown-examine"
+section = "identity"
+claim = "Examine text \"Yep. Definitely a chicken. Daemonheim: \"Who are you calling chicken?\"\"."
+sources = ["wiki-chicken"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"Who are you calling chicken?\"; the 2011 wiki writes \"Yep. Definitely a chicken. Daemonheim: \"Who are you calling chicken?\"\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "rand_fremenik_camp_chicken_brown-spawns"
 section = "spawns"
-claim = "2 spawn(s) in maps/n*.jm2 (level x,z): L0 3426,3687; L0 3474,3678"
-sources = ["c-rand_fremenik_camp_chicken_brown"]
-status = "settled"
+claim = "Where rand_fremenik_camp_chicken_brown spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 2 spawn(s) in our maps/n*.jm2 (level x,z): L0 3426,3687; L0 3474,3678; rs-pack also packs the n group of square(s) 53_57, 54_57 into the client maps archive (listed in pack/map.pack), and those group ids come from the 2011 cache index, but the text was committed in the 647 import and is not checked against the 2011 data"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "chicken-op2"

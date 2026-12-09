@@ -151,7 +151,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Kalphite Guardian after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -167,104 +167,150 @@ sources = []
 [[facts]]
 id = "kalphite_lord-identity"
 section = "identity"
-claim = "name 'Kalphite Guardian'; examine 'I don't think insect repellent will work...'; ops: 2=Attack; size 4; wander 5; max range 25; huntmode cowardly; huntrange 5"
+claim = "name 'Kalphite Guardian'; ops: 2=Attack; size 4"
 sources = ["c-kalphite_lord"]
 status = "settled"
+
+[[facts]]
+id = "kalphite_lord-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 5; max range 25; huntmode cowardly; huntrange 5"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "kalphite_lord-examine"
+section = "identity"
+claim = "Examine text \"I don't think insect repellent will work...\"."
+sources = ["wiki-kalphite-guardian"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "kalphite_lord-combat"
 section = "combat"
-claim = "level 141; hitpoints 1700; attack 110; defence 110; strength 110; stabdefence 25; slashdefence 25; crushdefence 5; magicdefence 50; rangedefence 50; poison_severity 30"
+claim = "level 141; stabdefence 25; slashdefence 25; crushdefence 5; magicdefence 50; rangedefence 50"
 sources = ["c-kalphite_lord"]
 status = "settled"
 
 [[facts]]
-id = "kalphite_lord-lp-conflict"
+id = "kalphite_lord-lp"
 section = "combat"
-claim = "life points of kalphite_lord"
-status = "conflict"
+claim = "Life points: one of 1, 700 (the wiki page covers several variants)."
+sources = ["wiki-kalphite-guardian"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 1700; the 2011 wiki Kalphite Guardian lists LP 1, 700."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "kalphite_lord-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 110; defence 110; strength 110; poison_severity 30"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 1700"
-sources = ["c-kalphite_lord"]
-[[facts.alternatives]]
-claim = "2011 wiki Kalphite Guardian lists LP 1, 700"
-sources = ["wiki-kalphite-guardian"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 1700"
-sources = ["c-kalphite_lord"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Kalphite Guardian lists LP 1, 700"
-sources = ["wiki-kalphite-guardian"]
 
 [[facts]]
 id = "kalphite_lord-anims"
 section = "animations"
-claim = "bas bas_1222; defend_anim kalphite_block; death_anim kalphite_update_lord_death; attack_sound kalthite_lord_attack; defend_sound kalthite_lord_hit; death_sound kalthite_lord_death"
+claim = "bas bas_1222"
 sources = ["c-kalphite_lord"]
 status = "settled"
-note = "IMPL BUG: defend_anim kalphite_block is on skeleton base 575; the npc model is base 1422; no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1422 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "kalphite_lord-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: defend_anim kalphite_block is on skeleton base 575; the npc model is base 1422; no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1422 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): defend_anim kalphite_block; death_anim kalphite_update_lord_death; attack_sound kalthite_lord_attack; defend_sound kalthite_lord_hit; death_sound kalthite_lord_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "kalphite_lord-spawns"
 section = "spawns"
-claim = "4 spawn(s) in maps/n*.jm2 (level x,z): L0 3545,9507; L0 3556,9503; L2 3505,9493; L2 3511,9499"
-sources = ["c-kalphite_lord"]
-status = "settled"
+claim = "Where kalphite_lord spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 4 spawn(s) in our maps/n*.jm2 (level x,z): L0 3545,9507; L0 3556,9503; L2 3505,9493; L2 3511,9499"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "kalphite_lord_chamber-identity"
 section = "identity"
-claim = "name 'Kalphite Guardian'; examine 'I don't think insect repellent will work...'; ops: 2=Attack; size 4; wander 5; max range 25; huntmode kalphite_worker; huntrange 5"
+claim = "name 'Kalphite Guardian'; ops: 2=Attack; size 4"
 sources = ["c-kalphite_lord_chamber"]
 status = "settled"
+
+[[facts]]
+id = "kalphite_lord_chamber-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 5; max range 25; huntmode kalphite_worker; huntrange 5"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "kalphite_lord_chamber-examine"
+section = "identity"
+claim = "Examine text \"I don't think insect repellent will work...\"."
+sources = ["wiki-kalphite-guardian"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "kalphite_lord_chamber-combat"
 section = "combat"
-claim = "level 141; hitpoints 1700; attack 110; defence 110; strength 110; stabdefence 25; slashdefence 25; crushdefence 5; magicdefence 50; rangedefence 50; poison_severity 30"
+claim = "level 141; stabdefence 25; slashdefence 25; crushdefence 5; magicdefence 50; rangedefence 50"
 sources = ["c-kalphite_lord_chamber"]
 status = "settled"
 
 [[facts]]
-id = "kalphite_lord_chamber-lp-conflict"
+id = "kalphite_lord_chamber-lp"
 section = "combat"
-claim = "life points of kalphite_lord_chamber"
-status = "conflict"
+claim = "Life points: one of 1, 700 (the wiki page covers several variants)."
+sources = ["wiki-kalphite-guardian"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 1700; the 2011 wiki Kalphite Guardian lists LP 1, 700."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "kalphite_lord_chamber-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 110; defence 110; strength 110; poison_severity 30"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 1700"
-sources = ["c-kalphite_lord_chamber"]
-[[facts.alternatives]]
-claim = "2011 wiki Kalphite Guardian lists LP 1, 700"
-sources = ["wiki-kalphite-guardian"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 1700"
-sources = ["c-kalphite_lord_chamber"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Kalphite Guardian lists LP 1, 700"
-sources = ["wiki-kalphite-guardian"]
 
 [[facts]]
 id = "kalphite_lord_chamber-anims"
 section = "animations"
-claim = "bas bas_1222; defend_anim kalphite_block; death_anim kalphite_update_lord_death; attack_sound kalthite_lord_attack; defend_sound kalthite_lord_hit; death_sound kalthite_lord_death"
+claim = "bas bas_1222"
 sources = ["c-kalphite_lord_chamber"]
 status = "settled"
-note = "IMPL BUG: defend_anim kalphite_block is on skeleton base 575; the npc model is base 1422; no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1422 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "kalphite_lord_chamber-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: defend_anim kalphite_block is on skeleton base 575; the npc model is base 1422; no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1422 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): defend_anim kalphite_block; death_anim kalphite_update_lord_death; attack_sound kalthite_lord_attack; defend_sound kalthite_lord_hit; death_sound kalthite_lord_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "kalphite_lord_chamber-spawns"
 section = "spawns"
-claim = "2 spawn(s) in maps/n*.jm2 (level x,z): L0 3495,9489; L0 3496,9502"
-sources = ["c-kalphite_lord_chamber"]
-status = "settled"
+claim = "Where kalphite_lord_chamber spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 2 spawn(s) in our maps/n*.jm2 (level x,z): L0 3495,9489; L0 3496,9502"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "kalphite_lord-op2"

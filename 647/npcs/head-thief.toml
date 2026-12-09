@@ -129,36 +129,82 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Head Thief after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "headthief_blanket-identity"
 section = "identity"
-claim = "name 'Head Thief'; examine 'The head of the treacherous blanket stealing gang.'; ops: 2=Attack; size 1; respawn 50 ticks; huntmode cowardly; huntrange 1"
+claim = "name 'Head Thief'; ops: 2=Attack; size 1"
 sources = ["c-headthief_blanket"]
 status = "settled"
+
+[[facts]]
+id = "headthief_blanket-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): respawn 50 ticks; huntmode cowardly; huntrange 1"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "headthief_blanket-examine"
+section = "identity"
+claim = "Examine text \"The head of the treacherous blanket stealing gang.\"."
+sources = ["wiki-head-thief"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "headthief_blanket-combat"
 section = "combat"
-claim = "level 26; hitpoints 370; attack 24; defence 16; strength 18; magic 0; ranged 2; strengthbonus 10; stabdefence 8; slashdefence 14; crushdefence 15; magicdefence 4; rangedefence 9; damagetype ^slash_style; attackrate 5"
+claim = "level 26; strengthbonus 10; stabdefence 8; slashdefence 14; crushdefence 15; magicdefence 4; rangedefence 9"
 sources = ["c-headthief_blanket"]
 status = "settled"
+
+[[facts]]
+id = "headthief_blanket-lp"
+section = "combat"
+claim = "Life points 370."
+sources = ["wiki-head-thief"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 370"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "headthief_blanket-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 24; defence 16; strength 18; magic 0; ranged 2; damagetype ^slash_style; attackrate 5"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "headthief_blanket-anims"
 section = "animations"
-claim = "bas bas_4; attack_anim human_sword_slash; defend_anim human_sword_def; attack_sound armed_skeleton"
+claim = "bas bas_4"
 sources = ["c-headthief_blanket"]
 status = "settled"
 
 [[facts]]
+id = "headthief_blanket-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_sword_slash; defend_anim human_sword_def; attack_sound armed_skeleton"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
+
+[[facts]]
 id = "headthief_blanket-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 2569,9606"
-sources = ["c-headthief_blanket"]
-status = "settled"
+claim = "Where headthief_blanket spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 2569,9606"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "headthief_blanket-op2"

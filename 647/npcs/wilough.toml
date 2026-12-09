@@ -35,30 +35,58 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Wilough after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "wilough-identity"
 section = "identity"
-claim = "name 'Wilough'; examine 'One of Gertrude's sons.'; ops: 1=Talk-to; size 1; wander 2"
+claim = "name 'Wilough'; ops: 1=Talk-to; size 1"
 sources = ["c-wilough"]
 status = "settled"
+
+[[facts]]
+id = "wilough-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 2"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "wilough-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"One of Gertrude's sons.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "wilough-anims"
 section = "animations"
-claim = "bas bas_165; death_anim midget_death"
+claim = "bas bas_165"
 sources = ["c-wilough"]
 status = "settled"
-note = "IMPL BUG: death_anim midget_death is on skeleton base 2649; the npc model is base 1628 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "wilough-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: death_anim midget_death is on skeleton base 2649; the npc model is base 1628 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): death_anim midget_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "wilough-spawns"
 section = "spawns"
-claim = "2 spawn(s) in maps/n*.jm2 (level x,z): L0 1897,5553; L0 3221,3435"
-sources = ["c-wilough"]
-status = "settled"
+claim = "Where wilough spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 2 spawn(s) in our maps/n*.jm2 (level x,z): L0 1897,5553; L0 3221,3435; rs-pack also packs the n group of square(s) 50_53 into the client maps archive (listed in pack/map.pack), and those group ids come from the 2011 cache index, but the text was committed in the 647 import and is not checked against the 2011 data"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "wilough-op1"

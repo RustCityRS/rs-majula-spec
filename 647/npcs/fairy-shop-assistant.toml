@@ -49,30 +49,58 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Fairy shop assistant after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "generalassistant8-identity"
 section = "identity"
-claim = "name 'Fairy shop assistant'; examine 'Sells stuff.'; ops: 1=Talk-to, 3=Trade; size 1; category shop_keeper; wander 2; params owned_shop=generalshop8, shop_sell_multiplier=1300, shop_buy_multiplier=400, shop_delta=30, shop_title=Zanaris General Store"
+claim = "name 'Fairy shop assistant'; ops: 1=Talk-to, 3=Trade; size 1"
 sources = ["c-generalassistant8"]
 status = "settled"
+
+[[facts]]
+id = "generalassistant8-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category shop_keeper; wander 2; params owned_shop=generalshop8, shop_sell_multiplier=1300, shop_buy_multiplier=400, shop_delta=30, shop_title=Zanaris General Store"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "generalassistant8-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"Sells stuff.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "generalassistant8-anims"
 section = "animations"
-claim = "bas bas_1801; death_anim fairy_death"
+claim = "bas bas_1801"
 sources = ["c-generalassistant8"]
 status = "settled"
-note = "IMPL BUG: death_anim fairy_death is on skeleton base 299; the npc model is base 2863 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "generalassistant8-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: death_anim fairy_death is on skeleton base 299; the npc model is base 2863 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): death_anim fairy_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "generalassistant8-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 2376,4447"
-sources = ["c-generalassistant8"]
-status = "settled"
+claim = "Where generalassistant8 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 2376,4447; rs-pack also packs the n group of square(s) 37_69 into the client maps archive (listed in pack/map.pack), and those group ids come from the 2011 cache index, but the text was committed in the 647 import and is not checked against the 2011 data"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "generalassistant8-op1"

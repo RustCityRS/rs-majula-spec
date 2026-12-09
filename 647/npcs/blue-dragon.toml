@@ -191,7 +191,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Blue dragon after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -208,16 +208,51 @@ gapkind = "wiki drop item missing from our table"
 [[facts]]
 id = "blue_dragon-identity"
 section = "identity"
-claim = "name 'Blue dragon'; examine 'A mother dragon.'; ops: 2=Attack; size 4; wander 4; max range 6; respawn 60 ticks; huntmode cowardly; huntrange 4"
+claim = "name 'Blue dragon'; ops: 2=Attack; size 4"
 sources = ["c-blue_dragon"]
 status = "settled"
 
 [[facts]]
+id = "blue_dragon-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 4; max range 6; respawn 60 ticks; huntmode cowardly; huntrange 4"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "blue_dragon-examine"
+section = "identity"
+claim = "Examine text \"A mother dragon.\"."
+sources = ["wiki-blue-dragon"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "blue_dragon-combat"
 section = "combat"
-claim = "level 111; hitpoints 1050; attack 95; defence 95; strength 95; stabdefence 50; slashdefence 70; crushdefence 70; magicdefence 60; rangedefence 50; damagetype ^slash_style"
+claim = "level 111; stabdefence 50; slashdefence 70; crushdefence 70; magicdefence 60; rangedefence 50"
 sources = ["c-blue_dragon"]
 status = "settled"
+
+[[facts]]
+id = "blue_dragon-lp"
+section = "combat"
+claim = "Life points: one of 1050, 1 (the wiki page covers several variants)."
+sources = ["wiki-blue-dragon"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 1050"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "blue_dragon-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 95; defence 95; strength 95; damagetype ^slash_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "blue_dragon-void"
@@ -230,128 +265,327 @@ needs = "a May 2011 source; Void is 634"
 [[facts]]
 id = "blue_dragon-anims"
 section = "animations"
-claim = "bas bas_1852; attack_anim dragon_attack; defend_anim dragon_block; death_anim dragon_death; attack_sound dragon_attack; defend_sound dragon_hit; death_sound dragon_death"
+claim = "bas bas_1852"
 sources = ["c-blue_dragon"]
 status = "settled"
+
+[[facts]]
+id = "blue_dragon-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim dragon_attack; defend_anim dragon_block; death_anim dragon_death; attack_sound dragon_attack; defend_sound dragon_hit; death_sound dragon_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "blue_dragon-spawns"
 section = "spawns"
-claim = "14 spawn(s) in maps/n*.jm2 (level x,z): L0 979,4506; L0 1009,4531; L0 1605,5283; L0 2590,9461; L0 2592,9431; L0 2899,9802; L0 2963,3794; L0 2970,3785; L0 2977,3805; L0 2979,3793; L0 2980,3785; L0 2988,3810; L0 2989,3799; L0 2993,3785"
-sources = ["c-blue_dragon"]
-status = "settled"
+claim = "Where blue_dragon spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 14 spawn(s) in our maps/n*.jm2 (level x,z): L0 979,4506; L0 1009,4531; L0 1605,5283; L0 2590,9461; L0 2592,9431; L0 2899,9802; L0 2963,3794; L0 2970,3785; L0 2977,3805; L0 2979,3793; L0 2980,3785; L0 2988,3810; L0 2989,3799; L0 2993,3785"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "blue_dragon2-identity"
 section = "identity"
-claim = "name 'Blue dragon'; ops: 2=Attack; size 4; wander 4; max range 6; respawn 60 ticks; huntmode cowardly; huntrange 4"
+claim = "name 'Blue dragon'; ops: 2=Attack; size 4"
 sources = ["c-blue_dragon2"]
 status = "settled"
+
+[[facts]]
+id = "blue_dragon2-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 4; max range 6; respawn 60 ticks; huntmode cowardly; huntrange 4"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "blue_dragon2-examine"
+section = "identity"
+claim = "Examine text \"A mother dragon.\"."
+sources = ["wiki-blue-dragon"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "blue_dragon2-combat"
 section = "combat"
-claim = "level 111; hitpoints 1050; attack 95; defence 95; strength 95; stabdefence 50; slashdefence 70; crushdefence 70; magicdefence 60; rangedefence 50; damagetype ^slash_style"
+claim = "level 111; stabdefence 50; slashdefence 70; crushdefence 70; magicdefence 60; rangedefence 50"
 sources = ["c-blue_dragon2"]
 status = "settled"
+
+[[facts]]
+id = "blue_dragon2-lp"
+section = "combat"
+claim = "Life points: one of 1050, 1 (the wiki page covers several variants)."
+sources = ["wiki-blue-dragon"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 1050"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "blue_dragon2-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 95; defence 95; strength 95; damagetype ^slash_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "blue_dragon2-anims"
 section = "animations"
-claim = "bas bas_1852; attack_anim dragon_attack; defend_anim dragon_block; death_anim dragon_death; attack_sound dragon_attack; defend_sound dragon_hit; death_sound dragon_death"
+claim = "bas bas_1852"
 sources = ["c-blue_dragon2"]
 status = "settled"
+
+[[facts]]
+id = "blue_dragon2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim dragon_attack; defend_anim dragon_block; death_anim dragon_death; attack_sound dragon_attack; defend_sound dragon_hit; death_sound dragon_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "blue_dragon2-spawns"
 section = "spawns"
-claim = "4 spawn(s) in maps/n*.jm2 (level x,z): L0 1013,4518; L0 1612,5281; L0 2604,9443; L0 2908,9905"
-sources = ["c-blue_dragon2"]
-status = "settled"
+claim = "Where blue_dragon2 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 4 spawn(s) in our maps/n*.jm2 (level x,z): L0 1013,4518; L0 1612,5281; L0 2604,9443; L0 2908,9905"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "blue_dragon3-identity"
 section = "identity"
-claim = "name 'Blue dragon'; ops: 2=Attack; size 4; wander 4; max range 6; respawn 60 ticks; huntmode cowardly; huntrange 4"
+claim = "name 'Blue dragon'; ops: 2=Attack; size 4"
 sources = ["c-blue_dragon3"]
 status = "settled"
+
+[[facts]]
+id = "blue_dragon3-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 4; max range 6; respawn 60 ticks; huntmode cowardly; huntrange 4"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "blue_dragon3-examine"
+section = "identity"
+claim = "Examine text \"A mother dragon.\"."
+sources = ["wiki-blue-dragon"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "blue_dragon3-combat"
 section = "combat"
-claim = "level 111; hitpoints 1050; attack 95; defence 95; strength 95; stabdefence 50; slashdefence 70; crushdefence 70; magicdefence 60; rangedefence 50; damagetype ^slash_style"
+claim = "level 111; stabdefence 50; slashdefence 70; crushdefence 70; magicdefence 60; rangedefence 50"
 sources = ["c-blue_dragon3"]
 status = "settled"
+
+[[facts]]
+id = "blue_dragon3-lp"
+section = "combat"
+claim = "Life points: one of 1050, 1 (the wiki page covers several variants)."
+sources = ["wiki-blue-dragon"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 1050"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "blue_dragon3-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 95; defence 95; strength 95; damagetype ^slash_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "blue_dragon3-anims"
 section = "animations"
-claim = "bas bas_1852; attack_anim dragon_attack; defend_anim dragon_block; death_anim dragon_death; attack_sound dragon_attack; defend_sound dragon_hit; death_sound dragon_death"
+claim = "bas bas_1852"
 sources = ["c-blue_dragon3"]
 status = "settled"
+
+[[facts]]
+id = "blue_dragon3-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim dragon_attack; defend_anim dragon_block; death_anim dragon_death; attack_sound dragon_attack; defend_sound dragon_hit; death_sound dragon_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "blue_dragon3-spawns"
 section = "spawns"
-claim = "5 spawn(s) in maps/n*.jm2 (level x,z): L0 967,4498; L0 995,4503; L0 1603,5276; L0 2609,9459; L0 2897,9797"
-sources = ["c-blue_dragon3"]
-status = "settled"
+claim = "Where blue_dragon3 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 5 spawn(s) in our maps/n*.jm2 (level x,z): L0 967,4498; L0 995,4503; L0 1603,5276; L0 2609,9459; L0 2897,9797"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "blue_dragon4-identity"
 section = "identity"
-claim = "name 'Blue dragon'; ops: 2=Attack; size 4; wander 4; max range 6; respawn 60 ticks; huntmode cowardly; huntrange 4"
+claim = "name 'Blue dragon'; ops: 2=Attack; size 4"
 sources = ["c-blue_dragon4"]
 status = "settled"
+
+[[facts]]
+id = "blue_dragon4-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 4; max range 6; respawn 60 ticks; huntmode cowardly; huntrange 4"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "blue_dragon4-examine"
+section = "identity"
+claim = "Examine text \"A mother dragon.\"."
+sources = ["wiki-blue-dragon"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "blue_dragon4-combat"
 section = "combat"
-claim = "level 111; hitpoints 1050; attack 95; defence 95; strength 95; stabdefence 50; slashdefence 70; crushdefence 70; magicdefence 60; rangedefence 50; damagetype ^slash_style"
+claim = "level 111; stabdefence 50; slashdefence 70; crushdefence 70; magicdefence 60; rangedefence 50"
 sources = ["c-blue_dragon4"]
 status = "settled"
+
+[[facts]]
+id = "blue_dragon4-lp"
+section = "combat"
+claim = "Life points: one of 1050, 1 (the wiki page covers several variants)."
+sources = ["wiki-blue-dragon"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 1050"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "blue_dragon4-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 95; defence 95; strength 95; damagetype ^slash_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "blue_dragon4-anims"
 section = "animations"
-claim = "bas bas_1852; attack_anim dragon_attack; defend_anim dragon_block; death_anim dragon_death; attack_sound dragon_attack; defend_sound dragon_hit; death_sound dragon_death"
+claim = "bas bas_1852"
 sources = ["c-blue_dragon4"]
 status = "settled"
+
+[[facts]]
+id = "blue_dragon4-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim dragon_attack; defend_anim dragon_block; death_anim dragon_death; attack_sound dragon_attack; defend_sound dragon_hit; death_sound dragon_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "blue_dragon4-spawns"
 section = "spawns"
-claim = "5 spawn(s) in maps/n*.jm2 (level x,z): L0 975,4494; L0 994,4494; L0 1612,5273; L0 2579,9445; L0 2904,9802"
-sources = ["c-blue_dragon4"]
-status = "settled"
+claim = "Where blue_dragon4 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 5 spawn(s) in our maps/n*.jm2 (level x,z): L0 975,4494; L0 994,4494; L0 1612,5273; L0 2579,9445; L0 2904,9802"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "blue_dragon5-identity"
 section = "identity"
-claim = "name 'Blue dragon'; ops: 2=Attack; size 4; wander 4; max range 6; respawn 60 ticks; huntmode cowardly; huntrange 4"
+claim = "name 'Blue dragon'; ops: 2=Attack; size 4"
 sources = ["c-blue_dragon5"]
 status = "settled"
+
+[[facts]]
+id = "blue_dragon5-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 4; max range 6; respawn 60 ticks; huntmode cowardly; huntrange 4"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "blue_dragon5-examine"
+section = "identity"
+claim = "Examine text \"A mother dragon.\"."
+sources = ["wiki-blue-dragon"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "blue_dragon5-combat"
 section = "combat"
-claim = "level 111; hitpoints 1050; attack 95; defence 95; strength 95; stabdefence 50; slashdefence 70; crushdefence 70; magicdefence 60; rangedefence 50; damagetype ^slash_style"
+claim = "level 111; stabdefence 50; slashdefence 70; crushdefence 70; magicdefence 60; rangedefence 50"
 sources = ["c-blue_dragon5"]
 status = "settled"
+
+[[facts]]
+id = "blue_dragon5-lp"
+section = "combat"
+claim = "Life points: one of 1050, 1 (the wiki page covers several variants)."
+sources = ["wiki-blue-dragon"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 1050"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "blue_dragon5-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 95; defence 95; strength 95; damagetype ^slash_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "blue_dragon5-anims"
 section = "animations"
-claim = "bas bas_1852; attack_anim dragon_attack; defend_anim dragon_block; death_anim dragon_death; attack_sound dragon_attack; defend_sound dragon_hit; death_sound dragon_death"
+claim = "bas bas_1852"
 sources = ["c-blue_dragon5"]
 status = "settled"
 
 [[facts]]
+id = "blue_dragon5-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim dragon_attack; defend_anim dragon_block; death_anim dragon_death; attack_sound dragon_attack; defend_sound dragon_hit; death_sound dragon_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
+
+[[facts]]
 id = "blue_dragon5-spawns"
 section = "spawns"
-claim = "3 spawn(s) in maps/n*.jm2 (level x,z): L0 987,4489; L0 1604,5268; L0 2568,9437"
-sources = ["c-blue_dragon5"]
-status = "settled"
+claim = "Where blue_dragon5 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 3 spawn(s) in our maps/n*.jm2 (level x,z): L0 987,4489; L0 1604,5268; L0 2568,9437"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "blue_dragon-op2"

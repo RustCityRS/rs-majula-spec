@@ -203,7 +203,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Giant skeleton after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -220,9 +220,18 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "sword_skeleton_3-identity"
 section = "identity"
-claim = "name 'Giant skeleton'; examine 'A giant skeleton.'; ops: 2=Attack; size 1"
+claim = "name 'Giant skeleton'; ops: 2=Attack; size 1"
 sources = ["c-sword_skeleton_3"]
 status = "settled"
+
+[[facts]]
+id = "sword_skeleton_3-examine"
+section = "identity"
+claim = "Examine text \"They must have been a giant in life. A giant skeleton or a giant's skeleton?\"."
+sources = ["wiki-giant-skeleton"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A giant skeleton.\"; the 2011 wiki writes \"They must have been a giant in life. A giant skeleton or a giant's skeleton?\". The 2011 wiki writes \"They must have been a giant in life. A giant skeleton or a giant's skeleton? (Tarn's lair)\"; the bracketed end is the wiki's own annotation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "sword_skeleton_3-anims"
@@ -230,14 +239,24 @@ section = "animations"
 claim = "bas bas_72"
 sources = ["c-sword_skeleton_3"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1291; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1291; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1291 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "sword_skeleton_3-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1291; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1291; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1291 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "sword_skeleton_3-spawns"
 section = "spawns"
-claim = "22 spawn(s) in maps/n*.jm2 (level x,z): L0 2626,5065; L0 2637,5099; L0 2638,5058; L0 2644,5090; L0 2658,5082; L0 2666,5097; L0 2680,5074; L0 2693,5075; L0 2695,5089; L0 2697,5096; L0 2703,5064; L0 2710,5105; L0 2719,5078; L0 2719,5112; L0 2720,5096; L0 2726,5086; L0 2729,5096; L0 2735,5061; L0 2740,5069; L0 2740,5085; L0 2746,5092; L0 2746,5114"
-sources = ["c-sword_skeleton_3"]
-status = "settled"
+claim = "Where sword_skeleton_3 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 22 spawn(s) in our maps/n*.jm2 (level x,z): L0 2626,5065; L0 2637,5099; L0 2638,5058; L0 2644,5090; L0 2658,5082; L0 2666,5097; L0 2680,5074; L0 2693,5075; L0 2695,5089; L0 2697,5096; L0 2703,5064; L0 2710,5105; L0 2719,5078; L0 2719,5112; L0 2720,5096; L0 2726,5086; L0 2729,5096; L0 2735,5061; L0 2740,5069; L0 2740,5085; L0 2746,5092; L0 2746,5114"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "sword_skeleton_3b-identity"
@@ -247,26 +266,54 @@ sources = ["c-sword_skeleton_3b"]
 status = "settled"
 
 [[facts]]
+id = "sword_skeleton_3b-examine"
+section = "identity"
+claim = "Examine text \"They must have been a giant in life. A giant skeleton or a giant's skeleton?\"."
+sources = ["wiki-giant-skeleton"]
+status = "single"
+note = "647 server config has no desc for this npc. The 2011 wiki writes \"They must have been a giant in life. A giant skeleton or a giant's skeleton? (Tarn's lair)\"; the bracketed end is the wiki's own annotation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "sword_skeleton_3b-anims"
 section = "animations"
 claim = "bas bas_72"
 sources = ["c-sword_skeleton_3b"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1291; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1291; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1291 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "sword_skeleton_3b-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1291; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1291; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1291 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "sword_skeleton_3b-spawns"
 section = "spawns"
-claim = "21 spawn(s) in maps/n*.jm2 (level x,z): L0 2627,5093; L0 2629,5061; L0 2638,5090; L0 2651,5105; L0 2654,5079; L0 2663,5116; L0 2683,5059; L0 2685,5111; L0 2693,5065; L0 2693,5089; L0 2704,5091; L0 2710,5095; L0 2712,5076; L0 2714,5108; L0 2716,5092; L0 2719,5071; L0 2722,5061; L0 2732,5087; L0 2739,5078; L0 2740,5104; L0 2747,5083"
-sources = ["c-sword_skeleton_3b"]
-status = "settled"
+claim = "Where sword_skeleton_3b spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 21 spawn(s) in our maps/n*.jm2 (level x,z): L0 2627,5093; L0 2629,5061; L0 2638,5090; L0 2651,5105; L0 2654,5079; L0 2663,5116; L0 2683,5059; L0 2685,5111; L0 2693,5065; L0 2693,5089; L0 2704,5091; L0 2710,5095; L0 2712,5076; L0 2714,5108; L0 2716,5092; L0 2719,5071; L0 2722,5061; L0 2732,5087; L0 2739,5078; L0 2740,5104; L0 2747,5083"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "lotr_giant_skeleton-identity"
 section = "identity"
-claim = "name 'Giant skeleton'; examine 'A giant skeleton.'; ops: 2=Attack; size 1"
+claim = "name 'Giant skeleton'; ops: 2=Attack; size 1"
 sources = ["c-lotr_giant_skeleton"]
 status = "settled"
+
+[[facts]]
+id = "lotr_giant_skeleton-examine"
+section = "identity"
+claim = "Examine text \"They must have been a giant in life. A giant skeleton or a giant's skeleton?\"."
+sources = ["wiki-giant-skeleton"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A giant skeleton.\"; the 2011 wiki writes \"They must have been a giant in life. A giant skeleton or a giant's skeleton?\". The 2011 wiki writes \"They must have been a giant in life. A giant skeleton or a giant's skeleton? (Tarn's lair)\"; the bracketed end is the wiki's own annotation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "lotr_giant_skeleton-anims"
@@ -274,14 +321,24 @@ section = "animations"
 claim = "bas bas_72"
 sources = ["c-lotr_giant_skeleton"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1291; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1291; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1291 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "lotr_giant_skeleton-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1291; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1291; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1291 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "lotr_giant_skeleton-spawns"
 section = "spawns"
-claim = "no spawn of lotr_giant_skeleton in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-lotr_giant_skeleton"]
-status = "settled"
+claim = "Where lotr_giant_skeleton spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of lotr_giant_skeleton in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "giant_skeleton_10469-identity"
@@ -291,19 +348,38 @@ sources = ["c-giant_skeleton_10469"]
 status = "settled"
 
 [[facts]]
+id = "giant_skeleton_10469-examine"
+section = "identity"
+claim = "Examine text \"They must have been a giant in life. A giant skeleton or a giant's skeleton?\"."
+sources = ["wiki-giant-skeleton"]
+status = "single"
+note = "647 server config has no desc for this npc. The 2011 wiki writes \"They must have been a giant in life. A giant skeleton or a giant's skeleton? (Tarn's lair)\"; the bracketed end is the wiki's own annotation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "giant_skeleton_10469-anims"
 section = "animations"
 claim = "bas bas_72"
 sources = ["c-giant_skeleton_10469"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1291; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1291; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1291 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "giant_skeleton_10469-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1291; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1291; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1291 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "giant_skeleton_10469-spawns"
 section = "spawns"
-claim = "no spawn of giant_skeleton_10469 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-giant_skeleton_10469"]
-status = "settled"
+claim = "Where giant_skeleton_10469 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of giant_skeleton_10469 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "giant_skeleton_10470-identity"
@@ -313,19 +389,38 @@ sources = ["c-giant_skeleton_10470"]
 status = "settled"
 
 [[facts]]
+id = "giant_skeleton_10470-examine"
+section = "identity"
+claim = "Examine text \"They must have been a giant in life. A giant skeleton or a giant's skeleton?\"."
+sources = ["wiki-giant-skeleton"]
+status = "single"
+note = "647 server config has no desc for this npc. The 2011 wiki writes \"They must have been a giant in life. A giant skeleton or a giant's skeleton? (Tarn's lair)\"; the bracketed end is the wiki's own annotation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "giant_skeleton_10470-anims"
 section = "animations"
 claim = "bas bas_72"
 sources = ["c-giant_skeleton_10470"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1291; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1291; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1291 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "giant_skeleton_10470-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1291; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1291; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1291 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "giant_skeleton_10470-spawns"
 section = "spawns"
-claim = "no spawn of giant_skeleton_10470 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-giant_skeleton_10470"]
-status = "settled"
+claim = "Where giant_skeleton_10470 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of giant_skeleton_10470 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "giant_skeleton_10471-identity"
@@ -335,19 +430,38 @@ sources = ["c-giant_skeleton_10471"]
 status = "settled"
 
 [[facts]]
+id = "giant_skeleton_10471-examine"
+section = "identity"
+claim = "Examine text \"They must have been a giant in life. A giant skeleton or a giant's skeleton?\"."
+sources = ["wiki-giant-skeleton"]
+status = "single"
+note = "647 server config has no desc for this npc. The 2011 wiki writes \"They must have been a giant in life. A giant skeleton or a giant's skeleton? (Tarn's lair)\"; the bracketed end is the wiki's own annotation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "giant_skeleton_10471-anims"
 section = "animations"
 claim = "bas bas_72"
 sources = ["c-giant_skeleton_10471"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1291; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1291; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1291 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "giant_skeleton_10471-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1291; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1291; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1291 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "giant_skeleton_10471-spawns"
 section = "spawns"
-claim = "no spawn of giant_skeleton_10471 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-giant_skeleton_10471"]
-status = "settled"
+claim = "Where giant_skeleton_10471 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of giant_skeleton_10471 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "giant_skeleton_10472-identity"
@@ -357,19 +471,38 @@ sources = ["c-giant_skeleton_10472"]
 status = "settled"
 
 [[facts]]
+id = "giant_skeleton_10472-examine"
+section = "identity"
+claim = "Examine text \"They must have been a giant in life. A giant skeleton or a giant's skeleton?\"."
+sources = ["wiki-giant-skeleton"]
+status = "single"
+note = "647 server config has no desc for this npc. The 2011 wiki writes \"They must have been a giant in life. A giant skeleton or a giant's skeleton? (Tarn's lair)\"; the bracketed end is the wiki's own annotation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "giant_skeleton_10472-anims"
 section = "animations"
 claim = "bas bas_72"
 sources = ["c-giant_skeleton_10472"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1291; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1291; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1291 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "giant_skeleton_10472-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1291; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1291; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1291 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "giant_skeleton_10472-spawns"
 section = "spawns"
-claim = "no spawn of giant_skeleton_10472 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-giant_skeleton_10472"]
-status = "settled"
+claim = "Where giant_skeleton_10472 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of giant_skeleton_10472 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "giant_skeleton_10473-identity"
@@ -379,19 +512,38 @@ sources = ["c-giant_skeleton_10473"]
 status = "settled"
 
 [[facts]]
+id = "giant_skeleton_10473-examine"
+section = "identity"
+claim = "Examine text \"They must have been a giant in life. A giant skeleton or a giant's skeleton?\"."
+sources = ["wiki-giant-skeleton"]
+status = "single"
+note = "647 server config has no desc for this npc. The 2011 wiki writes \"They must have been a giant in life. A giant skeleton or a giant's skeleton? (Tarn's lair)\"; the bracketed end is the wiki's own annotation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "giant_skeleton_10473-anims"
 section = "animations"
 claim = "bas bas_72"
 sources = ["c-giant_skeleton_10473"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1291; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1291; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1291 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "giant_skeleton_10473-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1291; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1291; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1291 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "giant_skeleton_10473-spawns"
 section = "spawns"
-claim = "no spawn of giant_skeleton_10473 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-giant_skeleton_10473"]
-status = "settled"
+claim = "Where giant_skeleton_10473 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of giant_skeleton_10473 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "giant_skeleton_10474-identity"
@@ -401,19 +553,38 @@ sources = ["c-giant_skeleton_10474"]
 status = "settled"
 
 [[facts]]
+id = "giant_skeleton_10474-examine"
+section = "identity"
+claim = "Examine text \"They must have been a giant in life. A giant skeleton or a giant's skeleton?\"."
+sources = ["wiki-giant-skeleton"]
+status = "single"
+note = "647 server config has no desc for this npc. The 2011 wiki writes \"They must have been a giant in life. A giant skeleton or a giant's skeleton? (Tarn's lair)\"; the bracketed end is the wiki's own annotation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "giant_skeleton_10474-anims"
 section = "animations"
 claim = "bas bas_72"
 sources = ["c-giant_skeleton_10474"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1291; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1291; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1291 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "giant_skeleton_10474-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1291; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1291; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1291 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "giant_skeleton_10474-spawns"
 section = "spawns"
-claim = "no spawn of giant_skeleton_10474 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-giant_skeleton_10474"]
-status = "settled"
+claim = "Where giant_skeleton_10474 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of giant_skeleton_10474 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "giant_skeleton_10475-identity"
@@ -423,19 +594,38 @@ sources = ["c-giant_skeleton_10475"]
 status = "settled"
 
 [[facts]]
+id = "giant_skeleton_10475-examine"
+section = "identity"
+claim = "Examine text \"They must have been a giant in life. A giant skeleton or a giant's skeleton?\"."
+sources = ["wiki-giant-skeleton"]
+status = "single"
+note = "647 server config has no desc for this npc. The 2011 wiki writes \"They must have been a giant in life. A giant skeleton or a giant's skeleton? (Tarn's lair)\"; the bracketed end is the wiki's own annotation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "giant_skeleton_10475-anims"
 section = "animations"
 claim = "bas bas_72"
 sources = ["c-giant_skeleton_10475"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1291; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1291; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1291 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "giant_skeleton_10475-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1291; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1291; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1291 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "giant_skeleton_10475-spawns"
 section = "spawns"
-claim = "no spawn of giant_skeleton_10475 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-giant_skeleton_10475"]
-status = "settled"
+claim = "Where giant_skeleton_10475 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of giant_skeleton_10475 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "giant_skeleton_10476-identity"
@@ -445,19 +635,38 @@ sources = ["c-giant_skeleton_10476"]
 status = "settled"
 
 [[facts]]
+id = "giant_skeleton_10476-examine"
+section = "identity"
+claim = "Examine text \"They must have been a giant in life. A giant skeleton or a giant's skeleton?\"."
+sources = ["wiki-giant-skeleton"]
+status = "single"
+note = "647 server config has no desc for this npc. The 2011 wiki writes \"They must have been a giant in life. A giant skeleton or a giant's skeleton? (Tarn's lair)\"; the bracketed end is the wiki's own annotation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "giant_skeleton_10476-anims"
 section = "animations"
 claim = "bas bas_72"
 sources = ["c-giant_skeleton_10476"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1291; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1291; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1291 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "giant_skeleton_10476-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1291; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1291; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1291 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "giant_skeleton_10476-spawns"
 section = "spawns"
-claim = "no spawn of giant_skeleton_10476 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-giant_skeleton_10476"]
-status = "settled"
+claim = "Where giant_skeleton_10476 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of giant_skeleton_10476 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "giant_skeleton_10477-identity"
@@ -467,19 +676,38 @@ sources = ["c-giant_skeleton_10477"]
 status = "settled"
 
 [[facts]]
+id = "giant_skeleton_10477-examine"
+section = "identity"
+claim = "Examine text \"They must have been a giant in life. A giant skeleton or a giant's skeleton?\"."
+sources = ["wiki-giant-skeleton"]
+status = "single"
+note = "647 server config has no desc for this npc. The 2011 wiki writes \"They must have been a giant in life. A giant skeleton or a giant's skeleton? (Tarn's lair)\"; the bracketed end is the wiki's own annotation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "giant_skeleton_10477-anims"
 section = "animations"
 claim = "bas bas_72"
 sources = ["c-giant_skeleton_10477"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1291; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1291; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1291 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "giant_skeleton_10477-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1291; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1291; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1291 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "giant_skeleton_10477-spawns"
 section = "spawns"
-claim = "no spawn of giant_skeleton_10477 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-giant_skeleton_10477"]
-status = "settled"
+claim = "Where giant_skeleton_10477 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of giant_skeleton_10477 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "giant_skeleton_10478-identity"
@@ -489,19 +717,38 @@ sources = ["c-giant_skeleton_10478"]
 status = "settled"
 
 [[facts]]
+id = "giant_skeleton_10478-examine"
+section = "identity"
+claim = "Examine text \"They must have been a giant in life. A giant skeleton or a giant's skeleton?\"."
+sources = ["wiki-giant-skeleton"]
+status = "single"
+note = "647 server config has no desc for this npc. The 2011 wiki writes \"They must have been a giant in life. A giant skeleton or a giant's skeleton? (Tarn's lair)\"; the bracketed end is the wiki's own annotation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "giant_skeleton_10478-anims"
 section = "animations"
 claim = "bas bas_72"
 sources = ["c-giant_skeleton_10478"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1291; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1291; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1291 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "giant_skeleton_10478-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1291; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1291; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1291 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "giant_skeleton_10478-spawns"
 section = "spawns"
-claim = "no spawn of giant_skeleton_10478 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-giant_skeleton_10478"]
-status = "settled"
+claim = "Where giant_skeleton_10478 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of giant_skeleton_10478 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "giant_skeleton_10479-identity"
@@ -511,19 +758,38 @@ sources = ["c-giant_skeleton_10479"]
 status = "settled"
 
 [[facts]]
+id = "giant_skeleton_10479-examine"
+section = "identity"
+claim = "Examine text \"They must have been a giant in life. A giant skeleton or a giant's skeleton?\"."
+sources = ["wiki-giant-skeleton"]
+status = "single"
+note = "647 server config has no desc for this npc. The 2011 wiki writes \"They must have been a giant in life. A giant skeleton or a giant's skeleton? (Tarn's lair)\"; the bracketed end is the wiki's own annotation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "giant_skeleton_10479-anims"
 section = "animations"
 claim = "bas bas_72"
 sources = ["c-giant_skeleton_10479"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1291; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1291; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1291 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "giant_skeleton_10479-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1291; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1291; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1291 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "giant_skeleton_10479-spawns"
 section = "spawns"
-claim = "no spawn of giant_skeleton_10479 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-giant_skeleton_10479"]
-status = "settled"
+claim = "Where giant_skeleton_10479 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of giant_skeleton_10479 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[interactions]]
 id = "sword_skeleton_3-op2"

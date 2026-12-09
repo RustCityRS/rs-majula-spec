@@ -146,36 +146,82 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Jungle Wolf after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "jungle_wolf-identity"
 section = "identity"
-claim = "name 'Jungle Wolf'; examine 'A rare jungle wolf - specific to the Kharazi jungle.'; ops: 2=Attack; size 2; wander 6; max range 8; respawn 180 ticks; huntmode cowardly; huntrange 2"
+claim = "name 'Jungle Wolf'; ops: 2=Attack; size 2"
 sources = ["c-jungle_wolf"]
 status = "settled"
+
+[[facts]]
+id = "jungle_wolf-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 6; max range 8; respawn 180 ticks; huntmode cowardly; huntrange 2"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "jungle_wolf-examine"
+section = "identity"
+claim = "Examine text \"A rare jungle wolf - specific to the Kharazi jungle.\"."
+sources = ["wiki-jungle-wolf"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "jungle_wolf-combat"
 section = "combat"
-claim = "level 64; hitpoints 690; attack 50; defence 52; strength 55; damagetype ^stab_style"
+claim = "level 64"
 sources = ["c-jungle_wolf"]
 status = "settled"
+
+[[facts]]
+id = "jungle_wolf-lp"
+section = "combat"
+claim = "Life points 690."
+sources = ["wiki-jungle-wolf"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 690"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "jungle_wolf-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 50; defence 52; strength 55; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "jungle_wolf-anims"
 section = "animations"
-claim = "bas bas_97; attack_anim dog_update_wolf_attack; defend_anim dog_update_wolf_defend; death_anim dog_update_wolf_death; attack_sound wolf_attack2; defend_sound wolf_hit; death_sound wolf_death"
+claim = "bas bas_97"
 sources = ["c-jungle_wolf"]
 status = "settled"
 
 [[facts]]
+id = "jungle_wolf-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim dog_update_wolf_attack; defend_anim dog_update_wolf_defend; death_anim dog_update_wolf_death; attack_sound wolf_attack2; defend_sound wolf_hit; death_sound wolf_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
+
+[[facts]]
 id = "jungle_wolf-spawns"
 section = "spawns"
-claim = "16 spawn(s) in maps/n*.jm2 (level x,z): L0 2775,2913; L0 2789,2932; L0 2801,2899; L0 2813,2917; L0 2824,2896; L0 2827,2924; L0 2842,2899; L0 2861,2907; L0 2862,2899; L0 2887,2929; L0 2893,2893; L0 2911,2894; L0 2915,2906; L0 2918,2927; L0 2919,2907; L0 2941,2887"
-sources = ["c-jungle_wolf"]
-status = "settled"
+claim = "Where jungle_wolf spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 16 spawn(s) in our maps/n*.jm2 (level x,z): L0 2775,2913; L0 2789,2932; L0 2801,2899; L0 2813,2917; L0 2824,2896; L0 2827,2924; L0 2842,2899; L0 2861,2907; L0 2862,2899; L0 2887,2929; L0 2893,2893; L0 2911,2894; L0 2915,2906; L0 2918,2927; L0 2919,2907; L0 2941,2887"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "jungle_wolf-op2"

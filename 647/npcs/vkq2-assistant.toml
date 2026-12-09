@@ -35,19 +35,39 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of vkq2 assistant after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "vkq2_assistant-identity"
 section = "identity"
-claim = "unnamed (debugname vkq2_assistant); examine 'Needs a haircut.'; ops: none; size 1; category shop_keeper; multinpc default,vkq2_assistant_npc; multivar vkq2_quest; moverestrict indoors; params owned_shop=generalshop7, shop_sell_multiplier=1300, shop_buy_multiplier=400, shop_delta=30, shop_title=Karamja General Store"
+claim = "unnamed (debugname vkq2_assistant); ops: none; size 1; multinpc default,vkq2_assistant_npc; multivar vkq2_quest"
 sources = ["c-vkq2_assistant"]
 status = "settled"
 
 [[facts]]
+id = "vkq2_assistant-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category shop_keeper; moverestrict indoors; params owned_shop=generalshop7, shop_sell_multiplier=1300, shop_buy_multiplier=400, shop_delta=30, shop_title=Karamja General Store"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "vkq2_assistant-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"Needs a haircut.\""
+needs = "a 2011 source for the examine text"
+sources = []
+
+[[facts]]
 id = "vkq2_assistant-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 2902,3152"
-sources = ["c-vkq2_assistant"]
-status = "settled"
+claim = "Where vkq2_assistant spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 2902,3152"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []

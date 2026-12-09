@@ -138,36 +138,83 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Hazeel Cultist after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "hazeel_cultist-identity"
 section = "identity"
-claim = "name 'Hazeel Cultist'; examine 'A member of the Hazeel cult.'; ops: 1=Talk-to, 2=Attack; size 1; wander 4; max range 4; respawn 100 ticks"
+claim = "name 'Hazeel Cultist'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-hazeel_cultist"]
 status = "settled"
+
+[[facts]]
+id = "hazeel_cultist-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 4; max range 4; respawn 100 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "hazeel_cultist-examine"
+section = "identity"
+claim = "Examine text \"A member of the Hazeel Cult.\"."
+sources = ["wiki-hazeel-cultist"]
+status = "single"
+note = "647 server desc (not a 2011 source) is \"A member of the Hazeel cult.\": the same words with different case or punctuation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "hazeel_cultist-combat"
 section = "combat"
-claim = "level 13; hitpoints 250; attack 10; defence 4; strength 10; stabdefence 5; slashdefence 6; crushdefence 8"
+claim = "level 13; stabdefence 5; slashdefence 6; crushdefence 8"
 sources = ["c-hazeel_cultist"]
 status = "settled"
+
+[[facts]]
+id = "hazeel_cultist-lp"
+section = "combat"
+claim = "Life points 250."
+sources = ["wiki-hazeel-cultist"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 250"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "hazeel_cultist-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 10; defence 4; strength 10"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "hazeel_cultist-anims"
 section = "animations"
-claim = "bas bas_4; attack_anim human_staff_pummel; defend_anim human_staff_block; attack_sound staff_hit"
+claim = "bas bas_4"
 sources = ["c-hazeel_cultist"]
 status = "settled"
 
 [[facts]]
+id = "hazeel_cultist-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_staff_pummel; defend_anim human_staff_block; attack_sound staff_hit"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
+
+[[facts]]
 id = "hazeel_cultist-spawns"
 section = "spawns"
-claim = "6 spawn(s) in maps/n*.jm2 (level x,z): L0 2605,9670; L0 2605,9672; L0 2607,9680; L0 2608,9674; L0 2609,9672; L0 2610,9686"
-sources = ["c-hazeel_cultist"]
-status = "settled"
+claim = "Where hazeel_cultist spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 6 spawn(s) in our maps/n*.jm2 (level x,z): L0 2605,9670; L0 2605,9672; L0 2607,9680; L0 2608,9674; L0 2609,9672; L0 2610,9686"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "hazeel_cultist-op1"

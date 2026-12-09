@@ -44,26 +44,46 @@ url = "https://web.archive.org/web/20110104001321/http://www.runescape.com/kbase
 [[facts]]
 id = "inv"
 section = "identity"
-claim = "Shop inv 'archeryshop2': 28 stock lines, size 28, specialist (allstock=no: buys only its own stock lines), restock=yes, scope=temp."
+claim = "Shop inv 'archeryshop2': size 28."
 sources = ["cache-inv-archeryshop2"]
 status = "settled"
 note = "cache: content/647/scripts/_unpack/all.inv:931"
 
 [[facts]]
+id = "general"
+section = "identity"
+claim = "Specialist shop: buys only what it stocks (2011 wiki infobox general=no)."
+sources = ["wiki-hicktonsarcheryemporium-537049"]
+status = "single"
+needs = "a second dated source (RuneHQ via Wayback, a 2011 recording of selling an unstocked item here)"
+note = "647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:931 allstock=no agrees."
+
+[[facts]]
+id = "restock"
+section = "identity"
+claim = "How fast the stock refills after a player buys or sells."
+status = "unknown"
+needs = "a dated 2011 recording timing a restock, or a 2011 page giving the rate"
+note = "647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:931 restock=yes."
+sources = []
+
+[[facts]]
 id = "personalised"
 section = "identity"
 claim = "Stock is personalised: each player has their own copy, and a bought or sold item changes only that player's stock (since 2 September 2009)."
-sources = ["cache-inv-archeryshop2", "wiki-shop-553252"]
-status = "settled"
-note = "cache content/647/scripts/_unpack/all.inv:931 block: scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
+sources = ["wiki-shop-553252"]
+status = "single"
+needs = "a second dated source (a 2011 recording of two players at one shop)"
+note = "Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\" 647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:931 scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy."
 
 [[facts]]
 id = "currency"
 section = "identity"
 claim = "Currency: coins."
-sources = ["cache-inv-archeryshop2"]
-status = "settled"
-note = "Ours: %shop_currency = coins (content/647/scripts/shop/scripts/shop.rs2:43); no shop here pays in another currency."
+sources = ["wiki-hicktonsarcheryemporium-537049"]
+status = "single"
+needs = "a 2011 recording of this shop's window"
+note = "The 2011 wiki page's StoreLine prices are coin values and the page names no other currency. Ours: %shop_currency = coins (content/647/scripts/shop/scripts/shop.rs2:43)."
 
 [[facts]]
 id = "wiki-identity"
@@ -74,342 +94,291 @@ status = "single"
 needs = "a second dated source (RuneHQ via Wayback, a 2011 recording of the shop)"
 
 [[facts]]
-id = "members-stock"
-section = "stock"
-claim = "15 stock lines are members' items: rune_arrow, zogre_brutal_bronze, zogre_brutal_iron, zogre_brutal_steel, zogre_brutal_black, zogre_brutal_mithril, zogre_brutal_adamant, zogre_brutal_rune, bronze_arrowheads, iron_arrowheads, steel_arrowheads, mithril_arrowheads ...."
-sources = ["cache-inv-archeryshop2"]
-status = "settled"
-
-[[facts]]
 id = "provenance"
 section = "other"
-claim = "Where the cache stock list came from (the inv's own comments): https://oldschool.runescape.wiki/w/Hickton%27s_Archery_Emporium. | https://web.archive.org/web/20110713112002im_/http://runehq.com/images/cityguides/catherby5.jpg | https://www.spookspring.com/noobsquad/imagegif/spookart/catherby.GIF | 2011's shop holds 28 (the cache's inventory 49; void-634's list): | it adds bronze_brutal, iron_brutal, steel_brutal, black_brutal, mithril_brutal, adamant_brutal, rune_brutal, comp_ogre_bow | 50"
-sources = ["cache-inv-archeryshop2"]
-status = "settled"
-note = "Comments only: a URL here is a lead, not a 2011 source. See REVIEW/shops.md for non-2011 ones."
+claim = "Where our stock list came from (the inv's own comments)."
+status = "unknown"
+needs = "a 2011 source for this shop's stock list (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): https://oldschool.runescape.wiki/w/Hickton%27s_Archery_Emporium. | https://web.archive.org/web/20110713112002im_/http://runehq.com/images/cityguides/catherby5.jpg | https://www.spookspring.com/noobsquad/imagegif/spookart/catherby.GIF | 2011's shop holds 28 (the cache's inventory 49; void-634's list): | it adds bronze_brutal, iron_brutal, steel_brutal, black_brutal, mithril_brutal, adamant_brutal, rune_brutal, comp_ogre_bow | 50 (a URL here is a lead, not a 2011 source; see REVIEW/shops.md for non-2011 ones)"
+sources = []
 
 [[facts]]
 id = "keeper-hickton"
 section = "npcs"
-claim = "Shopkeeper Hickton (npc:hickton) opens this shop (owned_shop param); ops: op1 Talk-to; op3 Trade."
-sources = ["cache-npc-hickton", "cache-inv-archeryshop2"]
+claim = "Shopkeeper Hickton (npc:hickton): the 2011 wiki names Hickton as this shop's owner; cache ops: op1 Talk-to; op3 Trade."
+sources = ["cache-npc-hickton", "wiki-hicktonsarcheryemporium-537049"]
 status = "settled"
-note = "category=shop_keeper"
+note = "Ours: opens the shop via owned_shop param (647 server config (not a 2011 source) for the owned_shop param and category=shop_keeper)."
 
 [[facts]]
 id = "prices-hickton"
 section = "stock"
-claim = "Hickton: shop_sell_multiplier=1000, shop_buy_multiplier=500, shop_delta=10, title 'Hicktons Archery Emporium.'."
-sources = ["cache-npc-hickton"]
-status = "settled"
-note = "The shop pays cost * shop_buy_multiplier / 1000 at base stock, less shop_delta/1000 of cost per unit held over base (content/647/scripts/shop/scripts/shop.rs2:285). It sells at the item's cost up to 130% as stock runs out (content/647/scripts/shop/scripts/shop.rs2:223)."
+claim = "Hickton: what the shop pays and charges relative to the item's value."
+status = "unknown"
+needs = "a 2011 source giving this shop's buy and sell rates (wiki StoreLine Buy/Sell columns, a recording)"
+note = "647 server config (not a 2011 source): npc:hickton shop_sell_multiplier=1000, shop_buy_multiplier=500, shop_delta=10, title 'Hicktons Archery Emporium.'. Ours: the shop pays cost * shop_buy_multiplier / 1000 at base stock, less shop_delta/1000 of cost per unit held over base (content/647/scripts/shop/scripts/shop.rs2:285); it sells at the item's cost up to 130% as stock runs out (content/647/scripts/shop/scripts/shop.rs2:223)."
+sources = []
 
 [[facts]]
 id = "price-rule"
 section = "stock"
 claim = "Buying from the shop: price = item cost while the shop holds at least its base stock, rising linearly to 130% at stock 0; items with no base stock sell at cost. Selling to the shop: cost * buy multiplier, falling as the shop's stock grows past base."
-sources = ["cache-inv-archeryshop2"]
-status = "settled"
-note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content/647/scripts/shop/scripts/shop.rs2:238 (selling). The 130% is from 2011's clientscript 2720 (shop.rs2 comment); the cache does not hold it."
+status = "unknown"
+needs = "a 2011 source giving the numbers (a recording of prices changing as stock is bought out or sold in)"
+note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content/647/scripts/shop/scripts/shop.rs2:238 (selling). The 130% is from 2011's clientscript 2720 (shop.rs2 comment). Wiki 'Shop' rev 553252 describes it only in words: selling many of an item to a shop pays gradually less, and buying out its stock raises the price."
+sources = []
 
 [[facts]]
 id = "stock-bolt"
 section = "stock"
-claim = "Slot 1: Bronze bolts (obj:bolt): base stock, cache 200 vs wiki 300."
-sources = ["cache-inv-archeryshop2", "wiki-hicktonsarcheryemporium-537049"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Bronze bolts: base stock 200"
-sources = ["cache-inv-archeryshop2"]
-[[facts.alternatives]]
-claim = "Bronze bolts: base stock 300"
+claim = "Bronze bolts (obj:bolt) is stocked, base stock 300 (2011 wiki StoreLine)."
 sources = ["wiki-hicktonsarcheryemporium-537049"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=300, Sell=3, Buy=?. 647 server config (not a 2011 source): inv:archeryshop2 slot 1, base stock 200, third field 10 (content/647/scripts/_unpack/all.inv:931). IMPL BUG: our base stock is 200, the 2011 wiki says 300."
 
 [[facts]]
 id = "stock-bronze_arrow"
 section = "stock"
-claim = "Slot 2: Bronze arrow (obj:bronze_arrow), base stock 1000; the cache stock line's third field is 10."
-sources = ["cache-inv-archeryshop2", "wiki-hicktonsarcheryemporium-537049"]
-status = "settled"
-note = "Wiki StoreLine: Stock=1000, Sell=7, Buy=?."
+claim = "Bronze arrow (obj:bronze_arrow) is stocked, base stock 1000 (2011 wiki StoreLine)."
+sources = ["wiki-hicktonsarcheryemporium-537049"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=1000, Sell=7, Buy=?. 647 server config (not a 2011 source): inv:archeryshop2 slot 2, base stock 1000, third field 10 (content/647/scripts/_unpack/all.inv:931)."
 
 [[facts]]
 id = "stock-iron_arrow"
 section = "stock"
-claim = "Slot 3: Iron arrow (obj:iron_arrow): base stock, cache 800 vs wiki 100."
-sources = ["cache-inv-archeryshop2", "wiki-hicktonsarcheryemporium-537049"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Iron arrow: base stock 800"
-sources = ["cache-inv-archeryshop2"]
-[[facts.alternatives]]
-claim = "Iron arrow: base stock 100"
+claim = "Iron arrow (obj:iron_arrow) is stocked, base stock 100 (2011 wiki StoreLine)."
 sources = ["wiki-hicktonsarcheryemporium-537049"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=100, Sell=20, Buy=?. 647 server config (not a 2011 source): inv:archeryshop2 slot 3, base stock 800, third field 20 (content/647/scripts/_unpack/all.inv:931). IMPL BUG: our base stock is 800, the 2011 wiki says 100."
 
 [[facts]]
 id = "stock-steel_arrow"
 section = "stock"
-claim = "Slot 4: Steel arrow (obj:steel_arrow), base stock 0; the cache stock line's third field is 1000."
-sources = ["cache-inv-archeryshop2", "wiki-hicktonsarcheryemporium-537049"]
-status = "settled"
-note = "Wiki StoreLine: Stock=0, Sell=46, Buy=?."
+claim = "Steel arrow (obj:steel_arrow) is stocked, base stock 0 (2011 wiki StoreLine)."
+sources = ["wiki-hicktonsarcheryemporium-537049"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=0, Sell=46, Buy=?. 647 server config (not a 2011 source): inv:archeryshop2 slot 4, base stock 0, third field 1000 (content/647/scripts/_unpack/all.inv:931)."
 
 [[facts]]
 id = "stock-mithril_arrow"
 section = "stock"
-claim = "Slot 5: Mithril arrow (obj:mithril_arrow), base stock 0; the cache stock line's third field is 2000."
-sources = ["cache-inv-archeryshop2", "wiki-hicktonsarcheryemporium-537049"]
-status = "settled"
-note = "Wiki StoreLine: Stock=0, Sell=76, Buy=?."
+claim = "Mithril arrow (obj:mithril_arrow) is stocked, base stock 0 (2011 wiki StoreLine)."
+sources = ["wiki-hicktonsarcheryemporium-537049"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=0, Sell=76, Buy=?. 647 server config (not a 2011 source): inv:archeryshop2 slot 5, base stock 0, third field 2000 (content/647/scripts/_unpack/all.inv:931)."
 
 [[facts]]
 id = "stock-adamant_arrow"
 section = "stock"
-claim = "Slot 6: Adamant arrow (obj:adamant_arrow), base stock 0; the cache stock line's third field is 3000."
-sources = ["cache-inv-archeryshop2", "wiki-hicktonsarcheryemporium-537049"]
-status = "settled"
-note = "Wiki StoreLine: Stock=0, Sell=172, Buy=?."
+claim = "Adamant arrow (obj:adamant_arrow) is stocked, base stock 0 (2011 wiki StoreLine)."
+sources = ["wiki-hicktonsarcheryemporium-537049"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=0, Sell=172, Buy=?. 647 server config (not a 2011 source): inv:archeryshop2 slot 6, base stock 0, third field 3000 (content/647/scripts/_unpack/all.inv:931)."
 
 [[facts]]
 id = "stock-rune_arrow"
 section = "stock"
-claim = "Slot 7: Rune arrow (obj:rune_arrow), base stock 0; the cache stock line's third field is 4000."
-sources = ["cache-inv-archeryshop2", "wiki-hicktonsarcheryemporium-537049"]
-status = "settled"
-note = "Wiki StoreLine: Stock=0, Sell=510, Buy=?."
+claim = "Rune arrow (obj:rune_arrow) is stocked, base stock 0 (2011 wiki StoreLine)."
+sources = ["wiki-hicktonsarcheryemporium-537049"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=0, Sell=510, Buy=?. 647 server config (not a 2011 source): inv:archeryshop2 slot 7, base stock 0, third field 4000 (content/647/scripts/_unpack/all.inv:931)."
 
 [[facts]]
 id = "stock-zogre_brutal_bronze"
 section = "stock"
-claim = "Slot 8: Bronze brutal (obj:zogre_brutal_bronze), base stock 0; the cache stock line's third field is 100."
-sources = ["cache-inv-archeryshop2", "wiki-hicktonsarcheryemporium-537049"]
-status = "settled"
-note = "Wiki StoreLine: Stock=0, Sell=5, Buy=?."
+claim = "Bronze brutal (obj:zogre_brutal_bronze) is stocked, base stock 0 (2011 wiki StoreLine)."
+sources = ["wiki-hicktonsarcheryemporium-537049"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=0, Sell=5, Buy=?. 647 server config (not a 2011 source): inv:archeryshop2 slot 8, base stock 0, third field 100 (content/647/scripts/_unpack/all.inv:931)."
 
 [[facts]]
 id = "stock-zogre_brutal_iron"
 section = "stock"
-claim = "Slot 9: Iron brutal (obj:zogre_brutal_iron), base stock 0; the cache stock line's third field is 100."
-sources = ["cache-inv-archeryshop2", "wiki-hicktonsarcheryemporium-537049"]
-status = "settled"
-note = "Wiki StoreLine: Stock=0, Sell=10, Buy=?."
+claim = "Iron brutal (obj:zogre_brutal_iron) is stocked, base stock 0 (2011 wiki StoreLine)."
+sources = ["wiki-hicktonsarcheryemporium-537049"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=0, Sell=10, Buy=?. 647 server config (not a 2011 source): inv:archeryshop2 slot 9, base stock 0, third field 100 (content/647/scripts/_unpack/all.inv:931)."
 
 [[facts]]
 id = "stock-zogre_brutal_steel"
 section = "stock"
-claim = "Slot 10: Steel brutal (obj:zogre_brutal_steel), base stock 0; the cache stock line's third field is 100."
-sources = ["cache-inv-archeryshop2", "wiki-hicktonsarcheryemporium-537049"]
-status = "settled"
-note = "Wiki StoreLine: Stock=0, Sell=20, Buy=?."
+claim = "Steel brutal (obj:zogre_brutal_steel) is stocked, base stock 0 (2011 wiki StoreLine)."
+sources = ["wiki-hicktonsarcheryemporium-537049"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=0, Sell=20, Buy=?. 647 server config (not a 2011 source): inv:archeryshop2 slot 10, base stock 0, third field 100 (content/647/scripts/_unpack/all.inv:931)."
 
 [[facts]]
 id = "stock-zogre_brutal_black"
 section = "stock"
-claim = "Slot 11: Black brutal (obj:zogre_brutal_black), base stock 0; the cache stock line's third field is 100."
-sources = ["cache-inv-archeryshop2", "wiki-hicktonsarcheryemporium-537049"]
-status = "settled"
-note = "Wiki StoreLine: Stock=0, Sell=35, Buy=?."
+claim = "Black brutal (obj:zogre_brutal_black) is stocked, base stock 0 (2011 wiki StoreLine)."
+sources = ["wiki-hicktonsarcheryemporium-537049"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=0, Sell=35, Buy=?. 647 server config (not a 2011 source): inv:archeryshop2 slot 11, base stock 0, third field 100 (content/647/scripts/_unpack/all.inv:931)."
 
 [[facts]]
 id = "stock-zogre_brutal_mithril"
 section = "stock"
-claim = "Slot 12: Mithril brutal (obj:zogre_brutal_mithril), base stock 0; the cache stock line's third field is 100."
-sources = ["cache-inv-archeryshop2", "wiki-hicktonsarcheryemporium-537049"]
-status = "settled"
-note = "Wiki StoreLine: Stock=0, Sell=50, Buy=?."
+claim = "Mithril brutal (obj:zogre_brutal_mithril) is stocked, base stock 0 (2011 wiki StoreLine)."
+sources = ["wiki-hicktonsarcheryemporium-537049"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=0, Sell=50, Buy=?. 647 server config (not a 2011 source): inv:archeryshop2 slot 12, base stock 0, third field 100 (content/647/scripts/_unpack/all.inv:931)."
 
 [[facts]]
 id = "stock-zogre_brutal_adamant"
 section = "stock"
-claim = "Slot 13: Adamant brutal (obj:zogre_brutal_adamant), base stock 0; the cache stock line's third field is 100."
-sources = ["cache-inv-archeryshop2", "wiki-hicktonsarcheryemporium-537049"]
-status = "settled"
-note = "Wiki StoreLine: Stock=0, Sell=95, Buy=?."
+claim = "Adamant brutal (obj:zogre_brutal_adamant) is stocked, base stock 0 (2011 wiki StoreLine)."
+sources = ["wiki-hicktonsarcheryemporium-537049"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=0, Sell=95, Buy=?. 647 server config (not a 2011 source): inv:archeryshop2 slot 13, base stock 0, third field 100 (content/647/scripts/_unpack/all.inv:931)."
 
 [[facts]]
 id = "stock-zogre_brutal_rune"
 section = "stock"
-claim = "Slot 14: Rune brutal (obj:zogre_brutal_rune), base stock 0; the cache stock line's third field is 100."
-sources = ["cache-inv-archeryshop2", "wiki-hicktonsarcheryemporium-537049"]
-status = "settled"
-note = "Wiki StoreLine: Stock=0, Sell=450, Buy=?."
+claim = "Rune brutal (obj:zogre_brutal_rune) is stocked, base stock 0 (2011 wiki StoreLine)."
+sources = ["wiki-hicktonsarcheryemporium-537049"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=0, Sell=450, Buy=?. 647 server config (not a 2011 source): inv:archeryshop2 slot 14, base stock 0, third field 100 (content/647/scripts/_unpack/all.inv:931)."
 
 [[facts]]
 id = "stock-bronze_arrowheads"
 section = "stock"
-claim = "Slot 15: Bronze arrowtips (obj:bronze_arrowheads): base stock, cache 1000 vs wiki 100."
-sources = ["cache-inv-archeryshop2", "wiki-hicktonsarcheryemporium-537049"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Bronze arrowtips: base stock 1000"
-sources = ["cache-inv-archeryshop2"]
-[[facts.alternatives]]
-claim = "Bronze arrowtips: base stock 100"
+claim = "Bronze arrowtips (obj:bronze_arrowheads) is stocked, base stock 100 (2011 wiki StoreLine)."
 sources = ["wiki-hicktonsarcheryemporium-537049"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=100, Sell=10, Buy=?. 647 server config (not a 2011 source): inv:archeryshop2 slot 15, base stock 1000, third field 10 (content/647/scripts/_unpack/all.inv:931). IMPL BUG: our base stock is 1000, the 2011 wiki says 100."
 
 [[facts]]
 id = "stock-iron_arrowheads"
 section = "stock"
-claim = "Slot 16: Iron arrowtips (obj:iron_arrowheads): base stock, cache 800 vs wiki 100."
-sources = ["cache-inv-archeryshop2", "wiki-hicktonsarcheryemporium-537049"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Iron arrowtips: base stock 800"
-sources = ["cache-inv-archeryshop2"]
-[[facts.alternatives]]
-claim = "Iron arrowtips: base stock 100"
+claim = "Iron arrowtips (obj:iron_arrowheads) is stocked, base stock 100 (2011 wiki StoreLine)."
 sources = ["wiki-hicktonsarcheryemporium-537049"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=100, Sell=26, Buy=?. 647 server config (not a 2011 source): inv:archeryshop2 slot 16, base stock 800, third field 20 (content/647/scripts/_unpack/all.inv:931). IMPL BUG: our base stock is 800, the 2011 wiki says 100."
 
 [[facts]]
 id = "stock-steel_arrowheads"
 section = "stock"
-claim = "Slot 17: Steel arrowtips (obj:steel_arrowheads): base stock, cache 600 vs wiki 100."
-sources = ["cache-inv-archeryshop2", "wiki-hicktonsarcheryemporium-537049"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Steel arrowtips: base stock 600"
-sources = ["cache-inv-archeryshop2"]
-[[facts.alternatives]]
-claim = "Steel arrowtips: base stock 100"
+claim = "Steel arrowtips (obj:steel_arrowheads) is stocked, base stock 100 (2011 wiki StoreLine)."
 sources = ["wiki-hicktonsarcheryemporium-537049"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=100, Sell=36, Buy=?. 647 server config (not a 2011 source): inv:archeryshop2 slot 17, base stock 600, third field 40 (content/647/scripts/_unpack/all.inv:931). IMPL BUG: our base stock is 600, the 2011 wiki says 100."
 
 [[facts]]
 id = "stock-mithril_arrowheads"
 section = "stock"
-claim = "Slot 18: Mithril arrowtips (obj:mithril_arrowheads): base stock, cache 400 vs wiki 100."
-sources = ["cache-inv-archeryshop2", "wiki-hicktonsarcheryemporium-537049"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Mithril arrowtips: base stock 400"
-sources = ["cache-inv-archeryshop2"]
-[[facts.alternatives]]
-claim = "Mithril arrowtips: base stock 100"
+claim = "Mithril arrowtips (obj:mithril_arrowheads) is stocked, base stock 100 (2011 wiki StoreLine)."
 sources = ["wiki-hicktonsarcheryemporium-537049"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=100, Sell=68, Buy=?. 647 server config (not a 2011 source): inv:archeryshop2 slot 18, base stock 400, third field 40 (content/647/scripts/_unpack/all.inv:931). IMPL BUG: our base stock is 400, the 2011 wiki says 100."
 
 [[facts]]
 id = "stock-adamant_arrowheads"
 section = "stock"
-claim = "Slot 19: Adamant arrowtips (obj:adamant_arrowheads): base stock, cache 200 vs wiki 30."
-sources = ["cache-inv-archeryshop2", "wiki-hicktonsarcheryemporium-537049"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Adamant arrowtips: base stock 200"
-sources = ["cache-inv-archeryshop2"]
-[[facts.alternatives]]
-claim = "Adamant arrowtips: base stock 30"
+claim = "Adamant arrowtips (obj:adamant_arrowheads) is stocked, base stock 30 (2011 wiki StoreLine)."
 sources = ["wiki-hicktonsarcheryemporium-537049"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=30, Sell=160, Buy=?. 647 server config (not a 2011 source): inv:archeryshop2 slot 19, base stock 200, third field 40 (content/647/scripts/_unpack/all.inv:931). IMPL BUG: our base stock is 200, the 2011 wiki says 30."
 
 [[facts]]
 id = "stock-rune_arrowheads"
 section = "stock"
-claim = "Slot 20: Rune arrowtips (obj:rune_arrowheads): base stock, cache 100 vs wiki 10."
-sources = ["cache-inv-archeryshop2", "wiki-hicktonsarcheryemporium-537049"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Rune arrowtips: base stock 100"
-sources = ["cache-inv-archeryshop2"]
-[[facts.alternatives]]
-claim = "Rune arrowtips: base stock 10"
+claim = "Rune arrowtips (obj:rune_arrowheads) is stocked, base stock 10 (2011 wiki StoreLine)."
 sources = ["wiki-hicktonsarcheryemporium-537049"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=460, Buy=?. 647 server config (not a 2011 source): inv:archeryshop2 slot 20, base stock 100, third field 40 (content/647/scripts/_unpack/all.inv:931). IMPL BUG: our base stock is 100, the 2011 wiki says 10."
 
 [[facts]]
 id = "stock-shortbow"
 section = "stock"
-claim = "Slot 21: Shortbow (obj:shortbow): base stock, cache 4 vs wiki 10."
-sources = ["cache-inv-archeryshop2", "wiki-hicktonsarcheryemporium-537049"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Shortbow: base stock 4"
-sources = ["cache-inv-archeryshop2"]
-[[facts.alternatives]]
-claim = "Shortbow: base stock 10"
+claim = "Shortbow (obj:shortbow) is stocked, base stock 10 (2011 wiki StoreLine)."
 sources = ["wiki-hicktonsarcheryemporium-537049"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=50, Buy=?. 647 server config (not a 2011 source): inv:archeryshop2 slot 21, base stock 4, third field 100 (content/647/scripts/_unpack/all.inv:931). IMPL BUG: our base stock is 4, the 2011 wiki says 10."
 
 [[facts]]
 id = "stock-longbow"
 section = "stock"
-claim = "Slot 22: Longbow (obj:longbow): base stock, cache 2 vs wiki 10."
-sources = ["cache-inv-archeryshop2", "wiki-hicktonsarcheryemporium-537049"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Longbow: base stock 2"
-sources = ["cache-inv-archeryshop2"]
-[[facts.alternatives]]
-claim = "Longbow: base stock 10"
+claim = "Longbow (obj:longbow) is stocked, base stock 10 (2011 wiki StoreLine)."
 sources = ["wiki-hicktonsarcheryemporium-537049"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=80, Buy=?. 647 server config (not a 2011 source): inv:archeryshop2 slot 22, base stock 2, third field 200 (content/647/scripts/_unpack/all.inv:931). IMPL BUG: our base stock is 2, the 2011 wiki says 10."
 
 [[facts]]
 id = "stock-crossbow"
 section = "stock"
-claim = "Slot 23: Crossbow (obj:crossbow): base stock, cache 2 vs wiki 10."
-sources = ["cache-inv-archeryshop2", "wiki-hicktonsarcheryemporium-537049"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Crossbow: base stock 2"
-sources = ["cache-inv-archeryshop2"]
-[[facts.alternatives]]
-claim = "Crossbow: base stock 10"
+claim = "Crossbow (obj:crossbow) is stocked, base stock 10 (2011 wiki StoreLine)."
 sources = ["wiki-hicktonsarcheryemporium-537049"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=70, Buy=?. 647 server config (not a 2011 source): inv:archeryshop2 slot 23, base stock 2, third field 400 (content/647/scripts/_unpack/all.inv:931). IMPL BUG: our base stock is 2, the 2011 wiki says 10."
 
 [[facts]]
 id = "stock-oak_shortbow"
 section = "stock"
-claim = "Slot 24: Oak shortbow (obj:oak_shortbow): base stock, cache 4 vs wiki 10."
-sources = ["cache-inv-archeryshop2", "wiki-hicktonsarcheryemporium-537049"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Oak shortbow: base stock 4"
-sources = ["cache-inv-archeryshop2"]
-[[facts.alternatives]]
-claim = "Oak shortbow: base stock 10"
+claim = "Oak shortbow (obj:oak_shortbow) is stocked, base stock 10 (2011 wiki StoreLine)."
 sources = ["wiki-hicktonsarcheryemporium-537049"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=100, Buy=?. 647 server config (not a 2011 source): inv:archeryshop2 slot 24, base stock 4, third field 800 (content/647/scripts/_unpack/all.inv:931). IMPL BUG: our base stock is 4, the 2011 wiki says 10."
 
 [[facts]]
 id = "stock-oak_longbow"
 section = "stock"
-claim = "Slot 25: Oak longbow (obj:oak_longbow): base stock, cache 4 vs wiki 10."
-sources = ["cache-inv-archeryshop2", "wiki-hicktonsarcheryemporium-537049"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Oak longbow: base stock 4"
-sources = ["cache-inv-archeryshop2"]
-[[facts.alternatives]]
-claim = "Oak longbow: base stock 10"
+claim = "Oak longbow (obj:oak_longbow) is stocked, base stock 10 (2011 wiki StoreLine)."
 sources = ["wiki-hicktonsarcheryemporium-537049"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=160, Buy=?. 647 server config (not a 2011 source): inv:archeryshop2 slot 25, base stock 4, third field 1600 (content/647/scripts/_unpack/all.inv:931). IMPL BUG: our base stock is 4, the 2011 wiki says 10."
 
 [[facts]]
 id = "stock-zogre_bow"
 section = "stock"
-claim = "Slot 26: Comp ogre bow (obj:zogre_bow), base stock 10; the cache stock line's third field is 100."
-sources = ["cache-inv-archeryshop2", "wiki-hicktonsarcheryemporium-537049"]
-status = "settled"
-note = "Wiki StoreLine: Stock=10, Sell=180, Buy=?."
+claim = "Comp ogre bow (obj:zogre_bow) is stocked, base stock 10 (2011 wiki StoreLine)."
+sources = ["wiki-hicktonsarcheryemporium-537049"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=180, Buy=?. 647 server config (not a 2011 source): inv:archeryshop2 slot 26, base stock 10, third field 100 (content/647/scripts/_unpack/all.inv:931)."
 
 [[facts]]
 id = "stock-studded_body"
 section = "stock"
-claim = "Slot 27: Studded body (obj:studded_body): base stock, cache 2 vs wiki 10."
-sources = ["cache-inv-archeryshop2", "wiki-hicktonsarcheryemporium-537049"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Studded body: base stock 2"
-sources = ["cache-inv-archeryshop2"]
-[[facts.alternatives]]
-claim = "Studded body: base stock 10"
+claim = "Studded body (obj:studded_body) is stocked, base stock 10 (2011 wiki StoreLine)."
 sources = ["wiki-hicktonsarcheryemporium-537049"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=850, Buy=?. 647 server config (not a 2011 source): inv:archeryshop2 slot 27, base stock 2, third field 1000 (content/647/scripts/_unpack/all.inv:931). IMPL BUG: our base stock is 2, the 2011 wiki says 10."
 
 [[facts]]
 id = "stock-studded_chaps"
 section = "stock"
-claim = "Slot 28: Studded chaps (obj:studded_chaps): base stock, cache 2 vs wiki 10."
-sources = ["cache-inv-archeryshop2", "wiki-hicktonsarcheryemporium-537049"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Studded chaps: base stock 2"
-sources = ["cache-inv-archeryshop2"]
-[[facts.alternatives]]
-claim = "Studded chaps: base stock 10"
+claim = "Studded chaps (obj:studded_chaps) is stocked, base stock 10 (2011 wiki StoreLine)."
 sources = ["wiki-hicktonsarcheryemporium-537049"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=750, Buy=?. 647 server config (not a 2011 source): inv:archeryshop2 slot 28, base stock 2, third field 1000 (content/647/scripts/_unpack/all.inv:931). IMPL BUG: our base stock is 2, the 2011 wiki says 10."
 
 [[interactions]]
 id = "hickton-op1"

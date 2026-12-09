@@ -233,308 +233,458 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Dagannoth mother after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "horror_dagganoth_air-identity"
 section = "identity"
-claim = "name 'Dagannoth mother'; examine 'A horror from the ocean depths...'; ops: 2=Attack; size 3; category dagannoth_mother; wander 65; max range 65"
+claim = "name 'Dagannoth mother'; ops: 2=Attack; size 3"
 sources = ["c-horror_dagganoth_air"]
 status = "settled"
+
+[[facts]]
+id = "horror_dagganoth_air-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category dagannoth_mother; wander 65; max range 65"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "horror_dagganoth_air-examine"
+section = "identity"
+claim = "Examine text \"A horror from the ocean depths.\"."
+sources = ["wiki-dagannoth-mother"]
+status = "single"
+note = "647 server desc (not a 2011 source) is \"A horror from the ocean depths...\": the same words with different case or punctuation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "horror_dagganoth_air-combat"
 section = "combat"
-claim = "level 100; hitpoints 1200; attack 78; defence 81; strength 78; ranged 50; stabdefence 150; slashdefence 150; crushdefence 150; magicdefence 50; rangedefence 50; damagetype ^stab_style"
+claim = "level 100; stabdefence 150; slashdefence 150; crushdefence 150; magicdefence 50; rangedefence 50"
 sources = ["c-horror_dagganoth_air"]
 status = "settled"
 
 [[facts]]
-id = "horror_dagganoth_air-lp-conflict"
+id = "horror_dagganoth_air-lp"
 section = "combat"
-claim = "life points of horror_dagganoth_air"
-status = "conflict"
+claim = "Life points 1000."
+sources = ["wiki-dagannoth-mother"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 1200; the 2011 wiki Dagannoth mother lists LP 1000."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "horror_dagganoth_air-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 78; defence 81; strength 78; ranged 50; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 1200"
-sources = ["c-horror_dagganoth_air"]
-[[facts.alternatives]]
-claim = "2011 wiki Dagannoth mother lists LP 1000"
-sources = ["wiki-dagannoth-mother"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 1200"
-sources = ["c-horror_dagganoth_air"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Dagannoth mother lists LP 1000"
-sources = ["wiki-dagannoth-mother"]
 
 [[facts]]
 id = "horror_dagganoth_air-anims"
 section = "animations"
-claim = "bas bas_196; attack_anim horror_dagannoth_attack; defend_anim horror_dagannoth_defend; death_anim horror_dagannoth_death; attack_sound dagganoth_attack; defend_sound dagganoth_hit; death_sound dagganoth_death"
+claim = "bas bas_196"
 sources = ["c-horror_dagganoth_air"]
 status = "settled"
+
+[[facts]]
+id = "horror_dagganoth_air-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim horror_dagannoth_attack; defend_anim horror_dagannoth_defend; death_anim horror_dagannoth_death; attack_sound dagganoth_attack; defend_sound dagganoth_hit; death_sound dagganoth_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "horror_dagganoth_air-spawns"
 section = "spawns"
-claim = "no spawn of horror_dagganoth_air in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-horror_dagganoth_air"]
-status = "settled"
+claim = "Where horror_dagganoth_air spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of horror_dagganoth_air in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "horror_dagganoth_water-identity"
 section = "identity"
-claim = "name 'Dagannoth mother'; examine 'A horror from the ocean depths...'; ops: 2=Attack; size 3; category dagannoth_mother; wander 65; max range 65"
+claim = "name 'Dagannoth mother'; ops: 2=Attack; size 3"
 sources = ["c-horror_dagganoth_water"]
 status = "settled"
+
+[[facts]]
+id = "horror_dagganoth_water-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category dagannoth_mother; wander 65; max range 65"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "horror_dagganoth_water-examine"
+section = "identity"
+claim = "Examine text \"A horror from the ocean depths.\"."
+sources = ["wiki-dagannoth-mother"]
+status = "single"
+note = "647 server desc (not a 2011 source) is \"A horror from the ocean depths...\": the same words with different case or punctuation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "horror_dagganoth_water-combat"
 section = "combat"
-claim = "level 100; hitpoints 1200; attack 78; defence 81; strength 78; ranged 50; stabdefence 150; slashdefence 150; crushdefence 150; magicdefence 50; rangedefence 50; damagetype ^stab_style"
+claim = "level 100; stabdefence 150; slashdefence 150; crushdefence 150; magicdefence 50; rangedefence 50"
 sources = ["c-horror_dagganoth_water"]
 status = "settled"
 
 [[facts]]
-id = "horror_dagganoth_water-lp-conflict"
+id = "horror_dagganoth_water-lp"
 section = "combat"
-claim = "life points of horror_dagganoth_water"
-status = "conflict"
+claim = "Life points 1000."
+sources = ["wiki-dagannoth-mother"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 1200; the 2011 wiki Dagannoth mother lists LP 1000."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "horror_dagganoth_water-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 78; defence 81; strength 78; ranged 50; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 1200"
-sources = ["c-horror_dagganoth_water"]
-[[facts.alternatives]]
-claim = "2011 wiki Dagannoth mother lists LP 1000"
-sources = ["wiki-dagannoth-mother"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 1200"
-sources = ["c-horror_dagganoth_water"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Dagannoth mother lists LP 1000"
-sources = ["wiki-dagannoth-mother"]
 
 [[facts]]
 id = "horror_dagganoth_water-anims"
 section = "animations"
-claim = "bas bas_196; attack_anim horror_dagannoth_attack; defend_anim horror_dagannoth_defend; death_anim horror_dagannoth_death; attack_sound dagganoth_attack; defend_sound dagganoth_hit; death_sound dagganoth_death"
+claim = "bas bas_196"
 sources = ["c-horror_dagganoth_water"]
 status = "settled"
+
+[[facts]]
+id = "horror_dagganoth_water-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim horror_dagannoth_attack; defend_anim horror_dagannoth_defend; death_anim horror_dagannoth_death; attack_sound dagganoth_attack; defend_sound dagganoth_hit; death_sound dagganoth_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "horror_dagganoth_water-spawns"
 section = "spawns"
-claim = "no spawn of horror_dagganoth_water in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-horror_dagganoth_water"]
-status = "settled"
+claim = "Where horror_dagganoth_water spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of horror_dagganoth_water in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "horror_dagganoth_fire-identity"
 section = "identity"
-claim = "name 'Dagannoth mother'; examine 'A horror from the ocean depths...'; ops: 2=Attack; size 3; category dagannoth_mother; wander 65; max range 65"
+claim = "name 'Dagannoth mother'; ops: 2=Attack; size 3"
 sources = ["c-horror_dagganoth_fire"]
 status = "settled"
+
+[[facts]]
+id = "horror_dagganoth_fire-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category dagannoth_mother; wander 65; max range 65"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "horror_dagganoth_fire-examine"
+section = "identity"
+claim = "Examine text \"A horror from the ocean depths.\"."
+sources = ["wiki-dagannoth-mother"]
+status = "single"
+note = "647 server desc (not a 2011 source) is \"A horror from the ocean depths...\": the same words with different case or punctuation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "horror_dagganoth_fire-combat"
 section = "combat"
-claim = "level 100; hitpoints 1200; attack 78; defence 81; strength 78; ranged 50; stabdefence 150; slashdefence 150; crushdefence 150; magicdefence 50; rangedefence 50; damagetype ^stab_style"
+claim = "level 100; stabdefence 150; slashdefence 150; crushdefence 150; magicdefence 50; rangedefence 50"
 sources = ["c-horror_dagganoth_fire"]
 status = "settled"
 
 [[facts]]
-id = "horror_dagganoth_fire-lp-conflict"
+id = "horror_dagganoth_fire-lp"
 section = "combat"
-claim = "life points of horror_dagganoth_fire"
-status = "conflict"
+claim = "Life points 1000."
+sources = ["wiki-dagannoth-mother"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 1200; the 2011 wiki Dagannoth mother lists LP 1000."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "horror_dagganoth_fire-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 78; defence 81; strength 78; ranged 50; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 1200"
-sources = ["c-horror_dagganoth_fire"]
-[[facts.alternatives]]
-claim = "2011 wiki Dagannoth mother lists LP 1000"
-sources = ["wiki-dagannoth-mother"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 1200"
-sources = ["c-horror_dagganoth_fire"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Dagannoth mother lists LP 1000"
-sources = ["wiki-dagannoth-mother"]
 
 [[facts]]
 id = "horror_dagganoth_fire-anims"
 section = "animations"
-claim = "bas bas_196; attack_anim horror_dagannoth_attack; defend_anim horror_dagannoth_defend; death_anim horror_dagannoth_death; attack_sound dagganoth_attack; defend_sound dagganoth_hit; death_sound dagganoth_death"
+claim = "bas bas_196"
 sources = ["c-horror_dagganoth_fire"]
 status = "settled"
+
+[[facts]]
+id = "horror_dagganoth_fire-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim horror_dagannoth_attack; defend_anim horror_dagannoth_defend; death_anim horror_dagannoth_death; attack_sound dagganoth_attack; defend_sound dagganoth_hit; death_sound dagganoth_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "horror_dagganoth_fire-spawns"
 section = "spawns"
-claim = "no spawn of horror_dagganoth_fire in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-horror_dagganoth_fire"]
-status = "settled"
+claim = "Where horror_dagganoth_fire spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of horror_dagganoth_fire in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "horror_dagganoth_earth-identity"
 section = "identity"
-claim = "name 'Dagannoth mother'; examine 'A horror from the ocean depths...'; ops: 2=Attack; size 3; category dagannoth_mother; wander 65; max range 65"
+claim = "name 'Dagannoth mother'; ops: 2=Attack; size 3"
 sources = ["c-horror_dagganoth_earth"]
 status = "settled"
+
+[[facts]]
+id = "horror_dagganoth_earth-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category dagannoth_mother; wander 65; max range 65"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "horror_dagganoth_earth-examine"
+section = "identity"
+claim = "Examine text \"A horror from the ocean depths.\"."
+sources = ["wiki-dagannoth-mother"]
+status = "single"
+note = "647 server desc (not a 2011 source) is \"A horror from the ocean depths...\": the same words with different case or punctuation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "horror_dagganoth_earth-combat"
 section = "combat"
-claim = "level 100; hitpoints 1200; attack 78; defence 81; strength 78; ranged 50; stabdefence 150; slashdefence 150; crushdefence 150; magicdefence 50; rangedefence 50; damagetype ^stab_style"
+claim = "level 100; stabdefence 150; slashdefence 150; crushdefence 150; magicdefence 50; rangedefence 50"
 sources = ["c-horror_dagganoth_earth"]
 status = "settled"
 
 [[facts]]
-id = "horror_dagganoth_earth-lp-conflict"
+id = "horror_dagganoth_earth-lp"
 section = "combat"
-claim = "life points of horror_dagganoth_earth"
-status = "conflict"
+claim = "Life points 1000."
+sources = ["wiki-dagannoth-mother"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 1200; the 2011 wiki Dagannoth mother lists LP 1000."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "horror_dagganoth_earth-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 78; defence 81; strength 78; ranged 50; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 1200"
-sources = ["c-horror_dagganoth_earth"]
-[[facts.alternatives]]
-claim = "2011 wiki Dagannoth mother lists LP 1000"
-sources = ["wiki-dagannoth-mother"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 1200"
-sources = ["c-horror_dagganoth_earth"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Dagannoth mother lists LP 1000"
-sources = ["wiki-dagannoth-mother"]
 
 [[facts]]
 id = "horror_dagganoth_earth-anims"
 section = "animations"
-claim = "bas bas_196; attack_anim horror_dagannoth_attack; defend_anim horror_dagannoth_defend; death_anim horror_dagannoth_death; attack_sound dagganoth_attack; defend_sound dagganoth_hit; death_sound dagganoth_death"
+claim = "bas bas_196"
 sources = ["c-horror_dagganoth_earth"]
 status = "settled"
+
+[[facts]]
+id = "horror_dagganoth_earth-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim horror_dagannoth_attack; defend_anim horror_dagannoth_defend; death_anim horror_dagannoth_death; attack_sound dagganoth_attack; defend_sound dagganoth_hit; death_sound dagganoth_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "horror_dagganoth_earth-spawns"
 section = "spawns"
-claim = "no spawn of horror_dagganoth_earth in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-horror_dagganoth_earth"]
-status = "settled"
+claim = "Where horror_dagganoth_earth spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of horror_dagganoth_earth in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "horror_dagganoth_ranged-identity"
 section = "identity"
-claim = "name 'Dagannoth mother'; examine 'A horror from the ocean depths...'; ops: 2=Attack; size 3; category dagannoth_mother; wander 65; max range 65"
+claim = "name 'Dagannoth mother'; ops: 2=Attack; size 3"
 sources = ["c-horror_dagganoth_ranged"]
 status = "settled"
+
+[[facts]]
+id = "horror_dagganoth_ranged-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category dagannoth_mother; wander 65; max range 65"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "horror_dagganoth_ranged-examine"
+section = "identity"
+claim = "Examine text \"A horror from the ocean depths.\"."
+sources = ["wiki-dagannoth-mother"]
+status = "single"
+note = "647 server desc (not a 2011 source) is \"A horror from the ocean depths...\": the same words with different case or punctuation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "horror_dagganoth_ranged-combat"
 section = "combat"
-claim = "level 100; hitpoints 1200; attack 78; defence 81; strength 78; ranged 50; stabdefence 150; slashdefence 150; crushdefence 150; magicdefence 50; rangedefence 50; damagetype ^stab_style"
+claim = "level 100; stabdefence 150; slashdefence 150; crushdefence 150; magicdefence 50; rangedefence 50"
 sources = ["c-horror_dagganoth_ranged"]
 status = "settled"
 
 [[facts]]
-id = "horror_dagganoth_ranged-lp-conflict"
+id = "horror_dagganoth_ranged-lp"
 section = "combat"
-claim = "life points of horror_dagganoth_ranged"
-status = "conflict"
+claim = "Life points 1000."
+sources = ["wiki-dagannoth-mother"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 1200; the 2011 wiki Dagannoth mother lists LP 1000."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "horror_dagganoth_ranged-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 78; defence 81; strength 78; ranged 50; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 1200"
-sources = ["c-horror_dagganoth_ranged"]
-[[facts.alternatives]]
-claim = "2011 wiki Dagannoth mother lists LP 1000"
-sources = ["wiki-dagannoth-mother"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 1200"
-sources = ["c-horror_dagganoth_ranged"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Dagannoth mother lists LP 1000"
-sources = ["wiki-dagannoth-mother"]
 
 [[facts]]
 id = "horror_dagganoth_ranged-anims"
 section = "animations"
-claim = "bas bas_196; attack_anim horror_dagannoth_attack; defend_anim horror_dagannoth_defend; death_anim horror_dagannoth_death; attack_sound dagganoth_attack; defend_sound dagganoth_hit; death_sound dagganoth_death"
+claim = "bas bas_196"
 sources = ["c-horror_dagganoth_ranged"]
 status = "settled"
+
+[[facts]]
+id = "horror_dagganoth_ranged-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim horror_dagannoth_attack; defend_anim horror_dagannoth_defend; death_anim horror_dagannoth_death; attack_sound dagganoth_attack; defend_sound dagganoth_hit; death_sound dagganoth_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "horror_dagganoth_ranged-spawns"
 section = "spawns"
-claim = "no spawn of horror_dagganoth_ranged in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-horror_dagganoth_ranged"]
-status = "settled"
+claim = "Where horror_dagganoth_ranged spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of horror_dagganoth_ranged in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "horror_dagganoth_melee-identity"
 section = "identity"
-claim = "name 'Dagannoth mother'; examine 'A horror from the ocean depths...'; ops: 2=Attack; size 3; category dagannoth_mother; wander 65; max range 65"
+claim = "name 'Dagannoth mother'; ops: 2=Attack; size 3"
 sources = ["c-horror_dagganoth_melee"]
 status = "settled"
+
+[[facts]]
+id = "horror_dagganoth_melee-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category dagannoth_mother; wander 65; max range 65"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "horror_dagganoth_melee-examine"
+section = "identity"
+claim = "Examine text \"A horror from the ocean depths.\"."
+sources = ["wiki-dagannoth-mother"]
+status = "single"
+note = "647 server desc (not a 2011 source) is \"A horror from the ocean depths...\": the same words with different case or punctuation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "horror_dagganoth_melee-combat"
 section = "combat"
-claim = "level 100; hitpoints 1200; attack 78; defence 81; strength 78; ranged 50; stabdefence 150; slashdefence 150; crushdefence 150; magicdefence 50; rangedefence 50; damagetype ^stab_style"
+claim = "level 100; stabdefence 150; slashdefence 150; crushdefence 150; magicdefence 50; rangedefence 50"
 sources = ["c-horror_dagganoth_melee"]
 status = "settled"
 
 [[facts]]
-id = "horror_dagganoth_melee-lp-conflict"
+id = "horror_dagganoth_melee-lp"
 section = "combat"
-claim = "life points of horror_dagganoth_melee"
-status = "conflict"
+claim = "Life points 1000."
+sources = ["wiki-dagannoth-mother"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 1200; the 2011 wiki Dagannoth mother lists LP 1000."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "horror_dagganoth_melee-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 78; defence 81; strength 78; ranged 50; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 1200"
-sources = ["c-horror_dagganoth_melee"]
-[[facts.alternatives]]
-claim = "2011 wiki Dagannoth mother lists LP 1000"
-sources = ["wiki-dagannoth-mother"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 1200"
-sources = ["c-horror_dagganoth_melee"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Dagannoth mother lists LP 1000"
-sources = ["wiki-dagannoth-mother"]
 
 [[facts]]
 id = "horror_dagganoth_melee-anims"
 section = "animations"
-claim = "bas bas_196; attack_anim horror_dagannoth_attack; defend_anim horror_dagannoth_defend; death_anim horror_dagannoth_death; attack_sound dagganoth_attack; defend_sound dagganoth_hit; death_sound dagganoth_death"
+claim = "bas bas_196"
 sources = ["c-horror_dagganoth_melee"]
 status = "settled"
 
 [[facts]]
+id = "horror_dagganoth_melee-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim horror_dagannoth_attack; defend_anim horror_dagannoth_defend; death_anim horror_dagannoth_death; attack_sound dagganoth_attack; defend_sound dagganoth_hit; death_sound dagganoth_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
+
+[[facts]]
 id = "horror_dagganoth_melee-spawns"
 section = "spawns"
-claim = "no spawn of horror_dagganoth_melee in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-horror_dagganoth_melee"]
-status = "settled"
+claim = "Where horror_dagganoth_melee spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of horror_dagganoth_melee in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "evq_mother-identity"
@@ -544,11 +694,22 @@ sources = ["c-evq_mother"]
 status = "settled"
 
 [[facts]]
+id = "evq_mother-examine"
+section = "identity"
+claim = "Examine text \"A horror from the ocean depths.\"."
+sources = ["wiki-dagannoth-mother"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "evq_mother-spawns"
 section = "spawns"
-claim = "no spawn of evq_mother in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-evq_mother"]
-status = "settled"
+claim = "Where evq_mother spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of evq_mother in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "evq_mother_grey-identity"
@@ -558,19 +719,38 @@ sources = ["c-evq_mother_grey"]
 status = "settled"
 
 [[facts]]
+id = "evq_mother_grey-examine"
+section = "identity"
+claim = "Examine text \"A horror from the ocean depths.\"."
+sources = ["wiki-dagannoth-mother"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "evq_mother_grey-anims"
 section = "animations"
 claim = "bas bas_1668"
 sources = ["c-evq_mother_grey"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 538; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 538; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 538 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "evq_mother_grey-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 538; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 538; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 538 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "evq_mother_grey-spawns"
 section = "spawns"
-claim = "no spawn of evq_mother_grey in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-evq_mother_grey"]
-status = "settled"
+claim = "Where evq_mother_grey spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of evq_mother_grey in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "evq_mother_grey_changing-identity"
@@ -580,19 +760,38 @@ sources = ["c-evq_mother_grey_changing"]
 status = "settled"
 
 [[facts]]
+id = "evq_mother_grey_changing-examine"
+section = "identity"
+claim = "Examine text \"A horror from the ocean depths.\"."
+sources = ["wiki-dagannoth-mother"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "evq_mother_grey_changing-anims"
 section = "animations"
 claim = "bas bas_1668"
 sources = ["c-evq_mother_grey_changing"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 538; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 538; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 538 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "evq_mother_grey_changing-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 538; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 538; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 538 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "evq_mother_grey_changing-spawns"
 section = "spawns"
-claim = "no spawn of evq_mother_grey_changing in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-evq_mother_grey_changing"]
-status = "settled"
+claim = "Where evq_mother_grey_changing spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of evq_mother_grey_changing in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "evq_mother_white-identity"
@@ -602,19 +801,38 @@ sources = ["c-evq_mother_white"]
 status = "settled"
 
 [[facts]]
+id = "evq_mother_white-examine"
+section = "identity"
+claim = "Examine text \"A horror from the ocean depths.\"."
+sources = ["wiki-dagannoth-mother"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "evq_mother_white-anims"
 section = "animations"
 claim = "bas bas_1668"
 sources = ["c-evq_mother_white"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 538; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 538; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 538 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "evq_mother_white-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 538; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 538; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 538 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "evq_mother_white-spawns"
 section = "spawns"
-claim = "no spawn of evq_mother_white in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-evq_mother_white"]
-status = "settled"
+claim = "Where evq_mother_white spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of evq_mother_white in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "evq_mother_blue-identity"
@@ -624,19 +842,38 @@ sources = ["c-evq_mother_blue"]
 status = "settled"
 
 [[facts]]
+id = "evq_mother_blue-examine"
+section = "identity"
+claim = "Examine text \"A horror from the ocean depths.\"."
+sources = ["wiki-dagannoth-mother"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "evq_mother_blue-anims"
 section = "animations"
 claim = "bas bas_1668"
 sources = ["c-evq_mother_blue"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 538; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 538; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 538 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "evq_mother_blue-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 538; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 538; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 538 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "evq_mother_blue-spawns"
 section = "spawns"
-claim = "no spawn of evq_mother_blue in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-evq_mother_blue"]
-status = "settled"
+claim = "Where evq_mother_blue spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of evq_mother_blue in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "evq_mother_brown-identity"
@@ -646,19 +883,38 @@ sources = ["c-evq_mother_brown"]
 status = "settled"
 
 [[facts]]
+id = "evq_mother_brown-examine"
+section = "identity"
+claim = "Examine text \"A horror from the ocean depths.\"."
+sources = ["wiki-dagannoth-mother"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "evq_mother_brown-anims"
 section = "animations"
 claim = "bas bas_1668"
 sources = ["c-evq_mother_brown"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 538; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 538; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 538 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "evq_mother_brown-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 538; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 538; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 538 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "evq_mother_brown-spawns"
 section = "spawns"
-claim = "no spawn of evq_mother_brown in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-evq_mother_brown"]
-status = "settled"
+claim = "Where evq_mother_brown spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of evq_mother_brown in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "evq_mother_red-identity"
@@ -668,19 +924,38 @@ sources = ["c-evq_mother_red"]
 status = "settled"
 
 [[facts]]
+id = "evq_mother_red-examine"
+section = "identity"
+claim = "Examine text \"A horror from the ocean depths.\"."
+sources = ["wiki-dagannoth-mother"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "evq_mother_red-anims"
 section = "animations"
 claim = "bas bas_1668"
 sources = ["c-evq_mother_red"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 538; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 538; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 538 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "evq_mother_red-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 538; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 538; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 538 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "evq_mother_red-spawns"
 section = "spawns"
-claim = "no spawn of evq_mother_red in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-evq_mother_red"]
-status = "settled"
+claim = "Where evq_mother_red spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of evq_mother_red in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "evq_mother_orange-identity"
@@ -690,19 +965,38 @@ sources = ["c-evq_mother_orange"]
 status = "settled"
 
 [[facts]]
+id = "evq_mother_orange-examine"
+section = "identity"
+claim = "Examine text \"A horror from the ocean depths.\"."
+sources = ["wiki-dagannoth-mother"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "evq_mother_orange-anims"
 section = "animations"
 claim = "bas bas_1668"
 sources = ["c-evq_mother_orange"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 538; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 538; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 538 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "evq_mother_orange-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 538; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 538; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 538 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "evq_mother_orange-spawns"
 section = "spawns"
-claim = "no spawn of evq_mother_orange in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-evq_mother_orange"]
-status = "settled"
+claim = "Where evq_mother_orange spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of evq_mother_orange in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "evq_mother_green-identity"
@@ -712,19 +1006,38 @@ sources = ["c-evq_mother_green"]
 status = "settled"
 
 [[facts]]
+id = "evq_mother_green-examine"
+section = "identity"
+claim = "Examine text \"A horror from the ocean depths.\"."
+sources = ["wiki-dagannoth-mother"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "evq_mother_green-anims"
 section = "animations"
 claim = "bas bas_1668"
 sources = ["c-evq_mother_green"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 538; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 538; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 538 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "evq_mother_green-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 538; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 538; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 538 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "evq_mother_green-spawns"
 section = "spawns"
-claim = "no spawn of evq_mother_green in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-evq_mother_green"]
-status = "settled"
+claim = "Where evq_mother_green spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of evq_mother_green in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "evq_dream_parade_mother-identity"
@@ -734,11 +1047,22 @@ sources = ["c-evq_dream_parade_mother"]
 status = "settled"
 
 [[facts]]
+id = "evq_dream_parade_mother-examine"
+section = "identity"
+claim = "Examine text \"A horror from the ocean depths.\"."
+sources = ["wiki-dagannoth-mother"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "evq_dream_parade_mother-spawns"
 section = "spawns"
-claim = "no spawn of evq_dream_parade_mother in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-evq_dream_parade_mother"]
-status = "settled"
+claim = "Where evq_dream_parade_mother spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of evq_dream_parade_mother in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[interactions]]
 id = "horror_dagganoth_air-op2"

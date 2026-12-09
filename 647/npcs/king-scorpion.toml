@@ -154,36 +154,82 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of King Scorpion after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "kingscorpion-identity"
 section = "identity"
-claim = "name 'King Scorpion'; examine 'Wow! Scorpions shouldn't grow that big.'; ops: 2=Attack; size 2; wander 8; max range 10; respawn 50 ticks; huntmode cowardly; huntrange 2"
+claim = "name 'King Scorpion'; ops: 2=Attack; size 2"
 sources = ["c-kingscorpion"]
 status = "settled"
+
+[[facts]]
+id = "kingscorpion-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 8; max range 10; respawn 50 ticks; huntmode cowardly; huntrange 2"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "kingscorpion-examine"
+section = "identity"
+claim = "Examine text \"Wow! Scorpions shouldn't grow that big.\"."
+sources = ["wiki-king-scorpion"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "kingscorpion-combat"
 section = "combat"
-claim = "level 32; hitpoints 300; attack 30; defence 23; strength 29; stabdefence 5; slashdefence 15; crushdefence 15; rangedefence 5; damagetype ^stab_style"
+claim = "level 32; stabdefence 5; slashdefence 15; crushdefence 15; rangedefence 5"
 sources = ["c-kingscorpion"]
 status = "settled"
+
+[[facts]]
+id = "kingscorpion-lp"
+section = "combat"
+claim = "Life points 300."
+sources = ["wiki-king-scorpion"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 300"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "kingscorpion-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 30; defence 23; strength 29; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "kingscorpion-anims"
 section = "animations"
-claim = "bas bas_1414; attack_anim scorpion_update_attack_tail; defend_anim scorpion_update_defend; death_anim scorpion_update_death; attack_sound small_rock_crab_attack; defend_sound small_rock_crab_hit; death_sound small_rock_crab_death"
+claim = "bas bas_1414"
 sources = ["c-kingscorpion"]
 status = "settled"
 
 [[facts]]
+id = "kingscorpion-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim scorpion_update_attack_tail; defend_anim scorpion_update_defend; death_anim scorpion_update_death; attack_sound small_rock_crab_attack; defend_sound small_rock_crab_hit; death_sound small_rock_crab_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
+
+[[facts]]
 id = "kingscorpion-spawns"
 section = "spawns"
-claim = "12 spawn(s) in maps/n*.jm2 (level x,z): L0 2842,3298; L0 2844,3291; L0 2851,3298; L0 2855,3303; L0 2859,3283; L0 2861,3295; L0 3040,9775; L0 3048,9770; L0 3069,3836; L0 3070,3829; L0 3075,3848; L0 3090,3841"
-sources = ["c-kingscorpion"]
-status = "settled"
+claim = "Where kingscorpion spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 12 spawn(s) in our maps/n*.jm2 (level x,z): L0 2842,3298; L0 2844,3291; L0 2851,3298; L0 2855,3303; L0 2859,3283; L0 2861,3295; L0 3040,9775; L0 3048,9770; L0 3069,3836; L0 3070,3829; L0 3075,3848; L0 3090,3841"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "kingscorpion-op2"

@@ -189,7 +189,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Suqah after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -206,9 +206,17 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "lunar_suqka-identity"
 section = "identity"
-claim = "name 'Suqah'; examine 'A strange creature unique to Lunar Isle.'; ops: 2=Attack; size 2"
+claim = "name 'Suqah'; ops: 2=Attack; size 2"
 sources = ["c-lunar_suqka"]
 status = "settled"
+
+[[facts]]
+id = "lunar_suqka-examine"
+section = "identity"
+claim = "Examine text \"A strange creature unique to Lunar Isle.\"."
+sources = ["wiki-suqah"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "lunar_suqka-anims"
@@ -216,14 +224,24 @@ section = "animations"
 claim = "bas bas_876"
 sources = ["c-lunar_suqka"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1014; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1014; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1014 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "lunar_suqka-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1014; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1014; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1014 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "lunar_suqka-spawns"
 section = "spawns"
-claim = "9 spawn(s) in maps/n*.jm2 (level x,z): L0 2079,3882; L0 2122,3953; L0 2137,3946; L0 2142,3900; L0 2142,3939; L0 2143,3948; L0 2148,3935; L0 2149,3940; L0 2155,3943"
-sources = ["c-lunar_suqka"]
-status = "settled"
+claim = "Where lunar_suqka spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 9 spawn(s) in our maps/n*.jm2 (level x,z): L0 2079,3882; L0 2122,3953; L0 2137,3946; L0 2142,3900; L0 2142,3939; L0 2143,3948; L0 2148,3935; L0 2149,3940; L0 2155,3943"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "lunar_suqka2-identity"
@@ -233,19 +251,38 @@ sources = ["c-lunar_suqka2"]
 status = "settled"
 
 [[facts]]
+id = "lunar_suqka2-examine"
+section = "identity"
+claim = "Examine text \"A strange creature unique to Lunar Isle.\"."
+sources = ["wiki-suqah"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "lunar_suqka2-anims"
 section = "animations"
 claim = "bas bas_876"
 sources = ["c-lunar_suqka2"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1014; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1014; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1014 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "lunar_suqka2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1014; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1014; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1014 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "lunar_suqka2-spawns"
 section = "spawns"
-claim = "3 spawn(s) in maps/n*.jm2 (level x,z): L0 2070,3878; L0 2093,3942; L0 2120,3856"
-sources = ["c-lunar_suqka2"]
-status = "settled"
+claim = "Where lunar_suqka2 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 3 spawn(s) in our maps/n*.jm2 (level x,z): L0 2070,3878; L0 2093,3942; L0 2120,3856"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "lunar_suqka3-identity"
@@ -255,19 +292,38 @@ sources = ["c-lunar_suqka3"]
 status = "settled"
 
 [[facts]]
+id = "lunar_suqka3-examine"
+section = "identity"
+claim = "Examine text \"A strange creature unique to Lunar Isle.\"."
+sources = ["wiki-suqah"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "lunar_suqka3-anims"
 section = "animations"
 claim = "bas bas_876"
 sources = ["c-lunar_suqka3"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1014; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1014; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1014 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "lunar_suqka3-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1014; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1014; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1014 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "lunar_suqka3-spawns"
 section = "spawns"
-claim = "3 spawn(s) in maps/n*.jm2 (level x,z): L0 2106,3866; L0 2122,3949; L0 2132,3871"
-sources = ["c-lunar_suqka3"]
-status = "settled"
+claim = "Where lunar_suqka3 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 3 spawn(s) in our maps/n*.jm2 (level x,z): L0 2106,3866; L0 2122,3949; L0 2132,3871"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "lunar_suqka4-identity"
@@ -277,19 +333,38 @@ sources = ["c-lunar_suqka4"]
 status = "settled"
 
 [[facts]]
+id = "lunar_suqka4-examine"
+section = "identity"
+claim = "Examine text \"A strange creature unique to Lunar Isle.\"."
+sources = ["wiki-suqah"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "lunar_suqka4-anims"
 section = "animations"
 claim = "bas bas_876"
 sources = ["c-lunar_suqka4"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1014; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1014; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1014 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "lunar_suqka4-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1014; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1014; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1014 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "lunar_suqka4-spawns"
 section = "spawns"
-claim = "4 spawn(s) in maps/n*.jm2 (level x,z): L0 2064,3880; L0 2125,3950; L0 2133,3949; L0 2141,3933"
-sources = ["c-lunar_suqka4"]
-status = "settled"
+claim = "Where lunar_suqka4 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 4 spawn(s) in our maps/n*.jm2 (level x,z): L0 2064,3880; L0 2125,3950; L0 2133,3949; L0 2141,3933"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "lunar_suqka5-identity"
@@ -299,19 +374,38 @@ sources = ["c-lunar_suqka5"]
 status = "settled"
 
 [[facts]]
+id = "lunar_suqka5-examine"
+section = "identity"
+claim = "Examine text \"A strange creature unique to Lunar Isle.\"."
+sources = ["wiki-suqah"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "lunar_suqka5-anims"
 section = "animations"
 claim = "bas bas_876"
 sources = ["c-lunar_suqka5"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1014; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1014; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1014 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "lunar_suqka5-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1014; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1014; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1014 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "lunar_suqka5-spawns"
 section = "spawns"
-claim = "3 spawn(s) in maps/n*.jm2 (level x,z): L0 2075,3886; L0 2136,3853; L0 2147,3944"
-sources = ["c-lunar_suqka5"]
-status = "settled"
+claim = "Where lunar_suqka5 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 3 spawn(s) in our maps/n*.jm2 (level x,z): L0 2075,3886; L0 2136,3853; L0 2147,3944"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "lunar_suqka6-identity"
@@ -321,19 +415,38 @@ sources = ["c-lunar_suqka6"]
 status = "settled"
 
 [[facts]]
+id = "lunar_suqka6-examine"
+section = "identity"
+claim = "Examine text \"A strange creature unique to Lunar Isle.\"."
+sources = ["wiki-suqah"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "lunar_suqka6-anims"
 section = "animations"
 claim = "bas bas_876"
 sources = ["c-lunar_suqka6"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1014; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1014; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1014 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "lunar_suqka6-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1014; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1014; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1014 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "lunar_suqka6-spawns"
 section = "spawns"
-claim = "3 spawn(s) in maps/n*.jm2 (level x,z): L0 2101,3871; L0 2141,3856; L0 2160,3937"
-sources = ["c-lunar_suqka6"]
-status = "settled"
+claim = "Where lunar_suqka6 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 3 spawn(s) in our maps/n*.jm2 (level x,z): L0 2101,3871; L0 2141,3856; L0 2160,3937"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "lunar_suqka7-identity"
@@ -343,19 +456,38 @@ sources = ["c-lunar_suqka7"]
 status = "settled"
 
 [[facts]]
+id = "lunar_suqka7-examine"
+section = "identity"
+claim = "Examine text \"A strange creature unique to Lunar Isle.\"."
+sources = ["wiki-suqah"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "lunar_suqka7-anims"
 section = "animations"
 claim = "bas bas_876"
 sources = ["c-lunar_suqka7"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1014; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1014; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1014 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "lunar_suqka7-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1014; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1014; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1014 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "lunar_suqka7-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 2135,3930"
-sources = ["c-lunar_suqka7"]
-status = "settled"
+claim = "Where lunar_suqka7 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 2135,3930"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "lunarfm_suqah-identity"
@@ -365,11 +497,22 @@ sources = ["c-lunarfm_suqah"]
 status = "settled"
 
 [[facts]]
+id = "lunarfm_suqah-examine"
+section = "identity"
+claim = "Examine text \"A strange creature unique to Lunar Isle.\"."
+sources = ["wiki-suqah"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "lunarfm_suqah-spawns"
 section = "spawns"
-claim = "no spawn of lunarfm_suqah in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-lunarfm_suqah"]
-status = "settled"
+claim = "Where lunarfm_suqah spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of lunarfm_suqah in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[interactions]]
 id = "lunar_suqka-op2"

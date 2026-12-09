@@ -12,6 +12,14 @@ debugname = "tutorial_3"
 code = ["content/647/scripts/levelup/scripts", "content/647/scripts/login_logout/scripts", "content/647/scripts/music/scripts", "content/647/scripts/player/scripts", "content/647/scripts/quests/quest_unstable/scripts", "content/647/scripts/tasks/scripts", "content/647/scripts/tutorial/scripts", "content/647/scripts/tutorial/scripts/npcs", "content/647/scripts/tutorial/scripts/skills"]
 
 [[sources]]
+id = "wiki-f2p-quest-list"
+kind = "wiki"
+ref = "List of quests/Free-to-play, revid 540834"
+date = "2011-04-16"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=540834"
+note = "Sets the members flag above: this quest is on the free-to-play list (cache quest configs carry no members flag)."
+
+[[sources]]
 id = "cache-quest"
 kind = "cache"
 ref = "quest:tutorial_3"
@@ -600,7 +608,7 @@ impl = "content/647/scripts/quests/quest_unstable/scripts/uf_exit.rs2:203"
 id = "req-members"
 section = "requirements"
 claim = "Free-to-play quest."
-sources = ["wiki-quest"]
+sources = ["wiki-quest", "wiki-f2p-quest-list"]
 status = "single"
 needs = "A second dated source (RuneHQ or Jagex KB on Wayback, or a recording on a free world); the cache quest has no members flag."
 
@@ -2705,3 +2713,673 @@ impl = "content/647/scripts/tutorial/scripts/tutorial.rs2:300"
 sources = []
 status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
+
+# ---------- click table: every non-dialogue click and its permutations ----------
+
+[[sources]]
+id = "wiki-roddecks-diary"
+kind = "wiki"
+ref = "Roddeck's diary, revid 550457"
+date = "2011-03-13"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=550457"
+
+[[sources]]
+id = "wiki-drugged-meat"
+kind = "wiki"
+ref = "Drugged meat, revid 529541"
+date = "2011-04-23"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=529541"
+
+[[sources]]
+id = "wiki-stone-clippings"
+kind = "wiki"
+ref = "Stone clippings, revid 555668"
+date = "2010-12-12"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=555668"
+
+[[sources]]
+id = "wiki-oil-can"
+kind = "wiki"
+ref = "Oil can, revid 545878"
+date = "2011-05-02"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=545878"
+
+[[interactions]]
+id = "click-bag-early"
+element = "Sir Vant's bag (loc)"
+action = "Search/open (op1) the knight's bag before the supplies step"
+when = "before stage 45"
+outcome = "Sir Vant says \"I don't believe I gave you permission to go through my bag.\""
+status = "settled"
+sources = ["rec-4KO2h2xPtdM", "cache-loc-tutorial3_knights_bag"]
+impl = "content/647/scripts/quests/quest_unstable/scripts/uf_gear.rs2:176"
+
+[[interactions]]
+id = "click-bag-meat"
+element = "Sir Vant's bag (loc)"
+action = "Search (op1) the bag at the plan step"
+when = "plan step, no meat held"
+outcome = "\"The bag contains several parcels of meat, all wrapped up in paper. You take one.\" with the meat in the box."
+status = "settled"
+sources = ["rec-WatjF4PlpfM", "rec-vGlx_SDOI7s", "rec-p7ufqPwAXLg", "rec-4KO2h2xPtdM", "rec-Qh_-AMJpVd0", "rec-U9ajh4bwWsI", "cache-loc-tutorial3_knights_bag"]
+impl = "content/647/scripts/quests/quest_unstable/scripts/uf_plan.rs2:137"
+
+[[interactions]]
+id = "click-bag-meat-full"
+element = "Sir Vant's bag (loc)"
+action = "Search the bag for meat with a full pack"
+when = "plan step, pack full"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_unstable/scripts/uf_plan.rs2:132"
+needs = "a recording of the full-pack line; ours is \"You don't have enough inventory space to pick up the meat.\""
+
+[[interactions]]
+id = "click-bag-supplies"
+element = "Sir Vant's bag (loc)"
+action = "Search (op1) the bag at the sabotage step"
+when = "sabotage step, supplies not yet taken"
+outcome = "\"You search Sir Vant's bag and take a selection of supplies.\" with the cloth shown."
+status = "settled"
+sources = ["rec-WatjF4PlpfM", "rec-vGlx_SDOI7s", "rec-p7ufqPwAXLg", "rec-dSHLzIzwXq4", "rec-4KO2h2xPtdM", "rec-Qh_-AMJpVd0", "rec-U9ajh4bwWsI", "cache-loc-tutorial3_knights_bag"]
+impl = "content/647/scripts/quests/quest_unstable/scripts/uf_sabotage.rs2:101"
+
+[[interactions]]
+id = "click-bag-supplies-full"
+element = "Sir Vant's bag (loc)"
+action = "Search the bag for supplies with a full pack"
+when = "sabotage step, pack full"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_unstable/scripts/uf_sabotage.rs2:87"
+needs = "a recording of the full-pack line; ours is \"You don't have enough inventory space.\""
+
+[[interactions]]
+id = "click-bag-empty"
+element = "Sir Vant's bag (loc)"
+action = "Search the bag after taking the supplies"
+when = "supplies already taken"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_unstable/scripts/uf_sabotage.rs2:105"
+needs = "a recording of the empty-bag line; ours is \"There's nothing useful left in the bag except for Sir Vant's spare underpants, which you leave well alone.\""
+
+[[interactions]]
+id = "click-barricade-early"
+element = "Cellar barricade (loc)"
+action = "Click the barricade area before the ramp step"
+when = "before stage 65"
+outcome = "A box says \"We'll come back to that in a moment.\""
+status = "settled"
+sources = ["rec-4KO2h2xPtdM", "rec-U9ajh4bwWsI", "cache-loc-tutorial3_cellar_barricade_clickarea"]
+impl = "content/647/scripts/quests/quest_unstable/scripts/uf_gear.rs2:186"
+
+[[interactions]]
+id = "click-plank-wall"
+element = "Cellar barricade (loc)"
+action = "Use the plank on the barricade area"
+when = "stage 65, plank held"
+outcome = "\"You use the plank to construct a crude ramp.\" with the plank shown; the task-complete box follows."
+status = "settled"
+sources = ["rec-WatjF4PlpfM", "rec-vGlx_SDOI7s", "rec-p7ufqPwAXLg", "rec-dSHLzIzwXq4", "rec-4KO2h2xPtdM", "rec-U9ajh4bwWsI", "cache-loc-tutorial3_cellar_barricade_clickarea"]
+impl = "content/647/scripts/quests/quest_unstable/scripts/uf_plan.rs2:188"
+
+[[interactions]]
+id = "click-plank-wall-built"
+element = "Cellar barricade (loc)"
+action = "Use the plank on the wall after the ramp is built"
+when = "stage 120-127"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_unstable/scripts/uf_plan.rs2:177"
+needs = "a recording; ours is the player saying \"There doesn't seem much point in messing around with this wall now that I've built a ramp.\""
+
+[[interactions]]
+id = "click-wall-wrong-item"
+element = "Cellar barricade (loc)"
+action = "Use any other item on the barricade area"
+when = "any stage"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_unstable/scripts/uf_plan.rs2:165"
+needs = "a recording or 2011 text of the default \"Nothing interesting happens.\" line"
+
+[[interactions]]
+id = "click-meat-eat"
+element = "Drugged meat (item)"
+action = "Eat (op1) the meat"
+when = "meat held"
+outcome = "Sir Vant interrupts: \"Are you mad? Don't eat that! It's raw, and it's covered in sleeping potion!\""
+status = "settled"
+sources = ["rec-Qh_-AMJpVd0", "rec-U9ajh4bwWsI", "wiki-drugged-meat"]
+impl = "content/647/scripts/quests/quest_unstable/scripts/uf_plan.rs2:212"
+note = "The wiki text is longer (\"It smells vile, it's completely raw, and I'm sure I mentioned that it's been treated with sleeping potion!\"); the May 2011 recordings show the short form, which 647 uses."
+
+[[interactions]]
+id = "click-meat-examine"
+element = "Drugged meat (item)"
+action = "Examine"
+when = "meat held"
+outcome = "\"This meat has been treated with sleeping potion.\""
+status = "single"
+sources = ["wiki-drugged-meat"]
+impl = "content/647/scripts/quests/quest_unstable/scripts/../../../_unpack/all.obj"
+needs = "a recording of the examine"
+
+[[interactions]]
+id = "click-meat-destroy"
+element = "Drugged meat (item)"
+action = "Destroy (iop5) or drop"
+when = "meat held"
+outcome = "The wiki lists Drop only; Sir Vant's \"Are you mad?\" line is given for dropping or eating."
+status = "single"
+sources = ["wiki-drugged-meat"]
+impl = "content/647/scripts/quests/quest_unstable/scripts/../../../player/scripts/drop.rs2:41"
+needs = "a recording of dropping the meat"
+
+[[interactions]]
+id = "click-wall-high"
+element = "Cellar wall, high parts (loc)"
+action = "Click the high wall segments"
+when = "stage 75, meat held"
+outcome = "Sir Vant says \"You'll never get over the wall there. Try going to the eastern end where it's lower.\""
+status = "settled"
+sources = ["rec-4KO2h2xPtdM", "cache-loc-tutorial3_cellar_barricade_wall_3"]
+impl = "content/647/scripts/quests/quest_unstable/scripts/uf_plan.rs2:252"
+
+[[interactions]]
+id = "click-wall-no-meat"
+element = "Cellar wall, low end (loc)"
+action = "Climb the low wall without the meat"
+when = "stage before 80, no meat"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_unstable/scripts/uf_plan.rs2:158"
+needs = "a recording; ours is \"You should take some meat from Sir Vant's bag before you venture out.\""
+
+[[interactions]]
+id = "click-bowl-meat"
+element = "Dragon's food bowl (loc)"
+action = "Use the meat on the empty food bowl"
+when = "stage 80, meat held"
+outcome = "The meat goes into the bowl and Sir Vant says \"It's smelled the meat! Hide!\""
+status = "settled"
+sources = ["rec-vGlx_SDOI7s", "rec-p7ufqPwAXLg", "rec-dSHLzIzwXq4", "rec-4KO2h2xPtdM", "rec-Qh_-AMJpVd0", "rec-U9ajh4bwWsI", "rec-WatjF4PlpfM", "cache-loc-tutorial3_foodbowl_empty_big"]
+impl = "content/647/scripts/quests/quest_unstable/scripts/uf_sleep.rs2:39"
+
+[[interactions]]
+id = "click-bowl-wrong"
+element = "Dragon's food bowl (loc)"
+action = "Use another item on the empty food bowl"
+when = "any"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_unstable/scripts/uf_sleep.rs2:16"
+needs = "a recording or 2011 text of the default line"
+
+[[interactions]]
+id = "click-bowl-full"
+element = "Dragon's food bowl (loc)"
+action = "Click the bowl once the meat is in it"
+when = "after the meat is placed"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_unstable/scripts/uf_sleep.rs2:47"
+needs = "a recording; ours is Sir Vant saying \"You've already lured the dragon to the right place. We don't need to mess around with its food anymore.\""
+
+[[interactions]]
+id = "click-cloth-rip"
+element = "Large cloth (item)"
+action = "Rip (op1) the large cloth"
+when = "cloth held"
+outcome = "\"You rip the cloth and end up with two rags.\""
+status = "settled"
+sources = ["rec-WatjF4PlpfM", "rec-vGlx_SDOI7s", "rec-p7ufqPwAXLg", "rec-dSHLzIzwXq4", "rec-4KO2h2xPtdM", "rec-U9ajh4bwWsI"]
+impl = "content/647/scripts/quests/quest_unstable/scripts/uf_sabotage.rs2:115"
+
+[[interactions]]
+id = "click-cloth-oily-rip"
+element = "Oily large cloth (item)"
+action = "Rip the oily cloth"
+when = "oily cloth held"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_unstable/scripts/uf_sabotage.rs2:124"
+needs = "a recording; ours is \"You rip the oily cloth and end up with two oily rags.\""
+
+[[interactions]]
+id = "click-rag-soak"
+element = "Rag (item)"
+action = "Use the rag on the oil can"
+when = "rag and oil can held"
+outcome = "\"You soak the rag in oil.\" with the oily rag shown."
+status = "settled"
+sources = ["rec-WatjF4PlpfM", "rec-vGlx_SDOI7s", "rec-p7ufqPwAXLg", "rec-4KO2h2xPtdM", "rec-U9ajh4bwWsI", "wiki-oil-can"]
+impl = "content/647/scripts/quests/quest_unstable/scripts/uf_sabotage.rs2:156"
+
+[[interactions]]
+id = "click-cloth-soak"
+element = "Large cloth (item)"
+action = "Use the large cloth on the oil can"
+when = "cloth held"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_unstable/scripts/uf_sabotage.rs2:148"
+needs = "a recording; ours is \"You soak the cloth in oil.\""
+
+[[interactions]]
+id = "click-soak-already"
+element = "Oily rag or cloth (item)"
+action = "Use an already oily rag or cloth on the oil can"
+when = "oily item held"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_unstable/scripts/uf_sabotage.rs2:159"
+needs = "a recording; ours is \"The rag has already been soaked in oil.\" and \"The cloth has already been soaked in oil.\""
+
+[[interactions]]
+id = "click-soak-fuse"
+element = "Fuse (item)"
+action = "Use the fuse on the oil can"
+when = "fuse held"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_unstable/scripts/uf_sabotage.rs2:165"
+needs = "a recording; ours is \"There's no need to put oil on the fuse.\""
+
+[[interactions]]
+id = "click-pillar-wrap"
+element = "Wooden pillar (loc)"
+action = "Use an oily rag on a pillar"
+when = "oily rag held"
+outcome = "\"You wrap the oily rag around the pillar.\""
+status = "settled"
+sources = ["rec-WatjF4PlpfM", "rec-vGlx_SDOI7s", "rec-p7ufqPwAXLg", "rec-4KO2h2xPtdM", "rec-Qh_-AMJpVd0", "rec-U9ajh4bwWsI", "cache-loc-tutorial3_pillar_wooden"]
+impl = "content/647/scripts/quests/quest_unstable/scripts/uf_sabotage.rs2:203"
+
+[[interactions]]
+id = "click-pillar-fuse"
+element = "Wrapped pillar (loc)"
+action = "Use a fuse on a pillar with a rag"
+when = "fuse held, pillar wrapped"
+outcome = "\"You attach the fuse to the pillar.\""
+status = "settled"
+sources = ["rec-WatjF4PlpfM", "rec-vGlx_SDOI7s", "rec-p7ufqPwAXLg", "rec-dSHLzIzwXq4", "rec-4KO2h2xPtdM", "rec-Qh_-AMJpVd0", "rec-U9ajh4bwWsI", "cache-loc-tutorial3_pillar_wooden_rag"]
+impl = "content/647/scripts/quests/quest_unstable/scripts/uf_sabotage.rs2:237"
+
+[[interactions]]
+id = "click-pillar-no-soak"
+element = "Wooden pillar (loc)"
+action = "Use a plain rag on a pillar"
+when = "plain rag held"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_unstable/scripts/uf_sabotage.rs2:209"
+needs = "a recording of Sir Vant's line; ours is \"You're supposed to soak the rag in oil first. Try using the rag with the oil can.\""
+
+[[interactions]]
+id = "click-pillar-no-rip"
+element = "Wooden pillar (loc)"
+action = "Use the large cloth on a pillar"
+when = "cloth held"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_unstable/scripts/uf_sabotage.rs2:215"
+needs = "a recording of Sir Vant's line; ours is \"You're supposed to rip the cloth in half first.\""
+
+[[interactions]]
+id = "click-pillar-fuse-first"
+element = "Wooden pillar (loc)"
+action = "Use a fuse on a pillar with no rag"
+when = "fuse held, pillar bare"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_unstable/scripts/uf_sabotage.rs2:222"
+needs = "a recording of Sir Vant's line; ours is \"I think you should wrap the oily rag around the pillar before adding the fuse.\""
+
+[[interactions]]
+id = "click-vant-tinderbox"
+element = "Sir Vant (npc)"
+action = "Use the tinderbox on Sir Vant with both pillars prepared"
+when = "both pillars ready"
+outcome = "\"You offer Sir Vant a tinderbox.\" then Sir Vant thanks you and says to light the other pillar."
+status = "settled"
+sources = ["rec-WatjF4PlpfM", "rec-vGlx_SDOI7s", "rec-p7ufqPwAXLg", "rec-4KO2h2xPtdM", "rec-U9ajh4bwWsI", "cache-npc-tutorial3_knight_waitingforbattle"]
+impl = "content/647/scripts/quests/quest_unstable/scripts/uf_sabotage.rs2:295"
+
+[[interactions]]
+id = "click-vant-tinderbox-early"
+element = "Sir Vant (npc)"
+action = "Use the tinderbox on Sir Vant before both pillars are ready"
+when = "a pillar not prepared"
+outcome = "Sir Vant says \"Wait a minute! You're supposed to get both pillars prepared before we light them.\""
+status = "settled"
+sources = ["rec-p7ufqPwAXLg", "cache-npc-tutorial3_knight_waitingforbattle"]
+impl = "content/647/scripts/quests/quest_unstable/scripts/uf_sabotage.rs2:289"
+
+[[interactions]]
+id = "click-vant-other-item"
+element = "Sir Vant (npc)"
+action = "Use any other item on Sir Vant"
+when = "any item but the tinderbox"
+outcome = "Sir Vant says \"I don't think I need that just at the moment, thank you.\""
+status = "settled"
+sources = ["rec-p7ufqPwAXLg", "cache-npc-tutorial3_knight_waitingforbattle"]
+impl = "content/647/scripts/quests/quest_unstable/scripts/uf_sabotage.rs2:305"
+
+[[interactions]]
+id = "click-pillar-light"
+element = "Prepared pillar (loc)"
+action = "Use the tinderbox on the second pillar"
+when = "tinderbox given to Sir Vant"
+outcome = "The fuses burn and Sir Vant shouts \"It's burning! Run!\""
+status = "settled"
+sources = ["rec-WatjF4PlpfM", "rec-vGlx_SDOI7s", "rec-p7ufqPwAXLg", "rec-dSHLzIzwXq4", "rec-4KO2h2xPtdM", "rec-U9ajh4bwWsI", "cache-loc-tutorial3_pillar_wooden_rag_fuse"]
+impl = "content/647/scripts/quests/quest_unstable/scripts/uf_collapse.rs2:35"
+
+[[interactions]]
+id = "click-pillar-light-early"
+element = "Prepared pillar (loc)"
+action = "Use a tinderbox on a pillar before giving one to Sir Vant"
+when = "tinderbox held, not given"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_unstable/scripts/uf_sabotage.rs2:171"
+needs = "a recording; no 2011 line is known"
+
+[[interactions]]
+id = "click-crate-cabbage"
+element = "Cabbage crate (loc)"
+action = "Take (op1) from the crate"
+when = "no cabbage held"
+outcome = "\"It's full of cabbages. You take one.\""
+status = "settled"
+sources = ["rec-4KO2h2xPtdM", "cache-loc-tutorial3_cellar_crate_cabbage"]
+impl = "content/647/scripts/quests/quest_unstable/scripts/uf_items.rs2:21"
+
+[[interactions]]
+id = "click-crate-held"
+element = "Cabbage crate (loc)"
+action = "Take from the crate with a cabbage held"
+when = "cabbage held"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_unstable/scripts/uf_items.rs2:11"
+needs = "a recording; ours is \"It's full of cabbages. You've already got one.\""
+
+[[interactions]]
+id = "click-crate-full"
+element = "Cabbage crate (loc)"
+action = "Take from the crate with a full pack"
+when = "pack full"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_unstable/scripts/uf_items.rs2:16"
+needs = "a recording; ours is \"It's full of cabbages. Your inventory is too full for you to take one.\""
+
+[[interactions]]
+id = "click-cabbage-eat"
+element = "Cabbage (item)"
+action = "Eat the cabbage"
+when = "cabbage held, tutorial"
+outcome = "\"You eat the cabbage.\""
+status = "settled"
+sources = ["rec-4KO2h2xPtdM"]
+impl = "content/647/scripts/quests/quest_unstable/scripts/uf_items.rs2:87"
+
+[[interactions]]
+id = "click-bookcase"
+element = "Bookcase (loc)"
+action = "Search the bookcase"
+when = "no book held"
+outcome = "\"You find a couple of books and take them.\" with the diary and the manual shown."
+status = "settled"
+sources = ["rec-4KO2h2xPtdM", "wiki-roddecks-diary", "cache-loc-bookcase_49101"]
+impl = "content/647/scripts/quests/quest_unstable/scripts/uf_items.rs2:49"
+
+[[interactions]]
+id = "click-bookcase-partial"
+element = "Bookcase (loc)"
+action = "Search the bookcase with one book held, or a full pack"
+when = "one book held or pack full"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_unstable/scripts/uf_items.rs2:28"
+needs = "a recording; no 2011 line is known"
+
+[[interactions]]
+id = "click-book-drop"
+element = "Tutorial item (item)"
+action = "Drop an item in the tutorial"
+when = "first drop in the tutorial"
+outcome = "A box explains \"When you drop items on the ground, they will eventually vanish. It's a good way to get rid of junk, but don't drop anything you want to keep.\""
+status = "settled"
+sources = ["rec-WatjF4PlpfM", "rec-vGlx_SDOI7s", "rec-p7ufqPwAXLg", "rec-4KO2h2xPtdM"]
+impl = "content/647/scripts/quests/quest_unstable/scripts/uf_items.rs2:98"
+
+[[interactions]]
+id = "click-diary-regain"
+element = "Roddeck's diary (item)"
+action = "Pick up the diary after dropping it"
+when = "diary dropped in the cellar"
+outcome = "\"You won't be needing that again.\""
+status = "single"
+sources = ["wiki-roddecks-diary"]
+impl = "content/647/scripts/quests/quest_unstable/scripts/uf_items.rs2:108"
+needs = "a recording of the pickup"
+
+[[interactions]]
+id = "click-diary-examine"
+element = "Roddeck's diary (item)"
+action = "Examine"
+when = "diary held"
+outcome = "\"The diary of an elderly gentleman with eccentric habits.\""
+status = "single"
+sources = ["wiki-roddecks-diary"]
+impl = "content/647/scripts/quests/quest_unstable/scripts/../../../_unpack/all.obj"
+needs = "a recording of the examine"
+
+[[interactions]]
+id = "click-diary-read"
+element = "Roddeck's diary (item)"
+action = "Read (op1) the diary and turn its pages"
+when = "diary held"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_unstable/scripts/uf_books.rs2:15"
+needs = "a recording or text of each page; the wiki summarises the story only"
+
+[[interactions]]
+id = "click-manual-read"
+element = "Manual on pet dragons (item)"
+action = "Read (op1) the manual and turn its pages"
+when = "manual held"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_unstable/scripts/uf_books.rs2:23"
+needs = "a recording or text of each page"
+
+[[interactions]]
+id = "click-roddeck-pick"
+element = "Roddeck (npc)"
+action = "Choose rocks"
+when = "stage choosing the wall"
+outcome = "\"Roddeck gives you a pickaxe.\""
+status = "settled"
+sources = ["rec-WatjF4PlpfM", "rec-4KO2h2xPtdM"]
+impl = "content/647/scripts/quests/quest_unstable/scripts/uf_exit.rs2:102"
+
+[[interactions]]
+id = "click-roddeck-hatchet"
+element = "Roddeck (npc)"
+action = "Choose roots"
+when = "stage choosing the wall"
+outcome = "\"Roddeck gives you a hatchet.\""
+status = "settled"
+sources = ["rec-vGlx_SDOI7s", "rec-p7ufqPwAXLg"]
+impl = "content/647/scripts/quests/quest_unstable/scripts/uf_exit.rs2:111"
+
+[[interactions]]
+id = "click-wall-mine"
+element = "Rock wall (loc)"
+action = "Mine (op1) the rocks"
+when = "pickaxe held, Mining 2"
+outcome = "\"You attempt to mine through the rocks.\""
+status = "settled"
+sources = ["rec-WatjF4PlpfM", "rec-4KO2h2xPtdM", "cache-loc-tutorial3_mine_wall_start"]
+impl = "content/647/scripts/quests/quest_unstable/scripts/uf_exit.rs2:222"
+
+[[interactions]]
+id = "click-wall-chop"
+element = "Root wall (loc)"
+action = "Chop (op1) the roots"
+when = "hatchet held, Woodcutting 2"
+outcome = "\"You attempt to chop through the roots.\""
+status = "settled"
+sources = ["rec-vGlx_SDOI7s", "rec-p7ufqPwAXLg", "rec-Qh_-AMJpVd0", "cache-loc-tutorial3_vine_wall_start"]
+impl = "content/647/scripts/quests/quest_unstable/scripts/uf_exit.rs2:226"
+
+[[interactions]]
+id = "click-wall-mine-low"
+element = "Rock wall (loc)"
+action = "Mine the rocks at Mining level 1"
+when = "Mining 1"
+outcome = "\"You'll need a Mining level of 2 to clear the rocks. Your Mining level is 1.\""
+status = "settled"
+sources = ["rec-WatjF4PlpfM", "rec-dSHLzIzwXq4", "rec-4KO2h2xPtdM", "cache-loc-tutorial3_mine_wall_start"]
+impl = "content/647/scripts/quests/quest_unstable/scripts/uf_exit.rs2:233"
+
+[[interactions]]
+id = "click-wall-chop-low"
+element = "Root wall (loc)"
+action = "Chop the roots at Woodcutting level 1"
+when = "Woodcutting 1"
+outcome = "\"You find that you'll need a Woodcutting level of 2 to clear the roots. Your Woodcutting level is 1.\""
+status = "settled"
+sources = ["rec-vGlx_SDOI7s", "rec-p7ufqPwAXLg", "rec-U9ajh4bwWsI", "cache-loc-tutorial3_vine_wall_start"]
+impl = "content/647/scripts/quests/quest_unstable/scripts/uf_exit.rs2:240"
+
+[[interactions]]
+id = "click-wall-success"
+element = "Wall (loc)"
+action = "Mine or chop at level 2"
+when = "level 2, tool held"
+outcome = "\"You succeed in clearing the rocks from the hole.\" or \"...the roots from the hole.\""
+status = "settled"
+sources = ["rec-WatjF4PlpfM", "rec-p7ufqPwAXLg", "rec-dSHLzIzwXq4", "rec-4KO2h2xPtdM", "cache-loc-tutorial3_mine_wall_start"]
+impl = "content/647/scripts/quests/quest_unstable/scripts/uf_exit.rs2:257"
+
+[[interactions]]
+id = "click-wall-wrong-type"
+element = "Wall (loc)"
+action = "Click the wall that was not chosen"
+when = "other wall chosen"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_unstable/scripts/uf_exit.rs2:198"
+needs = "a recording of Roddeck's line; ours is \"That bit of damaged wall is blocked by rocks, not tree roots.\" (and the roots version)"
+
+[[interactions]]
+id = "click-practice-rock"
+element = "Practice rock (loc)"
+action = "Mine (op1) the practice rock"
+when = "pickaxe held"
+outcome = "\"You swing your pick at the rock.\" then \"You break off some bits of rock, gaining 42 Mining experience. Once more should suffice.\""
+status = "settled"
+sources = ["rec-WatjF4PlpfM", "rec-4KO2h2xPtdM", "cache-loc-tutorial3_training_rock_1_withop"]
+impl = "content/647/scripts/quests/quest_unstable/scripts/uf_exit.rs2:315"
+
+[[interactions]]
+id = "click-practice-root"
+element = "Practice root (loc)"
+action = "Chop (op1) the practice root"
+when = "hatchet held"
+outcome = "\"You swing your hatchet at the root.\" then \"You break off some bits of wood, gaining 42 Woodcutting experience. Once more should suffice.\""
+status = "settled"
+sources = ["rec-vGlx_SDOI7s", "rec-p7ufqPwAXLg", "rec-U9ajh4bwWsI", "cache-loc-tutorial3_training_root_1_withop"]
+impl = "content/647/scripts/quests/quest_unstable/scripts/uf_exit.rs2:319"
+
+[[interactions]]
+id = "click-practice-again"
+element = "Practice rock or root (loc)"
+action = "Work the practice rock or root a second time"
+when = "after the first hit"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_unstable/scripts/uf_exit.rs2:342"
+needs = "a recording of the second-hit line; ours is \"You break off some more bits of rock/wood.\""
+
+[[interactions]]
+id = "click-chippings-reminder"
+element = "Chippings (item)"
+action = "Talk to Roddeck while holding the chippings"
+when = "chippings held"
+outcome = "Roddeck says \"You're still carrying a few stone chippings. It's best to drop them on the floor; they'll just take up space.\" (wood version for roots)"
+status = "settled"
+sources = ["rec-WatjF4PlpfM", "rec-U9ajh4bwWsI", "wiki-stone-clippings"]
+impl = "content/647/scripts/quests/quest_unstable/scripts/uf_exit.rs2:80"
+note = "Dialogue; listed as the click on Roddeck."
+
+[[interactions]]
+id = "click-hole-through"
+element = "Cleared hole (loc)"
+action = "Go through the hole"
+when = "wall cleared"
+outcome = "\"Roddeck retrieves his pickaxe/hatchet from you.\""
+status = "settled"
+sources = ["rec-dSHLzIzwXq4", "rec-p7ufqPwAXLg", "rec-4KO2h2xPtdM", "rec-U9ajh4bwWsI", "cache-loc-tutorial3_mine_wall_end"]
+impl = "content/647/scripts/quests/quest_unstable/scripts/uf_exit.rs2:473"
+
+[[interactions]]
+id = "click-ladder-exit"
+element = "Cellar exit ladder (loc)"
+action = "Climb the exit ladder"
+when = "after the collapse"
+outcome = "Sir Vant says \"Thank you again for your help with the dragon. You'll receive a little reward for completing the quest when you get outside.\""
+status = "settled"
+sources = ["rec-vGlx_SDOI7s", "rec-p7ufqPwAXLg", "rec-4KO2h2xPtdM", "rec-U9ajh4bwWsI", "cache-loc-tutorial3_cellar_ladder_exit"]
+impl = "content/647/scripts/quests/quest_unstable/scripts/uf_freedom.rs2:25"
+
+[[interactions]]
+id = "click-door-leave"
+element = "Door (loc)"
+action = "Leave through the door"
+when = "tutorial finished"
+outcome = "\"As you leave, Roddeck wanders off home.\""
+status = "settled"
+sources = ["rec-WatjF4PlpfM", "cache-loc-door_45476"]
+impl = "content/647/scripts/quests/quest_unstable/scripts/uf_freedom.rs2:193"
+
+[[interactions]]
+id = "click-journal"
+element = "Quest journal entry"
+action = "Open Unstable Foundations in the quest list"
+when = "every stage"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl_gap = "Journal text not checked against any 2011 source."
+needs = "a recording of the journal in each stage"

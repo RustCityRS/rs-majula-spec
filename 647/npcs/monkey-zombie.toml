@@ -156,15 +156,33 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Monkey Zombie after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "mm_zombie_monkey_large-identity"
 section = "identity"
-claim = "name 'Monkey Zombie'; examine 'A large and lumbering undead monkey.'; ops: 2=Attack; size 1; wander 5"
+claim = "name 'Monkey Zombie'; ops: 2=Attack; size 1"
 sources = ["c-mm_zombie_monkey_large"]
 status = "settled"
+
+[[facts]]
+id = "mm_zombie_monkey_large-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 5"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "mm_zombie_monkey_large-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A large and lumbering undead monkey.\"; the 2011 wiki Monkey Zombie lists 1 examine texts and none is this one: \"\"A large lumbering undead monkey.\" / \"A recently deceased monkey. Its flesh seems to be worse for the wear.\" (lvl 82s) \"A large and lumbering undead monkey stands here, blocking the way.\" (lvl 129s)\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "mm_zombie_monkey_large-anims"
@@ -172,21 +190,49 @@ section = "animations"
 claim = "bas bas_282"
 sources = ["c-mm_zombie_monkey_large"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 588; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 588; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 588 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "mm_zombie_monkey_large-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 588; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 588; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 588 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "mm_zombie_monkey_large-spawns"
 section = "spawns"
-claim = "35 spawn(s) in maps/n*.jm2 (level x,z): L0 2694,9115; L0 2697,9130; L0 2698,9145; L0 2702,9093; L0 2714,9095; L0 2719,9147; L0 2726,9107; L0 2728,9097; L0 2740,9138; L0 2742,9146; L0 2752,9144; L0 2761,9197; L0 2763,9118; L0 2763,9201; L0 2764,9133; L0 2764,9191; L0 2765,9113; L0 2766,9199; L0 2769,9094; L0 2769,9190; L0 2772,9110; L0 2774,9093; L0 2777,9144; L0 2779,9119; L0 2779,9129; L0 2781,9092; L0 2788,9103; L0 2793,9129; L0 2794,9117; L0 2799,9112; L0 2801,9097; L0 2807,9131; L0 2809,9104; L0 2810,9111; L0 2810,9123"
-sources = ["c-mm_zombie_monkey_large"]
-status = "settled"
+claim = "Where mm_zombie_monkey_large spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 35 spawn(s) in our maps/n*.jm2 (level x,z): L0 2694,9115; L0 2697,9130; L0 2698,9145; L0 2702,9093; L0 2714,9095; L0 2719,9147; L0 2726,9107; L0 2728,9097; L0 2740,9138; L0 2742,9146; L0 2752,9144; L0 2761,9197; L0 2763,9118; L0 2763,9201; L0 2764,9133; L0 2764,9191; L0 2765,9113; L0 2766,9199; L0 2769,9094; L0 2769,9190; L0 2772,9110; L0 2774,9093; L0 2777,9144; L0 2779,9119; L0 2779,9129; L0 2781,9092; L0 2788,9103; L0 2793,9129; L0 2794,9117; L0 2799,9112; L0 2801,9097; L0 2807,9131; L0 2809,9104; L0 2810,9111; L0 2810,9123"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "mm_zombie_monkey_large_guard-identity"
 section = "identity"
-claim = "name 'Monkey Zombie'; examine 'A large and lumbering undead monkey stands here, blocking the way.'; ops: 2=Attack; size 1; wander 1"
+claim = "name 'Monkey Zombie'; ops: 2=Attack; size 1"
 sources = ["c-mm_zombie_monkey_large_guard"]
 status = "settled"
+
+[[facts]]
+id = "mm_zombie_monkey_large_guard-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 1"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "mm_zombie_monkey_large_guard-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A large and lumbering undead monkey stands here, blocking the way.\"; the 2011 wiki Monkey Zombie lists 1 examine texts and none is this one: \"\"A large lumbering undead monkey.\" / \"A recently deceased monkey. Its flesh seems to be worse for the wear.\" (lvl 82s) \"A large and lumbering undead monkey stands here, blocking the way.\" (lvl 129s)\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "mm_zombie_monkey_large_guard-anims"
@@ -194,21 +240,49 @@ section = "animations"
 claim = "bas bas_282"
 sources = ["c-mm_zombie_monkey_large_guard"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 588; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 588; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 588 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "mm_zombie_monkey_large_guard-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 588; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 588; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 588 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "mm_zombie_monkey_large_guard-spawns"
 section = "spawns"
-claim = "7 spawn(s) in maps/n*.jm2 (level x,z): L0 2768,9203; L0 2769,9202; L0 2770,9202; L0 2808,9191; L0 2808,9194; L0 2808,9208; L0 2808,9210"
-sources = ["c-mm_zombie_monkey_large_guard"]
-status = "settled"
+claim = "Where mm_zombie_monkey_large_guard spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 7 spawn(s) in our maps/n*.jm2 (level x,z): L0 2768,9203; L0 2769,9202; L0 2770,9202; L0 2808,9191; L0 2808,9194; L0 2808,9208; L0 2808,9210"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "mm_zombie_monkey_small-identity"
 section = "identity"
-claim = "name 'Monkey Zombie'; examine 'A recently deceased monkey. Its flesh seems to be worse for the wear.'; ops: 2=Attack; size 1; wander 2"
+claim = "name 'Monkey Zombie'; ops: 2=Attack; size 1"
 sources = ["c-mm_zombie_monkey_small"]
 status = "settled"
+
+[[facts]]
+id = "mm_zombie_monkey_small-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 2"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "mm_zombie_monkey_small-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A recently deceased monkey. Its flesh seems to be worse for the wear.\"; the 2011 wiki Monkey Zombie lists 1 examine texts and none is this one: \"\"A large lumbering undead monkey.\" / \"A recently deceased monkey. Its flesh seems to be worse for the wear.\" (lvl 82s) \"A large and lumbering undead monkey stands here, blocking the way.\" (lvl 129s)\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "mm_zombie_monkey_small-anims"
@@ -216,14 +290,24 @@ section = "animations"
 claim = "bas bas_282"
 sources = ["c-mm_zombie_monkey_small"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 588; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 588; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 588 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "mm_zombie_monkey_small-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 588; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 588; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 588 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "mm_zombie_monkey_small-spawns"
 section = "spawns"
-claim = "29 spawn(s) in maps/n*.jm2 (level x,z): L0 2761,9193; L0 2761,9204; L0 2763,9205; L0 2764,9193; L0 2764,9197; L0 2765,9188; L0 2765,9202; L0 2765,9203; L0 2766,9191; L0 2766,9196; L0 2768,9197; L0 2768,9201; L0 2770,9188; L0 2770,9192; L0 2770,9199; L0 2771,9195; L0 2782,9193; L0 2785,9200; L0 2786,9204; L0 2790,9194; L0 2798,9196; L0 2798,9199; L0 2798,9204; L0 2800,9196; L0 2800,9198; L0 2800,9203; L0 2806,9201; L0 2807,9200; L0 2807,9202"
-sources = ["c-mm_zombie_monkey_small"]
-status = "settled"
+claim = "Where mm_zombie_monkey_small spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 29 spawn(s) in our maps/n*.jm2 (level x,z): L0 2761,9193; L0 2761,9204; L0 2763,9205; L0 2764,9193; L0 2764,9197; L0 2765,9188; L0 2765,9202; L0 2765,9203; L0 2766,9191; L0 2766,9196; L0 2768,9197; L0 2768,9201; L0 2770,9188; L0 2770,9192; L0 2770,9199; L0 2771,9195; L0 2782,9193; L0 2785,9200; L0 2786,9204; L0 2790,9194; L0 2798,9196; L0 2798,9199; L0 2798,9204; L0 2800,9196; L0 2800,9198; L0 2800,9203; L0 2806,9201; L0 2807,9200; L0 2807,9202"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "mm_zombie_monkey_large-op2"

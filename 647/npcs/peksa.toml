@@ -49,22 +49,42 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Peksa after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "peksa-identity"
 section = "identity"
-claim = "name 'Peksa'; examine 'Always up-to-date with the latest helmet fashions.'; ops: 1=Talk-to, 3=Trade; size 1; category shop_keeper; moverestrict indoors; params owned_shop=helmetshop, shop_sell_multiplier=1000, shop_buy_multiplier=600, shop_delta=10, shop_title=Helmet Shop."
+claim = "name 'Peksa'; ops: 1=Talk-to, 3=Trade; size 1"
 sources = ["c-peksa"]
 status = "settled"
 
 [[facts]]
+id = "peksa-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category shop_keeper; moverestrict indoors; params owned_shop=helmetshop, shop_sell_multiplier=1000, shop_buy_multiplier=600, shop_delta=10, shop_title=Helmet Shop."
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "peksa-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"Always up-to-date with the latest helmet fashions.\""
+needs = "a 2011 source for the examine text"
+sources = []
+
+[[facts]]
 id = "peksa-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 3076,3429"
-sources = ["c-peksa"]
-status = "settled"
+claim = "Where peksa spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 3076,3429"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "peksa-op1"

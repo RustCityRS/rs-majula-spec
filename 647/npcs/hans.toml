@@ -19,6 +19,13 @@ id = "c-tutorial2_hans"
 kind = "cache"
 ref = "npc:tutorial2_hans"
 
+[[sources]]
+id = "wiki-game-controls-533770"
+kind = "wiki"
+ref = "Game controls, revid 533770"
+date = "2011-04-29"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=533770"
+
 [[facts]]
 id = "edge-aggression"
 section = "edge_cases"
@@ -30,32 +37,50 @@ sources = []
 [[facts]]
 id = "edge-multicombat"
 section = "edge_cases"
-claim = "How Hans behaves in multi-way combat, with several attackers and when its target logs out"
-status = "unknown"
-needs = "a dated 2011 source"
-sources = []
+claim = "The 647 cache gives no Attack option and no multinpc to npc:hans, npc:tutorial2_hans (hans: op1=Talk-to; tutorial2_hans: op1=Talk-to), so players cannot fight it and multi-way combat does not arise from player combat."
+status = "settled"
+sources = ["c-hans", "c-tutorial2_hans"]
 
 [[facts]]
 id = "edge-respawn"
 section = "edge_cases"
-claim = "Observed 2011 respawn time of Hans after death"
-status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
-sources = []
+claim = "The 647 cache gives no Attack option and no multinpc to npc:hans, npc:tutorial2_hans (hans: op1=Talk-to; tutorial2_hans: op1=Talk-to), so players cannot fight it and a respawn after being killed does not arise from player combat."
+status = "settled"
+sources = ["c-hans", "c-tutorial2_hans"]
 
 [[facts]]
 id = "hans-identity"
 section = "identity"
-claim = "name 'Hans'; examine 'Servant of the Duke of Lumbridge.'; ops: 1=Talk-to; size 1; max range 50; defaultmode patrol; moverestrict outdoors"
+claim = "name 'Hans'; ops: 1=Talk-to; size 1"
 sources = ["c-hans"]
 status = "settled"
 
 [[facts]]
+id = "hans-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): max range 50; defaultmode patrol; moverestrict outdoors"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "hans-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"Servant of the Duke of Lumbridge.\""
+needs = "a 2011 source for the examine text"
+sources = []
+
+[[facts]]
 id = "hans-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 3223,3225"
-sources = ["c-hans"]
-status = "settled"
+claim = "Where hans spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 3223,3225"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "tutorial2_hans-identity"
@@ -67,29 +92,30 @@ status = "settled"
 [[facts]]
 id = "tutorial2_hans-spawns"
 section = "spawns"
-claim = "no spawn of tutorial2_hans in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-tutorial2_hans"]
-status = "settled"
+claim = "Where tutorial2_hans spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of tutorial2_hans in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[interactions]]
 id = "hans-op1"
 element = "npc:hans"
 action = "op1 Talk-to"
-outcome = "unknown"
-status = "unknown"
+outcome = "The cache gives this npc a Talk-to option. The wiki \"Game controls\" page lists \"Talk to\" as the click on an NPC and says responses to NPCs are \"selected from a menu\". The dialogue lines have no 2011 source here."
+status = "settled"
 note = "cache op1=Talk-to; our handler [opnpc1,hans]"
-needs = "a 2011 source showing what 'Talk-to' on this npc did"
 impl = "content/647/scripts/areas/area_lumbridge/scripts/hans.rs2:1"
-sources = []
+sources = ["wiki-game-controls-533770", "c-hans"]
 
 [[interactions]]
 id = "tutorial2_hans-op1"
 element = "npc:tutorial2_hans"
 action = "op1 Talk-to"
-outcome = "unknown"
-status = "unknown"
+outcome = "The cache gives this npc a Talk-to option. The wiki \"Game controls\" page lists \"Talk to\" as the click on an NPC and says responses to NPCs are \"selected from a menu\". The dialogue lines have no 2011 source here."
+status = "settled"
 note = "cache op1=Talk-to"
-needs = "a 2011 source showing what 'Talk-to' on this npc did"
 impl_gap = "no [opnpc1,tutorial2_hans], [opnpc1,_] or [opnpc1,_] handler; the engine sets the interaction up (rs-engine/src/handlers/opnpc.rs:143) and no script runs"
 gapkind = "no [opnpc1] handler"
-sources = []
+sources = ["wiki-game-controls-533770", "c-tutorial2_hans"]
+

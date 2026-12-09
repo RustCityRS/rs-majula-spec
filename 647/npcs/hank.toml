@@ -14,6 +14,34 @@ id = "c-lum_fish_shopkeeper"
 kind = "cache"
 ref = "npc:lum_fish_shopkeeper"
 
+[[sources]]
+id = "wiki-hank-536537"
+kind = "wiki"
+ref = "Hank, revid 536537"
+date = "2011-04-19"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=536537"
+
+[[sources]]
+id = "kb-controls-shops"
+kind = "wayback"
+ref = "RuneScape Knowledge Base: Controls - Shops"
+date = "2011-01-04"
+url = "https://web.archive.org/web/20110104001321/http://www.runescape.com/kbase/guid/controls_shops"
+
+[[sources]]
+id = "wiki-shop-553252"
+kind = "wiki"
+ref = "Shop, revid 553252"
+date = "2011-04-18"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=553252"
+
+[[sources]]
+id = "wiki-game-controls-533770"
+kind = "wiki"
+ref = "Game controls, revid 533770"
+date = "2011-04-29"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=533770"
+
 [[facts]]
 id = "edge-aggression"
 section = "edge_cases"
@@ -25,53 +53,70 @@ sources = []
 [[facts]]
 id = "edge-multicombat"
 section = "edge_cases"
-claim = "How Hank behaves in multi-way combat, with several attackers and when its target logs out"
-status = "unknown"
-needs = "a dated 2011 source"
-sources = []
+claim = "The 647 cache gives no Attack option and no multinpc to npc:lum_fish_shopkeeper (lum_fish_shopkeeper: op1=Talk-to, op3=Trade), so players cannot fight it and multi-way combat does not arise from player combat."
+status = "settled"
+sources = ["c-lum_fish_shopkeeper"]
 
 [[facts]]
 id = "edge-respawn"
 section = "edge_cases"
-claim = "Observed 2011 respawn time of Hank after death"
-status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
-sources = []
+claim = "The 647 cache gives no Attack option and no multinpc to npc:lum_fish_shopkeeper (lum_fish_shopkeeper: op1=Talk-to, op3=Trade), so players cannot fight it and a respawn after being killed does not arise from player combat."
+status = "settled"
+sources = ["c-lum_fish_shopkeeper"]
 
 [[facts]]
 id = "lum_fish_shopkeeper-identity"
 section = "identity"
-claim = "name 'Hank'; examine 'A product of a consumerist society.'; ops: 1=Talk-to, 3=Trade; size 1; wander 0"
+claim = "name 'Hank'; ops: 1=Talk-to, 3=Trade; size 1"
 sources = ["c-lum_fish_shopkeeper"]
 status = "settled"
 
 [[facts]]
+id = "lum_fish_shopkeeper-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "lum_fish_shopkeeper-examine"
+section = "identity"
+claim = "2011 wiki infobox examine for Hank: \"A product of a consumerist society.\""
+status = "single"
+note = "647 server desc (not a 2011 source): \"A product of a consumerist society.\"; matches the wiki"
+needs = "a dated 2011 recording or Wayback page showing this examine text"
+sources = ["wiki-hank-536537"]
+
+[[facts]]
 id = "lum_fish_shopkeeper-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 3195,3254"
-sources = ["c-lum_fish_shopkeeper"]
-status = "settled"
+claim = "2011 wiki Hank location: Lumbridge"
+status = "single"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 3195,3254"
+needs = "tile coordinates: a dated 2011 recording or map of the spawn"
+sources = ["wiki-hank-536537"]
 
 [[interactions]]
 id = "lum_fish_shopkeeper-op1"
 element = "npc:lum_fish_shopkeeper"
 action = "op1 Talk-to"
-outcome = "unknown"
-status = "unknown"
+outcome = "The cache gives this npc a Talk-to option. The wiki \"Game controls\" page lists \"Talk to\" as the click on an NPC and says responses to NPCs are \"selected from a menu\". The dialogue lines have no 2011 source here."
+status = "settled"
 note = "cache op1=Talk-to"
-needs = "a 2011 source showing what 'Talk-to' on this npc did"
 impl_gap = "no [opnpc1,lum_fish_shopkeeper], [opnpc1,_] or [opnpc1,_] handler; the engine sets the interaction up (rs-engine/src/handlers/opnpc.rs:143) and no script runs"
 gapkind = "no [opnpc1] handler"
-sources = []
+sources = ["wiki-game-controls-533770", "c-lum_fish_shopkeeper"]
 
 [[interactions]]
 id = "lum_fish_shopkeeper-op3"
 element = "npc:lum_fish_shopkeeper"
 action = "op3 Trade"
-outcome = "unknown"
-status = "unknown"
+outcome = "Opens the shop screen directly, without the shopkeeper's dialogue (KB Controls - Shops: \"right-click and choose the 'Trade' option to go straight to the shop screen\"; wiki \"Shop\"). The 2011 wiki infobox for Hank has shop = Yes."
+status = "settled"
 note = "cache op3=Trade"
-needs = "a 2011 source showing what 'Trade' on this npc did"
 impl_gap = "no [opnpc3,lum_fish_shopkeeper], [opnpc3,_] or [opnpc3,_] handler; the engine sets the interaction up (rs-engine/src/handlers/opnpc.rs:143) and no script runs"
 gapkind = "no [opnpc3] handler"
-sources = []
+sources = ["kb-controls-shops", "wiki-shop-553252", "wiki-hank-536537"]
+

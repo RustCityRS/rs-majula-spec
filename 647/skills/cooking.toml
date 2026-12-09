@@ -144,18 +144,20 @@ note = "content/647/scripts/skill/client/[proc,skill_advance_guide_entry_cooking
 [[facts]]
 id = "guide-0-9-members-karambwan"
 section = "levels"
-claim = "Level to use 'Karambwan': the 647 skill guide and the wiki disagree."
-sources = []
-status = "conflict"
-note = "content/647/scripts/skill/client/[proc,skill_advance_guide_entry_cooking].cs2:25 | 2011 sources disagree; on REVIEW/skills.md"
+claim = "Level 1: Members: Karambwan. The guide entry's icon is tbwt_poorly_cooked_karambwan, so it is the poorly cooked (poison) karambwan, which the wiki Cooking page also puts at level 1 (Poison karambwan, 80 xp)."
+sources = ["cs2-guide-cooking", "wiki-cooking"]
+status = "settled"
+note = "content/647/scripts/skill/client/[proc,skill_advance_guide_entry_cooking].cs2:25 | not a conflict: the wiki's level 30 is for fully cooked karambwan, which has no guide entry (see level-karambwan-cooked)"
 
-[[facts.alternatives]]
-claim = "Level 1 (647 skill guide 'Members: Karambwan')"
-sources = ["cs2-guide-cooking"]
-
-[[facts.alternatives]]
-claim = "Level 30 for Karambwan, level 1 for Poison karambwan (wiki Cooking)"
+[[facts]]
+id = "level-karambwan-cooked"
+section = "levels"
+claim = "Fully cooked karambwan needs Cooking level 30 and gives 190 xp (wiki Cooking, Karambwan row); members learn it from Tiadeche after Tai Bwo Wannai Trio. It has no skill guide entry."
 sources = ["wiki-cooking"]
+status = "single"
+impl = "content/647/scripts/skill_cooking/configs/cooking_source/cooking_generic.dbrow:545"
+note = "IMPL BUG: our config row cooking_generic_karambwan has levelrequired=1 (xp 190 matches)"
+needs = "A dated recording, or a second dated source of a different kind."
 
 [[facts]]
 id = "guide-0-10-members-ugthanki-kebab"

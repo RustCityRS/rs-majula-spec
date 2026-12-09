@@ -181,7 +181,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Ice wolf after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -198,9 +198,18 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "trollromance_ice_wolf_1-identity"
 section = "identity"
-claim = "name 'Ice wolf'; examine 'Not man's best friend.'; ops: 2=Attack; size 2"
+claim = "name 'Ice wolf'; ops: 2=Attack; size 2"
 sources = ["c-trollromance_ice_wolf_1"]
 status = "settled"
+
+[[facts]]
+id = "trollromance_ice_wolf_1-examine"
+section = "identity"
+claim = "Examine text \"Not a man's best friend.\"."
+sources = ["wiki-ice-wolf"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"Not man's best friend.\"; the 2011 wiki writes \"Not a man's best friend.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "trollromance_ice_wolf_1-anims"
@@ -208,14 +217,24 @@ section = "animations"
 claim = "bas bas_97"
 sources = ["c-trollromance_ice_wolf_1"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1491; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1491; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1491 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "trollromance_ice_wolf_1-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1491; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1491; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1491 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "trollromance_ice_wolf_1-spawns"
 section = "spawns"
-claim = "no spawn of trollromance_ice_wolf_1 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-trollromance_ice_wolf_1"]
-status = "settled"
+claim = "Where trollromance_ice_wolf_1 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of trollromance_ice_wolf_1 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "ice_wolf_1-identity"
@@ -225,19 +244,38 @@ sources = ["c-ice_wolf_1"]
 status = "settled"
 
 [[facts]]
+id = "ice_wolf_1-examine"
+section = "identity"
+claim = "Examine text \"Not a man's best friend.\"."
+sources = ["wiki-ice-wolf"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "ice_wolf_1-anims"
 section = "animations"
 claim = "bas bas_97"
 sources = ["c-ice_wolf_1"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1491; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1491; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1491 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "ice_wolf_1-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1491; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1491; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1491 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "ice_wolf_1-spawns"
 section = "spawns"
-claim = "no spawn of ice_wolf_1 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-ice_wolf_1"]
-status = "settled"
+claim = "Where ice_wolf_1 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of ice_wolf_1 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "ice_wolf_2-identity"
@@ -247,19 +285,38 @@ sources = ["c-ice_wolf_2"]
 status = "settled"
 
 [[facts]]
+id = "ice_wolf_2-examine"
+section = "identity"
+claim = "Examine text \"Not a man's best friend.\"."
+sources = ["wiki-ice-wolf"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "ice_wolf_2-anims"
 section = "animations"
 claim = "bas bas_97"
 sources = ["c-ice_wolf_2"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1491; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1491; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1491 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "ice_wolf_2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1491; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1491; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1491 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "ice_wolf_2-spawns"
 section = "spawns"
-claim = "no spawn of ice_wolf_2 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-ice_wolf_2"]
-status = "settled"
+claim = "Where ice_wolf_2 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of ice_wolf_2 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "ice_wolf_3-identity"
@@ -269,19 +326,38 @@ sources = ["c-ice_wolf_3"]
 status = "settled"
 
 [[facts]]
+id = "ice_wolf_3-examine"
+section = "identity"
+claim = "Examine text \"Not a man's best friend.\"."
+sources = ["wiki-ice-wolf"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "ice_wolf_3-anims"
 section = "animations"
 claim = "bas bas_97"
 sources = ["c-ice_wolf_3"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1491; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1491; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1491 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "ice_wolf_3-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1491; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1491; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1491 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "ice_wolf_3-spawns"
 section = "spawns"
-claim = "no spawn of ice_wolf_3 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-ice_wolf_3"]
-status = "settled"
+claim = "Where ice_wolf_3 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of ice_wolf_3 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "ice_wolf_4-identity"
@@ -291,19 +367,38 @@ sources = ["c-ice_wolf_4"]
 status = "settled"
 
 [[facts]]
+id = "ice_wolf_4-examine"
+section = "identity"
+claim = "Examine text \"Not a man's best friend.\"."
+sources = ["wiki-ice-wolf"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "ice_wolf_4-anims"
 section = "animations"
 claim = "bas bas_97"
 sources = ["c-ice_wolf_4"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1491; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1491; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1491 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "ice_wolf_4-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1491; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1491; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1491 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "ice_wolf_4-spawns"
 section = "spawns"
-claim = "no spawn of ice_wolf_4 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-ice_wolf_4"]
-status = "settled"
+claim = "Where ice_wolf_4 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of ice_wolf_4 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "ice_wolf_5-identity"
@@ -313,19 +408,38 @@ sources = ["c-ice_wolf_5"]
 status = "settled"
 
 [[facts]]
+id = "ice_wolf_5-examine"
+section = "identity"
+claim = "Examine text \"Not a man's best friend.\"."
+sources = ["wiki-ice-wolf"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "ice_wolf_5-anims"
 section = "animations"
 claim = "bas bas_97"
 sources = ["c-ice_wolf_5"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1491; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1491; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1491 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "ice_wolf_5-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1491; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1491; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1491 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "ice_wolf_5-spawns"
 section = "spawns"
-claim = "no spawn of ice_wolf_5 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-ice_wolf_5"]
-status = "settled"
+claim = "Where ice_wolf_5 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of ice_wolf_5 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "ice_wolf_6-identity"
@@ -335,19 +449,38 @@ sources = ["c-ice_wolf_6"]
 status = "settled"
 
 [[facts]]
+id = "ice_wolf_6-examine"
+section = "identity"
+claim = "Examine text \"Not a man's best friend.\"."
+sources = ["wiki-ice-wolf"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "ice_wolf_6-anims"
 section = "animations"
 claim = "bas bas_97"
 sources = ["c-ice_wolf_6"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1491; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1491; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1491 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "ice_wolf_6-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1491; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1491; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1491 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "ice_wolf_6-spawns"
 section = "spawns"
-claim = "no spawn of ice_wolf_6 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-ice_wolf_6"]
-status = "settled"
+claim = "Where ice_wolf_6 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of ice_wolf_6 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "trollromance_ice_wolf_1b-identity"
@@ -357,19 +490,38 @@ sources = ["c-trollromance_ice_wolf_1b"]
 status = "settled"
 
 [[facts]]
+id = "trollromance_ice_wolf_1b-examine"
+section = "identity"
+claim = "Examine text \"Not a man's best friend.\"."
+sources = ["wiki-ice-wolf"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "trollromance_ice_wolf_1b-anims"
 section = "animations"
 claim = "bas bas_97"
 sources = ["c-trollromance_ice_wolf_1b"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1491; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1491; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1491 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "trollromance_ice_wolf_1b-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1491; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1491; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1491 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "trollromance_ice_wolf_1b-spawns"
 section = "spawns"
-claim = "no spawn of trollromance_ice_wolf_1b in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-trollromance_ice_wolf_1b"]
-status = "settled"
+claim = "Where trollromance_ice_wolf_1b spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of trollromance_ice_wolf_1b in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[interactions]]
 id = "trollromance_ice_wolf_1-op2"

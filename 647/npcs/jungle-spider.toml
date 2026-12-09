@@ -171,7 +171,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Jungle spider after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -188,38 +188,101 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "jungle_spider-identity"
 section = "identity"
-claim = "name 'Jungle spider'; examine 'A barely visible deadly jungle spider.'; ops: 2=Attack; size 1; wander 10; max range 12; respawn 60 ticks; huntmode cowardly; huntrange 1"
+claim = "name 'Jungle spider'; ops: 2=Attack; size 1"
 sources = ["c-jungle_spider"]
 status = "settled"
+
+[[facts]]
+id = "jungle_spider-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 10; max range 12; respawn 60 ticks; huntmode cowardly; huntrange 1"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "jungle_spider-examine"
+section = "identity"
+claim = "Examine text \"A barely visible deadly jungle spider.\"."
+sources = ["wiki-jungle-spider"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "jungle_spider-combat"
 section = "combat"
-claim = "level 44; hitpoints 500; attack 35; defence 35; strength 37; stabdefence 20; slashdefence 20; crushdefence 10; magicdefence 17; rangedefence 20; damagetype ^stab_style"
+claim = "level 44; stabdefence 20; slashdefence 20; crushdefence 10; magicdefence 17; rangedefence 20"
 sources = ["c-jungle_spider"]
 status = "settled"
+
+[[facts]]
+id = "jungle_spider-lp"
+section = "combat"
+claim = "Life points: one of 500, 250, 350 (the wiki page covers several variants)."
+sources = ["wiki-jungle-spider"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 500"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "jungle_spider-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 35; defence 35; strength 37; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "jungle_spider-anims"
 section = "animations"
-claim = "bas bas_17; attack_anim giantspider_attack; defend_anim giantspider_block; death_anim giantspider_death; attack_sound small_rock_crab_attack; defend_sound small_rock_crab_hit; death_sound small_rock_crab_death"
+claim = "bas bas_17"
 sources = ["c-jungle_spider"]
 status = "settled"
-note = "IMPL BUG: attack_anim giantspider_attack is on skeleton base 306; the npc model is base 1248; defend_anim giantspider_block is on skeleton base 306; the npc model is base 1248; death_anim giantspider_death is on skeleton base 306; the npc model is base 1248 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "jungle_spider-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: attack_anim giantspider_attack is on skeleton base 306; the npc model is base 1248; defend_anim giantspider_block is on skeleton base 306; the npc model is base 1248; death_anim giantspider_death is on skeleton base 306; the npc model is base 1248 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): attack_anim giantspider_attack; defend_anim giantspider_block; death_anim giantspider_death; attack_sound small_rock_crab_attack; defend_sound small_rock_crab_hit; death_sound small_rock_crab_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "jungle_spider-spawns"
 section = "spawns"
-claim = "66 spawn(s) in maps/n*.jm2 (level x,z): L0 2665,3089; L0 2670,3088; L0 2670,3089; L0 2670,3092; L0 2672,3085; L0 2672,3088; L0 2673,3091; L0 2673,3111; L0 2675,3081; L0 2678,3092; L0 2678,3094; L0 2678,3097; L0 2680,3081; L0 2680,3110; L0 2682,3092; L0 2682,3113; L0 2683,3089; L0 2684,3083; L0 2685,3088; L0 2767,3204; L0 2768,3210; L0 2777,3116; L0 2780,3029; L0 2780,3031; L0 2796,3104; L0 2796,3116; L0 2797,3112; L0 2798,3107; L0 2799,3115; L0 2810,2981; L0 2810,2987; L0 2812,2999; L0 2814,2996; L0 2844,3061; L0 2850,3063; L0 2853,3054; L0 2855,3085; L0 2855,3089; L0 2857,3085; L0 2858,3083; L0 2858,3092; L0 2861,3082; L0 2861,3088; L0 2862,3081; L0 2864,3084; L0 2864,3088; L0 2866,3081; L0 2867,3086; L0 2868,3084; L0 2888,2946; L0 2892,2946; L0 2893,2948; L0 2914,3046; L0 2915,3048; L0 2916,3043; L0 2920,3046; L0 2921,3040; L0 2923,3046; L0 2927,3043; L0 2929,3047; L0 2930,3044; L0 2931,3032; L0 2932,3032; L0 2932,3054; L0 2932,3057; L0 2933,3048"
-sources = ["c-jungle_spider"]
-status = "settled"
+claim = "Where jungle_spider spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 66 spawn(s) in our maps/n*.jm2 (level x,z): L0 2665,3089; L0 2670,3088; L0 2670,3089; L0 2670,3092; L0 2672,3085; L0 2672,3088; L0 2673,3091; L0 2673,3111; L0 2675,3081; L0 2678,3092; L0 2678,3094; L0 2678,3097; L0 2680,3081; L0 2680,3110; L0 2682,3092; L0 2682,3113; L0 2683,3089; L0 2684,3083; L0 2685,3088; L0 2767,3204; L0 2768,3210; L0 2777,3116; L0 2780,3029; L0 2780,3031; L0 2796,3104; L0 2796,3116; L0 2797,3112; L0 2798,3107; L0 2799,3115; L0 2810,2981; L0 2810,2987; L0 2812,2999; L0 2814,2996; L0 2844,3061; L0 2850,3063; L0 2853,3054; L0 2855,3085; L0 2855,3089; L0 2857,3085; L0 2858,3083; L0 2858,3092; L0 2861,3082; L0 2861,3088; L0 2862,3081; L0 2864,3084; L0 2864,3088; L0 2866,3081; L0 2867,3086; L0 2868,3084; L0 2888,2946; L0 2892,2946; L0 2893,2948; L0 2914,3046; L0 2915,3048; L0 2916,3043; L0 2920,3046; L0 2921,3040; L0 2923,3046; L0 2927,3043; L0 2929,3047; L0 2930,3044; L0 2931,3032; L0 2932,3032; L0 2932,3054; L0 2932,3057; L0 2933,3048"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "mm_jungle_spider-identity"
 section = "identity"
-claim = "name 'Jungle spider'; examine 'A very dangerous looking spider, with its fangs unsheathed.'; ops: 2=Attack; size 1; wander 5"
+claim = "name 'Jungle spider'; ops: 2=Attack; size 1"
 sources = ["c-mm_jungle_spider"]
 status = "settled"
+
+[[facts]]
+id = "mm_jungle_spider-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 5"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "mm_jungle_spider-examine"
+section = "identity"
+claim = "Examine text \"A barely visible deadly jungle spider.\"."
+sources = ["wiki-jungle-spider"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A very dangerous looking spider, with its fangs unsheathed.\"; the 2011 wiki writes \"A barely visible deadly jungle spider.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "mm_jungle_spider-anims"
@@ -227,14 +290,24 @@ section = "animations"
 claim = "bas bas_186"
 sources = ["c-mm_jungle_spider"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1248; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1248; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1248 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "mm_jungle_spider-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1248; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1248; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1248 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "mm_jungle_spider-spawns"
 section = "spawns"
-claim = "18 spawn(s) in maps/n*.jm2 (level x,z): L0 2700,2776; L0 2704,2769; L0 2705,2785; L0 2714,2781; L0 2716,2722; L0 2721,2729; L0 2722,2790; L0 2732,2714; L0 2738,2722; L0 2742,2704; L0 2742,2711; L0 2749,2710; L0 2755,2705; L0 2756,2716; L0 2768,2703; L0 2770,2709; L0 2779,2707; L0 2788,2713"
-sources = ["c-mm_jungle_spider"]
-status = "settled"
+claim = "Where mm_jungle_spider spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 18 spawn(s) in our maps/n*.jm2 (level x,z): L0 2700,2776; L0 2704,2769; L0 2705,2785; L0 2714,2781; L0 2716,2722; L0 2721,2729; L0 2722,2790; L0 2732,2714; L0 2738,2722; L0 2742,2704; L0 2742,2711; L0 2749,2710; L0 2755,2705; L0 2756,2716; L0 2768,2703; L0 2770,2709; L0 2779,2707; L0 2788,2713"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "tbwcu_jungle_spider-identity"
@@ -244,26 +317,63 @@ sources = ["c-tbwcu_jungle_spider"]
 status = "settled"
 
 [[facts]]
+id = "tbwcu_jungle_spider-examine"
+section = "identity"
+claim = "Examine text \"A barely visible deadly jungle spider.\"."
+sources = ["wiki-jungle-spider"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "tbwcu_jungle_spider-combat"
 section = "combat"
-claim = "level 44; hitpoints 500; attack 35; defence 35; strength 37; stabdefence 20; slashdefence 20; crushdefence 10; magicdefence 17; rangedefence 20; damagetype ^stab_style"
+claim = "level 44; stabdefence 20; slashdefence 20; crushdefence 10; magicdefence 17; rangedefence 20"
 sources = ["c-tbwcu_jungle_spider"]
 status = "settled"
+
+[[facts]]
+id = "tbwcu_jungle_spider-lp"
+section = "combat"
+claim = "Life points: one of 500, 250, 350 (the wiki page covers several variants)."
+sources = ["wiki-jungle-spider"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 500"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "tbwcu_jungle_spider-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 35; defence 35; strength 37; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "tbwcu_jungle_spider-anims"
 section = "animations"
-claim = "bas bas_17; attack_sound small_rock_crab_attack; defend_sound small_rock_crab_hit; death_sound small_rock_crab_death"
+claim = "bas bas_17"
 sources = ["c-tbwcu_jungle_spider"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1248; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1248; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1248 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "tbwcu_jungle_spider-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1248; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1248; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1248 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): attack_sound small_rock_crab_attack; defend_sound small_rock_crab_hit; death_sound small_rock_crab_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "tbwcu_jungle_spider-spawns"
 section = "spawns"
-claim = "no spawn of tbwcu_jungle_spider in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-tbwcu_jungle_spider"]
-status = "settled"
+claim = "Where tbwcu_jungle_spider spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of tbwcu_jungle_spider in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "tbwcu_spider_appear-identity"
@@ -273,41 +383,78 @@ sources = ["c-tbwcu_spider_appear"]
 status = "settled"
 
 [[facts]]
+id = "tbwcu_spider_appear-examine"
+section = "identity"
+claim = "Examine text \"A barely visible deadly jungle spider.\"."
+sources = ["wiki-jungle-spider"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "tbwcu_spider_appear-anims"
 section = "animations"
 claim = "bas bas_581"
 sources = ["c-tbwcu_spider_appear"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1248; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1248; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1248 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "tbwcu_spider_appear-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1248; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1248; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1248 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "tbwcu_spider_appear-spawns"
 section = "spawns"
-claim = "no spawn of tbwcu_spider_appear in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-tbwcu_spider_appear"]
-status = "settled"
+claim = "Where tbwcu_spider_appear spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of tbwcu_spider_appear in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "roots_spider_01-identity"
 section = "identity"
-claim = "name 'Jungle spider'; examine 'A barely visible deadly jungle spider.'; ops: 2=Attack; size 1"
+claim = "name 'Jungle spider'; ops: 2=Attack; size 1"
 sources = ["c-roots_spider_01"]
 status = "settled"
+
+[[facts]]
+id = "roots_spider_01-examine"
+section = "identity"
+claim = "Examine text \"A barely visible deadly jungle spider.\"."
+sources = ["wiki-jungle-spider"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "roots_spider_01-anims"
 section = "animations"
-claim = "bas bas_17; attack_sound small_rock_crab_attack; defend_sound small_rock_crab_hit; death_sound small_rock_crab_death"
+claim = "bas bas_17"
 sources = ["c-roots_spider_01"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1248; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1248; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1248 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "roots_spider_01-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1248; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1248; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1248 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): attack_sound small_rock_crab_attack; defend_sound small_rock_crab_hit; death_sound small_rock_crab_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "roots_spider_01-spawns"
 section = "spawns"
-claim = "10 spawn(s) in maps/n*.jm2 (level x,z): L0 2896,2983; L0 2905,2988; L0 2909,2980; L0 2925,2973; L1 2889,3004; L1 2895,2988; L1 2904,2993; L1 2918,2980; L1 2927,2972; L2 2898,3002"
-sources = ["c-roots_spider_01"]
-status = "settled"
+claim = "Where roots_spider_01 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 10 spawn(s) in our maps/n*.jm2 (level x,z): L0 2896,2983; L0 2905,2988; L0 2909,2980; L0 2925,2973; L1 2889,3004; L1 2895,2988; L1 2904,2993; L1 2918,2980; L1 2927,2972; L2 2898,3002"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "roots_spider_02-identity"
@@ -317,19 +464,38 @@ sources = ["c-roots_spider_02"]
 status = "settled"
 
 [[facts]]
+id = "roots_spider_02-examine"
+section = "identity"
+claim = "Examine text \"A barely visible deadly jungle spider.\"."
+sources = ["wiki-jungle-spider"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "roots_spider_02-anims"
 section = "animations"
-claim = "bas bas_17; attack_sound small_rock_crab_attack; defend_sound small_rock_crab_hit; death_sound small_rock_crab_death"
+claim = "bas bas_17"
 sources = ["c-roots_spider_02"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1248; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1248; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1248 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "roots_spider_02-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1248; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1248; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1248 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): attack_sound small_rock_crab_attack; defend_sound small_rock_crab_hit; death_sound small_rock_crab_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "roots_spider_02-spawns"
 section = "spawns"
-claim = "6 spawn(s) in maps/n*.jm2 (level x,z): L0 2896,2989; L0 2910,2978; L0 2920,2976; L0 2924,2976; L1 2900,2991; L1 2920,2982"
-sources = ["c-roots_spider_02"]
-status = "settled"
+claim = "Where roots_spider_02 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 6 spawn(s) in our maps/n*.jm2 (level x,z): L0 2896,2989; L0 2910,2978; L0 2920,2976; L0 2924,2976; L1 2900,2991; L1 2920,2982"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "jungle_spider-op2"

@@ -154,7 +154,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Albino bat after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -171,30 +171,67 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "harmless_island_albino_bat-identity"
 section = "identity"
-claim = "name 'Albino bat'; examine 'It's all white by me.'; ops: 2=Attack; size 2"
+claim = "name 'Albino bat'; ops: 2=Attack; size 2"
 sources = ["c-harmless_island_albino_bat"]
 status = "settled"
+
+[[facts]]
+id = "harmless_island_albino_bat-examine"
+section = "identity"
+claim = "Examine text \"It's all white by me.\"."
+sources = ["wiki-albino-bat"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "harmless_island_albino_bat-combat"
 section = "combat"
-claim = "level 52; hitpoints 330; damagetype ^stab_style"
+claim = "level 52"
 sources = ["c-harmless_island_albino_bat"]
 status = "settled"
+
+[[facts]]
+id = "harmless_island_albino_bat-lp"
+section = "combat"
+claim = "Life points 330."
+sources = ["wiki-albino-bat"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 330"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "harmless_island_albino_bat-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "harmless_island_albino_bat-anims"
 section = "animations"
-claim = "bas bas_76; attack_anim bat_rework_attack; defend_anim bat_rework_defend; death_anim bat_rework_death; attack_sound bat_attack; defend_sound bat_hit; death_sound bat_death"
+claim = "bas bas_76"
 sources = ["c-harmless_island_albino_bat"]
 status = "settled"
 
 [[facts]]
+id = "harmless_island_albino_bat-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim bat_rework_attack; defend_anim bat_rework_defend; death_anim bat_rework_death; attack_sound bat_attack; defend_sound bat_hit; death_sound bat_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
+
+[[facts]]
 id = "harmless_island_albino_bat-spawns"
 section = "spawns"
-claim = "18 spawn(s) in maps/n*.jm2 (level x,z): L0 3718,9357; L0 3720,9429; L0 3725,9370; L0 3726,9442; L0 3734,9398; L0 3739,9385; L0 3745,9410; L0 3747,9398; L0 3751,9425; L0 3756,9391; L0 3761,9405; L0 3763,9453; L0 3773,9461; L0 3817,9465; L0 3823,9447; L0 3826,9458; L0 3832,9439; L0 3833,9462"
-sources = ["c-harmless_island_albino_bat"]
-status = "settled"
+claim = "Where harmless_island_albino_bat spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 18 spawn(s) in our maps/n*.jm2 (level x,z): L0 3718,9357; L0 3720,9429; L0 3725,9370; L0 3726,9442; L0 3734,9398; L0 3739,9385; L0 3745,9410; L0 3747,9398; L0 3751,9425; L0 3756,9391; L0 3761,9405; L0 3763,9453; L0 3773,9461; L0 3817,9465; L0 3823,9447; L0 3826,9458; L0 3832,9439; L0 3833,9462"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "harmless_island_albino_bat-op2"

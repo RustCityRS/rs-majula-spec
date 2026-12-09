@@ -175,7 +175,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Frog after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -192,16 +192,27 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "makeover_mage_frog-identity"
 section = "identity"
-claim = "name 'Frog'; examine 'Didn't the mage say this procedure was totally safe?'; ops: none; size 1"
+claim = "name 'Frog'; ops: none; size 1"
 sources = ["c-makeover_mage_frog"]
 status = "settled"
 
 [[facts]]
+id = "makeover_mage_frog-examine"
+section = "identity"
+claim = "Examine text \"Long legged licker.\"."
+sources = ["wiki-frog"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"Didn't the mage say this procedure was totally safe?\"; the 2011 wiki writes \"Long legged licker.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "makeover_mage_frog-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 2918,3319"
-sources = ["c-makeover_mage_frog"]
-status = "settled"
+claim = "Where makeover_mage_frog spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 2918,3319"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "fairy_frog-identity"
@@ -211,18 +222,37 @@ sources = ["c-fairy_frog"]
 status = "settled"
 
 [[facts]]
+id = "fairy_frog-examine"
+section = "identity"
+claim = "Examine text \"Long legged licker.\"."
+sources = ["wiki-frog"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "fairy_frog-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 2440,4774"
-sources = ["c-fairy_frog"]
-status = "settled"
+claim = "Where fairy_frog spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 2440,4774"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "roots_posion_frog-identity"
 section = "identity"
-claim = "name 'Frog'; examine 'Long legged licker.'; ops: 2=Attack; size 1"
+claim = "name 'Frog'; ops: 2=Attack; size 1"
 sources = ["c-roots_posion_frog"]
 status = "settled"
+
+[[facts]]
+id = "roots_posion_frog-examine"
+section = "identity"
+claim = "Examine text \"Long legged licker.\"."
+sources = ["wiki-frog"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "roots_posion_frog-anims"
@@ -230,14 +260,24 @@ section = "animations"
 claim = "bas bas_802"
 sources = ["c-roots_posion_frog"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1643; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1643; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1643 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "roots_posion_frog-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1643; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1643; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1643 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "roots_posion_frog-spawns"
 section = "spawns"
-claim = "5 spawn(s) in maps/n*.jm2 (level x,z): L1 2884,2986; L1 2891,2990; L1 2919,2977; L1 2924,2970; L2 2893,3004"
-sources = ["c-roots_posion_frog"]
-status = "settled"
+claim = "Where roots_posion_frog spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 5 spawn(s) in our maps/n*.jm2 (level x,z): L1 2884,2986; L1 2891,2990; L1 2919,2977; L1 2924,2970; L2 2893,3004"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "frog_8636-identity"
@@ -247,11 +287,22 @@ sources = ["c-frog_8636"]
 status = "settled"
 
 [[facts]]
+id = "frog_8636-examine"
+section = "identity"
+claim = "Examine text \"Long legged licker.\"."
+sources = ["wiki-frog"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "frog_8636-spawns"
 section = "spawns"
-claim = "no spawn of frog_8636 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-frog_8636"]
-status = "settled"
+claim = "Where frog_8636 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of frog_8636 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "frog_8637-identity"
@@ -261,11 +312,22 @@ sources = ["c-frog_8637"]
 status = "settled"
 
 [[facts]]
+id = "frog_8637-examine"
+section = "identity"
+claim = "Examine text \"Long legged licker.\"."
+sources = ["wiki-frog"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "frog_8637-spawns"
 section = "spawns"
-claim = "4 spawn(s) in maps/n*.jm2 (level x,z): L0 2441,4766; L0 2442,4770; L0 2444,4774; L0 2445,4771"
-sources = ["c-frog_8637"]
-status = "settled"
+claim = "Where frog_8637 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 4 spawn(s) in our maps/n*.jm2 (level x,z): L0 2441,4766; L0 2442,4770; L0 2444,4774; L0 2445,4771"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "csi_frog_royal-identity"
@@ -275,11 +337,22 @@ sources = ["c-csi_frog_royal"]
 status = "settled"
 
 [[facts]]
+id = "csi_frog_royal-examine"
+section = "identity"
+claim = "Examine text \"Long legged licker.\"."
+sources = ["wiki-frog"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "csi_frog_royal-spawns"
 section = "spawns"
-claim = "no spawn of csi_frog_royal in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-csi_frog_royal"]
-status = "settled"
+claim = "Where csi_frog_royal spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of csi_frog_royal in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[interactions]]
 id = "fairy_frog-op1"

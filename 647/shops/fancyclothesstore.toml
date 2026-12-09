@@ -37,26 +37,46 @@ ref = "npc:tailorp"
 [[facts]]
 id = "inv"
 section = "identity"
-claim = "Shop inv 'fancyclothesstore': 23 stock lines, size 23, specialist (allstock=no: buys only its own stock lines), restock=yes, scope=temp."
+claim = "Shop inv 'fancyclothesstore': size 23."
 sources = ["cache-inv-fancyclothesstore"]
 status = "settled"
 note = "cache: content/647/scripts/_unpack/all.inv:1206"
 
 [[facts]]
+id = "general"
+section = "identity"
+claim = "Specialist shop: buys only what it stocks (2011 wiki infobox general=no)."
+sources = ["wiki-fancyclothesstore-531833"]
+status = "single"
+needs = "a second dated source (RuneHQ via Wayback, a 2011 recording of selling an unstocked item here)"
+note = "647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:1206 allstock=no agrees."
+
+[[facts]]
+id = "restock"
+section = "identity"
+claim = "How fast the stock refills after a player buys or sells."
+status = "unknown"
+needs = "a dated 2011 recording timing a restock, or a 2011 page giving the rate"
+note = "647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:1206 restock=yes."
+sources = []
+
+[[facts]]
 id = "personalised"
 section = "identity"
 claim = "Stock is personalised: each player has their own copy, and a bought or sold item changes only that player's stock (since 2 September 2009)."
-sources = ["cache-inv-fancyclothesstore", "wiki-shop-553252"]
-status = "settled"
-note = "cache content/647/scripts/_unpack/all.inv:1206 block: scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
+sources = ["wiki-shop-553252"]
+status = "single"
+needs = "a second dated source (a 2011 recording of two players at one shop)"
+note = "Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\" 647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:1206 scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy."
 
 [[facts]]
 id = "currency"
 section = "identity"
 claim = "Currency: coins."
-sources = ["cache-inv-fancyclothesstore"]
-status = "settled"
-note = "Ours: %shop_currency = coins (content/647/scripts/shop/scripts/shop.rs2:43); no shop here pays in another currency."
+sources = ["wiki-fancyclothesstore-531833"]
+status = "single"
+needs = "a 2011 recording of this shop's window"
+note = "The 2011 wiki page's StoreLine prices are coin values and the page names no other currency. Ours: %shop_currency = coins (content/647/scripts/shop/scripts/shop.rs2:43)."
 
 [[facts]]
 id = "wiki-identity"
@@ -67,307 +87,246 @@ status = "single"
 needs = "a second dated source (RuneHQ via Wayback, a 2011 recording of the shop)"
 
 [[facts]]
-id = "members-stock"
-section = "stock"
-claim = "8 stock lines are members' items: grey_wolf_fur, eye_patch, hunting_jungle_feather, hunting_desert_feather, hunting_woodland_feather, hunting_polar_feather, hunting_stripy_bird_feather, hunting_wimpy_feather."
-sources = ["cache-inv-fancyclothesstore"]
-status = "settled"
-
-[[facts]]
 id = "provenance"
 section = "other"
-claim = "Where the cache stock list came from (the inv's own comments): https://classic.runescape.wiki/w/Tailor%27s_fancy_dress | https://storage.googleapis.com/tannerdino/images/varrock14.png | 2011's shop holds 23 (the cache's inventory 63; void-634's list): | it adds red_feather, yellow_feather, orange_feather, blue_feather, stripy_feather, wimpy_feather | 64"
-sources = ["cache-inv-fancyclothesstore"]
-status = "settled"
-note = "Comments only: a URL here is a lead, not a 2011 source. See REVIEW/shops.md for non-2011 ones."
+claim = "Where our stock list came from (the inv's own comments)."
+status = "unknown"
+needs = "a 2011 source for this shop's stock list (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): https://classic.runescape.wiki/w/Tailor%27s_fancy_dress | https://storage.googleapis.com/tannerdino/images/varrock14.png | 2011's shop holds 23 (the cache's inventory 63; void-634's list): | it adds red_feather, yellow_feather, orange_feather, blue_feather, stripy_feather, wimpy_feather | 64 (a URL here is a lead, not a 2011 source; see REVIEW/shops.md for non-2011 ones)"
+sources = []
 
 [[facts]]
 id = "keeper-tailorp"
 section = "npcs"
-claim = "Shopkeeper Fancy-dress shop owner (npc:tailorp) opens this shop (owned_shop param); ops: op1 Talk-to; op3 Trade."
-sources = ["cache-npc-tailorp", "cache-inv-fancyclothesstore"]
+claim = "Shopkeeper Fancy-dress shop owner (npc:tailorp): the 2011 wiki names Fancy-dress shop owner as this shop's owner; cache ops: op1 Talk-to; op3 Trade."
+sources = ["cache-npc-tailorp", "wiki-fancyclothesstore-531833"]
 status = "settled"
-note = "category=shop_keeper"
+note = "Ours: opens the shop via owned_shop param (647 server config (not a 2011 source) for the owned_shop param and category=shop_keeper)."
 
 [[facts]]
 id = "prices-tailorp"
 section = "stock"
-claim = "Fancy-dress shop owner: shop_sell_multiplier=1300, shop_buy_multiplier=400, shop_delta=20, title 'Fancy Clothes Store'."
-sources = ["cache-npc-tailorp"]
-status = "settled"
-note = "The shop pays cost * shop_buy_multiplier / 1000 at base stock, less shop_delta/1000 of cost per unit held over base (content/647/scripts/shop/scripts/shop.rs2:285). It sells at the item's cost up to 130% as stock runs out (content/647/scripts/shop/scripts/shop.rs2:223)."
+claim = "Fancy-dress shop owner: what the shop pays and charges relative to the item's value."
+status = "unknown"
+needs = "a 2011 source giving this shop's buy and sell rates (wiki StoreLine Buy/Sell columns, a recording)"
+note = "647 server config (not a 2011 source): npc:tailorp shop_sell_multiplier=1300, shop_buy_multiplier=400, shop_delta=20, title 'Fancy Clothes Store'. Ours: the shop pays cost * shop_buy_multiplier / 1000 at base stock, less shop_delta/1000 of cost per unit held over base (content/647/scripts/shop/scripts/shop.rs2:285); it sells at the item's cost up to 130% as stock runs out (content/647/scripts/shop/scripts/shop.rs2:223)."
+sources = []
 
 [[facts]]
 id = "price-rule"
 section = "stock"
 claim = "Buying from the shop: price = item cost while the shop holds at least its base stock, rising linearly to 130% at stock 0; items with no base stock sell at cost. Selling to the shop: cost * buy multiplier, falling as the shop's stock grows past base."
-sources = ["cache-inv-fancyclothesstore"]
-status = "settled"
-note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content/647/scripts/shop/scripts/shop.rs2:238 (selling). The 130% is from 2011's clientscript 2720 (shop.rs2 comment); the cache does not hold it."
+status = "unknown"
+needs = "a 2011 source giving the numbers (a recording of prices changing as stock is bought out or sold in)"
+note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content/647/scripts/shop/scripts/shop.rs2:238 (selling). The 130% is from 2011's clientscript 2720 (shop.rs2 comment). Wiki 'Shop' rev 553252 describes it only in words: selling many of an item to a shop pays gradually less, and buying out its stock raises the price."
+sources = []
 
 [[facts]]
 id = "stock-chefs_hat"
 section = "stock"
-claim = "Slot 1: Chef's hat (obj:chefs_hat): base stock, cache 0 vs wiki 10."
-sources = ["cache-inv-fancyclothesstore", "wiki-fancyclothesstore-531833"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Chef's hat: base stock 0"
-sources = ["cache-inv-fancyclothesstore"]
-[[facts.alternatives]]
-claim = "Chef's hat: base stock 10"
+claim = "Chef's hat (obj:chefs_hat) is stocked, base stock 10 (2011 wiki StoreLine)."
 sources = ["wiki-fancyclothesstore-531833"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=2, Buy=?. 647 server config (not a 2011 source): inv:fancyclothesstore slot 1, base stock 0, third field 100 (content/647/scripts/_unpack/all.inv:1206). IMPL BUG: our base stock is 0, the 2011 wiki says 10."
 
 [[facts]]
 id = "stock-bluewizhat"
 section = "stock"
-claim = "Slot 2: Wizard hat (obj:bluewizhat): base stock, cache 3 vs wiki 10."
-sources = ["cache-inv-fancyclothesstore", "wiki-fancyclothesstore-531833"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Wizard hat: base stock 3"
-sources = ["cache-inv-fancyclothesstore"]
-[[facts.alternatives]]
-claim = "Wizard hat: base stock 10"
+claim = "Wizard hat (obj:bluewizhat) is stocked, base stock 10 (2011 wiki StoreLine)."
 sources = ["wiki-fancyclothesstore-531833"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=2, Buy=?. 647 server config (not a 2011 source): inv:fancyclothesstore slot 2, base stock 3, third field 100 (content/647/scripts/_unpack/all.inv:1206). IMPL BUG: our base stock is 3, the 2011 wiki says 10."
 
 [[facts]]
 id = "stock-yellow_cape"
 section = "stock"
-claim = "Slot 3: Cape (obj:yellow_cape): base stock, cache 1 vs wiki 10."
-sources = ["cache-inv-fancyclothesstore", "wiki-fancyclothesstore-531833"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Cape: base stock 1"
-sources = ["cache-inv-fancyclothesstore"]
-[[facts.alternatives]]
-claim = "Cape: base stock 10"
+claim = "Cape (obj:yellow_cape) is stocked, base stock 10 (2011 wiki StoreLine)."
 sources = ["wiki-fancyclothesstore-531833"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=20, Buy=?. 647 server config (not a 2011 source): inv:fancyclothesstore slot 3, base stock 1, third field 100 (content/647/scripts/_unpack/all.inv:1206). IMPL BUG: our base stock is 1, the 2011 wiki says 10."
 
 [[facts]]
 id = "stock-grey_wolf_fur"
 section = "stock"
-claim = "Slot 4: Grey wolf fur (obj:grey_wolf_fur): base stock, cache 3 vs wiki 10."
-sources = ["cache-inv-fancyclothesstore", "wiki-fancyclothesstore-531833"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Grey wolf fur: base stock 3"
-sources = ["cache-inv-fancyclothesstore"]
-[[facts.alternatives]]
-claim = "Grey wolf fur: base stock 10"
+claim = "Grey wolf fur (obj:grey_wolf_fur) is stocked, base stock 10 (2011 wiki StoreLine)."
 sources = ["wiki-fancyclothesstore-531833"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=150, Buy=?. 647 server config (not a 2011 source): inv:fancyclothesstore slot 4, base stock 3, third field 100 (content/647/scripts/_unpack/all.inv:1206). IMPL BUG: our base stock is 3, the 2011 wiki says 10."
 
 [[facts]]
 id = "stock-fur"
 section = "stock"
-claim = "Slot 5: Bear fur (obj:fur): base stock, cache 3 vs wiki 10."
-sources = ["cache-inv-fancyclothesstore", "wiki-fancyclothesstore-531833"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Bear fur: base stock 3"
-sources = ["cache-inv-fancyclothesstore"]
-[[facts.alternatives]]
-claim = "Bear fur: base stock 10"
+claim = "Bear fur (obj:fur) is stocked, base stock 10 (2011 wiki StoreLine)."
 sources = ["wiki-fancyclothesstore-531833"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=10, Buy=?. 647 server config (not a 2011 source): inv:fancyclothesstore slot 5, base stock 3, third field 100 (content/647/scripts/_unpack/all.inv:1206). IMPL BUG: our base stock is 3, the 2011 wiki says 10."
 
 [[facts]]
 id = "stock-needle"
 section = "stock"
-claim = "Slot 6: Needle (obj:needle): base stock, cache 3 vs wiki 10."
-sources = ["cache-inv-fancyclothesstore", "wiki-fancyclothesstore-531833"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Needle: base stock 3"
-sources = ["cache-inv-fancyclothesstore"]
-[[facts.alternatives]]
-claim = "Needle: base stock 10"
+claim = "Needle (obj:needle) is stocked, base stock 10 (2011 wiki StoreLine)."
 sources = ["wiki-fancyclothesstore-531833"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=1, Buy=?. 647 server config (not a 2011 source): inv:fancyclothesstore slot 6, base stock 3, third field 100 (content/647/scripts/_unpack/all.inv:1206). IMPL BUG: our base stock is 3, the 2011 wiki says 10."
 
 [[facts]]
 id = "stock-thread"
 section = "stock"
-claim = "Slot 7: Thread (obj:thread): base stock, cache 100 vs wiki 1000."
-sources = ["cache-inv-fancyclothesstore", "wiki-fancyclothesstore-531833"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Thread: base stock 100"
-sources = ["cache-inv-fancyclothesstore"]
-[[facts.alternatives]]
-claim = "Thread: base stock 1000"
+claim = "Thread (obj:thread) is stocked, base stock 1000 (2011 wiki StoreLine)."
 sources = ["wiki-fancyclothesstore-531833"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=1000, Sell=4, Buy=?. 647 server config (not a 2011 source): inv:fancyclothesstore slot 7, base stock 100, third field 5 (content/647/scripts/_unpack/all.inv:1206). IMPL BUG: our base stock is 100, the 2011 wiki says 1000."
 
 [[facts]]
 id = "stock-leather_gloves"
 section = "stock"
-claim = "Slot 8: Leather gloves (obj:leather_gloves): base stock, cache 10 vs wiki 30."
-sources = ["cache-inv-fancyclothesstore", "wiki-fancyclothesstore-531833"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Leather gloves: base stock 10"
-sources = ["cache-inv-fancyclothesstore"]
-[[facts.alternatives]]
-claim = "Leather gloves: base stock 30"
+claim = "Leather gloves (obj:leather_gloves) is stocked, base stock 30 (2011 wiki StoreLine)."
 sources = ["wiki-fancyclothesstore-531833"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=30, Sell=6, Buy=?. 647 server config (not a 2011 source): inv:fancyclothesstore slot 8, base stock 10, third field 100 (content/647/scripts/_unpack/all.inv:1206). IMPL BUG: our base stock is 10, the 2011 wiki says 30."
 
 [[facts]]
 id = "stock-leather_boots"
 section = "stock"
-claim = "Slot 9: Leather boots (obj:leather_boots), base stock 10; the cache stock line's third field is 100."
-sources = ["cache-inv-fancyclothesstore", "wiki-fancyclothesstore-531833"]
-status = "settled"
-note = "Wiki StoreLine: Stock=10, Sell=6, Buy=?."
+claim = "Leather boots (obj:leather_boots) is stocked, base stock 10 (2011 wiki StoreLine)."
+sources = ["wiki-fancyclothesstore-531833"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=6, Buy=?. 647 server config (not a 2011 source): inv:fancyclothesstore slot 9, base stock 10, third field 100 (content/647/scripts/_unpack/all.inv:1206)."
 
 [[facts]]
 id = "stock-priest_robe"
 section = "stock"
-claim = "Slot 10: Priest gown (obj:priest_robe): base stock, cache 3 vs wiki 10."
-sources = ["cache-inv-fancyclothesstore", "wiki-fancyclothesstore-531833"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Priest gown: base stock 3"
-sources = ["cache-inv-fancyclothesstore"]
-[[facts.alternatives]]
-claim = "Priest gown: base stock 10"
+claim = "Priest gown (obj:priest_robe) is stocked, base stock 10 (2011 wiki StoreLine)."
 sources = ["wiki-fancyclothesstore-531833"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=5, Buy=?. 647 server config (not a 2011 source): inv:fancyclothesstore slot 10, base stock 3, third field 100 (content/647/scripts/_unpack/all.inv:1206). IMPL BUG: our base stock is 3, the 2011 wiki says 10."
 
 [[facts]]
 id = "stock-priest_gown"
 section = "stock"
-claim = "Slot 11: Priest gown (obj:priest_gown): base stock, cache 3 vs wiki 10."
-sources = ["cache-inv-fancyclothesstore", "wiki-fancyclothesstore-531833"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Priest gown: base stock 3"
-sources = ["cache-inv-fancyclothesstore"]
-[[facts.alternatives]]
-claim = "Priest gown: base stock 10"
+claim = "Priest gown (obj:priest_gown) is stocked, base stock 10 (2011 wiki StoreLine)."
 sources = ["wiki-fancyclothesstore-531833"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=5, Buy=?. 647 server config (not a 2011 source): inv:fancyclothesstore slot 11, base stock 3, third field 100 (content/647/scripts/_unpack/all.inv:1206). IMPL BUG: our base stock is 3, the 2011 wiki says 10."
 
 [[facts]]
 id = "stock-brown_apron"
 section = "stock"
-claim = "Slot 12: Brown apron (obj:brown_apron): base stock, cache 1 vs wiki 10."
-sources = ["cache-inv-fancyclothesstore", "wiki-fancyclothesstore-531833"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Brown apron: base stock 1"
-sources = ["cache-inv-fancyclothesstore"]
-[[facts.alternatives]]
-claim = "Brown apron: base stock 10"
+claim = "Brown apron (obj:brown_apron) is stocked, base stock 10 (2011 wiki StoreLine)."
 sources = ["wiki-fancyclothesstore-531833"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=2, Buy=?. 647 server config (not a 2011 source): inv:fancyclothesstore slot 12, base stock 1, third field 100 (content/647/scripts/_unpack/all.inv:1206). IMPL BUG: our base stock is 1, the 2011 wiki says 10."
 
 [[facts]]
 id = "stock-pink_skirt"
 section = "stock"
-claim = "Slot 13: Pink skirt (obj:pink_skirt): base stock, cache 5 vs wiki 10."
-sources = ["cache-inv-fancyclothesstore", "wiki-fancyclothesstore-531833"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Pink skirt: base stock 5"
-sources = ["cache-inv-fancyclothesstore"]
-[[facts.alternatives]]
-claim = "Pink skirt: base stock 10"
+claim = "Pink skirt (obj:pink_skirt) is stocked, base stock 10 (2011 wiki StoreLine)."
 sources = ["wiki-fancyclothesstore-531833"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=2, Buy=?. 647 server config (not a 2011 source): inv:fancyclothesstore slot 13, base stock 5, third field 100 (content/647/scripts/_unpack/all.inv:1206). IMPL BUG: our base stock is 5, the 2011 wiki says 10."
 
 [[facts]]
 id = "stock-black_skirt"
 section = "stock"
-claim = "Slot 14: Black skirt (obj:black_skirt): base stock, cache 3 vs wiki 10."
-sources = ["cache-inv-fancyclothesstore", "wiki-fancyclothesstore-531833"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Black skirt: base stock 3"
-sources = ["cache-inv-fancyclothesstore"]
-[[facts.alternatives]]
-claim = "Black skirt: base stock 10"
+claim = "Black skirt (obj:black_skirt) is stocked, base stock 10 (2011 wiki StoreLine)."
 sources = ["wiki-fancyclothesstore-531833"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=2, Buy=?. 647 server config (not a 2011 source): inv:fancyclothesstore slot 14, base stock 3, third field 100 (content/647/scripts/_unpack/all.inv:1206). IMPL BUG: our base stock is 3, the 2011 wiki says 10."
 
 [[facts]]
 id = "stock-blue_skirt"
 section = "stock"
-claim = "Slot 15: Blue skirt (obj:blue_skirt): base stock, cache 2 vs wiki 10."
-sources = ["cache-inv-fancyclothesstore", "wiki-fancyclothesstore-531833"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Blue skirt: base stock 2"
-sources = ["cache-inv-fancyclothesstore"]
-[[facts.alternatives]]
-claim = "Blue skirt: base stock 10"
+claim = "Blue skirt (obj:blue_skirt) is stocked, base stock 10 (2011 wiki StoreLine)."
 sources = ["wiki-fancyclothesstore-531833"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=2, Buy=?. 647 server config (not a 2011 source): inv:fancyclothesstore slot 15, base stock 2, third field 100 (content/647/scripts/_unpack/all.inv:1206). IMPL BUG: our base stock is 2, the 2011 wiki says 10."
 
 [[facts]]
 id = "stock-red_cape"
 section = "stock"
-claim = "Slot 16: Cape (obj:red_cape): base stock, cache 4 vs wiki 10."
-sources = ["cache-inv-fancyclothesstore", "wiki-fancyclothesstore-531833"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Cape: base stock 4"
-sources = ["cache-inv-fancyclothesstore"]
-[[facts.alternatives]]
-claim = "Cape: base stock 10"
+claim = "Cape (obj:red_cape) is stocked, base stock 10 (2011 wiki StoreLine)."
 sources = ["wiki-fancyclothesstore-531833"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=20, Buy=?. 647 server config (not a 2011 source): inv:fancyclothesstore slot 16, base stock 4, third field 100 (content/647/scripts/_unpack/all.inv:1206). IMPL BUG: our base stock is 4, the 2011 wiki says 10."
 
 [[facts]]
 id = "stock-eye_patch"
 section = "stock"
-claim = "Slot 17: Eye patch (obj:eye_patch): base stock, cache 3 vs wiki 10."
-sources = ["cache-inv-fancyclothesstore", "wiki-fancyclothesstore-531833"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Eye patch: base stock 3"
-sources = ["cache-inv-fancyclothesstore"]
-[[facts.alternatives]]
-claim = "Eye patch: base stock 10"
+claim = "Eye patch (obj:eye_patch) is stocked, base stock 10 (2011 wiki StoreLine)."
 sources = ["wiki-fancyclothesstore-531833"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=2, Buy=?. 647 server config (not a 2011 source): inv:fancyclothesstore slot 17, base stock 3, third field 2000 (content/647/scripts/_unpack/all.inv:1206). IMPL BUG: our base stock is 3, the 2011 wiki says 10."
 
 [[facts]]
 id = "stock-hunting_jungle_feather"
 section = "stock"
-claim = "Slot 18: Red feather (obj:hunting_jungle_feather), base stock 0; the cache stock line's third field is 100."
-sources = ["cache-inv-fancyclothesstore", "wiki-fancyclothesstore-531833"]
-status = "settled"
-note = "Wiki StoreLine: Stock=0, Sell=10, Buy=6."
+claim = "Red feather (obj:hunting_jungle_feather) is stocked, base stock 0 (2011 wiki StoreLine)."
+sources = ["wiki-fancyclothesstore-531833"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=0, Sell=10, Buy=6. 647 server config (not a 2011 source): inv:fancyclothesstore slot 18, base stock 0, third field 100 (content/647/scripts/_unpack/all.inv:1206)."
 
 [[facts]]
 id = "stock-hunting_desert_feather"
 section = "stock"
-claim = "Slot 19: Yellow feather (obj:hunting_desert_feather), base stock 0; the cache stock line's third field is 100."
-sources = ["cache-inv-fancyclothesstore", "wiki-fancyclothesstore-531833"]
-status = "settled"
-note = "Wiki StoreLine: Stock=0, Sell=13, Buy=?."
+claim = "Yellow feather (obj:hunting_desert_feather) is stocked, base stock 0 (2011 wiki StoreLine)."
+sources = ["wiki-fancyclothesstore-531833"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=0, Sell=13, Buy=?. 647 server config (not a 2011 source): inv:fancyclothesstore slot 19, base stock 0, third field 100 (content/647/scripts/_unpack/all.inv:1206)."
 
 [[facts]]
 id = "stock-hunting_woodland_feather"
 section = "stock"
-claim = "Slot 20: Orange feather (obj:hunting_woodland_feather), base stock 0; the cache stock line's third field is 100."
-sources = ["cache-inv-fancyclothesstore", "wiki-fancyclothesstore-531833"]
-status = "settled"
-note = "Wiki StoreLine: Stock=0, Sell=15, Buy=?."
+claim = "Orange feather (obj:hunting_woodland_feather) is stocked, base stock 0 (2011 wiki StoreLine)."
+sources = ["wiki-fancyclothesstore-531833"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=0, Sell=15, Buy=?. 647 server config (not a 2011 source): inv:fancyclothesstore slot 20, base stock 0, third field 100 (content/647/scripts/_unpack/all.inv:1206)."
 
 [[facts]]
 id = "stock-hunting_polar_feather"
 section = "stock"
-claim = "Slot 21: Blue feather (obj:hunting_polar_feather), base stock 0; the cache stock line's third field is 100."
-sources = ["cache-inv-fancyclothesstore", "wiki-fancyclothesstore-531833"]
-status = "settled"
-note = "Wiki StoreLine: Stock=0, Sell=16, Buy=?."
+claim = "Blue feather (obj:hunting_polar_feather) is stocked, base stock 0 (2011 wiki StoreLine)."
+sources = ["wiki-fancyclothesstore-531833"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=0, Sell=16, Buy=?. 647 server config (not a 2011 source): inv:fancyclothesstore slot 21, base stock 0, third field 100 (content/647/scripts/_unpack/all.inv:1206)."
 
 [[facts]]
 id = "stock-hunting_stripy_bird_feather"
 section = "stock"
-claim = "Slot 22: Stripy feather (obj:hunting_stripy_bird_feather), base stock 0; the cache stock line's third field is 100."
-sources = ["cache-inv-fancyclothesstore", "wiki-fancyclothesstore-531833"]
-status = "settled"
-note = "Wiki StoreLine: Stock=0, Sell=20, Buy=?."
+claim = "Stripy feather (obj:hunting_stripy_bird_feather) is stocked, base stock 0 (2011 wiki StoreLine)."
+sources = ["wiki-fancyclothesstore-531833"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=0, Sell=20, Buy=?. 647 server config (not a 2011 source): inv:fancyclothesstore slot 22, base stock 0, third field 100 (content/647/scripts/_unpack/all.inv:1206)."
 
 [[facts]]
 id = "stock-hunting_wimpy_feather"
 section = "stock"
-claim = "Slot 23: Wimpy feather (obj:hunting_wimpy_feather), base stock 0; the cache stock line's third field is 100."
-sources = ["cache-inv-fancyclothesstore", "wiki-fancyclothesstore-531833"]
-status = "settled"
-note = "Wiki StoreLine: Stock=0, Sell=25, Buy=?."
+claim = "Wimpy feather (obj:hunting_wimpy_feather) is stocked, base stock 0 (2011 wiki StoreLine)."
+sources = ["wiki-fancyclothesstore-531833"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=0, Sell=25, Buy=?. 647 server config (not a 2011 source): inv:fancyclothesstore slot 23, base stock 0, third field 100 (content/647/scripts/_unpack/all.inv:1206)."
 
 [[interactions]]
 id = "tailorp-op1"

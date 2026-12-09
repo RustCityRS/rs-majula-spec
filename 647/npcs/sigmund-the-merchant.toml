@@ -49,22 +49,42 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Sigmund The Merchant after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "viking_sigmund-identity"
 section = "identity"
-claim = "name 'Sigmund The Merchant'; examine 'A Fremennik merchant.'; ops: 1=Talk-to, 3=Trade; size 1; category shop_keeper; wander 3; params owned_shop=viking_general_store, shop_sell_multiplier=1300, shop_buy_multiplier=500, shop_delta=30, shop_title=Sigmund the Merchant"
+claim = "name 'Sigmund The Merchant'; ops: 1=Talk-to, 3=Trade; size 1"
 sources = ["c-viking_sigmund"]
 status = "settled"
 
 [[facts]]
+id = "viking_sigmund-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category shop_keeper; wander 3; params owned_shop=viking_general_store, shop_sell_multiplier=1300, shop_buy_multiplier=500, shop_delta=30, shop_title=Sigmund the Merchant"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "viking_sigmund-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A Fremennik merchant.\""
+needs = "a 2011 source for the examine text"
+sources = []
+
+[[facts]]
 id = "viking_sigmund-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 2641,3680"
-sources = ["c-viking_sigmund"]
-status = "settled"
+claim = "Where viking_sigmund spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 2641,3680"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "viking_sigmund-op1"

@@ -159,7 +159,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Warped tortoise after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -176,9 +176,18 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "pog_mutated_tortoise_invulnerable-identity"
 section = "identity"
-claim = "name 'Warped tortoise'; examine 'You don't think you can harm this creature.'; ops: 2=Attack; size 3"
+claim = "name 'Warped tortoise'; ops: 2=Attack; size 3"
 sources = ["c-pog_mutated_tortoise_invulnerable"]
 status = "settled"
+
+[[facts]]
+id = "pog_mutated_tortoise_invulnerable-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"You don't think you can harm this creature.\"; the 2011 wiki Warped tortoise lists 1 examine texts and none is this one: \"Invulnerable: \"You don't think you can harm this creature.\" After cleansing: \"This tortoise looks a little more vulnerable now.\"\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "pog_mutated_tortoise_invulnerable-anims"
@@ -186,14 +195,24 @@ section = "animations"
 claim = "bas bas_1227"
 sources = ["c-pog_mutated_tortoise_invulnerable"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1624; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1624; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1624 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "pog_mutated_tortoise_invulnerable-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1624; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1624; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1624 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "pog_mutated_tortoise_invulnerable-spawns"
 section = "spawns"
-claim = "16 spawn(s) in maps/n*.jm2 (level x,z): L0 2039,4178; L1 1936,4167; L1 1936,4174; L1 1996,4169; L1 1996,4176; L1 2000,4198; L1 2002,4188; L1 2006,4259; L1 2011,4188; L1 2011,4254; L1 2015,4199; L1 2017,4168; L1 2018,4216; L1 2021,4165; L1 2026,4189; L1 2031,4198"
-sources = ["c-pog_mutated_tortoise_invulnerable"]
-status = "settled"
+claim = "Where pog_mutated_tortoise_invulnerable spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 16 spawn(s) in our maps/n*.jm2 (level x,z): L0 2039,4178; L1 1936,4167; L1 1936,4174; L1 1996,4169; L1 1996,4176; L1 2000,4198; L1 2002,4188; L1 2006,4259; L1 2011,4188; L1 2011,4254; L1 2015,4199; L1 2017,4168; L1 2018,4216; L1 2021,4165; L1 2026,4189; L1 2031,4198"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "pog_mutated_tortoise_vulnerable-identity"
@@ -208,14 +227,24 @@ section = "animations"
 claim = "bas bas_1227"
 sources = ["c-pog_mutated_tortoise_vulnerable"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1624; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1624; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1624 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "pog_mutated_tortoise_vulnerable-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1624; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1624; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1624 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "pog_mutated_tortoise_vulnerable-spawns"
 section = "spawns"
-claim = "no spawn of pog_mutated_tortoise_vulnerable in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-pog_mutated_tortoise_vulnerable"]
-status = "settled"
+claim = "Where pog_mutated_tortoise_vulnerable spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of pog_mutated_tortoise_vulnerable in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[interactions]]
 id = "pog_mutated_tortoise_invulnerable-op2"

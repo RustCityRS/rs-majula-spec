@@ -24,6 +24,11 @@ date = "2011-01-04"
 url = "https://web.archive.org/web/20110104001742/http://www.runescape.com/kbase/guid/the_achievement_diary"
 
 [[sources]]
+id = "cs2-task-main-display-totals"
+kind = "cache"
+ref = "cs2:[clientscript,task_main_display_totals]"
+
+[[sources]]
 id = "cache-enum-enum_3483"
 kind = "cache"
 ref = "enum:enum_3483"
@@ -275,17 +280,10 @@ needs = "A second dated source (wiki mirror page, RuneHQ, recording)."
 [[facts]]
 id = "task-count"
 section = "stats"
-claim = "Total number of tasks in 2011."
-status = "conflict"
-sources = []
-
-[[facts.alternatives]]
-claim = "428 tasks as of 4 April 2011 (Tasks page)."
-sources = ["wiki-tasks"]
-
-[[facts.alternatives]]
-claim = "526 tasks in enum_3483 of the 647 cache (all areas, including no-area-set tasks)."
-sources = ["cache-enum-enum_3483"]
+claim = "The Task List shows a total of 428 tasks. The client sets the total text to the fixed number 428; it is not counted from the task rows."
+sources = ["cs2-task-main-display-totals", "wiki-tasks", "cache-enum-enum_3483"]
+status = "settled"
+note = "content/647/scripts/tasks/client/[clientscript,task_main_display_totals].cs2:5 (clientscript 3997) sets task_main:total_total to tostring(428). The Tasks page (revid 556761) says 428 tasks as of 4 April 2011. enum_3483 has 526 rows because it also holds 24 'set tasks' summary rows, activity and tutorial rows (param_1293 = 0 or 63) and a blank row. The seven area sets match the wiki per-set pages exactly: Lumbridge/Draynor 61 (revid 541288), Varrock 62 (560038), Falador 44 (531751), Seers' Village 40 (552844), Ardougne 61 (519401), Karamja 47 (539180), Fremennik 39 (533214), 354 in all."
 
 [[facts]]
 id = "cache-areas"
@@ -306,7 +304,7 @@ note = "Per the comment above [proc,task_complete]; the video ids are the ones t
 [[facts]]
 id = "loc-task_icon"
 section = "locs"
-claim = "loc:task_icon is 'task_icon'; no ops in the cache."
+claim = "loc:task_icon has no name in the cache; no ops in the cache."
 sources = ["cache-loc-task_icon"]
 status = "settled"
 

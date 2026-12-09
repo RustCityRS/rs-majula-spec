@@ -148,7 +148,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Ork legion after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -165,9 +165,18 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "dsd_mini_orks-identity"
 section = "identity"
-claim = "name 'Ork legion'; examine 'Aww, aren't they the cutest li- Argh!'; ops: 2=Attack; size 1"
+claim = "name 'Ork legion'; ops: 2=Attack; size 1"
 sources = ["c-dsd_mini_orks"]
 status = "settled"
+
+[[facts]]
+id = "dsd_mini_orks-examine"
+section = "identity"
+claim = "Examine text \"Aww, aren't they the cutest li - Argh!\"."
+sources = ["wiki-ork-legion"]
+status = "single"
+note = "647 server desc (not a 2011 source) is \"Aww, aren't they the cutest li- Argh!\": the same words with different case or punctuation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "dsd_mini_orks-anims"
@@ -175,14 +184,24 @@ section = "animations"
 claim = "bas bas_475"
 sources = ["c-dsd_mini_orks"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1943; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1943; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1943 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "dsd_mini_orks-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1943; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1943; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1943 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "dsd_mini_orks-spawns"
 section = "spawns"
-claim = "no spawn of dsd_mini_orks in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-dsd_mini_orks"]
-status = "settled"
+claim = "Where dsd_mini_orks spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of dsd_mini_orks in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[interactions]]
 id = "dsd_mini_orks-op2"

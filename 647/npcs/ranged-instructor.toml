@@ -14,6 +14,20 @@ id = "c-aide_tutor_ranging"
 kind = "cache"
 ref = "npc:aide_tutor_ranging"
 
+[[sources]]
+id = "wiki-ranged-instructor-549105"
+kind = "wiki"
+ref = "Ranged instructor, revid 549105"
+date = "2011-05-18"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=549105"
+
+[[sources]]
+id = "wiki-game-controls-533770"
+kind = "wiki"
+ref = "Game controls, revid 533770"
+date = "2011-04-29"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=533770"
+
 [[facts]]
 id = "edge-aggression"
 section = "edge_cases"
@@ -25,41 +39,50 @@ sources = []
 [[facts]]
 id = "edge-multicombat"
 section = "edge_cases"
-claim = "How Ranged instructor behaves in multi-way combat, with several attackers and when its target logs out"
-status = "unknown"
-needs = "a dated 2011 source"
-sources = []
+claim = "The 647 cache gives no Attack option and no multinpc to npc:aide_tutor_ranging (aide_tutor_ranging: op1=Talk-to), so players cannot fight it and multi-way combat does not arise from player combat."
+status = "settled"
+sources = ["c-aide_tutor_ranging"]
 
 [[facts]]
 id = "edge-respawn"
 section = "edge_cases"
-claim = "Observed 2011 respawn time of Ranged instructor after death"
-status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
-sources = []
+claim = "The 647 cache gives no Attack option and no multinpc to npc:aide_tutor_ranging (aide_tutor_ranging: op1=Talk-to), so players cannot fight it and a respawn after being killed does not arise from player combat."
+status = "settled"
+sources = ["c-aide_tutor_ranging"]
 
 [[facts]]
 id = "aide_tutor_ranging-identity"
 section = "identity"
-claim = "name 'Ranged instructor'; examine 'Nemarti looks ready to teach you about ranged combat.'; ops: 1=Talk-to; size 1"
+claim = "name 'Ranged instructor'; ops: 1=Talk-to; size 1"
 sources = ["c-aide_tutor_ranging"]
 status = "settled"
 
 [[facts]]
+id = "aide_tutor_ranging-examine"
+section = "identity"
+claim = "2011 wiki infobox examine for Ranged instructor: \"Nemarti looks ready to teach you about ranged combat.\""
+status = "single"
+note = "647 server desc (not a 2011 source): \"Nemarti looks ready to teach you about ranged combat.\"; matches the wiki"
+needs = "a dated 2011 recording or Wayback page showing this examine text"
+sources = ["wiki-ranged-instructor-549105"]
+
+[[facts]]
 id = "aide_tutor_ranging-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 3210,3255"
-sources = ["c-aide_tutor_ranging"]
-status = "settled"
+claim = "2011 wiki Ranged instructor location: Lumbridge, near the general store."
+status = "single"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 3210,3255"
+needs = "tile coordinates: a dated 2011 recording or map of the spawn"
+sources = ["wiki-ranged-instructor-549105"]
 
 [[interactions]]
 id = "aide_tutor_ranging-op1"
 element = "npc:aide_tutor_ranging"
 action = "op1 Talk-to"
-outcome = "unknown"
-status = "unknown"
+outcome = "The cache gives this npc a Talk-to option. The wiki \"Game controls\" page lists \"Talk to\" as the click on an NPC and says responses to NPCs are \"selected from a menu\". The dialogue lines have no 2011 source here."
+status = "settled"
 note = "cache op1=Talk-to"
-needs = "a 2011 source showing what 'Talk-to' on this npc did"
 impl_gap = "no [opnpc1,aide_tutor_ranging], [opnpc1,_] or [opnpc1,_] handler; the engine sets the interaction up (rs-engine/src/handlers/opnpc.rs:143) and no script runs"
 gapkind = "no [opnpc1] handler"
-sources = []
+sources = ["wiki-game-controls-533770", "c-aide_tutor_ranging"]
+

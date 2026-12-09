@@ -14,6 +14,11 @@ id = "c-thigui_robin_multi"
 kind = "cache"
 ref = "npc:thigui_robin_multi"
 
+[[sources]]
+id = "c-thigui_robin2"
+kind = "cache"
+ref = "npc:thigui_robin2"
+
 [[facts]]
 id = "edge-aggression"
 section = "edge_cases"
@@ -25,29 +30,38 @@ sources = []
 [[facts]]
 id = "edge-multicombat"
 section = "edge_cases"
-claim = "How thigui robin multi behaves in multi-way combat, with several attackers and when its target logs out"
-status = "unknown"
-needs = "a dated 2011 source"
-sources = []
+claim = "The 647 cache gives no Attack option to npc:thigui_robin_multi or its multinpc variants (thigui_robin_multi: no ops; thigui_robin2: no ops), so players cannot fight it and multi-way combat does not arise from player combat."
+status = "settled"
+sources = ["c-thigui_robin_multi", "c-thigui_robin2"]
 
 [[facts]]
 id = "edge-respawn"
 section = "edge_cases"
-claim = "Observed 2011 respawn time of thigui robin multi after death"
-status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
-sources = []
+claim = "The 647 cache gives no Attack option to npc:thigui_robin_multi or its multinpc variants (thigui_robin_multi: no ops; thigui_robin2: no ops), so players cannot fight it and a respawn after being killed does not arise from player combat."
+status = "settled"
+sources = ["c-thigui_robin_multi", "c-thigui_robin2"]
 
 [[facts]]
 id = "thigui_robin_multi-identity"
 section = "identity"
-claim = "unnamed (debugname thigui_robin_multi); ops: none; size 1; wander 0; multinpc 7,thigui_robin2; multivar thigui_humble"
+claim = "unnamed (debugname thigui_robin_multi); ops: none; size 1; multinpc 7,thigui_robin2; multivar thigui_humble"
 sources = ["c-thigui_robin_multi"]
 status = "settled"
 
 [[facts]]
+id = "thigui_robin_multi-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
 id = "thigui_robin_multi-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 3212,3208"
-sources = ["c-thigui_robin_multi"]
-status = "settled"
+claim = "Where thigui_robin_multi spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 3212,3208"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []

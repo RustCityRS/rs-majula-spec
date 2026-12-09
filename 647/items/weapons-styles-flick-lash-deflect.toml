@@ -53,7 +53,7 @@ url = "http://138.197.104.72:8090/index.php?oldid=559834&action=raw"
 [[facts]]
 id = "abyssal_whip-id"
 section = "identity"
-claim = "name \"Abyssal whip\"; examine \"A weapon from the Abyss.\"; members; cost 120001; stockmarket yes."
+claim = "name \"Abyssal whip\"; members; cost 120001; stockmarket yes."
 sources = ["c.abyssal_whip"]
 status = "settled"
 ref = "obj:abyssal_whip"
@@ -69,8 +69,9 @@ status = "settled"
 id = "abyssal_whip-examine"
 section = "identity"
 claim = "Examine text \"A weapon from the Abyss.\"."
-sources = ["c.abyssal_whip", "w.abyssal_whip"]
-status = "settled"
+sources = ["w.abyssal_whip"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "abyssal_whip-ops"
@@ -89,9 +90,11 @@ status = "settled"
 [[facts]]
 id = "abyssal_whip-wear"
 section = "items"
-claim = "Worn in wearpos righthand."
-sources = ["c.abyssal_whip"]
-status = "settled"
+claim = "Equipment slot: weapon."
+sources = ["wb.abyssal_whip"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos righthand"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "abyssal_whip-req"
@@ -104,23 +107,43 @@ note = "IMPL GAP: no levelrequire tier handler for [opheld2,abyssal_whip]; the r
 [[facts]]
 id = "abyssal_whip-bonus"
 section = "bonuses"
-claim = "Bonuses: slashattack 82, strengthbonus 82. Matches the 2011 wiki Infobox Bonuses for these fields."
-sources = ["c.abyssal_whip", "wb.abyssal_whip"]
-status = "settled"
+claim = "Bonuses (2011 wiki Infobox Bonuses): slashattack +82, strengthbonus +82; all others 0. Attack speed (aspeed) 6."
+sources = ["wb.abyssal_whip"]
+status = "single"
+note = "647 server config (not a 2011 source): slashattack 82, strengthbonus 82 (matches the wiki)."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
 id = "abyssal_whip-weapon"
 section = "combat"
-claim = "Weapon: styles Flick (Accurate / Slash / Attack XP); Lash (Controlled / Slash / Shared XP); Deflect (Defensive / Slash / Defence XP); attack rate 4 ticks."
+claim = "Weapon: styles Flick (Accurate / Slash / Attack XP); Lash (Controlled / Slash / Shared XP); Deflect (Defensive / Slash / Defence XP)."
 sources = ["c.abyssal_whip"]
 status = "settled"
 
 [[facts]]
+id = "abyssal_whip-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate 4 ticks"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
+
+[[facts]]
 id = "abyssal_whip-anim"
 section = "animations"
-claim = "render_emote bas_1578; param_0 equip_whip."
+claim = "render_emote bas_1578."
 sources = ["c.abyssal_whip"]
 status = "settled"
+
+[[facts]]
+id = "abyssal_whip-anim-config"
+section = "animations"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): param_0 equip_whip"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
 
 [[facts]]
 id = "abyssal_whip-anim-gap"
@@ -148,8 +171,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -159,8 +182,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -170,8 +193,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -179,8 +202,9 @@ id = "abyssal_whip-examine-2"
 element = "obj:abyssal_whip"
 action = "Examine (held, option 10)"
 outcome = "Shows the examine text \"A weapon from the Abyss.\"."
-sources = ["c.abyssal_whip"]
-status = "settled"
+sources = ["w.abyssal_whip"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -197,8 +221,9 @@ id = "abyssal_whip-gexamine"
 element = "obj:abyssal_whip"
 action = "Examine (ground)"
 outcome = "Shows the examine text \"A weapon from the Abyss.\"."
-sources = ["c.abyssal_whip"]
-status = "settled"
+sources = ["w.abyssal_whip"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -215,8 +240,9 @@ id = "abyssal_whip-worn-10"
 element = "obj:abyssal_whip"
 action = "worn Examine (equipment tab, righthand)"
 outcome = "Shows the examine text \"A weapon from the Abyss.\"."
-sources = ["c.abyssal_whip"]
-status = "settled"
+sources = ["w.abyssal_whip"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]

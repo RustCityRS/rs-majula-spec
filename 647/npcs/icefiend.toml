@@ -221,7 +221,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Icefiend after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -238,9 +238,17 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "icefiend-identity"
 section = "identity"
-claim = "name 'Icefiend'; examine 'A small ice demon.'; ops: 2=Attack; size 1"
+claim = "name 'Icefiend'; ops: 2=Attack; size 1"
 sources = ["c-icefiend"]
 status = "settled"
+
+[[facts]]
+id = "icefiend-examine"
+section = "identity"
+claim = "Examine text \"A small ice demon.\"."
+sources = ["wiki-icefiend"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "icefiend-void"
@@ -256,14 +264,24 @@ section = "animations"
 claim = "bas bas_8"
 sources = ["c-icefiend"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1727; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1727; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1727 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "icefiend-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1727; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1727; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1727 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "icefiend-spawns"
 section = "spawns"
-claim = "5 spawn(s) in maps/n*.jm2 (level x,z): L0 2918,5273; L2 2854,5304; L2 2875,5296; L2 2886,5312; L2 2898,5315"
-sources = ["c-icefiend"]
-status = "settled"
+claim = "Where icefiend spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 5 spawn(s) in our maps/n*.jm2 (level x,z): L0 2918,5273; L2 2854,5304; L2 2875,5296; L2 2886,5312; L2 2898,5315"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "icefiend_7714-identity"
@@ -273,19 +291,38 @@ sources = ["c-icefiend_7714"]
 status = "settled"
 
 [[facts]]
+id = "icefiend_7714-examine"
+section = "identity"
+claim = "Examine text \"A small ice demon.\"."
+sources = ["wiki-icefiend"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "icefiend_7714-anims"
 section = "animations"
 claim = "bas bas_859"
 sources = ["c-icefiend_7714"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1727; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1727; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1727 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "icefiend_7714-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1727; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1727; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1727 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "icefiend_7714-spawns"
 section = "spawns"
-claim = "no spawn of icefiend_7714 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-icefiend_7714"]
-status = "settled"
+claim = "Where icefiend_7714 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of icefiend_7714 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "icefiend_7715-identity"
@@ -295,26 +332,54 @@ sources = ["c-icefiend_7715"]
 status = "settled"
 
 [[facts]]
+id = "icefiend_7715-examine"
+section = "identity"
+claim = "Examine text \"A small ice demon.\"."
+sources = ["wiki-icefiend"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "icefiend_7715-anims"
 section = "animations"
 claim = "bas bas_8"
 sources = ["c-icefiend_7715"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1727; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1727; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1727 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "icefiend_7715-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1727; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1727; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1727 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "icefiend_7715-spawns"
 section = "spawns"
-claim = "no spawn of icefiend_7715 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-icefiend_7715"]
-status = "settled"
+claim = "Where icefiend_7715 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of icefiend_7715 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "mah4_icefiend-identity"
 section = "identity"
-claim = "name 'Icefiend'; examine 'A robust ice demon.'; ops: 2=Attack; size 1"
+claim = "name 'Icefiend'; ops: 2=Attack; size 1"
 sources = ["c-mah4_icefiend"]
 status = "settled"
+
+[[facts]]
+id = "mah4_icefiend-examine"
+section = "identity"
+claim = "Examine text \"A small ice demon.\"."
+sources = ["wiki-icefiend"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A robust ice demon.\"; the 2011 wiki writes \"A small ice demon.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "mah4_icefiend-anims"
@@ -322,14 +387,24 @@ section = "animations"
 claim = "bas bas_859"
 sources = ["c-mah4_icefiend"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1727; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1727; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1727 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "mah4_icefiend-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1727; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1727; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1727 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "mah4_icefiend-spawns"
 section = "spawns"
-claim = "24 spawn(s) in maps/n*.jm2 (level x,z): L1 2893,10385; L1 2895,10381; L1 2895,10408; L1 2896,10391; L1 2896,10400; L1 2896,10414; L1 2897,10417; L1 2899,10385; L1 2904,10414; L1 2907,10416; L1 2908,10401; L1 2909,10385; L1 2910,10381; L1 2911,10405; L1 2912,10416; L1 2915,10383; L1 2915,10399; L1 2923,10383; L1 2925,10385; L1 2925,10416; L1 2927,10408; L1 2928,10386; L1 2928,10392; L1 2930,10415"
-sources = ["c-mah4_icefiend"]
-status = "settled"
+claim = "Where mah4_icefiend spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 24 spawn(s) in our maps/n*.jm2 (level x,z): L1 2893,10385; L1 2895,10381; L1 2895,10408; L1 2896,10391; L1 2896,10400; L1 2896,10414; L1 2897,10417; L1 2899,10385; L1 2904,10414; L1 2907,10416; L1 2908,10401; L1 2909,10385; L1 2910,10381; L1 2911,10405; L1 2912,10416; L1 2915,10383; L1 2915,10399; L1 2923,10383; L1 2925,10385; L1 2925,10416; L1 2927,10408; L1 2928,10386; L1 2928,10392; L1 2930,10415"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "icefiend_9067-identity"
@@ -339,19 +414,38 @@ sources = ["c-icefiend_9067"]
 status = "settled"
 
 [[facts]]
+id = "icefiend_9067-examine"
+section = "identity"
+claim = "Examine text \"A small ice demon.\"."
+sources = ["wiki-icefiend"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "icefiend_9067-anims"
 section = "animations"
 claim = "bas bas_859"
 sources = ["c-icefiend_9067"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1727; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1727; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1727 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "icefiend_9067-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1727; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1727; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1727 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "icefiend_9067-spawns"
 section = "spawns"
-claim = "no spawn of icefiend_9067 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-icefiend_9067"]
-status = "settled"
+claim = "Where icefiend_9067 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of icefiend_9067 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "mah4_icefiend_2-identity"
@@ -361,19 +455,38 @@ sources = ["c-mah4_icefiend_2"]
 status = "settled"
 
 [[facts]]
+id = "mah4_icefiend_2-examine"
+section = "identity"
+claim = "Examine text \"A small ice demon.\"."
+sources = ["wiki-icefiend"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "mah4_icefiend_2-anims"
 section = "animations"
 claim = "bas bas_859"
 sources = ["c-mah4_icefiend_2"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1727; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1727; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1727 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "mah4_icefiend_2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1727; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1727; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1727 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "mah4_icefiend_2-spawns"
 section = "spawns"
-claim = "no spawn of mah4_icefiend_2 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-mah4_icefiend_2"]
-status = "settled"
+claim = "Where mah4_icefiend_2 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of mah4_icefiend_2 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "mah4_icefiend_3-identity"
@@ -383,19 +496,38 @@ sources = ["c-mah4_icefiend_3"]
 status = "settled"
 
 [[facts]]
+id = "mah4_icefiend_3-examine"
+section = "identity"
+claim = "Examine text \"A small ice demon.\"."
+sources = ["wiki-icefiend"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "mah4_icefiend_3-anims"
 section = "animations"
 claim = "bas bas_859"
 sources = ["c-mah4_icefiend_3"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1727; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1727; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1727 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "mah4_icefiend_3-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1727; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1727; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1727 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "mah4_icefiend_3-spawns"
 section = "spawns"
-claim = "no spawn of mah4_icefiend_3 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-mah4_icefiend_3"]
-status = "settled"
+claim = "Where mah4_icefiend_3 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of mah4_icefiend_3 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "mah4_icefiend_4-identity"
@@ -405,19 +537,38 @@ sources = ["c-mah4_icefiend_4"]
 status = "settled"
 
 [[facts]]
+id = "mah4_icefiend_4-examine"
+section = "identity"
+claim = "Examine text \"A small ice demon.\"."
+sources = ["wiki-icefiend"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "mah4_icefiend_4-anims"
 section = "animations"
 claim = "bas bas_859"
 sources = ["c-mah4_icefiend_4"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1727; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1727; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1727 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "mah4_icefiend_4-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1727; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1727; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1727 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "mah4_icefiend_4-spawns"
 section = "spawns"
-claim = "no spawn of mah4_icefiend_4 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-mah4_icefiend_4"]
-status = "settled"
+claim = "Where mah4_icefiend_4 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of mah4_icefiend_4 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "icefiend_10212-identity"
@@ -427,19 +578,38 @@ sources = ["c-icefiend_10212"]
 status = "settled"
 
 [[facts]]
+id = "icefiend_10212-examine"
+section = "identity"
+claim = "Examine text \"A small ice demon.\"."
+sources = ["wiki-icefiend"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "icefiend_10212-anims"
 section = "animations"
 claim = "bas bas_859"
 sources = ["c-icefiend_10212"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1727; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1727; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1727 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "icefiend_10212-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1727; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1727; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1727 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "icefiend_10212-spawns"
 section = "spawns"
-claim = "no spawn of icefiend_10212 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-icefiend_10212"]
-status = "settled"
+claim = "Where icefiend_10212 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of icefiend_10212 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "icefiend_10213-identity"
@@ -449,19 +619,38 @@ sources = ["c-icefiend_10213"]
 status = "settled"
 
 [[facts]]
+id = "icefiend_10213-examine"
+section = "identity"
+claim = "Examine text \"A small ice demon.\"."
+sources = ["wiki-icefiend"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "icefiend_10213-anims"
 section = "animations"
 claim = "bas bas_859"
 sources = ["c-icefiend_10213"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1727; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1727; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1727 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "icefiend_10213-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1727; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1727; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1727 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "icefiend_10213-spawns"
 section = "spawns"
-claim = "no spawn of icefiend_10213 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-icefiend_10213"]
-status = "settled"
+claim = "Where icefiend_10213 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of icefiend_10213 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "icefiend_10214-identity"
@@ -471,19 +660,38 @@ sources = ["c-icefiend_10214"]
 status = "settled"
 
 [[facts]]
+id = "icefiend_10214-examine"
+section = "identity"
+claim = "Examine text \"A small ice demon.\"."
+sources = ["wiki-icefiend"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "icefiend_10214-anims"
 section = "animations"
 claim = "bas bas_859"
 sources = ["c-icefiend_10214"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1727; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1727; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1727 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "icefiend_10214-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1727; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1727; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1727 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "icefiend_10214-spawns"
 section = "spawns"
-claim = "no spawn of icefiend_10214 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-icefiend_10214"]
-status = "settled"
+claim = "Where icefiend_10214 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of icefiend_10214 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "icefiend_10215-identity"
@@ -493,19 +701,38 @@ sources = ["c-icefiend_10215"]
 status = "settled"
 
 [[facts]]
+id = "icefiend_10215-examine"
+section = "identity"
+claim = "Examine text \"A small ice demon.\"."
+sources = ["wiki-icefiend"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "icefiend_10215-anims"
 section = "animations"
 claim = "bas bas_859"
 sources = ["c-icefiend_10215"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1727; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1727; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1727 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "icefiend_10215-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1727; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1727; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1727 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "icefiend_10215-spawns"
 section = "spawns"
-claim = "no spawn of icefiend_10215 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-icefiend_10215"]
-status = "settled"
+claim = "Where icefiend_10215 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of icefiend_10215 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "icefiend_10216-identity"
@@ -515,19 +742,38 @@ sources = ["c-icefiend_10216"]
 status = "settled"
 
 [[facts]]
+id = "icefiend_10216-examine"
+section = "identity"
+claim = "Examine text \"A small ice demon.\"."
+sources = ["wiki-icefiend"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "icefiend_10216-anims"
 section = "animations"
 claim = "bas bas_859"
 sources = ["c-icefiend_10216"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1727; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1727; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1727 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "icefiend_10216-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1727; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1727; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1727 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "icefiend_10216-spawns"
 section = "spawns"
-claim = "no spawn of icefiend_10216 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-icefiend_10216"]
-status = "settled"
+claim = "Where icefiend_10216 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of icefiend_10216 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "icefiend_10217-identity"
@@ -537,19 +783,38 @@ sources = ["c-icefiend_10217"]
 status = "settled"
 
 [[facts]]
+id = "icefiend_10217-examine"
+section = "identity"
+claim = "Examine text \"A small ice demon.\"."
+sources = ["wiki-icefiend"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "icefiend_10217-anims"
 section = "animations"
 claim = "bas bas_859"
 sources = ["c-icefiend_10217"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1727; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1727; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1727 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "icefiend_10217-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1727; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1727; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1727 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "icefiend_10217-spawns"
 section = "spawns"
-claim = "no spawn of icefiend_10217 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-icefiend_10217"]
-status = "settled"
+claim = "Where icefiend_10217 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of icefiend_10217 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "icefiend_10218-identity"
@@ -559,19 +824,38 @@ sources = ["c-icefiend_10218"]
 status = "settled"
 
 [[facts]]
+id = "icefiend_10218-examine"
+section = "identity"
+claim = "Examine text \"A small ice demon.\"."
+sources = ["wiki-icefiend"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "icefiend_10218-anims"
 section = "animations"
 claim = "bas bas_859"
 sources = ["c-icefiend_10218"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1727; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1727; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1727 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "icefiend_10218-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1727; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1727; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1727 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "icefiend_10218-spawns"
 section = "spawns"
-claim = "no spawn of icefiend_10218 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-icefiend_10218"]
-status = "settled"
+claim = "Where icefiend_10218 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of icefiend_10218 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[interactions]]
 id = "icefiend-op2"

@@ -35,29 +35,58 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Wizard Frumscone after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "wizard_frumscone-identity"
 section = "identity"
-claim = "name 'Wizard Frumscone'; examine 'A Wizard of the Magic Guild.'; ops: 1=Talk-to; size 1"
+claim = "name 'Wizard Frumscone'; ops: 1=Talk-to; size 1"
 sources = ["c-wizard_frumscone"]
 status = "settled"
+
+[[facts]]
+id = "wizard_frumscone-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A Wizard of the Magic Guild.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "wizard_frumscone-combat"
 section = "combat"
-claim = "level 0; hitpoints 140; attack 8; defence 5; strength 8; damagetype ^crush_style"
+claim = "level 0"
 sources = ["c-wizard_frumscone"]
 status = "settled"
 
 [[facts]]
+id = "wizard_frumscone-lp"
+section = "combat"
+claim = "Life points."
+status = "unknown"
+note = "647 server config (not a 2011 source): hitpoints 140"
+needs = "a 2011 source for this npc's life points"
+sources = []
+
+[[facts]]
+id = "wizard_frumscone-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 8; defence 5; strength 8; damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "wizard_frumscone-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 2588,9489"
-sources = ["c-wizard_frumscone"]
-status = "settled"
+claim = "Where wizard_frumscone spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 2588,9489"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "wizard_frumscone-op1"

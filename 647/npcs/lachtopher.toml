@@ -14,6 +14,20 @@ id = "c-fai_lumbridge_lachtopher"
 kind = "cache"
 ref = "npc:fai_lumbridge_lachtopher"
 
+[[sources]]
+id = "wiki-lachtopher-540163"
+kind = "wiki"
+ref = "Lachtopher, revid 540163"
+date = "2011-05-18"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=540163"
+
+[[sources]]
+id = "wiki-game-controls-533770"
+kind = "wiki"
+ref = "Game controls, revid 533770"
+date = "2011-04-29"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=533770"
+
 [[facts]]
 id = "edge-aggression"
 section = "edge_cases"
@@ -25,41 +39,50 @@ sources = []
 [[facts]]
 id = "edge-multicombat"
 section = "edge_cases"
-claim = "How Lachtopher behaves in multi-way combat, with several attackers and when its target logs out"
-status = "unknown"
-needs = "a dated 2011 source"
-sources = []
+claim = "The 647 cache gives no Attack option and no multinpc to npc:fai_lumbridge_lachtopher (fai_lumbridge_lachtopher: op1=Talk-to), so players cannot fight it and multi-way combat does not arise from player combat."
+status = "settled"
+sources = ["c-fai_lumbridge_lachtopher"]
 
 [[facts]]
 id = "edge-respawn"
 section = "edge_cases"
-claim = "Observed 2011 respawn time of Lachtopher after death"
-status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
-sources = []
+claim = "The 647 cache gives no Attack option and no multinpc to npc:fai_lumbridge_lachtopher (fai_lumbridge_lachtopher: op1=Talk-to), so players cannot fight it and a respawn after being killed does not arise from player combat."
+status = "settled"
+sources = ["c-fai_lumbridge_lachtopher"]
 
 [[facts]]
 id = "fai_lumbridge_lachtopher-identity"
 section = "identity"
-claim = "name 'Lachtopher'; examine 'He has the aura of a lazy-bones about him.'; ops: 1=Talk-to; size 1"
+claim = "name 'Lachtopher'; ops: 1=Talk-to; size 1"
 sources = ["c-fai_lumbridge_lachtopher"]
 status = "settled"
 
 [[facts]]
+id = "fai_lumbridge_lachtopher-examine"
+section = "identity"
+claim = "2011 wiki infobox examine for Lachtopher: \"During tutorial: He seem to be unconcerned by the whole dragon business.\""
+status = "single"
+note = "647 server desc (not a 2011 source): \"He has the aura of a lazy-bones about him.\"; IMPL MISMATCH: differs from the wiki"
+needs = "a dated 2011 recording or Wayback page showing this examine text"
+sources = ["wiki-lachtopher-540163"]
+
+[[facts]]
 id = "fai_lumbridge_lachtopher-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 3225,3238"
-sources = ["c-fai_lumbridge_lachtopher"]
-status = "settled"
+claim = "2011 wiki Lachtopher location: Lumbridge, outside the General Store"
+status = "single"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 3225,3238"
+needs = "tile coordinates: a dated 2011 recording or map of the spawn"
+sources = ["wiki-lachtopher-540163"]
 
 [[interactions]]
 id = "fai_lumbridge_lachtopher-op1"
 element = "npc:fai_lumbridge_lachtopher"
 action = "op1 Talk-to"
-outcome = "unknown"
-status = "unknown"
+outcome = "The cache gives this npc a Talk-to option. The wiki \"Game controls\" page lists \"Talk to\" as the click on an NPC and says responses to NPCs are \"selected from a menu\". The dialogue lines have no 2011 source here."
+status = "settled"
 note = "cache op1=Talk-to"
-needs = "a 2011 source showing what 'Talk-to' on this npc did"
 impl_gap = "no [opnpc1,fai_lumbridge_lachtopher], [opnpc1,_] or [opnpc1,_] handler; the engine sets the interaction up (rs-engine/src/handlers/opnpc.rs:143) and no script runs"
 gapkind = "no [opnpc1] handler"
-sources = []
+sources = ["wiki-game-controls-533770", "c-fai_lumbridge_lachtopher"]
+

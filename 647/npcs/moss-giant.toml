@@ -187,7 +187,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Moss giant after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -204,163 +204,400 @@ gapkind = "wiki drop item missing from our table"
 [[facts]]
 id = "mossgiant-identity"
 section = "identity"
-claim = "name 'Moss giant'; examine 'His beard seems to have a life of its own.'; ops: 2=Attack; size 2; wander 3; max range 5; respawn 60 ticks; huntmode cowardly; huntrange 2"
+claim = "name 'Moss giant'; ops: 2=Attack; size 2"
 sources = ["c-mossgiant"]
 status = "settled"
+
+[[facts]]
+id = "mossgiant-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 3; max range 5; respawn 60 ticks; huntmode cowardly; huntrange 2"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "mossgiant-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"His beard seems to have a life of its own.\"; the 2011 wiki Moss giant lists 1 examine texts and none is this one: \"Level 42 & 48: His beard seems to have a life of its own. Level 84: Bigger than your average moss giant.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "mossgiant-combat"
 section = "combat"
-claim = "level 42; hitpoints 600; attack 30; defence 30; strength 30; attackbonus 33; strengthbonus 31; damagetype ^crush_style; attackrate 6"
+claim = "level 42; attackbonus 33; strengthbonus 31"
 sources = ["c-mossgiant"]
 status = "settled"
+
+[[facts]]
+id = "mossgiant-lp"
+section = "combat"
+claim = "Life points: one of 600, 850, 1200 (the wiki page covers several variants)."
+sources = ["wiki-moss-giant"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 600"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "mossgiant-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 30; defence 30; strength 30; damagetype ^crush_style; attackrate 6"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "mossgiant-anims"
 section = "animations"
-claim = "bas bas_57; attack_anim giant_update_moss_attack; defend_anim giant_update_moss_defend; death_anim seq_4659; attack_sound moss_giant_attack; defend_sound giant_hit; death_sound giant_death"
+claim = "bas bas_57"
 sources = ["c-mossgiant"]
 status = "settled"
+
+[[facts]]
+id = "mossgiant-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim giant_update_moss_attack; defend_anim giant_update_moss_defend; death_anim seq_4659; attack_sound moss_giant_attack; defend_sound giant_hit; death_sound giant_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "mossgiant-spawns"
 section = "spawns"
-claim = "24 spawn(s) in maps/n*.jm2 (level x,z): L0 1307,4574; L0 1315,4581; L0 1323,4587; L0 2549,3408; L0 2636,9544; L0 2642,9492; L0 2645,9532; L0 2651,9564; L0 2653,9574; L0 2663,9556; L0 2670,9544; L0 2698,3206; L0 2831,3243; L0 3144,3822; L0 3163,9878; L0 3201,5484; L0 3204,5494; L0 3206,5485; L0 3206,5491; L0 3233,5563; L0 3235,5556; L0 3243,5558; L0 3244,5550; L0 3249,5549"
-sources = ["c-mossgiant"]
-status = "settled"
+claim = "Where mossgiant spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 24 spawn(s) in our maps/n*.jm2 (level x,z): L0 1307,4574; L0 1315,4581; L0 1323,4587; L0 2549,3408; L0 2636,9544; L0 2642,9492; L0 2645,9532; L0 2651,9564; L0 2653,9574; L0 2663,9556; L0 2670,9544; L0 2698,3206; L0 2831,3243; L0 3144,3822; L0 3163,9878; L0 3201,5484; L0 3204,5494; L0 3206,5485; L0 3206,5491; L0 3233,5563; L0 3235,5556; L0 3243,5558; L0 3244,5550; L0 3249,5549; rs-pack also packs the n group of square(s) 42_50 into the client maps archive (listed in pack/map.pack), and those group ids come from the 2011 cache index, but the text was committed in the 647 import and is not checked against the 2011 data"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "mossgiant2-identity"
 section = "identity"
-claim = "name 'Moss giant'; examine 'His beard seems to have a life of its own.'; ops: 2=Attack; size 2; wander 3; max range 5; respawn 60 ticks; huntmode cowardly; huntrange 2"
+claim = "name 'Moss giant'; ops: 2=Attack; size 2"
 sources = ["c-mossgiant2"]
 status = "settled"
+
+[[facts]]
+id = "mossgiant2-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 3; max range 5; respawn 60 ticks; huntmode cowardly; huntrange 2"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "mossgiant2-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"His beard seems to have a life of its own.\"; the 2011 wiki Moss giant lists 1 examine texts and none is this one: \"Level 42 & 48: His beard seems to have a life of its own. Level 84: Bigger than your average moss giant.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "mossgiant2-combat"
 section = "combat"
-claim = "level 42; hitpoints 600; attack 30; defence 30; strength 30; attackbonus 33; strengthbonus 31; damagetype ^crush_style; attackrate 6"
+claim = "level 42; attackbonus 33; strengthbonus 31"
 sources = ["c-mossgiant2"]
 status = "settled"
+
+[[facts]]
+id = "mossgiant2-lp"
+section = "combat"
+claim = "Life points: one of 600, 850, 1200 (the wiki page covers several variants)."
+sources = ["wiki-moss-giant"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 600"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "mossgiant2-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 30; defence 30; strength 30; damagetype ^crush_style; attackrate 6"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "mossgiant2-anims"
 section = "animations"
-claim = "bas bas_57; attack_anim giant_update_moss_attack; defend_anim giant_update_moss_defend; death_anim seq_4659; attack_sound moss_giant_attack; defend_sound giant_hit; death_sound giant_death"
+claim = "bas bas_57"
 sources = ["c-mossgiant2"]
 status = "settled"
+
+[[facts]]
+id = "mossgiant2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim giant_update_moss_attack; defend_anim giant_update_moss_defend; death_anim seq_4659; attack_sound moss_giant_attack; defend_sound giant_hit; death_sound giant_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "mossgiant2-spawns"
 section = "spawns"
-claim = "18 spawn(s) in maps/n*.jm2 (level x,z): L0 1308,4580; L0 1323,4582; L0 2554,3409; L0 2636,9528; L0 2640,9583; L0 2647,9487; L0 2647,9554; L0 2673,9592; L0 2680,9544; L0 2692,3204; L0 2695,3216; L0 2834,3242; L0 3138,3797; L0 3139,3818; L0 3140,3805; L0 3146,3807; L0 3167,9879; L0 3209,5481"
-sources = ["c-mossgiant2"]
-status = "settled"
+claim = "Where mossgiant2 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 18 spawn(s) in our maps/n*.jm2 (level x,z): L0 1308,4580; L0 1323,4582; L0 2554,3409; L0 2636,9528; L0 2640,9583; L0 2647,9487; L0 2647,9554; L0 2673,9592; L0 2680,9544; L0 2692,3204; L0 2695,3216; L0 2834,3242; L0 3138,3797; L0 3139,3818; L0 3140,3805; L0 3146,3807; L0 3167,9879; L0 3209,5481; rs-pack also packs the n group of square(s) 42_50 into the client maps archive (listed in pack/map.pack), and those group ids come from the 2011 cache index, but the text was committed in the 647 import and is not checked against the 2011 data"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "mossgiant3-identity"
 section = "identity"
-claim = "name 'Moss giant'; examine 'His beard seems to have a life of its own.'; ops: 2=Attack; size 2; wander 3; max range 5; respawn 60 ticks; huntmode cowardly; huntrange 2"
+claim = "name 'Moss giant'; ops: 2=Attack; size 2"
 sources = ["c-mossgiant3"]
 status = "settled"
+
+[[facts]]
+id = "mossgiant3-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 3; max range 5; respawn 60 ticks; huntmode cowardly; huntrange 2"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "mossgiant3-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"His beard seems to have a life of its own.\"; the 2011 wiki Moss giant lists 1 examine texts and none is this one: \"Level 42 & 48: His beard seems to have a life of its own. Level 84: Bigger than your average moss giant.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "mossgiant3-combat"
 section = "combat"
-claim = "level 42; hitpoints 600; attack 30; defence 30; strength 30; attackbonus 33; strengthbonus 31; damagetype ^crush_style; attackrate 6"
+claim = "level 42; attackbonus 33; strengthbonus 31"
 sources = ["c-mossgiant3"]
 status = "settled"
+
+[[facts]]
+id = "mossgiant3-lp"
+section = "combat"
+claim = "Life points: one of 600, 850, 1200 (the wiki page covers several variants)."
+sources = ["wiki-moss-giant"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 600"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "mossgiant3-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 30; defence 30; strength 30; damagetype ^crush_style; attackrate 6"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "mossgiant3-anims"
 section = "animations"
-claim = "bas bas_57; attack_anim giant_update_moss_attack; defend_anim giant_update_moss_defend; death_anim seq_4659; attack_sound moss_giant_attack; defend_sound giant_hit; death_sound giant_death"
+claim = "bas bas_57"
 sources = ["c-mossgiant3"]
 status = "settled"
+
+[[facts]]
+id = "mossgiant3-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim giant_update_moss_attack; defend_anim giant_update_moss_defend; death_anim seq_4659; attack_sound moss_giant_attack; defend_sound giant_hit; death_sound giant_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "mossgiant3-spawns"
 section = "spawns"
-claim = "12 spawn(s) in maps/n*.jm2 (level x,z): L0 1311,4584; L0 1319,4577; L0 2554,3401; L0 2646,9484; L0 2648,9537; L0 2654,9587; L0 2680,9594; L0 2682,9573; L0 2691,3215; L0 2827,3246; L0 3159,9900; L0 3201,5490"
-sources = ["c-mossgiant3"]
-status = "settled"
+claim = "Where mossgiant3 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 12 spawn(s) in our maps/n*.jm2 (level x,z): L0 1311,4584; L0 1319,4577; L0 2554,3401; L0 2646,9484; L0 2648,9537; L0 2654,9587; L0 2680,9594; L0 2682,9573; L0 2691,3215; L0 2827,3246; L0 3159,9900; L0 3201,5490; rs-pack also packs the n group of square(s) 42_50 into the client maps archive (listed in pack/map.pack), and those group ids come from the 2011 cache index, but the text was committed in the 647 import and is not checked against the 2011 data"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "roving_mossgiant-identity"
 section = "identity"
-claim = "name 'Moss giant'; examine 'Bigger than your average moss giant.'; ops: 2=Attack; size 2"
+claim = "name 'Moss giant'; ops: 2=Attack; size 2"
 sources = ["c-roving_mossgiant"]
 status = "settled"
+
+[[facts]]
+id = "roving_mossgiant-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"Bigger than your average moss giant.\"; the 2011 wiki Moss giant lists 1 examine texts and none is this one: \"Level 42 & 48: His beard seems to have a life of its own. Level 84: Bigger than your average moss giant.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "roving_mossgiant-anims"
 section = "animations"
-claim = "bas bas_57; attack_anim giant_update_moss_attack; defend_anim giant_update_moss_defend; death_anim seq_4659; attack_sound moss_giant_attack; defend_sound giant_hit; death_sound giant_death"
+claim = "bas bas_57"
 sources = ["c-roving_mossgiant"]
 status = "settled"
+
+[[facts]]
+id = "roving_mossgiant-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim giant_update_moss_attack; defend_anim giant_update_moss_defend; death_anim seq_4659; attack_sound moss_giant_attack; defend_sound giant_hit; death_sound giant_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "roving_mossgiant-spawns"
 section = "spawns"
-claim = "no spawn of roving_mossgiant in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-roving_mossgiant"]
-status = "settled"
+claim = "Where roving_mossgiant spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of roving_mossgiant in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "mossgiant4-identity"
 section = "identity"
-claim = "name 'Moss giant'; ops: 2=Attack; size 2; wander 3; max range 5; respawn 60 ticks; huntmode cowardly; huntrange 2"
+claim = "name 'Moss giant'; ops: 2=Attack; size 2"
 sources = ["c-mossgiant4"]
 status = "settled"
+
+[[facts]]
+id = "mossgiant4-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 3; max range 5; respawn 60 ticks; huntmode cowardly; huntrange 2"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
 
 [[facts]]
 id = "mossgiant4-combat"
 section = "combat"
-claim = "level 42; hitpoints 600; attack 30; defence 30; strength 30; attackbonus 33; strengthbonus 31; damagetype ^crush_style; attackrate 6"
+claim = "level 42; attackbonus 33; strengthbonus 31"
 sources = ["c-mossgiant4"]
 status = "settled"
+
+[[facts]]
+id = "mossgiant4-lp"
+section = "combat"
+claim = "Life points: one of 600, 850, 1200 (the wiki page covers several variants)."
+sources = ["wiki-moss-giant"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 600"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "mossgiant4-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 30; defence 30; strength 30; damagetype ^crush_style; attackrate 6"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "mossgiant4-anims"
 section = "animations"
-claim = "bas bas_58; attack_anim giant_update_moss_attack; defend_anim giant_update_moss_defend; death_anim seq_4659; attack_sound moss_giant_attack; defend_sound giant_hit; death_sound giant_death"
+claim = "bas bas_58"
 sources = ["c-mossgiant4"]
 status = "settled"
+
+[[facts]]
+id = "mossgiant4-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim giant_update_moss_attack; defend_anim giant_update_moss_defend; death_anim seq_4659; attack_sound moss_giant_attack; defend_sound giant_hit; death_sound giant_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "mossgiant4-spawns"
 section = "spawns"
-claim = "9 spawn(s) in maps/n*.jm2 (level x,z): L0 1312,4577; L0 2556,3406; L0 2642,9518; L0 2659,9548; L0 2699,3212; L0 3138,3807; L0 3140,3785; L0 3157,9905; L0 3200,5495"
-sources = ["c-mossgiant4"]
-status = "settled"
+claim = "Where mossgiant4 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 9 spawn(s) in our maps/n*.jm2 (level x,z): L0 1312,4577; L0 2556,3406; L0 2642,9518; L0 2659,9548; L0 2699,3212; L0 3138,3807; L0 3140,3785; L0 3157,9905; L0 3200,5495; rs-pack also packs the n group of square(s) 42_50 into the client maps archive (listed in pack/map.pack), and those group ids come from the 2011 cache index, but the text was committed in the 647 import and is not checked against the 2011 data"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "lunar_mossgiant-identity"
 section = "identity"
-claim = "name 'Moss giant'; ops: 2=Attack; size 2; wander 3; max range 5; respawn 60 ticks; huntmode cowardly; huntrange 2"
+claim = "name 'Moss giant'; ops: 2=Attack; size 2"
 sources = ["c-lunar_mossgiant"]
 status = "settled"
+
+[[facts]]
+id = "lunar_mossgiant-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 3; max range 5; respawn 60 ticks; huntmode cowardly; huntrange 2"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
 
 [[facts]]
 id = "lunar_mossgiant-combat"
 section = "combat"
-claim = "level 48; hitpoints 600; attack 30; defence 30; strength 30; attackbonus 33; strengthbonus 31; damagetype ^crush_style; attackrate 6"
+claim = "level 48; attackbonus 33; strengthbonus 31"
 sources = ["c-lunar_mossgiant"]
 status = "settled"
+
+[[facts]]
+id = "lunar_mossgiant-lp"
+section = "combat"
+claim = "Life points: one of 600, 850, 1200 (the wiki page covers several variants)."
+sources = ["wiki-moss-giant"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 600"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "lunar_mossgiant-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 30; defence 30; strength 30; damagetype ^crush_style; attackrate 6"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "lunar_mossgiant-anims"
 section = "animations"
-claim = "bas bas_57; attack_anim giant_update_moss_attack; defend_anim giant_update_moss_defend; death_anim seq_4659; attack_sound moss_giant_attack; defend_sound giant_hit; death_sound giant_death"
+claim = "bas bas_57"
 sources = ["c-lunar_mossgiant"]
 status = "settled"
 
 [[facts]]
+id = "lunar_mossgiant-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim giant_update_moss_attack; defend_anim giant_update_moss_defend; death_anim seq_4659; attack_sound moss_giant_attack; defend_sound giant_hit; death_sound giant_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
+
+[[facts]]
 id = "lunar_mossgiant-spawns"
 section = "spawns"
-claim = "15 spawn(s) in maps/n*.jm2 (level x,z): L0 2195,3808; L0 2196,3822; L0 2197,3805; L0 2197,3813; L0 2201,3812; L0 2202,3824; L0 2203,3804; L0 2207,3813; L0 2211,3818; L0 2214,3819; L0 3237,5559; L0 3239,5553; L0 3239,5559; L0 3244,5554; L0 3249,5559"
-sources = ["c-lunar_mossgiant"]
-status = "settled"
+claim = "Where lunar_mossgiant spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 15 spawn(s) in our maps/n*.jm2 (level x,z): L0 2195,3808; L0 2196,3822; L0 2197,3805; L0 2197,3813; L0 2201,3812; L0 2202,3824; L0 2203,3804; L0 2207,3813; L0 2211,3818; L0 2214,3819; L0 3237,5559; L0 3239,5553; L0 3239,5559; L0 3244,5554; L0 3249,5559"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "mossgiant-op2"

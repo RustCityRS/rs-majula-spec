@@ -146,15 +146,24 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Scabaras lancer after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "scab_insectoid_lancer-identity"
 section = "identity"
-claim = "name 'Scabaras lancer'; examine 'It might be angry...it's hard to tell.'; ops: 2=Attack; size 1"
+claim = "name 'Scabaras lancer'; ops: 2=Attack; size 1"
 sources = ["c-scab_insectoid_lancer"]
 status = "settled"
+
+[[facts]]
+id = "scab_insectoid_lancer-examine"
+section = "identity"
+claim = "Examine text \"It might be angry... it's hard to tell.\"."
+sources = ["wiki-scabaras-lancer"]
+status = "single"
+note = "647 server desc (not a 2011 source) is \"It might be angry...it's hard to tell.\": the same words with different case or punctuation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "scab_insectoid_lancer-anims"
@@ -162,14 +171,24 @@ section = "animations"
 claim = "bas bas_243"
 sources = ["c-scab_insectoid_lancer"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1761; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1761; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1761 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "scab_insectoid_lancer-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1761; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1761; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1761 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "scab_insectoid_lancer-spawns"
 section = "spawns"
-claim = "9 spawn(s) in maps/n*.jm2 (level x,z): L0 3435,2808; L1 3361,9238; L1 3363,9241; L1 3373,9241; L1 3374,9225; L1 3379,9230; L1 3383,9232; L1 3387,9229; L1 3389,9236"
-sources = ["c-scab_insectoid_lancer"]
-status = "settled"
+claim = "Where scab_insectoid_lancer spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 9 spawn(s) in our maps/n*.jm2 (level x,z): L0 3435,2808; L1 3361,9238; L1 3363,9241; L1 3373,9241; L1 3374,9225; L1 3379,9230; L1 3383,9232; L1 3387,9229; L1 3389,9236; rs-pack also packs the n group of square(s) 53_43 into the client maps archive (listed in pack/map.pack), and those group ids come from the 2011 cache index, but the text was committed in the 647 import and is not checked against the 2011 data"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "scab_insectoid_lancer-op2"

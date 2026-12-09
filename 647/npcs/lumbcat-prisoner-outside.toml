@@ -14,6 +14,18 @@ id = "c-lumbcat_prisoner_outside"
 kind = "cache"
 ref = "npc:lumbcat_prisoner_outside"
 
+[[sources]]
+id = "wiki-game-controls-533770"
+kind = "wiki"
+ref = "Game controls, revid 533770"
+date = "2011-04-29"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=533770"
+
+[[sources]]
+id = "c-lumbcat_prisoner_untied"
+kind = "cache"
+ref = "npc:lumbcat_prisoner_untied"
+
 [[facts]]
 id = "edge-aggression"
 section = "edge_cases"
@@ -25,18 +37,16 @@ sources = []
 [[facts]]
 id = "edge-multicombat"
 section = "edge_cases"
-claim = "How lumbcat prisoner outside behaves in multi-way combat, with several attackers and when its target logs out"
-status = "unknown"
-needs = "a dated 2011 source"
-sources = []
+claim = "The 647 cache gives no Attack option to npc:lumbcat_prisoner_outside or its multinpc variants (lumbcat_prisoner_outside: op1=Talk-to; lumbcat_prisoner_untied: op1=Talk-to), so players cannot fight it and multi-way combat does not arise from player combat."
+status = "settled"
+sources = ["c-lumbcat_prisoner_outside", "c-lumbcat_prisoner_untied"]
 
 [[facts]]
 id = "edge-respawn"
 section = "edge_cases"
-claim = "Observed 2011 respawn time of lumbcat prisoner outside after death"
-status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
-sources = []
+claim = "The 647 cache gives no Attack option to npc:lumbcat_prisoner_outside or its multinpc variants (lumbcat_prisoner_outside: op1=Talk-to; lumbcat_prisoner_untied: op1=Talk-to), so players cannot fight it and a respawn after being killed does not arise from player combat."
+status = "settled"
+sources = ["c-lumbcat_prisoner_outside", "c-lumbcat_prisoner_untied"]
 
 [[facts]]
 id = "lumbcat_prisoner_outside-identity"
@@ -48,18 +58,20 @@ status = "settled"
 [[facts]]
 id = "lumbcat_prisoner_outside-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 3244,3197"
-sources = ["c-lumbcat_prisoner_outside"]
-status = "settled"
+claim = "Where lumbcat_prisoner_outside spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 3244,3197"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "lumbcat_prisoner_outside-op1"
 element = "npc:lumbcat_prisoner_outside"
 action = "op1 Talk-to"
-outcome = "unknown"
-status = "unknown"
+outcome = "The cache gives this npc a Talk-to option. The wiki \"Game controls\" page lists \"Talk to\" as the click on an NPC and says responses to NPCs are \"selected from a menu\". The dialogue lines have no 2011 source here."
+status = "settled"
 note = "cache op1=Talk-to"
-needs = "a 2011 source showing what 'Talk-to' on this npc did"
 impl_gap = "no [opnpc1,lumbcat_prisoner_outside], [opnpc1,_] or [opnpc1,_] handler; the engine sets the interaction up (rs-engine/src/handlers/opnpc.rs:143) and no script runs"
 gapkind = "no [opnpc1] handler"
-sources = []
+sources = ["wiki-game-controls-533770", "c-lumbcat_prisoner_outside"]
+

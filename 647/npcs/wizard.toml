@@ -221,7 +221,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Wizard after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -238,16 +238,51 @@ gapkind = "wiki drop item missing from our table"
 [[facts]]
 id = "wizard-identity"
 section = "identity"
-claim = "name 'Wizard'; examine 'Slightly magical.'; ops: 2=Attack; size 1; respawn 60 ticks"
+claim = "name 'Wizard'; ops: 2=Attack; size 1"
 sources = ["c-wizard"]
 status = "settled"
 
 [[facts]]
+id = "wizard-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): respawn 60 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "wizard-examine"
+section = "identity"
+claim = "Examine text \"Slightly magical.\"."
+sources = ["wiki-wizard"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "wizard-combat"
 section = "combat"
-claim = "level 9; hitpoints 140; attack 8; defence 5; strength 8; magic 10; magicdefence 3; damagetype ^crush_style"
+claim = "level 9; magicdefence 3"
 sources = ["c-wizard"]
 status = "settled"
+
+[[facts]]
+id = "wizard-lp"
+section = "combat"
+claim = "Life points 140."
+sources = ["wiki-wizard"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 140"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "wizard-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 8; defence 5; strength 8; magic 10; damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "wizard-void"
@@ -260,100 +295,177 @@ needs = "a May 2011 source; Void is 634"
 [[facts]]
 id = "wizard-anims"
 section = "animations"
-claim = "bas bas_4; defend_anim human_unarmedblock; death_anim human_death"
+claim = "bas bas_4"
 sources = ["c-wizard"]
 status = "settled"
+
+[[facts]]
+id = "wizard-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): defend_anim human_unarmedblock; death_anim human_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "wizard-spawns"
 section = "spawns"
-claim = "17 spawn(s) in maps/n*.jm2 (level x,z): L0 2588,3090; L0 2589,3084; L0 3107,3158; L0 3109,9558; L0 3110,3158; L0 3111,3166; L0 3111,3168; L1 2010,4710; L1 2010,4714; L1 2586,3089; L1 2593,3084; L1 2595,3090; L1 3107,3157; L1 3112,3157; L2 2586,3088; L2 2589,3085; L2 2593,3090"
-sources = ["c-wizard"]
-status = "settled"
+claim = "Where wizard spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 17 spawn(s) in our maps/n*.jm2 (level x,z): L0 2588,3090; L0 2589,3084; L0 3107,3158; L0 3109,9558; L0 3110,3158; L0 3111,3166; L0 3111,3168; L1 2010,4710; L1 2010,4714; L1 2586,3089; L1 2593,3084; L1 2595,3090; L1 3107,3157; L1 3112,3157; L2 2586,3088; L2 2589,3085; L2 2593,3090"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "wizardadventuterpg-identity"
 section = "identity"
-claim = "name 'Wizard'; examine 'He looks kind of puny...'; ops: 1=Talk-to; size 1"
+claim = "name 'Wizard'; ops: 1=Talk-to; size 1"
 sources = ["c-wizardadventuterpg"]
 status = "settled"
+
+[[facts]]
+id = "wizardadventuterpg-examine"
+section = "identity"
+claim = "Examine text \"Slightly magical.\"."
+sources = ["wiki-wizard"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"He looks kind of puny...\"; the 2011 wiki writes \"Slightly magical.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "wizardadventuterpg-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 3149,3204"
-sources = ["c-wizardadventuterpg"]
-status = "settled"
+claim = "Where wizardadventuterpg spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 3149,3204"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "armourmaking_wizard-identity"
 section = "identity"
-claim = "name 'Wizard'; examine 'Slightly more magical.'; ops: 1=Talk-to; size 1"
+claim = "name 'Wizard'; ops: 1=Talk-to; size 1"
 sources = ["c-armourmaking_wizard"]
 status = "settled"
+
+[[facts]]
+id = "armourmaking_wizard-examine"
+section = "identity"
+claim = "Examine text \"Slightly magical.\"."
+sources = ["wiki-wizard"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"Slightly more magical.\"; the 2011 wiki writes \"Slightly magical.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "armourmaking_wizard-spawns"
 section = "spawns"
-claim = "no spawn of armourmaking_wizard in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-armourmaking_wizard"]
-status = "settled"
+claim = "Where armourmaking_wizard spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of armourmaking_wizard in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "qip_watchtower_wizard_02-identity"
 section = "identity"
-claim = "name 'Wizard'; examine 'A wizard.'; ops: 1=Talk-to; size 1"
+claim = "name 'Wizard'; ops: 1=Talk-to; size 1"
 sources = ["c-qip_watchtower_wizard_02"]
 status = "settled"
+
+[[facts]]
+id = "qip_watchtower_wizard_02-examine"
+section = "identity"
+claim = "Examine text \"Slightly magical.\"."
+sources = ["wiki-wizard"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A wizard.\"; the 2011 wiki writes \"Slightly magical.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "qip_watchtower_wizard_02-spawns"
 section = "spawns"
-claim = "2 spawn(s) in maps/n*.jm2 (level x,z): L2 2544,3117; L2 2928,4717"
-sources = ["c-qip_watchtower_wizard_02"]
-status = "settled"
+claim = "Where qip_watchtower_wizard_02 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 2 spawn(s) in our maps/n*.jm2 (level x,z): L2 2544,3117; L2 2928,4717"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "qip_watchtower_wizard_03-identity"
 section = "identity"
-claim = "name 'Wizard'; examine 'A wizard.'; ops: 1=Talk-to; size 1"
+claim = "name 'Wizard'; ops: 1=Talk-to; size 1"
 sources = ["c-qip_watchtower_wizard_03"]
 status = "settled"
+
+[[facts]]
+id = "qip_watchtower_wizard_03-examine"
+section = "identity"
+claim = "Examine text \"Slightly magical.\"."
+sources = ["wiki-wizard"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A wizard.\"; the 2011 wiki writes \"Slightly magical.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "qip_watchtower_wizard_03-spawns"
 section = "spawns"
-claim = "2 spawn(s) in maps/n*.jm2 (level x,z): L2 2544,3112; L2 2928,4712"
-sources = ["c-qip_watchtower_wizard_03"]
-status = "settled"
+claim = "Where qip_watchtower_wizard_03 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 2 spawn(s) in our maps/n*.jm2 (level x,z): L2 2544,3112; L2 2928,4712"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "qip_watchtower_wizard_04-identity"
 section = "identity"
-claim = "name 'Wizard'; examine 'A wizard.'; ops: 1=Talk-to; size 1"
+claim = "name 'Wizard'; ops: 1=Talk-to; size 1"
 sources = ["c-qip_watchtower_wizard_04"]
 status = "settled"
+
+[[facts]]
+id = "qip_watchtower_wizard_04-examine"
+section = "identity"
+claim = "Examine text \"Slightly magical.\"."
+sources = ["wiki-wizard"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A wizard.\"; the 2011 wiki writes \"Slightly magical.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "qip_watchtower_wizard_04-spawns"
 section = "spawns"
-claim = "2 spawn(s) in maps/n*.jm2 (level x,z): L2 2549,3112; L2 2933,4712"
-sources = ["c-qip_watchtower_wizard_04"]
-status = "settled"
+claim = "Where qip_watchtower_wizard_04 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 2 spawn(s) in our maps/n*.jm2 (level x,z): L2 2549,3112; L2 2933,4712"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "rcguild_wizard_male1-identity"
 section = "identity"
-claim = "name 'Wizard'; examine 'He's doing arcane research.'; ops: 1=Talk-to, 3=Join-game; size 1"
+claim = "name 'Wizard'; ops: 1=Talk-to, 3=Join-game; size 1"
 sources = ["c-rcguild_wizard_male1"]
 status = "settled"
 
 [[facts]]
+id = "rcguild_wizard_male1-examine"
+section = "identity"
+claim = "Examine text \"Slightly magical.\"."
+sources = ["wiki-wizard"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"He's doing arcane research.\"; the 2011 wiki writes \"Slightly magical.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "rcguild_wizard_male1-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L2 1700,5463"
-sources = ["c-rcguild_wizard_male1"]
-status = "settled"
+claim = "Where rcguild_wizard_male1 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L2 1700,5463"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "rcguild_wizard_male2-identity"
@@ -363,11 +475,22 @@ sources = ["c-rcguild_wizard_male2"]
 status = "settled"
 
 [[facts]]
+id = "rcguild_wizard_male2-examine"
+section = "identity"
+claim = "Examine text \"Slightly magical.\"."
+sources = ["wiki-wizard"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "rcguild_wizard_male2-spawns"
 section = "spawns"
-claim = "no spawn of rcguild_wizard_male2 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-rcguild_wizard_male2"]
-status = "settled"
+claim = "Where rcguild_wizard_male2 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of rcguild_wizard_male2 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "rcguild_wizard_male3-identity"
@@ -377,53 +500,97 @@ sources = ["c-rcguild_wizard_male3"]
 status = "settled"
 
 [[facts]]
+id = "rcguild_wizard_male3-examine"
+section = "identity"
+claim = "Examine text \"Slightly magical.\"."
+sources = ["wiki-wizard"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "rcguild_wizard_male3-spawns"
 section = "spawns"
-claim = "no spawn of rcguild_wizard_male3 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-rcguild_wizard_male3"]
-status = "settled"
+claim = "Where rcguild_wizard_male3 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of rcguild_wizard_male3 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "rcguild_wizard_male4-identity"
 section = "identity"
-claim = "name 'Wizard'; examine 'He's doing arcane research.'; ops: 1=Talk-to, 3=Join-game; size 1"
+claim = "name 'Wizard'; ops: 1=Talk-to, 3=Join-game; size 1"
 sources = ["c-rcguild_wizard_male4"]
 status = "settled"
+
+[[facts]]
+id = "rcguild_wizard_male4-examine"
+section = "identity"
+claim = "Examine text \"Slightly magical.\"."
+sources = ["wiki-wizard"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"He's doing arcane research.\"; the 2011 wiki writes \"Slightly magical.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "rcguild_wizard_male4-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L2 1703,5467"
-sources = ["c-rcguild_wizard_male4"]
-status = "settled"
+claim = "Where rcguild_wizard_male4 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L2 1703,5467"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "rcguild_wizard_female1-identity"
 section = "identity"
-claim = "name 'Wizard'; examine 'She's doing arcane research.'; ops: 1=Talk-to, 3=Join-game; size 1"
+claim = "name 'Wizard'; ops: 1=Talk-to, 3=Join-game; size 1"
 sources = ["c-rcguild_wizard_female1"]
 status = "settled"
+
+[[facts]]
+id = "rcguild_wizard_female1-examine"
+section = "identity"
+claim = "Examine text \"Slightly magical.\"."
+sources = ["wiki-wizard"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"She's doing arcane research.\"; the 2011 wiki writes \"Slightly magical.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "rcguild_wizard_female1-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L2 1692,5475"
-sources = ["c-rcguild_wizard_female1"]
-status = "settled"
+claim = "Where rcguild_wizard_female1 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L2 1692,5475"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "rcguild_wizard_female2-identity"
 section = "identity"
-claim = "name 'Wizard'; examine 'She's doing arcane research.'; ops: 1=Talk-to, 3=Join-game; size 1"
+claim = "name 'Wizard'; ops: 1=Talk-to, 3=Join-game; size 1"
 sources = ["c-rcguild_wizard_female2"]
 status = "settled"
 
 [[facts]]
+id = "rcguild_wizard_female2-examine"
+section = "identity"
+claim = "Examine text \"Slightly magical.\"."
+sources = ["wiki-wizard"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"She's doing arcane research.\"; the 2011 wiki writes \"Slightly magical.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "rcguild_wizard_female2-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L2 1690,5467"
-sources = ["c-rcguild_wizard_female2"]
-status = "settled"
+claim = "Where rcguild_wizard_female2 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L2 1690,5467"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "rcguild_wizard_female3-identity"
@@ -433,11 +600,22 @@ sources = ["c-rcguild_wizard_female3"]
 status = "settled"
 
 [[facts]]
+id = "rcguild_wizard_female3-examine"
+section = "identity"
+claim = "Examine text \"Slightly magical.\"."
+sources = ["wiki-wizard"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "rcguild_wizard_female3-spawns"
 section = "spawns"
-claim = "no spawn of rcguild_wizard_female3 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-rcguild_wizard_female3"]
-status = "settled"
+claim = "Where rcguild_wizard_female3 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of rcguild_wizard_female3 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "rcguild_wizard_female4-identity"
@@ -447,11 +625,22 @@ sources = ["c-rcguild_wizard_female4"]
 status = "settled"
 
 [[facts]]
+id = "rcguild_wizard_female4-examine"
+section = "identity"
+claim = "Examine text \"Slightly magical.\"."
+sources = ["wiki-wizard"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "rcguild_wizard_female4-spawns"
 section = "spawns"
-claim = "no spawn of rcguild_wizard_female4 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-rcguild_wizard_female4"]
-status = "settled"
+claim = "Where rcguild_wizard_female4 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of rcguild_wizard_female4 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "csi_wizard-identity"
@@ -461,11 +650,22 @@ sources = ["c-csi_wizard"]
 status = "settled"
 
 [[facts]]
+id = "csi_wizard-examine"
+section = "identity"
+claim = "Examine text \"Slightly magical.\"."
+sources = ["wiki-wizard"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "csi_wizard-spawns"
 section = "spawns"
-claim = "no spawn of csi_wizard in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-csi_wizard"]
-status = "settled"
+claim = "Where csi_wizard spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of csi_wizard in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[interactions]]
 id = "wizard-op2"

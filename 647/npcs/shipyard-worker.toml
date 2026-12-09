@@ -156,7 +156,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Shipyard worker after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -173,72 +173,192 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "shipyardworker1-identity"
 section = "identity"
-claim = "name 'Shipyard worker'; examine 'Builds ships for a living.'; ops: 1=Talk-to, 2=Attack; size 1; category shipyardworker; respawn 100 ticks"
+claim = "name 'Shipyard worker'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-shipyardworker1"]
 status = "settled"
+
+[[facts]]
+id = "shipyardworker1-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category shipyardworker; respawn 100 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "shipyardworker1-examine"
+section = "identity"
+claim = "Examine text \"Builds ships for a living.\"."
+sources = ["wiki-shipyard-worker"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "shipyardworker1-combat"
 section = "combat"
-claim = "level 11; hitpoints 100; attack 10; defence 10; strength 10; magic 0; ranged 0; damagetype ^crush_style"
+claim = "level 11"
 sources = ["c-shipyardworker1"]
 status = "settled"
+
+[[facts]]
+id = "shipyardworker1-lp"
+section = "combat"
+claim = "Life points 100."
+sources = ["wiki-shipyard-worker"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 100"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "shipyardworker1-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 10; defence 10; strength 10; magic 0; ranged 0; damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "shipyardworker1-spawns"
 section = "spawns"
-claim = "5 spawn(s) in maps/n*.jm2 (level x,z): L0 2953,3056; L0 2953,3061; L0 2957,3032; L0 2969,3034; L0 2983,3049"
-sources = ["c-shipyardworker1"]
-status = "settled"
+claim = "Where shipyardworker1 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 5 spawn(s) in our maps/n*.jm2 (level x,z): L0 2953,3056; L0 2953,3061; L0 2957,3032; L0 2969,3034; L0 2983,3049"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "shipyardworker2-identity"
 section = "identity"
-claim = "name 'Shipyard worker'; examine 'Builds ships for a living.'; ops: 1=Talk-to, 2=Attack; size 1; category shipyardworker; respawn 100 ticks"
+claim = "name 'Shipyard worker'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-shipyardworker2"]
 status = "settled"
+
+[[facts]]
+id = "shipyardworker2-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category shipyardworker; respawn 100 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "shipyardworker2-examine"
+section = "identity"
+claim = "Examine text \"Builds ships for a living.\"."
+sources = ["wiki-shipyard-worker"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "shipyardworker2-combat"
 section = "combat"
-claim = "level 11; hitpoints 100; attack 10; defence 10; strength 10; magic 0; ranged 0; attackbonus 6; strengthbonus 6; damagetype ^crush_style; attackrate 6"
+claim = "level 11; attackbonus 6; strengthbonus 6"
 sources = ["c-shipyardworker2"]
 status = "settled"
+
+[[facts]]
+id = "shipyardworker2-lp"
+section = "combat"
+claim = "Life points 100."
+sources = ["wiki-shipyard-worker"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 100"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "shipyardworker2-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 10; defence 10; strength 10; magic 0; ranged 0; damagetype ^crush_style; attackrate 6"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "shipyardworker2-anims"
 section = "animations"
-claim = "bas bas_4; attack_anim human_blunt_pound; defend_anim human_blunt_block; attack_sound warhammer_crush"
+claim = "bas bas_4"
 sources = ["c-shipyardworker2"]
 status = "settled"
+
+[[facts]]
+id = "shipyardworker2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_blunt_pound; defend_anim human_blunt_block; attack_sound warhammer_crush"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "shipyardworker2-spawns"
 section = "spawns"
-claim = "9 spawn(s) in maps/n*.jm2 (level x,z): L0 2955,3029; L0 2957,3055; L0 2969,3042; L0 2976,3064; L0 2983,3061; L0 2987,3049; L0 2988,3058; L0 2995,3061; L0 3001,3049"
-sources = ["c-shipyardworker2"]
-status = "settled"
+claim = "Where shipyardworker2 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 9 spawn(s) in our maps/n*.jm2 (level x,z): L0 2955,3029; L0 2957,3055; L0 2969,3042; L0 2976,3064; L0 2983,3061; L0 2987,3049; L0 2988,3058; L0 2995,3061; L0 3001,3049"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "grandtree_shipyardguard-identity"
 section = "identity"
-claim = "name 'Shipyard worker'; examine 'Builds ships for a living.'; ops: 1=Talk-to; size 1; category shipyardworker; wander 2"
+claim = "name 'Shipyard worker'; ops: 1=Talk-to; size 1"
 sources = ["c-grandtree_shipyardguard"]
 status = "settled"
+
+[[facts]]
+id = "grandtree_shipyardguard-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category shipyardworker; wander 2"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "grandtree_shipyardguard-examine"
+section = "identity"
+claim = "Examine text \"Builds ships for a living.\"."
+sources = ["wiki-shipyard-worker"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "grandtree_shipyardguard-combat"
 section = "combat"
-claim = "level 0; hitpoints 100; attack 10; defence 10; strength 10; magic 0; ranged 0; damagetype ^crush_style"
+claim = "level 0"
 sources = ["c-grandtree_shipyardguard"]
 status = "settled"
 
 [[facts]]
+id = "grandtree_shipyardguard-lp"
+section = "combat"
+claim = "Life points 100."
+sources = ["wiki-shipyard-worker"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 100"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "grandtree_shipyardguard-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 10; defence 10; strength 10; magic 0; ranged 0; damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "grandtree_shipyardguard-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 2944,3040"
-sources = ["c-grandtree_shipyardguard"]
-status = "settled"
+claim = "Where grandtree_shipyardguard spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 2944,3040"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "shipyardworker1-op1"

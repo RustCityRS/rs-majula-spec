@@ -142,7 +142,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Angry unicorn after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -153,26 +153,54 @@ sources = ["c-angry_unicorn"]
 status = "settled"
 
 [[facts]]
+id = "angry_unicorn-examine"
+section = "identity"
+claim = "Examine text \"Looks a bit on the cross side!\"."
+sources = ["wiki-angry-unicorn"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "angry_unicorn-anims"
 section = "animations"
 claim = "bas bas_110"
 sources = ["c-angry_unicorn"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1472; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1472; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1472 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "angry_unicorn-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1472; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1472; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1472 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "angry_unicorn-spawns"
 section = "spawns"
-claim = "no spawn of angry_unicorn in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-angry_unicorn"]
-status = "settled"
+claim = "Where angry_unicorn spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of angry_unicorn in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "angry_unicorn_3661-identity"
 section = "identity"
-claim = "name 'Angry unicorn'; examine 'He looks a little on the cross side!'; ops: 2=Attack; size 2"
+claim = "name 'Angry unicorn'; ops: 2=Attack; size 2"
 sources = ["c-angry_unicorn_3661"]
 status = "settled"
+
+[[facts]]
+id = "angry_unicorn_3661-examine"
+section = "identity"
+claim = "Examine text \"Looks a bit on the cross side!\"."
+sources = ["wiki-angry-unicorn"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"He looks a little on the cross side!\"; the 2011 wiki writes \"Looks a bit on the cross side!\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "angry_unicorn_3661-anims"
@@ -180,14 +208,24 @@ section = "animations"
 claim = "bas bas_110"
 sources = ["c-angry_unicorn_3661"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1472; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1472; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1472 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "angry_unicorn_3661-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1472; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1472; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1472 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "angry_unicorn_3661-spawns"
 section = "spawns"
-claim = "2 spawn(s) in maps/n*.jm2 (level x,z): L0 3276,9836; L0 3287,9840"
-sources = ["c-angry_unicorn_3661"]
-status = "settled"
+claim = "Where angry_unicorn_3661 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 2 spawn(s) in our maps/n*.jm2 (level x,z): L0 3276,9836; L0 3287,9840"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "angry_unicorn-op2"

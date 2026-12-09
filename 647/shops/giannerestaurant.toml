@@ -37,26 +37,46 @@ url = "https://web.archive.org/web/20110104001321/http://www.runescape.com/kbase
 [[facts]]
 id = "inv"
 section = "identity"
-claim = "Shop inv 'giannerestaurant': 13 stock lines, size 13, specialist (allstock=no: buys only its own stock lines), restock=yes, scope=temp."
+claim = "Shop inv 'giannerestaurant': size 13."
 sources = ["cache-inv-giannerestaurant"]
 status = "settled"
 note = "cache: content/647/scripts/_unpack/all.inv:1907"
 
 [[facts]]
+id = "general"
+section = "identity"
+claim = "Is this a general store (buys any tradeable item)?"
+status = "unknown"
+needs = "a 2011 page (wiki infobox general=) or a recording of selling an unstocked item to this shop"
+note = "647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:1907 allstock=no."
+sources = []
+
+[[facts]]
+id = "restock"
+section = "identity"
+claim = "How fast the stock refills after a player buys or sells."
+status = "unknown"
+needs = "a dated 2011 recording timing a restock, or a 2011 page giving the rate"
+note = "647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:1907 restock=yes."
+sources = []
+
+[[facts]]
 id = "personalised"
 section = "identity"
 claim = "Stock is personalised: each player has their own copy, and a bought or sold item changes only that player's stock (since 2 September 2009)."
-sources = ["cache-inv-giannerestaurant", "wiki-shop-553252"]
-status = "settled"
-note = "cache content/647/scripts/_unpack/all.inv:1907 block: scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
+sources = ["wiki-shop-553252"]
+status = "single"
+needs = "a second dated source (a 2011 recording of two players at one shop)"
+note = "Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\" 647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:1907 scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy."
 
 [[facts]]
 id = "currency"
 section = "identity"
 claim = "Currency: coins."
-sources = ["cache-inv-giannerestaurant"]
-status = "settled"
+status = "unknown"
+needs = "a 2011 page or recording naming what this shop takes"
 note = "Ours: %shop_currency = coins (content/647/scripts/shop/scripts/shop.rs2:43); no shop here pays in another currency."
+sources = []
 
 [[facts]]
 id = "wiki-identity"
@@ -67,134 +87,156 @@ needs = "the shop's 2011 name and location (wiki page revision before 2011-05-23
 sources = []
 
 [[facts]]
-id = "members-stock"
-section = "stock"
-claim = "13 stock lines are members' items: premade_vegetable_batta, premade_worm_batta, premade_toad_batta, premade_fruit_batta, premade_c_t_batta, premade_worm_hole, premade_tangled_toads_legs, premade_veg_ball, premade_chocolate_bomb, premade_worm_crunchies, premade_toad_crunchies, premade_chocchip_crunchies ...."
-sources = ["cache-inv-giannerestaurant"]
-status = "settled"
-
-[[facts]]
 id = "provenance"
 section = "other"
-claim = "Where the cache stock list came from (the inv's own comments): https://oldschool.runescape.wiki/w/Gianne%27s_Restaurant | https://storage.googleapis.com/tannerdino/images/rsgnome10.gif (full stocks) | 2011's shop holds 13 (the cache's inventory 100; void-634's list): | it adds premade_c_t_batta | 101"
-sources = ["cache-inv-giannerestaurant"]
-status = "settled"
-note = "Comments only: a URL here is a lead, not a 2011 source. See REVIEW/shops.md for non-2011 ones."
+claim = "Where our stock list came from (the inv's own comments)."
+status = "unknown"
+needs = "a 2011 source for this shop's stock list (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): https://oldschool.runescape.wiki/w/Gianne%27s_Restaurant | https://storage.googleapis.com/tannerdino/images/rsgnome10.gif (full stocks) | 2011's shop holds 13 (the cache's inventory 100; void-634's list): | it adds premade_c_t_batta | 101 (a URL here is a lead, not a 2011 source; see REVIEW/shops.md for non-2011 ones)"
+sources = []
 
 [[facts]]
 id = "keeper-gnome_waiter"
 section = "npcs"
-claim = "Shopkeeper Gnome Waiter (npc:gnome_waiter) opens this shop (owned_shop param); ops: op1 Talk-to; op3 Trade."
-sources = ["cache-npc-gnome_waiter", "cache-inv-giannerestaurant"]
+claim = "Gnome Waiter (npc:gnome_waiter) has cache ops: op1 Talk-to; op3 Trade."
+sources = ["cache-npc-gnome_waiter"]
 status = "settled"
-note = "category=shop_keeper"
+note = "Ours: this npc opens the shop via owned_shop param (647 server config (not a 2011 source) for the owned_shop param and category=shop_keeper); no 2011 source here names it as the owner."
 
 [[facts]]
 id = "prices-gnome_waiter"
 section = "stock"
-claim = "Gnome Waiter: shop_sell_multiplier=1000, shop_buy_multiplier=250, shop_delta=10, title 'Gianne's Restaurant'."
-sources = ["cache-npc-gnome_waiter"]
-status = "settled"
-note = "The shop pays cost * shop_buy_multiplier / 1000 at base stock, less shop_delta/1000 of cost per unit held over base (content/647/scripts/shop/scripts/shop.rs2:285). It sells at the item's cost up to 130% as stock runs out (content/647/scripts/shop/scripts/shop.rs2:223)."
+claim = "Gnome Waiter: what the shop pays and charges relative to the item's value."
+status = "unknown"
+needs = "a 2011 source giving this shop's buy and sell rates (wiki StoreLine Buy/Sell columns, a recording)"
+note = "647 server config (not a 2011 source): npc:gnome_waiter shop_sell_multiplier=1000, shop_buy_multiplier=250, shop_delta=10, title 'Gianne's Restaurant'. Ours: the shop pays cost * shop_buy_multiplier / 1000 at base stock, less shop_delta/1000 of cost per unit held over base (content/647/scripts/shop/scripts/shop.rs2:285); it sells at the item's cost up to 130% as stock runs out (content/647/scripts/shop/scripts/shop.rs2:223)."
+sources = []
 
 [[facts]]
 id = "price-rule"
 section = "stock"
 claim = "Buying from the shop: price = item cost while the shop holds at least its base stock, rising linearly to 130% at stock 0; items with no base stock sell at cost. Selling to the shop: cost * buy multiplier, falling as the shop's stock grows past base."
-sources = ["cache-inv-giannerestaurant"]
-status = "settled"
-note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content/647/scripts/shop/scripts/shop.rs2:238 (selling). The 130% is from 2011's clientscript 2720 (shop.rs2 comment); the cache does not hold it."
+status = "unknown"
+needs = "a 2011 source giving the numbers (a recording of prices changing as stock is bought out or sold in)"
+note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content/647/scripts/shop/scripts/shop.rs2:238 (selling). The 130% is from 2011's clientscript 2720 (shop.rs2 comment). Wiki 'Shop' rev 553252 describes it only in words: selling many of an item to a shop pays gradually less, and buying out its stock raises the price."
+sources = []
 
 [[facts]]
 id = "stock-premade_vegetable_batta"
 section = "stock"
-claim = "Slot 1: Premade veg batta (obj:premade_vegetable_batta), base stock 3; the cache stock line's third field is 100."
-sources = ["cache-inv-giannerestaurant"]
-status = "settled"
+claim = "Premade veg batta (obj:premade_vegetable_batta) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:giannerestaurant slot 1, base stock 3, third field 100 (content/647/scripts/_unpack/all.inv:1907)."
+sources = []
 
 [[facts]]
 id = "stock-premade_worm_batta"
 section = "stock"
-claim = "Slot 2: Premade w'm batta (obj:premade_worm_batta), base stock 3; the cache stock line's third field is 100."
-sources = ["cache-inv-giannerestaurant"]
-status = "settled"
+claim = "Premade w'm batta (obj:premade_worm_batta) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:giannerestaurant slot 2, base stock 3, third field 100 (content/647/scripts/_unpack/all.inv:1907)."
+sources = []
 
 [[facts]]
 id = "stock-premade_toad_batta"
 section = "stock"
-claim = "Slot 3: Premade t'd batta (obj:premade_toad_batta), base stock 3; the cache stock line's third field is 100."
-sources = ["cache-inv-giannerestaurant"]
-status = "settled"
+claim = "Premade t'd batta (obj:premade_toad_batta) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:giannerestaurant slot 3, base stock 3, third field 100 (content/647/scripts/_unpack/all.inv:1907)."
+sources = []
 
 [[facts]]
 id = "stock-premade_fruit_batta"
 section = "stock"
-claim = "Slot 4: Premade fr't batta (obj:premade_fruit_batta), base stock 3; the cache stock line's third field is 100."
-sources = ["cache-inv-giannerestaurant"]
-status = "settled"
+claim = "Premade fr't batta (obj:premade_fruit_batta) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:giannerestaurant slot 4, base stock 3, third field 100 (content/647/scripts/_unpack/all.inv:1907)."
+sources = []
 
 [[facts]]
 id = "stock-premade_c_t_batta"
 section = "stock"
-claim = "Slot 5: Premade c+t batta (obj:premade_c_t_batta), base stock 10; the cache stock line's third field is 100."
-sources = ["cache-inv-giannerestaurant"]
-status = "settled"
+claim = "Premade c+t batta (obj:premade_c_t_batta) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:giannerestaurant slot 5, base stock 10, third field 100 (content/647/scripts/_unpack/all.inv:1907)."
+sources = []
 
 [[facts]]
 id = "stock-premade_worm_hole"
 section = "stock"
-claim = "Slot 6: Premade worm hole (obj:premade_worm_hole), base stock 3; the cache stock line's third field is 100."
-sources = ["cache-inv-giannerestaurant"]
-status = "settled"
+claim = "Premade worm hole (obj:premade_worm_hole) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:giannerestaurant slot 6, base stock 3, third field 100 (content/647/scripts/_unpack/all.inv:1907)."
+sources = []
 
 [[facts]]
 id = "stock-premade_tangled_toads_legs"
 section = "stock"
-claim = "Slot 7: Premade ttl (obj:premade_tangled_toads_legs), base stock 3; the cache stock line's third field is 100."
-sources = ["cache-inv-giannerestaurant"]
-status = "settled"
+claim = "Premade ttl (obj:premade_tangled_toads_legs) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:giannerestaurant slot 7, base stock 3, third field 100 (content/647/scripts/_unpack/all.inv:1907)."
+sources = []
 
 [[facts]]
 id = "stock-premade_veg_ball"
 section = "stock"
-claim = "Slot 8: Premade veg ball (obj:premade_veg_ball), base stock 3; the cache stock line's third field is 100."
-sources = ["cache-inv-giannerestaurant"]
-status = "settled"
+claim = "Premade veg ball (obj:premade_veg_ball) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:giannerestaurant slot 8, base stock 3, third field 100 (content/647/scripts/_unpack/all.inv:1907)."
+sources = []
 
 [[facts]]
 id = "stock-premade_chocolate_bomb"
 section = "stock"
-claim = "Slot 9: Premade choc bomb (obj:premade_chocolate_bomb), base stock 3; the cache stock line's third field is 100."
-sources = ["cache-inv-giannerestaurant"]
-status = "settled"
+claim = "Premade choc bomb (obj:premade_chocolate_bomb) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:giannerestaurant slot 9, base stock 3, third field 100 (content/647/scripts/_unpack/all.inv:1907)."
+sources = []
 
 [[facts]]
 id = "stock-premade_worm_crunchies"
 section = "stock"
-claim = "Slot 10: Premade w'm crun' (obj:premade_worm_crunchies), base stock 3; the cache stock line's third field is 100."
-sources = ["cache-inv-giannerestaurant"]
-status = "settled"
+claim = "Premade w'm crun' (obj:premade_worm_crunchies) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:giannerestaurant slot 10, base stock 3, third field 100 (content/647/scripts/_unpack/all.inv:1907)."
+sources = []
 
 [[facts]]
 id = "stock-premade_toad_crunchies"
 section = "stock"
-claim = "Slot 11: Premade t'd crunch (obj:premade_toad_crunchies), base stock 3; the cache stock line's third field is 100."
-sources = ["cache-inv-giannerestaurant"]
-status = "settled"
+claim = "Premade t'd crunch (obj:premade_toad_crunchies) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:giannerestaurant slot 11, base stock 3, third field 100 (content/647/scripts/_unpack/all.inv:1907)."
+sources = []
 
 [[facts]]
 id = "stock-premade_chocchip_crunchies"
 section = "stock"
-claim = "Slot 12: Premade ch' crunch (obj:premade_chocchip_crunchies), base stock 3; the cache stock line's third field is 100."
-sources = ["cache-inv-giannerestaurant"]
-status = "settled"
+claim = "Premade ch' crunch (obj:premade_chocchip_crunchies) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:giannerestaurant slot 12, base stock 3, third field 100 (content/647/scripts/_unpack/all.inv:1907)."
+sources = []
 
 [[facts]]
 id = "stock-premade_spicy_crunchies"
 section = "stock"
-claim = "Slot 13: Premade s'y crunch (obj:premade_spicy_crunchies), base stock 3; the cache stock line's third field is 100."
-sources = ["cache-inv-giannerestaurant"]
-status = "settled"
+claim = "Premade s'y crunch (obj:premade_spicy_crunchies) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:giannerestaurant slot 13, base stock 3, third field 100 (content/647/scripts/_unpack/all.inv:1907)."
+sources = []
 
 [[interactions]]
 id = "gnome_waiter-op1"

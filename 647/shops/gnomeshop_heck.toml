@@ -44,26 +44,46 @@ url = "https://web.archive.org/web/20110104001321/http://www.runescape.com/kbase
 [[facts]]
 id = "inv"
 section = "identity"
-claim = "Shop inv 'gnomeshop_heck': 18 stock lines, size 18, specialist (allstock=no: buys only its own stock lines), restock=yes, scope=temp."
+claim = "Shop inv 'gnomeshop_heck': size 18."
 sources = ["cache-inv-gnomeshop_heck"]
 status = "settled"
 note = "cache: content/647/scripts/_unpack/all.inv:1770"
 
 [[facts]]
+id = "general"
+section = "identity"
+claim = "Specialist shop: buys only what it stocks (2011 wiki infobox general=no)."
+sources = ["wiki-funchsfinegroceries-533581"]
+status = "single"
+needs = "a second dated source (RuneHQ via Wayback, a 2011 recording of selling an unstocked item here)"
+note = "647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:1770 allstock=no agrees."
+
+[[facts]]
+id = "restock"
+section = "identity"
+claim = "How fast the stock refills after a player buys or sells."
+status = "unknown"
+needs = "a dated 2011 recording timing a restock, or a 2011 page giving the rate"
+note = "647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:1770 restock=yes."
+sources = []
+
+[[facts]]
 id = "personalised"
 section = "identity"
 claim = "Stock is personalised: each player has their own copy, and a bought or sold item changes only that player's stock (since 2 September 2009)."
-sources = ["cache-inv-gnomeshop_heck", "wiki-shop-553252"]
-status = "settled"
-note = "cache content/647/scripts/_unpack/all.inv:1770 block: scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
+sources = ["wiki-shop-553252"]
+status = "single"
+needs = "a second dated source (a 2011 recording of two players at one shop)"
+note = "Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\" 647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:1770 scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy."
 
 [[facts]]
 id = "currency"
 section = "identity"
 claim = "Currency: coins."
-sources = ["cache-inv-gnomeshop_heck"]
-status = "settled"
-note = "Ours: %shop_currency = coins (content/647/scripts/shop/scripts/shop.rs2:43); no shop here pays in another currency."
+sources = ["wiki-funchsfinegroceries-533581"]
+status = "single"
+needs = "a 2011 recording of this shop's window"
+note = "The 2011 wiki page's StoreLine prices are coin values and the page names no other currency. Ours: %shop_currency = coins (content/647/scripts/shop/scripts/shop.rs2:43)."
 
 [[facts]]
 id = "wiki-identity"
@@ -74,267 +94,201 @@ status = "single"
 needs = "a second dated source (RuneHQ via Wayback, a 2011 recording of the shop)"
 
 [[facts]]
-id = "members-stock"
-section = "stock"
-claim = "14 stock lines are members' items: brandy, gin, vodka, whisky, pineapple, equa_leaves, orange, lemon, lime, dwellberries, cocktail_shaker, pot_of_cream ...."
-sources = ["cache-inv-gnomeshop_heck"]
-status = "settled"
-
-[[facts]]
 id = "provenance"
 section = "other"
-claim = "Where the cache stock list came from (the inv's own comments): https://classic.runescape.wiki/w/Heckel_funch%27s_grocery_store | https://storage.googleapis.com/tannerdino/images/rsgnome16.gif (full stocks) | 2011's shop holds 18 (the cache's inventory 88; void-634's list): | it adds cocktail_glass | 89"
-sources = ["cache-inv-gnomeshop_heck"]
-status = "settled"
-note = "Comments only: a URL here is a lead, not a 2011 source. See REVIEW/shops.md for non-2011 ones."
+claim = "Where our stock list came from (the inv's own comments)."
+status = "unknown"
+needs = "a 2011 source for this shop's stock list (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): https://classic.runescape.wiki/w/Heckel_funch%27s_grocery_store | https://storage.googleapis.com/tannerdino/images/rsgnome16.gif (full stocks) | 2011's shop holds 18 (the cache's inventory 88; void-634's list): | it adds cocktail_glass | 89 (a URL here is a lead, not a 2011 source; see REVIEW/shops.md for non-2011 ones)"
+sources = []
 
 [[facts]]
 id = "keeper-gnome_heckelfunch"
 section = "npcs"
-claim = "Shopkeeper Heckel Funch (npc:gnome_heckelfunch) opens this shop (owned_shop param); ops: op1 Talk-to; op3 Trade."
-sources = ["cache-npc-gnome_heckelfunch", "cache-inv-gnomeshop_heck"]
+claim = "Shopkeeper Heckel Funch (npc:gnome_heckelfunch): the 2011 wiki names Heckel Funch as this shop's owner; cache ops: op1 Talk-to; op3 Trade."
+sources = ["cache-npc-gnome_heckelfunch", "wiki-funchsfinegroceries-533581"]
 status = "settled"
-note = "category=shop_keeper"
+note = "Ours: opens the shop via owned_shop param (647 server config (not a 2011 source) for the owned_shop param and category=shop_keeper)."
 
 [[facts]]
 id = "prices-gnome_heckelfunch"
 section = "stock"
-claim = "Heckel Funch: shop_sell_multiplier=1000, shop_buy_multiplier=550, shop_delta=10, title 'Funch's Fine Groceries'."
-sources = ["cache-npc-gnome_heckelfunch"]
-status = "settled"
-note = "The shop pays cost * shop_buy_multiplier / 1000 at base stock, less shop_delta/1000 of cost per unit held over base (content/647/scripts/shop/scripts/shop.rs2:285). It sells at the item's cost up to 130% as stock runs out (content/647/scripts/shop/scripts/shop.rs2:223)."
+claim = "Heckel Funch: what the shop pays and charges relative to the item's value."
+status = "unknown"
+needs = "a 2011 source giving this shop's buy and sell rates (wiki StoreLine Buy/Sell columns, a recording)"
+note = "647 server config (not a 2011 source): npc:gnome_heckelfunch shop_sell_multiplier=1000, shop_buy_multiplier=550, shop_delta=10, title 'Funch's Fine Groceries'. Ours: the shop pays cost * shop_buy_multiplier / 1000 at base stock, less shop_delta/1000 of cost per unit held over base (content/647/scripts/shop/scripts/shop.rs2:285); it sells at the item's cost up to 130% as stock runs out (content/647/scripts/shop/scripts/shop.rs2:223)."
+sources = []
 
 [[facts]]
 id = "price-rule"
 section = "stock"
 claim = "Buying from the shop: price = item cost while the shop holds at least its base stock, rising linearly to 130% at stock 0; items with no base stock sell at cost. Selling to the shop: cost * buy multiplier, falling as the shop's stock grows past base."
-sources = ["cache-inv-gnomeshop_heck"]
-status = "settled"
-note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content/647/scripts/shop/scripts/shop.rs2:238 (selling). The 130% is from 2011's clientscript 2720 (shop.rs2 comment); the cache does not hold it."
+status = "unknown"
+needs = "a 2011 source giving the numbers (a recording of prices changing as stock is bought out or sold in)"
+note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content/647/scripts/shop/scripts/shop.rs2:238 (selling). The 130% is from 2011's clientscript 2720 (shop.rs2 comment). Wiki 'Shop' rev 553252 describes it only in words: selling many of an item to a shop pays gradually less, and buying out its stock raises the price."
+sources = []
 
 [[facts]]
 id = "stock-brandy"
 section = "stock"
-claim = "Slot 1: Brandy (obj:brandy): base stock, cache 5 vs wiki 10."
-sources = ["cache-inv-gnomeshop_heck", "wiki-funchsfinegroceries-533581"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Brandy: base stock 5"
-sources = ["cache-inv-gnomeshop_heck"]
-[[facts.alternatives]]
-claim = "Brandy: base stock 10"
+claim = "Brandy (obj:brandy) is stocked, base stock 10 (2011 wiki StoreLine)."
 sources = ["wiki-funchsfinegroceries-533581"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=5, Buy=. 647 server config (not a 2011 source): inv:gnomeshop_heck slot 1, base stock 5, third field 100 (content/647/scripts/_unpack/all.inv:1770). IMPL BUG: our base stock is 5, the 2011 wiki says 10."
 
 [[facts]]
 id = "stock-gin"
 section = "stock"
-claim = "Slot 2: Gin (obj:gin): base stock, cache 5 vs wiki 10."
-sources = ["cache-inv-gnomeshop_heck", "wiki-funchsfinegroceries-533581"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Gin: base stock 5"
-sources = ["cache-inv-gnomeshop_heck"]
-[[facts.alternatives]]
-claim = "Gin: base stock 10"
+claim = "Gin (obj:gin) is stocked, base stock 10 (2011 wiki StoreLine)."
 sources = ["wiki-funchsfinegroceries-533581"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=5, Buy=. 647 server config (not a 2011 source): inv:gnomeshop_heck slot 2, base stock 5, third field 100 (content/647/scripts/_unpack/all.inv:1770). IMPL BUG: our base stock is 5, the 2011 wiki says 10."
 
 [[facts]]
 id = "stock-vodka"
 section = "stock"
-claim = "Slot 3: Vodka (obj:vodka): base stock, cache 5 vs wiki 10."
-sources = ["cache-inv-gnomeshop_heck", "wiki-funchsfinegroceries-533581"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Vodka: base stock 5"
-sources = ["cache-inv-gnomeshop_heck"]
-[[facts.alternatives]]
-claim = "Vodka: base stock 10"
+claim = "Vodka (obj:vodka) is stocked, base stock 10 (2011 wiki StoreLine)."
 sources = ["wiki-funchsfinegroceries-533581"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=5, Buy=. 647 server config (not a 2011 source): inv:gnomeshop_heck slot 3, base stock 5, third field 100 (content/647/scripts/_unpack/all.inv:1770). IMPL BUG: our base stock is 5, the 2011 wiki says 10."
 
 [[facts]]
 id = "stock-whisky"
 section = "stock"
-claim = "Slot 4: Whisky (obj:whisky): base stock, cache 5 vs wiki 10."
-sources = ["cache-inv-gnomeshop_heck", "wiki-funchsfinegroceries-533581"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Whisky: base stock 5"
-sources = ["cache-inv-gnomeshop_heck"]
-[[facts.alternatives]]
-claim = "Whisky: base stock 10"
+claim = "Whisky (obj:whisky) is stocked, base stock 10 (2011 wiki StoreLine)."
 sources = ["wiki-funchsfinegroceries-533581"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=5, Buy=. 647 server config (not a 2011 source): inv:gnomeshop_heck slot 4, base stock 5, third field 100 (content/647/scripts/_unpack/all.inv:1770). IMPL BUG: our base stock is 5, the 2011 wiki says 10."
 
 [[facts]]
 id = "stock-pineapple"
 section = "stock"
-claim = "Slot 5: Pineapple (obj:pineapple): base stock, cache 5 vs wiki 10."
-sources = ["cache-inv-gnomeshop_heck", "wiki-funchsfinegroceries-533581"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Pineapple: base stock 5"
-sources = ["cache-inv-gnomeshop_heck"]
-[[facts.alternatives]]
-claim = "Pineapple: base stock 10"
+claim = "Pineapple (obj:pineapple) is stocked, base stock 10 (2011 wiki StoreLine)."
 sources = ["wiki-funchsfinegroceries-533581"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=2, Buy=. 647 server config (not a 2011 source): inv:gnomeshop_heck slot 5, base stock 5, third field 200 (content/647/scripts/_unpack/all.inv:1770). IMPL BUG: our base stock is 5, the 2011 wiki says 10."
 
 [[facts]]
 id = "stock-equa_leaves"
 section = "stock"
-claim = "Slot 6: Equa leaves (obj:equa_leaves): base stock, cache 3 vs wiki 10."
-sources = ["cache-inv-gnomeshop_heck", "wiki-funchsfinegroceries-533581"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Equa leaves: base stock 3"
-sources = ["cache-inv-gnomeshop_heck"]
-[[facts.alternatives]]
-claim = "Equa leaves: base stock 10"
+claim = "Equa leaves (obj:equa_leaves) is stocked, base stock 10 (2011 wiki StoreLine)."
 sources = ["wiki-funchsfinegroceries-533581"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=2, Buy=. 647 server config (not a 2011 source): inv:gnomeshop_heck slot 6, base stock 3, third field 100 (content/647/scripts/_unpack/all.inv:1770). IMPL BUG: our base stock is 3, the 2011 wiki says 10."
 
 [[facts]]
 id = "stock-orange"
 section = "stock"
-claim = "Slot 7: Orange (obj:orange): base stock, cache 5 vs wiki 10."
-sources = ["cache-inv-gnomeshop_heck", "wiki-funchsfinegroceries-533581"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Orange: base stock 5"
-sources = ["cache-inv-gnomeshop_heck"]
-[[facts.alternatives]]
-claim = "Orange: base stock 10"
+claim = "Orange (obj:orange) is stocked, base stock 10 (2011 wiki StoreLine)."
 sources = ["wiki-funchsfinegroceries-533581"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=70, Buy=. 647 server config (not a 2011 source): inv:gnomeshop_heck slot 7, base stock 5, third field 100 (content/647/scripts/_unpack/all.inv:1770). IMPL BUG: our base stock is 5, the 2011 wiki says 10."
 
 [[facts]]
 id = "stock-lemon"
 section = "stock"
-claim = "Slot 8: Lemon (obj:lemon): base stock, cache 5 vs wiki 10."
-sources = ["cache-inv-gnomeshop_heck", "wiki-funchsfinegroceries-533581"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Lemon: base stock 5"
-sources = ["cache-inv-gnomeshop_heck"]
-[[facts.alternatives]]
-claim = "Lemon: base stock 10"
+claim = "Lemon (obj:lemon) is stocked, base stock 10 (2011 wiki StoreLine)."
 sources = ["wiki-funchsfinegroceries-533581"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=2, Buy=. 647 server config (not a 2011 source): inv:gnomeshop_heck slot 8, base stock 5, third field 100 (content/647/scripts/_unpack/all.inv:1770). IMPL BUG: our base stock is 5, the 2011 wiki says 10."
 
 [[facts]]
 id = "stock-lime"
 section = "stock"
-claim = "Slot 9: Lime (obj:lime): base stock, cache 5 vs wiki 10."
-sources = ["cache-inv-gnomeshop_heck", "wiki-funchsfinegroceries-533581"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Lime: base stock 5"
-sources = ["cache-inv-gnomeshop_heck"]
-[[facts.alternatives]]
-claim = "Lime: base stock 10"
+claim = "Lime (obj:lime) is stocked, base stock 10 (2011 wiki StoreLine)."
 sources = ["wiki-funchsfinegroceries-533581"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=2, Buy=. 647 server config (not a 2011 source): inv:gnomeshop_heck slot 9, base stock 5, third field 100 (content/647/scripts/_unpack/all.inv:1770). IMPL BUG: our base stock is 5, the 2011 wiki says 10."
 
 [[facts]]
 id = "stock-dwellberries"
 section = "stock"
-claim = "Slot 10: Dwellberries (obj:dwellberries): base stock, cache 3 vs wiki 10."
-sources = ["cache-inv-gnomeshop_heck", "wiki-funchsfinegroceries-533581"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Dwellberries: base stock 3"
-sources = ["cache-inv-gnomeshop_heck"]
-[[facts.alternatives]]
-claim = "Dwellberries: base stock 10"
+claim = "Dwellberries (obj:dwellberries) is stocked, base stock 10 (2011 wiki StoreLine)."
 sources = ["wiki-funchsfinegroceries-533581"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=4, Buy=. 647 server config (not a 2011 source): inv:gnomeshop_heck slot 10, base stock 3, third field 100 (content/647/scripts/_unpack/all.inv:1770). IMPL BUG: our base stock is 3, the 2011 wiki says 10."
 
 [[facts]]
 id = "stock-cocktail_shaker"
 section = "stock"
-claim = "Slot 11: Cocktail shaker (obj:cocktail_shaker): base stock, cache 5 vs wiki 10."
-sources = ["cache-inv-gnomeshop_heck", "wiki-funchsfinegroceries-533581"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Cocktail shaker: base stock 5"
-sources = ["cache-inv-gnomeshop_heck"]
-[[facts.alternatives]]
-claim = "Cocktail shaker: base stock 10"
+claim = "Cocktail shaker (obj:cocktail_shaker) is stocked, base stock 10 (2011 wiki StoreLine)."
 sources = ["wiki-funchsfinegroceries-533581"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=2, Buy=. 647 server config (not a 2011 source): inv:gnomeshop_heck slot 11, base stock 5, third field 200 (content/647/scripts/_unpack/all.inv:1770). IMPL BUG: our base stock is 5, the 2011 wiki says 10."
 
 [[facts]]
 id = "stock-chocolate_bar"
 section = "stock"
-claim = "Slot 12: Chocolate bar (obj:chocolate_bar): base stock, cache 5 vs wiki 10."
-sources = ["cache-inv-gnomeshop_heck", "wiki-funchsfinegroceries-533581"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Chocolate bar: base stock 5"
-sources = ["cache-inv-gnomeshop_heck"]
-[[facts.alternatives]]
-claim = "Chocolate bar: base stock 10"
+claim = "Chocolate bar (obj:chocolate_bar) is stocked, base stock 10 (2011 wiki StoreLine)."
 sources = ["wiki-funchsfinegroceries-533581"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=20, Buy=. 647 server config (not a 2011 source): inv:gnomeshop_heck slot 12, base stock 5, third field 100 (content/647/scripts/_unpack/all.inv:1770). IMPL BUG: our base stock is 5, the 2011 wiki says 10."
 
 [[facts]]
 id = "stock-chocolate_dust"
 section = "stock"
-claim = "Slot 13: Chocolate dust (obj:chocolate_dust): base stock, cache 5 vs wiki 10."
-sources = ["cache-inv-gnomeshop_heck", "wiki-funchsfinegroceries-533581"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Chocolate dust: base stock 5"
-sources = ["cache-inv-gnomeshop_heck"]
-[[facts.alternatives]]
-claim = "Chocolate dust: base stock 10"
+claim = "Chocolate dust (obj:chocolate_dust) is stocked, base stock 10 (2011 wiki StoreLine)."
 sources = ["wiki-funchsfinegroceries-533581"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=20, Buy=. 647 server config (not a 2011 source): inv:gnomeshop_heck slot 13, base stock 5, third field 100 (content/647/scripts/_unpack/all.inv:1770). IMPL BUG: our base stock is 5, the 2011 wiki says 10."
 
 [[facts]]
 id = "stock-pot_of_cream"
 section = "stock"
-claim = "Slot 14: Pot of cream (obj:pot_of_cream): base stock, cache 5 vs wiki 10."
-sources = ["cache-inv-gnomeshop_heck", "wiki-funchsfinegroceries-533581"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Pot of cream: base stock 5"
-sources = ["cache-inv-gnomeshop_heck"]
-[[facts.alternatives]]
-claim = "Pot of cream: base stock 10"
+claim = "Pot of cream (obj:pot_of_cream) is stocked, base stock 10 (2011 wiki StoreLine)."
 sources = ["wiki-funchsfinegroceries-533581"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=19, Buy=. 647 server config (not a 2011 source): inv:gnomeshop_heck slot 14, base stock 5, third field 100 (content/647/scripts/_unpack/all.inv:1770). IMPL BUG: our base stock is 5, the 2011 wiki says 10."
 
 [[facts]]
 id = "stock-bucket_milk"
 section = "stock"
-claim = "Slot 15: Bucket of milk (obj:bucket_milk): base stock, cache 5 vs wiki 10."
-sources = ["cache-inv-gnomeshop_heck", "wiki-funchsfinegroceries-533581"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Bucket of milk: base stock 5"
-sources = ["cache-inv-gnomeshop_heck"]
-[[facts.alternatives]]
-claim = "Bucket of milk: base stock 10"
+claim = "Bucket of milk (obj:bucket_milk) is stocked, base stock 10 (2011 wiki StoreLine)."
 sources = ["wiki-funchsfinegroceries-533581"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=12, Buy=. 647 server config (not a 2011 source): inv:gnomeshop_heck slot 15, base stock 5, third field 100 (content/647/scripts/_unpack/all.inv:1770). IMPL BUG: our base stock is 5, the 2011 wiki says 10."
 
 [[facts]]
 id = "stock-knife"
 section = "stock"
-claim = "Slot 16: Knife (obj:knife): base stock, cache 5 vs wiki 10."
-sources = ["cache-inv-gnomeshop_heck", "wiki-funchsfinegroceries-533581"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Knife: base stock 5"
-sources = ["cache-inv-gnomeshop_heck"]
-[[facts.alternatives]]
-claim = "Knife: base stock 10"
+claim = "Knife (obj:knife) is stocked, base stock 10 (2011 wiki StoreLine)."
 sources = ["wiki-funchsfinegroceries-533581"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=25, Buy=. 647 server config (not a 2011 source): inv:gnomeshop_heck slot 16, base stock 5, third field 200 (content/647/scripts/_unpack/all.inv:1770). IMPL BUG: our base stock is 5, the 2011 wiki says 10."
 
 [[facts]]
 id = "stock-cocktail_guide"
 section = "stock"
-claim = "Slot 17: Cocktail guide (obj:cocktail_guide), base stock 5; the cache stock line's third field is 100."
-sources = ["cache-inv-gnomeshop_heck"]
-status = "settled"
-note = "Not in the wiki page's StoreLine table (the wiki page lists none or lists others)."
+claim = "Cocktail guide (obj:cocktail_guide) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:gnomeshop_heck slot 17, base stock 5, third field 100 (content/647/scripts/_unpack/all.inv:1770). Not in the 2011 wiki page's StoreLine table (the page lists others)."
+sources = []
 
 [[facts]]
 id = "stock-cocktail_glass_empty"
 section = "stock"
-claim = "Slot 18: Cocktail glass (obj:cocktail_glass_empty), base stock 10; the cache stock line's third field is 100."
-sources = ["cache-inv-gnomeshop_heck", "wiki-funchsfinegroceries-533581"]
-status = "settled"
-note = "Wiki StoreLine: Stock=10, Sell=1, Buy=."
+claim = "Cocktail glass (obj:cocktail_glass_empty) is stocked, base stock 10 (2011 wiki StoreLine)."
+sources = ["wiki-funchsfinegroceries-533581"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=1, Buy=. 647 server config (not a 2011 source): inv:gnomeshop_heck slot 18, base stock 10, third field 100 (content/647/scripts/_unpack/all.inv:1770)."
 
 [[interactions]]
 id = "gnome_heckelfunch-op1"

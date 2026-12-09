@@ -162,7 +162,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Abyssal leech after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -179,9 +179,18 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "abyssal_leech-identity"
 section = "identity"
-claim = "name 'Abyssal leech'; examine 'A blood-drinking denizen of the Abyss.'; ops: 2=Attack; size 1"
+claim = "name 'Abyssal leech'; ops: 2=Attack; size 1"
 sources = ["c-abyssal_leech"]
 status = "settled"
+
+[[facts]]
+id = "abyssal_leech-examine"
+section = "identity"
+claim = "Examine text \"A blood-drinking denizen of the abyss.\"."
+sources = ["wiki-abyssal-leech"]
+status = "single"
+note = "647 server desc (not a 2011 source) is \"A blood-drinking denizen of the Abyss.\": the same words with different case or punctuation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "abyssal_leech-anims"
@@ -189,14 +198,24 @@ section = "animations"
 claim = "bas bas_457"
 sources = ["c-abyssal_leech"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 9; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 9; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 9 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "abyssal_leech-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 9; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 9; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 9 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "abyssal_leech-spawns"
 section = "spawns"
-claim = "45 spawn(s) in maps/n*.jm2 (level x,z): L0 3014,4838; L0 3015,4828; L0 3015,4837; L0 3016,4824; L0 3016,4830; L0 3016,4834; L0 3016,4838; L0 3017,4813; L0 3017,4816; L0 3017,4825; L0 3017,4903; L0 3017,4910; L0 3018,4841; L0 3018,4844; L0 3019,4816; L0 3020,4847; L0 3020,4877; L0 3021,4813; L0 3021,4918; L0 3023,4851; L0 3025,4851; L0 3028,4854; L0 3029,4810; L0 3029,4917; L0 3030,4876; L0 3033,4854; L0 3036,4909; L0 3038,4855; L0 3040,4870; L0 3042,4808; L0 3043,4809; L0 3044,4854; L0 3045,4916; L0 3047,4853; L0 3050,4873; L0 3051,4852; L0 3055,4811; L0 3055,4849; L0 3056,4912; L0 3059,4817; L0 3060,4838; L0 3061,4880; L0 3062,4837; L0 3064,4901; L0 3066,4822"
-sources = ["c-abyssal_leech"]
-status = "settled"
+claim = "Where abyssal_leech spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 45 spawn(s) in our maps/n*.jm2 (level x,z): L0 3014,4838; L0 3015,4828; L0 3015,4837; L0 3016,4824; L0 3016,4830; L0 3016,4834; L0 3016,4838; L0 3017,4813; L0 3017,4816; L0 3017,4825; L0 3017,4903; L0 3017,4910; L0 3018,4841; L0 3018,4844; L0 3019,4816; L0 3020,4847; L0 3020,4877; L0 3021,4813; L0 3021,4918; L0 3023,4851; L0 3025,4851; L0 3028,4854; L0 3029,4810; L0 3029,4917; L0 3030,4876; L0 3033,4854; L0 3036,4909; L0 3038,4855; L0 3040,4870; L0 3042,4808; L0 3043,4809; L0 3044,4854; L0 3045,4916; L0 3047,4853; L0 3050,4873; L0 3051,4852; L0 3055,4811; L0 3055,4849; L0 3056,4912; L0 3059,4817; L0 3060,4838; L0 3061,4880; L0 3062,4837; L0 3064,4901; L0 3066,4822"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "abyssal_leech-op2"

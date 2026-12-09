@@ -249,7 +249,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Armoured zombie after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -266,9 +266,18 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "armoured_zombie-identity"
 section = "identity"
-claim = "name 'Armoured zombie'; examine 'It hasn't quite got round to dying.'; ops: 2=Attack; size 1"
+claim = "name 'Armoured zombie'; ops: 2=Attack; size 1"
 sources = ["c-armoured_zombie"]
 status = "settled"
+
+[[facts]]
+id = "armoured_zombie-examine"
+section = "identity"
+claim = "Examine text \"\"This is a rotten one.\" or \"It hasn't quite got round to dying.\" or \"He sure looks grave.\"\"."
+sources = ["wiki-armoured-zombie"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"It hasn't quite got round to dying.\"; the 2011 wiki writes \"\"This is a rotten one.\" or \"It hasn't quite got round to dying.\" or \"He sure looks grave.\"\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "armoured_zombie-anims"
@@ -276,21 +285,40 @@ section = "animations"
 claim = "bas bas_84"
 sources = ["c-armoured_zombie"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1288; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1288; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1288 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "armoured_zombie-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1288; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1288; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1288 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "armoured_zombie-spawns"
 section = "spawns"
-claim = "7 spawn(s) in maps/n*.jm2 (level x,z): L0 3206,10033; L0 3219,10037; L0 3228,10009; L0 3231,10037; L0 3241,9998; L0 3246,10044; L0 3251,10012"
-sources = ["c-armoured_zombie"]
-status = "settled"
+claim = "Where armoured_zombie spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 7 spawn(s) in our maps/n*.jm2 (level x,z): L0 3206,10033; L0 3219,10037; L0 3228,10009; L0 3231,10037; L0 3241,9998; L0 3246,10044; L0 3251,10012"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "armoured_zombie_8150-identity"
 section = "identity"
-claim = "name 'Armoured zombie'; examine 'This is a rotten one.'; ops: 2=Attack; size 1"
+claim = "name 'Armoured zombie'; ops: 2=Attack; size 1"
 sources = ["c-armoured_zombie_8150"]
 status = "settled"
+
+[[facts]]
+id = "armoured_zombie_8150-examine"
+section = "identity"
+claim = "Examine text \"\"This is a rotten one.\" or \"It hasn't quite got round to dying.\" or \"He sure looks grave.\"\"."
+sources = ["wiki-armoured-zombie"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"This is a rotten one.\"; the 2011 wiki writes \"\"This is a rotten one.\" or \"It hasn't quite got round to dying.\" or \"He sure looks grave.\"\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "armoured_zombie_8150-anims"
@@ -298,21 +326,40 @@ section = "animations"
 claim = "bas bas_84"
 sources = ["c-armoured_zombie_8150"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1288; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1288; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1288 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "armoured_zombie_8150-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1288; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1288; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1288 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "armoured_zombie_8150-spawns"
 section = "spawns"
-claim = "7 spawn(s) in maps/n*.jm2 (level x,z): L0 3209,10028; L0 3214,10040; L0 3226,10013; L0 3233,10037; L0 3243,9998; L0 3244,10042; L0 3250,10043"
-sources = ["c-armoured_zombie_8150"]
-status = "settled"
+claim = "Where armoured_zombie_8150 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 7 spawn(s) in our maps/n*.jm2 (level x,z): L0 3209,10028; L0 3214,10040; L0 3226,10013; L0 3233,10037; L0 3243,9998; L0 3244,10042; L0 3250,10043"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "armoured_zombie_8151-identity"
 section = "identity"
-claim = "name 'Armoured zombie'; examine 'This is a rotten one.'; ops: 2=Attack; size 1"
+claim = "name 'Armoured zombie'; ops: 2=Attack; size 1"
 sources = ["c-armoured_zombie_8151"]
 status = "settled"
+
+[[facts]]
+id = "armoured_zombie_8151-examine"
+section = "identity"
+claim = "Examine text \"\"This is a rotten one.\" or \"It hasn't quite got round to dying.\" or \"He sure looks grave.\"\"."
+sources = ["wiki-armoured-zombie"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"This is a rotten one.\"; the 2011 wiki writes \"\"This is a rotten one.\" or \"It hasn't quite got round to dying.\" or \"He sure looks grave.\"\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "armoured_zombie_8151-anims"
@@ -320,21 +367,40 @@ section = "animations"
 claim = "bas bas_84"
 sources = ["c-armoured_zombie_8151"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1288; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1288; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1288 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "armoured_zombie_8151-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1288; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1288; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1288 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "armoured_zombie_8151-spawns"
 section = "spawns"
-claim = "7 spawn(s) in maps/n*.jm2 (level x,z): L0 3209,10032; L0 3214,10038; L0 3219,10010; L0 3225,10009; L0 3240,9996; L0 3241,10042; L0 3248,10044"
-sources = ["c-armoured_zombie_8151"]
-status = "settled"
+claim = "Where armoured_zombie_8151 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 7 spawn(s) in our maps/n*.jm2 (level x,z): L0 3209,10032; L0 3214,10038; L0 3219,10010; L0 3225,10009; L0 3240,9996; L0 3241,10042; L0 3248,10044"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "armoured_zombie_8152-identity"
 section = "identity"
-claim = "name 'Armoured zombie'; examine 'This is a rotten one.'; ops: 2=Attack; size 1"
+claim = "name 'Armoured zombie'; ops: 2=Attack; size 1"
 sources = ["c-armoured_zombie_8152"]
 status = "settled"
+
+[[facts]]
+id = "armoured_zombie_8152-examine"
+section = "identity"
+claim = "Examine text \"\"This is a rotten one.\" or \"It hasn't quite got round to dying.\" or \"He sure looks grave.\"\"."
+sources = ["wiki-armoured-zombie"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"This is a rotten one.\"; the 2011 wiki writes \"\"This is a rotten one.\" or \"It hasn't quite got round to dying.\" or \"He sure looks grave.\"\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "armoured_zombie_8152-anims"
@@ -342,14 +408,24 @@ section = "animations"
 claim = "bas bas_84"
 sources = ["c-armoured_zombie_8152"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1288; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1288; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1288 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "armoured_zombie_8152-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1288; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1288; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1288 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "armoured_zombie_8152-spawns"
 section = "spawns"
-claim = "8 spawn(s) in maps/n*.jm2 (level x,z): L0 3208,10034; L0 3215,10036; L0 3223,10010; L0 3229,10012; L0 3231,10011; L0 3232,10036; L0 3242,9994; L0 3247,10043"
-sources = ["c-armoured_zombie_8152"]
-status = "settled"
+claim = "Where armoured_zombie_8152 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 8 spawn(s) in our maps/n*.jm2 (level x,z): L0 3208,10034; L0 3215,10036; L0 3223,10010; L0 3229,10012; L0 3231,10011; L0 3232,10036; L0 3242,9994; L0 3247,10043"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "armoured_zombie_8153-identity"
@@ -359,89 +435,208 @@ sources = ["c-armoured_zombie_8153"]
 status = "settled"
 
 [[facts]]
+id = "armoured_zombie_8153-examine"
+section = "identity"
+claim = "Examine text \"\"This is a rotten one.\" or \"It hasn't quite got round to dying.\" or \"He sure looks grave.\"\"."
+sources = ["wiki-armoured-zombie"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "armoured_zombie_8153-anims"
 section = "animations"
 claim = "bas bas_84"
 sources = ["c-armoured_zombie_8153"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1288; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1288; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1288 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "armoured_zombie_8153-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1288; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1288; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1288 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "armoured_zombie_8153-spawns"
 section = "spawns"
-claim = "7 spawn(s) in maps/n*.jm2 (level x,z): L0 3207,10030; L0 3216,10038; L0 3217,10011; L0 3223,10012; L0 3226,10011; L0 3240,9992; L0 3252,10044"
-sources = ["c-armoured_zombie_8153"]
-status = "settled"
+claim = "Where armoured_zombie_8153 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 7 spawn(s) in our maps/n*.jm2 (level x,z): L0 3207,10030; L0 3216,10038; L0 3217,10011; L0 3223,10012; L0 3226,10011; L0 3240,9992; L0 3252,10044"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "armoured_zombie_8154-identity"
 section = "identity"
-claim = "name 'Armoured zombie'; ops: none; size 1; wander 0"
+claim = "name 'Armoured zombie'; ops: none; size 1"
 sources = ["c-armoured_zombie_8154"]
 status = "settled"
+
+[[facts]]
+id = "armoured_zombie_8154-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "armoured_zombie_8154-examine"
+section = "identity"
+claim = "Examine text \"\"This is a rotten one.\" or \"It hasn't quite got round to dying.\" or \"He sure looks grave.\"\"."
+sources = ["wiki-armoured-zombie"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "armoured_zombie_8154-spawns"
 section = "spawns"
-claim = "4 spawn(s) in maps/n*.jm2 (level x,z): L0 3242,10027; L0 3243,10029; L0 3245,10025; L0 3250,10025"
-sources = ["c-armoured_zombie_8154"]
-status = "settled"
+claim = "Where armoured_zombie_8154 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 4 spawn(s) in our maps/n*.jm2 (level x,z): L0 3242,10027; L0 3243,10029; L0 3245,10025; L0 3250,10025"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "armoured_zombie_8155-identity"
 section = "identity"
-claim = "name 'Armoured zombie'; ops: none; size 1; wander 0"
+claim = "name 'Armoured zombie'; ops: none; size 1"
 sources = ["c-armoured_zombie_8155"]
 status = "settled"
+
+[[facts]]
+id = "armoured_zombie_8155-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "armoured_zombie_8155-examine"
+section = "identity"
+claim = "Examine text \"\"This is a rotten one.\" or \"It hasn't quite got round to dying.\" or \"He sure looks grave.\"\"."
+sources = ["wiki-armoured-zombie"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "armoured_zombie_8155-spawns"
 section = "spawns"
-claim = "3 spawn(s) in maps/n*.jm2 (level x,z): L0 3242,10025; L0 3244,10027; L0 3248,10025"
-sources = ["c-armoured_zombie_8155"]
-status = "settled"
+claim = "Where armoured_zombie_8155 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 3 spawn(s) in our maps/n*.jm2 (level x,z): L0 3242,10025; L0 3244,10027; L0 3248,10025"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "armoured_zombie_8156-identity"
 section = "identity"
-claim = "name 'Armoured zombie'; ops: none; size 1; wander 0"
+claim = "name 'Armoured zombie'; ops: none; size 1"
 sources = ["c-armoured_zombie_8156"]
 status = "settled"
+
+[[facts]]
+id = "armoured_zombie_8156-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "armoured_zombie_8156-examine"
+section = "identity"
+claim = "Examine text \"\"This is a rotten one.\" or \"It hasn't quite got round to dying.\" or \"He sure looks grave.\"\"."
+sources = ["wiki-armoured-zombie"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "armoured_zombie_8156-spawns"
 section = "spawns"
-claim = "5 spawn(s) in maps/n*.jm2 (level x,z): L0 3243,10027; L0 3244,10025; L0 3245,10027; L0 3249,10025; L0 3251,10025"
-sources = ["c-armoured_zombie_8156"]
-status = "settled"
+claim = "Where armoured_zombie_8156 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 5 spawn(s) in our maps/n*.jm2 (level x,z): L0 3243,10027; L0 3244,10025; L0 3245,10027; L0 3249,10025; L0 3251,10025"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "armoured_zombie_8157-identity"
 section = "identity"
-claim = "name 'Armoured zombie'; ops: none; size 1; wander 0"
+claim = "name 'Armoured zombie'; ops: none; size 1"
 sources = ["c-armoured_zombie_8157"]
 status = "settled"
+
+[[facts]]
+id = "armoured_zombie_8157-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "armoured_zombie_8157-examine"
+section = "identity"
+claim = "Examine text \"\"This is a rotten one.\" or \"It hasn't quite got round to dying.\" or \"He sure looks grave.\"\"."
+sources = ["wiki-armoured-zombie"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "armoured_zombie_8157-spawns"
 section = "spawns"
-claim = "4 spawn(s) in maps/n*.jm2 (level x,z): L0 3242,10029; L0 3243,10025; L0 3247,10025; L0 3252,10025"
-sources = ["c-armoured_zombie_8157"]
-status = "settled"
+claim = "Where armoured_zombie_8157 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 4 spawn(s) in our maps/n*.jm2 (level x,z): L0 3242,10029; L0 3243,10025; L0 3247,10025; L0 3252,10025"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "armoured_zombie_8158-identity"
 section = "identity"
-claim = "name 'Armoured zombie'; ops: none; size 1; wander 0"
+claim = "name 'Armoured zombie'; ops: none; size 1"
 sources = ["c-armoured_zombie_8158"]
 status = "settled"
 
 [[facts]]
+id = "armoured_zombie_8158-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "armoured_zombie_8158-examine"
+section = "identity"
+claim = "Examine text \"\"This is a rotten one.\" or \"It hasn't quite got round to dying.\" or \"He sure looks grave.\"\"."
+sources = ["wiki-armoured-zombie"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "armoured_zombie_8158-spawns"
 section = "spawns"
-claim = "2 spawn(s) in maps/n*.jm2 (level x,z): L0 3246,10025; L0 3246,10027"
-sources = ["c-armoured_zombie_8158"]
-status = "settled"
+claim = "Where armoured_zombie_8158 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 2 spawn(s) in our maps/n*.jm2 (level x,z): L0 3246,10025; L0 3246,10027"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "armoured_zombie_8159-identity"
@@ -451,19 +646,38 @@ sources = ["c-armoured_zombie_8159"]
 status = "settled"
 
 [[facts]]
+id = "armoured_zombie_8159-examine"
+section = "identity"
+claim = "Examine text \"\"This is a rotten one.\" or \"It hasn't quite got round to dying.\" or \"He sure looks grave.\"\"."
+sources = ["wiki-armoured-zombie"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "armoured_zombie_8159-anims"
 section = "animations"
 claim = "bas bas_84"
 sources = ["c-armoured_zombie_8159"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1288; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1288; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1288 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "armoured_zombie_8159-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1288; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1288; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1288 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "armoured_zombie_8159-spawns"
 section = "spawns"
-claim = "11 spawn(s) in maps/n*.jm2 (level x,z): L0 1880,5613; L0 1882,5582; L0 1887,5582; L0 1890,5580; L0 1894,5591; L0 1897,5598; L0 1903,5617; L0 3276,10030; L1 1882,5614; L2 1883,5609; L2 1890,5588"
-sources = ["c-armoured_zombie_8159"]
-status = "settled"
+claim = "Where armoured_zombie_8159 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 11 spawn(s) in our maps/n*.jm2 (level x,z): L0 1880,5613; L0 1882,5582; L0 1887,5582; L0 1890,5580; L0 1894,5591; L0 1897,5598; L0 1903,5617; L0 3276,10030; L1 1882,5614; L2 1883,5609; L2 1890,5588"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "armoured_zombie_8160-identity"
@@ -473,19 +687,38 @@ sources = ["c-armoured_zombie_8160"]
 status = "settled"
 
 [[facts]]
+id = "armoured_zombie_8160-examine"
+section = "identity"
+claim = "Examine text \"\"This is a rotten one.\" or \"It hasn't quite got round to dying.\" or \"He sure looks grave.\"\"."
+sources = ["wiki-armoured-zombie"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "armoured_zombie_8160-anims"
 section = "animations"
 claim = "bas bas_84"
 sources = ["c-armoured_zombie_8160"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1288; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1288; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1288 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "armoured_zombie_8160-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1288; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1288; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1288 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "armoured_zombie_8160-spawns"
 section = "spawns"
-claim = "8 spawn(s) in maps/n*.jm2 (level x,z): L0 1878,5588; L0 1885,5579; L0 1889,5609; L0 1894,5590; L0 1899,5598; L1 1880,5611; L2 1885,5609; L2 1894,5609"
-sources = ["c-armoured_zombie_8160"]
-status = "settled"
+claim = "Where armoured_zombie_8160 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 8 spawn(s) in our maps/n*.jm2 (level x,z): L0 1878,5588; L0 1885,5579; L0 1889,5609; L0 1894,5590; L0 1899,5598; L1 1880,5611; L2 1885,5609; L2 1894,5609"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "armoured_zombie_8161-identity"
@@ -495,19 +728,38 @@ sources = ["c-armoured_zombie_8161"]
 status = "settled"
 
 [[facts]]
+id = "armoured_zombie_8161-examine"
+section = "identity"
+claim = "Examine text \"\"This is a rotten one.\" or \"It hasn't quite got round to dying.\" or \"He sure looks grave.\"\"."
+sources = ["wiki-armoured-zombie"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "armoured_zombie_8161-anims"
 section = "animations"
 claim = "bas bas_84"
 sources = ["c-armoured_zombie_8161"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1288; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1288; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1288 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "armoured_zombie_8161-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1288; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1288; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1288 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "armoured_zombie_8161-spawns"
 section = "spawns"
-claim = "15 spawn(s) in maps/n*.jm2 (level x,z): L0 1872,5609; L0 1874,5595; L0 1874,5602; L0 1882,5598; L0 1888,5560; L0 1888,5598; L0 1889,5561; L0 1892,5623; L0 1893,5582; L0 1898,5605; L0 1907,5586; L1 1897,5593; L2 1883,5613; L2 1897,5603; L2 1899,5601"
-sources = ["c-armoured_zombie_8161"]
-status = "settled"
+claim = "Where armoured_zombie_8161 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 15 spawn(s) in our maps/n*.jm2 (level x,z): L0 1872,5609; L0 1874,5595; L0 1874,5602; L0 1882,5598; L0 1888,5560; L0 1888,5598; L0 1889,5561; L0 1892,5623; L0 1893,5582; L0 1898,5605; L0 1907,5586; L1 1897,5593; L2 1883,5613; L2 1897,5603; L2 1899,5601"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "armoured_zombie_8162-identity"
@@ -517,19 +769,38 @@ sources = ["c-armoured_zombie_8162"]
 status = "settled"
 
 [[facts]]
+id = "armoured_zombie_8162-examine"
+section = "identity"
+claim = "Examine text \"\"This is a rotten one.\" or \"It hasn't quite got round to dying.\" or \"He sure looks grave.\"\"."
+sources = ["wiki-armoured-zombie"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "armoured_zombie_8162-anims"
 section = "animations"
 claim = "bas bas_84"
 sources = ["c-armoured_zombie_8162"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1288; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1288; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1288 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "armoured_zombie_8162-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1288; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1288; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1288 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "armoured_zombie_8162-spawns"
 section = "spawns"
-claim = "21 spawn(s) in maps/n*.jm2 (level x,z): L0 1872,5586; L0 1873,5603; L0 1874,5578; L0 1875,5608; L0 1878,5597; L0 1880,5601; L0 1881,5610; L0 1882,5603; L0 1888,5575; L0 1889,5567; L0 1891,5592; L0 1893,5559; L0 1893,5620; L0 1895,5562; L0 1906,5584; L0 1908,5616; L1 1881,5603; L1 1894,5611; L1 1897,5591; L2 1879,5611; L2 1883,5593"
-sources = ["c-armoured_zombie_8162"]
-status = "settled"
+claim = "Where armoured_zombie_8162 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 21 spawn(s) in our maps/n*.jm2 (level x,z): L0 1872,5586; L0 1873,5603; L0 1874,5578; L0 1875,5608; L0 1878,5597; L0 1880,5601; L0 1881,5610; L0 1882,5603; L0 1888,5575; L0 1889,5567; L0 1891,5592; L0 1893,5559; L0 1893,5620; L0 1895,5562; L0 1906,5584; L0 1908,5616; L1 1881,5603; L1 1894,5611; L1 1897,5591; L2 1879,5611; L2 1883,5593"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "armoured_zombie_8163-identity"
@@ -539,19 +810,38 @@ sources = ["c-armoured_zombie_8163"]
 status = "settled"
 
 [[facts]]
+id = "armoured_zombie_8163-examine"
+section = "identity"
+claim = "Examine text \"\"This is a rotten one.\" or \"It hasn't quite got round to dying.\" or \"He sure looks grave.\"\"."
+sources = ["wiki-armoured-zombie"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "armoured_zombie_8163-anims"
 section = "animations"
 claim = "bas bas_84"
 sources = ["c-armoured_zombie_8163"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1288; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1288; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1288 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "armoured_zombie_8163-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1288; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1288; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1288 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "armoured_zombie_8163-spawns"
 section = "spawns"
-claim = "17 spawn(s) in maps/n*.jm2 (level x,z): L0 1871,5602; L0 1875,5605; L0 1878,5594; L0 1879,5602; L0 1881,5613; L0 1884,5563; L0 1884,5594; L0 1888,5565; L0 1889,5563; L0 1890,5601; L0 1891,5606; L0 1896,5622; L0 1902,5616; L0 1907,5582; L1 1886,5608; L2 1880,5611; L2 1884,5612"
-sources = ["c-armoured_zombie_8163"]
-status = "settled"
+claim = "Where armoured_zombie_8163 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 17 spawn(s) in our maps/n*.jm2 (level x,z): L0 1871,5602; L0 1875,5605; L0 1878,5594; L0 1879,5602; L0 1881,5613; L0 1884,5563; L0 1884,5594; L0 1888,5565; L0 1889,5563; L0 1890,5601; L0 1891,5606; L0 1896,5622; L0 1902,5616; L0 1907,5582; L1 1886,5608; L2 1880,5611; L2 1884,5612"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "armoured_zombie_8164-identity"
@@ -561,19 +851,38 @@ sources = ["c-armoured_zombie_8164"]
 status = "settled"
 
 [[facts]]
+id = "armoured_zombie_8164-examine"
+section = "identity"
+claim = "Examine text \"\"This is a rotten one.\" or \"It hasn't quite got round to dying.\" or \"He sure looks grave.\"\"."
+sources = ["wiki-armoured-zombie"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "armoured_zombie_8164-anims"
 section = "animations"
 claim = "bas bas_84"
 sources = ["c-armoured_zombie_8164"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1288; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1288; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1288 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "armoured_zombie_8164-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1288; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1288; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1288 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "armoured_zombie_8164-spawns"
 section = "spawns"
-claim = "no spawn of armoured_zombie_8164 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-armoured_zombie_8164"]
-status = "settled"
+claim = "Where armoured_zombie_8164 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of armoured_zombie_8164 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[interactions]]
 id = "armoured_zombie-op2"

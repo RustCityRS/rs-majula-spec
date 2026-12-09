@@ -13,6 +13,14 @@ code = []
 impl = "IMPL GAP: no scripts for this quest (no file reads its master varp)."
 
 [[sources]]
+id = "wiki-members"
+kind = "wiki"
+ref = "2011 Easter event, revid 516725"
+date = "2011-05-12"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=516725"
+note = "Sets the members flag above: members = 'Yes for Hawthorn and no for Holly'."
+
+[[sources]]
 id = "cache-quest"
 kind = "cache"
 ref = "quest:easter11_holly"
@@ -105,3 +113,419 @@ claim = "Icicle crown, which can be charged in a similar way to the sunbeam crow
 sources = ["wiki-quest"]
 status = "single"
 needs = "A dated recording, or a second dated source of a different kind."
+
+[[facts]]
+id = "req-members"
+section = "requirements"
+claim = "Free-to-play part of the 2011 Easter event."
+sources = ["wiki-members"]
+status = "single"
+needs = "A second dated source (RuneHQ or Jagex KB on Wayback, or a recording on a free world); the cache quest has no members flag."
+
+# ---------- clicks (player-visible, non-dialogue) ----------
+[[interactions]]
+id = "easter11_holly-click-1"
+element = "loc:easter11_entrance_portal_winter"
+action = "op1 Enter"
+when = "Any stage"
+outcome = "Wiki: entering the Easter portal south of Falador takes you to the Land of Holly and Hawthorn"
+status = "single"
+impl_gap = "no script for this quest's clicks: no handler reads easter11_holly's varps (the engine runs the cache op and nothing happens)"
+needs = "a dated recording of this click, or a second dated source showing the exact game message"
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "easter11_holly-click-2"
+element = "loc:easter11_exit_portal_spring"
+action = "op1 Enter"
+when = "Inside the Land of Holly and Hawthorn"
+outcome = "unknown"
+status = "unknown"
+impl_gap = "no script for this quest's clicks: no handler reads easter11_holly's varps (the engine runs the cache op and nothing happens)"
+note = "unknown"
+needs = "a dated recording of this click, or a second dated source showing the exact game message"
+sources = []
+
+[[interactions]]
+id = "easter11_holly-click-3"
+element = "npc:easter11_queen_of_sunrise"
+action = "op1 Talk-to"
+when = "Not started"
+outcome = "Ask her for a task to start the Holly part (dialogue)"
+status = "single"
+impl_gap = "no script for this quest's clicks: no handler reads easter11_holly's varps (the engine runs the cache op and nothing happens)"
+needs = "a dated recording of this click, or a second dated source showing the exact game message"
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "easter11_holly-click-4"
+element = "loc:easter11_holly_tree"
+action = "evil holly tree nurture / chop (loc ops are on the evil tree locs, not shown in the client cache op names)"
+when = "Holly started, tree not fully grown"
+outcome = "Wiki: nurture it until grown (3 minutes); no interaction gives experience"
+status = "single"
+impl_gap = "no script for this quest's clicks: no handler reads easter11_holly's varps (the engine runs the cache op and nothing happens)"
+needs = "a dated recording of this click, or a second dated source showing the exact game message"
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "easter11_holly-click-5"
+element = "loc:easter11_holly_tree"
+action = "evil holly tree chop"
+when = "Holly started, tree fully grown"
+outcome = "Wiki: chop it; once it has been interacted with and falls, interact with the fallen tree to collect a reward (the fake Year)"
+status = "single"
+impl_gap = "no script for this quest's clicks: no handler reads easter11_holly's varps (the engine runs the cache op and nothing happens)"
+needs = "a dated recording of this click, or a second dated source showing the exact game message"
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "easter11_holly-click-6"
+element = "loc:easter11_holly_tree"
+action = "evil holly tree chop"
+when = "No hatchet in inventory"
+outcome = "unknown"
+status = "unknown"
+impl_gap = "no script for this quest's clicks: no handler reads easter11_holly's varps (the engine runs the cache op and nothing happens)"
+note = "unknown"
+needs = "a dated recording of this click, or a second dated source showing the exact game message"
+sources = []
+
+[[interactions]]
+id = "easter11_holly-click-7"
+element = "loc:easter11_holly_tree"
+action = "evil holly tree burn (tinderbox on tree / kindling)"
+when = "Tinderbox and kindling"
+outcome = "Wiki: a tree can be burned with Easter evil tree kindling; no experience"
+status = "single"
+impl_gap = "no script for this quest's clicks: no handler reads easter11_holly's varps (the engine runs the cache op and nothing happens)"
+needs = "a dated recording of this click, or a second dated source showing the exact game message"
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "easter11_holly-click-8"
+element = "loc:easter11_holly_tree"
+action = "search fallen tree"
+when = "Inventory full"
+outcome = "unknown"
+status = "unknown"
+impl_gap = "no script for this quest's clicks: no handler reads easter11_holly's varps (the engine runs the cache op and nothing happens)"
+note = "unknown"
+needs = "a dated recording of this click, or a second dated source showing the exact game message"
+sources = []
+
+[[interactions]]
+id = "easter11_holly-click-9"
+element = "loc:easter11_holly_tree"
+action = "search fallen tree"
+when = "Holly not started"
+outcome = "unknown"
+status = "unknown"
+impl_gap = "no script for this quest's clicks: no handler reads easter11_holly's varps (the engine runs the cache op and nothing happens)"
+note = "unknown"
+needs = "a dated recording of this click, or a second dated source showing the exact game message"
+sources = []
+
+[[interactions]]
+id = "easter11_holly-click-10"
+element = "npc:easter11_easter_bunny"
+action = "op1 Talk-to"
+when = "Holly part started"
+outcome = "Gives out a hatchet and a tinderbox (dialogue); only to players doing the Holly part"
+status = "single"
+impl_gap = "no script for this quest's clicks: no handler reads easter11_holly's varps (the engine runs the cache op and nothing happens)"
+needs = "a dated recording of this click, or a second dated source showing the exact game message"
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "easter11_holly-click-11"
+element = "npc:easter11_jack_frost"
+action = "op1 Talk-to"
+when = "Hawthorn part (not Holly)"
+outcome = "Gives out tools only to players doing the Hawthorn part; Holly players get none from him"
+status = "single"
+impl_gap = "no script for this quest's clicks: no handler reads easter11_holly's varps (the engine runs the cache op and nothing happens)"
+needs = "a dated recording of this click, or a second dated source showing the exact game message"
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "easter11_holly-click-12"
+element = "loc:easter11_snow_imp_chest_closed"
+action = "op1 Use"
+when = "Any stage"
+outcome = "Bank chest to withdraw hatchets and tinderboxes; examine: Interest rates have been frozen"
+status = "single"
+impl_gap = "no script for this quest's clicks: no handler reads easter11_holly's varps (the engine runs the cache op and nothing happens)"
+needs = "a dated recording of this click, or a second dated source showing the exact game message"
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "easter11_holly-click-13"
+element = "npc:easter11_queen_of_sunrise"
+action = "op1 Talk-to"
+when = "Holly part, fake Year handed in"
+outcome = "Cutscene: she attempts Invoke Spring and fails; fake Year; new assignment to find the true Year"
+status = "single"
+impl_gap = "no script for this quest's clicks: no handler reads easter11_holly's varps (the engine runs the cache op and nothing happens)"
+needs = "a dated recording of this click, or a second dated source showing the exact game message"
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "easter11_holly-click-14"
+element = "npc:easter11_spirit_stone"
+action = "op1 Talk-to"
+when = "True Year hunt"
+outcome = "Gives the Stone key (dialogue)"
+status = "single"
+impl_gap = "no script for this quest's clicks: no handler reads easter11_holly's varps (the engine runs the cache op and nothing happens)"
+needs = "a dated recording of this click, or a second dated source showing the exact game message"
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "easter11_holly-click-15"
+element = "npc:easter11_spirit_river"
+action = "op1 Talk-to"
+when = "True Year hunt"
+outcome = "Gives the Water key (dialogue)"
+status = "single"
+impl_gap = "no script for this quest's clicks: no handler reads easter11_holly's varps (the engine runs the cache op and nothing happens)"
+needs = "a dated recording of this click, or a second dated source showing the exact game message"
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "easter11_holly-click-16"
+element = "npc:easter11_spirit_cloud"
+action = "op1 Talk-to"
+when = "True Year hunt"
+outcome = "Gives the Cloud key (dialogue)"
+status = "single"
+impl_gap = "no script for this quest's clicks: no handler reads easter11_holly's varps (the engine runs the cache op and nothing happens)"
+needs = "a dated recording of this click, or a second dated source showing the exact game message"
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "easter11_holly-click-17"
+element = "obj:easter11_key_stone->loc:easter11_door_rock_closed"
+action = "use (Search is the only cache op on the rocks)"
+when = "Stone key held, boulder SW of Holly"
+outcome = "Wiki: the boulder disappears, opening a cave entrance"
+status = "single"
+impl_gap = "no script for this quest's clicks: no handler reads easter11_holly's varps (the engine runs the cache op and nothing happens)"
+needs = "a dated recording of this click, or a second dated source showing the exact game message"
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "easter11_holly-click-18"
+element = "loc:easter11_door_rock_closed"
+action = "op1 Search"
+when = "Without the Stone key"
+outcome = "unknown"
+status = "unknown"
+impl_gap = "no script for this quest's clicks: no handler reads easter11_holly's varps (the engine runs the cache op and nothing happens)"
+note = "unknown"
+needs = "a dated recording of this click, or a second dated source showing the exact game message"
+sources = []
+
+[[interactions]]
+id = "easter11_holly-click-19"
+element = "loc:easter11_door_rock_open"
+action = "op1 Enter"
+when = "After the Stone key was used"
+outcome = "Wiki: enter the cave"
+status = "single"
+impl_gap = "no script for this quest's clicks: no handler reads easter11_holly's varps (the engine runs the cache op and nothing happens)"
+needs = "a dated recording of this click, or a second dated source showing the exact game message"
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "easter11_holly-click-20"
+element = "obj:easter11_key_water->loc:easter11_pool"
+action = "use on the pool with bubbles"
+when = "Water key held"
+outcome = "Wiki: the water drains away, exposing a tunnel beneath the pool"
+status = "single"
+impl_gap = "no script for this quest's clicks: no handler reads easter11_holly's varps (the engine runs the cache op and nothing happens)"
+needs = "a dated recording of this click, or a second dated source showing the exact game message"
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "easter11_holly-click-21"
+element = "loc:easter11_underwater_cave_wall_ladder"
+action = "op1 Climb-up / ladder_top op1 Climb-down"
+when = "After the pool drained"
+outcome = "Wiki: climb down the nearby stone wall and enter the cave"
+status = "single"
+impl_gap = "no script for this quest's clicks: no handler reads easter11_holly's varps (the engine runs the cache op and nothing happens)"
+needs = "a dated recording of this click, or a second dated source showing the exact game message"
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "easter11_holly-click-22"
+element = "loc:easter11_door_water_open"
+action = "op1 Enter"
+when = "Pool drained"
+outcome = "Wiki: enter the cave"
+status = "single"
+impl_gap = "no script for this quest's clicks: no handler reads easter11_holly's varps (the engine runs the cache op and nothing happens)"
+needs = "a dated recording of this click, or a second dated source showing the exact game message"
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "easter11_holly-click-23"
+element = "obj:easter11_key_cloud->loc:easter11_ice_cave_steam_tunnel"
+action = "use on the steam pool"
+when = "Cloud key held"
+outcome = "Wiki: the player jumps in and is blasted up through the ceiling into another room"
+status = "single"
+impl_gap = "no script for this quest's clicks: no handler reads easter11_holly's varps (the engine runs the cache op and nothing happens)"
+needs = "a dated recording of this click, or a second dated source showing the exact game message"
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "easter11_holly-click-24"
+element = "loc:easter11_ice_cave_steam_tunnel"
+action = "op1 Enter"
+when = "Without the Cloud key"
+outcome = "unknown"
+status = "unknown"
+impl_gap = "no script for this quest's clicks: no handler reads easter11_holly's varps (the engine runs the cache op and nothing happens)"
+note = "unknown"
+needs = "a dated recording of this click, or a second dated source showing the exact game message"
+sources = []
+
+[[interactions]]
+id = "easter11_holly-click-25"
+element = "loc:easter11_door_cloud_open"
+action = "op1 Ascend"
+when = "Cloud spirit reached"
+outcome = "unknown"
+status = "unknown"
+impl_gap = "no script for this quest's clicks: no handler reads easter11_holly's varps (the engine runs the cache op and nothing happens)"
+note = "unknown"
+needs = "a dated recording of this click, or a second dated source showing the exact game message"
+sources = []
+
+[[interactions]]
+id = "easter11_holly-click-26"
+element = "npc:easter11_queen_of_snow_hiding"
+action = "op1 Talk-to"
+when = "In the ice room"
+outcome = "Dialogue; do not command her to give the Year, she objects"
+status = "single"
+impl_gap = "no script for this quest's clicks: no handler reads easter11_holly's varps (the engine runs the cache op and nothing happens)"
+needs = "a dated recording of this click, or a second dated source showing the exact game message"
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "easter11_holly-click-27"
+element = "obj:hammer->loc:easter11_ice_sculpture_block_variant"
+action = "use hammer or chisel on ice block"
+when = "Hammer and chisel; golden hammer in inventory stops the hammer appearing"
+outcome = "Wiki: pick up hammer and chisel from near the entrance, use one on the block of ice; she asks what to carve (stag, cute baby animals, the Easter Bunny bringing eggs, cute baby animals impaled on swords); choice does not matter"
+status = "single"
+impl_gap = "no script for this quest's clicks: no handler reads easter11_holly's varps (the engine runs the cache op and nothing happens)"
+needs = "a dated recording of this click, or a second dated source showing the exact game message"
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "easter11_holly-click-28"
+element = "obj:hammer->loc:easter11_ice_sculpture_finished"
+action = "use hammer or chisel on finished sculpture"
+when = "After carving"
+outcome = "Wiki trivia: originally gave 'The statue is perfect. To modify it further would be a crime against art.'; later changed so players can alter the sculpture"
+status = "single"
+impl_gap = "no script for this quest's clicks: no handler reads easter11_holly's varps (the engine runs the cache op and nothing happens)"
+needs = "a dated recording of this click, or a second dated source showing the exact game message"
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "easter11_holly-click-29"
+element = "loc:easter11_ice_cave_exit"
+action = "op1 Enter"
+when = "After the Queen of Snow vanishes"
+outcome = "Wiki: cutscene then you appear near the Season Tree with the true Year in inventory"
+status = "single"
+impl_gap = "no script for this quest's clicks: no handler reads easter11_holly's varps (the engine runs the cache op and nothing happens)"
+needs = "a dated recording of this click, or a second dated source showing the exact game message"
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "easter11_holly-click-30"
+element = "loc:easter11_season_tree_spring"
+action = "op1 Inspect"
+when = "Any stage"
+outcome = "unknown"
+status = "unknown"
+impl_gap = "no script for this quest's clicks: no handler reads easter11_holly's varps (the engine runs the cache op and nothing happens)"
+note = "unknown"
+needs = "a dated recording of this click, or a second dated source showing the exact game message"
+sources = []
+
+[[interactions]]
+id = "easter11_holly-click-31"
+element = "npc:easter11_queen_of_sunrise"
+action = "op1 Talk-to"
+when = "Holding the true Year"
+outcome = "Hand her the true Year; choose to tell the truth or say it was lying in a cave; cutscene Invoke Spring succeeds; quest complete"
+status = "single"
+impl_gap = "no script for this quest's clicks: no handler reads easter11_holly's varps (the engine runs the cache op and nothing happens)"
+needs = "a dated recording of this click, or a second dated source showing the exact game message"
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "easter11_holly-click-32"
+element = "scroll"
+action = "quest-complete scroll"
+when = "On completion"
+outcome = "Wiki shows the scroll image 2011 Easter Event Reward.png; rewards: Sunbeam crown, Invoke Spring emote, ice sculpture standing near the DKS fairy ring; scroll text is not readable from the wiki text"
+status = "single"
+impl_gap = "no script for this quest's clicks: no handler reads easter11_holly's varps (the engine runs the cache op and nothing happens)"
+needs = "a dated recording of this click, or a second dated source showing the exact game message"
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "easter11_holly-click-33"
+element = "obj:easter11_sunbeam_crown"
+action = "iop2 Wear"
+when = "Crown owned"
+outcome = "unknown"
+status = "unknown"
+impl_gap = "no script for this quest's clicks: no handler reads easter11_holly's varps (the engine runs the cache op and nothing happens)"
+note = "unknown"
+needs = "a dated recording of this click, or a second dated source showing the exact game message"
+sources = []
+
+[[interactions]]
+id = "easter11_holly-click-34"
+element = "obj:easter11_sunbeam_crown"
+action = "Contact / Count-charges (param_528 / param_529)"
+when = "Crown owned, charged by chopping evil holly trees"
+outcome = "Wiki: charged by chopping evil holly trees, for teleportation to evil trees"
+status = "single"
+impl_gap = "no script for this quest's clicks: no handler reads easter11_holly's varps (the engine runs the cache op and nothing happens)"
+needs = "a dated recording of this click, or a second dated source showing the exact game message"
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "easter11_holly-click-35"
+element = "journal"
+action = "quest list View"
+when = "Not started / in progress / complete"
+outcome = "unknown"
+status = "unknown"
+impl_gap = "no script for this quest's clicks: no handler reads easter11_holly's varps (the engine runs the cache op and nothing happens)"
+note = "unknown"
+needs = "a dated recording of this click, or a second dated source showing the exact game message"
+sources = []
+
+[[interactions]]
+id = "easter11_holly-click-36"
+element = "loc:easter11_cave_exit"
+action = "op1 Enter"
+when = "Any stage"
+outcome = "unknown"
+status = "unknown"
+impl_gap = "no script for this quest's clicks: no handler reads easter11_holly's varps (the engine runs the cache op and nothing happens)"
+note = "unknown"
+needs = "a dated recording of this click, or a second dated source showing the exact game message"
+sources = []

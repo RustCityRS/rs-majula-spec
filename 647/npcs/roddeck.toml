@@ -19,6 +19,13 @@ id = "c-roddeck_8867"
 kind = "cache"
 ref = "npc:roddeck_8867"
 
+[[sources]]
+id = "wiki-game-controls-533770"
+kind = "wiki"
+ref = "Game controls, revid 533770"
+date = "2011-04-29"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=533770"
+
 [[facts]]
 id = "edge-aggression"
 section = "edge_cases"
@@ -30,18 +37,16 @@ sources = []
 [[facts]]
 id = "edge-multicombat"
 section = "edge_cases"
-claim = "How Roddeck behaves in multi-way combat, with several attackers and when its target logs out"
-status = "unknown"
-needs = "a dated 2011 source"
-sources = []
+claim = "The 647 cache gives no Attack option and no multinpc to npc:tutorial3_advisor_walkoverrocks, npc:roddeck_8867 (tutorial3_advisor_walkoverrocks: op1=Talk-to; roddeck_8867: op1=Talk-to), so players cannot fight it and multi-way combat does not arise from player combat."
+status = "settled"
+sources = ["c-tutorial3_advisor_walkoverrocks", "c-roddeck_8867"]
 
 [[facts]]
 id = "edge-respawn"
 section = "edge_cases"
-claim = "Observed 2011 respawn time of Roddeck after death"
-status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
-sources = []
+claim = "The 647 cache gives no Attack option and no multinpc to npc:tutorial3_advisor_walkoverrocks, npc:roddeck_8867 (tutorial3_advisor_walkoverrocks: op1=Talk-to; roddeck_8867: op1=Talk-to), so players cannot fight it and a respawn after being killed does not arise from player combat."
+status = "settled"
+sources = ["c-tutorial3_advisor_walkoverrocks", "c-roddeck_8867"]
 
 [[facts]]
 id = "tutorial3_advisor_walkoverrocks-identity"
@@ -53,42 +58,63 @@ status = "settled"
 [[facts]]
 id = "tutorial3_advisor_walkoverrocks-spawns"
 section = "spawns"
-claim = "no spawn of tutorial3_advisor_walkoverrocks in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-tutorial3_advisor_walkoverrocks"]
-status = "settled"
+claim = "Where tutorial3_advisor_walkoverrocks spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of tutorial3_advisor_walkoverrocks in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "roddeck_8867-identity"
 section = "identity"
-claim = "name 'Roddeck'; examine 'A helpful soul who loves dispensing advice.'; ops: 1=Talk-to; size 1; wander 0"
+claim = "name 'Roddeck'; ops: 1=Talk-to; size 1"
 sources = ["c-roddeck_8867"]
 status = "settled"
 
 [[facts]]
+id = "roddeck_8867-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "roddeck_8867-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A helpful soul who loves dispensing advice.\""
+needs = "a 2011 source for the examine text"
+sources = []
+
+[[facts]]
 id = "roddeck_8867-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 3232,3237"
-sources = ["c-roddeck_8867"]
-status = "settled"
+claim = "Where roddeck_8867 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 3232,3237"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "tutorial3_advisor_walkoverrocks-op1"
 element = "npc:tutorial3_advisor_walkoverrocks"
 action = "op1 Talk-to"
-outcome = "unknown"
-status = "unknown"
+outcome = "The cache gives this npc a Talk-to option. The wiki \"Game controls\" page lists \"Talk to\" as the click on an NPC and says responses to NPCs are \"selected from a menu\". The dialogue lines have no 2011 source here."
+status = "settled"
 note = "cache op1=Talk-to; our handler [opnpc1,tutorial3_advisor_walkoverrocks]"
-needs = "a 2011 source showing what 'Talk-to' on this npc did"
 impl = "content/647/scripts/quests/quest_unstable/scripts/uf_exit.rs2:635"
-sources = []
+sources = ["wiki-game-controls-533770", "c-tutorial3_advisor_walkoverrocks"]
 
 [[interactions]]
 id = "roddeck_8867-op1"
 element = "npc:roddeck_8867"
 action = "op1 Talk-to"
-outcome = "unknown"
-status = "unknown"
+outcome = "The cache gives this npc a Talk-to option. The wiki \"Game controls\" page lists \"Talk to\" as the click on an NPC and says responses to NPCs are \"selected from a menu\". The dialogue lines have no 2011 source here."
+status = "settled"
 note = "cache op1=Talk-to; our handler [opnpc1,roddeck_8867]"
-needs = "a 2011 source showing what 'Talk-to' on this npc did"
 impl = "content/647/scripts/quests/quest_unstable/scripts/uf_exit.rs2:80"
-sources = []
+sources = ["wiki-game-controls-533770", "c-roddeck_8867"]
+

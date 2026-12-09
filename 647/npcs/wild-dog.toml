@@ -151,7 +151,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Wild dog after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -168,58 +168,152 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "dog_wild-identity"
 section = "identity"
-claim = "name 'Wild dog'; examine 'Looks like it's got Rabies!'; ops: 2=Attack; size 1; wander 10"
+claim = "name 'Wild dog'; ops: 2=Attack; size 1"
 sources = ["c-dog_wild"]
 status = "settled"
+
+[[facts]]
+id = "dog_wild-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 10"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "dog_wild-examine"
+section = "identity"
+claim = "Examine text \"An unsuitable pet.\"."
+sources = ["wiki-wild-dog"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"Looks like it's got Rabies!\"; the 2011 wiki writes \"An unsuitable pet.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "dog_wild-combat"
 section = "combat"
-claim = "level 63; hitpoints 620; damagetype ^crush_style"
+claim = "level 63"
 sources = ["c-dog_wild"]
 status = "settled"
+
+[[facts]]
+id = "dog_wild-lp"
+section = "combat"
+claim = "Life points 620."
+sources = ["wiki-wild-dog"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 620"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "dog_wild-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "dog_wild-anims"
 section = "animations"
-claim = "bas bas_98; attack_anim dog_update_medium_dog_attack; defend_anim dog_update_medium_dog_defend; death_anim dog_update_medium_dog_death; attack_sound wolf_attack; defend_sound wolf_hit; death_sound wolf_death"
+claim = "bas bas_98"
 sources = ["c-dog_wild"]
 status = "settled"
+
+[[facts]]
+id = "dog_wild-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim dog_update_medium_dog_attack; defend_anim dog_update_medium_dog_defend; death_anim dog_update_medium_dog_death; attack_sound wolf_attack; defend_sound wolf_hit; death_sound wolf_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "dog_wild-spawns"
 section = "spawns"
-claim = "62 spawn(s) in maps/n*.jm2 (level x,z): L0 2642,9576; L0 2644,9587; L0 2645,9537; L0 2648,9588; L0 2649,9529; L0 2652,9526; L0 2653,9503; L0 2656,9514; L0 2657,9515; L0 2659,9546; L0 2662,9515; L0 2662,9517; L0 2662,9522; L0 2665,9513; L0 2666,9489; L0 2666,9522; L0 2666,9523; L0 2667,9490; L0 2671,9519; L0 2672,9515; L0 2672,9569; L0 2677,9586; L0 2678,9502; L0 2679,9478; L0 2679,9588; L0 2681,9563; L0 2682,9563; L0 2696,9514; L0 2697,9492; L0 2700,9483; L0 2700,9489; L0 2702,9517; L0 2702,9525; L0 2703,9483; L0 2704,9487; L0 2709,9479; L0 2710,9484; L0 2711,9485; L0 2713,9522; L0 2715,9482; L0 2718,9479; L0 2720,9502; L0 2722,9486; L0 2733,9494; L0 2737,9484; L0 2740,9502; L0 2740,9508; L0 2742,9489; L0 2743,9503; L0 2744,9503; L2 2626,9535; L2 2627,9545; L2 2628,9507; L2 2631,9583; L2 2633,9583; L2 2634,9483; L2 2634,9555; L2 2635,9508; L2 2636,9482; L2 2636,9506; L2 2638,9592; L2 2644,9567"
-sources = ["c-dog_wild"]
-status = "settled"
+claim = "Where dog_wild spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 62 spawn(s) in our maps/n*.jm2 (level x,z): L0 2642,9576; L0 2644,9587; L0 2645,9537; L0 2648,9588; L0 2649,9529; L0 2652,9526; L0 2653,9503; L0 2656,9514; L0 2657,9515; L0 2659,9546; L0 2662,9515; L0 2662,9517; L0 2662,9522; L0 2665,9513; L0 2666,9489; L0 2666,9522; L0 2666,9523; L0 2667,9490; L0 2671,9519; L0 2672,9515; L0 2672,9569; L0 2677,9586; L0 2678,9502; L0 2679,9478; L0 2679,9588; L0 2681,9563; L0 2682,9563; L0 2696,9514; L0 2697,9492; L0 2700,9483; L0 2700,9489; L0 2702,9517; L0 2702,9525; L0 2703,9483; L0 2704,9487; L0 2709,9479; L0 2710,9484; L0 2711,9485; L0 2713,9522; L0 2715,9482; L0 2718,9479; L0 2720,9502; L0 2722,9486; L0 2733,9494; L0 2737,9484; L0 2740,9502; L0 2740,9508; L0 2742,9489; L0 2743,9503; L0 2744,9503; L2 2626,9535; L2 2627,9545; L2 2628,9507; L2 2631,9583; L2 2633,9583; L2 2634,9483; L2 2634,9555; L2 2635,9508; L2 2636,9482; L2 2636,9506; L2 2638,9592; L2 2644,9567"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "dog_wild_2-identity"
 section = "identity"
-claim = "name 'Wild dog'; examine 'An unsuitable pet'; ops: 2=Attack; size 1; wander 10"
+claim = "name 'Wild dog'; ops: 2=Attack; size 1"
 sources = ["c-dog_wild_2"]
 status = "settled"
+
+[[facts]]
+id = "dog_wild_2-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 10"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "dog_wild_2-examine"
+section = "identity"
+claim = "Examine text \"An unsuitable pet.\"."
+sources = ["wiki-wild-dog"]
+status = "single"
+note = "647 server desc (not a 2011 source) is \"An unsuitable pet\": the same words with different case or punctuation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "dog_wild_2-combat"
 section = "combat"
-claim = "level 63; hitpoints 620; damagetype ^crush_style"
+claim = "level 63"
 sources = ["c-dog_wild_2"]
 status = "settled"
+
+[[facts]]
+id = "dog_wild_2-lp"
+section = "combat"
+claim = "Life points 620."
+sources = ["wiki-wild-dog"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 620"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "dog_wild_2-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "dog_wild_2-anims"
 section = "animations"
-claim = "bas bas_98; attack_anim dog_update_medium_dog_attack; defend_anim dog_update_medium_dog_defend; death_anim dog_update_medium_dog_death; attack_sound wolf_attack; defend_sound wolf_hit; death_sound wolf_death"
+claim = "bas bas_98"
 sources = ["c-dog_wild_2"]
 status = "settled"
 
 [[facts]]
+id = "dog_wild_2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim dog_update_medium_dog_attack; defend_anim dog_update_medium_dog_defend; death_anim dog_update_medium_dog_death; attack_sound wolf_attack; defend_sound wolf_hit; death_sound wolf_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
+
+[[facts]]
 id = "dog_wild_2-spawns"
 section = "spawns"
-claim = "51 spawn(s) in maps/n*.jm2 (level x,z): L0 2641,9488; L0 2643,9487; L0 2643,9519; L0 2643,9543; L0 2644,9516; L0 2646,9530; L0 2653,9488; L0 2657,9577; L0 2658,9546; L0 2659,9493; L0 2660,9497; L0 2660,9521; L0 2665,9527; L0 2670,9481; L0 2670,9516; L0 2671,9521; L0 2677,9501; L0 2683,9476; L0 2696,9492; L0 2697,9491; L0 2699,9499; L0 2699,9516; L0 2700,9489; L0 2703,9484; L0 2709,9524; L0 2710,9481; L0 2715,9478; L0 2716,9486; L0 2717,9480; L0 2726,9489; L0 2735,9481; L0 2739,9506; L0 2740,9497; L0 2744,9485; L0 2749,9487; L2 2629,9487; L2 2630,9515; L2 2632,9541; L2 2634,9512; L2 2635,9473; L2 2635,9559; L2 2636,9574; L2 2637,9510; L2 2638,9575; L2 2639,9592; L2 2641,9506; L2 2641,9559; L2 2642,9506; L2 2643,9566; L2 2648,9476; L2 2657,9474"
-sources = ["c-dog_wild_2"]
-status = "settled"
+claim = "Where dog_wild_2 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 51 spawn(s) in our maps/n*.jm2 (level x,z): L0 2641,9488; L0 2643,9487; L0 2643,9519; L0 2643,9543; L0 2644,9516; L0 2646,9530; L0 2653,9488; L0 2657,9577; L0 2658,9546; L0 2659,9493; L0 2660,9497; L0 2660,9521; L0 2665,9527; L0 2670,9481; L0 2670,9516; L0 2671,9521; L0 2677,9501; L0 2683,9476; L0 2696,9492; L0 2697,9491; L0 2699,9499; L0 2699,9516; L0 2700,9489; L0 2703,9484; L0 2709,9524; L0 2710,9481; L0 2715,9478; L0 2716,9486; L0 2717,9480; L0 2726,9489; L0 2735,9481; L0 2739,9506; L0 2740,9497; L0 2744,9485; L0 2749,9487; L2 2629,9487; L2 2630,9515; L2 2632,9541; L2 2634,9512; L2 2635,9473; L2 2635,9559; L2 2636,9574; L2 2637,9510; L2 2638,9575; L2 2639,9592; L2 2641,9506; L2 2641,9559; L2 2642,9506; L2 2643,9566; L2 2648,9476; L2 2657,9474"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "dog_wild-op2"

@@ -146,7 +146,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Enclave guard after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -163,31 +163,76 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "enclave_guard-identity"
 section = "identity"
-claim = "name 'Enclave guard'; examine 'Big and ugly looking.'; ops: 1=Talk-to, 2=Attack; size 2; wander 1; max range 3; respawn 24 ticks"
+claim = "name 'Enclave guard'; ops: 1=Talk-to, 2=Attack; size 2"
 sources = ["c-enclave_guard"]
 status = "settled"
+
+[[facts]]
+id = "enclave_guard-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 1; max range 3; respawn 24 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "enclave_guard-examine"
+section = "identity"
+claim = "Examine text \"Big and ugly looking.\"."
+sources = ["wiki-enclave-guard"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "enclave_guard-combat"
 section = "combat"
-claim = "level 83; hitpoints 800; attack 70; defence 70; strength 70; attackbonus 9; strengthbonus 13; stabdefence 13; slashdefence 24; crushdefence 19; damagetype ^crush_style"
+claim = "level 83; attackbonus 9; strengthbonus 13; stabdefence 13; slashdefence 24; crushdefence 19"
 sources = ["c-enclave_guard"]
 status = "settled"
+
+[[facts]]
+id = "enclave_guard-lp"
+section = "combat"
+claim = "Life points 800."
+sources = ["wiki-enclave-guard"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 800"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "enclave_guard-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 70; defence 70; strength 70; damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "enclave_guard-anims"
 section = "animations"
-claim = "bas bas_1477; attack_anim ogre_attack; defend_anim ogre_block; death_anim ogre_death; attack_sound mace_stab; defend_sound blade3_mail; death_sound giant_death"
+claim = "bas bas_1477"
 sources = ["c-enclave_guard"]
 status = "settled"
-note = "IMPL BUG: attack_anim ogre_attack is on skeleton base 321; the npc model is base 1905; defend_anim ogre_block is on skeleton base 321; the npc model is base 1905 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "enclave_guard-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: attack_anim ogre_attack is on skeleton base 321; the npc model is base 1905; defend_anim ogre_block is on skeleton base 321; the npc model is base 1905 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): attack_anim ogre_attack; defend_anim ogre_block; death_anim ogre_death; attack_sound mace_stab; defend_sound blade3_mail; death_sound giant_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "enclave_guard-spawns"
 section = "spawns"
-claim = "2 spawn(s) in maps/n*.jm2 (level x,z): L0 2507,3036; L0 2507,3040"
-sources = ["c-enclave_guard"]
-status = "settled"
+claim = "Where enclave_guard spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 2 spawn(s) in our maps/n*.jm2 (level x,z): L0 2507,3036; L0 2507,3040"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "enclave_guard-op1"

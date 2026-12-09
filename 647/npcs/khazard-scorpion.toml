@@ -42,36 +42,83 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Khazard scorpion after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "arena_scorpion-identity"
 section = "identity"
-claim = "name 'Khazard scorpion'; examine 'A large angry scorpion.'; ops: 2=Attack; size 3; max range 25; respawn 100 ticks; huntmode aggressive_melee; huntrange 2"
+claim = "name 'Khazard scorpion'; ops: 2=Attack; size 3"
 sources = ["c-arena_scorpion"]
 status = "settled"
+
+[[facts]]
+id = "arena_scorpion-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): max range 25; respawn 100 ticks; huntmode aggressive_melee; huntrange 2"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "arena_scorpion-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A large angry scorpion.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "arena_scorpion-combat"
 section = "combat"
-claim = "level 44; hitpoints 400; attack 40; defence 34; strength 39; stabdefence 5; slashdefence 15; crushdefence 15; rangedefence 5; damagetype ^stab_style"
+claim = "level 44; stabdefence 5; slashdefence 15; crushdefence 15; rangedefence 5"
 sources = ["c-arena_scorpion"]
 status = "settled"
+
+[[facts]]
+id = "arena_scorpion-lp"
+section = "combat"
+claim = "Life points."
+status = "unknown"
+note = "647 server config (not a 2011 source): hitpoints 400"
+needs = "a 2011 source for this npc's life points"
+sources = []
+
+[[facts]]
+id = "arena_scorpion-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 40; defence 34; strength 39; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "arena_scorpion-anims"
 section = "animations"
-claim = "bas bas_929; attack_anim scorpion_update_attack_tail; defend_anim scorpion_update_defend; death_anim scorpion_update_death; attack_sound scorpion_attack; defend_sound scorpion_hit; death_sound scorpion_death"
+claim = "bas bas_929"
 sources = ["c-arena_scorpion"]
 status = "settled"
 
 [[facts]]
+id = "arena_scorpion-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim scorpion_update_attack_tail; defend_anim scorpion_update_defend; death_anim scorpion_update_death; attack_sound scorpion_attack; defend_sound scorpion_hit; death_sound scorpion_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
+
+[[facts]]
 id = "arena_scorpion-spawns"
 section = "spawns"
-claim = "no spawn of arena_scorpion in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-arena_scorpion"]
-status = "settled"
+claim = "Where arena_scorpion spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of arena_scorpion in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[interactions]]
 id = "arena_scorpion-op2"

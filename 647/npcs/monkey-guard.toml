@@ -181,15 +181,24 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Monkey Guard after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "mm_monkey_guard-identity"
 section = "identity"
-claim = "name 'Monkey Guard'; examine 'A scimitar wielding ninja monkey.'; ops: 2=Attack; size 1"
+claim = "name 'Monkey Guard'; ops: 2=Attack; size 1"
 sources = ["c-mm_monkey_guard"]
 status = "settled"
+
+[[facts]]
+id = "mm_monkey_guard-examine"
+section = "identity"
+claim = "Examine text \"A huge brutish gorilla armoured with dangerous vambraces.\"."
+sources = ["wiki-monkey-guard"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A scimitar wielding ninja monkey.\"; the 2011 wiki writes \"A huge brutish gorilla armoured with dangerous vambraces.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "mm_monkey_guard-anims"
@@ -197,21 +206,49 @@ section = "animations"
 claim = "bas bas_177"
 sources = ["c-mm_monkey_guard"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 588; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 588; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 588 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "mm_monkey_guard-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 588; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 588; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 588 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "mm_monkey_guard-spawns"
 section = "spawns"
-claim = "no spawn of mm_monkey_guard in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-mm_monkey_guard"]
-status = "settled"
+claim = "Where mm_monkey_guard spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of mm_monkey_guard in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "mm_religious_guard-identity"
 section = "identity"
-claim = "name 'Monkey Guard'; examine 'A huge brutish gorilla armoured with dangerous looking vambraces.'; ops: 2=Attack; size 2; wander 5"
+claim = "name 'Monkey Guard'; ops: 2=Attack; size 2"
 sources = ["c-mm_religious_guard"]
 status = "settled"
+
+[[facts]]
+id = "mm_religious_guard-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 5"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "mm_religious_guard-examine"
+section = "identity"
+claim = "Examine text \"A huge brutish gorilla armoured with dangerous vambraces.\"."
+sources = ["wiki-monkey-guard"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A huge brutish gorilla armoured with dangerous looking vambraces.\"; the 2011 wiki writes \"A huge brutish gorilla armoured with dangerous vambraces.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "mm_religious_guard-anims"
@@ -219,21 +256,49 @@ section = "animations"
 claim = "bas bas_281"
 sources = ["c-mm_religious_guard"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 587; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 587; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 587 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "mm_religious_guard-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 587; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 587; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 587 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "mm_religious_guard-spawns"
 section = "spawns"
-claim = "9 spawn(s) in maps/n*.jm2 (level x,z): L0 2788,2778; L0 2793,2782; L0 2793,2789; L0 2795,2775; L0 2801,2782; L0 2801,2789; L1 2790,2790; L1 2797,2780; L1 2797,2791"
-sources = ["c-mm_religious_guard"]
-status = "settled"
+claim = "Where mm_religious_guard spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 9 spawn(s) in our maps/n*.jm2 (level x,z): L0 2788,2778; L0 2793,2782; L0 2793,2789; L0 2795,2775; L0 2801,2782; L0 2801,2789; L1 2790,2790; L1 2797,2780; L1 2797,2791"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "mm_religious_trapdoor_guard-identity"
 section = "identity"
-claim = "name 'Monkey Guard'; examine 'A huge brutish gorilla armoured with dangerous looking vambraces.'; ops: 2=Attack; size 2; wander 1"
+claim = "name 'Monkey Guard'; ops: 2=Attack; size 2"
 sources = ["c-mm_religious_trapdoor_guard"]
 status = "settled"
+
+[[facts]]
+id = "mm_religious_trapdoor_guard-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 1"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "mm_religious_trapdoor_guard-examine"
+section = "identity"
+claim = "Examine text \"A huge brutish gorilla armoured with dangerous vambraces.\"."
+sources = ["wiki-monkey-guard"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A huge brutish gorilla armoured with dangerous looking vambraces.\"; the 2011 wiki writes \"A huge brutish gorilla armoured with dangerous vambraces.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "mm_religious_trapdoor_guard-anims"
@@ -241,14 +306,24 @@ section = "animations"
 claim = "bas bas_281"
 sources = ["c-mm_religious_trapdoor_guard"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 587; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 587; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 587 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "mm_religious_trapdoor_guard-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 587; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 587; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 587 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "mm_religious_trapdoor_guard-spawns"
 section = "spawns"
-claim = "3 spawn(s) in maps/n*.jm2 (level x,z): L0 2803,2785; L0 2805,2783; L0 2805,2786"
-sources = ["c-mm_religious_trapdoor_guard"]
-status = "settled"
+claim = "Where mm_religious_trapdoor_guard spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 3 spawn(s) in our maps/n*.jm2 (level x,z): L0 2803,2785; L0 2805,2783; L0 2805,2786"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "apmeken_monkey_banana_follower-identity"
@@ -258,11 +333,22 @@ sources = ["c-apmeken_monkey_banana_follower"]
 status = "settled"
 
 [[facts]]
+id = "apmeken_monkey_banana_follower-examine"
+section = "identity"
+claim = "Examine text \"A huge brutish gorilla armoured with dangerous vambraces.\"."
+sources = ["wiki-monkey-guard"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "apmeken_monkey_banana_follower-spawns"
 section = "spawns"
-claim = "no spawn of apmeken_monkey_banana_follower in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-apmeken_monkey_banana_follower"]
-status = "settled"
+claim = "Where apmeken_monkey_banana_follower spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of apmeken_monkey_banana_follower in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[interactions]]
 id = "mm_monkey_guard-op2"

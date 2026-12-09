@@ -12,6 +12,14 @@ debugname = "doric_quest"
 code = ["content/647/scripts/quests/quest_doric/scripts"]
 
 [[sources]]
+id = "wiki-f2p-quest-list"
+kind = "wiki"
+ref = "List of quests/Free-to-play, revid 540834"
+date = "2011-04-16"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=540834"
+note = "Sets the members flag above: this quest is on the free-to-play list (cache quest configs carry no members flag)."
+
+[[sources]]
 id = "cache-quest"
 kind = "cache"
 ref = "quest:doric_quest"
@@ -58,7 +66,7 @@ impl = "content/647/scripts/quests/quest_doric/scripts/quest_doric.rs2:13"
 id = "req-members"
 section = "requirements"
 claim = "Free-to-play quest."
-sources = ["wiki-quest"]
+sources = ["wiki-quest", "wiki-f2p-quest-list"]
 status = "single"
 needs = "A second dated source (RuneHQ or Jagex KB on Wayback, or a recording on a free world); the cache quest has no members flag."
 
@@ -561,3 +569,173 @@ sources = []
 note = "289: https://www.youtube.com/watch?v=Smadil97tFc"
 status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
+
+# ---------- click table (every non-dialogue click) ----------
+[[sources]]
+id = "wiki-doric"
+kind = "wiki"
+ref = "Doric, revid 528833"
+date = "2011-05-18"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=528833"
+
+[[sources]]
+id = "wiki-anvil"
+kind = "wiki"
+ref = "Anvil, revid 519158"
+date = "2011-04-17"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=519158"
+
+[[interactions]]
+id = "doric-click-1"
+element = "loc:doric_anvil"
+action = "use an item on the anvil (cache has no op1-5; use-with only)"
+when = "doricquest = 0 (not started)"
+outcome = "The anvil cannot be used until the quest is complete; wording of the chat message is in no 2011 source we have."
+status = "single"
+note = "Wiki: the anvils 'can only be used after completing Doric's Quest'. Our message: \"You must complete Doric's Quest to use this anvil.\" (text unsourced)."
+needs = "a 2011 recording of using a bar on Doric's anvil before the quest, showing the message"
+impl = "content/647/scripts/skill_smithing/scripts/smithing/smithing.rs2:187"
+sources = ["wiki-doric", "wiki-anvil"]
+
+[[interactions]]
+id = "doric-click-2"
+element = "loc:doric_anvil"
+action = "use an item on the anvil"
+when = "doricquest = 10 (started, ores not handed in)"
+outcome = "The anvil cannot be used until the quest is complete."
+status = "single"
+note = "Wiki: use requires completing the quest. Our code gives the same message and does not start Doric's dialogue (commented out in the script)."
+needs = "a 2011 recording of using the anvil mid-quest"
+impl = "content/647/scripts/skill_smithing/scripts/smithing/smithing.rs2:194"
+sources = ["wiki-doric"]
+
+[[interactions]]
+id = "doric-click-3"
+element = "loc:doric_anvil"
+action = "use a bar on the anvil"
+when = "doricquest = 100 (complete)"
+outcome = "The normal smithing interface opens (see the Smithing spec)."
+status = "single"
+note = "Wiki: anvils usable after the quest."
+needs = "the Smithing spec's recording of the interface"
+impl = "content/647/scripts/skill_smithing/scripts/smithing/smithing.rs2:173"
+sources = ["wiki-doric"]
+
+[[interactions]]
+id = "doric-click-4"
+element = "loc:doric_anvil"
+action = "use a bar on the anvil without a hammer"
+when = "doricquest = 100, no hammer"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source showing the message for smithing without a hammer"
+impl = "content/647/scripts/skill_smithing/scripts/smithing/smithing.rs2:173"
+
+[[interactions]]
+id = "doric-click-5"
+element = "npc:doric"
+action = "quest start: bronze pickaxe given"
+when = "doricquest 0 -> 10, free inventory slot"
+outcome = "Doric hands the player a bronze pickaxe and asks for 6 clay, 4 copper ore, 2 iron ore."
+status = "single"
+note = "Wiki: 'He will hand you a bronze pickaxe.'"
+needs = "a recording showing the hand-over"
+impl = "content/647/scripts/quests/quest_doric/scripts/quest_doric.rs2:76"
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "doric-click-6"
+element = "npc:doric"
+action = "quest start: bronze pickaxe given"
+when = "doricquest 0 -> 10, inventory full"
+outcome = "unknown"
+status = "unknown"
+note = "Our code drops the pickaxe at the player's feet (from Void, not a 2011 source)."
+needs = "a 2011 source showing what happens to the pickaxe with a full inventory"
+impl = "content/647/scripts/quests/quest_doric/scripts/quest_doric.rs2:76"
+
+[[interactions]]
+id = "doric-click-7"
+element = "npc:doric"
+action = "hand in ores (via Talk-to)"
+when = "doricquest = 10, carrying 6 clay, 4 copper ore, 2 iron ore (unnoted)"
+outcome = "The ores are taken and the quest completes."
+status = "single"
+note = "Wiki: 'If you have the ores with you when you start the quest, simply talk to Doric again after he asks for the materials.'"
+needs = "a recording of the hand-in"
+impl = "content/647/scripts/quests/quest_doric/scripts/quest_doric.rs2:108"
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "doric-click-8"
+element = "npc:doric"
+action = "hand in ores (via Talk-to)"
+when = "doricquest = 10, ores noted or fewer than 6 clay / 4 copper / 2 iron"
+outcome = "Doric does not accept them; nothing is taken and the quest does not complete."
+status = "single"
+note = "Wiki: 'The ores have to be unnoted or Doric will not accept them.' Our check counts only unnoted ids."
+needs = "a recording of the dialogue with items missing"
+impl = "content/647/scripts/quests/quest_doric/scripts/quest_doric.rs2:108"
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "doric-click-9"
+element = "scroll"
+action = "quest-complete scroll"
+when = "doricquest becomes 100"
+outcome = "Rewards: 1 Quest Point, 180 coins, 1300 Mining experience, use of Doric's anvils."
+status = "single"
+note = "Wiki reward list. Our stat_advance(mining, 13000) is in tenths of xp = 1300 xp. Scroll title and model are in no source we hold."
+needs = "a 2011 recording of the scroll interface"
+impl = "content/647/scripts/quests/quest_doric/scripts/quest_doric.rs2:135"
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "doric-click-10"
+element = "scroll"
+action = "quest-complete: 180 coins with a full inventory"
+when = "doricquest becomes 100, no free slot"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source showing how the 180 coins are given with a full inventory"
+impl = "content/647/scripts/quests/quest_doric/scripts/quest_doric.rs2:135"
+
+[[interactions]]
+id = "doric-click-11"
+element = "journal"
+action = "quest list: Doric's Quest"
+when = "doricquest = 0"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 recording of the journal text before the quest"
+impl = "content/647/scripts/quests/quest_doric/scripts/doric_journal.rs2:12"
+
+[[interactions]]
+id = "doric-click-12"
+element = "journal"
+action = "quest list: Doric's Quest"
+when = "doricquest = 10"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 recording of the in-progress journal"
+impl = "content/647/scripts/quests/quest_doric/scripts/doric_journal.rs2:19"
+
+[[interactions]]
+id = "doric-click-13"
+element = "journal"
+action = "quest list: Doric's Quest"
+when = "doricquest = 100"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 recording of the completed journal"
+impl = "content/647/scripts/quests/quest_doric/scripts/doric_journal.rs2:27"
+
+[[interactions]]
+id = "doric-click-14"
+element = "npc:doric"
+action = "op1 Talk-to while holding an easy clue scroll (members worlds)"
+when = "map_members and Treasure Trails easy clue obj"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for the Treasure Trails Doric clue step"
+impl = "content/647/scripts/quests/quest_doric/scripts/quest_doric.rs2:15"

@@ -313,36 +313,82 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Penguin after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "penguin-identity"
 section = "identity"
-claim = "name 'Penguin'; examine 'An inhabitant of icy regions.'; ops: 2=Attack; size 1; wander 3; max range 5; respawn 60 ticks"
+claim = "name 'Penguin'; ops: 2=Attack; size 1"
 sources = ["c-penguin"]
 status = "settled"
+
+[[facts]]
+id = "penguin-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 3; max range 5; respawn 60 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "penguin-examine"
+section = "identity"
+claim = "Examine text \"An inhabitant of icy regions.\"."
+sources = ["wiki-penguin"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "penguin-combat"
 section = "combat"
-claim = "level 2; hitpoints 40; defence 2; strength 2; damagetype ^stab_style"
+claim = "level 2"
 sources = ["c-penguin"]
 status = "settled"
+
+[[facts]]
+id = "penguin-lp"
+section = "combat"
+claim = "Life points 40."
+sources = ["wiki-penguin"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 40"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "penguin-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): defence 2; strength 2; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "penguin-anims"
 section = "animations"
-claim = "bas bas_90; attack_anim penguin_attack; defend_anim penguin_block; death_anim penguin_death; attack_sound penguin_attack; defend_sound penguin_hit; death_sound penguin_death"
+claim = "bas bas_90"
 sources = ["c-penguin"]
 status = "settled"
 
 [[facts]]
+id = "penguin-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim penguin_attack; defend_anim penguin_block; death_anim penguin_death; attack_sound penguin_attack; defend_sound penguin_hit; death_sound penguin_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
+
+[[facts]]
 id = "penguin-spawns"
 section = "spawns"
-claim = "37 spawn(s) in maps/n*.jm2 (level x,z): L0 2499,3893; L0 2499,3896; L0 2500,3895; L0 2501,3896; L0 2501,3897; L0 2503,3898; L0 2505,3897; L0 2505,3899; L0 2579,3908; L0 2580,3910; L0 2581,3912; L0 2581,3915; L0 2581,3916; L0 2582,3908; L0 2583,3916; L0 2584,3907; L0 2584,3910; L0 2584,3913; L0 2584,3914; L0 2585,3918; L0 2586,3908; L0 2586,3911; L0 2586,3916; L0 2587,3913; L0 2587,3917; L0 2588,3907; L0 2588,3910; L0 2588,3915; L0 2590,3911; L0 2590,3914; L0 2590,3917; L0 2591,3908; L0 2592,3269; L0 2593,3909; L0 2593,3911; L0 2594,3271; L0 2596,3269"
-sources = ["c-penguin"]
-status = "settled"
+claim = "Where penguin spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 37 spawn(s) in our maps/n*.jm2 (level x,z): L0 2499,3893; L0 2499,3896; L0 2500,3895; L0 2501,3896; L0 2501,3897; L0 2503,3898; L0 2505,3897; L0 2505,3899; L0 2579,3908; L0 2580,3910; L0 2581,3912; L0 2581,3915; L0 2581,3916; L0 2582,3908; L0 2583,3916; L0 2584,3907; L0 2584,3910; L0 2584,3913; L0 2584,3914; L0 2585,3918; L0 2586,3908; L0 2586,3911; L0 2586,3916; L0 2587,3913; L0 2587,3917; L0 2588,3907; L0 2588,3910; L0 2588,3915; L0 2590,3911; L0 2590,3914; L0 2590,3917; L0 2591,3908; L0 2592,3269; L0 2593,3909; L0 2593,3911; L0 2594,3271; L0 2596,3269; rs-pack also packs the n group of square(s) 40_51 into the client maps archive (listed in pack/map.pack), and those group ids come from the 2011 cache index, but the text was committed in the 647 import and is not checked against the 2011 data"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "peng_generic-identity"
@@ -352,67 +398,158 @@ sources = ["c-peng_generic"]
 status = "settled"
 
 [[facts]]
+id = "peng_generic-examine"
+section = "identity"
+claim = "Examine text \"An inhabitant of icy regions.\"."
+sources = ["wiki-penguin"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "peng_generic-spawns"
 section = "spawns"
-claim = "3 spawn(s) in maps/n*.jm2 (level x,z): L0 2655,10389; L0 2655,10402; L0 2660,10378"
-sources = ["c-peng_generic"]
-status = "settled"
+claim = "Where peng_generic spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 3 spawn(s) in our maps/n*.jm2 (level x,z): L0 2655,10389; L0 2655,10402; L0 2660,10378"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "peng_zoo-identity"
 section = "identity"
-claim = "name 'Penguin'; ops: 1=Talk-to; size 1; wander 0"
+claim = "name 'Penguin'; ops: 1=Talk-to; size 1"
 sources = ["c-peng_zoo"]
 status = "settled"
+
+[[facts]]
+id = "peng_zoo-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "peng_zoo-examine"
+section = "identity"
+claim = "Examine text \"An inhabitant of icy regions.\"."
+sources = ["wiki-penguin"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "peng_zoo-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 2596,3270"
-sources = ["c-peng_zoo"]
-status = "settled"
+claim = "Where peng_zoo spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 2596,3270; rs-pack also packs the n group of square(s) 40_51 into the client maps archive (listed in pack/map.pack), and those group ids come from the 2011 cache index, but the text was committed in the 647 import and is not checked against the 2011 data"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "peng_starjump-identity"
 section = "identity"
-claim = "name 'Penguin'; ops: none; size 1; wander 0"
+claim = "name 'Penguin'; ops: none; size 1"
 sources = ["c-peng_starjump"]
 status = "settled"
+
+[[facts]]
+id = "peng_starjump-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "peng_starjump-examine"
+section = "identity"
+claim = "Examine text \"An inhabitant of icy regions.\"."
+sources = ["wiki-penguin"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "peng_starjump-spawns"
 section = "spawns"
-claim = "12 spawn(s) in maps/n*.jm2 (level x,z): L1 2633,4039; L1 2633,4040; L1 2633,4041; L1 2633,4042; L1 2633,4043; L1 2633,4044; L1 2634,4039; L1 2634,4040; L1 2634,4041; L1 2634,4042; L1 2634,4043; L1 2634,4044"
-sources = ["c-peng_starjump"]
-status = "settled"
+claim = "Where peng_starjump spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 12 spawn(s) in our maps/n*.jm2 (level x,z): L1 2633,4039; L1 2633,4040; L1 2633,4041; L1 2633,4042; L1 2633,4043; L1 2633,4044; L1 2634,4039; L1 2634,4040; L1 2634,4041; L1 2634,4042; L1 2634,4043; L1 2634,4044"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "peng_situps-identity"
 section = "identity"
-claim = "name 'Penguin'; ops: none; size 1; wander 0"
+claim = "name 'Penguin'; ops: none; size 1"
 sources = ["c-peng_situps"]
 status = "settled"
+
+[[facts]]
+id = "peng_situps-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "peng_situps-examine"
+section = "identity"
+claim = "Examine text \"An inhabitant of icy regions.\"."
+sources = ["wiki-penguin"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "peng_situps-spawns"
 section = "spawns"
-claim = "12 spawn(s) in maps/n*.jm2 (level x,z): L1 2636,4037; L1 2636,4038; L1 2637,4037; L1 2637,4038; L1 2638,4037; L1 2638,4038; L1 2639,4037; L1 2639,4038; L1 2640,4037; L1 2640,4038; L1 2641,4037; L1 2641,4038"
-sources = ["c-peng_situps"]
-status = "settled"
+claim = "Where peng_situps spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 12 spawn(s) in our maps/n*.jm2 (level x,z): L1 2636,4037; L1 2636,4038; L1 2637,4037; L1 2637,4038; L1 2638,4037; L1 2638,4038; L1 2639,4037; L1 2639,4038; L1 2640,4037; L1 2640,4038; L1 2641,4037; L1 2641,4038"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "peng_pushups-identity"
 section = "identity"
-claim = "name 'Penguin'; ops: none; size 1; wander 0"
+claim = "name 'Penguin'; ops: none; size 1"
 sources = ["c-peng_pushups"]
 status = "settled"
 
 [[facts]]
+id = "peng_pushups-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "peng_pushups-examine"
+section = "identity"
+claim = "Examine text \"An inhabitant of icy regions.\"."
+sources = ["wiki-penguin"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "peng_pushups-spawns"
 section = "spawns"
-claim = "12 spawn(s) in maps/n*.jm2 (level x,z): L1 2636,4045; L1 2636,4046; L1 2637,4045; L1 2637,4046; L1 2638,4045; L1 2638,4046; L1 2639,4045; L1 2639,4046; L1 2640,4045; L1 2640,4046; L1 2641,4045; L1 2641,4046"
-sources = ["c-peng_pushups"]
-status = "settled"
+claim = "Where peng_pushups spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 12 spawn(s) in our maps/n*.jm2 (level x,z): L1 2636,4045; L1 2636,4046; L1 2637,4045; L1 2637,4046; L1 2638,4045; L1 2638,4046; L1 2639,4045; L1 2639,4046; L1 2640,4045; L1 2640,4046; L1 2641,4045; L1 2641,4046"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "lore_penguin_1-identity"
@@ -422,11 +559,22 @@ sources = ["c-lore_penguin_1"]
 status = "settled"
 
 [[facts]]
+id = "lore_penguin_1-examine"
+section = "identity"
+claim = "Examine text \"An inhabitant of icy regions.\"."
+sources = ["wiki-penguin"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "lore_penguin_1-spawns"
 section = "spawns"
-claim = "no spawn of lore_penguin_1 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-lore_penguin_1"]
-status = "settled"
+claim = "Where lore_penguin_1 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of lore_penguin_1 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "lore_penguin_slide_1-identity"
@@ -436,11 +584,22 @@ sources = ["c-lore_penguin_slide_1"]
 status = "settled"
 
 [[facts]]
+id = "lore_penguin_slide_1-examine"
+section = "identity"
+claim = "Examine text \"An inhabitant of icy regions.\"."
+sources = ["wiki-penguin"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "lore_penguin_slide_1-spawns"
 section = "spawns"
-claim = "no spawn of lore_penguin_slide_1 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-lore_penguin_slide_1"]
-status = "settled"
+claim = "Where lore_penguin_slide_1 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of lore_penguin_slide_1 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "lore_penguin_2-identity"
@@ -450,11 +609,22 @@ sources = ["c-lore_penguin_2"]
 status = "settled"
 
 [[facts]]
+id = "lore_penguin_2-examine"
+section = "identity"
+claim = "Examine text \"An inhabitant of icy regions.\"."
+sources = ["wiki-penguin"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "lore_penguin_2-spawns"
 section = "spawns"
-claim = "no spawn of lore_penguin_2 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-lore_penguin_2"]
-status = "settled"
+claim = "Where lore_penguin_2 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of lore_penguin_2 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "lore_penguin_slide_2-identity"
@@ -464,11 +634,22 @@ sources = ["c-lore_penguin_slide_2"]
 status = "settled"
 
 [[facts]]
+id = "lore_penguin_slide_2-examine"
+section = "identity"
+claim = "Examine text \"An inhabitant of icy regions.\"."
+sources = ["wiki-penguin"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "lore_penguin_slide_2-spawns"
 section = "spawns"
-claim = "no spawn of lore_penguin_slide_2 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-lore_penguin_slide_2"]
-status = "settled"
+claim = "Where lore_penguin_slide_2 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of lore_penguin_slide_2 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "lore_penguin_3-identity"
@@ -478,11 +659,22 @@ sources = ["c-lore_penguin_3"]
 status = "settled"
 
 [[facts]]
+id = "lore_penguin_3-examine"
+section = "identity"
+claim = "Examine text \"An inhabitant of icy regions.\"."
+sources = ["wiki-penguin"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "lore_penguin_3-spawns"
 section = "spawns"
-claim = "no spawn of lore_penguin_3 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-lore_penguin_3"]
-status = "settled"
+claim = "Where lore_penguin_3 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of lore_penguin_3 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "lore_penguin_slide_3-identity"
@@ -492,11 +684,22 @@ sources = ["c-lore_penguin_slide_3"]
 status = "settled"
 
 [[facts]]
+id = "lore_penguin_slide_3-examine"
+section = "identity"
+claim = "Examine text \"An inhabitant of icy regions.\"."
+sources = ["wiki-penguin"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "lore_penguin_slide_3-spawns"
 section = "spawns"
-claim = "no spawn of lore_penguin_slide_3 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-lore_penguin_slide_3"]
-status = "settled"
+claim = "Where lore_penguin_slide_3 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of lore_penguin_slide_3 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "peng_spy_0-identity"
@@ -506,11 +709,22 @@ sources = ["c-peng_spy_0"]
 status = "settled"
 
 [[facts]]
+id = "peng_spy_0-examine"
+section = "identity"
+claim = "Examine text \"An inhabitant of icy regions.\"."
+sources = ["wiki-penguin"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "peng_spy_0-spawns"
 section = "spawns"
-claim = "no spawn of peng_spy_0 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-peng_spy_0"]
-status = "settled"
+claim = "Where peng_spy_0 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of peng_spy_0 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "peng_spy_1-identity"
@@ -520,11 +734,22 @@ sources = ["c-peng_spy_1"]
 status = "settled"
 
 [[facts]]
+id = "peng_spy_1-examine"
+section = "identity"
+claim = "Examine text \"An inhabitant of icy regions.\"."
+sources = ["wiki-penguin"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "peng_spy_1-spawns"
 section = "spawns"
-claim = "no spawn of peng_spy_1 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-peng_spy_1"]
-status = "settled"
+claim = "Where peng_spy_1 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of peng_spy_1 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "peng_spy_2-identity"
@@ -534,11 +759,22 @@ sources = ["c-peng_spy_2"]
 status = "settled"
 
 [[facts]]
+id = "peng_spy_2-examine"
+section = "identity"
+claim = "Examine text \"An inhabitant of icy regions.\"."
+sources = ["wiki-penguin"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "peng_spy_2-spawns"
 section = "spawns"
-claim = "no spawn of peng_spy_2 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-peng_spy_2"]
-status = "settled"
+claim = "Where peng_spy_2 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of peng_spy_2 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "peng_spy_3-identity"
@@ -548,11 +784,22 @@ sources = ["c-peng_spy_3"]
 status = "settled"
 
 [[facts]]
+id = "peng_spy_3-examine"
+section = "identity"
+claim = "Examine text \"An inhabitant of icy regions.\"."
+sources = ["wiki-penguin"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "peng_spy_3-spawns"
 section = "spawns"
-claim = "no spawn of peng_spy_3 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-peng_spy_3"]
-status = "settled"
+claim = "Where peng_spy_3 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of peng_spy_3 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "peng_spy_4-identity"
@@ -562,11 +809,22 @@ sources = ["c-peng_spy_4"]
 status = "settled"
 
 [[facts]]
+id = "peng_spy_4-examine"
+section = "identity"
+claim = "Examine text \"An inhabitant of icy regions.\"."
+sources = ["wiki-penguin"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "peng_spy_4-spawns"
 section = "spawns"
-claim = "no spawn of peng_spy_4 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-peng_spy_4"]
-status = "settled"
+claim = "Where peng_spy_4 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of peng_spy_4 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "peng_spy_5-identity"
@@ -576,11 +834,22 @@ sources = ["c-peng_spy_5"]
 status = "settled"
 
 [[facts]]
+id = "peng_spy_5-examine"
+section = "identity"
+claim = "Examine text \"An inhabitant of icy regions.\"."
+sources = ["wiki-penguin"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "peng_spy_5-spawns"
 section = "spawns"
-claim = "no spawn of peng_spy_5 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-peng_spy_5"]
-status = "settled"
+claim = "Where peng_spy_5 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of peng_spy_5 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "peng_spy_6-identity"
@@ -590,11 +859,22 @@ sources = ["c-peng_spy_6"]
 status = "settled"
 
 [[facts]]
+id = "peng_spy_6-examine"
+section = "identity"
+claim = "Examine text \"An inhabitant of icy regions.\"."
+sources = ["wiki-penguin"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "peng_spy_6-spawns"
 section = "spawns"
-claim = "no spawn of peng_spy_6 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-peng_spy_6"]
-status = "settled"
+claim = "Where peng_spy_6 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of peng_spy_6 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "peng_spy_7-identity"
@@ -604,11 +884,22 @@ sources = ["c-peng_spy_7"]
 status = "settled"
 
 [[facts]]
+id = "peng_spy_7-examine"
+section = "identity"
+claim = "Examine text \"An inhabitant of icy regions.\"."
+sources = ["wiki-penguin"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "peng_spy_7-spawns"
 section = "spawns"
-claim = "no spawn of peng_spy_7 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-peng_spy_7"]
-status = "settled"
+claim = "Where peng_spy_7 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of peng_spy_7 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "peng_spy_8-identity"
@@ -618,11 +909,22 @@ sources = ["c-peng_spy_8"]
 status = "settled"
 
 [[facts]]
+id = "peng_spy_8-examine"
+section = "identity"
+claim = "Examine text \"An inhabitant of icy regions.\"."
+sources = ["wiki-penguin"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "peng_spy_8-spawns"
 section = "spawns"
-claim = "no spawn of peng_spy_8 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-peng_spy_8"]
-status = "settled"
+claim = "Where peng_spy_8 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of peng_spy_8 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "peng_spy_9-identity"
@@ -632,11 +934,22 @@ sources = ["c-peng_spy_9"]
 status = "settled"
 
 [[facts]]
+id = "peng_spy_9-examine"
+section = "identity"
+claim = "Examine text \"An inhabitant of icy regions.\"."
+sources = ["wiki-penguin"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "peng_spy_9-spawns"
 section = "spawns"
-claim = "no spawn of peng_spy_9 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-peng_spy_9"]
-status = "settled"
+claim = "Where peng_spy_9 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of peng_spy_9 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "peng_rak_penguin_pufferfish-identity"
@@ -646,11 +959,22 @@ sources = ["c-peng_rak_penguin_pufferfish"]
 status = "settled"
 
 [[facts]]
+id = "peng_rak_penguin_pufferfish-examine"
+section = "identity"
+claim = "Examine text \"An inhabitant of icy regions.\"."
+sources = ["wiki-penguin"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "peng_rak_penguin_pufferfish-spawns"
 section = "spawns"
-claim = "no spawn of peng_rak_penguin_pufferfish in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-peng_rak_penguin_pufferfish"]
-status = "settled"
+claim = "Where peng_rak_penguin_pufferfish spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of peng_rak_penguin_pufferfish in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "peng_rak_penguin_octopus-identity"
@@ -660,11 +984,22 @@ sources = ["c-peng_rak_penguin_octopus"]
 status = "settled"
 
 [[facts]]
+id = "peng_rak_penguin_octopus-examine"
+section = "identity"
+claim = "Examine text \"An inhabitant of icy regions.\"."
+sources = ["wiki-penguin"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "peng_rak_penguin_octopus-spawns"
 section = "spawns"
-claim = "no spawn of peng_rak_penguin_octopus in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-peng_rak_penguin_octopus"]
-status = "settled"
+claim = "Where peng_rak_penguin_octopus spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of peng_rak_penguin_octopus in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "peng_rak_penguin_stingray-identity"
@@ -674,11 +1009,22 @@ sources = ["c-peng_rak_penguin_stingray"]
 status = "settled"
 
 [[facts]]
+id = "peng_rak_penguin_stingray-examine"
+section = "identity"
+claim = "Examine text \"An inhabitant of icy regions.\"."
+sources = ["wiki-penguin"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "peng_rak_penguin_stingray-spawns"
 section = "spawns"
-claim = "no spawn of peng_rak_penguin_stingray in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-peng_rak_penguin_stingray"]
-status = "settled"
+claim = "Where peng_rak_penguin_stingray spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of peng_rak_penguin_stingray in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "peng_rak_penguin_monkfish-identity"
@@ -688,11 +1034,22 @@ sources = ["c-peng_rak_penguin_monkfish"]
 status = "settled"
 
 [[facts]]
+id = "peng_rak_penguin_monkfish-examine"
+section = "identity"
+claim = "Examine text \"An inhabitant of icy regions.\"."
+sources = ["wiki-penguin"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "peng_rak_penguin_monkfish-spawns"
 section = "spawns"
-claim = "no spawn of peng_rak_penguin_monkfish in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-peng_rak_penguin_monkfish"]
-status = "settled"
+claim = "Where peng_rak_penguin_monkfish spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of peng_rak_penguin_monkfish in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "hunting_boxtrap_penguin-identity"
@@ -702,11 +1059,22 @@ sources = ["c-hunting_boxtrap_penguin"]
 status = "settled"
 
 [[facts]]
+id = "hunting_boxtrap_penguin-examine"
+section = "identity"
+claim = "Examine text \"An inhabitant of icy regions.\"."
+sources = ["wiki-penguin"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "hunting_boxtrap_penguin-spawns"
 section = "spawns"
-claim = "9 spawn(s) in maps/n*.jm2 (level x,z): L1 2708,4001; L1 2708,4004; L1 2711,4001; L1 2712,3998; L1 2715,4001; L1 2732,4025; L1 2735,4022; L1 2738,4024; L1 2739,4020"
-sources = ["c-hunting_boxtrap_penguin"]
-status = "settled"
+claim = "Where hunting_boxtrap_penguin spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 9 spawn(s) in our maps/n*.jm2 (level x,z): L1 2708,4001; L1 2708,4004; L1 2711,4001; L1 2712,3998; L1 2715,4001; L1 2732,4025; L1 2735,4022; L1 2738,4024; L1 2739,4020"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "hunting_deadfall_penguin-identity"
@@ -716,11 +1084,22 @@ sources = ["c-hunting_deadfall_penguin"]
 status = "settled"
 
 [[facts]]
+id = "hunting_deadfall_penguin-examine"
+section = "identity"
+claim = "Examine text \"An inhabitant of icy regions.\"."
+sources = ["wiki-penguin"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "hunting_deadfall_penguin-spawns"
 section = "spawns"
-claim = "17 spawn(s) in maps/n*.jm2 (level x,z): L1 2691,4015; L1 2693,4016; L1 2694,4021; L1 2694,4024; L1 2698,4025; L1 2699,4027; L1 2703,4025; L1 2704,4000; L1 2708,3999; L1 2720,3996; L1 2723,3996; L1 2725,3998; L1 2734,4028; L1 2739,4022; L1 2744,4009; L1 2745,4014; L1 2748,4011"
-sources = ["c-hunting_deadfall_penguin"]
-status = "settled"
+claim = "Where hunting_deadfall_penguin spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 17 spawn(s) in our maps/n*.jm2 (level x,z): L1 2691,4015; L1 2693,4016; L1 2694,4021; L1 2694,4024; L1 2698,4025; L1 2699,4027; L1 2703,4025; L1 2704,4000; L1 2708,3999; L1 2720,3996; L1 2723,3996; L1 2725,3998; L1 2734,4028; L1 2739,4022; L1 2744,4009; L1 2745,4014; L1 2748,4011"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "hunting_net_penguin-identity"
@@ -730,11 +1109,22 @@ sources = ["c-hunting_net_penguin"]
 status = "settled"
 
 [[facts]]
+id = "hunting_net_penguin-examine"
+section = "identity"
+claim = "Examine text \"An inhabitant of icy regions.\"."
+sources = ["wiki-penguin"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "hunting_net_penguin-spawns"
 section = "spawns"
-claim = "12 spawn(s) in maps/n*.jm2 (level x,z): L1 2705,4002; L1 2709,4003; L1 2712,4002; L1 2716,3998; L1 2729,4012; L1 2733,4021; L1 2735,4013; L1 2735,4025; L1 2736,4016; L1 2737,4023; L1 2738,4010; L1 2740,4013"
-sources = ["c-hunting_net_penguin"]
-status = "settled"
+claim = "Where hunting_net_penguin spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 12 spawn(s) in our maps/n*.jm2 (level x,z): L1 2705,4002; L1 2709,4003; L1 2712,4002; L1 2716,3998; L1 2729,4012; L1 2733,4021; L1 2735,4013; L1 2735,4025; L1 2736,4016; L1 2737,4023; L1 2738,4010; L1 2740,4013"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "penguin_9233-identity"
@@ -744,11 +1134,22 @@ sources = ["c-penguin_9233"]
 status = "settled"
 
 [[facts]]
+id = "penguin_9233-examine"
+section = "identity"
+claim = "Examine text \"An inhabitant of icy regions.\"."
+sources = ["wiki-penguin"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "penguin_9233-spawns"
 section = "spawns"
-claim = "no spawn of penguin_9233 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-penguin_9233"]
-status = "settled"
+claim = "Where penguin_9233 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of penguin_9233 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "penguin_9234-identity"
@@ -758,11 +1159,22 @@ sources = ["c-penguin_9234"]
 status = "settled"
 
 [[facts]]
+id = "penguin_9234-examine"
+section = "identity"
+claim = "Examine text \"An inhabitant of icy regions.\"."
+sources = ["wiki-penguin"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "penguin_9234-spawns"
 section = "spawns"
-claim = "no spawn of penguin_9234 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-penguin_9234"]
-status = "settled"
+claim = "Where penguin_9234 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of penguin_9234 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "penguin_9235-identity"
@@ -772,11 +1184,22 @@ sources = ["c-penguin_9235"]
 status = "settled"
 
 [[facts]]
+id = "penguin_9235-examine"
+section = "identity"
+claim = "Examine text \"An inhabitant of icy regions.\"."
+sources = ["wiki-penguin"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "penguin_9235-spawns"
 section = "spawns"
-claim = "no spawn of penguin_9235 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-penguin_9235"]
-status = "settled"
+claim = "Where penguin_9235 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of penguin_9235 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[interactions]]
 id = "penguin-op2"

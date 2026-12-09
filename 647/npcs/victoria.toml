@@ -14,6 +14,20 @@ id = "c-fai_lumbridge_victoria"
 kind = "cache"
 ref = "npc:fai_lumbridge_victoria"
 
+[[sources]]
+id = "wiki-victoria-560310"
+kind = "wiki"
+ref = "Victoria, revid 560310"
+date = "2011-05-18"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=560310"
+
+[[sources]]
+id = "wiki-game-controls-533770"
+kind = "wiki"
+ref = "Game controls, revid 533770"
+date = "2011-04-29"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=533770"
+
 [[facts]]
 id = "edge-aggression"
 section = "edge_cases"
@@ -25,41 +39,50 @@ sources = []
 [[facts]]
 id = "edge-multicombat"
 section = "edge_cases"
-claim = "How Victoria behaves in multi-way combat, with several attackers and when its target logs out"
-status = "unknown"
-needs = "a dated 2011 source"
-sources = []
+claim = "The 647 cache gives no Attack option and no multinpc to npc:fai_lumbridge_victoria (fai_lumbridge_victoria: op1=Talk-to), so players cannot fight it and multi-way combat does not arise from player combat."
+status = "settled"
+sources = ["c-fai_lumbridge_victoria"]
 
 [[facts]]
 id = "edge-respawn"
 section = "edge_cases"
-claim = "Observed 2011 respawn time of Victoria after death"
-status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
-sources = []
+claim = "The 647 cache gives no Attack option and no multinpc to npc:fai_lumbridge_victoria (fai_lumbridge_victoria: op1=Talk-to), so players cannot fight it and a respawn after being killed does not arise from player combat."
+status = "settled"
+sources = ["c-fai_lumbridge_victoria"]
 
 [[facts]]
 id = "fai_lumbridge_victoria-identity"
 section = "identity"
-claim = "name 'Victoria'; examine 'She seems to be stressed.'; ops: 1=Talk-to; size 1"
+claim = "name 'Victoria'; ops: 1=Talk-to; size 1"
 sources = ["c-fai_lumbridge_victoria"]
 status = "settled"
 
 [[facts]]
+id = "fai_lumbridge_victoria-examine"
+section = "identity"
+claim = "2011 wiki infobox examine for Victoria: \"She seems to be stressed.\""
+status = "single"
+note = "647 server desc (not a 2011 source): \"She seems to be stressed.\"; matches the wiki"
+needs = "a dated 2011 recording or Wayback page showing this examine text"
+sources = ["wiki-victoria-560310"]
+
+[[facts]]
 id = "fai_lumbridge_victoria-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 3231,3207"
-sources = ["c-fai_lumbridge_victoria"]
-status = "settled"
+claim = "2011 wiki Victoria location: Southern Lumbridge, right beside Bob's Brilliant Axes"
+status = "single"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 3231,3207"
+needs = "tile coordinates: a dated 2011 recording or map of the spawn"
+sources = ["wiki-victoria-560310"]
 
 [[interactions]]
 id = "fai_lumbridge_victoria-op1"
 element = "npc:fai_lumbridge_victoria"
 action = "op1 Talk-to"
-outcome = "unknown"
-status = "unknown"
+outcome = "The cache gives this npc a Talk-to option. The wiki \"Game controls\" page lists \"Talk to\" as the click on an NPC and says responses to NPCs are \"selected from a menu\". The dialogue lines have no 2011 source here."
+status = "settled"
 note = "cache op1=Talk-to"
-needs = "a 2011 source showing what 'Talk-to' on this npc did"
 impl_gap = "no [opnpc1,fai_lumbridge_victoria], [opnpc1,_] or [opnpc1,_] handler; the engine sets the interaction up (rs-engine/src/handlers/opnpc.rs:143) and no script runs"
 gapkind = "no [opnpc1] handler"
-sources = []
+sources = ["wiki-game-controls-533770", "c-fai_lumbridge_victoria"]
+

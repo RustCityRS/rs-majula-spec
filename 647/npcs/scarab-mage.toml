@@ -159,15 +159,24 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Scarab mage after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "contact_insectoid_mage-identity"
 section = "identity"
-claim = "name 'Scarab mage'; examine 'Part scarab, part human.'; ops: 2=Attack; size 1"
+claim = "name 'Scarab mage'; ops: 2=Attack; size 1"
 sources = ["c-contact_insectoid_mage"]
 status = "settled"
+
+[[facts]]
+id = "contact_insectoid_mage-examine"
+section = "identity"
+claim = "Examine text \"Part scarab, part man.\"."
+sources = ["wiki-scarab-mage"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"Part scarab, part human.\"; the 2011 wiki writes \"Part scarab, part man.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "contact_insectoid_mage-anims"
@@ -175,21 +184,40 @@ section = "animations"
 claim = "bas bas_245"
 sources = ["c-contact_insectoid_mage"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1761; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1761; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1761 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "contact_insectoid_mage-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1761; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1761; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1761 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "contact_insectoid_mage-spawns"
 section = "spawns"
-claim = "28 spawn(s) in maps/n*.jm2 (level x,z): L0 3273,9263; L0 3275,9226; L0 3276,9248; L0 3279,9222; L0 3282,9244; L0 3282,9273; L0 3286,9227; L0 3288,9265; L0 3296,9248; L0 3297,9232; L0 3298,9225; L0 3300,9241; L0 3301,9252; L0 3303,9235; L0 3309,9224; L0 3309,9265; L0 3316,9255; L0 3317,9240; L2 3276,9268; L2 3277,9252; L2 3277,9275; L2 3279,9234; L2 3289,9236; L2 3296,9256; L2 3301,9275; L2 3305,9256; L2 3308,9221; L2 3311,9226"
-sources = ["c-contact_insectoid_mage"]
-status = "settled"
+claim = "Where contact_insectoid_mage spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 28 spawn(s) in our maps/n*.jm2 (level x,z): L0 3273,9263; L0 3275,9226; L0 3276,9248; L0 3279,9222; L0 3282,9244; L0 3282,9273; L0 3286,9227; L0 3288,9265; L0 3296,9248; L0 3297,9232; L0 3298,9225; L0 3300,9241; L0 3301,9252; L0 3303,9235; L0 3309,9224; L0 3309,9265; L0 3316,9255; L0 3317,9240; L2 3276,9268; L2 3277,9252; L2 3277,9275; L2 3279,9234; L2 3289,9236; L2 3296,9256; L2 3301,9275; L2 3305,9256; L2 3308,9221; L2 3311,9226"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "contact_insectoid_mage_b-identity"
 section = "identity"
-claim = "name 'Scarab mage'; examine 'Part scarab, part human.'; ops: 2=Attack; size 1"
+claim = "name 'Scarab mage'; ops: 2=Attack; size 1"
 sources = ["c-contact_insectoid_mage_b"]
 status = "settled"
+
+[[facts]]
+id = "contact_insectoid_mage_b-examine"
+section = "identity"
+claim = "Examine text \"Part scarab, part man.\"."
+sources = ["wiki-scarab-mage"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"Part scarab, part human.\"; the 2011 wiki writes \"Part scarab, part man.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "contact_insectoid_mage_b-anims"
@@ -197,14 +225,24 @@ section = "animations"
 claim = "bas bas_245"
 sources = ["c-contact_insectoid_mage_b"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1761; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1761; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1761 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "contact_insectoid_mage_b-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1761; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1761; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1761 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "contact_insectoid_mage_b-spawns"
 section = "spawns"
-claim = "no spawn of contact_insectoid_mage_b in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-contact_insectoid_mage_b"]
-status = "settled"
+claim = "Where contact_insectoid_mage_b spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of contact_insectoid_mage_b in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[interactions]]
 id = "contact_insectoid_mage-op2"

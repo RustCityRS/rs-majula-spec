@@ -191,7 +191,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Corpse mage after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -208,9 +208,18 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "lumbcat_tomb_wraith_mage_01-identity"
 section = "identity"
-claim = "name 'Corpse mage'; examine 'Could do with gaining a few pounds.'; ops: 2=Attack; size 1"
+claim = "name 'Corpse mage'; ops: 2=Attack; size 1"
 sources = ["c-lumbcat_tomb_wraith_mage_01"]
 status = "settled"
+
+[[facts]]
+id = "lumbcat_tomb_wraith_mage_01-examine"
+section = "identity"
+claim = "Examine text \"It casts the magic of death to ease its suffering.\"."
+sources = ["wiki-corpse-mage"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"Could do with gaining a few pounds.\"; the 2011 wiki writes \"It casts the magic of death to ease its suffering.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "lumbcat_tomb_wraith_mage_01-anims"
@@ -218,14 +227,24 @@ section = "animations"
 claim = "bas bas_1702"
 sources = ["c-lumbcat_tomb_wraith_mage_01"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2733; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2733; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2733 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "lumbcat_tomb_wraith_mage_01-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2733; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2733; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2733 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "lumbcat_tomb_wraith_mage_01-spawns"
 section = "spawns"
-claim = "2 spawn(s) in maps/n*.jm2 (level x,z): L0 3992,5481; L0 3999,5478"
-sources = ["c-lumbcat_tomb_wraith_mage_01"]
-status = "settled"
+claim = "Where lumbcat_tomb_wraith_mage_01 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 2 spawn(s) in our maps/n*.jm2 (level x,z): L0 3992,5481; L0 3999,5478"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "lumbcat_tomb_wraith_mage_02-identity"
@@ -235,19 +254,38 @@ sources = ["c-lumbcat_tomb_wraith_mage_02"]
 status = "settled"
 
 [[facts]]
+id = "lumbcat_tomb_wraith_mage_02-examine"
+section = "identity"
+claim = "Examine text \"It casts the magic of death to ease its suffering.\"."
+sources = ["wiki-corpse-mage"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "lumbcat_tomb_wraith_mage_02-anims"
 section = "animations"
 claim = "bas bas_1702"
 sources = ["c-lumbcat_tomb_wraith_mage_02"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2733; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2733; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2733 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "lumbcat_tomb_wraith_mage_02-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2733; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2733; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2733 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "lumbcat_tomb_wraith_mage_02-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 3992,5485"
-sources = ["c-lumbcat_tomb_wraith_mage_02"]
-status = "settled"
+claim = "Where lumbcat_tomb_wraith_mage_02 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 3992,5485"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "lumbcat_tomb_wraith_mage_03-identity"
@@ -257,19 +295,38 @@ sources = ["c-lumbcat_tomb_wraith_mage_03"]
 status = "settled"
 
 [[facts]]
+id = "lumbcat_tomb_wraith_mage_03-examine"
+section = "identity"
+claim = "Examine text \"It casts the magic of death to ease its suffering.\"."
+sources = ["wiki-corpse-mage"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "lumbcat_tomb_wraith_mage_03-anims"
 section = "animations"
 claim = "bas bas_1702"
 sources = ["c-lumbcat_tomb_wraith_mage_03"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2733; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2733; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2733 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "lumbcat_tomb_wraith_mage_03-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2733; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2733; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2733 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "lumbcat_tomb_wraith_mage_03-spawns"
 section = "spawns"
-claim = "2 spawn(s) in maps/n*.jm2 (level x,z): L0 3993,5482; L0 3994,5479"
-sources = ["c-lumbcat_tomb_wraith_mage_03"]
-status = "settled"
+claim = "Where lumbcat_tomb_wraith_mage_03 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 2 spawn(s) in our maps/n*.jm2 (level x,z): L0 3993,5482; L0 3994,5479"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "lumbcat_tomb_wraith_mage_04-identity"
@@ -279,19 +336,38 @@ sources = ["c-lumbcat_tomb_wraith_mage_04"]
 status = "settled"
 
 [[facts]]
+id = "lumbcat_tomb_wraith_mage_04-examine"
+section = "identity"
+claim = "Examine text \"It casts the magic of death to ease its suffering.\"."
+sources = ["wiki-corpse-mage"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "lumbcat_tomb_wraith_mage_04-anims"
 section = "animations"
 claim = "bas bas_1702"
 sources = ["c-lumbcat_tomb_wraith_mage_04"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2733; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2733; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2733 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "lumbcat_tomb_wraith_mage_04-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2733; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2733; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2733 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "lumbcat_tomb_wraith_mage_04-spawns"
 section = "spawns"
-claim = "2 spawn(s) in maps/n*.jm2 (level x,z): L0 3996,5484; L0 3997,5477"
-sources = ["c-lumbcat_tomb_wraith_mage_04"]
-status = "settled"
+claim = "Where lumbcat_tomb_wraith_mage_04 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 2 spawn(s) in our maps/n*.jm2 (level x,z): L0 3996,5484; L0 3997,5477"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "lumbcat_tomb_wraith_mage_05-identity"
@@ -301,19 +377,38 @@ sources = ["c-lumbcat_tomb_wraith_mage_05"]
 status = "settled"
 
 [[facts]]
+id = "lumbcat_tomb_wraith_mage_05-examine"
+section = "identity"
+claim = "Examine text \"It casts the magic of death to ease its suffering.\"."
+sources = ["wiki-corpse-mage"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "lumbcat_tomb_wraith_mage_05-anims"
 section = "animations"
 claim = "bas bas_1702"
 sources = ["c-lumbcat_tomb_wraith_mage_05"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2733; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2733; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2733 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "lumbcat_tomb_wraith_mage_05-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2733; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2733; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2733 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "lumbcat_tomb_wraith_mage_05-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 3992,5477"
-sources = ["c-lumbcat_tomb_wraith_mage_05"]
-status = "settled"
+claim = "Where lumbcat_tomb_wraith_mage_05 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 3992,5477"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "lumbcat_tomb_wraith_mage_floating_01-identity"
@@ -323,19 +418,38 @@ sources = ["c-lumbcat_tomb_wraith_mage_floating_01"]
 status = "settled"
 
 [[facts]]
+id = "lumbcat_tomb_wraith_mage_floating_01-examine"
+section = "identity"
+claim = "Examine text \"It casts the magic of death to ease its suffering.\"."
+sources = ["wiki-corpse-mage"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "lumbcat_tomb_wraith_mage_floating_01-anims"
 section = "animations"
 claim = "bas bas_1702"
 sources = ["c-lumbcat_tomb_wraith_mage_floating_01"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2733; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2733; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2733 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "lumbcat_tomb_wraith_mage_floating_01-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2733; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2733; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2733 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "lumbcat_tomb_wraith_mage_floating_01-spawns"
 section = "spawns"
-claim = "2 spawn(s) in maps/n*.jm2 (level x,z): L0 3990,5479; L0 3997,5486"
-sources = ["c-lumbcat_tomb_wraith_mage_floating_01"]
-status = "settled"
+claim = "Where lumbcat_tomb_wraith_mage_floating_01 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 2 spawn(s) in our maps/n*.jm2 (level x,z): L0 3990,5479; L0 3997,5486"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "lumbcat_tomb_wraith_mage_floating_02-identity"
@@ -345,19 +459,38 @@ sources = ["c-lumbcat_tomb_wraith_mage_floating_02"]
 status = "settled"
 
 [[facts]]
+id = "lumbcat_tomb_wraith_mage_floating_02-examine"
+section = "identity"
+claim = "Examine text \"It casts the magic of death to ease its suffering.\"."
+sources = ["wiki-corpse-mage"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "lumbcat_tomb_wraith_mage_floating_02-anims"
 section = "animations"
 claim = "bas bas_1702"
 sources = ["c-lumbcat_tomb_wraith_mage_floating_02"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2733; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2733; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2733 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "lumbcat_tomb_wraith_mage_floating_02-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2733; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2733; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2733 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "lumbcat_tomb_wraith_mage_floating_02-spawns"
 section = "spawns"
-claim = "2 spawn(s) in maps/n*.jm2 (level x,z): L0 3990,5482; L0 4000,5480"
-sources = ["c-lumbcat_tomb_wraith_mage_floating_02"]
-status = "settled"
+claim = "Where lumbcat_tomb_wraith_mage_floating_02 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 2 spawn(s) in our maps/n*.jm2 (level x,z): L0 3990,5482; L0 4000,5480"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "lumbcat_tomb_wraith_mage_floating_03-identity"
@@ -367,19 +500,38 @@ sources = ["c-lumbcat_tomb_wraith_mage_floating_03"]
 status = "settled"
 
 [[facts]]
+id = "lumbcat_tomb_wraith_mage_floating_03-examine"
+section = "identity"
+claim = "Examine text \"It casts the magic of death to ease its suffering.\"."
+sources = ["wiki-corpse-mage"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "lumbcat_tomb_wraith_mage_floating_03-anims"
 section = "animations"
 claim = "bas bas_1702"
 sources = ["c-lumbcat_tomb_wraith_mage_floating_03"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2733; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2733; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2733 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "lumbcat_tomb_wraith_mage_floating_03-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2733; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2733; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2733 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "lumbcat_tomb_wraith_mage_floating_03-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 3996,5481"
-sources = ["c-lumbcat_tomb_wraith_mage_floating_03"]
-status = "settled"
+claim = "Where lumbcat_tomb_wraith_mage_floating_03 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 3996,5481"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "lumbcat_tomb_wraith_mage_floating_04-identity"
@@ -389,19 +541,38 @@ sources = ["c-lumbcat_tomb_wraith_mage_floating_04"]
 status = "settled"
 
 [[facts]]
+id = "lumbcat_tomb_wraith_mage_floating_04-examine"
+section = "identity"
+claim = "Examine text \"It casts the magic of death to ease its suffering.\"."
+sources = ["wiki-corpse-mage"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "lumbcat_tomb_wraith_mage_floating_04-anims"
 section = "animations"
 claim = "bas bas_1702"
 sources = ["c-lumbcat_tomb_wraith_mage_floating_04"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2733; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2733; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2733 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "lumbcat_tomb_wraith_mage_floating_04-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2733; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2733; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2733 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "lumbcat_tomb_wraith_mage_floating_04-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 4000,5482"
-sources = ["c-lumbcat_tomb_wraith_mage_floating_04"]
-status = "settled"
+claim = "Where lumbcat_tomb_wraith_mage_floating_04 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 4000,5482"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "lumbcat_tomb_wraith_mage_floating_05-identity"
@@ -411,19 +582,38 @@ sources = ["c-lumbcat_tomb_wraith_mage_floating_05"]
 status = "settled"
 
 [[facts]]
+id = "lumbcat_tomb_wraith_mage_floating_05-examine"
+section = "identity"
+claim = "Examine text \"It casts the magic of death to ease its suffering.\"."
+sources = ["wiki-corpse-mage"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "lumbcat_tomb_wraith_mage_floating_05-anims"
 section = "animations"
 claim = "bas bas_1702"
 sources = ["c-lumbcat_tomb_wraith_mage_floating_05"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2733; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2733; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2733 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "lumbcat_tomb_wraith_mage_floating_05-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2733; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2733; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2733 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "lumbcat_tomb_wraith_mage_floating_05-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 4000,5485"
-sources = ["c-lumbcat_tomb_wraith_mage_floating_05"]
-status = "settled"
+claim = "Where lumbcat_tomb_wraith_mage_floating_05 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 4000,5485"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "lumbcat_tomb_wraith_mage_01-op2"

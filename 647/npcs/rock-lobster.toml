@@ -156,7 +156,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Rock lobster after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -173,9 +173,18 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "dagannoth_rock_lobster_2x2-identity"
 section = "identity"
-claim = "name 'Rock lobster'; examine 'It wasn't a rock... it was a rock lobster!'; ops: 2=Attack; size 2"
+claim = "name 'Rock lobster'; ops: 2=Attack; size 2"
 sources = ["c-dagannoth_rock_lobster_2x2"]
 status = "settled"
+
+[[facts]]
+id = "dagannoth_rock_lobster_2x2-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"It wasn't a rock... it was a rock lobster!\"; the 2011 wiki Rock lobster lists 1 examine texts and none is this one: \"A Rock. (when disguised), It wasn't a rock... It was a rock lobster! (when attacking)\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "dagannoth_rock_lobster_2x2-anims"
@@ -183,14 +192,24 @@ section = "animations"
 claim = "bas bas_454"
 sources = ["c-dagannoth_rock_lobster_2x2"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 17; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 17; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 17 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "dagannoth_rock_lobster_2x2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 17; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 17; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 17 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "dagannoth_rock_lobster_2x2-spawns"
 section = "spawns"
-claim = "no spawn of dagannoth_rock_lobster_2x2 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-dagannoth_rock_lobster_2x2"]
-status = "settled"
+claim = "Where dagannoth_rock_lobster_2x2 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of dagannoth_rock_lobster_2x2 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[interactions]]
 id = "dagannoth_rock_lobster_2x2-op2"

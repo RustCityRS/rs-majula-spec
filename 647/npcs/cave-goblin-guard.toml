@@ -151,7 +151,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Cave goblin guard after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -168,9 +168,17 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "cave_goblin_guard1-identity"
 section = "identity"
-claim = "name 'Cave goblin guard'; examine 'He protects the miners.'; ops: 1=Talk-to, 2=Attack; size 1"
+claim = "name 'Cave goblin guard'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-cave_goblin_guard1"]
 status = "settled"
+
+[[facts]]
+id = "cave_goblin_guard1-examine"
+section = "identity"
+claim = "Examine text \"He protects the miners.\"."
+sources = ["wiki-cave-goblin-guard"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "cave_goblin_guard1-anims"
@@ -178,14 +186,24 @@ section = "animations"
 claim = "bas bas_782"
 sources = ["c-cave_goblin_guard1"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1383; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1383; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1383 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "cave_goblin_guard1-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1383; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1383; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1383 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "cave_goblin_guard1-spawns"
 section = "spawns"
-claim = "2 spawn(s) in maps/n*.jm2 (level x,z): L0 3318,9602; L0 3323,9645"
-sources = ["c-cave_goblin_guard1"]
-status = "settled"
+claim = "Where cave_goblin_guard1 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 2 spawn(s) in our maps/n*.jm2 (level x,z): L0 3318,9602; L0 3323,9645"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "cave_goblin_guard2-identity"
@@ -195,19 +213,38 @@ sources = ["c-cave_goblin_guard2"]
 status = "settled"
 
 [[facts]]
+id = "cave_goblin_guard2-examine"
+section = "identity"
+claim = "Examine text \"He protects the miners.\"."
+sources = ["wiki-cave-goblin-guard"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "cave_goblin_guard2-anims"
 section = "animations"
 claim = "bas bas_782"
 sources = ["c-cave_goblin_guard2"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1383; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1383; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1383 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "cave_goblin_guard2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1383; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1383; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1383 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "cave_goblin_guard2-spawns"
 section = "spawns"
-claim = "2 spawn(s) in maps/n*.jm2 (level x,z): L0 3320,9632; L0 3322,9617"
-sources = ["c-cave_goblin_guard2"]
-status = "settled"
+claim = "Where cave_goblin_guard2 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 2 spawn(s) in our maps/n*.jm2 (level x,z): L0 3320,9632; L0 3322,9617"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "cave_goblin_guard1-op1"

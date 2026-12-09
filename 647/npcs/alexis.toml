@@ -148,36 +148,82 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Alexis after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "canafis_woman3-identity"
 section = "identity"
-claim = "name 'Alexis'; examine 'She doesn't say much.'; ops: 1=Talk-to, 2=Attack; size 1; category canafis_citizen; wander 5; max range 20; respawn 50 ticks; params next_npc_type=canafis_werewolf_woman1"
+claim = "name 'Alexis'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-canafis_woman3"]
 status = "settled"
+
+[[facts]]
+id = "canafis_woman3-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category canafis_citizen; wander 5; max range 20; respawn 50 ticks; params next_npc_type=canafis_werewolf_woman1"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "canafis_woman3-examine"
+section = "identity"
+claim = "Examine text \"She doesn't say much.\"."
+sources = ["wiki-alexis"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "canafis_woman3-combat"
 section = "combat"
-claim = "level 24; hitpoints 600; attack 10; defence 10; strength 10; stabdefence -21; slashdefence -21; crushdefence -21; magicdefence -21; rangedefence -21"
+claim = "level 24; stabdefence -21; slashdefence -21; crushdefence -21; magicdefence -21; rangedefence -21"
 sources = ["c-canafis_woman3"]
 status = "settled"
+
+[[facts]]
+id = "canafis_woman3-lp"
+section = "combat"
+claim = "Life points 600."
+sources = ["wiki-alexis"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 600"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "canafis_woman3-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 10; defence 10; strength 10"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "canafis_woman3-anims"
 section = "animations"
-claim = "bas bas_664; attack_sound half_werewolf_attack; defend_sound half_werewolf_hit; death_sound half_werewolf_death"
+claim = "bas bas_664"
 sources = ["c-canafis_woman3"]
 status = "settled"
 
 [[facts]]
+id = "canafis_woman3-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_sound half_werewolf_attack; defend_sound half_werewolf_hit; death_sound half_werewolf_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
+
+[[facts]]
 id = "canafis_woman3-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L1 3499,3474"
-sources = ["c-canafis_woman3"]
-status = "settled"
+claim = "Where canafis_woman3 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L1 3499,3474; rs-pack also packs the n group of square(s) 54_54 into the client maps archive (listed in pack/map.pack), and those group ids come from the 2011 cache index, but the text was committed in the 647 import and is not checked against the 2011 data"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "canafis_woman3-op1"

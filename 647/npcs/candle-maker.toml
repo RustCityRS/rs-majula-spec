@@ -49,22 +49,42 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Candle-maker after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "candle_maker-identity"
 section = "identity"
-claim = "name 'Candle-maker'; examine 'HHas an odd smell about him.'; ops: 1=Talk-to, 3=Trade; size 1; category shop_keeper; wander 2; moverestrict indoors; params owned_shop=candleshop, shop_sell_multiplier=1300, shop_buy_multiplier=400, shop_delta=30, shop_title=Candle Shop"
+claim = "name 'Candle-maker'; ops: 1=Talk-to, 3=Trade; size 1"
 sources = ["c-candle_maker"]
 status = "settled"
 
 [[facts]]
+id = "candle_maker-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category shop_keeper; wander 2; moverestrict indoors; params owned_shop=candleshop, shop_sell_multiplier=1300, shop_buy_multiplier=400, shop_delta=30, shop_title=Candle Shop"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "candle_maker-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"HHas an odd smell about him.\""
+needs = "a 2011 source for the examine text"
+sources = []
+
+[[facts]]
 id = "candle_maker-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 2799,3438"
-sources = ["c-candle_maker"]
-status = "settled"
+claim = "Where candle_maker spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 2799,3438"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "candle_maker-op1"

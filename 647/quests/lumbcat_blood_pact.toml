@@ -13,6 +13,14 @@ code = []
 impl = "IMPL GAP: no scripts for this quest (no file reads its master varp)."
 
 [[sources]]
+id = "wiki-f2p-quest-list"
+kind = "wiki"
+ref = "List of quests/Free-to-play, revid 540834"
+date = "2011-04-16"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=540834"
+note = "Sets the members flag above: this quest is on the free-to-play list (cache quest configs carry no members flag)."
+
+[[sources]]
 id = "cache-quest"
 kind = "cache"
 ref = "quest:lumbcat_blood_pact"
@@ -41,7 +49,7 @@ impl = ""
 id = "req-members"
 section = "requirements"
 claim = "Free-to-play quest."
-sources = ["wiki-quest"]
+sources = ["wiki-quest", "wiki-f2p-quest-list"]
 status = "single"
 needs = "A second dated source (RuneHQ or Jagex KB on Wayback, or a recording on a free world); the cache quest has no members flag."
 
@@ -187,3 +195,367 @@ claim = "Helmet of trials (requires 300+ Quest Points, can be received at any po
 sources = ["wiki-quest"]
 status = "single"
 needs = "A dated recording, or a second dated source of a different kind."
+
+[[sources]]
+id = "cache-npc-xenia"
+kind = "cache"
+ref = "npc:xenia"
+
+[[sources]]
+id = "cache-npc-kayle"
+kind = "cache"
+ref = "npc:kayle"
+
+[[sources]]
+id = "cache-npc-caitlin"
+kind = "cache"
+ref = "npc:caitlin"
+
+[[sources]]
+id = "cache-npc-reese_9624"
+kind = "cache"
+ref = "npc:reese_9624"
+
+[[sources]]
+id = "cache-npc-lumbcat_ranger_defeated"
+kind = "cache"
+ref = "npc:lumbcat_ranger_defeated"
+
+[[sources]]
+id = "cache-npc-lumbcat_mage_defeated"
+kind = "cache"
+ref = "npc:lumbcat_mage_defeated"
+
+[[sources]]
+id = "cache-npc-lumbcat_warrior_defeated"
+kind = "cache"
+ref = "npc:lumbcat_warrior_defeated"
+
+[[sources]]
+id = "cache-loc-lumbcat_catacombs_tomb_door"
+kind = "cache"
+ref = "loc:lumbcat_catacombs_tomb_door"
+
+[[sources]]
+id = "cache-loc-lumbcat_catacombs_tomb_broken"
+kind = "cache"
+ref = "loc:lumbcat_catacombs_tomb_broken"
+
+[[sources]]
+id = "cache-loc-lumbcat_catacombs_plinth_jade"
+kind = "cache"
+ref = "loc:lumbcat_catacombs_plinth_jade"
+
+[[sources]]
+id = "cache-obj-lumbcat_sword"
+kind = "cache"
+ref = "obj:lumbcat_sword"
+
+[[sources]]
+id = "cache-obj-lumbcat_bow"
+kind = "cache"
+ref = "obj:lumbcat_bow"
+
+[[sources]]
+id = "cache-obj-lumbcat_staff"
+kind = "cache"
+ref = "obj:lumbcat_staff"
+
+[[sources]]
+id = "cache-obj-lumbcat_mask_complete"
+kind = "cache"
+ref = "obj:lumbcat_mask_complete"
+
+[[sources]]
+id = "cache-obj-lumbcat_plinth_statue_jade"
+kind = "cache"
+ref = "obj:lumbcat_plinth_statue_jade"
+
+[[interactions]]
+id = "lumbcat-click-1"
+element = "npc:xenia"
+action = "op1 Talk-to"
+when = "quest not started"
+outcome = "Xenia recognises you for your help with Roddeck's dragon, asks for help against the Zamorakian cultists who hold the young wizard Ilona, and you agree; the quest starts (varp 0 to 10)."
+status = "settled"
+note = "Only the gist is in the wiki; the exact lines are not."
+impl_gap = "IMPL GAP: no script for this click (no file reads lumbcat_quest)"
+sources = ["wiki-quest", "cache-npc-xenia"]
+
+[[interactions]]
+id = "lumbcat-click-2"
+element = "npc:xenia"
+action = "op1 Talk-to"
+when = "quest started, before the Kayle fight"
+outcome = "unknown"
+status = "unknown"
+needs = "what Xenia says while the quest is under way, from a dated recording"
+impl_gap = "IMPL GAP: no script for this click (no file reads lumbcat_quest)"
+sources = []
+
+[[interactions]]
+id = "lumbcat-click-3"
+element = "npc:xenia"
+action = "op1 Talk-to"
+when = "after Caitlin is defeated, before descending"
+outcome = "Xenia tells you more about Magic and the cultists' plot (optional)."
+status = "settled"
+impl_gap = "IMPL GAP: no script for this click (no file reads lumbcat_quest)"
+sources = ["wiki-quest", "cache-npc-xenia"]
+
+[[interactions]]
+id = "lumbcat-click-4"
+element = "npc:xenia"
+action = "op1 Talk-to"
+when = "quest complete"
+outcome = "Xenia can tell you about Dragith Nurn and the history of the catacombs; she buys the six demon statuettes for 2,500 coins in total."
+status = "settled"
+note = "Per-statuette prices are not given by the wiki quest page."
+impl_gap = "IMPL GAP: no script for this click (no file reads lumbcat_quest)"
+sources = ["wiki-quest", "cache-npc-xenia"]
+
+[[interactions]]
+id = "lumbcat-click-5"
+element = "npc:xenia"
+action = "op1 Talk-to (sell statuettes)"
+when = "quest complete, player holds some or all statuettes"
+outcome = "unknown"
+status = "unknown"
+needs = "how the coin payment is split per statuette and when fewer than six are held"
+impl_gap = "IMPL GAP: no script for this click (no file reads lumbcat_quest)"
+sources = []
+
+[[interactions]]
+id = "lumbcat-click-6"
+element = "loc:lumbcat_catacombs_basic_door"
+action = "op1 Open (catacombs entrance)"
+when = "quest started"
+outcome = "Enter the catacombs; Xenia follows you. Inside you stand in a large hall with Kayle opposite."
+status = "single"
+needs = "a dated recording, or a second dated source of a different kind"
+impl_gap = "IMPL GAP: no script for this click (no file reads lumbcat_quest)"
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "lumbcat-click-7"
+element = "npc:kayle"
+action = "scripted trigger"
+when = "player moves two squares out of the front chamber"
+outcome = "Kayle attacks Xenia with his sling; her life points seem gone and she asks you to fight on alone."
+status = "single"
+needs = "a dated recording, or a second dated source of a different kind"
+impl_gap = "IMPL GAP: no script for this click (no file reads lumbcat_quest)"
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "lumbcat-click-8"
+element = "npc:kayle"
+action = "op2 Attack"
+when = "quest started"
+outcome = "You fight Kayle with any combat style; Xenia recommends melee. He drops his sling when beaten."
+status = "settled"
+impl_gap = "IMPL GAP: no script for this click (no file reads lumbcat_quest)"
+sources = ["wiki-quest", "cache-npc-kayle"]
+
+[[interactions]]
+id = "lumbcat-click-9"
+element = "npc:lumbcat_ranger_defeated"
+action = "op1 Talk-to"
+when = "Kayle defeated"
+outcome = "You may question Kayle about the group's intentions, then choose to kill or spare him; it makes no difference which."
+status = "settled"
+note = "The wiki states the choice for Caitlin ('as was done with Kayle')."
+impl_gap = "IMPL GAP: no script for this click (no file reads lumbcat_quest)"
+sources = ["wiki-quest", "cache-npc-lumbcat_ranger_defeated"]
+
+[[interactions]]
+id = "lumbcat-click-10"
+element = "npc:caitlin"
+action = "op2 Attack"
+when = "quest started, Kayle defeated"
+outcome = "Caitlin waits across the room and cannot be reached in melee; she attacks with Magic. Ranged is recommended. She drops her staff whichever fate you choose."
+status = "settled"
+impl_gap = "IMPL GAP: no script for this click (no file reads lumbcat_quest)"
+sources = ["wiki-quest", "cache-npc-caitlin"]
+
+[[interactions]]
+id = "lumbcat-click-11"
+element = "npc:lumbcat_mage_defeated"
+action = "op1 Talk-to"
+when = "Caitlin defeated"
+outcome = "Question Caitlin about the group's intentions, then kill or spare her; no difference. Her staff is dropped either way."
+status = "settled"
+impl_gap = "IMPL GAP: no script for this click (no file reads lumbcat_quest)"
+sources = ["wiki-quest", "cache-npc-lumbcat_mage_defeated"]
+
+[[interactions]]
+id = "lumbcat-click-12"
+element = "loc:lumbcat_catacombs_tomb_door"
+action = "op1 Open (tomb door at the end of the hall)"
+when = "stairs below Caitlin's room taken, quest started"
+outcome = "Reese waits behind the doors; after a short talk he cannot be dissuaded and attacks."
+status = "settled"
+impl_gap = "IMPL GAP: no script for this click (no file reads lumbcat_quest)"
+sources = ["wiki-quest", "cache-loc-lumbcat_catacombs_tomb_door"]
+
+[[interactions]]
+id = "lumbcat-click-13"
+element = "npc:reese_9624"
+action = "op2 Attack"
+when = "Reese hostile"
+outcome = "You may defeat Reese by any means; Xenia recommends Magic (Wind Strike)."
+status = "settled"
+impl_gap = "IMPL GAP: no script for this click (no file reads lumbcat_quest)"
+sources = ["wiki-quest", "cache-npc-reese_9624"]
+
+[[interactions]]
+id = "lumbcat-click-14"
+element = "npc:lumbcat_warrior_defeated"
+action = "op1 Talk-to"
+when = "Reese defeated"
+outcome = "Question Reese; choose to spare or kill him. Even if spared, he commits suicide by drinking from a vial of poison, realizing that his plans had failed."
+status = "settled"
+note = "Wiki: 'even if you choose to spare Reese, he will commit suicide by drinking from a vial of poison, realizing that his plans had failed.'"
+impl_gap = "IMPL GAP: no script for this click (no file reads lumbcat_quest)"
+sources = ["wiki-quest", "cache-npc-lumbcat_warrior_defeated"]
+
+[[interactions]]
+id = "lumbcat-click-15"
+element = "loc:lumbcat_catacombs_tomb_broken"
+action = "op1 Climb-down"
+when = "after Reese is defeated or after quest"
+outcome = "Stairs lead back down to the lower catacombs; after the fight you appear outside the catacombs with Xenia and Ilona and Xenia rewards you."
+status = "settled"
+impl_gap = "IMPL GAP: no script for this click (no file reads lumbcat_quest)"
+sources = ["wiki-quest", "cache-loc-lumbcat_catacombs_tomb_broken"]
+
+[[interactions]]
+id = "lumbcat-click-16"
+element = "npc:lumbcat_prisoner_tied"
+action = "op1 Untie"
+when = "Reese defeated, Ilona tied"
+outcome = "Ilona is freed and appears outside with Xenia."
+status = "unknown"
+note = "The wiki does not say an Untie click is needed, only that Ilona is outside afterwards."
+needs = "a dated recording of the Ilona room after Reese is beaten"
+impl_gap = "IMPL GAP: no script for this click (no file reads lumbcat_quest)"
+sources = []
+
+[[interactions]]
+id = "lumbcat-click-17"
+element = "scroll"
+action = "quest complete scroll"
+when = "quest finished"
+outcome = "Reward lines: 1 Quest point; 100 Attack, Strength, Defence, Ranged and Magic experience; access to the Lumbridge Catacombs; the mask of dragith nurn; 6 demon statuettes; Reese's sword, Kayle's sling, Caitlin's staff; Helmet of trials."
+status = "settled"
+impl_gap = "IMPL GAP: no script for this click (no file reads lumbcat_quest)"
+sources = ["wiki-quest", "cache-quest"]
+
+[[interactions]]
+id = "lumbcat-click-18"
+element = "obj:lumbcat_sword"
+action = "op2 Wield (also Kayle's sling, Caitlin's staff)"
+when = "item in inventory"
+outcome = "The weapon is wielded; Reese's sword, Kayle's sling and Caitlin's staff are the three rewards."
+status = "settled"
+impl_gap = "IMPL GAP: no script for this click (no file reads lumbcat_quest)"
+sources = ["wiki-quest", "cache-obj-lumbcat_sword", "cache-obj-lumbcat_bow", "cache-obj-lumbcat_staff"]
+
+[[interactions]]
+id = "lumbcat-click-19"
+element = "obj:lumbcat_mask_complete"
+action = "op2 Wear"
+when = "mask assembled from the 5 parts"
+outcome = "The mask of dragith nurn is worn."
+status = "settled"
+impl_gap = "IMPL GAP: no script for this click (no file reads lumbcat_quest)"
+sources = ["wiki-quest", "cache-obj-lumbcat_mask_complete"]
+
+[[interactions]]
+id = "lumbcat-click-20"
+element = "loc:lumbcat_catacombs_plinth_jade"
+action = "op1 Take (jade, topaz, sapphire, emerald, ruby, diamond)"
+when = "quest complete, plinth full"
+outcome = "A demon statuette is taken from the plinth."
+status = "settled"
+note = "Wiki: the six statuettes are in the catacombs; the plinth Take op is in the cache."
+impl_gap = "IMPL GAP: no script for this click (no file reads lumbcat_quest)"
+sources = ["wiki-quest", "cache-loc-lumbcat_catacombs_plinth_jade", "cache-obj-lumbcat_plinth_statue_jade"]
+
+[[interactions]]
+id = "lumbcat-click-21"
+element = "loc:lumbcat_catacombs_plinth_jade"
+action = "op1 Take"
+when = "inventory full"
+outcome = "unknown"
+status = "unknown"
+needs = "the full-inventory message for the statuette"
+impl_gap = "IMPL GAP: no script for this click (no file reads lumbcat_quest)"
+sources = []
+
+[[interactions]]
+id = "lumbcat-click-22"
+element = "loc:lumbcat_catacombs_plinth_diamond_empty"
+action = "op1 Touch"
+when = "plinth already emptied"
+outcome = "unknown"
+status = "unknown"
+needs = "what Touch on an empty plinth does"
+impl_gap = "IMPL GAP: no script for this click (no file reads lumbcat_quest)"
+sources = []
+
+[[interactions]]
+id = "lumbcat-click-23"
+element = "obj:lumbcat_sword"
+action = "death drop pickup"
+when = "item on the floor, inventory full"
+outcome = "unknown"
+status = "unknown"
+needs = "the full-inventory message when picking up Kayle's sling, Caitlin's staff or Reese's sword"
+impl_gap = "IMPL GAP: no script for this click (no file reads lumbcat_quest)"
+sources = []
+
+[[interactions]]
+id = "lumbcat-click-24"
+element = "npc:xenia"
+action = "op1 Talk-to (helmet of trials)"
+when = "300+ quest points"
+outcome = "The helmet of trials can be received at any point once you have 300+ quest points."
+status = "single"
+note = "Which NPC hands it out is not stated in the wiki quest page."
+needs = "a dated recording, or a second dated source of a different kind"
+impl_gap = "IMPL GAP: no script for this click (no file reads lumbcat_quest)"
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "lumbcat-click-25"
+element = "journal"
+action = "quest list click"
+when = "not started (varp 0)"
+outcome = "unknown"
+status = "unknown"
+needs = "a dated recording of the Blood Pact journal before starting"
+impl_gap = "IMPL GAP: no script for this click (no file reads lumbcat_quest)"
+sources = []
+
+[[interactions]]
+id = "lumbcat-click-26"
+element = "journal"
+action = "quest list click"
+when = "started (varp 10)"
+outcome = "unknown"
+status = "unknown"
+needs = "a dated recording of the journal mid-quest"
+impl_gap = "IMPL GAP: no script for this click (no file reads lumbcat_quest)"
+sources = []
+
+[[interactions]]
+id = "lumbcat-click-27"
+element = "journal"
+action = "quest list click"
+when = "complete (varp 60)"
+outcome = "unknown"
+status = "unknown"
+needs = "a dated recording of the completed journal"
+impl_gap = "IMPL GAP: no script for this click (no file reads lumbcat_quest)"
+sources = []

@@ -614,31 +614,41 @@ def gen(sysid, cfg, review):
         used_src.add(sid)
         return sid
 
-    # ---- facts: cache sizes and scopes
+    # ---- facts: cache sizes; scope and stackall are 647 server config (speclib.SERVER_ONLY["inv"])
     for inv in cfg["invs"]:
         b = S.cache("inv").get(inv)
         if not b:
             continue
         size, scope = b.get("size", "?"), b.get("scope", "temp")
         sid = w.source(f"cache-inv-{inv}", "cache", ref=f"inv:{inv}")
-        w.fact(f"inv-{inv}-size", "stats", f"Inventory '{inv}' holds {size} slots{', stacks all items' if b.get('stackall') == 'yes' else ''}.",
-               [sid], "settled", impl=S.cache_ref("inv", inv))
-        w.fact(f"inv-{inv}-scope", "persistence",
-               f"Inventory '{inv}' is saved over logout." if scope == "perm" else f"Inventory '{inv}' is not saved over logout (scope {scope}).",
-               [sid], "settled", impl=S.cache_ref("inv", inv))
-    # a dated page giving a different slot count for a cache inv is a conflict (cache vs page)
-    for inv in cfg["invs"]:
-        b = S.cache("inv").get(inv)
-        if not b or not b.get("size"):
-            continue
-        for sid, s in sents:
-            if re.search(r"\b" + re.escape(inv) + r"\b|\bbank\b" if inv == "bank" else re.escape(inv), s, re.I) and re.search(r"slots|spaces", s, re.I):
-                nums = {x.replace(",", "") for x in re.findall(r"\d[\d,]*", s)}
-                if nums and b.get("size") not in nums and any(int(x) >= 9 for x in nums if x.isdigit()):
-                    w.conflict(f"inv-{inv}-size-vs-{sid}", "stats", f"Slot count of '{inv}': cache says {b.get('size')}, {sid} says: {s}",
-                               [(f"Inventory '{inv}' holds {b.get('size')} slots (cache size={b.get('size')}).", [f"cache-inv-{inv}"]), (s, [sid])],
-                               needs="which count 2011 used; the cache is the client's own data, a dated recording would settle it")
-                    break
+        if not (inv == "bank" and any(s == "wiki-bank" and "438 additional spaces" in x for s, x in sents)):
+            w.fact(f"inv-{inv}-size", "stats", f"Inventory '{inv}' holds {size} slots.",
+                   [sid], "settled", impl=S.cache_ref("inv", inv))
+        w.fact(f"inv-{inv}-stackall", "stats", f"Whether every item stacks in inventory '{inv}'.", [], "unknown",
+               needs="a 2011 source showing whether unstackable items stack here",
+               note=f"{S.SERVER_NOTE}: inv:{inv} stackall={b.get('stackall', 'no')}.", impl=S.cache_ref("inv", inv))
+        w.fact(f"inv-{inv}-scope", "persistence", f"Whether inventory '{inv}' is saved over logout.", [], "unknown",
+               needs="a 2011 source showing whether its contents survive logout",
+               note=f"{S.SERVER_NOTE}: inv:{inv} scope={scope}.", impl=S.cache_ref("inv", inv))
+    # the bank: the cache size is the members' bank; 2011 pages give the free-player limit (not a conflict)
+    if "bank" in cfg["invs"] and S.cache("inv").get("bank"):
+        bank_srcs = [sid for sid, _ in sents if sid in ("wiki-bank", "kb-controls-banks")]
+        wiki_bank = [s for sid, s in sents if sid == "wiki-bank" and "438 additional spaces" in s]
+        if wiki_bank:
+            w.fact("inv-bank-size", "stats", "Inventory 'bank' holds 516 slots: the members' maximum (438 spaces more than a non-member's 78).",
+                   ["cache-inv-bank", "wiki-bank"], "settled", impl=S.cache_ref("inv", "bank"),
+                   note="Wiki Bank: 'Members have 438 additional spaces for storage, giving a maximum of 516 spaces for storage.'")
+        if "kb-controls-banks" in bank_srcs and "wiki-bank" in bank_srcs:
+            w.fact("bank-free-limit", "stats", "A non-member's bank holds 68 kinds of item.",
+                   sorted(set(bank_srcs)), "settled", impl="content/647/scripts/interface_bank/scripts/bank.rs2:318",
+                   note="KB Controls - Banks: 'Members have hundreds of spaces in their bank, while non-members have 68.' "
+                        "Wiki Bank: non-members have 68 unless they have registered an e-mail address. "
+                        "The server enforces this limit; the cache inv size (516) is the members' bank.")
+            w.fact("bank-free-limit-email", "stats",
+                   "Since 4 August 2010 a non-member with a registered e-mail address has 78 bank spaces; without one the limit stays 68.",
+                   ["wiki-bank"], "single", impl="content/647/scripts/interface_bank/scripts/bank.rs2:318",
+                   needs="a second dated source (KB capture after August 2010, a 2011 recording of a free bank with 78 spaces)",
+                   note="The KB capture (2011-01-03) gives only 68.")
     vre = re.compile(cfg["varp_re"]) if cfg["varp_re"] else None
     nvar = 0
     if vre:

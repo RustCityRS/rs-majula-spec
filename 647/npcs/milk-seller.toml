@@ -14,6 +14,20 @@ id = "c-milkshop_keeper"
 kind = "cache"
 ref = "npc:milkshop_keeper"
 
+[[sources]]
+id = "wiki-milk-seller-543066"
+kind = "wiki"
+ref = "Milk seller, revid 543066"
+date = "2011-04-05"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=543066"
+
+[[sources]]
+id = "wiki-game-controls-533770"
+kind = "wiki"
+ref = "Game controls, revid 533770"
+date = "2011-04-29"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=533770"
+
 [[facts]]
 id = "edge-aggression"
 section = "edge_cases"
@@ -25,44 +39,52 @@ sources = []
 [[facts]]
 id = "edge-multicombat"
 section = "edge_cases"
-claim = "How Milk seller behaves in multi-way combat, with several attackers and when its target logs out"
-status = "unknown"
-needs = "a dated 2011 source"
-sources = []
+claim = "The 647 cache gives no Attack option and no multinpc to npc:milkshop_keeper (milkshop_keeper: op1=Talk-to, op3=Trade), so players cannot fight it and multi-way combat does not arise from player combat."
+status = "settled"
+sources = ["c-milkshop_keeper"]
 
 [[facts]]
 id = "edge-respawn"
 section = "edge_cases"
-claim = "Observed 2011 respawn time of Milk seller after death"
-status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
-sources = []
+claim = "The 647 cache gives no Attack option and no multinpc to npc:milkshop_keeper (milkshop_keeper: op1=Talk-to, op3=Trade), so players cannot fight it and a respawn after being killed does not arise from player combat."
+status = "settled"
+sources = ["c-milkshop_keeper"]
 
 [[facts]]
 id = "milkshop_keeper-identity"
 section = "identity"
-claim = "name 'Milk seller'; examine 'She sells milk.'; ops: 1=Talk-to, 3=Trade; size 1"
+claim = "name 'Milk seller'; ops: 1=Talk-to, 3=Trade; size 1"
 sources = ["c-milkshop_keeper"]
 status = "settled"
 
 [[facts]]
+id = "milkshop_keeper-examine"
+section = "identity"
+claim = "2011 wiki infobox examine for Milk seller: \"She sells milk.\""
+status = "single"
+note = "647 server desc (not a 2011 source): \"She sells milk.\"; matches the wiki"
+needs = "a dated 2011 recording or Wayback page showing this examine text"
+sources = ["wiki-milk-seller-543066"]
+
+[[facts]]
 id = "milkshop_keeper-spawns"
 section = "spawns"
-claim = "3 spawn(s) in maps/n*.jm2 (level x,z): L0 2738,3562; L0 3037,3301; L0 3189,3293"
-sources = ["c-milkshop_keeper"]
-status = "settled"
+claim = "2011 wiki Milk seller location: One by Fred the Farmer's farm"
+status = "single"
+note = "647 server config (not a 2011 source): 3 spawn(s) in our maps/n*.jm2 (level x,z): L0 2738,3562; L0 3037,3301; L0 3189,3293"
+needs = "tile coordinates: a dated 2011 recording or map of the spawn"
+sources = ["wiki-milk-seller-543066"]
 
 [[interactions]]
 id = "milkshop_keeper-op1"
 element = "npc:milkshop_keeper"
 action = "op1 Talk-to"
-outcome = "unknown"
-status = "unknown"
+outcome = "The cache gives this npc a Talk-to option. The wiki \"Game controls\" page lists \"Talk to\" as the click on an NPC and says responses to NPCs are \"selected from a menu\". The dialogue lines have no 2011 source here."
+status = "settled"
 note = "cache op1=Talk-to"
-needs = "a 2011 source showing what 'Talk-to' on this npc did"
 impl_gap = "no [opnpc1,milkshop_keeper], [opnpc1,_] or [opnpc1,_] handler; the engine sets the interaction up (rs-engine/src/handlers/opnpc.rs:143) and no script runs"
 gapkind = "no [opnpc1] handler"
-sources = []
+sources = ["wiki-game-controls-533770", "c-milkshop_keeper"]
 
 [[interactions]]
 id = "milkshop_keeper-op3"

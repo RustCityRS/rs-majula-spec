@@ -159,7 +159,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Donny the Lad after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -176,16 +176,52 @@ gapkind = "wiki drop item missing from our table"
 [[facts]]
 id = "donny_the_lad-identity"
 section = "identity"
-claim = "name 'Donny the Lad'; examine 'Has a fearsome posture, and a fearsome pair of weapons!'; ops: 1=Talk-to, 2=Attack; size 1; category bandit_camp_leader; respawn 100 ticks"
+claim = "name 'Donny the Lad'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-donny_the_lad"]
 status = "settled"
 
 [[facts]]
+id = "donny_the_lad-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category bandit_camp_leader; respawn 100 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "donny_the_lad-examine"
+section = "identity"
+claim = "Examine text \"Has a fearsome posture.\"."
+sources = ["wiki-donny-the-lad"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"Has a fearsome posture, and a fearsome pair of weapons!\"; the 2011 wiki writes \"Has a fearsome posture.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "donny_the_lad-combat"
 section = "combat"
-claim = "level 34; hitpoints 370; attack 32; defence 27; strength 26; attackbonus 9; strengthbonus 9; stabdefence 9; slashdefence 8; crushdefence 10; damagetype ^slash_style"
+claim = "level 34; attackbonus 9; strengthbonus 9; stabdefence 9; slashdefence 8; crushdefence 10"
 sources = ["c-donny_the_lad"]
 status = "settled"
+
+[[facts]]
+id = "donny_the_lad-lp"
+section = "combat"
+claim = "Life points 370."
+sources = ["wiki-donny-the-lad"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 370"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "donny_the_lad-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 32; defence 27; strength 26; damagetype ^slash_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "donny_the_lad-void"
@@ -198,16 +234,27 @@ needs = "a May 2011 source; Void is 634"
 [[facts]]
 id = "donny_the_lad-anims"
 section = "animations"
-claim = "bas bas_4; attack_anim human_sword_slash; defend_anim human_sword_def; attack_sound hacksword_slash"
+claim = "bas bas_4"
 sources = ["c-donny_the_lad"]
 status = "settled"
 
 [[facts]]
+id = "donny_the_lad-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_sword_slash; defend_anim human_sword_def; attack_sound hacksword_slash"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
+
+[[facts]]
 id = "donny_the_lad-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 3038,3695"
-sources = ["c-donny_the_lad"]
-status = "settled"
+claim = "Where donny_the_lad spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 3038,3695"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "donny_the_lad-op1"

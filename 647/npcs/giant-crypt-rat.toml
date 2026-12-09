@@ -156,7 +156,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Giant crypt rat after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -173,9 +173,17 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "barrows_giantrat-identity"
 section = "identity"
-claim = "name 'Giant crypt rat'; examine 'A nasty overgrown rodent.'; ops: 2=Attack; size 2"
+claim = "name 'Giant crypt rat'; ops: 2=Attack; size 2"
 sources = ["c-barrows_giantrat"]
 status = "settled"
+
+[[facts]]
+id = "barrows_giantrat-examine"
+section = "identity"
+claim = "Examine text \"A nasty overgrown rodent.\"."
+sources = ["wiki-giant-crypt-rat"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "barrows_giantrat-anims"
@@ -183,14 +191,24 @@ section = "animations"
 claim = "bas bas_1900"
 sources = ["c-barrows_giantrat"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 3023; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 3023; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 3023 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "barrows_giantrat-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 3023; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 3023; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 3023 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "barrows_giantrat-spawns"
 section = "spawns"
-claim = "no spawn of barrows_giantrat in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-barrows_giantrat"]
-status = "settled"
+claim = "Where barrows_giantrat spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of barrows_giantrat in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "barrows_giantrat2-identity"
@@ -200,19 +218,38 @@ sources = ["c-barrows_giantrat2"]
 status = "settled"
 
 [[facts]]
+id = "barrows_giantrat2-examine"
+section = "identity"
+claim = "Examine text \"A nasty overgrown rodent.\"."
+sources = ["wiki-giant-crypt-rat"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "barrows_giantrat2-anims"
 section = "animations"
 claim = "bas bas_1900"
 sources = ["c-barrows_giantrat2"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 3023; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 3023; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 3023 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "barrows_giantrat2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 3023; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 3023; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 3023 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "barrows_giantrat2-spawns"
 section = "spawns"
-claim = "no spawn of barrows_giantrat2 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-barrows_giantrat2"]
-status = "settled"
+claim = "Where barrows_giantrat2 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of barrows_giantrat2 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "barrows_giantrat3-identity"
@@ -222,19 +259,38 @@ sources = ["c-barrows_giantrat3"]
 status = "settled"
 
 [[facts]]
+id = "barrows_giantrat3-examine"
+section = "identity"
+claim = "Examine text \"A nasty overgrown rodent.\"."
+sources = ["wiki-giant-crypt-rat"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "barrows_giantrat3-anims"
 section = "animations"
 claim = "bas bas_1900"
 sources = ["c-barrows_giantrat3"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 3023; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 3023; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 3023 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "barrows_giantrat3-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 3023; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 3023; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 3023 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "barrows_giantrat3-spawns"
 section = "spawns"
-claim = "no spawn of barrows_giantrat3 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-barrows_giantrat3"]
-status = "settled"
+claim = "Where barrows_giantrat3 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of barrows_giantrat3 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[interactions]]
 id = "barrows_giantrat-op2"

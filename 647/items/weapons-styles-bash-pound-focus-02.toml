@@ -206,10 +206,28 @@ ref = "obj:pvpw_staff_used"
 [[facts]]
 id = "rand_basic_staff_4_b-id"
 section = "identity"
-claim = "name \"Utuku staff (b)\"; examine \"A basic staff for basic uses. All and all, pretty basic.\"; free-to-play; cost 0; tradeable no."
+claim = "name \"Utuku staff (b)\"; free-to-play; cost 0."
 sources = ["c.rand_basic_staff_4_b"]
 status = "settled"
 ref = "obj:rand_basic_staff_4_b"
+
+[[facts]]
+id = "rand_basic_staff_4_b-examine-text"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A basic staff for basic uses. All and all, pretty basic.\""
+needs = "a 2011 source for the examine text"
+sources = []
+
+[[facts]]
+id = "rand_basic_staff_4_b-tradeable"
+section = "identity"
+claim = "Tradeable or not."
+status = "unknown"
+note = "647 server config (not a 2011 source): tradeable no"
+needs = "a 2011 source for whether the item is tradeable"
+sources = []
 
 [[facts]]
 id = "rand_basic_staff_4_b-ops"
@@ -221,9 +239,11 @@ status = "settled"
 [[facts]]
 id = "rand_basic_staff_4_b-wear"
 section = "items"
-claim = "Worn in wearpos righthand."
-sources = ["c.rand_basic_staff_4_b"]
-status = "settled"
+claim = "Equipment slot."
+status = "unknown"
+note = "647 server config (not a 2011 source): wearpos righthand"
+needs = "a 2011 source for the equipment slot"
+sources = []
 
 [[facts]]
 id = "rand_basic_staff_4_b-req"
@@ -236,16 +256,27 @@ note = "IMPL GAP: no levelrequire tier handler for [opheld2,rand_basic_staff_4_b
 [[facts]]
 id = "rand_basic_staff_4_b-weapon"
 section = "combat"
-claim = "Weapon: styles Bash (Accurate / Crush / Attack XP); Pound (Aggressive / Crush / Strength XP); Focus (Defensive / Crush / Defence XP); attack rate: param default (4 ticks)."
+claim = "Weapon: styles Bash (Accurate / Crush / Attack XP); Pound (Aggressive / Crush / Strength XP); Focus (Defensive / Crush / Defence XP)."
 sources = ["c.rand_basic_staff_4_b"]
 status = "settled"
 
 [[facts]]
-id = "rand_basic_staff_4_b-anim"
+id = "rand_basic_staff_4_b-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate: param default (4 ticks)"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
+
+[[facts]]
+id = "rand_basic_staff_4_b-anim-config"
 section = "animations"
-claim = "param_0 equip_staff."
-sources = ["c.rand_basic_staff_4_b"]
-status = "settled"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): param_0 equip_staff"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
 
 [[facts]]
 id = "rand_basic_staff_4_b-anim-gap"
@@ -259,7 +290,7 @@ sources = []
 [[facts]]
 id = "pest_void_knight_mace-id"
 section = "identity"
-claim = "name \"Void knight mace\"; examine \"A mace used by the order of the Void Knights.\"; members; cost 12000; tradeable no."
+claim = "name \"Void knight mace\"; members; cost 12000."
 sources = ["c.pest_void_knight_mace"]
 status = "settled"
 ref = "obj:pest_void_knight_mace"
@@ -275,8 +306,18 @@ status = "settled"
 id = "pest_void_knight_mace-examine"
 section = "identity"
 claim = "Examine text \"A mace used by the order of the Void Knights.\"."
-sources = ["c.pest_void_knight_mace", "w.pest_void_knight_mace"]
-status = "settled"
+sources = ["w.pest_void_knight_mace"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
+id = "pest_void_knight_mace-tradeable"
+section = "identity"
+claim = "Tradeable: No."
+sources = ["w.pest_void_knight_mace"]
+status = "single"
+note = "647 server config (not a 2011 source): tradeable no"
+needs = "a second 2011 source for tradeability (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "pest_void_knight_mace-ops"
@@ -288,39 +329,45 @@ status = "settled"
 [[facts]]
 id = "pest_void_knight_mace-wear"
 section = "items"
-claim = "Worn in wearpos righthand."
-sources = ["c.pest_void_knight_mace"]
-status = "settled"
+claim = "Equipment slot: weapon."
+sources = ["wb.pest_void_knight_mace"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos righthand"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "pest_void_knight_mace-bonus"
 section = "bonuses"
-claim = "Equipment bonuses."
-status = "conflict"
-needs = "a dated recording of the equipment screen, or the 2011 examine/stats on RuneHQ"
-sources = []
-
-[[facts.alternatives]]
-claim = "Bonuses: none. (cache params; attackrate in ticks)"
-sources = ["c.pest_void_knight_mace"]
-
-[[facts.alternatives]]
-claim = "Wiki bonuses differ: stabattack wiki 22 vs cache 0; crushattack wiki 41 vs cache 0; magicattack wiki 8 vs cache 0; stabdefence wiki 2 vs cache 0; slashdefence wiki 2 vs cache 0; crushdefence wiki 2 vs cache 0; magicdefence wiki 2 vs cache 0; rangedefence wiki 2 vs cache 0; strengthbonus wiki 38 vs cache 0; prayerbonus wiki 6 vs cache 0; attackrate (default 4) wiki 5 (attack speed aspeed 5) vs cache 4"
+claim = "Bonuses (2011 wiki Infobox Bonuses): stabattack +22, crushattack +41, magicattack +8, stabdefence +2, slashdefence +2, crushdefence +2, magicdefence +2, rangedefence +2, strengthbonus +38, prayerbonus +6; all others 0. Attack speed (aspeed) 5."
 sources = ["wb.pest_void_knight_mace"]
+status = "single"
+note = "IMPL BUG: 647 gives no bonuses; the 2011 cache holds none for this item (the 2011 server held them). attackrate (default 4) 647 4 ticks, wiki aspeed 5."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
 id = "pest_void_knight_mace-weapon"
 section = "combat"
-claim = "Weapon: styles Bash (Accurate / Crush / Attack XP); Pound (Aggressive / Crush / Strength XP); Focus (Defensive / Crush / Defence XP); attack rate: param default (4 ticks)."
+claim = "Weapon: styles Bash (Accurate / Crush / Attack XP); Pound (Aggressive / Crush / Strength XP); Focus (Defensive / Crush / Defence XP)."
 sources = ["c.pest_void_knight_mace"]
 status = "settled"
 
 [[facts]]
-id = "pest_void_knight_mace-anim"
+id = "pest_void_knight_mace-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate: param default (4 ticks)"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
+
+[[facts]]
+id = "pest_void_knight_mace-anim-config"
 section = "animations"
-claim = "param_0 equip_spiked."
-sources = ["c.pest_void_knight_mace"]
-status = "settled"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): param_0 equip_spiked"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
 
 [[facts]]
 id = "pest_void_knight_mace-anim-gap"
@@ -334,10 +381,19 @@ sources = []
 [[facts]]
 id = "rand_water_staff_1-id"
 section = "identity"
-claim = "name \"Water staff\"; examine \"A magical staff of water.\"; free-to-play; cost 550."
+claim = "name \"Water staff\"; free-to-play; cost 550."
 sources = ["c.rand_water_staff_1"]
 status = "settled"
 ref = "obj:rand_water_staff_1"
+
+[[facts]]
+id = "rand_water_staff_1-examine-text"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A magical staff of water.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "rand_water_staff_1-ops"
@@ -356,9 +412,11 @@ status = "settled"
 [[facts]]
 id = "rand_water_staff_1-wear"
 section = "items"
-claim = "Worn in wearpos righthand."
-sources = ["c.rand_water_staff_1"]
-status = "settled"
+claim = "Equipment slot."
+status = "unknown"
+note = "647 server config (not a 2011 source): wearpos righthand"
+needs = "a 2011 source for the equipment slot"
+sources = []
 
 [[facts]]
 id = "rand_water_staff_1-req"
@@ -371,16 +429,34 @@ note = "IMPL GAP: no levelrequire tier handler for [opheld2,rand_water_staff_1];
 [[facts]]
 id = "rand_water_staff_1-weapon"
 section = "combat"
-claim = "Weapon: styles Bash (Accurate / Crush / Attack XP); Pound (Aggressive / Crush / Strength XP); Focus (Defensive / Crush / Defence XP); attack rate: param default (4 ticks)."
+claim = "Weapon: styles Bash (Accurate / Crush / Attack XP); Pound (Aggressive / Crush / Strength XP); Focus (Defensive / Crush / Defence XP)."
 sources = ["c.rand_water_staff_1"]
 status = "settled"
 
 [[facts]]
+id = "rand_water_staff_1-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate: param default (4 ticks)"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
+
+[[facts]]
 id = "rand_water_staff_1-anim"
 section = "animations"
-claim = "render_emote bas_28; param_0 equip_staff."
+claim = "render_emote bas_28."
 sources = ["c.rand_water_staff_1"]
 status = "settled"
+
+[[facts]]
+id = "rand_water_staff_1-anim-config"
+section = "animations"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): param_0 equip_staff"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
 
 [[facts]]
 id = "rand_water_staff_1-anim-gap"
@@ -394,10 +470,28 @@ sources = []
 [[facts]]
 id = "rand_water_staff_1_b-id"
 section = "identity"
-claim = "name \"Water staff (b)\"; examine \"A magical staff of water.\"; free-to-play; cost 0; tradeable no."
+claim = "name \"Water staff (b)\"; free-to-play; cost 0."
 sources = ["c.rand_water_staff_1_b"]
 status = "settled"
 ref = "obj:rand_water_staff_1_b"
+
+[[facts]]
+id = "rand_water_staff_1_b-examine-text"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A magical staff of water.\""
+needs = "a 2011 source for the examine text"
+sources = []
+
+[[facts]]
+id = "rand_water_staff_1_b-tradeable"
+section = "identity"
+claim = "Tradeable or not."
+status = "unknown"
+note = "647 server config (not a 2011 source): tradeable no"
+needs = "a 2011 source for whether the item is tradeable"
+sources = []
 
 [[facts]]
 id = "rand_water_staff_1_b-ops"
@@ -409,9 +503,11 @@ status = "settled"
 [[facts]]
 id = "rand_water_staff_1_b-wear"
 section = "items"
-claim = "Worn in wearpos righthand."
-sources = ["c.rand_water_staff_1_b"]
-status = "settled"
+claim = "Equipment slot."
+status = "unknown"
+note = "647 server config (not a 2011 source): wearpos righthand"
+needs = "a 2011 source for the equipment slot"
+sources = []
 
 [[facts]]
 id = "rand_water_staff_1_b-req"
@@ -424,16 +520,27 @@ note = "IMPL GAP: no levelrequire tier handler for [opheld2,rand_water_staff_1_b
 [[facts]]
 id = "rand_water_staff_1_b-weapon"
 section = "combat"
-claim = "Weapon: styles Bash (Accurate / Crush / Attack XP); Pound (Aggressive / Crush / Strength XP); Focus (Defensive / Crush / Defence XP); attack rate: param default (4 ticks)."
+claim = "Weapon: styles Bash (Accurate / Crush / Attack XP); Pound (Aggressive / Crush / Strength XP); Focus (Defensive / Crush / Defence XP)."
 sources = ["c.rand_water_staff_1_b"]
 status = "settled"
 
 [[facts]]
-id = "rand_water_staff_1_b-anim"
+id = "rand_water_staff_1_b-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate: param default (4 ticks)"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
+
+[[facts]]
+id = "rand_water_staff_1_b-anim-config"
 section = "animations"
-claim = "param_0 equip_staff."
-sources = ["c.rand_water_staff_1_b"]
-status = "settled"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): param_0 equip_staff"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
 
 [[facts]]
 id = "rand_water_staff_1_b-anim-gap"
@@ -447,7 +554,7 @@ sources = []
 [[facts]]
 id = "rcguild_staff_water-id"
 section = "identity"
-claim = "name \"Water talisman staff\"; examine \"A staff with a talisman on top.\"; free-to-play; cost 1500; tradeable no."
+claim = "name \"Water talisman staff\"; free-to-play; cost 1500."
 sources = ["c.rcguild_staff_water"]
 status = "settled"
 ref = "obj:rcguild_staff_water"
@@ -463,8 +570,18 @@ status = "settled"
 id = "rcguild_staff_water-examine"
 section = "identity"
 claim = "Examine text \"A staff with a talisman on top.\"."
-sources = ["c.rcguild_staff_water", "w.rcguild_staff_water"]
-status = "settled"
+sources = ["w.rcguild_staff_water"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
+id = "rcguild_staff_water-tradeable"
+section = "identity"
+claim = "Tradeable: No."
+sources = ["w.rcguild_staff_water"]
+status = "single"
+note = "647 server config (not a 2011 source): tradeable no"
+needs = "a second 2011 source for tradeability (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "rcguild_staff_water-ops"
@@ -476,39 +593,52 @@ status = "settled"
 [[facts]]
 id = "rcguild_staff_water-wear"
 section = "items"
-claim = "Worn in wearpos righthand."
-sources = ["c.rcguild_staff_water"]
-status = "settled"
+claim = "Equipment slot: weapon."
+sources = ["wb.rcguild_staff_water"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos righthand"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "rcguild_staff_water-bonus"
 section = "bonuses"
-claim = "Equipment bonuses."
-status = "conflict"
-needs = "a dated recording of the equipment screen, or the 2011 examine/stats on RuneHQ"
-sources = []
-
-[[facts.alternatives]]
-claim = "Bonuses: none. (cache params; attackrate in ticks)"
-sources = ["c.rcguild_staff_water"]
-
-[[facts.alternatives]]
-claim = "Wiki bonuses differ: slashattack wiki -1 vs cache 0; crushattack wiki 7 vs cache 0; magicattack wiki 5 vs cache 0; stabdefence wiki 2 vs cache 0; slashdefence wiki 3 vs cache 0; crushdefence wiki 1 vs cache 0; magicdefence wiki 16 vs cache 0; strengthbonus wiki 33 vs cache 0; attackrate (default 4) wiki 5 (attack speed aspeed 5) vs cache 4"
+claim = "Bonuses (2011 wiki Infobox Bonuses): slashattack -1, crushattack +7, magicattack +5, stabdefence +2, slashdefence +3, crushdefence +1, magicdefence +16, strengthbonus +33; all others 0. Attack speed (aspeed) 5."
 sources = ["wb.rcguild_staff_water"]
+status = "single"
+note = "IMPL BUG: 647 gives no bonuses; the 2011 cache holds none for this item (the 2011 server held them). attackrate (default 4) 647 4 ticks, wiki aspeed 5."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
 id = "rcguild_staff_water-weapon"
 section = "combat"
-claim = "Weapon: styles Bash (Accurate / Crush / Attack XP); Pound (Aggressive / Crush / Strength XP); Focus (Defensive / Crush / Defence XP); attack rate: param default (4 ticks)."
+claim = "Weapon: styles Bash (Accurate / Crush / Attack XP); Pound (Aggressive / Crush / Strength XP); Focus (Defensive / Crush / Defence XP)."
 sources = ["c.rcguild_staff_water"]
 status = "settled"
 
 [[facts]]
+id = "rcguild_staff_water-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate: param default (4 ticks)"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
+
+[[facts]]
 id = "rcguild_staff_water-anim"
 section = "animations"
-claim = "render_emote bas_28; param_0 equip_staff."
+claim = "render_emote bas_28."
 sources = ["c.rcguild_staff_water"]
 status = "settled"
+
+[[facts]]
+id = "rcguild_staff_water-anim-config"
+section = "animations"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): param_0 equip_staff"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
 
 [[facts]]
 id = "rcguild_staff_water-anim-gap"
@@ -522,7 +652,7 @@ sources = []
 [[facts]]
 id = "white_magic_staff-id"
 section = "identity"
-claim = "name \"White magic staff\"; examine \"A Magical staff.\"; members; cost 200; stockmarket yes."
+claim = "name \"White magic staff\"; members; cost 200; stockmarket yes."
 sources = ["c.white_magic_staff"]
 status = "settled"
 ref = "obj:white_magic_staff"
@@ -538,8 +668,9 @@ status = "settled"
 id = "white_magic_staff-examine"
 section = "identity"
 claim = "Examine text \"A Magical staff.\"."
-sources = ["c.white_magic_staff", "w.white_magic_staff"]
-status = "settled"
+sources = ["w.white_magic_staff"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "white_magic_staff-ops"
@@ -558,9 +689,11 @@ status = "settled"
 [[facts]]
 id = "white_magic_staff-wear"
 section = "items"
-claim = "Worn in wearpos righthand."
-sources = ["c.white_magic_staff"]
-status = "settled"
+claim = "Equipment slot: weapon."
+sources = ["wb.white_magic_staff"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos righthand"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "white_magic_staff-req"
@@ -573,32 +706,43 @@ note = "IMPL GAP: no levelrequire tier handler for [opheld2,white_magic_staff]; 
 [[facts]]
 id = "white_magic_staff-bonus"
 section = "bonuses"
-claim = "Equipment bonuses."
-status = "conflict"
-needs = "a dated recording of the equipment screen, or the 2011 examine/stats on RuneHQ"
-sources = []
-
-[[facts.alternatives]]
-claim = "Bonuses: none. (cache params; attackrate in ticks)"
-sources = ["c.white_magic_staff"]
-
-[[facts.alternatives]]
-claim = "Wiki bonuses differ: stabattack wiki 2 vs cache 0; slashattack wiki -1 vs cache 0; crushattack wiki 10 vs cache 0; magicattack wiki 10 vs cache 0; stabdefence wiki 2 vs cache 0; slashdefence wiki 3 vs cache 0; crushdefence wiki 1 vs cache 0; magicdefence wiki 10 vs cache 0; strengthbonus wiki 13 vs cache 0; prayerbonus wiki 1 vs cache 0"
+claim = "Bonuses (2011 wiki Infobox Bonuses): stabattack +2, slashattack -1, crushattack +10, magicattack +10, stabdefence +2, slashdefence +3, crushdefence +1, magicdefence +10, strengthbonus +13, prayerbonus +1; all others 0."
 sources = ["wb.white_magic_staff"]
+status = "single"
+note = "IMPL BUG: 647 gives no bonuses; the 2011 cache holds none for this item (the 2011 server held them)."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
 id = "white_magic_staff-weapon"
 section = "combat"
-claim = "Weapon: styles Bash (Accurate / Crush / Attack XP); Pound (Aggressive / Crush / Strength XP); Focus (Defensive / Crush / Defence XP); attack rate: param default (4 ticks)."
+claim = "Weapon: styles Bash (Accurate / Crush / Attack XP); Pound (Aggressive / Crush / Strength XP); Focus (Defensive / Crush / Defence XP)."
 sources = ["c.white_magic_staff"]
 status = "settled"
 
 [[facts]]
+id = "white_magic_staff-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate: param default (4 ticks)"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
+
+[[facts]]
 id = "white_magic_staff-anim"
 section = "animations"
-claim = "render_emote bas_28; param_0 equip_staff."
+claim = "render_emote bas_28."
 sources = ["c.white_magic_staff"]
 status = "settled"
+
+[[facts]]
+id = "white_magic_staff-anim-config"
+section = "animations"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): param_0 equip_staff"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
 
 [[facts]]
 id = "white_magic_staff-anim-gap"
@@ -612,7 +756,7 @@ sources = []
 [[facts]]
 id = "trail_animal_earth_staff-id"
 section = "identity"
-claim = "name \"Wolf staff\"; examine \"This earth staff displays the carved head of a fearsome wolf.\"; members; cost 47500; stockmarket yes."
+claim = "name \"Wolf staff\"; members; cost 47500; stockmarket yes."
 sources = ["c.trail_animal_earth_staff"]
 status = "settled"
 ref = "obj:trail_animal_earth_staff"
@@ -628,8 +772,9 @@ status = "settled"
 id = "trail_animal_earth_staff-examine"
 section = "identity"
 claim = "Examine text \"This earth staff displays the carved head of a fearsome wolf.\"."
-sources = ["c.trail_animal_earth_staff", "w.trail_animal_earth_staff"]
-status = "settled"
+sources = ["w.trail_animal_earth_staff"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "trail_animal_earth_staff-ops"
@@ -648,9 +793,11 @@ status = "settled"
 [[facts]]
 id = "trail_animal_earth_staff-wear"
 section = "items"
-claim = "Worn in wearpos righthand."
-sources = ["c.trail_animal_earth_staff"]
-status = "settled"
+claim = "Equipment slot: weapon."
+sources = ["wb.trail_animal_earth_staff"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos righthand"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "trail_animal_earth_staff-req"
@@ -663,32 +810,43 @@ note = "IMPL GAP: no levelrequire tier handler for [opheld2,trail_animal_earth_s
 [[facts]]
 id = "trail_animal_earth_staff-bonus"
 section = "bonuses"
-claim = "Equipment bonuses."
-status = "conflict"
-needs = "a dated recording of the equipment screen, or the 2011 examine/stats on RuneHQ"
-sources = []
-
-[[facts.alternatives]]
-claim = "Bonuses: none. (cache params; attackrate in ticks)"
-sources = ["c.trail_animal_earth_staff"]
-
-[[facts.alternatives]]
-claim = "Wiki bonuses differ: stabattack wiki 10 vs cache 0; slashattack wiki -1 vs cache 0; crushattack wiki 40 vs cache 0; magicattack wiki 10 vs cache 0; stabdefence wiki 2 vs cache 0; slashdefence wiki 3 vs cache 0; crushdefence wiki 1 vs cache 0; magicdefence wiki 10 vs cache 0; prayerbonus wiki 6 vs cache 0; attackrate (default 4) wiki 5 (attack speed aspeed 5) vs cache 4"
+claim = "Bonuses (2011 wiki Infobox Bonuses): stabattack +10, slashattack -1, crushattack +40, magicattack +10, stabdefence +2, slashdefence +3, crushdefence +1, magicdefence +10, prayerbonus +6; all others 0. Summoning defence +2. Attack speed (aspeed) 5."
 sources = ["wb.trail_animal_earth_staff"]
+status = "single"
+note = "IMPL BUG: 647 gives no bonuses; the 2011 cache holds none for this item (the 2011 server held them). attackrate (default 4) 647 4 ticks, wiki aspeed 5."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
 id = "trail_animal_earth_staff-weapon"
 section = "combat"
-claim = "Weapon: styles Bash (Accurate / Crush / Attack XP); Pound (Aggressive / Crush / Strength XP); Focus (Defensive / Crush / Defence XP); attack rate: param default (4 ticks)."
+claim = "Weapon: styles Bash (Accurate / Crush / Attack XP); Pound (Aggressive / Crush / Strength XP); Focus (Defensive / Crush / Defence XP)."
 sources = ["c.trail_animal_earth_staff"]
 status = "settled"
 
 [[facts]]
+id = "trail_animal_earth_staff-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate: param default (4 ticks)"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
+
+[[facts]]
 id = "trail_animal_earth_staff-anim"
 section = "animations"
-claim = "render_emote bas_28; param_0 equip_staff."
+claim = "render_emote bas_28."
 sources = ["c.trail_animal_earth_staff"]
 status = "settled"
+
+[[facts]]
+id = "trail_animal_earth_staff-anim-config"
+section = "animations"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): param_0 equip_staff"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
 
 [[facts]]
 id = "trail_animal_earth_staff-anim-gap"
@@ -702,7 +860,7 @@ sources = []
 [[facts]]
 id = "trail_zamorak_staff-id"
 section = "identity"
-claim = "name \"Zamorak crozier\"; examine \"A blessed crozier.\"; members; cost 5000; stockmarket yes."
+claim = "name \"Zamorak crozier\"; members; cost 5000; stockmarket yes."
 sources = ["c.trail_zamorak_staff"]
 status = "settled"
 ref = "obj:trail_zamorak_staff"
@@ -717,18 +875,11 @@ status = "settled"
 [[facts]]
 id = "trail_zamorak_staff-examine"
 section = "identity"
-claim = "Examine text."
-status = "conflict"
-needs = "a dated recording of the examine text"
-sources = []
-
-[[facts.alternatives]]
-claim = "\"A blessed crozier.\" (cache desc)"
-sources = ["c.trail_zamorak_staff"]
-
-[[facts.alternatives]]
-claim = "\"A Zamorak crozier.\""
+claim = "Examine text \"A Zamorak crozier.\"."
 sources = ["w.trail_zamorak_staff"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A blessed crozier.\"; the 2011 wiki writes \"A Zamorak crozier.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "trail_zamorak_staff-ops"
@@ -747,9 +898,11 @@ status = "settled"
 [[facts]]
 id = "trail_zamorak_staff-wear"
 section = "items"
-claim = "Worn in wearpos righthand."
-sources = ["c.trail_zamorak_staff"]
-status = "settled"
+claim = "Equipment slot: weapon."
+sources = ["wb.trail_zamorak_staff"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos righthand"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "trail_zamorak_staff-req"
@@ -762,32 +915,43 @@ note = "IMPL GAP: no levelrequire tier handler for [opheld2,trail_zamorak_staff]
 [[facts]]
 id = "trail_zamorak_staff-bonus"
 section = "bonuses"
-claim = "Equipment bonuses."
-status = "conflict"
-needs = "a dated recording of the equipment screen, or the 2011 examine/stats on RuneHQ"
-sources = []
-
-[[facts.alternatives]]
-claim = "Bonuses: none. (cache params; attackrate in ticks)"
-sources = ["c.trail_zamorak_staff"]
-
-[[facts.alternatives]]
-claim = "Wiki bonuses differ: stabattack wiki 7 vs cache 0; slashattack wiki -1 vs cache 0; crushattack wiki 25 vs cache 0; magicattack wiki 10 vs cache 0; stabdefence wiki 2 vs cache 0; slashdefence wiki 3 vs cache 0; crushdefence wiki 1 vs cache 0; magicdefence wiki 10 vs cache 0; strengthbonus wiki 32 vs cache 0; prayerbonus wiki 6 vs cache 0; attackrate (default 4) wiki 5 (attack speed aspeed 5) vs cache 4"
+claim = "Bonuses (2011 wiki Infobox Bonuses): stabattack +7, slashattack -1, crushattack +25, magicattack +10, stabdefence +2, slashdefence +3, crushdefence +1, magicdefence +10, strengthbonus +32, prayerbonus +6; all others 0. Attack speed (aspeed) 5."
 sources = ["wb.trail_zamorak_staff"]
+status = "single"
+note = "IMPL BUG: 647 gives no bonuses; the 2011 cache holds none for this item (the 2011 server held them). attackrate (default 4) 647 4 ticks, wiki aspeed 5."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
 id = "trail_zamorak_staff-weapon"
 section = "combat"
-claim = "Weapon: styles Bash (Accurate / Crush / Attack XP); Pound (Aggressive / Crush / Strength XP); Focus (Defensive / Crush / Defence XP); attack rate: param default (4 ticks)."
+claim = "Weapon: styles Bash (Accurate / Crush / Attack XP); Pound (Aggressive / Crush / Strength XP); Focus (Defensive / Crush / Defence XP)."
 sources = ["c.trail_zamorak_staff"]
 status = "settled"
 
 [[facts]]
+id = "trail_zamorak_staff-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate: param default (4 ticks)"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
+
+[[facts]]
 id = "trail_zamorak_staff-anim"
 section = "animations"
-claim = "render_emote bas_28; param_0 equip_staff."
+claim = "render_emote bas_28."
 sources = ["c.trail_zamorak_staff"]
 status = "settled"
+
+[[facts]]
+id = "trail_zamorak_staff-anim-config"
+section = "animations"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): param_0 equip_staff"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
 
 [[facts]]
 id = "trail_zamorak_staff-anim-gap"
@@ -801,7 +965,7 @@ sources = []
 [[facts]]
 id = "zamorak_staff-id"
 section = "identity"
-claim = "name \"Zamorak staff\"; examine \"A magical staff imbued with the power of Zamorak.\"; members; cost 80000."
+claim = "name \"Zamorak staff\"; members; cost 80000."
 sources = ["c.zamorak_staff"]
 status = "settled"
 ref = "obj:zamorak_staff"
@@ -817,8 +981,9 @@ status = "settled"
 id = "zamorak_staff-examine"
 section = "identity"
 claim = "Examine text \"A magical staff imbued with the power of Zamorak.\"."
-sources = ["c.zamorak_staff", "w.zamorak_staff"]
-status = "settled"
+sources = ["w.zamorak_staff"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "zamorak_staff-ops"
@@ -830,39 +995,52 @@ status = "settled"
 [[facts]]
 id = "zamorak_staff-wear"
 section = "items"
-claim = "Worn in wearpos righthand."
-sources = ["c.zamorak_staff"]
-status = "settled"
+claim = "Equipment slot: weapon."
+sources = ["wb.zamorak_staff"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos righthand"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "zamorak_staff-bonus"
 section = "bonuses"
-claim = "Equipment bonuses."
-status = "conflict"
-needs = "a dated recording of the equipment screen, or the 2011 examine/stats on RuneHQ"
-sources = []
-
-[[facts.alternatives]]
-claim = "Bonuses: none. (cache params; attackrate in ticks)"
-sources = ["c.zamorak_staff"]
-
-[[facts.alternatives]]
-claim = "Wiki bonuses differ: stabattack wiki -1 vs cache 0; slashattack wiki -1 vs cache 0; crushattack wiki 6 vs cache 0; magicattack wiki 6 vs cache 0; stabdefence wiki 2 vs cache 0; slashdefence wiki 3 vs cache 0; crushdefence wiki 1 vs cache 0; magicdefence wiki 6 vs cache 0; strengthbonus wiki 2 vs cache 0"
+claim = "Bonuses (2011 wiki Infobox Bonuses): stabattack -1, slashattack -1, crushattack +6, magicattack +6, stabdefence +2, slashdefence +3, crushdefence +1, magicdefence +6, strengthbonus +2; all others 0. Attack speed (aspeed) 6."
 sources = ["wb.zamorak_staff"]
+status = "single"
+note = "IMPL BUG: 647 gives no bonuses; the 2011 cache holds none for this item (the 2011 server held them)."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
 id = "zamorak_staff-weapon"
 section = "combat"
-claim = "Weapon: styles Bash (Accurate / Crush / Attack XP); Pound (Aggressive / Crush / Strength XP); Focus (Defensive / Crush / Defence XP); attack rate: param default (4 ticks)."
+claim = "Weapon: styles Bash (Accurate / Crush / Attack XP); Pound (Aggressive / Crush / Strength XP); Focus (Defensive / Crush / Defence XP)."
 sources = ["c.zamorak_staff"]
 status = "settled"
 
 [[facts]]
+id = "zamorak_staff-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate: param default (4 ticks)"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
+
+[[facts]]
 id = "zamorak_staff-anim"
 section = "animations"
-claim = "render_emote bas_28; param_0 equip_staff."
+claim = "render_emote bas_28."
 sources = ["c.zamorak_staff"]
 status = "settled"
+
+[[facts]]
+id = "zamorak_staff-anim-config"
+section = "animations"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): param_0 equip_staff"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
 
 [[facts]]
 id = "zamorak_staff-anim-gap"
@@ -876,7 +1054,7 @@ sources = []
 [[facts]]
 id = "pvpw_staff-id"
 section = "identity"
-claim = "name \"Zuriel's staff\"; examine \"This item degrades in combat, and will turn to dust.\"; members; cost 300000; stockmarket yes."
+claim = "name \"Zuriel's staff\"; members; cost 300000; stockmarket yes."
 sources = ["c.pvpw_staff"]
 status = "settled"
 ref = "obj:pvpw_staff"
@@ -892,8 +1070,9 @@ status = "settled"
 id = "pvpw_staff-examine"
 section = "identity"
 claim = "Examine text \"This item degrades in combat, and will turn to dust.\"."
-sources = ["c.pvpw_staff", "w.pvpw_staff"]
-status = "settled"
+sources = ["w.pvpw_staff"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "pvpw_staff-ops"
@@ -912,9 +1091,11 @@ status = "settled"
 [[facts]]
 id = "pvpw_staff-wear"
 section = "items"
-claim = "Worn in wearpos righthand."
-sources = ["c.pvpw_staff"]
-status = "settled"
+claim = "Equipment slot: weapon."
+sources = ["wb.pvpw_staff"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos righthand"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "pvpw_staff-req"
@@ -927,32 +1108,43 @@ note = "IMPL GAP: no levelrequire tier handler for [opheld2,pvpw_staff]; the req
 [[facts]]
 id = "pvpw_staff-bonus"
 section = "bonuses"
-claim = "Equipment bonuses."
-status = "conflict"
-needs = "a dated recording of the equipment screen, or the 2011 examine/stats on RuneHQ"
-sources = []
-
-[[facts.alternatives]]
-claim = "Bonuses: none. (cache params; attackrate in ticks)"
-sources = ["c.pvpw_staff"]
-
-[[facts.alternatives]]
-claim = "Wiki bonuses differ: stabattack wiki 13 vs cache 0; slashattack wiki -1 vs cache 0; crushattack wiki 65 vs cache 0; magicattack wiki 18 vs cache 0; stabdefence wiki 5 vs cache 0; slashdefence wiki 7 vs cache 0; crushdefence wiki 4 vs cache 0; magicdefence wiki 18 vs cache 0; strengthbonus wiki 72 vs cache 0; attackrate (default 4) wiki 6 (attack speed aspeed 4) vs cache 4"
+claim = "Bonuses (2011 wiki Infobox Bonuses): stabattack +13, slashattack -1, crushattack +65, magicattack +18, stabdefence +5, slashdefence +7, crushdefence +4, magicdefence +18, strengthbonus +72; all others 0. Attack speed (aspeed) 4."
 sources = ["wb.pvpw_staff"]
+status = "single"
+note = "IMPL BUG: 647 gives no bonuses; the 2011 cache holds none for this item (the 2011 server held them). attackrate (default 4) 647 4 ticks, wiki aspeed 4."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
 id = "pvpw_staff-weapon"
 section = "combat"
-claim = "Weapon: styles Bash (Accurate / Crush / Attack XP); Pound (Aggressive / Crush / Strength XP); Focus (Defensive / Crush / Defence XP); attack rate: param default (4 ticks)."
+claim = "Weapon: styles Bash (Accurate / Crush / Attack XP); Pound (Aggressive / Crush / Strength XP); Focus (Defensive / Crush / Defence XP)."
 sources = ["c.pvpw_staff"]
 status = "settled"
 
 [[facts]]
+id = "pvpw_staff-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate: param default (4 ticks)"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
+
+[[facts]]
 id = "pvpw_staff-anim"
 section = "animations"
-claim = "render_emote bas_28; param_0 equip_staff."
+claim = "render_emote bas_28."
 sources = ["c.pvpw_staff"]
 status = "settled"
+
+[[facts]]
+id = "pvpw_staff-anim-config"
+section = "animations"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): param_0 equip_staff"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
 
 [[facts]]
 id = "pvpw_staff-anim-gap"
@@ -966,10 +1158,28 @@ sources = []
 [[facts]]
 id = "pvpw_staff_used-id"
 section = "identity"
-claim = "name \"Zuriel's staff (deg)\"; examine \"This item degrades in combat, and will turn to dust.\"; members; cost 180000; tradeable no."
+claim = "name \"Zuriel's staff (deg)\"; members; cost 180000."
 sources = ["c.pvpw_staff_used"]
 status = "settled"
 ref = "obj:pvpw_staff_used"
+
+[[facts]]
+id = "pvpw_staff_used-examine-text"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"This item degrades in combat, and will turn to dust.\""
+needs = "a 2011 source for the examine text"
+sources = []
+
+[[facts]]
+id = "pvpw_staff_used-tradeable"
+section = "identity"
+claim = "Tradeable or not."
+status = "unknown"
+note = "647 server config (not a 2011 source): tradeable no"
+needs = "a 2011 source for whether the item is tradeable"
+sources = []
 
 [[facts]]
 id = "pvpw_staff_used-ops"
@@ -981,9 +1191,11 @@ status = "settled"
 [[facts]]
 id = "pvpw_staff_used-wear"
 section = "items"
-claim = "Worn in wearpos righthand."
-sources = ["c.pvpw_staff_used"]
-status = "settled"
+claim = "Equipment slot."
+status = "unknown"
+note = "647 server config (not a 2011 source): wearpos righthand"
+needs = "a 2011 source for the equipment slot"
+sources = []
 
 [[facts]]
 id = "pvpw_staff_used-req"
@@ -996,9 +1208,18 @@ note = "IMPL GAP: no levelrequire tier handler for [opheld2,pvpw_staff_used]; th
 [[facts]]
 id = "pvpw_staff_used-weapon"
 section = "combat"
-claim = "Weapon: styles Bash (Accurate / Crush / Attack XP); Pound (Aggressive / Crush / Strength XP); Focus (Defensive / Crush / Defence XP); attack rate: param default (4 ticks)."
+claim = "Weapon: styles Bash (Accurate / Crush / Attack XP); Pound (Aggressive / Crush / Strength XP); Focus (Defensive / Crush / Defence XP)."
 sources = ["c.pvpw_staff_used"]
 status = "settled"
+
+[[facts]]
+id = "pvpw_staff_used-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate: param default (4 ticks)"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
 
 [[facts]]
 id = "pvpw_staff_used-anim"
@@ -1033,8 +1254,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -1044,8 +1265,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -1055,8 +1276,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -1086,18 +1307,19 @@ action = "opheld5 Destroy, confirm No"
 outcome = "unknown"
 status = "unknown"
 note = "ours: interface closes, item kept"
-impl = "content/647/scripts/player/scripts/drop.rs2:41"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/drop.rs2:41"
 sources = []
 
 [[interactions]]
 id = "rand_basic_staff_4_b-examine"
 element = "obj:rand_basic_staff_4_b"
 action = "Examine (held, option 10)"
-outcome = "Shows the examine text \"A basic staff for basic uses. All and all, pretty basic.\"."
-sources = ["c.rand_basic_staff_4_b"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
+sources = []
 
 [[interactions]]
 id = "rand_basic_staff_4_b-take"
@@ -1112,10 +1334,11 @@ impl = "content/647/scripts/player/scripts/pickup.rs2:6"
 id = "rand_basic_staff_4_b-gexamine"
 element = "obj:rand_basic_staff_4_b"
 action = "Examine (ground)"
-outcome = "Shows the examine text \"A basic staff for basic uses. All and all, pretty basic.\"."
-sources = ["c.rand_basic_staff_4_b"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "rs-engine/src/handlers/opobj.rs:97"
+sources = []
 
 [[interactions]]
 id = "rand_basic_staff_4_b-worn-1"
@@ -1130,10 +1353,11 @@ impl = "content/647/scripts/player/scripts/equip.rs2:40"
 id = "rand_basic_staff_4_b-worn-10"
 element = "obj:rand_basic_staff_4_b"
 action = "worn Examine (equipment tab, righthand)"
-outcome = "Shows the examine text \"A basic staff for basic uses. All and all, pretty basic.\"."
-sources = ["c.rand_basic_staff_4_b"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
+sources = []
 
 [[interactions]]
 id = "rand_basic_staff_4_b-use-default"
@@ -1162,8 +1386,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -1173,8 +1397,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -1184,8 +1408,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -1193,8 +1417,9 @@ id = "pest_void_knight_mace-examine-2"
 element = "obj:pest_void_knight_mace"
 action = "Examine (held, option 10)"
 outcome = "Shows the examine text \"A mace used by the order of the Void Knights.\"."
-sources = ["c.pest_void_knight_mace"]
-status = "settled"
+sources = ["w.pest_void_knight_mace"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -1211,8 +1436,9 @@ id = "pest_void_knight_mace-gexamine"
 element = "obj:pest_void_knight_mace"
 action = "Examine (ground)"
 outcome = "Shows the examine text \"A mace used by the order of the Void Knights.\"."
-sources = ["c.pest_void_knight_mace"]
-status = "settled"
+sources = ["w.pest_void_knight_mace"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -1229,8 +1455,9 @@ id = "pest_void_knight_mace-worn-10"
 element = "obj:pest_void_knight_mace"
 action = "worn Examine (equipment tab, righthand)"
 outcome = "Shows the examine text \"A mace used by the order of the Void Knights.\"."
-sources = ["c.pest_void_knight_mace"]
-status = "settled"
+sources = ["w.pest_void_knight_mace"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]
@@ -1260,8 +1487,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -1271,8 +1498,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -1282,8 +1509,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -1292,18 +1519,19 @@ element = "obj:rand_water_staff_1"
 action = "opheld3 Bind"
 outcome = "unknown"
 status = "unknown"
-impl_gap = "no [opheld3,rand_water_staff_1] or [opheld3,_category] handler; the client shows 'Bind' and the engine does nothing (rs-engine/src/handlers/opheld.rs:228)"
 needs = "a 2011 source for this outcome"
+impl_gap = "no [opheld3,rand_water_staff_1] or [opheld3,_category] handler; the client shows 'Bind' and the engine does nothing (rs-engine/src/handlers/opheld.rs:228)"
 sources = []
 
 [[interactions]]
 id = "rand_water_staff_1-examine"
 element = "obj:rand_water_staff_1"
 action = "Examine (held, option 10)"
-outcome = "Shows the examine text \"A magical staff of water.\"."
-sources = ["c.rand_water_staff_1"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
+sources = []
 
 [[interactions]]
 id = "rand_water_staff_1-take"
@@ -1318,10 +1546,11 @@ impl = "content/647/scripts/player/scripts/pickup.rs2:6"
 id = "rand_water_staff_1-gexamine"
 element = "obj:rand_water_staff_1"
 action = "Examine (ground)"
-outcome = "Shows the examine text \"A magical staff of water.\"."
-sources = ["c.rand_water_staff_1"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "rs-engine/src/handlers/opobj.rs:97"
+sources = []
 
 [[interactions]]
 id = "rand_water_staff_1-worn-1"
@@ -1336,10 +1565,11 @@ impl = "content/647/scripts/player/scripts/equip.rs2:40"
 id = "rand_water_staff_1-worn-10"
 element = "obj:rand_water_staff_1"
 action = "worn Examine (equipment tab, righthand)"
-outcome = "Shows the examine text \"A magical staff of water.\"."
-sources = ["c.rand_water_staff_1"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
+sources = []
 
 [[interactions]]
 id = "rand_water_staff_1-use-default"
@@ -1368,8 +1598,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -1379,8 +1609,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -1390,8 +1620,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -1421,18 +1651,19 @@ action = "opheld5 Destroy, confirm No"
 outcome = "unknown"
 status = "unknown"
 note = "ours: interface closes, item kept"
-impl = "content/647/scripts/player/scripts/drop.rs2:41"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/drop.rs2:41"
 sources = []
 
 [[interactions]]
 id = "rand_water_staff_1_b-examine"
 element = "obj:rand_water_staff_1_b"
 action = "Examine (held, option 10)"
-outcome = "Shows the examine text \"A magical staff of water.\"."
-sources = ["c.rand_water_staff_1_b"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
+sources = []
 
 [[interactions]]
 id = "rand_water_staff_1_b-take"
@@ -1447,10 +1678,11 @@ impl = "content/647/scripts/player/scripts/pickup.rs2:6"
 id = "rand_water_staff_1_b-gexamine"
 element = "obj:rand_water_staff_1_b"
 action = "Examine (ground)"
-outcome = "Shows the examine text \"A magical staff of water.\"."
-sources = ["c.rand_water_staff_1_b"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "rs-engine/src/handlers/opobj.rs:97"
+sources = []
 
 [[interactions]]
 id = "rand_water_staff_1_b-worn-1"
@@ -1465,10 +1697,11 @@ impl = "content/647/scripts/player/scripts/equip.rs2:40"
 id = "rand_water_staff_1_b-worn-10"
 element = "obj:rand_water_staff_1_b"
 action = "worn Examine (equipment tab, righthand)"
-outcome = "Shows the examine text \"A magical staff of water.\"."
-sources = ["c.rand_water_staff_1_b"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
+sources = []
 
 [[interactions]]
 id = "rand_water_staff_1_b-use-default"
@@ -1497,8 +1730,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -1508,8 +1741,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -1519,8 +1752,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -1528,8 +1761,9 @@ id = "rcguild_staff_water-examine-2"
 element = "obj:rcguild_staff_water"
 action = "Examine (held, option 10)"
 outcome = "Shows the examine text \"A staff with a talisman on top.\"."
-sources = ["c.rcguild_staff_water"]
-status = "settled"
+sources = ["w.rcguild_staff_water"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -1546,8 +1780,9 @@ id = "rcguild_staff_water-gexamine"
 element = "obj:rcguild_staff_water"
 action = "Examine (ground)"
 outcome = "Shows the examine text \"A staff with a talisman on top.\"."
-sources = ["c.rcguild_staff_water"]
-status = "settled"
+sources = ["w.rcguild_staff_water"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -1564,8 +1799,9 @@ id = "rcguild_staff_water-worn-10"
 element = "obj:rcguild_staff_water"
 action = "worn Examine (equipment tab, righthand)"
 outcome = "Shows the examine text \"A staff with a talisman on top.\"."
-sources = ["c.rcguild_staff_water"]
-status = "settled"
+sources = ["w.rcguild_staff_water"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]
@@ -1595,8 +1831,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -1606,8 +1842,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -1617,8 +1853,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -1626,8 +1862,9 @@ id = "white_magic_staff-examine-2"
 element = "obj:white_magic_staff"
 action = "Examine (held, option 10)"
 outcome = "Shows the examine text \"A Magical staff.\"."
-sources = ["c.white_magic_staff"]
-status = "settled"
+sources = ["w.white_magic_staff"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -1644,8 +1881,9 @@ id = "white_magic_staff-gexamine"
 element = "obj:white_magic_staff"
 action = "Examine (ground)"
 outcome = "Shows the examine text \"A Magical staff.\"."
-sources = ["c.white_magic_staff"]
-status = "settled"
+sources = ["w.white_magic_staff"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -1662,8 +1900,9 @@ id = "white_magic_staff-worn-10"
 element = "obj:white_magic_staff"
 action = "worn Examine (equipment tab, righthand)"
 outcome = "Shows the examine text \"A Magical staff.\"."
-sources = ["c.white_magic_staff"]
-status = "settled"
+sources = ["w.white_magic_staff"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]
@@ -1693,8 +1932,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -1704,8 +1943,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -1715,8 +1954,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -1724,8 +1963,9 @@ id = "trail_animal_earth_staff-examine-2"
 element = "obj:trail_animal_earth_staff"
 action = "Examine (held, option 10)"
 outcome = "Shows the examine text \"This earth staff displays the carved head of a fearsome wolf.\"."
-sources = ["c.trail_animal_earth_staff"]
-status = "settled"
+sources = ["w.trail_animal_earth_staff"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -1742,8 +1982,9 @@ id = "trail_animal_earth_staff-gexamine"
 element = "obj:trail_animal_earth_staff"
 action = "Examine (ground)"
 outcome = "Shows the examine text \"This earth staff displays the carved head of a fearsome wolf.\"."
-sources = ["c.trail_animal_earth_staff"]
-status = "settled"
+sources = ["w.trail_animal_earth_staff"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -1760,8 +2001,9 @@ id = "trail_animal_earth_staff-worn-10"
 element = "obj:trail_animal_earth_staff"
 action = "worn Examine (equipment tab, righthand)"
 outcome = "Shows the examine text \"This earth staff displays the carved head of a fearsome wolf.\"."
-sources = ["c.trail_animal_earth_staff"]
-status = "settled"
+sources = ["w.trail_animal_earth_staff"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]
@@ -1791,8 +2033,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -1802,8 +2044,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -1813,17 +2055,18 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
 id = "trail_zamorak_staff-examine-2"
 element = "obj:trail_zamorak_staff"
 action = "Examine (held, option 10)"
-outcome = "Shows the examine text \"A blessed crozier.\"."
-sources = ["c.trail_zamorak_staff"]
-status = "settled"
+outcome = "Shows the examine text \"A Zamorak crozier.\"."
+sources = ["w.trail_zamorak_staff"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -1839,9 +2082,10 @@ impl = "content/647/scripts/player/scripts/pickup.rs2:6"
 id = "trail_zamorak_staff-gexamine"
 element = "obj:trail_zamorak_staff"
 action = "Examine (ground)"
-outcome = "Shows the examine text \"A blessed crozier.\"."
-sources = ["c.trail_zamorak_staff"]
-status = "settled"
+outcome = "Shows the examine text \"A Zamorak crozier.\"."
+sources = ["w.trail_zamorak_staff"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -1857,9 +2101,10 @@ impl = "content/647/scripts/player/scripts/equip.rs2:40"
 id = "trail_zamorak_staff-worn-10"
 element = "obj:trail_zamorak_staff"
 action = "worn Examine (equipment tab, righthand)"
-outcome = "Shows the examine text \"A blessed crozier.\"."
-sources = ["c.trail_zamorak_staff"]
-status = "settled"
+outcome = "Shows the examine text \"A Zamorak crozier.\"."
+sources = ["w.trail_zamorak_staff"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]
@@ -1889,8 +2134,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -1900,8 +2145,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -1911,8 +2156,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -1920,8 +2165,9 @@ id = "zamorak_staff-examine-2"
 element = "obj:zamorak_staff"
 action = "Examine (held, option 10)"
 outcome = "Shows the examine text \"A magical staff imbued with the power of Zamorak.\"."
-sources = ["c.zamorak_staff"]
-status = "settled"
+sources = ["w.zamorak_staff"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -1938,8 +2184,9 @@ id = "zamorak_staff-gexamine"
 element = "obj:zamorak_staff"
 action = "Examine (ground)"
 outcome = "Shows the examine text \"A magical staff imbued with the power of Zamorak.\"."
-sources = ["c.zamorak_staff"]
-status = "settled"
+sources = ["w.zamorak_staff"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -1956,8 +2203,9 @@ id = "zamorak_staff-worn-10"
 element = "obj:zamorak_staff"
 action = "worn Examine (equipment tab, righthand)"
 outcome = "Shows the examine text \"A magical staff imbued with the power of Zamorak.\"."
-sources = ["c.zamorak_staff"]
-status = "settled"
+sources = ["w.zamorak_staff"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]
@@ -1987,8 +2235,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -1998,8 +2246,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -2009,8 +2257,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -2018,8 +2266,9 @@ id = "pvpw_staff-examine-2"
 element = "obj:pvpw_staff"
 action = "Examine (held, option 10)"
 outcome = "Shows the examine text \"This item degrades in combat, and will turn to dust.\"."
-sources = ["c.pvpw_staff"]
-status = "settled"
+sources = ["w.pvpw_staff"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -2036,8 +2285,9 @@ id = "pvpw_staff-gexamine"
 element = "obj:pvpw_staff"
 action = "Examine (ground)"
 outcome = "Shows the examine text \"This item degrades in combat, and will turn to dust.\"."
-sources = ["c.pvpw_staff"]
-status = "settled"
+sources = ["w.pvpw_staff"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -2054,8 +2304,9 @@ id = "pvpw_staff-worn-10"
 element = "obj:pvpw_staff"
 action = "worn Examine (equipment tab, righthand)"
 outcome = "Shows the examine text \"This item degrades in combat, and will turn to dust.\"."
-sources = ["c.pvpw_staff"]
-status = "settled"
+sources = ["w.pvpw_staff"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]
@@ -2085,8 +2336,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -2096,8 +2347,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -2107,8 +2358,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -2138,18 +2389,19 @@ action = "opheld5 Destroy, confirm No"
 outcome = "unknown"
 status = "unknown"
 note = "ours: interface closes, item kept"
-impl = "content/647/scripts/player/scripts/drop.rs2:41"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/drop.rs2:41"
 sources = []
 
 [[interactions]]
 id = "pvpw_staff_used-examine"
 element = "obj:pvpw_staff_used"
 action = "Examine (held, option 10)"
-outcome = "Shows the examine text \"This item degrades in combat, and will turn to dust.\"."
-sources = ["c.pvpw_staff_used"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
+sources = []
 
 [[interactions]]
 id = "pvpw_staff_used-take"
@@ -2164,10 +2416,11 @@ impl = "content/647/scripts/player/scripts/pickup.rs2:6"
 id = "pvpw_staff_used-gexamine"
 element = "obj:pvpw_staff_used"
 action = "Examine (ground)"
-outcome = "Shows the examine text \"This item degrades in combat, and will turn to dust.\"."
-sources = ["c.pvpw_staff_used"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "rs-engine/src/handlers/opobj.rs:97"
+sources = []
 
 [[interactions]]
 id = "pvpw_staff_used-worn-1"
@@ -2182,10 +2435,11 @@ impl = "content/647/scripts/player/scripts/equip.rs2:40"
 id = "pvpw_staff_used-worn-10"
 element = "obj:pvpw_staff_used"
 action = "worn Examine (equipment tab, righthand)"
-outcome = "Shows the examine text \"This item degrades in combat, and will turn to dust.\"."
-sources = ["c.pvpw_staff_used"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
+sources = []
 
 [[interactions]]
 id = "pvpw_staff_used-use-default"

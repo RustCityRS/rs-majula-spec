@@ -25,26 +25,46 @@ url = "https://wiki.runescape.tylertelis.com/index.php?oldid=553252"
 [[facts]]
 id = "inv"
 section = "identity"
-claim = "Shop inv 'spiceshop': 1 stock lines, size 1, specialist (allstock=no: buys only its own stock lines), restock=yes, scope=temp."
+claim = "Shop inv 'spiceshop': size 1."
 sources = ["cache-inv-spiceshop"]
 status = "settled"
 note = "cache: content/647/scripts/_unpack/all.inv:1100"
 
 [[facts]]
+id = "general"
+section = "identity"
+claim = "Is this a general store (buys any tradeable item)?"
+status = "unknown"
+needs = "a 2011 page (wiki infobox general=) or a recording of selling an unstocked item to this shop"
+note = "647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:1100 allstock=no."
+sources = []
+
+[[facts]]
+id = "restock"
+section = "identity"
+claim = "How fast the stock refills after a player buys or sells."
+status = "unknown"
+needs = "a dated 2011 recording timing a restock, or a 2011 page giving the rate"
+note = "647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:1100 restock=yes."
+sources = []
+
+[[facts]]
 id = "personalised"
 section = "identity"
 claim = "Stock is personalised: each player has their own copy, and a bought or sold item changes only that player's stock (since 2 September 2009)."
-sources = ["cache-inv-spiceshop", "wiki-shop-553252"]
-status = "settled"
-note = "cache content/647/scripts/_unpack/all.inv:1100 block: scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
+sources = ["wiki-shop-553252"]
+status = "single"
+needs = "a second dated source (a 2011 recording of two players at one shop)"
+note = "Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\" 647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:1100 scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy."
 
 [[facts]]
 id = "currency"
 section = "identity"
 claim = "Currency: coins."
-sources = ["cache-inv-spiceshop"]
-status = "settled"
+status = "unknown"
+needs = "a 2011 page or recording naming what this shop takes"
 note = "Ours: %shop_currency = coins (content/647/scripts/shop/scripts/shop.rs2:43); no shop here pays in another currency."
+sources = []
 
 [[facts]]
 id = "wiki-identity"
@@ -55,42 +75,40 @@ needs = "the shop's 2011 name and location (wiki page revision before 2011-05-23
 sources = []
 
 [[facts]]
-id = "members-stock"
-section = "stock"
-claim = "1 stock lines are members' items: spicespot."
-sources = ["cache-inv-spiceshop"]
-status = "settled"
-
-[[facts]]
 id = "provenance"
 section = "other"
-claim = "Where the cache stock list came from (the inv's own comments): https://oldschool.runescape.wiki/w/Unused_shops | unused | 59"
-sources = ["cache-inv-spiceshop"]
-status = "settled"
-note = "Comments only: a URL here is a lead, not a 2011 source. See REVIEW/shops.md for non-2011 ones."
+claim = "Where our stock list came from (the inv's own comments)."
+status = "unknown"
+needs = "a 2011 source for this shop's stock list (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): https://oldschool.runescape.wiki/w/Unused_shops | unused | 59 (a URL here is a lead, not a 2011 source; see REVIEW/shops.md for non-2011 ones)"
+sources = []
 
 [[facts]]
 id = "no-shopkeeper"
 section = "npcs"
-claim = "Nobody opens inv 'spiceshop': no npc carries it as owned_shop and no script calls ~openshop with it."
-sources = ["cache-inv-spiceshop"]
-status = "settled"
-note = "IMPL GAP: data rule 4 (every shop inv has a shopkeeper whose op opens it)."
+claim = "Who ran this shop in 2011 (nobody opens inv 'spiceshop' here)."
+status = "unknown"
+needs = "a 2011 source naming this shop's shopkeeper"
+note = "IMPL GAP: no npc carries the inv as owned_shop and no script calls ~openshop with it; data rule 4 (every shop inv has a shopkeeper whose op opens it)."
+sources = []
 
 [[facts]]
 id = "price-rule"
 section = "stock"
 claim = "Buying from the shop: price = item cost while the shop holds at least its base stock, rising linearly to 130% at stock 0; items with no base stock sell at cost. Selling to the shop: cost * buy multiplier, falling as the shop's stock grows past base."
-sources = ["cache-inv-spiceshop"]
-status = "settled"
-note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content/647/scripts/shop/scripts/shop.rs2:238 (selling). The 130% is from 2011's clientscript 2720 (shop.rs2 comment); the cache does not hold it."
+status = "unknown"
+needs = "a 2011 source giving the numbers (a recording of prices changing as stock is bought out or sold in)"
+note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content/647/scripts/shop/scripts/shop.rs2:238 (selling). The 130% is from 2011's clientscript 2720 (shop.rs2 comment). Wiki 'Shop' rev 553252 describes it only in words: selling many of an item to a shop pays gradually less, and buying out its stock raises the price."
+sources = []
 
 [[facts]]
 id = "stock-spicespot"
 section = "stock"
-claim = "Slot 1: Spice (obj:spicespot), base stock 1; the cache stock line's third field is 100."
-sources = ["cache-inv-spiceshop"]
-status = "settled"
+claim = "Spice (obj:spicespot) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:spiceshop slot 1, base stock 1, third field 100 (content/647/scripts/_unpack/all.inv:1100)."
+sources = []
 
 [[interactions]]
 id = "spiceshop-value-stock"

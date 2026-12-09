@@ -121,7 +121,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Dagannoth fledgeling after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -138,9 +138,18 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "jb_baby_dagganoth-identity"
 section = "identity"
-claim = "name 'Dagannoth fledgeling'; examine 'A knee-high horror from the ocean depths...'; ops: 2=Attack; size 2"
+claim = "name 'Dagannoth fledgeling'; ops: 2=Attack; size 2"
 sources = ["c-jb_baby_dagganoth"]
 status = "settled"
+
+[[facts]]
+id = "jb_baby_dagganoth-examine"
+section = "identity"
+claim = "Examine text \"A knee-high horror from the ocean depths.\"."
+sources = ["wiki-dagannoth-fledgeling"]
+status = "single"
+note = "647 server desc (not a 2011 source) is \"A knee-high horror from the ocean depths...\": the same words with different case or punctuation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "jb_baby_dagganoth-anims"
@@ -148,14 +157,24 @@ section = "animations"
 claim = "bas bas_456"
 sources = ["c-jb_baby_dagganoth"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 814; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 814; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 814 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "jb_baby_dagganoth-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 814; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 814; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 814 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "jb_baby_dagganoth-spawns"
 section = "spawns"
-claim = "5 spawn(s) in maps/n*.jm2 (level x,z): L1 1847,4394; L1 1848,4390; L1 1849,4387; L1 1849,4394; L1 1851,4390"
-sources = ["c-jb_baby_dagganoth"]
-status = "settled"
+claim = "Where jb_baby_dagganoth spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 5 spawn(s) in our maps/n*.jm2 (level x,z): L1 1847,4394; L1 1848,4390; L1 1849,4387; L1 1849,4394; L1 1851,4390"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "jb_baby_dagganoth-op2"

@@ -546,7 +546,7 @@ def gen_prayers():
         else:
             w.fact(f"{base}-members", "requirements", "Members only." if members else "Free to play.", [cs], "settled")
         if ws and info.get("drain"):
-            w.fact(f"{base}-drain", "stats", f"Drain rate per the wiki: {info['drain'].strip()} (second figure {info.get('drain2', '').strip() or 'none'}); units as the wiki states them.", [ws], "single",
+            w.fact(f"{base}-drain", "stats", f"Wiki infobox drain figures: drain = {info['drain'].strip()}, drain2 = {info.get('drain2', '').strip() or 'none'}; the infobox states no unit.", [ws], "single",
                    needs="a second dated source (recording timing the point loss) and the unit of the wiki's figures")
         else:
             w.fact(f"{base}-drain", "stats", f"Drain rate of {name}.", [], "unknown", needs="a wiki revision before 2011-05-23 or a timed recording of the point loss")
@@ -802,15 +802,21 @@ def gen_special_attacks():
             continue
         name = (b.get("name") or k).strip()
         en = next((int(p.split(",")[1]) for p in b.all("param") if p.startswith("sa_energy,")), None)
-        os_ = w.source(f"cache-obj-{k}", "cache", ref=f"obj:{k}")
         el = f"special:{k}"
         stem = stems.get(k, k)
-        if en is not None:
-            w.fact(f"{k}-energy", "combat", f"Special attack uses {en / 10:g}% of the bar (param sa_energy {en}, bar is 1000).", [os_], "settled")
+        wp = wiki_prose(name, "special attack")
+        # sa_energy is a named 647 server param (not in the 2011 all.param): the dated wiki sentence is the source
+        m = re.search(r"(\d+(?:\.\d+)?)% of (?:the |your |their |a )?(?:player's )?(?:special attack |special )?(?:bar|energy|special)", wp["sent"], re.I) if wp and wp["sent"] else None
+        ours = f"sa_energy {en} of a 1000 bar ({en / 10:g}%)" if en is not None else "no sa_energy param, so oc_param falls back to the default 1000 (full bar)"
+        if m:
+            pct = float(m.group(1))
+            bug = en is None or abs(en / 10 - pct) > 0.01
+            w.fact(f"{k}-energy", "combat", f"Special attack uses {pct:g}% of the bar (wiki: {wp['sent'][:200]}).", [add_wiki_source(w, wp)], "single",
+                   note=(f"IMPL BUG: 647 server config has {ours}; the 2011 wiki gives {pct:g}%." if bug else f"{speclib.SERVER_NOTE}: {ours}"),
+                   needs="a second dated source (recording of the special attack bar)", impl=sw if en is None else None)
         else:
             w.fact(f"{k}-energy", "combat", f"Special attack energy of {name}.", [], "unknown", needs="a wiki revision before 2011-05-23 giving the percentage",
-                   note="IMPL BUG: no sa_energy param on this obj in the cache, so oc_param falls back to the default 1000 (full bar)", impl=sw)
-        wp = wiki_prose(name, "special attack")
+                   note=(f"IMPL BUG: {ours}" if en is None else f"{speclib.SERVER_NOTE}: {ours}"), impl=sw if en is None else None)
         if wp and wp["sent"]:
             ws = add_wiki_source(w, wp)
             w.fact(f"{k}-wiki", "combat", f"Wiki text: {wp['sent']}", [ws], "single", needs="a second dated source (recording of the special attack) for effect and cost")

@@ -163,7 +163,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of King Roald after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -179,66 +179,101 @@ sources = []
 [[facts]]
 id = "king_roald-identity"
 section = "identity"
-claim = "name 'King Roald'; examine 'Varrock's resident monarch.'; ops: 1=Talk-to; size 1"
+claim = "name 'King Roald'; ops: 1=Talk-to; size 1"
 sources = ["c-king_roald"]
 status = "settled"
+
+[[facts]]
+id = "king_roald-examine"
+section = "identity"
+claim = "Examine text \"Varrock's resident monarch. He looks strangely evil!\"."
+sources = ["wiki-king-roald"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"Varrock's resident monarch.\"; the 2011 wiki writes \"Varrock's resident monarch. He looks strangely evil!\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "king_roald-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 3222,3476"
-sources = ["c-king_roald"]
-status = "settled"
+claim = "Where king_roald spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 3222,3476"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "surok_king-identity"
 section = "identity"
-claim = "name 'King Roald'; examine 'Varrock's resident monarch. He looks strangely evil!'; ops: 2=Attack; size 1; category citizen; respawn 50 ticks"
+claim = "name 'King Roald'; ops: 2=Attack; size 1"
 sources = ["c-surok_king"]
 status = "settled"
+
+[[facts]]
+id = "surok_king-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category citizen; respawn 50 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "surok_king-examine"
+section = "identity"
+claim = "Examine text \"Varrock's resident monarch. He looks strangely evil!\"."
+sources = ["wiki-king-roald"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "surok_king-combat"
 section = "combat"
-claim = "level 0; hitpoints 750; stabdefence -21; slashdefence -21; crushdefence -21; magicdefence -21; rangedefence -21; damagetype ^crush_style"
+claim = "level 0; stabdefence -21; slashdefence -21; crushdefence -21; magicdefence -21; rangedefence -21"
 sources = ["c-surok_king"]
 status = "settled"
 
 [[facts]]
-id = "surok_king-lp-conflict"
+id = "surok_king-lp"
 section = "combat"
-claim = "life points of surok_king"
-status = "conflict"
+claim = "Life points 600."
+sources = ["wiki-king-roald"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 750; the 2011 wiki King Roald (monster) lists LP 600."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "surok_king-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 750"
-sources = ["c-surok_king"]
-[[facts.alternatives]]
-claim = "2011 wiki King Roald (monster) lists LP 600"
-sources = ["wiki-king-roald"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 750"
-sources = ["c-surok_king"]
-
-[[facts.alternatives]]
-claim = "2011 wiki King Roald (monster) lists LP 600"
-sources = ["wiki-king-roald"]
 
 [[facts]]
 id = "surok_king-anims"
 section = "animations"
-claim = "bas bas_4; attack_sound unarmed_punch; defend_sound synth_513; death_sound black_knight_death"
+claim = "bas bas_4"
 sources = ["c-surok_king"]
 status = "settled"
 
 [[facts]]
+id = "surok_king-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_sound unarmed_punch; defend_sound synth_513; death_sound black_knight_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
+
+[[facts]]
 id = "surok_king-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 1898,5594"
-sources = ["c-surok_king"]
-status = "settled"
+claim = "Where surok_king spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 1898,5594"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "king_roald-op1"

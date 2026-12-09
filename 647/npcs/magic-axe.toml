@@ -146,7 +146,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Magic axe after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -163,52 +163,76 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "magicaxe-identity"
 section = "identity"
-claim = "name 'Magic axe'; examine 'A magic axe with a mind of its own.'; ops: 2=Attack; size 1; wander 10; max range 12; respawn 60 ticks; huntmode cowardly; huntrange 1"
+claim = "name 'Magic axe'; ops: 2=Attack; size 1"
 sources = ["c-magicaxe"]
 status = "settled"
+
+[[facts]]
+id = "magicaxe-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 10; max range 12; respawn 60 ticks; huntmode cowardly; huntrange 1"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "magicaxe-examine"
+section = "identity"
+claim = "Examine text \"A magic axe with a mind of its own.\"."
+sources = ["wiki-magic-axe"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "magicaxe-combat"
 section = "combat"
-claim = "level 42; hitpoints 250; attack 38; defence 29; strength 38; stabdefence 10; slashdefence 5; crushdefence 15; magicdefence 5; rangedefence 10; damagetype ^slash_style"
+claim = "level 42; stabdefence 10; slashdefence 5; crushdefence 15; magicdefence 5; rangedefence 10"
 sources = ["c-magicaxe"]
 status = "settled"
 
 [[facts]]
-id = "magicaxe-lp-conflict"
+id = "magicaxe-lp"
 section = "combat"
-claim = "life points of magicaxe"
-status = "conflict"
+claim = "Life points 440."
+sources = ["wiki-magic-axe"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 250; the 2011 wiki Magic axe lists LP 440."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "magicaxe-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 38; defence 29; strength 38; damagetype ^slash_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 250"
-sources = ["c-magicaxe"]
-[[facts.alternatives]]
-claim = "2011 wiki Magic axe lists LP 440"
-sources = ["wiki-magic-axe"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 250"
-sources = ["c-magicaxe"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Magic axe lists LP 440"
-sources = ["wiki-magic-axe"]
 
 [[facts]]
 id = "magicaxe-anims"
 section = "animations"
-claim = "bas bas_112; attack_anim magicaxe_attack; defend_anim magicaxe_block; death_anim magicaxe_death; attack_sound synth_2498; defend_sound sword_hit2; death_sound brassclash2"
+claim = "bas bas_112"
 sources = ["c-magicaxe"]
 status = "settled"
 
 [[facts]]
+id = "magicaxe-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim magicaxe_attack; defend_anim magicaxe_block; death_anim magicaxe_death; attack_sound synth_2498; defend_sound sword_hit2; death_sound brassclash2"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
+
+[[facts]]
 id = "magicaxe-spawns"
 section = "spawns"
-claim = "16 spawn(s) in maps/n*.jm2 (level x,z): L0 2955,9775; L0 2955,9795; L0 2956,9790; L0 2957,9780; L0 2962,9791; L0 2966,9775; L0 2966,9787; L0 3187,3959; L0 3188,3961; L0 3189,3960; L0 3190,3959; L0 3191,3959; L0 3191,3961; L0 3192,3960; L0 3193,3958; L0 3194,3960"
-sources = ["c-magicaxe"]
-status = "settled"
+claim = "Where magicaxe spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 16 spawn(s) in our maps/n*.jm2 (level x,z): L0 2955,9775; L0 2955,9795; L0 2956,9790; L0 2957,9780; L0 2962,9791; L0 2966,9775; L0 2966,9787; L0 3187,3959; L0 3188,3961; L0 3189,3960; L0 3190,3959; L0 3191,3959; L0 3191,3961; L0 3192,3960; L0 3193,3958; L0 3194,3960"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "magicaxe-op2"

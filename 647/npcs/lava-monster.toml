@@ -143,29 +143,57 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Lava monster after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "lfm_lava_monster-identity"
 section = "identity"
-claim = "name 'Lava monster'; examine 'Sells gnomish things.'; ops: 1=Taunt; size 1"
+claim = "name 'Lava monster'; ops: 1=Taunt; size 1"
 sources = ["c-lfm_lava_monster"]
 status = "settled"
+
+[[facts]]
+id = "lfm_lava_monster-examine"
+section = "identity"
+claim = "Examine text \"A monster made of magma.\"."
+sources = ["wiki-lava-monster"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"Sells gnomish things.\"; the 2011 wiki writes \"A monster made of magma.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "lfm_lava_monster-spawns"
 section = "spawns"
-claim = "no spawn of lfm_lava_monster in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-lfm_lava_monster"]
-status = "settled"
+claim = "Where lfm_lava_monster spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of lfm_lava_monster in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "dillo_fire_monster1-identity"
 section = "identity"
-claim = "name 'Lava monster'; examine 'A monster made of magma.'; ops: 2=Attack; size 1; wander 0"
+claim = "name 'Lava monster'; ops: 2=Attack; size 1"
 sources = ["c-dillo_fire_monster1"]
 status = "settled"
+
+[[facts]]
+id = "dillo_fire_monster1-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "dillo_fire_monster1-examine"
+section = "identity"
+claim = "Examine text \"A monster made of magma.\"."
+sources = ["wiki-lava-monster"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "dillo_fire_monster1-anims"
@@ -173,14 +201,24 @@ section = "animations"
 claim = "bas bas_1233"
 sources = ["c-dillo_fire_monster1"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2061; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2061; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2061 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "dillo_fire_monster1-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2061; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2061; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2061 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "dillo_fire_monster1-spawns"
 section = "spawns"
-claim = "2 spawn(s) in maps/n*.jm2 (level x,z): L2 2069,5672; L2 2079,5671"
-sources = ["c-dillo_fire_monster1"]
-status = "settled"
+claim = "Where dillo_fire_monster1 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 2 spawn(s) in our maps/n*.jm2 (level x,z): L2 2069,5672; L2 2079,5671"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "lfm_lava_monster-op1"

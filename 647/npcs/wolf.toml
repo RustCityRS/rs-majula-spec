@@ -77,22 +77,58 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Wolf after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "wolf-identity"
 section = "identity"
-claim = "name 'Wolf'; examine 'Not man's best friend.'; ops: 2=Attack; size 2; wander 6; max range 8; respawn 180 ticks; huntmode cowardly; huntrange 2"
+claim = "name 'Wolf'; ops: 2=Attack; size 2"
 sources = ["c-wolf"]
 status = "settled"
 
 [[facts]]
+id = "wolf-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 6; max range 8; respawn 180 ticks; huntmode cowardly; huntrange 2"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "wolf-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"Not man's best friend.\""
+needs = "a 2011 source for the examine text"
+sources = []
+
+[[facts]]
 id = "wolf-combat"
 section = "combat"
-claim = "level 64; hitpoints 690; attack 50; defence 52; strength 55; damagetype ^stab_style"
+claim = "level 64"
 sources = ["c-wolf"]
 status = "settled"
+
+[[facts]]
+id = "wolf-lp"
+section = "combat"
+claim = "Life points."
+status = "unknown"
+note = "647 server config (not a 2011 source): hitpoints 690"
+needs = "a 2011 source for this npc's life points"
+sources = []
+
+[[facts]]
+id = "wolf-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 50; defence 52; strength 55; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "wolf-void"
@@ -105,128 +141,309 @@ needs = "a May 2011 source; Void is 634"
 [[facts]]
 id = "wolf-anims"
 section = "animations"
-claim = "bas bas_97; attack_anim dog_update_wolf_attack; defend_anim dog_update_wolf_defend; death_anim dog_update_wolf_death; attack_sound wolf_attack; defend_sound wolf_hit; death_sound wolf_death"
+claim = "bas bas_97"
 sources = ["c-wolf"]
 status = "settled"
+
+[[facts]]
+id = "wolf-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim dog_update_wolf_attack; defend_anim dog_update_wolf_defend; death_anim dog_update_wolf_death; attack_sound wolf_attack; defend_sound wolf_hit; death_sound wolf_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "wolf-spawns"
 section = "spawns"
-claim = "64 spawn(s) in maps/n*.jm2 (level x,z): L0 2379,3344; L0 2395,3340; L0 2398,3330; L0 2406,3329; L0 2437,3336; L0 2439,3333; L0 2439,3335; L0 2440,2834; L0 2440,3333; L0 2440,3335; L0 2443,2874; L0 2447,3287; L0 2449,2844; L0 2450,3284; L0 2454,2880; L0 2454,3280; L0 2458,3274; L0 2459,2848; L0 2460,2870; L0 2462,3274; L0 2465,3273; L0 2465,3275; L0 2466,2837; L0 2467,2882; L0 2470,2855; L0 2470,2865; L0 2470,3272; L0 2472,3274; L0 2477,2857; L0 2477,3275; L0 2478,3272; L0 2480,2924; L0 2480,3274; L0 2483,2887; L0 2483,3273; L0 2485,3269; L0 2489,3269; L0 2492,2847; L0 2492,2858; L0 2492,2908; L0 2496,2959; L0 2498,2968; L0 2500,2959; L0 2502,2969; L0 2509,2964; L0 2516,3197; L0 2548,3179; L0 2602,2955; L0 2605,2963; L0 2607,2967; L0 2610,2958; L0 2610,2961; L0 2610,2965; L0 2616,3283; L0 2620,3283; L0 2647,3584; L0 2680,3585; L0 2682,3592; L0 2706,3580; L0 2717,3569; L0 3207,3919; L0 3218,3924; L0 3229,3917; L0 3241,3921"
-sources = ["c-wolf"]
-status = "settled"
+claim = "Where wolf spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 64 spawn(s) in our maps/n*.jm2 (level x,z): L0 2379,3344; L0 2395,3340; L0 2398,3330; L0 2406,3329; L0 2437,3336; L0 2439,3333; L0 2439,3335; L0 2440,2834; L0 2440,3333; L0 2440,3335; L0 2443,2874; L0 2447,3287; L0 2449,2844; L0 2450,3284; L0 2454,2880; L0 2454,3280; L0 2458,3274; L0 2459,2848; L0 2460,2870; L0 2462,3274; L0 2465,3273; L0 2465,3275; L0 2466,2837; L0 2467,2882; L0 2470,2855; L0 2470,2865; L0 2470,3272; L0 2472,3274; L0 2477,2857; L0 2477,3275; L0 2478,3272; L0 2480,2924; L0 2480,3274; L0 2483,2887; L0 2483,3273; L0 2485,3269; L0 2489,3269; L0 2492,2847; L0 2492,2858; L0 2492,2908; L0 2496,2959; L0 2498,2968; L0 2500,2959; L0 2502,2969; L0 2509,2964; L0 2516,3197; L0 2548,3179; L0 2602,2955; L0 2605,2963; L0 2607,2967; L0 2610,2958; L0 2610,2961; L0 2610,2965; L0 2616,3283; L0 2620,3283; L0 2647,3584; L0 2680,3585; L0 2682,3592; L0 2706,3580; L0 2717,3569; L0 3207,3919; L0 3218,3924; L0 3229,3917; L0 3241,3921; rs-pack also packs the n group of square(s) 40_51 into the client maps archive (listed in pack/map.pack), and those group ids come from the 2011 cache index, but the text was committed in the 647 import and is not checked against the 2011 data"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "pack_wolf-identity"
 section = "identity"
-claim = "name 'Wolf'; examine 'A social killer.'; ops: 2=Attack; size 2; wander 20; max range 22; respawn 180 ticks; huntmode cowardly; huntrange 2"
+claim = "name 'Wolf'; ops: 2=Attack; size 2"
 sources = ["c-pack_wolf"]
 status = "settled"
+
+[[facts]]
+id = "pack_wolf-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 20; max range 22; respawn 180 ticks; huntmode cowardly; huntrange 2"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "pack_wolf-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A social killer.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "pack_wolf-combat"
 section = "combat"
-claim = "level 25; hitpoints 340; attack 20; defence 22; strength 16; damagetype ^stab_style"
+claim = "level 25"
 sources = ["c-pack_wolf"]
 status = "settled"
+
+[[facts]]
+id = "pack_wolf-lp"
+section = "combat"
+claim = "Life points."
+status = "unknown"
+note = "647 server config (not a 2011 source): hitpoints 340"
+needs = "a 2011 source for this npc's life points"
+sources = []
+
+[[facts]]
+id = "pack_wolf-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 20; defence 22; strength 16; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "pack_wolf-anims"
 section = "animations"
-claim = "bas bas_97; attack_anim dog_update_wolf_attack; defend_anim dog_update_wolf_defend; death_anim dog_update_wolf_death; attack_sound wolf_attack2; defend_sound wolf_hit; death_sound wolf_death"
+claim = "bas bas_97"
 sources = ["c-pack_wolf"]
 status = "settled"
+
+[[facts]]
+id = "pack_wolf-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim dog_update_wolf_attack; defend_anim dog_update_wolf_defend; death_anim dog_update_wolf_death; attack_sound wolf_attack2; defend_sound wolf_hit; death_sound wolf_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "pack_wolf-spawns"
 section = "spawns"
-claim = "no spawn of pack_wolf in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-pack_wolf"]
-status = "settled"
+claim = "Where pack_wolf spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of pack_wolf in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "sos_war_wolf-identity"
 section = "identity"
-claim = "name 'Wolf'; ops: 2=Attack; size 2; wander 6; max range 8; respawn 180 ticks; huntmode cowardly; huntrange 2"
+claim = "name 'Wolf'; ops: 2=Attack; size 2"
 sources = ["c-sos_war_wolf"]
 status = "settled"
+
+[[facts]]
+id = "sos_war_wolf-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 6; max range 8; respawn 180 ticks; huntmode cowardly; huntrange 2"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
 
 [[facts]]
 id = "sos_war_wolf-combat"
 section = "combat"
-claim = "level 14; hitpoints 690; attack 50; defence 52; strength 55; damagetype ^stab_style"
+claim = "level 14"
 sources = ["c-sos_war_wolf"]
 status = "settled"
+
+[[facts]]
+id = "sos_war_wolf-lp"
+section = "combat"
+claim = "Life points."
+status = "unknown"
+note = "647 server config (not a 2011 source): hitpoints 690"
+needs = "a 2011 source for this npc's life points"
+sources = []
+
+[[facts]]
+id = "sos_war_wolf-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 50; defence 52; strength 55; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "sos_war_wolf-anims"
 section = "animations"
-claim = "bas bas_97; attack_anim dog_update_wolf_attack; defend_anim dog_update_wolf_defend; death_anim dog_update_wolf_death; attack_sound wolf_attack; defend_sound wolf_hit; death_sound wolf_death"
+claim = "bas bas_97"
 sources = ["c-sos_war_wolf"]
 status = "settled"
+
+[[facts]]
+id = "sos_war_wolf-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim dog_update_wolf_attack; defend_anim dog_update_wolf_defend; death_anim dog_update_wolf_death; attack_sound wolf_attack; defend_sound wolf_hit; death_sound wolf_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "sos_war_wolf-spawns"
 section = "spawns"
-claim = "5 spawn(s) in maps/n*.jm2 (level x,z): L0 1870,5226; L0 1871,5229; L0 1871,5236; L0 1872,5233; L0 1873,5239"
-sources = ["c-sos_war_wolf"]
-status = "settled"
+claim = "Where sos_war_wolf spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 5 spawn(s) in our maps/n*.jm2 (level x,z): L0 1870,5226; L0 1871,5229; L0 1871,5236; L0 1872,5233; L0 1873,5239"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "sos_war_wolf2-identity"
 section = "identity"
-claim = "name 'Wolf'; ops: 2=Attack; size 2; wander 6; max range 8; respawn 180 ticks; huntmode cowardly; huntrange 2"
+claim = "name 'Wolf'; ops: 2=Attack; size 2"
 sources = ["c-sos_war_wolf2"]
 status = "settled"
+
+[[facts]]
+id = "sos_war_wolf2-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 6; max range 8; respawn 180 ticks; huntmode cowardly; huntrange 2"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
 
 [[facts]]
 id = "sos_war_wolf2-combat"
 section = "combat"
-claim = "level 11; hitpoints 690; attack 50; defence 52; strength 55; damagetype ^stab_style"
+claim = "level 11"
 sources = ["c-sos_war_wolf2"]
 status = "settled"
+
+[[facts]]
+id = "sos_war_wolf2-lp"
+section = "combat"
+claim = "Life points."
+status = "unknown"
+note = "647 server config (not a 2011 source): hitpoints 690"
+needs = "a 2011 source for this npc's life points"
+sources = []
+
+[[facts]]
+id = "sos_war_wolf2-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 50; defence 52; strength 55; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "sos_war_wolf2-anims"
 section = "animations"
-claim = "bas bas_97; attack_anim dog_update_wolf_attack; defend_anim dog_update_wolf_defend; death_anim dog_update_wolf_death; attack_sound wolf_attack; defend_sound wolf_hit; death_sound wolf_death"
+claim = "bas bas_97"
 sources = ["c-sos_war_wolf2"]
 status = "settled"
+
+[[facts]]
+id = "sos_war_wolf2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim dog_update_wolf_attack; defend_anim dog_update_wolf_defend; death_anim dog_update_wolf_death; attack_sound wolf_attack; defend_sound wolf_hit; death_sound wolf_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "sos_war_wolf2-spawns"
 section = "spawns"
-claim = "11 spawn(s) in maps/n*.jm2 (level x,z): L0 1886,5188; L0 1887,5221; L0 1889,5187; L0 1889,5191; L0 1889,5214; L0 1889,5217; L0 1890,5224; L0 1892,5217; L0 1892,5220; L0 1894,5193; L0 1897,5189"
-sources = ["c-sos_war_wolf2"]
-status = "settled"
+claim = "Where sos_war_wolf2 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 11 spawn(s) in our maps/n*.jm2 (level x,z): L0 1886,5188; L0 1887,5221; L0 1889,5187; L0 1889,5191; L0 1889,5214; L0 1889,5217; L0 1890,5224; L0 1892,5217; L0 1892,5220; L0 1894,5193; L0 1897,5189"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "pack_wolf_whiter-identity"
 section = "identity"
-claim = "name 'Wolf'; examine 'A social killer.'; ops: 2=Attack; size 2; wander 6; max range 8; respawn 180 ticks; huntmode cowardly; huntrange 2"
+claim = "name 'Wolf'; ops: 2=Attack; size 2"
 sources = ["c-pack_wolf_whiter"]
 status = "settled"
+
+[[facts]]
+id = "pack_wolf_whiter-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 6; max range 8; respawn 180 ticks; huntmode cowardly; huntrange 2"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "pack_wolf_whiter-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A social killer.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "pack_wolf_whiter-combat"
 section = "combat"
-claim = "level 25; hitpoints 690; attack 50; defence 52; strength 55; damagetype ^stab_style"
+claim = "level 25"
 sources = ["c-pack_wolf_whiter"]
 status = "settled"
+
+[[facts]]
+id = "pack_wolf_whiter-lp"
+section = "combat"
+claim = "Life points."
+status = "unknown"
+note = "647 server config (not a 2011 source): hitpoints 690"
+needs = "a 2011 source for this npc's life points"
+sources = []
+
+[[facts]]
+id = "pack_wolf_whiter-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 50; defence 52; strength 55; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "pack_wolf_whiter-anims"
 section = "animations"
-claim = "bas bas_97; attack_anim dog_update_wolf_attack; defend_anim dog_update_wolf_defend; death_anim dog_update_wolf_death; attack_sound wolf_attack; defend_sound wolf_hit; death_sound wolf_death"
+claim = "bas bas_97"
 sources = ["c-pack_wolf_whiter"]
 status = "settled"
 
 [[facts]]
+id = "pack_wolf_whiter-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim dog_update_wolf_attack; defend_anim dog_update_wolf_defend; death_anim dog_update_wolf_death; attack_sound wolf_attack; defend_sound wolf_hit; death_sound wolf_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
+
+[[facts]]
 id = "pack_wolf_whiter-spawns"
 section = "spawns"
-claim = "no spawn of pack_wolf_whiter in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-pack_wolf_whiter"]
-status = "settled"
+claim = "Where pack_wolf_whiter spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of pack_wolf_whiter in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "slayc_wolf_1-identity"
@@ -238,16 +455,27 @@ status = "settled"
 [[facts]]
 id = "slayc_wolf_1-anims"
 section = "animations"
-claim = "bas bas_97; attack_anim dog_update_wolf_attack; defend_anim dog_update_wolf_defend; death_anim dog_update_wolf_death; defend_sound wolf_hit; death_sound wolf_death"
+claim = "bas bas_97"
 sources = ["c-slayc_wolf_1"]
 status = "settled"
 
 [[facts]]
+id = "slayc_wolf_1-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim dog_update_wolf_attack; defend_anim dog_update_wolf_defend; death_anim dog_update_wolf_death; defend_sound wolf_hit; death_sound wolf_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
+
+[[facts]]
 id = "slayc_wolf_1-spawns"
 section = "spawns"
-claim = "no spawn of slayc_wolf_1 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-slayc_wolf_1"]
-status = "settled"
+claim = "Where slayc_wolf_1 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of slayc_wolf_1 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "slayc_wolf_2-identity"
@@ -259,16 +487,27 @@ status = "settled"
 [[facts]]
 id = "slayc_wolf_2-anims"
 section = "animations"
-claim = "bas bas_97; attack_anim dog_update_wolf_attack; defend_anim dog_update_wolf_defend; death_anim dog_update_wolf_death; defend_sound wolf_hit; death_sound wolf_death"
+claim = "bas bas_97"
 sources = ["c-slayc_wolf_2"]
 status = "settled"
 
 [[facts]]
+id = "slayc_wolf_2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim dog_update_wolf_attack; defend_anim dog_update_wolf_defend; death_anim dog_update_wolf_death; defend_sound wolf_hit; death_sound wolf_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
+
+[[facts]]
 id = "slayc_wolf_2-spawns"
 section = "spawns"
-claim = "no spawn of slayc_wolf_2 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-slayc_wolf_2"]
-status = "settled"
+claim = "Where slayc_wolf_2 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of slayc_wolf_2 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[interactions]]
 id = "wolf-op2"

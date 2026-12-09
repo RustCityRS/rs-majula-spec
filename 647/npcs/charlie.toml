@@ -40,36 +40,67 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Charlie after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "grandtree_charlie-identity"
 section = "identity"
-claim = "name 'Charlie'; examine 'Poor guy, he looks frightened.'; ops: 1=Talk-to; size 1; wander 0; defaultmode none; moverestrict nomove"
+claim = "name 'Charlie'; ops: 1=Talk-to; size 1"
 sources = ["c-grandtree_charlie"]
 status = "settled"
+
+[[facts]]
+id = "grandtree_charlie-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0; defaultmode none; moverestrict nomove"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "grandtree_charlie-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"Poor guy, he looks frightened.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "grandtree_charlie-spawns"
 section = "spawns"
-claim = "no spawn of grandtree_charlie in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-grandtree_charlie"]
-status = "settled"
+claim = "Where grandtree_charlie spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of grandtree_charlie in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "eaglepeak_zookeeper_charlie-identity"
 section = "identity"
-claim = "name 'Charlie'; examine 'One of the zookeepers; enjoys locking up animals in small pens.'; ops: 1=Talk-to; size 1"
+claim = "name 'Charlie'; ops: 1=Talk-to; size 1"
 sources = ["c-eaglepeak_zookeeper_charlie"]
 status = "settled"
 
 [[facts]]
+id = "eaglepeak_zookeeper_charlie-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"One of the zookeepers; enjoys locking up animals in small pens.\""
+needs = "a 2011 source for the examine text"
+sources = []
+
+[[facts]]
 id = "eaglepeak_zookeeper_charlie-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 2607,3264"
-sources = ["c-eaglepeak_zookeeper_charlie"]
-status = "settled"
+claim = "Where eaglepeak_zookeeper_charlie spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 2607,3264; rs-pack also packs the n group of square(s) 40_51 into the client maps archive (listed in pack/map.pack), and those group ids come from the 2011 cache index, but the text was committed in the 647 import and is not checked against the 2011 data"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "grandtree_charlie-op1"

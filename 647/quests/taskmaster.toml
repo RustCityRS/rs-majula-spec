@@ -13,9 +13,37 @@ code = []
 impl = "IMPL GAP: no scripts for this quest (no file reads its master varp)."
 
 [[sources]]
+id = "wiki-members"
+kind = "wiki"
+ref = "Tasks, revid 556761"
+date = "2011-05-21"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=556761"
+note = "Sets the members flag above: Lumbridge and Draynor Tasks plus parts of Varrock and Falador are free-to-play; the rest is members only."
+
+[[sources]]
+id = "kb-lumbridge-tasks"
+kind = "wayback"
+ref = "RuneScape Knowledge Base, Tasks > Lumbridge/Draynor (Wayback 20110423095759)"
+date = "2011-04-23"
+url = "http://web.archive.org/web/20110423095759id_/http://www.runescape.com:80/kbase/guid/lumbridge_draynor_achievement_diary"
+note = "Says: All Tasks in the Lumbridge/Draynor area are available to all players, both free and Members."
+
+[[sources]]
 id = "cache-quest"
 kind = "cache"
 ref = "quest:taskmaster"
+
+[[sources]]
+id = "cache-struct-tasks"
+kind = "cache"
+ref = "param:param_1290"
+note = "all.param [param_1290] type=int, default=2; set to 1 on the free task structs in all.struct (each task struct's param_1292 says 'This ... Task is part of the <area> set')."
+
+[[sources]]
+id = "cache-cs2-task-requirements"
+kind = "cache"
+ref = "cs2:[proc,task_requirements]"
+note = "Client script 3995, content/647/scripts/tasks/client/[proc,task_requirements].cs2:20-21."
 
 [[facts]]
 id = "wiki-missing"
@@ -24,3 +52,167 @@ claim = "The wiki mirror has no revision of 'Task System' before 2011-05-23."
 sources = []
 status = "unknown"
 needs = "Another dated source: Wayback (RuneHQ, Jagex KB), recordings."
+
+[[facts]]
+id = "req-members"
+section = "requirements"
+claim = "93 of the 351 area Tasks are free-to-play: Lumbridge/Draynor 58 of 58, Varrock 21 of 62, Falador 14 of 44; Karamja 0 of 47, Ardougne 0 of 61, Seers' Village 0 of 40, Fremennik 0 of 39. A Task is free when its struct sets param_1290=1; the default 2 means members."
+sources = ["cache-struct-tasks", "cache-cs2-task-requirements", "wiki-members", "kb-lumbridge-tasks"]
+status = "settled"
+note = "Counts are the task structs whose param_1292 says 'This ... Task is part of the <area> set', grouped by area, with param_1290=1. The wiki's opening paragraph agrees: Lumbridge and Draynor plus a small part of Varrock and Falador."
+
+[[facts]]
+id = "req-members-karamja"
+section = "requirements"
+claim = "No Karamja Tasks are free: every Karamja task struct keeps param_1290 at its default 2, which the client's task_requirements script treats as members only."
+sources = ["cache-struct-tasks", "cache-cs2-task-requirements"]
+status = "settled"
+note = "Settled from the client cache. The Tasks page (revid 556761) trivia says some Varrock, Falador and Karamja Tasks can be done by free players; that is wrong about Karamja (rejected alternative below). The 2011 Knowledge Base Karamja page (Wayback 20110514134129, http://web.archive.org/web/20110514134129id_/http://www.runescape.com/kbase/guid/karamja) lists the Karamja Tasks with no free or members wording."
+
+[[facts.alternatives]]
+claim = "Some Karamja Tasks can be done by free players (rejected: wiki Tasks revid 556761 trivia, about line 362; wrong about Karamja, the cache gives 0 of 47)."
+sources = ["wiki-members"]
+
+[[facts]]
+id = "click-task-free-game"
+section = "messages"
+claim = "On a free world, selecting a members Task shows the red requirement line \"This Task cannot be completed in the free game.\""
+sources = ["cache-cs2-task-requirements"]
+status = "settled"
+note = "[proc,task_requirements]: else if (map_members = false & struct_param(enum(int, struct, enum_3483, $int0), param_1290) = 2) return(0, \"This Task cannot be completed in the free game.\", ^red)"
+
+# ---------- click table (interactions) ----------
+
+[[sources]]
+id = "rec-ymOuvT3bYqk"
+kind = "recording"
+ref = "ymOuvT3bYqk"
+date = "2011-04-05"
+url = "https://www.youtube.com/watch?v=ymOuvT3bYqk"
+note = "Chat shows the Task complete line with the set suffix, then the running total (17 Tasks)."
+
+[[sources]]
+id = "rec-rUmYx6TXKH4"
+kind = "recording"
+ref = "rUmYx6TXKH4"
+date = "2011-04-05"
+url = "https://www.youtube.com/watch?v=rUmYx6TXKH4"
+note = "Chat shows the Task line then the running total, and the ten-Tasks and ten-levels meta Tasks."
+
+[[sources]]
+id = "rec-AdCeyfPvbWg"
+kind = "recording"
+ref = "AdCeyfPvbWg"
+date = "2011-05-21"
+url = "https://www.youtube.com/watch?v=AdCeyfPvbWg"
+note = "Same chat lines two days before the build date."
+
+[[interactions]]
+id = "task-click-1"
+element = "chat"
+action = "complete any Task"
+when = "Task done, not the first Task"
+outcome = "Chat: You have completed the Task '<name>'! then You have now completed <n> Tasks in total."
+status = "settled"
+impl = "content/647/scripts/tasks/scripts/task_system.rs2:98"
+sources = ["rec-rUmYx6TXKH4", "rec-AdCeyfPvbWg"]
+
+[[interactions]]
+id = "task-click-2"
+element = "chat"
+action = "complete the first Task"
+when = "total Tasks done is 0"
+outcome = "Chat prints only You have completed the Task '<name>'!, with no total line."
+status = "settled"
+impl = "content/647/scripts/tasks/scripts/task_system.rs2:101"
+needs = "A second recording of a first Task."
+sources = ["rec-ymOuvT3bYqk"]
+
+[[interactions]]
+id = "task-click-3"
+element = "chat"
+action = "complete a Task that belongs to an area set"
+when = "Task is part of the Beginner Lumbridge/Draynor set"
+outcome = "Chat: You have completed the Task '<name>' in the Beginner Lumbridge/Draynor set! then the running total."
+status = "settled"
+impl_gap = "task_complete prints no ' in the ... set' suffix"
+note = "IMPL BUG: 647 prints the plain line for set Tasks; the 2011 recording shows the suffix. Other areas and grades: unknown wording."
+needs = "Recordings for other areas and grades."
+sources = ["rec-ymOuvT3bYqk"]
+
+[[interactions]]
+id = "task-click-4"
+element = "chat"
+action = "complete the ten-Tasks and ten-levels meta Tasks"
+when = "ten Tasks done, or ten levels gained in total"
+outcome = "Extra lines: You have completed ten Tasks in the Task System, which is a Task in itself! / Gaining a total of 10 levels has also completed a Task!, each followed by the running total."
+status = "settled"
+impl_gap = "not found in task_system.rs2 or task_done.rs2"
+needs = "A second recording."
+sources = ["rec-rUmYx6TXKH4"]
+
+[[interactions]]
+id = "task-click-5"
+element = "interface:task_side"
+action = "click a Task row"
+when = "Task tab open"
+outcome = "unknown"
+status = "unknown"
+impl_gap = "no click handler for task_side or task_main in content/647/scripts/tasks/scripts (task_system.rs2 only completes Tasks and refreshes)"
+needs = "A recording of clicking a Task in the side tab; the cache gives only the component layout."
+sources = []
+
+[[interactions]]
+id = "task-click-6"
+element = "interface:task_side"
+action = "click Open Task List"
+when = "Task tab open"
+outcome = "Opens the full Task list (task_main), per the wiki Tasks page."
+status = "unknown"
+impl_gap = "no click handler for task_side or task_main in content/647/scripts/tasks/scripts (task_system.rs2 only completes Tasks and refreshes)"
+needs = "A recording; the wiki Tasks page (revid 556761) describes the button but no 2011 recording shows the click."
+sources = []
+
+[[interactions]]
+id = "task-click-7"
+element = "interface:task_main"
+action = "click a Task, pin, close, popup toggle"
+when = "Task list open"
+outcome = "unknown"
+status = "unknown"
+impl_gap = "no click handler for task_side or task_main in content/647/scripts/tasks/scripts (task_system.rs2 only completes Tasks and refreshes)"
+needs = "A recording of the Task detail, Pin and popup-toggle clicks; no dated source shows their messages or varps."
+sources = []
+
+[[interactions]]
+id = "task-click-8"
+element = "npc:explorer_jack"
+action = "claim set reward (sapphire amulet, cosmic rune)"
+when = "Beginner Lumbridge/Draynor Tasks all done; full inventory; Tasks not done"
+outcome = "unknown"
+status = "unknown"
+impl_gap = "no claim handler found"
+needs = "A 2011 source for the reward claim dialogue and its refusals (dialogue lines belong in [[dialogue]])."
+sources = []
+
+[[interactions]]
+id = "task-click-9"
+element = "journal"
+action = "quest list entry for the Task System"
+when = "quest list open"
+outcome = "unknown"
+status = "unknown"
+impl_gap = "no quest journal script"
+needs = "A recording of the journal; the cache quest gives no text."
+sources = []
+
+[[interactions]]
+id = "task-click-10"
+element = "scroll"
+action = "quest complete scroll"
+when = "none: the Task System is not a quest with a scroll"
+outcome = "unknown"
+status = "unknown"
+impl_gap = "no scroll"
+needs = "A source saying whether any scroll shows; none found."
+sources = []

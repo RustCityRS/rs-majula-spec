@@ -42,7 +42,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Ocga after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -58,30 +58,77 @@ sources = []
 [[facts]]
 id = "death_man_outdoors2-identity"
 section = "identity"
-claim = "name 'Ocga'; examine 'A citizen of Burthorpe.'; ops: 1=Talk-to, 2=Attack; size 1; category citizen_burthorpe; wander 5; max range 7; respawn 50 ticks; moverestrict outdoors"
+claim = "name 'Ocga'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-death_man_outdoors2"]
 status = "settled"
+
+[[facts]]
+id = "death_man_outdoors2-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category citizen_burthorpe; wander 5; max range 7; respawn 50 ticks; moverestrict outdoors"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "death_man_outdoors2-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A citizen of Burthorpe.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "death_man_outdoors2-combat"
 section = "combat"
-claim = "level 5; hitpoints 100; attack 3; defence 3; strength 3; stabdefence -12; slashdefence -12; crushdefence -12; magicdefence -12; rangedefence -12; damagetype ^crush_style"
+claim = "level 5; stabdefence -12; slashdefence -12; crushdefence -12; magicdefence -12; rangedefence -12"
 sources = ["c-death_man_outdoors2"]
 status = "settled"
+
+[[facts]]
+id = "death_man_outdoors2-lp"
+section = "combat"
+claim = "Life points."
+status = "unknown"
+note = "647 server config (not a 2011 source): hitpoints 100"
+needs = "a 2011 source for this npc's life points"
+sources = []
+
+[[facts]]
+id = "death_man_outdoors2-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 3; defence 3; strength 3; damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "death_man_outdoors2-anims"
 section = "animations"
-claim = "bas bas_4; attack_sound unarmed_punch; defend_sound synth_513; death_sound black_knight_death"
+claim = "bas bas_4"
 sources = ["c-death_man_outdoors2"]
 status = "settled"
 
 [[facts]]
+id = "death_man_outdoors2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_sound unarmed_punch; defend_sound synth_513; death_sound black_knight_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
+
+[[facts]]
 id = "death_man_outdoors2-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 2927,3559"
-sources = ["c-death_man_outdoors2"]
-status = "settled"
+claim = "Where death_man_outdoors2 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 2927,3559"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "death_man_outdoors2-op1"

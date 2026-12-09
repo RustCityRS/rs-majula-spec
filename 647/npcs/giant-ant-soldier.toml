@@ -146,7 +146,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Giant ant soldier after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -163,9 +163,17 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "roots_giant_ant_soldier-identity"
 section = "identity"
-claim = "name 'Giant ant soldier'; examine 'Gi-ant-ant-ant-ant...'; ops: 2=Attack; size 1"
+claim = "name 'Giant ant soldier'; ops: 2=Attack; size 1"
 sources = ["c-roots_giant_ant_soldier"]
 status = "settled"
+
+[[facts]]
+id = "roots_giant_ant_soldier-examine"
+section = "identity"
+claim = "Examine text \"Gi-ant-ant-ant-ant...\"."
+sources = ["wiki-giant-ant-soldier"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "roots_giant_ant_soldier-anims"
@@ -173,14 +181,24 @@ section = "animations"
 claim = "bas bas_803"
 sources = ["c-roots_giant_ant_soldier"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1638; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1638; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1638 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "roots_giant_ant_soldier-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1638; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1638; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1638 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "roots_giant_ant_soldier-spawns"
 section = "spawns"
-claim = "20 spawn(s) in maps/n*.jm2 (level x,z): L0 2883,2994; L0 2888,2983; L0 2889,2981; L0 2891,2983; L0 2891,2994; L0 2902,2982; L0 2905,2982; L0 2905,2985; L0 3302,5486; L0 3307,5484; L0 3308,5483; L0 3312,5479; L0 3313,5486; L0 3315,5482; L0 3317,5491; L0 3318,5470; L0 3320,5472; L0 3322,5474; L0 3323,5470; L1 2901,2981"
-sources = ["c-roots_giant_ant_soldier"]
-status = "settled"
+claim = "Where roots_giant_ant_soldier spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 20 spawn(s) in our maps/n*.jm2 (level x,z): L0 2883,2994; L0 2888,2983; L0 2889,2981; L0 2891,2983; L0 2891,2994; L0 2902,2982; L0 2905,2982; L0 2905,2985; L0 3302,5486; L0 3307,5484; L0 3308,5483; L0 3312,5479; L0 3313,5486; L0 3315,5482; L0 3317,5491; L0 3318,5470; L0 3320,5472; L0 3322,5474; L0 3323,5470; L1 2901,2981"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "roots_giant_ant_soldier-op2"

@@ -159,7 +159,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Chaos druid warrior after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -176,16 +176,51 @@ gapkind = "wiki drop item missing from our table"
 [[facts]]
 id = "chaos_druid_warrior-identity"
 section = "identity"
-claim = "name 'Chaos druid warrior'; examine 'A crazy evil druid.'; ops: 2=Attack; size 1; respawn 100 ticks; huntmode cowardly; huntrange 1"
+claim = "name 'Chaos druid warrior'; ops: 2=Attack; size 1"
 sources = ["c-chaos_druid_warrior"]
 status = "settled"
 
 [[facts]]
+id = "chaos_druid_warrior-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): respawn 100 ticks; huntmode cowardly; huntrange 1"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "chaos_druid_warrior-examine"
+section = "identity"
+claim = "Examine text \"A crazy evil druid.\"."
+sources = ["wiki-chaos-druid-warrior"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "chaos_druid_warrior-combat"
 section = "combat"
-claim = "level 37; hitpoints 400; attack 32; defence 25; strength 34; attackbonus 9; strengthbonus 5; stabdefence 13; slashdefence 17; crushdefence 14; magicdefence -4; rangedefence 14; damagetype ^crush_style; attackrate 5"
+claim = "level 37; attackbonus 9; strengthbonus 5; stabdefence 13; slashdefence 17; crushdefence 14; magicdefence -4; rangedefence 14"
 sources = ["c-chaos_druid_warrior"]
 status = "settled"
+
+[[facts]]
+id = "chaos_druid_warrior-lp"
+section = "combat"
+claim = "Life points 400."
+sources = ["wiki-chaos-druid-warrior"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 400"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "chaos_druid_warrior-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 32; defence 25; strength 34; damagetype ^crush_style; attackrate 5"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "chaos_druid_warrior-void"
@@ -198,16 +233,27 @@ needs = "a May 2011 source; Void is 634"
 [[facts]]
 id = "chaos_druid_warrior-anims"
 section = "animations"
-claim = "bas bas_4; attack_anim human_blunt_pound; defend_anim human_blunt_block; attack_sound warhammer_crush; defend_sound steel_mail"
+claim = "bas bas_4"
 sources = ["c-chaos_druid_warrior"]
 status = "settled"
 
 [[facts]]
+id = "chaos_druid_warrior-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_blunt_pound; defend_anim human_blunt_block; attack_sound warhammer_crush; defend_sound steel_mail"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
+
+[[facts]]
 id = "chaos_druid_warrior-spawns"
 section = "spawns"
-claim = "9 spawn(s) in maps/n*.jm2 (level x,z): L0 2576,9501; L0 2578,9500; L0 2579,9508; L0 2580,9497; L0 2580,9502; L0 2583,9499; L0 2588,9498; L0 2594,9498; L0 2598,9497"
-sources = ["c-chaos_druid_warrior"]
-status = "settled"
+claim = "Where chaos_druid_warrior spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 9 spawn(s) in our maps/n*.jm2 (level x,z): L0 2576,9501; L0 2578,9500; L0 2579,9508; L0 2580,9497; L0 2580,9502; L0 2583,9499; L0 2588,9498; L0 2594,9498; L0 2598,9497"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "chaos_druid_warrior-op2"

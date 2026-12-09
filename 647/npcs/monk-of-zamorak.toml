@@ -211,7 +211,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Monk of Zamorak after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -228,100 +228,274 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "chaosmonk1-identity"
 section = "identity"
-claim = "name 'Monk of Zamorak'; examine 'A Zamorakian human cleric.'; ops: 2=Attack; size 1; category monk_of_zamorak; wander 12; max range 14; respawn 100 ticks; huntmode cowardly; huntrange 1"
+claim = "name 'Monk of Zamorak'; ops: 2=Attack; size 1"
 sources = ["c-chaosmonk1"]
 status = "settled"
+
+[[facts]]
+id = "chaosmonk1-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category monk_of_zamorak; wander 12; max range 14; respawn 100 ticks; huntmode cowardly; huntrange 1"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "chaosmonk1-examine"
+section = "identity"
+claim = "Examine text \"An evil human cleric.\"."
+sources = ["wiki-monk-of-zamorak"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A Zamorakian human cleric.\"; the 2011 wiki writes \"An evil human cleric.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "chaosmonk1-combat"
 section = "combat"
-claim = "level 22; hitpoints 200; attack 18; defence 22; strength 18; magic 25; damagetype ^crush_style"
+claim = "level 22"
 sources = ["c-chaosmonk1"]
 status = "settled"
+
+[[facts]]
+id = "chaosmonk1-lp"
+section = "combat"
+claim = "Life points: one of 100, 200, 250, 400 (the wiki page covers several variants)."
+sources = ["wiki-monk-of-zamorak"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 200"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "chaosmonk1-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 18; defence 22; strength 18; magic 25; damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "chaosmonk1-anims"
 section = "animations"
-claim = "bas bas_4; attack_anim human_unarmedpunch; defend_anim human_blunt_def; death_anim human_death; attack_sound monk_of_zamorak_attack; defend_sound synth_513; death_sound black_knight_death"
+claim = "bas bas_4"
 sources = ["c-chaosmonk1"]
 status = "settled"
+
+[[facts]]
+id = "chaosmonk1-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_unarmedpunch; defend_anim human_blunt_def; death_anim human_death; attack_sound monk_of_zamorak_attack; defend_sound synth_513; death_sound black_knight_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "chaosmonk1-spawns"
 section = "spawns"
-claim = "3 spawn(s) in maps/n*.jm2 (level x,z): L0 2932,3516; L0 2933,3514; L1 2939,3516"
-sources = ["c-chaosmonk1"]
-status = "settled"
+claim = "Where chaosmonk1 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 3 spawn(s) in our maps/n*.jm2 (level x,z): L0 2932,3516; L0 2933,3514; L1 2939,3516"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "chaosmonk2-identity"
 section = "identity"
-claim = "name 'Monk of Zamorak'; examine 'An evil human cleric.'; ops: 2=Attack; size 1; category monk_of_zamorak; wander 12; max range 14; respawn 100 ticks; huntmode cowardly; huntrange 1"
+claim = "name 'Monk of Zamorak'; ops: 2=Attack; size 1"
 sources = ["c-chaosmonk2"]
 status = "settled"
+
+[[facts]]
+id = "chaosmonk2-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category monk_of_zamorak; wander 12; max range 14; respawn 100 ticks; huntmode cowardly; huntrange 1"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "chaosmonk2-examine"
+section = "identity"
+claim = "Examine text \"An evil human cleric.\"."
+sources = ["wiki-monk-of-zamorak"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "chaosmonk2-combat"
 section = "combat"
-claim = "level 17; hitpoints 100; attack 8; defence 12; strength 8; magic 25; damagetype ^crush_style"
+claim = "level 17"
 sources = ["c-chaosmonk2"]
 status = "settled"
+
+[[facts]]
+id = "chaosmonk2-lp"
+section = "combat"
+claim = "Life points: one of 100, 200, 250, 400 (the wiki page covers several variants)."
+sources = ["wiki-monk-of-zamorak"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 100"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "chaosmonk2-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 8; defence 12; strength 8; magic 25; damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "chaosmonk2-anims"
 section = "animations"
-claim = "bas bas_4; attack_anim human_unarmedpunch; defend_anim human_blunt_def; death_anim human_death; attack_sound monk_of_zamorak_attack; defend_sound synth_513; death_sound black_knight_death"
+claim = "bas bas_4"
 sources = ["c-chaosmonk2"]
 status = "settled"
+
+[[facts]]
+id = "chaosmonk2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_unarmedpunch; defend_anim human_blunt_def; death_anim human_death; attack_sound monk_of_zamorak_attack; defend_sound synth_513; death_sound black_knight_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "chaosmonk2-spawns"
 section = "spawns"
-claim = "14 spawn(s) in maps/n*.jm2 (level x,z): L0 2454,3247; L0 2455,3240; L0 2465,3248; L0 2468,3243; L0 2470,3243; L0 2473,3241; L0 2474,3248; L0 2477,3238; L0 2477,3244; L0 2934,3515; L0 2934,3516; L0 2936,3515; L0 2940,3517; L0 3213,3476"
-sources = ["c-chaosmonk2"]
-status = "settled"
+claim = "Where chaosmonk2 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 14 spawn(s) in our maps/n*.jm2 (level x,z): L0 2454,3247; L0 2455,3240; L0 2465,3248; L0 2468,3243; L0 2470,3243; L0 2473,3241; L0 2474,3248; L0 2477,3238; L0 2477,3244; L0 2934,3515; L0 2934,3516; L0 2936,3515; L0 2940,3517; L0 3213,3476"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "chaosmonk3-identity"
 section = "identity"
-claim = "name 'Monk of Zamorak'; examine 'An evil human cleric.'; ops: 2=Attack; size 1; category monk_of_zamorak; wander 12; max range 14; respawn 500 ticks; huntmode cowardly; huntrange 1"
+claim = "name 'Monk of Zamorak'; ops: 2=Attack; size 1"
 sources = ["c-chaosmonk3"]
 status = "settled"
+
+[[facts]]
+id = "chaosmonk3-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category monk_of_zamorak; wander 12; max range 14; respawn 500 ticks; huntmode cowardly; huntrange 1"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "chaosmonk3-examine"
+section = "identity"
+claim = "Examine text \"An evil human cleric.\"."
+sources = ["wiki-monk-of-zamorak"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "chaosmonk3-combat"
 section = "combat"
-claim = "level 45; hitpoints 400; attack 38; defence 42; strength 38; magic 40; damagetype ^crush_style"
+claim = "level 45"
 sources = ["c-chaosmonk3"]
 status = "settled"
+
+[[facts]]
+id = "chaosmonk3-lp"
+section = "combat"
+claim = "Life points: one of 100, 200, 250, 400 (the wiki page covers several variants)."
+sources = ["wiki-monk-of-zamorak"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 400"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "chaosmonk3-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 38; defence 42; strength 38; magic 40; damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "chaosmonk3-anims"
 section = "animations"
-claim = "bas bas_4; attack_anim human_unarmedpunch; defend_anim human_blunt_def; death_anim human_death; attack_sound monk_of_zamorak_attack; defend_sound synth_513; death_sound black_knight_death"
+claim = "bas bas_4"
 sources = ["c-chaosmonk3"]
 status = "settled"
+
+[[facts]]
+id = "chaosmonk3-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_unarmedpunch; defend_anim human_blunt_def; death_anim human_death; attack_sound monk_of_zamorak_attack; defend_sound synth_513; death_sound black_knight_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "chaosmonk3-spawns"
 section = "spawns"
-claim = "28 spawn(s) in maps/n*.jm2 (level x,z): L0 2825,9810; L0 2828,9805; L0 2829,9808; L0 2829,9812; L0 2833,9808; L0 2834,9814; L0 3139,5495; L0 3140,5492; L0 3142,5492; L0 3142,5495; L0 3143,5493; L0 3143,5497; L0 3144,5495; L0 3146,5493; L0 3146,5495; L0 3147,5490; L0 3151,5488; L0 3151,5489; L0 3151,5497; L0 3155,5491; L0 3155,5497; L0 3156,5495; L0 3156,5499; L0 3157,5493; L0 3158,5497; L0 3158,5500; L0 3159,5495; L0 3160,5496"
-sources = ["c-chaosmonk3"]
-status = "settled"
+claim = "Where chaosmonk3 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 28 spawn(s) in our maps/n*.jm2 (level x,z): L0 2825,9810; L0 2828,9805; L0 2829,9808; L0 2829,9812; L0 2833,9808; L0 2834,9814; L0 3139,5495; L0 3140,5492; L0 3142,5492; L0 3142,5495; L0 3143,5493; L0 3143,5497; L0 3144,5495; L0 3146,5493; L0 3146,5495; L0 3147,5490; L0 3151,5488; L0 3151,5489; L0 3151,5497; L0 3155,5491; L0 3155,5497; L0 3156,5495; L0 3156,5499; L0 3157,5493; L0 3158,5497; L0 3158,5500; L0 3159,5495; L0 3160,5496"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "priestperilevilmonk1-identity"
 section = "identity"
-claim = "name 'Monk of Zamorak'; examine 'An evil human cleric.'; ops: 2=Attack; size 1; wander 12; max range 14"
+claim = "name 'Monk of Zamorak'; ops: 2=Attack; size 1"
 sources = ["c-priestperilevilmonk1"]
 status = "settled"
 
 [[facts]]
+id = "priestperilevilmonk1-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 12; max range 14"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "priestperilevilmonk1-examine"
+section = "identity"
+claim = "Examine text \"An evil human cleric.\"."
+sources = ["wiki-monk-of-zamorak"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "priestperilevilmonk1-combat"
 section = "combat"
-claim = "level 22; hitpoints 200; attack 18; defence 22; strength 18; magic 25; damagetype ^crush_style"
+claim = "level 22"
 sources = ["c-priestperilevilmonk1"]
 status = "settled"
+
+[[facts]]
+id = "priestperilevilmonk1-lp"
+section = "combat"
+claim = "Life points: one of 100, 200, 250, 400 (the wiki page covers several variants)."
+sources = ["wiki-monk-of-zamorak"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 200"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "priestperilevilmonk1-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 18; defence 22; strength 18; magic 25; damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "priestperilevilmonk1-void"
@@ -334,30 +508,76 @@ needs = "a May 2011 source; Void is 634"
 [[facts]]
 id = "priestperilevilmonk1-anims"
 section = "animations"
-claim = "bas bas_4; attack_anim human_unarmedpunch; defend_anim human_blunt_def; death_anim human_death; attack_sound monk_of_zamorak_attack; defend_sound synth_513; death_sound black_knight_death"
+claim = "bas bas_4"
 sources = ["c-priestperilevilmonk1"]
 status = "settled"
+
+[[facts]]
+id = "priestperilevilmonk1-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_unarmedpunch; defend_anim human_blunt_def; death_anim human_death; attack_sound monk_of_zamorak_attack; defend_sound synth_513; death_sound black_knight_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "priestperilevilmonk1-spawns"
 section = "spawns"
-claim = "4 spawn(s) in maps/n*.jm2 (level x,z): L0 3407,3482; L0 3407,3489; L1 3409,3486; L1 3411,3484"
-sources = ["c-priestperilevilmonk1"]
-status = "settled"
+claim = "Where priestperilevilmonk1 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 4 spawn(s) in our maps/n*.jm2 (level x,z): L0 3407,3482; L0 3407,3489; L1 3409,3486; L1 3411,3484"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "priestperilevilmonk2-identity"
 section = "identity"
-claim = "name 'Monk of Zamorak'; examine 'An evil human cleric.'; ops: 2=Attack; size 1; wander 12; max range 14"
+claim = "name 'Monk of Zamorak'; ops: 2=Attack; size 1"
 sources = ["c-priestperilevilmonk2"]
 status = "settled"
 
 [[facts]]
+id = "priestperilevilmonk2-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 12; max range 14"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "priestperilevilmonk2-examine"
+section = "identity"
+claim = "Examine text \"An evil human cleric.\"."
+sources = ["wiki-monk-of-zamorak"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "priestperilevilmonk2-combat"
 section = "combat"
-claim = "level 17; hitpoints 100; attack 8; defence 12; strength 8; magic 25; damagetype ^crush_style"
+claim = "level 17"
 sources = ["c-priestperilevilmonk2"]
 status = "settled"
+
+[[facts]]
+id = "priestperilevilmonk2-lp"
+section = "combat"
+claim = "Life points: one of 100, 200, 250, 400 (the wiki page covers several variants)."
+sources = ["wiki-monk-of-zamorak"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 100"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "priestperilevilmonk2-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 8; defence 12; strength 8; magic 25; damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "priestperilevilmonk2-void"
@@ -370,30 +590,76 @@ needs = "a May 2011 source; Void is 634"
 [[facts]]
 id = "priestperilevilmonk2-anims"
 section = "animations"
-claim = "bas bas_4; attack_anim human_unarmedpunch; defend_anim human_blunt_def; death_anim human_death; attack_sound monk_of_zamorak_attack; defend_sound synth_513; death_sound black_knight_death"
+claim = "bas bas_4"
 sources = ["c-priestperilevilmonk2"]
 status = "settled"
+
+[[facts]]
+id = "priestperilevilmonk2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_unarmedpunch; defend_anim human_blunt_def; death_anim human_death; attack_sound monk_of_zamorak_attack; defend_sound synth_513; death_sound black_knight_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "priestperilevilmonk2-spawns"
 section = "spawns"
-claim = "3 spawn(s) in maps/n*.jm2 (level x,z): L0 3412,3486; L1 3408,3482; L1 3412,3486"
-sources = ["c-priestperilevilmonk2"]
-status = "settled"
+claim = "Where priestperilevilmonk2 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 3 spawn(s) in our maps/n*.jm2 (level x,z): L0 3412,3486; L1 3408,3482; L1 3412,3486"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "priestperilevilmonk3-identity"
 section = "identity"
-claim = "name 'Monk of Zamorak'; examine 'An evil human cleric.'; ops: 2=Attack; size 1; wander 12; max range 14"
+claim = "name 'Monk of Zamorak'; ops: 2=Attack; size 1"
 sources = ["c-priestperilevilmonk3"]
 status = "settled"
 
 [[facts]]
+id = "priestperilevilmonk3-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 12; max range 14"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "priestperilevilmonk3-examine"
+section = "identity"
+claim = "Examine text \"An evil human cleric.\"."
+sources = ["wiki-monk-of-zamorak"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "priestperilevilmonk3-combat"
 section = "combat"
-claim = "level 30; hitpoints 250; attack 25; defence 25; strength 25; magic 40; damagetype ^crush_style"
+claim = "level 30"
 sources = ["c-priestperilevilmonk3"]
 status = "settled"
+
+[[facts]]
+id = "priestperilevilmonk3-lp"
+section = "combat"
+claim = "Life points: one of 100, 200, 250, 400 (the wiki page covers several variants)."
+sources = ["wiki-monk-of-zamorak"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 250"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "priestperilevilmonk3-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 25; defence 25; strength 25; magic 40; damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "priestperilevilmonk3-void"
@@ -406,44 +672,102 @@ needs = "a May 2011 source; Void is 634"
 [[facts]]
 id = "priestperilevilmonk3-anims"
 section = "animations"
-claim = "bas bas_4; attack_anim human_unarmedpunch; defend_anim human_blunt_def; death_anim human_death; attack_sound monk_of_zamorak_attack; defend_sound synth_513; death_sound black_knight_death"
+claim = "bas bas_4"
 sources = ["c-priestperilevilmonk3"]
 status = "settled"
+
+[[facts]]
+id = "priestperilevilmonk3-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_unarmedpunch; defend_anim human_blunt_def; death_anim human_death; attack_sound monk_of_zamorak_attack; defend_sound synth_513; death_sound black_knight_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "priestperilevilmonk3-spawns"
 section = "spawns"
-claim = "3 spawn(s) in maps/n*.jm2 (level x,z): L0 3408,3486; L0 3412,3482; L1 3413,3488"
-sources = ["c-priestperilevilmonk3"]
-status = "settled"
+claim = "Where priestperilevilmonk3 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 3 spawn(s) in our maps/n*.jm2 (level x,z): L0 3408,3486; L0 3412,3482; L1 3413,3488"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "zemo_chaosmonk2-identity"
 section = "identity"
-claim = "name 'Monk of Zamorak'; examine 'A Zamorakian human cleric.'; ops: 2=Attack; size 1; category monk_of_zamorak; wander 12; max range 14; respawn 500 ticks; huntmode cowardly; huntrange 1"
+claim = "name 'Monk of Zamorak'; ops: 2=Attack; size 1"
 sources = ["c-zemo_chaosmonk2"]
 status = "settled"
+
+[[facts]]
+id = "zemo_chaosmonk2-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category monk_of_zamorak; wander 12; max range 14; respawn 500 ticks; huntmode cowardly; huntrange 1"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "zemo_chaosmonk2-examine"
+section = "identity"
+claim = "Examine text \"An evil human cleric.\"."
+sources = ["wiki-monk-of-zamorak"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A Zamorakian human cleric.\"; the 2011 wiki writes \"An evil human cleric.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "zemo_chaosmonk2-combat"
 section = "combat"
-claim = "level 17; hitpoints 100; attack 38; defence 42; strength 38; magic 40; damagetype ^crush_style"
+claim = "level 17"
 sources = ["c-zemo_chaosmonk2"]
 status = "settled"
+
+[[facts]]
+id = "zemo_chaosmonk2-lp"
+section = "combat"
+claim = "Life points: one of 100, 200, 250, 400 (the wiki page covers several variants)."
+sources = ["wiki-monk-of-zamorak"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 100"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "zemo_chaosmonk2-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 38; defence 42; strength 38; magic 40; damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "zemo_chaosmonk2-anims"
 section = "animations"
-claim = "bas bas_4; attack_anim human_unarmedpunch; defend_anim human_blunt_def; death_anim human_death; attack_sound monk_of_zamorak_attack; defend_sound synth_513; death_sound black_knight_death"
+claim = "bas bas_4"
 sources = ["c-zemo_chaosmonk2"]
 status = "settled"
 
 [[facts]]
+id = "zemo_chaosmonk2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_unarmedpunch; defend_anim human_blunt_def; death_anim human_death; attack_sound monk_of_zamorak_attack; defend_sound synth_513; death_sound black_knight_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
+
+[[facts]]
 id = "zemo_chaosmonk2-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 1889,5594"
-sources = ["c-zemo_chaosmonk2"]
-status = "settled"
+claim = "Where zemo_chaosmonk2 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 1889,5594"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "chaosmonk1-op2"

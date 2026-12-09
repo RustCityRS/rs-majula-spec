@@ -231,7 +231,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Monk after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -248,130 +248,226 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "entrana_monk-identity"
 section = "identity"
-claim = "name 'Monk'; examine 'A holy man.'; ops: 1=Talk-to, 2=Attack; size 1; wander 3; max range 5; respawn 50 ticks"
+claim = "name 'Monk'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-entrana_monk"]
 status = "settled"
+
+[[facts]]
+id = "entrana_monk-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 3; max range 5; respawn 50 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "entrana_monk-examine"
+section = "identity"
+claim = "Examine text \"A holy man.\"."
+sources = ["wiki-monk"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "entrana_monk-combat"
 section = "combat"
-claim = "level 5; hitpoints 150; attack 2; defence 3; strength 2; damagetype ^crush_style"
+claim = "level 5"
 sources = ["c-entrana_monk"]
 status = "settled"
+
+[[facts]]
+id = "entrana_monk-lp"
+section = "combat"
+claim = "Life points 150."
+sources = ["wiki-monk"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 150"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "entrana_monk-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 2; defence 3; strength 2; damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "entrana_monk-anims"
 section = "animations"
-claim = "bas bas_4; attack_sound unarmed_punch; defend_sound synth_513; death_sound black_knight_death"
+claim = "bas bas_4"
 sources = ["c-entrana_monk"]
 status = "settled"
+
+[[facts]]
+id = "entrana_monk-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_sound unarmed_punch; defend_sound synth_513; death_sound black_knight_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "entrana_monk-spawns"
 section = "spawns"
-claim = "5 spawn(s) in maps/n*.jm2 (level x,z): L0 2843,3346; L0 2850,3354; L0 2851,3345; L1 2851,3342; L1 2854,3350"
-sources = ["c-entrana_monk"]
-status = "settled"
+claim = "Where entrana_monk spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 5 spawn(s) in our maps/n*.jm2 (level x,z): L0 2843,3346; L0 2850,3354; L0 2851,3345; L1 2851,3342; L1 2854,3350"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "monk_ardougne-identity"
 section = "identity"
-claim = "name 'Monk'; examine 'An Ardougne Monk.'; ops: 1=Talk-to, 2=Attack; size 1; respawn 50 ticks"
+claim = "name 'Monk'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-monk_ardougne"]
 status = "settled"
 
 [[facts]]
+id = "monk_ardougne-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): respawn 50 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "monk_ardougne-examine"
+section = "identity"
+claim = "Examine text \"A holy man.\"."
+sources = ["wiki-monk"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"An Ardougne Monk.\"; the 2011 wiki writes \"A holy man.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "monk_ardougne-combat"
 section = "combat"
-claim = "level 3; hitpoints 50; attack 2; defence 3; strength 2; damagetype ^crush_style; retreat 20"
+claim = "level 3"
 sources = ["c-monk_ardougne"]
 status = "settled"
 
 [[facts]]
 id = "monk_ardougne-level-conflict"
 section = "combat"
-claim = "combat level of monk_ardougne"
-status = "conflict"
-needs = "a dated 2011 recording showing this npc's level; the wiki page lists variants, so this may be a different npc"
-sources = []
-[[facts.alternatives]]
-claim = "cache vislevel 3"
+claim = "Combat level 3 (cache vislevel, which the 2011 client shows)."
 sources = ["c-monk_ardougne"]
-[[facts.alternatives]]
-claim = "2011 wiki Monk lists levels 5"
-sources = ["wiki-monk"]
-
-[[facts.alternatives]]
-claim = "cache vislevel 3"
-sources = ["c-monk_ardougne"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Monk lists levels 5"
-sources = ["wiki-monk"]
+status = "settled"
+note = "The 2011 wiki Monk lists levels 5; that page covers a group, so those may be other variants. Not a conflict with the cache."
 
 [[facts]]
-id = "monk_ardougne-lp-conflict"
+id = "monk_ardougne-lp"
 section = "combat"
-claim = "life points of monk_ardougne"
-status = "conflict"
+claim = "Life points 150."
+sources = ["wiki-monk"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 50; the 2011 wiki Monk lists LP 150."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "monk_ardougne-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 2; defence 3; strength 2; damagetype ^crush_style; retreat 20"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 50"
-sources = ["c-monk_ardougne"]
-[[facts.alternatives]]
-claim = "2011 wiki Monk lists LP 150"
-sources = ["wiki-monk"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 50"
-sources = ["c-monk_ardougne"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Monk lists LP 150"
-sources = ["wiki-monk"]
 
 [[facts]]
 id = "monk_ardougne-spawns"
 section = "spawns"
-claim = "4 spawn(s) in maps/n*.jm2 (level x,z): L0 2606,3217; L0 2608,3209; L0 2618,3209; L1 2595,3210"
-sources = ["c-monk_ardougne"]
-status = "settled"
+claim = "Where monk_ardougne spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 4 spawn(s) in our maps/n*.jm2 (level x,z): L0 2606,3217; L0 2608,3209; L0 2618,3209; L1 2595,3210"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "monkadventurerpg-identity"
 section = "identity"
-claim = "name 'Monk'; examine 'He looks holy.'; ops: 1=Talk-to; size 1"
+claim = "name 'Monk'; ops: 1=Talk-to; size 1"
 sources = ["c-monkadventurerpg"]
 status = "settled"
+
+[[facts]]
+id = "monkadventurerpg-examine"
+section = "identity"
+claim = "Examine text \"A holy man.\"."
+sources = ["wiki-monk"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"He looks holy.\"; the 2011 wiki writes \"A holy man.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "monkadventurerpg-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 3152,3204"
-sources = ["c-monkadventurerpg"]
-status = "settled"
+claim = "Where monkadventurerpg spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 3152,3204"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "monk-identity"
 section = "identity"
-claim = "name 'Monk'; examine 'A holy man.'; ops: 1=Talk-to, 2=Attack; size 1; wander 3; max range 5; respawn 50 ticks"
+claim = "name 'Monk'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-monk"]
 status = "settled"
+
+[[facts]]
+id = "monk-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 3; max range 5; respawn 50 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "monk-examine"
+section = "identity"
+claim = "Examine text \"A holy man.\"."
+sources = ["wiki-monk"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "monk-combat"
 section = "combat"
-claim = "level 5; hitpoints 150; attack 2; defence 3; strength 2; damagetype ^crush_style"
+claim = "level 5"
 sources = ["c-monk"]
 status = "settled"
 
 [[facts]]
+id = "monk-lp"
+section = "combat"
+claim = "Life points 150."
+sources = ["wiki-monk"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 150"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "monk-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 2; defence 3; strength 2; damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
 id = "monk-spawns"
 section = "spawns"
-claim = "no spawn of monk in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-monk"]
-status = "settled"
+claim = "Where monk spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of monk in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "devious_monk_hooded_visable-identity"
@@ -381,67 +477,122 @@ sources = ["c-devious_monk_hooded_visable"]
 status = "settled"
 
 [[facts]]
+id = "devious_monk_hooded_visable-examine"
+section = "identity"
+claim = "Examine text \"A holy man.\"."
+sources = ["wiki-monk"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "devious_monk_hooded_visable-spawns"
 section = "spawns"
-claim = "no spawn of devious_monk_hooded_visable in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-devious_monk_hooded_visable"]
-status = "settled"
+claim = "Where devious_monk_hooded_visable spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of devious_monk_hooded_visable in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "brain_real_monk_1-identity"
 section = "identity"
-claim = "name 'Monk'; examine 'Holier than thou.'; ops: 1=Talk-to; size 1"
+claim = "name 'Monk'; ops: 1=Talk-to; size 1"
 sources = ["c-brain_real_monk_1"]
 status = "settled"
+
+[[facts]]
+id = "brain_real_monk_1-examine"
+section = "identity"
+claim = "Examine text \"A holy man.\"."
+sources = ["wiki-monk"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"Holier than thou.\"; the 2011 wiki writes \"A holy man.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "brain_real_monk_1-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L2 3786,2827"
-sources = ["c-brain_real_monk_1"]
-status = "settled"
+claim = "Where brain_real_monk_1 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L2 3786,2827; rs-pack also packs the n group of square(s) 59_44 into the client maps archive (listed in pack/map.pack), and those group ids come from the 2011 cache index, but the text was committed in the 647 import and is not checked against the 2011 data"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "brain_real_monk_2-identity"
 section = "identity"
-claim = "name 'Monk'; examine 'Holier than thou.'; ops: 1=Talk-to; size 1"
+claim = "name 'Monk'; ops: 1=Talk-to; size 1"
 sources = ["c-brain_real_monk_2"]
 status = "settled"
+
+[[facts]]
+id = "brain_real_monk_2-examine"
+section = "identity"
+claim = "Examine text \"A holy man.\"."
+sources = ["wiki-monk"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"Holier than thou.\"; the 2011 wiki writes \"A holy man.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "brain_real_monk_2-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L1 3786,2824"
-sources = ["c-brain_real_monk_2"]
-status = "settled"
+claim = "Where brain_real_monk_2 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L1 3786,2824; rs-pack also packs the n group of square(s) 59_44 into the client maps archive (listed in pack/map.pack), and those group ids come from the 2011 cache index, but the text was committed in the 647 import and is not checked against the 2011 data"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "brain_real_monk_3-identity"
 section = "identity"
-claim = "name 'Monk'; examine 'Holier than thou.'; ops: 1=Talk-to; size 1"
+claim = "name 'Monk'; ops: 1=Talk-to; size 1"
 sources = ["c-brain_real_monk_3"]
 status = "settled"
+
+[[facts]]
+id = "brain_real_monk_3-examine"
+section = "identity"
+claim = "Examine text \"A holy man.\"."
+sources = ["wiki-monk"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"Holier than thou.\"; the 2011 wiki writes \"A holy man.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "brain_real_monk_3-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 3785,2827"
-sources = ["c-brain_real_monk_3"]
-status = "settled"
+claim = "Where brain_real_monk_3 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 3785,2827; rs-pack also packs the n group of square(s) 59_44 into the client maps archive (listed in pack/map.pack), and those group ids come from the 2011 cache index, but the text was committed in the 647 import and is not checked against the 2011 data"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "brain_real_monk_4-identity"
 section = "identity"
-claim = "name 'Monk'; examine 'Holier than thou.'; ops: 1=Talk-to; size 1"
+claim = "name 'Monk'; ops: 1=Talk-to; size 1"
 sources = ["c-brain_real_monk_4"]
 status = "settled"
 
 [[facts]]
+id = "brain_real_monk_4-examine"
+section = "identity"
+claim = "Examine text \"A holy man.\"."
+sources = ["wiki-monk"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"Holier than thou.\"; the 2011 wiki writes \"A holy man.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "brain_real_monk_4-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 3784,2824"
-sources = ["c-brain_real_monk_4"]
-status = "settled"
+claim = "Where brain_real_monk_4 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 3784,2824; rs-pack also packs the n group of square(s) 59_44 into the client maps archive (listed in pack/map.pack), and those group ids come from the 2011 cache index, but the text was committed in the 647 import and is not checked against the 2011 data"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "brain_monk_1-identity"
@@ -451,11 +602,22 @@ sources = ["c-brain_monk_1"]
 status = "settled"
 
 [[facts]]
+id = "brain_monk_1-examine"
+section = "identity"
+claim = "Examine text \"A holy man.\"."
+sources = ["wiki-monk"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "brain_monk_1-spawns"
 section = "spawns"
-claim = "no spawn of brain_monk_1 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-brain_monk_1"]
-status = "settled"
+claim = "Where brain_monk_1 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of brain_monk_1 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "brain_monk_2-identity"
@@ -465,11 +627,22 @@ sources = ["c-brain_monk_2"]
 status = "settled"
 
 [[facts]]
+id = "brain_monk_2-examine"
+section = "identity"
+claim = "Examine text \"A holy man.\"."
+sources = ["wiki-monk"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "brain_monk_2-spawns"
 section = "spawns"
-claim = "no spawn of brain_monk_2 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-brain_monk_2"]
-status = "settled"
+claim = "Where brain_monk_2 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of brain_monk_2 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "brain_monk_3-identity"
@@ -479,11 +652,22 @@ sources = ["c-brain_monk_3"]
 status = "settled"
 
 [[facts]]
+id = "brain_monk_3-examine"
+section = "identity"
+claim = "Examine text \"A holy man.\"."
+sources = ["wiki-monk"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "brain_monk_3-spawns"
 section = "spawns"
-claim = "no spawn of brain_monk_3 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-brain_monk_3"]
-status = "settled"
+claim = "Where brain_monk_3 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of brain_monk_3 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "brain_monk_4-identity"
@@ -493,39 +677,96 @@ sources = ["c-brain_monk_4"]
 status = "settled"
 
 [[facts]]
+id = "brain_monk_4-examine"
+section = "identity"
+claim = "Examine text \"A holy man.\"."
+sources = ["wiki-monk"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "brain_monk_4-spawns"
 section = "spawns"
-claim = "no spawn of brain_monk_4 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-brain_monk_4"]
-status = "settled"
+claim = "Where brain_monk_4 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of brain_monk_4 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "icemt_monk-identity"
 section = "identity"
-claim = "name 'Monk'; examine 'A holy man.'; ops: 1=Talk-to, 2=Attack; size 1; category citizen; respawn 50 ticks"
+claim = "name 'Monk'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-icemt_monk"]
 status = "settled"
+
+[[facts]]
+id = "icemt_monk-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category citizen; respawn 50 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "icemt_monk-examine"
+section = "identity"
+claim = "Examine text \"A holy man.\"."
+sources = ["wiki-monk"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "icemt_monk-combat"
 section = "combat"
-claim = "level 5; hitpoints 150; stabdefence -21; slashdefence -21; crushdefence -21; magicdefence -21; rangedefence -21; damagetype ^crush_style"
+claim = "level 5; stabdefence -21; slashdefence -21; crushdefence -21; magicdefence -21; rangedefence -21"
 sources = ["c-icemt_monk"]
 status = "settled"
+
+[[facts]]
+id = "icemt_monk-lp"
+section = "combat"
+claim = "Life points 150."
+sources = ["wiki-monk"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 150"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "icemt_monk-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "icemt_monk-anims"
 section = "animations"
-claim = "bas bas_4; attack_sound unarmed_punch; defend_sound synth_513; death_sound black_knight_death"
+claim = "bas bas_4"
 sources = ["c-icemt_monk"]
 status = "settled"
 
 [[facts]]
+id = "icemt_monk-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_sound unarmed_punch; defend_sound synth_513; death_sound black_knight_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
+
+[[facts]]
 id = "icemt_monk-spawns"
 section = "spawns"
-claim = "6 spawn(s) in maps/n*.jm2 (level x,z): L0 3045,3484; L0 3045,3497; L0 3050,3491; L0 3054,3491; L1 3045,3492; L1 3056,3497"
-sources = ["c-icemt_monk"]
-status = "settled"
+claim = "Where icemt_monk spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 6 spawn(s) in our maps/n*.jm2 (level x,z): L0 3045,3484; L0 3045,3497; L0 3050,3491; L0 3054,3491; L1 3045,3492; L1 3056,3497"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "entrana_monk-op1"

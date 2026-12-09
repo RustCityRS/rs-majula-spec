@@ -35,36 +35,83 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Wyson the gardener after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "wyson-identity"
 section = "identity"
-claim = "name 'Wyson the gardener'; examine 'The head gardener.'; ops: 1=Talk-to; size 1; respawn 50 ticks"
+claim = "name 'Wyson the gardener'; ops: 1=Talk-to; size 1"
 sources = ["c-wyson"]
 status = "settled"
+
+[[facts]]
+id = "wyson-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): respawn 50 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "wyson-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"The head gardener.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "wyson-combat"
 section = "combat"
-claim = "level 0; hitpoints 70; attack 2; defence 5; damagetype ^stab_style"
+claim = "level 0"
 sources = ["c-wyson"]
 status = "settled"
+
+[[facts]]
+id = "wyson-lp"
+section = "combat"
+claim = "Life points."
+status = "unknown"
+note = "647 server config (not a 2011 source): hitpoints 70"
+needs = "a 2011 source for this npc's life points"
+sources = []
+
+[[facts]]
+id = "wyson-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 2; defence 5; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "wyson-anims"
 section = "animations"
-claim = "bas bas_4; attack_anim human_farmersfork_stab; defend_anim human_farmersfork_def; attack_sound farmersfork_stab"
+claim = "bas bas_4"
 sources = ["c-wyson"]
 status = "settled"
 
 [[facts]]
+id = "wyson-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_farmersfork_stab; defend_anim human_farmersfork_def; attack_sound farmersfork_stab"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
+
+[[facts]]
 id = "wyson-spawns"
 section = "spawns"
-claim = "2 spawn(s) in maps/n*.jm2 (level x,z): L0 2987,3386; L0 3027,3379"
-sources = ["c-wyson"]
-status = "settled"
+claim = "Where wyson spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 2 spawn(s) in our maps/n*.jm2 (level x,z): L0 2987,3386; L0 3027,3379"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "wyson-op1"

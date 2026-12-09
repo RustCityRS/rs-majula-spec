@@ -12,6 +12,14 @@ debugname = "sheep_shearer"
 code = ["content/647/scripts/areas/area_lumbridge/scripts", "content/647/scripts/quests/quest_sheep/scripts"]
 
 [[sources]]
+id = "wiki-members"
+kind = "wiki"
+ref = "Sheep Shearer, revid 553159"
+date = "2011-05-06"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=553159"
+note = "Sets the members flag above: Free-to-play; discontinued as a quest on 24 June 2010; members = No."
+
+[[sources]]
 id = "cache-quest"
 kind = "cache"
 ref = "quest:sheep_shearer"
@@ -81,7 +89,7 @@ needs = "A dated recording, or a second dated source of a different kind."
 id = "req-members"
 section = "requirements"
 claim = "Free-to-play miniquest."
-sources = ["wiki-quest"]
+sources = ["wiki-quest", "wiki-members"]
 status = "single"
 needs = "A second dated source (RuneHQ or Jagex KB on Wayback, or a recording on a free world); the cache quest has no members flag."
 
@@ -1210,3 +1218,270 @@ branch = "queue,sheep_complete"
 impl = "content/647/scripts/quests/quest_sheep/scripts/quest_sheep.rs2:36"
 sources = ["void-FredTheFarmer"]
 status = "gap"
+
+[[sources]]
+id = "wiki-sheep-page"
+kind = "wiki"
+ref = "Sheep, revid 553154"
+date = "2011-05-18"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=553154"
+
+[[sources]]
+id = "wiki-sheep-black"
+kind = "wiki"
+ref = "Sheep (black), revid 553155"
+date = "2011-05-18"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=553155"
+
+[[sources]]
+id = "wiki-sheep-penguins"
+kind = "wiki"
+ref = "Sheep (penguins), revid 553157"
+date = "2011-05-21"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=553157"
+
+[[sources]]
+id = "wiki-wool"
+kind = "wiki"
+ref = "Wool, revid 561945"
+date = "2011-05-03"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=561945"
+
+[[sources]]
+id = "wiki-shears"
+kind = "wiki"
+ref = "Shears, revid 553152"
+date = "2011-04-18"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=553152"
+
+[[sources]]
+id = "wiki-black-wool"
+kind = "wiki"
+ref = "Black wool, revid 522152"
+date = "2011-03-27"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=522152"
+
+[[sources]]
+id = "wiki-ball-black-wool"
+kind = "wiki"
+ref = "Ball of black wool, revid 520452"
+date = "2011-04-20"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=520452"
+
+[[sources]]
+id = "wiki-spinning-wheel"
+kind = "wiki"
+ref = "Spinning wheel, revid 554758"
+date = "2011-04-27"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=554758"
+
+[[sources]]
+id = "cache-npc-sheep"
+kind = "cache"
+ref = "npc:sheepunsheered"
+
+[[sources]]
+id = "cache-loc-spinningwheel"
+kind = "cache"
+ref = "loc:spinningwheel"
+
+[[sources]]
+id = "cache-obj-black-wool"
+kind = "cache"
+ref = "obj:black_wool"
+
+[[interactions]]
+id = "sheep-click-1"
+element = "npc:sheepunsheered"
+action = "Shear (op1) with shears in inventory"
+when = "any quest state"
+outcome = "Sheep is sheared and you get a ball of... 'You get some wool.'; or 'The sheep manages to get away from you!'"
+status = "settled"
+note = "Recording shows the get-away message; the one-in-four chance is not in any 2011 source (our code comment says 'confirm this chance?')."
+impl = "content/647/scripts/general_use/scripts/shear_sheep.rs2:26"
+sources = ["wiki-wool","wiki-sheep-page","cache-npc-sheep","rec-IyyPb7PxYYE"]
+
+[[interactions]]
+id = "sheep-click-2"
+element = "npc:sheepunsheered"
+action = "Shear (op1) without shears"
+when = "shears not in inventory"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 recording or wiki line quoting the no-shears message (our text is from Void, not a source)"
+impl = "content/647/scripts/general_use/scripts/shear_sheep.rs2:14"
+sources = []
+
+[[interactions]]
+id = "sheep-click-3"
+element = "npc:sheepunsheered"
+action = "use shears on the sheep"
+when = "any quest state"
+outcome = "Same as Shear."
+status = "single"
+impl = "content/647/scripts/general_use/scripts/shear_sheep.rs2:1"
+sources = ["wiki-shears"]
+
+[[interactions]]
+id = "sheep-click-4"
+element = "npc:sheepunsheered"
+action = "use a non-shears item on the sheep"
+when = "any"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for the generic use-with message"
+impl = "content/647/scripts/general_use/scripts/shear_sheep.rs2:1"
+sources = []
+
+[[interactions]]
+id = "sheep-click-5"
+element = "npc:sheep_8876"
+action = "Shear (op1) Fred's black sheep"
+when = "Sheep Shearer started (sheep varp 1)"
+outcome = "You get some black wool."
+status = "settled"
+impl = "content/647/scripts/general_use/scripts/shear_sheep.rs2:126"
+sources = ["wiki-sheep-black","cache-npc-sheep","rec-IyyPb7PxYYE"]
+
+[[interactions]]
+id = "sheep-click-6"
+element = "npc:sheep_8876"
+action = "Shear (op1) the black sheep"
+when = "Sheep Shearer not started or complete"
+outcome = "unknown"
+status = "unknown"
+note = "IMPL BUG candidate: our code refuses with 'The farmer wouldn't like you shearing these special sheep. Try the white ones.' (Void text, no 2011 source)."
+needs = "a 2011 source for shearing the black sheep outside the quest"
+impl = "content/647/scripts/general_use/scripts/shear_sheep.rs2:126"
+sources = []
+
+[[interactions]]
+id = "sheep-click-7"
+element = "npc:sheep_8877"
+action = "use shears on the shorn black sheep"
+when = "after shearing"
+outcome = "'This sheep has already been shorn.'"
+status = "unknown"
+needs = "a 2011 source for this message"
+impl = "content/647/scripts/general_use/scripts/shear_sheep.rs2:76"
+sources = []
+
+[[interactions]]
+id = "sheep-click-8"
+element = "npc:sheep_shearer_the_thing"
+action = "Shear (op1)"
+when = "any quest state"
+outcome = "It walks away; no wool."
+status = "settled"
+note = "Wiki: 'when people try to shear it to obtain wool, it will simply walk away'. Message wording is not in a 2011 source."
+impl = "content/647/scripts/general_use/scripts/shear_sheep.rs2:153"
+sources = ["wiki-sheep-penguins","cache-npc-sheep"]
+
+[[interactions]]
+id = "sheep-click-9"
+element = "npc:sheep_shearer_the_thing"
+action = "Talk-to (op3)"
+when = "any quest state"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 recording of talking to the Thing"
+impl_gap = "no handler found"
+sources = []
+
+[[interactions]]
+id = "sheep-click-10"
+element = "npc:ram"
+action = "Attack (op2)"
+when = "any"
+outcome = "The ram has an Attack option."
+status = "settled"
+needs = "2011 source for ram combat stats and drops"
+impl_gap = "no handler found"
+sources = ["cache-npc-sheep"]
+
+[[interactions]]
+id = "sheep-click-11"
+element = "loc:spinningwheel"
+action = "Spin (op2) with wool in inventory"
+when = "any"
+outcome = "Spinning interface opens; wool becomes a ball of wool."
+status = "settled"
+impl = "content/647/scripts/skill_crafting/scripts/spinning/spinning.rs2:47"
+sources = ["wiki-spinning-wheel","wiki-wool","cache-loc-spinningwheel"]
+
+[[interactions]]
+id = "sheep-click-12"
+element = "loc:spinningwheel"
+action = "Spin (op2) with black wool"
+when = "Sheep Shearer started"
+outcome = "Black wool is offered alongside wool; spinning gives a ball of black wool."
+status = "unknown"
+note = "Our code offers black wool only while the job is on (Void). The 2011 wiki pages for Black wool and Ball of black wool do not say what the interface shows."
+needs = "a 2011 recording of spinning black wool"
+impl = "content/647/scripts/skill_crafting/scripts/spinning/spinning.rs2:118"
+sources = []
+
+[[interactions]]
+id = "sheep-click-13"
+element = "obj:black_wool"
+action = "Destroy (iop5)"
+when = "black wool in inventory"
+outcome = "A destroy confirmation is shown."
+status = "settled"
+needs = "wording of the confirmation in a 2011 recording"
+impl_gap = "no handler found"
+sources = ["cache-obj-black-wool","wiki-black-wool"]
+
+[[interactions]]
+id = "sheep-click-14"
+element = "obj:black_ball_of_wool"
+action = "Destroy (iop5)"
+when = "in inventory"
+outcome = "A destroy confirmation is shown."
+status = "settled"
+needs = "wording of the confirmation in a 2011 recording"
+impl_gap = "no handler found"
+sources = ["cache-obj-black-wool","wiki-ball-black-wool"]
+
+[[interactions]]
+id = "sheep-click-15"
+element = "npc:fred_the_farmer"
+action = "Talk-to (op1)"
+when = "every quest state"
+outcome = "Dialogue (see [[dialogue]])."
+status = "settled"
+impl = "content/647/scripts/areas/area_lumbridge/scripts/fred_the_farmer.rs2:18"
+sources = ["wiki-quest","rec-IyyPb7PxYYE"]
+
+[[interactions]]
+id = "sheep-click-16"
+element = "npc:fred_the_farmer"
+action = "use a ball of wool / wool / black wool on Fred"
+when = "Sheep Shearer started"
+outcome = "Dialogue per item (see [[dialogue]] d100-d102)."
+status = "gap"
+note = "IMPL BUG candidate: dialogue text from Void only; no 2011 recording shows hand-in of wool."
+needs = "a 2011 recording of handing wool to Fred"
+impl = "content/647/scripts/areas/area_lumbridge/scripts/fred_the_farmer.rs2:255"
+sources = ["void-FredTheFarmer"]
+
+[[interactions]]
+id = "sheep-click-17"
+element = "npc:fred_the_farmer"
+action = "hand in 20 balls of wool"
+when = "quest complete step"
+outcome = "Objbox 'Fred gives you some money and teaches you some Crafting techniques.', 60 coins, 150 Crafting XP, level-up box; no quest scroll."
+status = "settled"
+impl = "content/647/scripts/quests/quest_sheep/scripts/quest_sheep.rs2:17"
+sources = ["rec-IyyPb7PxYYE","wiki-quest"]
+
+[[interactions]]
+id = "sheep-click-18"
+element = "loc:gate_and_stile"
+action = "open gate / cross stile into Fred's pen"
+when = "any"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for gate and stile behaviour at Fred's pen (cache ops not yet read)"
+impl_gap = "no handler found"
+sources = []

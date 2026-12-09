@@ -151,7 +151,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Colonel Radick after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -168,38 +168,51 @@ gapkind = "wiki drop item missing from our table"
 [[facts]]
 id = "colonel_radick-identity"
 section = "identity"
-claim = "name 'Colonel Radick'; examine 'A military man.'; ops: 1=Talk-to, 2=Attack; size 1; wander 4; max range 5; respawn 100 ticks"
+claim = "name 'Colonel Radick'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-colonel_radick"]
 status = "settled"
+
+[[facts]]
+id = "colonel_radick-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 4; max range 5; respawn 100 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "colonel_radick-examine"
+section = "identity"
+claim = "Examine text \"A military man.\"."
+sources = ["wiki-colonel-radick"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "colonel_radick-combat"
 section = "combat"
-claim = "level 38; hitpoints 650; attack 25; defence 25; strength 25; attackbonus 9; strengthbonus 13; stabdefence 39; slashdefence 31; crushdefence 34; damagetype ^slash_style"
+claim = "level 38; attackbonus 9; strengthbonus 13; stabdefence 39; slashdefence 31; crushdefence 34"
 sources = ["c-colonel_radick"]
 status = "settled"
 
 [[facts]]
-id = "colonel_radick-lp-conflict"
+id = "colonel_radick-lp"
 section = "combat"
-claim = "life points of colonel_radick"
-status = "conflict"
+claim = "Life points 710."
+sources = ["wiki-colonel-radick"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 650; the 2011 wiki Colonel Radick lists LP 710."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "colonel_radick-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 25; defence 25; strength 25; damagetype ^slash_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 650"
-sources = ["c-colonel_radick"]
-[[facts.alternatives]]
-claim = "2011 wiki Colonel Radick lists LP 710"
-sources = ["wiki-colonel-radick"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 650"
-sources = ["c-colonel_radick"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Colonel Radick lists LP 710"
-sources = ["wiki-colonel-radick"]
 
 [[facts]]
 id = "colonel_radick-void"
@@ -212,16 +225,27 @@ needs = "a May 2011 source; Void is 634"
 [[facts]]
 id = "colonel_radick-anims"
 section = "animations"
-claim = "bas bas_4; attack_anim human_axe_hack; defend_anim human_axe_block; attack_sound baxe_slash; defend_sound blade2"
+claim = "bas bas_4"
 sources = ["c-colonel_radick"]
 status = "settled"
 
 [[facts]]
+id = "colonel_radick-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_axe_hack; defend_anim human_axe_block; attack_sound baxe_slash; defend_sound blade2"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
+
+[[facts]]
 id = "colonel_radick-spawns"
 section = "spawns"
-claim = "2 spawn(s) in maps/n*.jm2 (level x,z): L0 2535,3091; L0 2919,4691"
-sources = ["c-colonel_radick"]
-status = "settled"
+claim = "Where colonel_radick spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 2 spawn(s) in our maps/n*.jm2 (level x,z): L0 2535,3091; L0 2919,4691"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "colonel_radick-op1"

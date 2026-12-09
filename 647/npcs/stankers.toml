@@ -35,36 +35,74 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Stankers after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "stankers-identity"
 section = "identity"
-claim = "name 'Stankers'; examine 'He's in control of the coal trucks.'; ops: 1=Talk-to, 3=Trade; size 1; wander 2"
+claim = "name 'Stankers'; ops: 1=Talk-to, 3=Trade; size 1"
 sources = ["c-stankers"]
 status = "settled"
+
+[[facts]]
+id = "stankers-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 2"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "stankers-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"He's in control of the coal trucks.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "stankers-combat"
 section = "combat"
-claim = "level 0; damagetype ^stab_style"
+claim = "level 0"
 sources = ["c-stankers"]
 status = "settled"
+
+[[facts]]
+id = "stankers-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "stankers-anims"
 section = "animations"
-claim = "bas bas_2; death_anim dwarf_death"
+claim = "bas bas_2"
 sources = ["c-stankers"]
 status = "settled"
 
 [[facts]]
+id = "stankers-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): death_anim dwarf_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
+
+[[facts]]
 id = "stankers-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 2575,3486"
-sources = ["c-stankers"]
-status = "settled"
+claim = "Where stankers spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 2575,3486"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "stankers-op1"

@@ -44,26 +44,46 @@ url = "https://web.archive.org/web/20110104001321/http://www.runescape.com/kbase
 [[facts]]
 id = "inv"
 section = "identity"
-claim = "Shop inv 'magearena_runeshop': 11 stock lines, size 11, specialist (allstock=no: buys only its own stock lines), restock=yes, scope=temp."
+claim = "Shop inv 'magearena_runeshop': size 11."
 sources = ["cache-inv-magearena_runeshop"]
 status = "settled"
 note = "cache: content/647/scripts/_unpack/all.inv:2052"
 
 [[facts]]
+id = "general"
+section = "identity"
+claim = "Specialist shop: buys only what it stocks (2011 wiki infobox general=no)."
+sources = ["wiki-lundailsarenasideruneshop-541448"]
+status = "single"
+needs = "a second dated source (RuneHQ via Wayback, a 2011 recording of selling an unstocked item here)"
+note = "647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:2052 allstock=no agrees."
+
+[[facts]]
+id = "restock"
+section = "identity"
+claim = "How fast the stock refills after a player buys or sells."
+status = "unknown"
+needs = "a dated 2011 recording timing a restock, or a 2011 page giving the rate"
+note = "647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:2052 restock=yes."
+sources = []
+
+[[facts]]
 id = "personalised"
 section = "identity"
 claim = "Stock is personalised: each player has their own copy, and a bought or sold item changes only that player's stock (since 2 September 2009)."
-sources = ["cache-inv-magearena_runeshop", "wiki-shop-553252"]
-status = "settled"
-note = "cache content/647/scripts/_unpack/all.inv:2052 block: scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
+sources = ["wiki-shop-553252"]
+status = "single"
+needs = "a second dated source (a 2011 recording of two players at one shop)"
+note = "Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\" 647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:2052 scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy."
 
 [[facts]]
 id = "currency"
 section = "identity"
 claim = "Currency: coins."
-sources = ["cache-inv-magearena_runeshop"]
-status = "settled"
-note = "Ours: %shop_currency = coins (content/647/scripts/shop/scripts/shop.rs2:43); no shop here pays in another currency."
+sources = ["wiki-lundailsarenasideruneshop-541448"]
+status = "single"
+needs = "a 2011 recording of this shop's window"
+note = "The 2011 wiki page's StoreLine prices are coin values and the page names no other currency. Ours: %shop_currency = coins (content/647/scripts/shop/scripts/shop.rs2:43)."
 
 [[facts]]
 id = "wiki-identity"
@@ -76,177 +96,136 @@ needs = "a second dated source (RuneHQ via Wayback, a 2011 recording of the shop
 [[facts]]
 id = "provenance"
 section = "other"
-claim = "Where the cache stock list came from (the inv's own comments): https://oldschool.runescape.wiki/w/Lundail%27s_Arena-side_Rune_Shop. | https://storage.googleapis.com/tannerdino/images/runestore.jpg | This shop has a weird and inconsistent history of changes. Hard to say if this is 100% accurate, but this is from the oldest screenshot we have. Before: Nov 12, 2004 | 132"
-sources = ["cache-inv-magearena_runeshop"]
-status = "settled"
-note = "Comments only: a URL here is a lead, not a 2011 source. See REVIEW/shops.md for non-2011 ones."
+claim = "Where our stock list came from (the inv's own comments)."
+status = "unknown"
+needs = "a 2011 source for this shop's stock list (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): https://oldschool.runescape.wiki/w/Lundail%27s_Arena-side_Rune_Shop. | https://storage.googleapis.com/tannerdino/images/runestore.jpg | This shop has a weird and inconsistent history of changes. Hard to say if this is 100% accurate, but this is from the oldest screenshot we have. Before: Nov 12, 2004 | 132 (a URL here is a lead, not a 2011 source; see REVIEW/shops.md for non-2011 ones)"
+sources = []
 
 [[facts]]
 id = "keeper-magearena_runeshop"
 section = "npcs"
-claim = "Shopkeeper Lundail (npc:magearena_runeshop) opens this shop (owned_shop param); ops: op1 Talk-to; op3 Trade."
-sources = ["cache-npc-magearena_runeshop", "cache-inv-magearena_runeshop"]
+claim = "Shopkeeper Lundail (npc:magearena_runeshop): the 2011 wiki names Lundail as this shop's owner; cache ops: op1 Talk-to; op3 Trade."
+sources = ["cache-npc-magearena_runeshop", "wiki-lundailsarenasideruneshop-541448"]
 status = "settled"
-note = "category=None"
+note = "Ours: opens the shop via owned_shop param (647 server config (not a 2011 source) for the owned_shop param and category=None)."
 
 [[facts]]
 id = "prices-magearena_runeshop"
 section = "stock"
-claim = "Lundail: shop_sell_multiplier=1000, shop_buy_multiplier=600, shop_delta=30, title 'Lundail's Arena-side Rune Shop.'."
-sources = ["cache-npc-magearena_runeshop"]
-status = "settled"
-note = "The shop pays cost * shop_buy_multiplier / 1000 at base stock, less shop_delta/1000 of cost per unit held over base (content/647/scripts/shop/scripts/shop.rs2:285). It sells at the item's cost up to 130% as stock runs out (content/647/scripts/shop/scripts/shop.rs2:223)."
+claim = "Lundail: what the shop pays and charges relative to the item's value."
+status = "unknown"
+needs = "a 2011 source giving this shop's buy and sell rates (wiki StoreLine Buy/Sell columns, a recording)"
+note = "647 server config (not a 2011 source): npc:magearena_runeshop shop_sell_multiplier=1000, shop_buy_multiplier=600, shop_delta=30, title 'Lundail's Arena-side Rune Shop.'. Ours: the shop pays cost * shop_buy_multiplier / 1000 at base stock, less shop_delta/1000 of cost per unit held over base (content/647/scripts/shop/scripts/shop.rs2:285); it sells at the item's cost up to 130% as stock runs out (content/647/scripts/shop/scripts/shop.rs2:223)."
+sources = []
 
 [[facts]]
 id = "price-rule"
 section = "stock"
 claim = "Buying from the shop: price = item cost while the shop holds at least its base stock, rising linearly to 130% at stock 0; items with no base stock sell at cost. Selling to the shop: cost * buy multiplier, falling as the shop's stock grows past base."
-sources = ["cache-inv-magearena_runeshop"]
-status = "settled"
-note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content/647/scripts/shop/scripts/shop.rs2:238 (selling). The 130% is from 2011's clientscript 2720 (shop.rs2 comment); the cache does not hold it."
+status = "unknown"
+needs = "a 2011 source giving the numbers (a recording of prices changing as stock is bought out or sold in)"
+note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content/647/scripts/shop/scripts/shop.rs2:238 (selling). The 130% is from 2011's clientscript 2720 (shop.rs2 comment). Wiki 'Shop' rev 553252 describes it only in words: selling many of an item to a shop pays gradually less, and buying out its stock raises the price."
+sources = []
 
 [[facts]]
 id = "stock-firerune"
 section = "stock"
-claim = "Slot 1: Fire rune (obj:firerune): base stock, cache 200 vs wiki 1000."
-sources = ["cache-inv-magearena_runeshop", "wiki-lundailsarenasideruneshop-541448"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Fire rune: base stock 200"
-sources = ["cache-inv-magearena_runeshop"]
-[[facts.alternatives]]
-claim = "Fire rune: base stock 1000"
+claim = "Fire rune (obj:firerune) is stocked, base stock 1,000 (2011 wiki StoreLine)."
 sources = ["wiki-lundailsarenasideruneshop-541448"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=1,000, Sell=17, Buy=10. 647 server config (not a 2011 source): inv:magearena_runeshop slot 1, base stock 200, third field 50 (content/647/scripts/_unpack/all.inv:2052). IMPL BUG: our base stock is 200, the 2011 wiki says 1,000."
 
 [[facts]]
 id = "stock-waterrune"
 section = "stock"
-claim = "Slot 2: Water rune (obj:waterrune): base stock, cache 200 vs wiki 1000."
-sources = ["cache-inv-magearena_runeshop", "wiki-lundailsarenasideruneshop-541448"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Water rune: base stock 200"
-sources = ["cache-inv-magearena_runeshop"]
-[[facts.alternatives]]
-claim = "Water rune: base stock 1000"
+claim = "Water rune (obj:waterrune) is stocked, base stock 1,000 (2011 wiki StoreLine)."
 sources = ["wiki-lundailsarenasideruneshop-541448"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=1,000, Sell=17, Buy=10. 647 server config (not a 2011 source): inv:magearena_runeshop slot 2, base stock 200, third field 50 (content/647/scripts/_unpack/all.inv:2052). IMPL BUG: our base stock is 200, the 2011 wiki says 1,000."
 
 [[facts]]
 id = "stock-airrune"
 section = "stock"
-claim = "Slot 3: Air rune (obj:airrune): base stock, cache 200 vs wiki 1000."
-sources = ["cache-inv-magearena_runeshop", "wiki-lundailsarenasideruneshop-541448"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Air rune: base stock 200"
-sources = ["cache-inv-magearena_runeshop"]
-[[facts.alternatives]]
-claim = "Air rune: base stock 1000"
+claim = "Air rune (obj:airrune) is stocked, base stock 1,000 (2011 wiki StoreLine)."
 sources = ["wiki-lundailsarenasideruneshop-541448"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=1,000, Sell=17, Buy=10. 647 server config (not a 2011 source): inv:magearena_runeshop slot 3, base stock 200, third field 50 (content/647/scripts/_unpack/all.inv:2052). IMPL BUG: our base stock is 200, the 2011 wiki says 1,000."
 
 [[facts]]
 id = "stock-earthrune"
 section = "stock"
-claim = "Slot 4: Earth rune (obj:earthrune): base stock, cache 200 vs wiki 1000."
-sources = ["cache-inv-magearena_runeshop", "wiki-lundailsarenasideruneshop-541448"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Earth rune: base stock 200"
-sources = ["cache-inv-magearena_runeshop"]
-[[facts.alternatives]]
-claim = "Earth rune: base stock 1000"
+claim = "Earth rune (obj:earthrune) is stocked, base stock 1,000 (2011 wiki StoreLine)."
 sources = ["wiki-lundailsarenasideruneshop-541448"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=1,000, Sell=17, Buy=10. 647 server config (not a 2011 source): inv:magearena_runeshop slot 4, base stock 200, third field 50 (content/647/scripts/_unpack/all.inv:2052). IMPL BUG: our base stock is 200, the 2011 wiki says 1,000."
 
 [[facts]]
 id = "stock-mindrune"
 section = "stock"
-claim = "Slot 5: Mind rune (obj:mindrune): base stock, cache 140 vs wiki 1000."
-sources = ["cache-inv-magearena_runeshop", "wiki-lundailsarenasideruneshop-541448"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Mind rune: base stock 140"
-sources = ["cache-inv-magearena_runeshop"]
-[[facts.alternatives]]
-claim = "Mind rune: base stock 1000"
+claim = "Mind rune (obj:mindrune) is stocked, base stock 1,000 (2011 wiki StoreLine)."
 sources = ["wiki-lundailsarenasideruneshop-541448"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=1,000, Sell=17, Buy=10. 647 server config (not a 2011 source): inv:magearena_runeshop slot 5, base stock 140, third field 50 (content/647/scripts/_unpack/all.inv:2052). IMPL BUG: our base stock is 140, the 2011 wiki says 1,000."
 
 [[facts]]
 id = "stock-bodyrune"
 section = "stock"
-claim = "Slot 6: Body rune (obj:bodyrune): base stock, cache 140 vs wiki 1000."
-sources = ["cache-inv-magearena_runeshop", "wiki-lundailsarenasideruneshop-541448"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Body rune: base stock 140"
-sources = ["cache-inv-magearena_runeshop"]
-[[facts.alternatives]]
-claim = "Body rune: base stock 1000"
+claim = "Body rune (obj:bodyrune) is stocked, base stock 1,000 (2011 wiki StoreLine)."
 sources = ["wiki-lundailsarenasideruneshop-541448"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=1,000, Sell=16, Buy=9. 647 server config (not a 2011 source): inv:magearena_runeshop slot 6, base stock 140, third field 50 (content/647/scripts/_unpack/all.inv:2052). IMPL BUG: our base stock is 140, the 2011 wiki says 1,000."
 
 [[facts]]
 id = "stock-naturerune"
 section = "stock"
-claim = "Slot 7: Nature rune (obj:naturerune): base stock, cache 250 vs wiki 300."
-sources = ["cache-inv-magearena_runeshop", "wiki-lundailsarenasideruneshop-541448"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Nature rune: base stock 250"
-sources = ["cache-inv-magearena_runeshop"]
-[[facts.alternatives]]
-claim = "Nature rune: base stock 300"
+claim = "Nature rune (obj:naturerune) is stocked, base stock 300 (2011 wiki StoreLine)."
 sources = ["wiki-lundailsarenasideruneshop-541448"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=300, Sell=372, Buy=223. 647 server config (not a 2011 source): inv:magearena_runeshop slot 7, base stock 250, third field 300 (content/647/scripts/_unpack/all.inv:2052). IMPL BUG: our base stock is 250, the 2011 wiki says 300."
 
 [[facts]]
 id = "stock-chaosrune"
 section = "stock"
-claim = "Slot 8: Chaos rune (obj:chaosrune): base stock, cache 250 vs wiki 300."
-sources = ["cache-inv-magearena_runeshop", "wiki-lundailsarenasideruneshop-541448"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Chaos rune: base stock 250"
-sources = ["cache-inv-magearena_runeshop"]
-[[facts.alternatives]]
-claim = "Chaos rune: base stock 300"
+claim = "Chaos rune (obj:chaosrune) is stocked, base stock 300 (2011 wiki StoreLine)."
 sources = ["wiki-lundailsarenasideruneshop-541448"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=300, Sell=140, Buy=84. 647 server config (not a 2011 source): inv:magearena_runeshop slot 8, base stock 250, third field 100 (content/647/scripts/_unpack/all.inv:2052). IMPL BUG: our base stock is 250, the 2011 wiki says 300."
 
 [[facts]]
 id = "stock-lawrune"
 section = "stock"
-claim = "Slot 9: Law rune (obj:lawrune): base stock, cache 250 vs wiki 100."
-sources = ["cache-inv-magearena_runeshop", "wiki-lundailsarenasideruneshop-541448"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Law rune: base stock 250"
-sources = ["cache-inv-magearena_runeshop"]
-[[facts.alternatives]]
-claim = "Law rune: base stock 100"
+claim = "Law rune (obj:lawrune) is stocked, base stock 100 (2011 wiki StoreLine)."
 sources = ["wiki-lundailsarenasideruneshop-541448"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=100, Sell=378, Buy=226. 647 server config (not a 2011 source): inv:magearena_runeshop slot 9, base stock 250, third field 300 (content/647/scripts/_unpack/all.inv:2052). IMPL BUG: our base stock is 250, the 2011 wiki says 100."
 
 [[facts]]
 id = "stock-cosmicrune"
 section = "stock"
-claim = "Slot 10: Cosmic rune (obj:cosmicrune): base stock, cache 20 vs wiki 300."
-sources = ["cache-inv-magearena_runeshop", "wiki-lundailsarenasideruneshop-541448"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Cosmic rune: base stock 20"
-sources = ["cache-inv-magearena_runeshop"]
-[[facts.alternatives]]
-claim = "Cosmic rune: base stock 300"
+claim = "Cosmic rune (obj:cosmicrune) is stocked, base stock 300 (2011 wiki StoreLine)."
 sources = ["wiki-lundailsarenasideruneshop-541448"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=300, Sell=232, Buy=152. 647 server config (not a 2011 source): inv:magearena_runeshop slot 10, base stock 20, third field 100 (content/647/scripts/_unpack/all.inv:2052). IMPL BUG: our base stock is 20, the 2011 wiki says 300."
 
 [[facts]]
 id = "stock-deathrune"
 section = "stock"
-claim = "Slot 11: Death rune (obj:deathrune): base stock, cache 250 vs wiki 300."
-sources = ["cache-inv-magearena_runeshop", "wiki-lundailsarenasideruneshop-541448"]
-status = "conflict"
-[[facts.alternatives]]
-claim = "Death rune: base stock 250"
-sources = ["cache-inv-magearena_runeshop"]
-[[facts.alternatives]]
-claim = "Death rune: base stock 300"
+claim = "Death rune (obj:deathrune) is stocked, base stock 300 (2011 wiki StoreLine)."
 sources = ["wiki-lundailsarenasideruneshop-541448"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=300, Sell=310, Buy=84. 647 server config (not a 2011 source): inv:magearena_runeshop slot 11, base stock 250, third field 150 (content/647/scripts/_unpack/all.inv:2052). IMPL BUG: our base stock is 250, the 2011 wiki says 300."
 
 [[interactions]]
 id = "magearena_runeshop-op1"

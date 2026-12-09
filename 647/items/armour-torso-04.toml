@@ -504,7 +504,7 @@ ref = "obj:pvpw_robe_top_used"
 [[facts]]
 id = "vyre_torso-id"
 section = "identity"
-claim = "name \"Vyrewatch top\"; examine \"Dressing like the Vyrewatch could be a useful disguise in the ghetto of Meiyerditch.\"; members; cost 650; stockmarket yes."
+claim = "name \"Vyrewatch top\"; members; cost 650; stockmarket yes."
 sources = ["c.vyre_torso"]
 status = "settled"
 ref = "obj:vyre_torso"
@@ -520,8 +520,9 @@ status = "settled"
 id = "vyre_torso-examine"
 section = "identity"
 claim = "Examine text \"Dressing like the Vyrewatch could be a useful disguise in the ghetto of Meiyerditch.\"."
-sources = ["c.vyre_torso", "w.vyre_torso"]
-status = "settled"
+sources = ["w.vyre_torso"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "vyre_torso-ops"
@@ -540,37 +541,34 @@ status = "settled"
 [[facts]]
 id = "vyre_torso-wear"
 section = "items"
-claim = "Worn in wearpos torso."
-sources = ["c.vyre_torso"]
-status = "settled"
+claim = "Equipment slot: body."
+sources = ["wb.vyre_torso"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos torso"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "vyre_torso-bonus"
 section = "bonuses"
-claim = "Equipment bonuses."
-status = "conflict"
-needs = "a dated recording of the equipment screen, or the 2011 examine/stats on RuneHQ"
-sources = []
-
-[[facts.alternatives]]
-claim = "Bonuses: none. (cache params; attackrate in ticks)"
-sources = ["c.vyre_torso"]
-
-[[facts.alternatives]]
-claim = "Wiki bonuses differ: slashdefence wiki 2 vs cache 0; crushdefence wiki 2 vs cache 0"
+claim = "Bonuses (2011 wiki Infobox Bonuses): slashdefence +2, crushdefence +2; all others 0."
 sources = ["wb.vyre_torso"]
+status = "single"
+note = "IMPL BUG: 647 gives no bonuses; the 2011 cache holds none for this item (the 2011 server held them)."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
-id = "vyre_torso-anim"
+id = "vyre_torso-anim-config"
 section = "animations"
-claim = "param_0 equip_body."
-sources = ["c.vyre_torso"]
-status = "settled"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): param_0 equip_body"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
 
 [[facts]]
 id = "mob_reward_lvl3_torso-id"
 section = "identity"
-claim = "name \"War-chief top\"; examine \"This is my shirt, there are many like it, but this is my own.\"; members; cost 16150; tradeable no."
+claim = "name \"War-chief top\"; members; cost 16150."
 sources = ["c.mob_reward_lvl3_torso"]
 status = "settled"
 ref = "obj:mob_reward_lvl3_torso"
@@ -585,18 +583,20 @@ status = "settled"
 [[facts]]
 id = "mob_reward_lvl3_torso-examine"
 section = "identity"
-claim = "Examine text."
-status = "conflict"
-needs = "a dated recording of the examine text"
-sources = []
-
-[[facts.alternatives]]
-claim = "\"This is my shirt, there are many like it, but this is my own.\" (cache desc)"
-sources = ["c.mob_reward_lvl3_torso"]
-
-[[facts.alternatives]]
-claim = "\"This is my shirt, there are many like it, but this is my very own.\""
+claim = "Examine text \"This is my shirt, there are many like it, but this is my very own.\"."
 sources = ["w.mob_reward_lvl3_torso"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"This is my shirt, there are many like it, but this is my own.\"; the 2011 wiki writes \"This is my shirt, there are many like it, but this is my very own.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
+id = "mob_reward_lvl3_torso-tradeable"
+section = "identity"
+claim = "Tradeable: No."
+sources = ["w.mob_reward_lvl3_torso"]
+status = "single"
+note = "647 server config (not a 2011 source): tradeable no"
+needs = "a second 2011 source for tradeability (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "mob_reward_lvl3_torso-ops"
@@ -608,21 +608,25 @@ status = "settled"
 [[facts]]
 id = "mob_reward_lvl3_torso-wear"
 section = "items"
-claim = "Worn in wearpos torso."
-sources = ["c.mob_reward_lvl3_torso"]
-status = "settled"
+claim = "Equipment slot: body."
+sources = ["wb.mob_reward_lvl3_torso"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos torso"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "mob_reward_lvl3_torso-bonus"
 section = "bonuses"
-claim = "Bonuses: none. Matches the 2011 wiki Infobox Bonuses for these fields."
-sources = ["c.mob_reward_lvl3_torso", "wb.mob_reward_lvl3_torso"]
-status = "settled"
+claim = "Bonuses (2011 wiki Infobox Bonuses): all 0."
+sources = ["wb.mob_reward_lvl3_torso"]
+status = "single"
+note = "647 server config (not a 2011 source): no bonus params (matches the wiki)."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
 id = "swept_hw08_warlock_top-id"
 section = "identity"
-claim = "name \"Warlock top\"; examine \"The height of warlock fashion.\"; free-to-play; cost 15; tradeable no."
+claim = "name \"Warlock top\"; free-to-play; cost 15."
 sources = ["c.swept_hw08_warlock_top"]
 status = "settled"
 ref = "obj:swept_hw08_warlock_top"
@@ -638,8 +642,18 @@ status = "settled"
 id = "swept_hw08_warlock_top-examine"
 section = "identity"
 claim = "Examine text \"The height of warlock fashion.\"."
-sources = ["c.swept_hw08_warlock_top", "w.swept_hw08_warlock_top"]
-status = "settled"
+sources = ["w.swept_hw08_warlock_top"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
+id = "swept_hw08_warlock_top-tradeable"
+section = "identity"
+claim = "Tradeable: No."
+sources = ["w.swept_hw08_warlock_top"]
+status = "single"
+note = "647 server config (not a 2011 source): tradeable no"
+needs = "a second 2011 source for tradeability (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "swept_hw08_warlock_top-ops"
@@ -651,21 +665,25 @@ status = "settled"
 [[facts]]
 id = "swept_hw08_warlock_top-wear"
 section = "items"
-claim = "Worn in wearpos torso."
-sources = ["c.swept_hw08_warlock_top"]
-status = "settled"
+claim = "Equipment slot: body."
+sources = ["wb.swept_hw08_warlock_top"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos torso"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "swept_hw08_warlock_top-bonus"
 section = "bonuses"
-claim = "Bonuses: none. Matches the 2011 wiki Infobox Bonuses for these fields."
-sources = ["c.swept_hw08_warlock_top", "wb.swept_hw08_warlock_top"]
-status = "settled"
+claim = "Bonuses (2011 wiki Infobox Bonuses): all 0."
+sources = ["wb.swept_hw08_warlock_top"]
+status = "single"
+note = "647 server config (not a 2011 source): no bonus params (matches the wiki)."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
 id = "white_apron-id"
 section = "identity"
-claim = "name \"White apron\"; examine \"A mostly clean apron.\"; free-to-play; cost 2; stockmarket yes."
+claim = "name \"White apron\"; free-to-play; cost 2; stockmarket yes."
 sources = ["c.white_apron"]
 status = "settled"
 ref = "obj:white_apron"
@@ -681,8 +699,9 @@ status = "settled"
 id = "white_apron-examine"
 section = "identity"
 claim = "Examine text \"A mostly clean apron.\"."
-sources = ["c.white_apron", "w.white_apron"]
-status = "settled"
+sources = ["w.white_apron"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "white_apron-ops"
@@ -701,21 +720,25 @@ status = "settled"
 [[facts]]
 id = "white_apron-wear"
 section = "items"
-claim = "Worn in wearpos torso."
-sources = ["c.white_apron"]
-status = "settled"
+claim = "Equipment slot: body."
+sources = ["wb.white_apron"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos torso"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "white_apron-bonus"
 section = "bonuses"
-claim = "Bonuses: none. Matches the 2011 wiki Infobox Bonuses for these fields."
-sources = ["c.white_apron", "wb.white_apron"]
-status = "settled"
+claim = "Bonuses (2011 wiki Infobox Bonuses): all 0."
+sources = ["wb.white_apron"]
+status = "single"
+note = "647 server config (not a 2011 source): no bonus params (matches the wiki)."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
 id = "white_chainbody-id"
 section = "identity"
-claim = "name \"White chainbody\"; examine \"A series of connected metal rings.\"; members; cost 1440; stockmarket yes."
+claim = "name \"White chainbody\"; members; cost 1440; stockmarket yes."
 sources = ["c.white_chainbody"]
 status = "settled"
 ref = "obj:white_chainbody"
@@ -731,8 +754,9 @@ status = "settled"
 id = "white_chainbody-examine"
 section = "identity"
 claim = "Examine text \"A series of connected metal rings.\"."
-sources = ["c.white_chainbody", "w.white_chainbody"]
-status = "settled"
+sources = ["w.white_chainbody"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "white_chainbody-ops"
@@ -751,9 +775,11 @@ status = "settled"
 [[facts]]
 id = "white_chainbody-wear"
 section = "items"
-claim = "Worn in wearpos torso."
-sources = ["c.white_chainbody"]
-status = "settled"
+claim = "Equipment slot: body."
+sources = ["wb.white_chainbody"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos torso"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "white_chainbody-req"
@@ -766,30 +792,25 @@ note = "IMPL GAP: no levelrequire tier handler for [opheld2,white_chainbody]; th
 [[facts]]
 id = "white_chainbody-bonus"
 section = "bonuses"
-claim = "Equipment bonuses."
-status = "conflict"
-needs = "a dated recording of the equipment screen, or the 2011 examine/stats on RuneHQ"
-sources = []
-
-[[facts.alternatives]]
-claim = "Bonuses: absorbmelee 1, absorbranged 2. (cache params; attackrate in ticks)"
-sources = ["c.white_chainbody"]
-
-[[facts.alternatives]]
-claim = "Wiki bonuses differ: magicattack wiki -15 vs cache 0; stabdefence wiki 22 vs cache 0; slashdefence wiki 32 vs cache 0; crushdefence wiki 39 vs cache 0; magicdefence wiki -3 vs cache 0; rangedefence wiki 24 vs cache 0; prayerbonus wiki 1 vs cache 0"
+claim = "Bonuses (2011 wiki Infobox Bonuses): magicattack -15, stabdefence +22, slashdefence +32, crushdefence +39, magicdefence -3, rangedefence +24, prayerbonus +1, absorbmelee +1, absorbranged +2; all others 0. Summoning defence +10."
 sources = ["wb.white_chainbody"]
+status = "single"
+note = "IMPL BUG: 647 server config differs from the 2011 wiki: magicattack 647 0, wiki -15; stabdefence 647 0, wiki 22; slashdefence 647 0, wiki 32; crushdefence 647 0, wiki 39; magicdefence 647 0, wiki -3; rangedefence 647 0, wiki 24; prayerbonus 647 0, wiki 1."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
-id = "white_chainbody-anim"
+id = "white_chainbody-anim-config"
 section = "animations"
-claim = "param_0 equip_body."
-sources = ["c.white_chainbody"]
-status = "settled"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): param_0 equip_body"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
 
 [[facts]]
 id = "trail_elegant_shirt_female-id"
 section = "identity"
-claim = "name \"White elegant blouse\"; examine \"A well-made elegant ladies' white blouse.\"; members; cost 2000; stockmarket yes."
+claim = "name \"White elegant blouse\"; members; cost 2000; stockmarket yes."
 sources = ["c.trail_elegant_shirt_female"]
 status = "settled"
 ref = "obj:trail_elegant_shirt_female"
@@ -804,18 +825,11 @@ status = "settled"
 [[facts]]
 id = "trail_elegant_shirt_female-examine"
 section = "identity"
-claim = "Examine text."
-status = "conflict"
-needs = "a dated recording of the examine text"
-sources = []
-
-[[facts.alternatives]]
-claim = "\"A well-made elegant ladies' white blouse.\" (cache desc)"
-sources = ["c.trail_elegant_shirt_female"]
-
-[[facts.alternatives]]
-claim = "\"A well made ladies' elegant white blouse.\""
+claim = "Examine text \"A well made ladies' elegant white blouse.\"."
 sources = ["w.trail_elegant_shirt_female"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A well-made elegant ladies' white blouse.\"; the 2011 wiki writes \"A well made ladies' elegant white blouse.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "trail_elegant_shirt_female-ops"
@@ -834,21 +848,25 @@ status = "settled"
 [[facts]]
 id = "trail_elegant_shirt_female-wear"
 section = "items"
-claim = "Worn in wearpos torso."
-sources = ["c.trail_elegant_shirt_female"]
-status = "settled"
+claim = "Equipment slot: body."
+sources = ["wb.trail_elegant_shirt_female"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos torso"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "trail_elegant_shirt_female-bonus"
 section = "bonuses"
-claim = "Bonuses: none. Matches the 2011 wiki Infobox Bonuses for these fields."
-sources = ["c.trail_elegant_shirt_female", "wb.trail_elegant_shirt_female"]
-status = "settled"
+claim = "Bonuses (2011 wiki Infobox Bonuses): all 0."
+sources = ["wb.trail_elegant_shirt_female"]
+status = "single"
+note = "647 server config (not a 2011 source): no bonus params (matches the wiki)."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
 id = "white_platebody-id"
 section = "identity"
-claim = "name \"White platebody\"; examine \"Provides excellent protection.\"; members; cost 3840; stockmarket yes."
+claim = "name \"White platebody\"; members; cost 3840; stockmarket yes."
 sources = ["c.white_platebody"]
 status = "settled"
 ref = "obj:white_platebody"
@@ -864,8 +882,9 @@ status = "settled"
 id = "white_platebody-examine"
 section = "identity"
 claim = "Examine text \"Provides excellent protection.\"."
-sources = ["c.white_platebody", "w.white_platebody"]
-status = "settled"
+sources = ["w.white_platebody"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "white_platebody-ops"
@@ -884,9 +903,11 @@ status = "settled"
 [[facts]]
 id = "white_platebody-wear"
 section = "items"
-claim = "Worn in wearpos torso."
-sources = ["c.white_platebody"]
-status = "settled"
+claim = "Equipment slot: body."
+sources = ["wb.white_platebody"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos torso"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "white_platebody-req"
@@ -899,30 +920,25 @@ note = "IMPL GAP: no levelrequire tier handler for [opheld2,white_platebody]; th
 [[facts]]
 id = "white_platebody-bonus"
 section = "bonuses"
-claim = "Equipment bonuses."
-status = "conflict"
-needs = "a dated recording of the equipment screen, or the 2011 examine/stats on RuneHQ"
-sources = []
-
-[[facts.alternatives]]
-claim = "Bonuses: absorbmelee 1, absorbranged 2. (cache params; attackrate in ticks)"
-sources = ["c.white_platebody"]
-
-[[facts.alternatives]]
-claim = "Wiki bonuses differ: magicattack wiki -30 vs cache 0; rangeattack wiki -10 vs cache 0; stabdefence wiki 41 vs cache 0; slashdefence wiki 40 vs cache 0; crushdefence wiki 30 vs cache 0; magicdefence wiki -6 vs cache 0; rangedefence wiki 40 vs cache 0; prayerbonus wiki 1 vs cache 0"
+claim = "Bonuses (2011 wiki Infobox Bonuses): magicattack -30, rangeattack -10, stabdefence +41, slashdefence +40, crushdefence +30, magicdefence -6, rangedefence +40, prayerbonus +1, absorbmelee +1, absorbranged +2; all others 0. Summoning defence +10."
 sources = ["wb.white_platebody"]
+status = "single"
+note = "IMPL BUG: 647 server config differs from the 2011 wiki: magicattack 647 0, wiki -30; rangeattack 647 0, wiki -10; stabdefence 647 0, wiki 41; slashdefence 647 0, wiki 40; crushdefence 647 0, wiki 30; magicdefence 647 0, wiki -6; rangedefence 647 0, wiki 40; prayerbonus 647 0, wiki 1."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
-id = "white_platebody-anim"
+id = "white_platebody-anim-config"
 section = "animations"
-claim = "param_0 equip_body."
-sources = ["c.white_platebody"]
-status = "settled"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): param_0 equip_body"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
 
 [[facts]]
 id = "rand_robe_top_2-id"
 section = "identity"
-claim = "name \"Wildercress robe top\"; examine \"The upper half of a magical robe\"; free-to-play; cost 3400."
+claim = "name \"Wildercress robe top\"; free-to-play; cost 3400."
 sources = ["c.rand_robe_top_2"]
 status = "settled"
 ref = "obj:rand_robe_top_2"
@@ -937,18 +953,11 @@ status = "settled"
 [[facts]]
 id = "rand_robe_top_2-examine"
 section = "identity"
-claim = "Examine text."
-status = "conflict"
-needs = "a dated recording of the examine text"
-sources = []
-
-[[facts.alternatives]]
-claim = "\"The upper half of a magical robe\" (cache desc)"
-sources = ["c.rand_robe_top_2"]
-
-[[facts.alternatives]]
-claim = "\"The upper half of a magical robe (Tier 2)\""
+claim = "Examine text \"The upper half of a magical robe\"."
 sources = ["w.rand_robe_top_2"]
+status = "single"
+note = "The 2011 wiki writes \"The upper half of a magical robe (Tier 2)\"; the bracketed end is the wiki's own annotation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "rand_robe_top_2-ops"
@@ -967,9 +976,11 @@ status = "settled"
 [[facts]]
 id = "rand_robe_top_2-wear"
 section = "items"
-claim = "Worn in wearpos torso."
-sources = ["c.rand_robe_top_2"]
-status = "settled"
+claim = "Equipment slot: body."
+sources = ["wb.rand_robe_top_2"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos torso"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "rand_robe_top_2-req"
@@ -982,26 +993,37 @@ note = "IMPL GAP: no levelrequire tier handler for [opheld2,rand_robe_top_2]; th
 [[facts]]
 id = "rand_robe_top_2-bonus"
 section = "bonuses"
-claim = "Equipment bonuses."
-status = "conflict"
-needs = "a dated recording of the equipment screen, or the 2011 examine/stats on RuneHQ"
-sources = []
-
-[[facts.alternatives]]
-claim = "Bonuses: none. (cache params; attackrate in ticks)"
-sources = ["c.rand_robe_top_2"]
-
-[[facts.alternatives]]
-claim = "Wiki bonuses differ: stabattack wiki -7 vs cache 0; slashattack wiki -7 vs cache 0; crushattack wiki -7 vs cache 0; magicattack wiki 4 vs cache 0; rangeattack wiki -7 vs cache 0; stabdefence wiki 8 vs cache 0; slashdefence wiki 5 vs cache 0; crushdefence wiki 11 vs cache 0; magicdefence wiki 4 vs cache 0"
+claim = "Bonuses (2011 wiki Infobox Bonuses): stabattack -7, slashattack -7, crushattack -7, magicattack +4, rangeattack -7, stabdefence +8, slashdefence +5, crushdefence +11, magicdefence +4; all others 0."
 sources = ["wb.rand_robe_top_2"]
+status = "single"
+note = "IMPL BUG: 647 gives no bonuses; the 2011 cache holds none for this item (the 2011 server held them)."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
 id = "rand_robe_top_2_b-id"
 section = "identity"
-claim = "name \"Wildercress robe top (b)\"; examine \"The upper half of a magical robe\"; free-to-play; cost 0; tradeable no."
+claim = "name \"Wildercress robe top (b)\"; free-to-play; cost 0."
 sources = ["c.rand_robe_top_2_b"]
 status = "settled"
 ref = "obj:rand_robe_top_2_b"
+
+[[facts]]
+id = "rand_robe_top_2_b-examine-text"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"The upper half of a magical robe\""
+needs = "a 2011 source for the examine text"
+sources = []
+
+[[facts]]
+id = "rand_robe_top_2_b-tradeable"
+section = "identity"
+claim = "Tradeable or not."
+status = "unknown"
+note = "647 server config (not a 2011 source): tradeable no"
+needs = "a 2011 source for whether the item is tradeable"
+sources = []
 
 [[facts]]
 id = "rand_robe_top_2_b-ops"
@@ -1013,9 +1035,11 @@ status = "settled"
 [[facts]]
 id = "rand_robe_top_2_b-wear"
 section = "items"
-claim = "Worn in wearpos torso."
-sources = ["c.rand_robe_top_2_b"]
-status = "settled"
+claim = "Equipment slot."
+status = "unknown"
+note = "647 server config (not a 2011 source): wearpos torso"
+needs = "a 2011 source for the equipment slot"
+sources = []
 
 [[facts]]
 id = "rand_robe_top_2_b-req"
@@ -1028,7 +1052,7 @@ note = "IMPL GAP: no levelrequire tier handler for [opheld2,rand_robe_top_2_b]; 
 [[facts]]
 id = "swept_hw08_witch_top-id"
 section = "identity"
-claim = "name \"Witch top\"; examine \"The height of witchly fashion.\"; free-to-play; cost 15; tradeable no."
+claim = "name \"Witch top\"; free-to-play; cost 15."
 sources = ["c.swept_hw08_witch_top"]
 status = "settled"
 ref = "obj:swept_hw08_witch_top"
@@ -1044,8 +1068,18 @@ status = "settled"
 id = "swept_hw08_witch_top-examine"
 section = "identity"
 claim = "Examine text \"The height of witchly fashion.\"."
-sources = ["c.swept_hw08_witch_top", "w.swept_hw08_witch_top"]
-status = "settled"
+sources = ["w.swept_hw08_witch_top"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
+id = "swept_hw08_witch_top-tradeable"
+section = "identity"
+claim = "Tradeable: No."
+sources = ["w.swept_hw08_witch_top"]
+status = "single"
+note = "647 server config (not a 2011 source): tradeable no"
+needs = "a second 2011 source for tradeability (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "swept_hw08_witch_top-ops"
@@ -1057,21 +1091,25 @@ status = "settled"
 [[facts]]
 id = "swept_hw08_witch_top-wear"
 section = "items"
-claim = "Worn in wearpos torso."
-sources = ["c.swept_hw08_witch_top"]
-status = "settled"
+claim = "Equipment slot: body."
+sources = ["wb.swept_hw08_witch_top"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos torso"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "swept_hw08_witch_top-bonus"
 section = "bonuses"
-claim = "Bonuses: none. Matches the 2011 wiki Infobox Bonuses for these fields."
-sources = ["c.swept_hw08_witch_top", "wb.swept_hw08_witch_top"]
-status = "settled"
+claim = "Bonuses (2011 wiki Infobox Bonuses): all 0."
+sources = ["wb.swept_hw08_witch_top"]
+status = "single"
+note = "647 server config (not a 2011 source): no bonus params (matches the wiki)."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
 id = "eco_shaman_body-id"
 section = "identity"
-claim = "name \"Witchdoctor robes\"; examine \"Camouflage for the herblore habitat.\"; members; cost 9000; tradeable no."
+claim = "name \"Witchdoctor robes\"; members; cost 9000."
 sources = ["c.eco_shaman_body"]
 status = "settled"
 ref = "obj:eco_shaman_body"
@@ -1087,8 +1125,18 @@ status = "settled"
 id = "eco_shaman_body-examine"
 section = "identity"
 claim = "Examine text \"Camouflage for the herblore habitat.\"."
-sources = ["c.eco_shaman_body", "w.eco_shaman_body"]
-status = "settled"
+sources = ["w.eco_shaman_body"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
+id = "eco_shaman_body-tradeable"
+section = "identity"
+claim = "Tradeable: No."
+sources = ["w.eco_shaman_body"]
+status = "single"
+note = "647 server config (not a 2011 source): tradeable no"
+needs = "a second 2011 source for tradeability (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "eco_shaman_body-ops"
@@ -1100,9 +1148,11 @@ status = "settled"
 [[facts]]
 id = "eco_shaman_body-wear"
 section = "items"
-claim = "Worn in wearpos torso."
-sources = ["c.eco_shaman_body"]
-status = "settled"
+claim = "Equipment slot: body."
+sources = ["wb.eco_shaman_body"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos torso"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "eco_shaman_body-req"
@@ -1115,23 +1165,16 @@ note = "IMPL GAP: no levelrequire tier handler for [opheld2,eco_shaman_body]; th
 [[facts]]
 id = "eco_shaman_body-bonus"
 section = "bonuses"
-claim = "Equipment bonuses."
-status = "conflict"
-needs = "a dated recording of the equipment screen, or the 2011 examine/stats on RuneHQ"
-sources = []
-
-[[facts.alternatives]]
-claim = "Bonuses: none. (cache params; attackrate in ticks)"
-sources = ["c.eco_shaman_body"]
-
-[[facts.alternatives]]
-claim = "Wiki bonuses differ: stabdefence wiki 10 vs cache 0; slashdefence wiki 15 vs cache 0; crushdefence wiki 19 vs cache 0; rangedefence wiki 12 vs cache 0"
+claim = "Bonuses (2011 wiki Infobox Bonuses): stabdefence +10, slashdefence +15, crushdefence +19, rangedefence +12; all others 0. Summoning defence +20."
 sources = ["wb.eco_shaman_body"]
+status = "single"
+note = "IMPL BUG: 647 gives no bonuses; the 2011 cache holds none for this item (the 2011 server held them)."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
 id = "wizards_robe-id"
 section = "identity"
-claim = "name \"Wizard robe\"; examine \"I can do magic better in this.\"; free-to-play; cost 15; weight 2lb; stockmarket yes."
+claim = "name \"Wizard robe\"; free-to-play; cost 15; stockmarket yes."
 sources = ["c.wizards_robe"]
 status = "settled"
 ref = "obj:wizards_robe"
@@ -1147,8 +1190,18 @@ status = "settled"
 id = "wizards_robe-examine"
 section = "identity"
 claim = "Examine text \"I can do magic better in this.\"."
-sources = ["c.wizards_robe", "w.wizards_robe"]
-status = "settled"
+sources = ["w.wizards_robe"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
+id = "wizards_robe-weight"
+section = "identity"
+claim = "Weighs 1 kg."
+sources = ["w.wizards_robe"]
+status = "single"
+note = "647 server config (not a 2011 source): weight 2lb"
+needs = "a second 2011 source for the weight (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "wizards_robe-ops"
@@ -1167,21 +1220,25 @@ status = "settled"
 [[facts]]
 id = "wizards_robe-wear"
 section = "items"
-claim = "Worn in wearpos torso, wearpos2 arms."
-sources = ["c.wizards_robe"]
-status = "settled"
+claim = "Equipment slot: body."
+sources = ["wb.wizards_robe"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos torso, wearpos2 arms"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "wizards_robe-bonus"
 section = "bonuses"
-claim = "Bonuses: magicattack 3, magicdefence 3. Matches the 2011 wiki Infobox Bonuses for these fields. The wiki also lists summoning defence +3; no named 647 cache param holds summoning defence."
-sources = ["c.wizards_robe", "wb.wizards_robe"]
-status = "settled"
+claim = "Bonuses (2011 wiki Infobox Bonuses): magicattack +3, magicdefence +3; all others 0. Summoning defence +3."
+sources = ["wb.wizards_robe"]
+status = "single"
+note = "647 server config (not a 2011 source): magicattack 3, magicdefence 3 (matches the wiki)."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
 id = "wizards_robe_trim_gold-id"
 section = "identity"
-claim = "name \"Wizard robe (g)\"; examine \"I can practise magic better in this.\"; free-to-play; cost 15; stockmarket yes."
+claim = "name \"Wizard robe (g)\"; free-to-play; cost 15; stockmarket yes."
 sources = ["c.wizards_robe_trim_gold"]
 status = "settled"
 ref = "obj:wizards_robe_trim_gold"
@@ -1196,18 +1253,11 @@ status = "settled"
 [[facts]]
 id = "wizards_robe_trim_gold-examine"
 section = "identity"
-claim = "Examine text."
-status = "conflict"
-needs = "a dated recording of the examine text"
-sources = []
-
-[[facts.alternatives]]
-claim = "\"I can practise magic better in this.\" (cache desc)"
-sources = ["c.wizards_robe_trim_gold"]
-
-[[facts.alternatives]]
-claim = "\"I can do magic better in this.\""
+claim = "Examine text \"I can do magic better in this.\"."
 sources = ["w.wizards_robe_trim_gold"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"I can practise magic better in this.\"; the 2011 wiki writes \"I can do magic better in this.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "wizards_robe_trim_gold-ops"
@@ -1226,30 +1276,25 @@ status = "settled"
 [[facts]]
 id = "wizards_robe_trim_gold-wear"
 section = "items"
-claim = "Worn in wearpos torso."
-sources = ["c.wizards_robe_trim_gold"]
-status = "settled"
+claim = "Equipment slot: body."
+sources = ["wb.wizards_robe_trim_gold"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos torso"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "wizards_robe_trim_gold-bonus"
 section = "bonuses"
-claim = "Equipment bonuses."
-status = "conflict"
-needs = "a dated recording of the equipment screen, or the 2011 examine/stats on RuneHQ"
-sources = []
-
-[[facts.alternatives]]
-claim = "Bonuses: none. (cache params; attackrate in ticks)"
-sources = ["c.wizards_robe_trim_gold"]
-
-[[facts.alternatives]]
-claim = "Wiki bonuses differ: magicattack wiki 3 vs cache 0; magicdefence wiki 3 vs cache 0"
+claim = "Bonuses (2011 wiki Infobox Bonuses): magicattack +3, magicdefence +3; all others 0. Summoning defence +3."
 sources = ["wb.wizards_robe_trim_gold"]
+status = "single"
+note = "IMPL BUG: 647 gives no bonuses; the 2011 cache holds none for this item (the 2011 server held them)."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
 id = "wizards_robe_trim-id"
 section = "identity"
-claim = "name \"Wizard robe (t)\"; examine \"I can practise magic better in this.\"; free-to-play; cost 15; stockmarket yes."
+claim = "name \"Wizard robe (t)\"; free-to-play; cost 15; stockmarket yes."
 sources = ["c.wizards_robe_trim"]
 status = "settled"
 ref = "obj:wizards_robe_trim"
@@ -1264,18 +1309,11 @@ status = "settled"
 [[facts]]
 id = "wizards_robe_trim-examine"
 section = "identity"
-claim = "Examine text."
-status = "conflict"
-needs = "a dated recording of the examine text"
-sources = []
-
-[[facts.alternatives]]
-claim = "\"I can practise magic better in this.\" (cache desc)"
-sources = ["c.wizards_robe_trim"]
-
-[[facts.alternatives]]
-claim = "\"I can do magic better in this.\""
+claim = "Examine text \"I can do magic better in this.\"."
 sources = ["w.wizards_robe_trim"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"I can practise magic better in this.\"; the 2011 wiki writes \"I can do magic better in this.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "wizards_robe_trim-ops"
@@ -1294,30 +1332,25 @@ status = "settled"
 [[facts]]
 id = "wizards_robe_trim-wear"
 section = "items"
-claim = "Worn in wearpos torso."
-sources = ["c.wizards_robe_trim"]
-status = "settled"
+claim = "Equipment slot: body."
+sources = ["wb.wizards_robe_trim"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos torso"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "wizards_robe_trim-bonus"
 section = "bonuses"
-claim = "Equipment bonuses."
-status = "conflict"
-needs = "a dated recording of the equipment screen, or the 2011 examine/stats on RuneHQ"
-sources = []
-
-[[facts.alternatives]]
-claim = "Bonuses: none. (cache params; attackrate in ticks)"
-sources = ["c.wizards_robe_trim"]
-
-[[facts.alternatives]]
-claim = "Wiki bonuses differ: magicattack wiki 3 vs cache 0; magicdefence wiki 3 vs cache 0"
+claim = "Bonuses (2011 wiki Infobox Bonuses): magicattack +3, magicdefence +3; all others 0. Summoning defence +3."
 sources = ["wb.wizards_robe_trim"]
+status = "single"
+note = "IMPL BUG: 647 gives no bonuses; the 2011 cache holds none for this item (the 2011 server held them)."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
 id = "hunting_camoflauge_robe_wood-id"
 section = "identity"
-claim = "name \"Wood camo top\"; examine \"This should make me harder to spot in wooded areas.\"; members; cost 20; stockmarket yes."
+claim = "name \"Wood camo top\"; members; cost 20; stockmarket yes."
 sources = ["c.hunting_camoflauge_robe_wood"]
 status = "settled"
 ref = "obj:hunting_camoflauge_robe_wood"
@@ -1333,8 +1366,9 @@ status = "settled"
 id = "hunting_camoflauge_robe_wood-examine"
 section = "identity"
 claim = "Examine text \"This should make me harder to spot in wooded areas.\"."
-sources = ["c.hunting_camoflauge_robe_wood", "w.hunting_camoflauge_robe_wood"]
-status = "settled"
+sources = ["w.hunting_camoflauge_robe_wood"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "hunting_camoflauge_robe_wood-ops"
@@ -1353,30 +1387,25 @@ status = "settled"
 [[facts]]
 id = "hunting_camoflauge_robe_wood-wear"
 section = "items"
-claim = "Worn in wearpos torso."
-sources = ["c.hunting_camoflauge_robe_wood"]
-status = "settled"
+claim = "Equipment slot: body."
+sources = ["wb.hunting_camoflauge_robe_wood"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos torso"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "hunting_camoflauge_robe_wood-bonus"
 section = "bonuses"
-claim = "Equipment bonuses."
-status = "conflict"
-needs = "a dated recording of the equipment screen, or the 2011 examine/stats on RuneHQ"
-sources = []
-
-[[facts.alternatives]]
-claim = "Bonuses: none. (cache params; attackrate in ticks)"
-sources = ["c.hunting_camoflauge_robe_wood"]
-
-[[facts.alternatives]]
-claim = "Wiki bonuses differ: stabdefence wiki 10 vs cache 0; slashdefence wiki 15 vs cache 0; crushdefence wiki 19 vs cache 0; rangedefence wiki 12 vs cache 0"
+claim = "Bonuses (2011 wiki Infobox Bonuses): stabdefence +10, slashdefence +15, crushdefence +19, rangedefence +12; all others 0. Summoning defence +5."
 sources = ["wb.hunting_camoflauge_robe_wood"]
+status = "single"
+note = "IMPL BUG: 647 gives no bonuses; the 2011 cache holds none for this item (the 2011 server held them)."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
 id = "dwarf_jumper1-id"
 section = "identity"
-claim = "name \"Woven top\"; examine \"Far too small to wear.\"; members; cost 650; stockmarket yes."
+claim = "name \"Woven top\"; members; cost 650; stockmarket yes."
 sources = ["c.dwarf_jumper1"]
 status = "settled"
 ref = "obj:dwarf_jumper1"
@@ -1391,18 +1420,11 @@ status = "settled"
 [[facts]]
 id = "dwarf_jumper1-examine"
 section = "identity"
-claim = "Examine text."
-status = "conflict"
-needs = "a dated recording of the examine text"
-sources = []
-
-[[facts.alternatives]]
-claim = "\"Far too small to wear.\" (cache desc)"
-sources = ["c.dwarf_jumper1"]
-
-[[facts.alternatives]]
-claim = "\"Blue top, very tiny.\""
+claim = "Examine text \"Blue top, very tiny.\"."
 sources = ["w.dwarf_jumper1"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"Far too small to wear.\"; the 2011 wiki writes \"Blue top, very tiny.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "dwarf_jumper1-ops"
@@ -1421,17 +1443,28 @@ status = "settled"
 [[facts]]
 id = "dwarf_jumper1-wear"
 section = "items"
-claim = "Worn in wearpos torso."
-sources = ["c.dwarf_jumper1"]
-status = "settled"
+claim = "Equipment slot."
+status = "unknown"
+note = "647 server config (not a 2011 source): wearpos torso"
+needs = "a 2011 source for the equipment slot"
+sources = []
 
 [[facts]]
 id = "dwarf_jumper2-id"
 section = "identity"
-claim = "name \"Woven top\"; examine \"Yellow top, too small for me.\"; members; cost 812; stockmarket yes."
+claim = "name \"Woven top\"; members; cost 812; stockmarket yes."
 sources = ["c.dwarf_jumper2"]
 status = "settled"
 ref = "obj:dwarf_jumper2"
+
+[[facts]]
+id = "dwarf_jumper2-examine-text"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"Yellow top, too small for me.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "dwarf_jumper2-ops"
@@ -1450,17 +1483,28 @@ status = "settled"
 [[facts]]
 id = "dwarf_jumper2-wear"
 section = "items"
-claim = "Worn in wearpos torso."
-sources = ["c.dwarf_jumper2"]
-status = "settled"
+claim = "Equipment slot."
+status = "unknown"
+note = "647 server config (not a 2011 source): wearpos torso"
+needs = "a 2011 source for the equipment slot"
+sources = []
 
 [[facts]]
 id = "dwarf_jumper3-id"
 section = "identity"
-claim = "name \"Woven top\"; examine \"Blue top, very tiny.\"; members; cost 845; stockmarket yes."
+claim = "name \"Woven top\"; members; cost 845; stockmarket yes."
 sources = ["c.dwarf_jumper3"]
 status = "settled"
 ref = "obj:dwarf_jumper3"
+
+[[facts]]
+id = "dwarf_jumper3-examine-text"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"Blue top, very tiny.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "dwarf_jumper3-ops"
@@ -1479,17 +1523,28 @@ status = "settled"
 [[facts]]
 id = "dwarf_jumper3-wear"
 section = "items"
-claim = "Worn in wearpos torso."
-sources = ["c.dwarf_jumper3"]
-status = "settled"
+claim = "Equipment slot."
+status = "unknown"
+note = "647 server config (not a 2011 source): wearpos torso"
+needs = "a 2011 source for the equipment slot"
+sources = []
 
 [[facts]]
 id = "yak_hide_armour_body-id"
 section = "identity"
-claim = "name \"Yak-hide armour\"; examine \"Smelly yak body armour.\"; members; cost 21; stockmarket yes."
+claim = "name \"Yak-hide armour\"; members; cost 21; stockmarket yes."
 sources = ["c.yak_hide_armour_body"]
 status = "settled"
 ref = "obj:yak_hide_armour_body"
+
+[[facts]]
+id = "yak_hide_armour_body-examine-text"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"Smelly yak body armour.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "yak_hide_armour_body-ops"
@@ -1508,9 +1563,11 @@ status = "settled"
 [[facts]]
 id = "yak_hide_armour_body-wear"
 section = "items"
-claim = "Worn in wearpos torso."
-sources = ["c.yak_hide_armour_body"]
-status = "settled"
+claim = "Equipment slot."
+status = "unknown"
+note = "647 server config (not a 2011 source): wearpos torso"
+needs = "a 2011 source for the equipment slot"
+sources = []
 
 [[facts]]
 id = "yak_hide_armour_body-req"
@@ -1523,14 +1580,16 @@ note = "IMPL GAP: no levelrequire tier handler for [opheld2,yak_hide_armour_body
 [[facts]]
 id = "yak_hide_armour_body-bonus"
 section = "bonuses"
-claim = "Bonuses: absorbmelee 1, absorbranged 3."
-sources = ["c.yak_hide_armour_body"]
-status = "settled"
+claim = "Equipment bonuses."
+status = "unknown"
+note = "647 server config (not a 2011 source): absorbmelee 1, absorbranged 3"
+needs = "a 2011 source for the bonuses (dated wiki Infobox Bonuses, recording of the equipment screen)"
+sources = []
 
 [[facts]]
 id = "trail_zamorak_chest-id"
 section = "identity"
-claim = "name \"Zamorak body\"; examine \"Zamorak blessed dragonhide body armour.\"; members; cost 13000; stockmarket yes."
+claim = "name \"Zamorak body\"; members; cost 13000; stockmarket yes."
 sources = ["c.trail_zamorak_chest"]
 status = "settled"
 ref = "obj:trail_zamorak_chest"
@@ -1546,8 +1605,9 @@ status = "settled"
 id = "trail_zamorak_chest-examine"
 section = "identity"
 claim = "Examine text \"Zamorak blessed dragonhide body armour.\"."
-sources = ["c.trail_zamorak_chest", "w.trail_zamorak_chest"]
-status = "settled"
+sources = ["w.trail_zamorak_chest"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "trail_zamorak_chest-ops"
@@ -1566,9 +1626,11 @@ status = "settled"
 [[facts]]
 id = "trail_zamorak_chest-wear"
 section = "items"
-claim = "Worn in wearpos torso."
-sources = ["c.trail_zamorak_chest"]
-status = "settled"
+claim = "Equipment slot: body."
+sources = ["wb.trail_zamorak_chest"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos torso"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "trail_zamorak_chest-req"
@@ -1581,23 +1643,16 @@ note = "IMPL GAP: no levelrequire tier handler for [opheld2,trail_zamorak_chest]
 [[facts]]
 id = "trail_zamorak_chest-bonus"
 section = "bonuses"
-claim = "Equipment bonuses."
-status = "conflict"
-needs = "a dated recording of the equipment screen, or the 2011 examine/stats on RuneHQ"
-sources = []
-
-[[facts.alternatives]]
-claim = "Bonuses: absorbmagic 6, absorbranged 3. (cache params; attackrate in ticks)"
-sources = ["c.trail_zamorak_chest"]
-
-[[facts.alternatives]]
-claim = "Wiki bonuses differ: magicattack wiki -15 vs cache 0; rangeattack wiki 30 vs cache 0; stabdefence wiki 55 vs cache 0; slashdefence wiki 47 vs cache 0; crushdefence wiki 60 vs cache 0; magicdefence wiki 50 vs cache 0; rangedefence wiki 55 vs cache 0"
+claim = "Bonuses (2011 wiki Infobox Bonuses): magicattack -15, rangeattack +30, stabdefence +55, slashdefence +47, crushdefence +60, magicdefence +50, rangedefence +55, absorbmagic +6, absorbranged +3; all others 0. Summoning defence +55."
 sources = ["wb.trail_zamorak_chest"]
+status = "single"
+note = "IMPL BUG: 647 server config differs from the 2011 wiki: magicattack 647 0, wiki -15; rangeattack 647 0, wiki 30; stabdefence 647 0, wiki 55; slashdefence 647 0, wiki 47; crushdefence 647 0, wiki 60; magicdefence 647 0, wiki 50; rangedefence 647 0, wiki 55."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
 id = "rune_platebody_zamorak-id"
 section = "identity"
-claim = "name \"Zamorak platebody\"; examine \"A rune platebody in the colours of Zamorak.\"; free-to-play; cost 65000; weight 22lb; stockmarket yes; category armour_body."
+claim = "name \"Zamorak platebody\"; free-to-play; cost 65000; stockmarket yes."
 sources = ["c.rune_platebody_zamorak"]
 status = "settled"
 ref = "obj:rune_platebody_zamorak"
@@ -1612,18 +1667,20 @@ status = "settled"
 [[facts]]
 id = "rune_platebody_zamorak-examine"
 section = "identity"
-claim = "Examine text."
-status = "conflict"
-needs = "a dated recording of the examine text"
-sources = []
-
-[[facts.alternatives]]
-claim = "\"A rune platebody in the colours of Zamorak.\" (cache desc)"
-sources = ["c.rune_platebody_zamorak"]
-
-[[facts.alternatives]]
-claim = "\"Rune platebody in the colours of Zamorak.\""
+claim = "Examine text \"Rune platebody in the colours of Zamorak.\"."
 sources = ["w.rune_platebody_zamorak"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A rune platebody in the colours of Zamorak.\"; the 2011 wiki writes \"Rune platebody in the colours of Zamorak.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
+id = "rune_platebody_zamorak-weight"
+section = "identity"
+claim = "Weighs 9 kg."
+sources = ["w.rune_platebody_zamorak"]
+status = "single"
+note = "IMPL BUG: 647 server config weight is 22lb (9.97903 kg); the 2011 wiki gives 9 kg."
+needs = "a second 2011 source for the weight (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "rune_platebody_zamorak-ops"
@@ -1642,9 +1699,11 @@ status = "settled"
 [[facts]]
 id = "rune_platebody_zamorak-wear"
 section = "items"
-claim = "Worn in wearpos torso, wearpos2 arms."
-sources = ["c.rune_platebody_zamorak"]
-status = "settled"
+claim = "Equipment slot: body."
+sources = ["wb.rune_platebody_zamorak"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos torso, wearpos2 arms"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "rune_platebody_zamorak-req"
@@ -1656,33 +1715,37 @@ status = "settled"
 [[facts]]
 id = "rune_platebody_zamorak-bonus"
 section = "bonuses"
-claim = "Equipment bonuses."
-status = "conflict"
-needs = "a dated recording of the equipment screen, or the 2011 examine/stats on RuneHQ"
-sources = []
-
-[[facts.alternatives]]
-claim = "Bonuses: rangeattack -10, magicattack -30, stabdefence 82, slashdefence 80, crushdefence 72, magicdefence -6, rangedefence 80. (cache params; attackrate in ticks)"
-sources = ["c.rune_platebody_zamorak"]
-
-[[facts.alternatives]]
-claim = "Wiki bonuses differ: absorbmelee wiki 3 vs cache 0; absorbranged wiki 6 vs cache 0"
+claim = "Bonuses (2011 wiki Infobox Bonuses): magicattack -30, rangeattack -10, stabdefence +82, slashdefence +80, crushdefence +72, magicdefence -6, rangedefence +80, absorbmelee +3, absorbranged +6; all others 0. Summoning defence +40."
 sources = ["wb.rune_platebody_zamorak"]
+status = "single"
+note = "IMPL BUG: 647 server config differs from the 2011 wiki: absorbmelee 647 0, wiki 3; absorbranged 647 0, wiki 6."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
-id = "rune_platebody_zamorak-anim"
+id = "rune_platebody_zamorak-anim-config"
 section = "animations"
-claim = "param_0 equip_metal_body."
-sources = ["c.rune_platebody_zamorak"]
-status = "settled"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): param_0 equip_metal_body"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
 
 [[facts]]
 id = "zamrobetop-id"
 section = "identity"
-claim = "name \"Zamorak robe\"; examine \"A robe worn by worshippers of Zamorak.\"; members; cost 40; stockmarket yes."
+claim = "name \"Zamorak robe\"; members; cost 40; stockmarket yes."
 sources = ["c.zamrobetop"]
 status = "settled"
 ref = "obj:zamrobetop"
+
+[[facts]]
+id = "zamrobetop-examine-text"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A robe worn by worshippers of Zamorak.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "zamrobetop-ops"
@@ -1701,14 +1764,16 @@ status = "settled"
 [[facts]]
 id = "zamrobetop-wear"
 section = "items"
-claim = "Worn in wearpos torso."
-sources = ["c.zamrobetop"]
-status = "settled"
+claim = "Equipment slot."
+status = "unknown"
+note = "647 server config (not a 2011 source): wearpos torso"
+needs = "a 2011 source for the equipment slot"
+sources = []
 
 [[facts]]
 id = "trail_zamorak_robe_t-id"
 section = "identity"
-claim = "name \"Zamorak robe top\"; examine \"Blessed vestments of Zamorak.\"; members; cost 7000; stockmarket yes."
+claim = "name \"Zamorak robe top\"; members; cost 7000; stockmarket yes."
 sources = ["c.trail_zamorak_robe_t"]
 status = "settled"
 ref = "obj:trail_zamorak_robe_t"
@@ -1723,18 +1788,11 @@ status = "settled"
 [[facts]]
 id = "trail_zamorak_robe_t-examine"
 section = "identity"
-claim = "Examine text."
-status = "conflict"
-needs = "a dated recording of the examine text"
-sources = []
-
-[[facts.alternatives]]
-claim = "\"Blessed vestments of Zamorak.\" (cache desc)"
-sources = ["c.trail_zamorak_robe_t"]
-
-[[facts.alternatives]]
-claim = "\"Zamorak Vestments.\""
+claim = "Examine text \"Zamorak Vestments.\"."
 sources = ["w.trail_zamorak_robe_t"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"Blessed vestments of Zamorak.\"; the 2011 wiki writes \"Zamorak Vestments.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "trail_zamorak_robe_t-ops"
@@ -1753,9 +1811,11 @@ status = "settled"
 [[facts]]
 id = "trail_zamorak_robe_t-wear"
 section = "items"
-claim = "Worn in wearpos torso."
-sources = ["c.trail_zamorak_robe_t"]
-status = "settled"
+claim = "Equipment slot: body."
+sources = ["wb.trail_zamorak_robe_t"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos torso"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "trail_zamorak_robe_t-req"
@@ -1768,23 +1828,16 @@ note = "IMPL GAP: no levelrequire tier handler for [opheld2,trail_zamorak_robe_t
 [[facts]]
 id = "trail_zamorak_robe_t-bonus"
 section = "bonuses"
-claim = "Equipment bonuses."
-status = "conflict"
-needs = "a dated recording of the equipment screen, or the 2011 examine/stats on RuneHQ"
-sources = []
-
-[[facts.alternatives]]
-claim = "Bonuses: none. (cache params; attackrate in ticks)"
-sources = ["c.trail_zamorak_robe_t"]
-
-[[facts.alternatives]]
-claim = "Wiki bonuses differ: magicattack wiki 4 vs cache 0; magicdefence wiki 4 vs cache 0; prayerbonus wiki 4 vs cache 0"
+claim = "Bonuses (2011 wiki Infobox Bonuses): magicattack +4, magicdefence +4, prayerbonus +4; all others 0. Summoning defence +4."
 sources = ["wb.trail_zamorak_robe_t"]
+status = "single"
+note = "IMPL BUG: 647 gives no bonuses; the 2011 cache holds none for this item (the 2011 server held them)."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
 id = "rand_chainbody_6-id"
 section = "identity"
-claim = "name \"Zephyrium chainbody\"; examine \"A series of connected metal rings.\"; members; cost 10650."
+claim = "name \"Zephyrium chainbody\"; members; cost 10650."
 sources = ["c.rand_chainbody_6"]
 status = "settled"
 ref = "obj:rand_chainbody_6"
@@ -1799,18 +1852,11 @@ status = "settled"
 [[facts]]
 id = "rand_chainbody_6-examine"
 section = "identity"
-claim = "Examine text."
-status = "conflict"
-needs = "a dated recording of the examine text"
-sources = []
-
-[[facts.alternatives]]
-claim = "\"A series of connected metal rings.\" (cache desc)"
-sources = ["c.rand_chainbody_6"]
-
-[[facts.alternatives]]
-claim = "\"A series of connected metal rings. (Tier 6)\""
+claim = "Examine text \"A series of connected metal rings.\"."
 sources = ["w.rand_chainbody_6"]
+status = "single"
+note = "The 2011 wiki writes \"A series of connected metal rings. (Tier 6)\"; the bracketed end is the wiki's own annotation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "rand_chainbody_6-ops"
@@ -1829,9 +1875,11 @@ status = "settled"
 [[facts]]
 id = "rand_chainbody_6-wear"
 section = "items"
-claim = "Worn in wearpos torso."
-sources = ["c.rand_chainbody_6"]
-status = "settled"
+claim = "Equipment slot: body."
+sources = ["wb.rand_chainbody_6"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos torso"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "rand_chainbody_6-req"
@@ -1844,33 +1892,46 @@ note = "IMPL GAP: no levelrequire tier handler for [opheld2,rand_chainbody_6]; t
 [[facts]]
 id = "rand_chainbody_6-bonus"
 section = "bonuses"
-claim = "Equipment bonuses."
-status = "conflict"
-needs = "a dated recording of the equipment screen, or the 2011 examine/stats on RuneHQ"
-sources = []
-
-[[facts.alternatives]]
-claim = "Bonuses: none. (cache params; attackrate in ticks)"
-sources = ["c.rand_chainbody_6"]
-
-[[facts.alternatives]]
-claim = "Wiki bonuses differ: magicattack wiki -15 vs cache 0; stabdefence wiki 62 vs cache 0; slashdefence wiki 86 vs cache 0; crushdefence wiki 135 vs cache 0; magicdefence wiki -3 vs cache 0; rangedefence wiki 69 vs cache 0"
+claim = "Bonuses (2011 wiki Infobox Bonuses): magicattack -15, stabdefence +62, slashdefence +86, crushdefence +135, magicdefence -3, rangedefence +69; all others 0."
 sources = ["wb.rand_chainbody_6"]
+status = "single"
+note = "IMPL BUG: 647 gives no bonuses; the 2011 cache holds none for this item (the 2011 server held them)."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
-id = "rand_chainbody_6-anim"
+id = "rand_chainbody_6-anim-config"
 section = "animations"
-claim = "param_0 equip_metal_body."
-sources = ["c.rand_chainbody_6"]
-status = "settled"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): param_0 equip_metal_body"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
 
 [[facts]]
 id = "rand_chainbody_6_b-id"
 section = "identity"
-claim = "name \"Zephyrium chainbody (b)\"; examine \"A series of connected metal rings.\"; members; cost 0; tradeable no."
+claim = "name \"Zephyrium chainbody (b)\"; members; cost 0."
 sources = ["c.rand_chainbody_6_b"]
 status = "settled"
 ref = "obj:rand_chainbody_6_b"
+
+[[facts]]
+id = "rand_chainbody_6_b-examine-text"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A series of connected metal rings.\""
+needs = "a 2011 source for the examine text"
+sources = []
+
+[[facts]]
+id = "rand_chainbody_6_b-tradeable"
+section = "identity"
+claim = "Tradeable or not."
+status = "unknown"
+note = "647 server config (not a 2011 source): tradeable no"
+needs = "a 2011 source for whether the item is tradeable"
+sources = []
 
 [[facts]]
 id = "rand_chainbody_6_b-ops"
@@ -1882,9 +1943,11 @@ status = "settled"
 [[facts]]
 id = "rand_chainbody_6_b-wear"
 section = "items"
-claim = "Worn in wearpos torso."
-sources = ["c.rand_chainbody_6_b"]
-status = "settled"
+claim = "Equipment slot."
+status = "unknown"
+note = "647 server config (not a 2011 source): wearpos torso"
+needs = "a 2011 source for the equipment slot"
+sources = []
 
 [[facts]]
 id = "rand_chainbody_6_b-req"
@@ -1895,16 +1958,18 @@ status = "settled"
 note = "IMPL GAP: no levelrequire tier handler for [opheld2,rand_chainbody_6_b]; the requirement is not enforced when wearing."
 
 [[facts]]
-id = "rand_chainbody_6_b-anim"
+id = "rand_chainbody_6_b-anim-config"
 section = "animations"
-claim = "param_0 equip_metal_body."
-sources = ["c.rand_chainbody_6_b"]
-status = "settled"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): param_0 equip_metal_body"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
 
 [[facts]]
 id = "rand_platebody_6-id"
 section = "identity"
-claim = "name \"Zephyrium platebody\"; examine \"Provides excellent protection.\"; members; cost 14200."
+claim = "name \"Zephyrium platebody\"; members; cost 14200."
 sources = ["c.rand_platebody_6"]
 status = "settled"
 ref = "obj:rand_platebody_6"
@@ -1919,18 +1984,11 @@ status = "settled"
 [[facts]]
 id = "rand_platebody_6-examine"
 section = "identity"
-claim = "Examine text."
-status = "conflict"
-needs = "a dated recording of the examine text"
-sources = []
-
-[[facts.alternatives]]
-claim = "\"Provides excellent protection.\" (cache desc)"
-sources = ["c.rand_platebody_6"]
-
-[[facts.alternatives]]
-claim = "\"Provides excellent protection. (Tier 6)\""
+claim = "Examine text \"Provides excellent protection.\"."
 sources = ["w.rand_platebody_6"]
+status = "single"
+note = "The 2011 wiki writes \"Provides excellent protection. (Tier 6)\"; the bracketed end is the wiki's own annotation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "rand_platebody_6-ops"
@@ -1949,9 +2007,11 @@ status = "settled"
 [[facts]]
 id = "rand_platebody_6-wear"
 section = "items"
-claim = "Worn in wearpos torso."
-sources = ["c.rand_platebody_6"]
-status = "settled"
+claim = "Equipment slot: body."
+sources = ["wb.rand_platebody_6"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos torso"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "rand_platebody_6-req"
@@ -1964,33 +2024,46 @@ note = "IMPL GAP: no levelrequire tier handler for [opheld2,rand_platebody_6]; t
 [[facts]]
 id = "rand_platebody_6-bonus"
 section = "bonuses"
-claim = "Equipment bonuses."
-status = "conflict"
-needs = "a dated recording of the equipment screen, or the 2011 examine/stats on RuneHQ"
-sources = []
-
-[[facts.alternatives]]
-claim = "Bonuses: none. (cache params; attackrate in ticks)"
-sources = ["c.rand_platebody_6"]
-
-[[facts.alternatives]]
-claim = "Wiki bonuses differ: magicattack wiki -30 vs cache 0; rangeattack wiki -10 vs cache 0; stabdefence wiki 123 vs cache 0; slashdefence wiki 114 vs cache 0; crushdefence wiki 67 vs cache 0; magicdefence wiki -6 vs cache 0; rangedefence wiki 125 vs cache 0"
+claim = "Bonuses (2011 wiki Infobox Bonuses): magicattack -30, rangeattack -10, stabdefence +123, slashdefence +114, crushdefence +67, magicdefence -6, rangedefence +125; all others 0."
 sources = ["wb.rand_platebody_6"]
+status = "single"
+note = "IMPL BUG: 647 gives no bonuses; the 2011 cache holds none for this item (the 2011 server held them)."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
-id = "rand_platebody_6-anim"
+id = "rand_platebody_6-anim-config"
 section = "animations"
-claim = "param_0 equip_metal_body."
-sources = ["c.rand_platebody_6"]
-status = "settled"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): param_0 equip_metal_body"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
 
 [[facts]]
 id = "rand_platebody_6_b-id"
 section = "identity"
-claim = "name \"Zephyrium platebody (b)\"; examine \"Provides excellent protection.\"; members; cost 0; tradeable no."
+claim = "name \"Zephyrium platebody (b)\"; members; cost 0."
 sources = ["c.rand_platebody_6_b"]
 status = "settled"
 ref = "obj:rand_platebody_6_b"
+
+[[facts]]
+id = "rand_platebody_6_b-examine-text"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"Provides excellent protection.\""
+needs = "a 2011 source for the examine text"
+sources = []
+
+[[facts]]
+id = "rand_platebody_6_b-tradeable"
+section = "identity"
+claim = "Tradeable or not."
+status = "unknown"
+note = "647 server config (not a 2011 source): tradeable no"
+needs = "a 2011 source for whether the item is tradeable"
+sources = []
 
 [[facts]]
 id = "rand_platebody_6_b-ops"
@@ -2002,9 +2075,11 @@ status = "settled"
 [[facts]]
 id = "rand_platebody_6_b-wear"
 section = "items"
-claim = "Worn in wearpos torso."
-sources = ["c.rand_platebody_6_b"]
-status = "settled"
+claim = "Equipment slot."
+status = "unknown"
+note = "647 server config (not a 2011 source): wearpos torso"
+needs = "a 2011 source for the equipment slot"
+sources = []
 
 [[facts]]
 id = "rand_platebody_6_b-req"
@@ -2015,16 +2090,18 @@ status = "settled"
 note = "IMPL GAP: no levelrequire tier handler for [opheld2,rand_platebody_6_b]; the requirement is not enforced when wearing."
 
 [[facts]]
-id = "rand_platebody_6_b-anim"
+id = "rand_platebody_6_b-anim-config"
 section = "animations"
-claim = "param_0 equip_metal_body."
-sources = ["c.rand_platebody_6_b"]
-status = "settled"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): param_0 equip_metal_body"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
 
 [[facts]]
 id = "macro_digger_shirt-id"
 section = "identity"
-claim = "name \"Zombie shirt\"; examine \"Aside from the braaaains on the lapel, it's still quite good.\"; free-to-play; cost 20; tradeable no."
+claim = "name \"Zombie shirt\"; free-to-play; cost 20."
 sources = ["c.macro_digger_shirt"]
 status = "settled"
 ref = "obj:macro_digger_shirt"
@@ -2040,8 +2117,18 @@ status = "settled"
 id = "macro_digger_shirt-examine"
 section = "identity"
 claim = "Examine text \"Aside from the braaaains on the lapel, it's still quite good.\"."
-sources = ["c.macro_digger_shirt", "w.macro_digger_shirt"]
-status = "settled"
+sources = ["w.macro_digger_shirt"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
+id = "macro_digger_shirt-tradeable"
+section = "identity"
+claim = "Tradeable: No."
+sources = ["w.macro_digger_shirt"]
+status = "single"
+note = "647 server config (not a 2011 source): tradeable no"
+needs = "a second 2011 source for tradeability (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "macro_digger_shirt-ops"
@@ -2053,21 +2140,25 @@ status = "settled"
 [[facts]]
 id = "macro_digger_shirt-wear"
 section = "items"
-claim = "Worn in wearpos torso."
-sources = ["c.macro_digger_shirt"]
-status = "settled"
+claim = "Equipment slot: body."
+sources = ["wb.macro_digger_shirt"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos torso"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "macro_digger_shirt-bonus"
 section = "bonuses"
-claim = "Bonuses: none. Matches the 2011 wiki Infobox Bonuses for these fields."
-sources = ["c.macro_digger_shirt", "wb.macro_digger_shirt"]
-status = "settled"
+claim = "Bonuses (2011 wiki Infobox Bonuses): all 0."
+sources = ["wb.macro_digger_shirt"]
+status = "single"
+note = "647 server config (not a 2011 source): no bonus params (matches the wiki)."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
 id = "pvpw_robe_top-id"
 section = "identity"
-claim = "name \"Zuriel's robe top\"; examine \"This item degrades in combat, and will turn to dust.\"; members; cost 500000; stockmarket yes."
+claim = "name \"Zuriel's robe top\"; members; cost 500000; stockmarket yes."
 sources = ["c.pvpw_robe_top"]
 status = "settled"
 ref = "obj:pvpw_robe_top"
@@ -2083,8 +2174,9 @@ status = "settled"
 id = "pvpw_robe_top-examine"
 section = "identity"
 claim = "Examine text \"This item degrades in combat, and will turn to dust.\"."
-sources = ["c.pvpw_robe_top", "w.pvpw_robe_top"]
-status = "settled"
+sources = ["w.pvpw_robe_top"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "pvpw_robe_top-ops"
@@ -2103,9 +2195,11 @@ status = "settled"
 [[facts]]
 id = "pvpw_robe_top-wear"
 section = "items"
-claim = "Worn in wearpos torso."
-sources = ["c.pvpw_robe_top"]
-status = "settled"
+claim = "Equipment slot: body."
+sources = ["wb.pvpw_robe_top"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos torso"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "pvpw_robe_top-req"
@@ -2118,33 +2212,46 @@ note = "IMPL GAP: no levelrequire tier handler for [opheld2,pvpw_robe_top]; the 
 [[facts]]
 id = "pvpw_robe_top-bonus"
 section = "bonuses"
-claim = "Equipment bonuses."
-status = "conflict"
-needs = "a dated recording of the equipment screen, or the 2011 examine/stats on RuneHQ"
-sources = []
-
-[[facts.alternatives]]
-claim = "Bonuses: absorbmelee 12, absorbmagic 6. (cache params; attackrate in ticks)"
-sources = ["c.pvpw_robe_top"]
-
-[[facts.alternatives]]
-claim = "Wiki bonuses differ: magicattack wiki 35 vs cache 0; rangeattack wiki -10 vs cache 0; stabdefence wiki 63 vs cache 0; slashdefence wiki 45 vs cache 0; crushdefence wiki 74 vs cache 0; magicdefence wiki 35 vs cache 0"
+claim = "Bonuses (2011 wiki Infobox Bonuses): magicattack +35, rangeattack -10, stabdefence +63, slashdefence +45, crushdefence +74, magicdefence +35, absorbmelee +12, absorbmagic +6; all others 0. Summoning defence +60."
 sources = ["wb.pvpw_robe_top"]
+status = "single"
+note = "IMPL BUG: 647 server config differs from the 2011 wiki: magicattack 647 0, wiki 35; rangeattack 647 0, wiki -10; stabdefence 647 0, wiki 63; slashdefence 647 0, wiki 45; crushdefence 647 0, wiki 74; magicdefence 647 0, wiki 35."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
-id = "pvpw_robe_top-anim"
+id = "pvpw_robe_top-anim-config"
 section = "animations"
-claim = "param_0 equip_leather."
-sources = ["c.pvpw_robe_top"]
-status = "settled"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): param_0 equip_leather"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
 
 [[facts]]
 id = "pvpw_robe_top_used-id"
 section = "identity"
-claim = "name \"Zuriel's robe top (deg)\"; examine \"This item degrades in combat, and will turn to dust.\"; members; cost 300000; tradeable no."
+claim = "name \"Zuriel's robe top (deg)\"; members; cost 300000."
 sources = ["c.pvpw_robe_top_used"]
 status = "settled"
 ref = "obj:pvpw_robe_top_used"
+
+[[facts]]
+id = "pvpw_robe_top_used-examine-text"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"This item degrades in combat, and will turn to dust.\""
+needs = "a 2011 source for the examine text"
+sources = []
+
+[[facts]]
+id = "pvpw_robe_top_used-tradeable"
+section = "identity"
+claim = "Tradeable or not."
+status = "unknown"
+note = "647 server config (not a 2011 source): tradeable no"
+needs = "a 2011 source for whether the item is tradeable"
+sources = []
 
 [[facts]]
 id = "pvpw_robe_top_used-ops"
@@ -2156,9 +2263,11 @@ status = "settled"
 [[facts]]
 id = "pvpw_robe_top_used-wear"
 section = "items"
-claim = "Worn in wearpos torso."
-sources = ["c.pvpw_robe_top_used"]
-status = "settled"
+claim = "Equipment slot."
+status = "unknown"
+note = "647 server config (not a 2011 source): wearpos torso"
+needs = "a 2011 source for the equipment slot"
+sources = []
 
 [[facts]]
 id = "pvpw_robe_top_used-req"
@@ -2185,8 +2294,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -2196,8 +2305,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -2207,8 +2316,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -2216,8 +2325,9 @@ id = "vyre_torso-examine-2"
 element = "obj:vyre_torso"
 action = "Examine (held, option 10)"
 outcome = "Shows the examine text \"Dressing like the Vyrewatch could be a useful disguise in the ghetto of Meiyerditch.\"."
-sources = ["c.vyre_torso"]
-status = "settled"
+sources = ["w.vyre_torso"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -2234,8 +2344,9 @@ id = "vyre_torso-gexamine"
 element = "obj:vyre_torso"
 action = "Examine (ground)"
 outcome = "Shows the examine text \"Dressing like the Vyrewatch could be a useful disguise in the ghetto of Meiyerditch.\"."
-sources = ["c.vyre_torso"]
-status = "settled"
+sources = ["w.vyre_torso"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -2252,8 +2363,9 @@ id = "vyre_torso-worn-10"
 element = "obj:vyre_torso"
 action = "worn Examine (equipment tab, torso)"
 outcome = "Shows the examine text \"Dressing like the Vyrewatch could be a useful disguise in the ghetto of Meiyerditch.\"."
-sources = ["c.vyre_torso"]
-status = "settled"
+sources = ["w.vyre_torso"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:43"
 
 [[interactions]]
@@ -2283,8 +2395,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -2294,8 +2406,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -2305,8 +2417,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -2336,17 +2448,18 @@ action = "opheld5 Destroy, confirm No"
 outcome = "unknown"
 status = "unknown"
 note = "ours: interface closes, item kept"
-impl = "content/647/scripts/player/scripts/drop.rs2:41"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/drop.rs2:41"
 sources = []
 
 [[interactions]]
 id = "mob_reward_lvl3_torso-examine-2"
 element = "obj:mob_reward_lvl3_torso"
 action = "Examine (held, option 10)"
-outcome = "Shows the examine text \"This is my shirt, there are many like it, but this is my own.\"."
-sources = ["c.mob_reward_lvl3_torso"]
-status = "settled"
+outcome = "Shows the examine text \"This is my shirt, there are many like it, but this is my very own.\"."
+sources = ["w.mob_reward_lvl3_torso"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -2362,9 +2475,10 @@ impl = "content/647/scripts/player/scripts/pickup.rs2:6"
 id = "mob_reward_lvl3_torso-gexamine"
 element = "obj:mob_reward_lvl3_torso"
 action = "Examine (ground)"
-outcome = "Shows the examine text \"This is my shirt, there are many like it, but this is my own.\"."
-sources = ["c.mob_reward_lvl3_torso"]
-status = "settled"
+outcome = "Shows the examine text \"This is my shirt, there are many like it, but this is my very own.\"."
+sources = ["w.mob_reward_lvl3_torso"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -2380,9 +2494,10 @@ impl = "content/647/scripts/player/scripts/equip.rs2:42"
 id = "mob_reward_lvl3_torso-worn-10"
 element = "obj:mob_reward_lvl3_torso"
 action = "worn Examine (equipment tab, torso)"
-outcome = "Shows the examine text \"This is my shirt, there are many like it, but this is my own.\"."
-sources = ["c.mob_reward_lvl3_torso"]
-status = "settled"
+outcome = "Shows the examine text \"This is my shirt, there are many like it, but this is my very own.\"."
+sources = ["w.mob_reward_lvl3_torso"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:43"
 
 [[interactions]]
@@ -2412,8 +2527,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -2423,8 +2538,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -2434,8 +2549,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -2465,8 +2580,8 @@ action = "opheld5 Destroy, confirm No"
 outcome = "unknown"
 status = "unknown"
 note = "ours: interface closes, item kept"
-impl = "content/647/scripts/player/scripts/drop.rs2:41"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/drop.rs2:41"
 sources = []
 
 [[interactions]]
@@ -2474,8 +2589,9 @@ id = "swept_hw08_warlock_top-examine-2"
 element = "obj:swept_hw08_warlock_top"
 action = "Examine (held, option 10)"
 outcome = "Shows the examine text \"The height of warlock fashion.\"."
-sources = ["c.swept_hw08_warlock_top"]
-status = "settled"
+sources = ["w.swept_hw08_warlock_top"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -2492,8 +2608,9 @@ id = "swept_hw08_warlock_top-gexamine"
 element = "obj:swept_hw08_warlock_top"
 action = "Examine (ground)"
 outcome = "Shows the examine text \"The height of warlock fashion.\"."
-sources = ["c.swept_hw08_warlock_top"]
-status = "settled"
+sources = ["w.swept_hw08_warlock_top"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -2510,8 +2627,9 @@ id = "swept_hw08_warlock_top-worn-10"
 element = "obj:swept_hw08_warlock_top"
 action = "worn Examine (equipment tab, torso)"
 outcome = "Shows the examine text \"The height of warlock fashion.\"."
-sources = ["c.swept_hw08_warlock_top"]
-status = "settled"
+sources = ["w.swept_hw08_warlock_top"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:43"
 
 [[interactions]]
@@ -2541,8 +2659,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -2552,8 +2670,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -2563,8 +2681,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -2572,8 +2690,9 @@ id = "white_apron-examine-2"
 element = "obj:white_apron"
 action = "Examine (held, option 10)"
 outcome = "Shows the examine text \"A mostly clean apron.\"."
-sources = ["c.white_apron"]
-status = "settled"
+sources = ["w.white_apron"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -2590,8 +2709,9 @@ id = "white_apron-gexamine"
 element = "obj:white_apron"
 action = "Examine (ground)"
 outcome = "Shows the examine text \"A mostly clean apron.\"."
-sources = ["c.white_apron"]
-status = "settled"
+sources = ["w.white_apron"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -2608,8 +2728,9 @@ id = "white_apron-worn-10"
 element = "obj:white_apron"
 action = "worn Examine (equipment tab, torso)"
 outcome = "Shows the examine text \"A mostly clean apron.\"."
-sources = ["c.white_apron"]
-status = "settled"
+sources = ["w.white_apron"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:43"
 
 [[interactions]]
@@ -2639,8 +2760,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -2650,8 +2771,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -2661,8 +2782,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -2670,8 +2791,9 @@ id = "white_chainbody-examine-2"
 element = "obj:white_chainbody"
 action = "Examine (held, option 10)"
 outcome = "Shows the examine text \"A series of connected metal rings.\"."
-sources = ["c.white_chainbody"]
-status = "settled"
+sources = ["w.white_chainbody"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -2688,8 +2810,9 @@ id = "white_chainbody-gexamine"
 element = "obj:white_chainbody"
 action = "Examine (ground)"
 outcome = "Shows the examine text \"A series of connected metal rings.\"."
-sources = ["c.white_chainbody"]
-status = "settled"
+sources = ["w.white_chainbody"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -2706,8 +2829,9 @@ id = "white_chainbody-worn-10"
 element = "obj:white_chainbody"
 action = "worn Examine (equipment tab, torso)"
 outcome = "Shows the examine text \"A series of connected metal rings.\"."
-sources = ["c.white_chainbody"]
-status = "settled"
+sources = ["w.white_chainbody"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:43"
 
 [[interactions]]
@@ -2737,8 +2861,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -2748,8 +2872,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -2759,17 +2883,18 @@ action = "opheld2 Wear when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
 id = "trail_elegant_shirt_female-examine-2"
 element = "obj:trail_elegant_shirt_female"
 action = "Examine (held, option 10)"
-outcome = "Shows the examine text \"A well-made elegant ladies' white blouse.\"."
-sources = ["c.trail_elegant_shirt_female"]
-status = "settled"
+outcome = "Shows the examine text \"A well made ladies' elegant white blouse.\"."
+sources = ["w.trail_elegant_shirt_female"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -2785,9 +2910,10 @@ impl = "content/647/scripts/player/scripts/pickup.rs2:6"
 id = "trail_elegant_shirt_female-gexamine"
 element = "obj:trail_elegant_shirt_female"
 action = "Examine (ground)"
-outcome = "Shows the examine text \"A well-made elegant ladies' white blouse.\"."
-sources = ["c.trail_elegant_shirt_female"]
-status = "settled"
+outcome = "Shows the examine text \"A well made ladies' elegant white blouse.\"."
+sources = ["w.trail_elegant_shirt_female"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -2803,9 +2929,10 @@ impl = "content/647/scripts/player/scripts/equip.rs2:42"
 id = "trail_elegant_shirt_female-worn-10"
 element = "obj:trail_elegant_shirt_female"
 action = "worn Examine (equipment tab, torso)"
-outcome = "Shows the examine text \"A well-made elegant ladies' white blouse.\"."
-sources = ["c.trail_elegant_shirt_female"]
-status = "settled"
+outcome = "Shows the examine text \"A well made ladies' elegant white blouse.\"."
+sources = ["w.trail_elegant_shirt_female"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:43"
 
 [[interactions]]
@@ -2835,8 +2962,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -2846,8 +2973,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -2857,8 +2984,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -2866,8 +2993,9 @@ id = "white_platebody-examine-2"
 element = "obj:white_platebody"
 action = "Examine (held, option 10)"
 outcome = "Shows the examine text \"Provides excellent protection.\"."
-sources = ["c.white_platebody"]
-status = "settled"
+sources = ["w.white_platebody"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -2884,8 +3012,9 @@ id = "white_platebody-gexamine"
 element = "obj:white_platebody"
 action = "Examine (ground)"
 outcome = "Shows the examine text \"Provides excellent protection.\"."
-sources = ["c.white_platebody"]
-status = "settled"
+sources = ["w.white_platebody"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -2902,8 +3031,9 @@ id = "white_platebody-worn-10"
 element = "obj:white_platebody"
 action = "worn Examine (equipment tab, torso)"
 outcome = "Shows the examine text \"Provides excellent protection.\"."
-sources = ["c.white_platebody"]
-status = "settled"
+sources = ["w.white_platebody"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:43"
 
 [[interactions]]
@@ -2933,8 +3063,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -2944,8 +3074,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -2955,8 +3085,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -2965,8 +3095,8 @@ element = "obj:rand_robe_top_2"
 action = "opheld3 Bind"
 outcome = "unknown"
 status = "unknown"
-impl_gap = "no [opheld3,rand_robe_top_2] or [opheld3,_category] handler; the client shows 'Bind' and the engine does nothing (rs-engine/src/handlers/opheld.rs:228)"
 needs = "a 2011 source for this outcome"
+impl_gap = "no [opheld3,rand_robe_top_2] or [opheld3,_category] handler; the client shows 'Bind' and the engine does nothing (rs-engine/src/handlers/opheld.rs:228)"
 sources = []
 
 [[interactions]]
@@ -2974,8 +3104,9 @@ id = "rand_robe_top_2-examine-2"
 element = "obj:rand_robe_top_2"
 action = "Examine (held, option 10)"
 outcome = "Shows the examine text \"The upper half of a magical robe\"."
-sources = ["c.rand_robe_top_2"]
-status = "settled"
+sources = ["w.rand_robe_top_2"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -2992,8 +3123,9 @@ id = "rand_robe_top_2-gexamine"
 element = "obj:rand_robe_top_2"
 action = "Examine (ground)"
 outcome = "Shows the examine text \"The upper half of a magical robe\"."
-sources = ["c.rand_robe_top_2"]
-status = "settled"
+sources = ["w.rand_robe_top_2"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -3010,8 +3142,9 @@ id = "rand_robe_top_2-worn-10"
 element = "obj:rand_robe_top_2"
 action = "worn Examine (equipment tab, torso)"
 outcome = "Shows the examine text \"The upper half of a magical robe\"."
-sources = ["c.rand_robe_top_2"]
-status = "settled"
+sources = ["w.rand_robe_top_2"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:43"
 
 [[interactions]]
@@ -3041,8 +3174,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -3052,8 +3185,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -3063,8 +3196,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -3094,18 +3227,19 @@ action = "opheld5 Destroy, confirm No"
 outcome = "unknown"
 status = "unknown"
 note = "ours: interface closes, item kept"
-impl = "content/647/scripts/player/scripts/drop.rs2:41"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/drop.rs2:41"
 sources = []
 
 [[interactions]]
 id = "rand_robe_top_2_b-examine"
 element = "obj:rand_robe_top_2_b"
 action = "Examine (held, option 10)"
-outcome = "Shows the examine text \"The upper half of a magical robe\"."
-sources = ["c.rand_robe_top_2_b"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
+sources = []
 
 [[interactions]]
 id = "rand_robe_top_2_b-take"
@@ -3120,10 +3254,11 @@ impl = "content/647/scripts/player/scripts/pickup.rs2:6"
 id = "rand_robe_top_2_b-gexamine"
 element = "obj:rand_robe_top_2_b"
 action = "Examine (ground)"
-outcome = "Shows the examine text \"The upper half of a magical robe\"."
-sources = ["c.rand_robe_top_2_b"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "rs-engine/src/handlers/opobj.rs:97"
+sources = []
 
 [[interactions]]
 id = "rand_robe_top_2_b-worn-1"
@@ -3138,10 +3273,11 @@ impl = "content/647/scripts/player/scripts/equip.rs2:42"
 id = "rand_robe_top_2_b-worn-10"
 element = "obj:rand_robe_top_2_b"
 action = "worn Examine (equipment tab, torso)"
-outcome = "Shows the examine text \"The upper half of a magical robe\"."
-sources = ["c.rand_robe_top_2_b"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "content/647/scripts/player/scripts/equip.rs2:43"
+sources = []
 
 [[interactions]]
 id = "rand_robe_top_2_b-use-default"
@@ -3170,8 +3306,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -3181,8 +3317,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -3192,8 +3328,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -3223,8 +3359,8 @@ action = "opheld5 Destroy, confirm No"
 outcome = "unknown"
 status = "unknown"
 note = "ours: interface closes, item kept"
-impl = "content/647/scripts/player/scripts/drop.rs2:41"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/drop.rs2:41"
 sources = []
 
 [[interactions]]
@@ -3232,8 +3368,9 @@ id = "swept_hw08_witch_top-examine-2"
 element = "obj:swept_hw08_witch_top"
 action = "Examine (held, option 10)"
 outcome = "Shows the examine text \"The height of witchly fashion.\"."
-sources = ["c.swept_hw08_witch_top"]
-status = "settled"
+sources = ["w.swept_hw08_witch_top"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -3250,8 +3387,9 @@ id = "swept_hw08_witch_top-gexamine"
 element = "obj:swept_hw08_witch_top"
 action = "Examine (ground)"
 outcome = "Shows the examine text \"The height of witchly fashion.\"."
-sources = ["c.swept_hw08_witch_top"]
-status = "settled"
+sources = ["w.swept_hw08_witch_top"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -3268,8 +3406,9 @@ id = "swept_hw08_witch_top-worn-10"
 element = "obj:swept_hw08_witch_top"
 action = "worn Examine (equipment tab, torso)"
 outcome = "Shows the examine text \"The height of witchly fashion.\"."
-sources = ["c.swept_hw08_witch_top"]
-status = "settled"
+sources = ["w.swept_hw08_witch_top"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:43"
 
 [[interactions]]
@@ -3299,8 +3438,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -3310,8 +3449,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -3321,8 +3460,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -3342,8 +3481,8 @@ action = "opheld5 Drop when ~in_duel_arena(coord) = true"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You cannot drop items here.\""
-impl = "content/647/scripts/player/scripts/drop.rs2:17"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/drop.rs2:17"
 sources = []
 
 [[interactions]]
@@ -3353,8 +3492,8 @@ action = "opheld5 Drop when ~inzone_coord_pair_table(trawler_wreck_zones, coord)
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"It would be seriously unwise for you to drop your items in the sea.\""
-impl = "content/647/scripts/player/scripts/drop.rs2:21"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/drop.rs2:21"
 sources = []
 
 [[interactions]]
@@ -3362,8 +3501,9 @@ id = "eco_shaman_body-examine-2"
 element = "obj:eco_shaman_body"
 action = "Examine (held, option 10)"
 outcome = "Shows the examine text \"Camouflage for the herblore habitat.\"."
-sources = ["c.eco_shaman_body"]
-status = "settled"
+sources = ["w.eco_shaman_body"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -3380,8 +3520,9 @@ id = "eco_shaman_body-gexamine"
 element = "obj:eco_shaman_body"
 action = "Examine (ground)"
 outcome = "Shows the examine text \"Camouflage for the herblore habitat.\"."
-sources = ["c.eco_shaman_body"]
-status = "settled"
+sources = ["w.eco_shaman_body"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -3398,8 +3539,9 @@ id = "eco_shaman_body-worn-10"
 element = "obj:eco_shaman_body"
 action = "worn Examine (equipment tab, torso)"
 outcome = "Shows the examine text \"Camouflage for the herblore habitat.\"."
-sources = ["c.eco_shaman_body"]
-status = "settled"
+sources = ["w.eco_shaman_body"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:43"
 
 [[interactions]]
@@ -3429,8 +3571,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -3440,8 +3582,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -3451,8 +3593,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -3460,8 +3602,9 @@ id = "wizards_robe-examine-2"
 element = "obj:wizards_robe"
 action = "Examine (held, option 10)"
 outcome = "Shows the examine text \"I can do magic better in this.\"."
-sources = ["c.wizards_robe"]
-status = "settled"
+sources = ["w.wizards_robe"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -3478,8 +3621,9 @@ id = "wizards_robe-gexamine"
 element = "obj:wizards_robe"
 action = "Examine (ground)"
 outcome = "Shows the examine text \"I can do magic better in this.\"."
-sources = ["c.wizards_robe"]
-status = "settled"
+sources = ["w.wizards_robe"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -3496,8 +3640,9 @@ id = "wizards_robe-worn-10"
 element = "obj:wizards_robe"
 action = "worn Examine (equipment tab, torso)"
 outcome = "Shows the examine text \"I can do magic better in this.\"."
-sources = ["c.wizards_robe"]
-status = "settled"
+sources = ["w.wizards_robe"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:43"
 
 [[interactions]]
@@ -3527,8 +3672,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -3538,8 +3683,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -3549,17 +3694,18 @@ action = "opheld2 Wear when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
 id = "wizards_robe_trim_gold-examine-2"
 element = "obj:wizards_robe_trim_gold"
 action = "Examine (held, option 10)"
-outcome = "Shows the examine text \"I can practise magic better in this.\"."
-sources = ["c.wizards_robe_trim_gold"]
-status = "settled"
+outcome = "Shows the examine text \"I can do magic better in this.\"."
+sources = ["w.wizards_robe_trim_gold"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -3575,9 +3721,10 @@ impl = "content/647/scripts/player/scripts/pickup.rs2:6"
 id = "wizards_robe_trim_gold-gexamine"
 element = "obj:wizards_robe_trim_gold"
 action = "Examine (ground)"
-outcome = "Shows the examine text \"I can practise magic better in this.\"."
-sources = ["c.wizards_robe_trim_gold"]
-status = "settled"
+outcome = "Shows the examine text \"I can do magic better in this.\"."
+sources = ["w.wizards_robe_trim_gold"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -3593,9 +3740,10 @@ impl = "content/647/scripts/player/scripts/equip.rs2:42"
 id = "wizards_robe_trim_gold-worn-10"
 element = "obj:wizards_robe_trim_gold"
 action = "worn Examine (equipment tab, torso)"
-outcome = "Shows the examine text \"I can practise magic better in this.\"."
-sources = ["c.wizards_robe_trim_gold"]
-status = "settled"
+outcome = "Shows the examine text \"I can do magic better in this.\"."
+sources = ["w.wizards_robe_trim_gold"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:43"
 
 [[interactions]]
@@ -3625,8 +3773,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -3636,8 +3784,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -3647,17 +3795,18 @@ action = "opheld2 Wear when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
 id = "wizards_robe_trim-examine-2"
 element = "obj:wizards_robe_trim"
 action = "Examine (held, option 10)"
-outcome = "Shows the examine text \"I can practise magic better in this.\"."
-sources = ["c.wizards_robe_trim"]
-status = "settled"
+outcome = "Shows the examine text \"I can do magic better in this.\"."
+sources = ["w.wizards_robe_trim"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -3673,9 +3822,10 @@ impl = "content/647/scripts/player/scripts/pickup.rs2:6"
 id = "wizards_robe_trim-gexamine"
 element = "obj:wizards_robe_trim"
 action = "Examine (ground)"
-outcome = "Shows the examine text \"I can practise magic better in this.\"."
-sources = ["c.wizards_robe_trim"]
-status = "settled"
+outcome = "Shows the examine text \"I can do magic better in this.\"."
+sources = ["w.wizards_robe_trim"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -3691,9 +3841,10 @@ impl = "content/647/scripts/player/scripts/equip.rs2:42"
 id = "wizards_robe_trim-worn-10"
 element = "obj:wizards_robe_trim"
 action = "worn Examine (equipment tab, torso)"
-outcome = "Shows the examine text \"I can practise magic better in this.\"."
-sources = ["c.wizards_robe_trim"]
-status = "settled"
+outcome = "Shows the examine text \"I can do magic better in this.\"."
+sources = ["w.wizards_robe_trim"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:43"
 
 [[interactions]]
@@ -3723,8 +3874,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -3734,8 +3885,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -3745,8 +3896,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -3754,8 +3905,9 @@ id = "hunting_camoflauge_robe_wood-examine-2"
 element = "obj:hunting_camoflauge_robe_wood"
 action = "Examine (held, option 10)"
 outcome = "Shows the examine text \"This should make me harder to spot in wooded areas.\"."
-sources = ["c.hunting_camoflauge_robe_wood"]
-status = "settled"
+sources = ["w.hunting_camoflauge_robe_wood"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -3772,8 +3924,9 @@ id = "hunting_camoflauge_robe_wood-gexamine"
 element = "obj:hunting_camoflauge_robe_wood"
 action = "Examine (ground)"
 outcome = "Shows the examine text \"This should make me harder to spot in wooded areas.\"."
-sources = ["c.hunting_camoflauge_robe_wood"]
-status = "settled"
+sources = ["w.hunting_camoflauge_robe_wood"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -3790,8 +3943,9 @@ id = "hunting_camoflauge_robe_wood-worn-10"
 element = "obj:hunting_camoflauge_robe_wood"
 action = "worn Examine (equipment tab, torso)"
 outcome = "Shows the examine text \"This should make me harder to spot in wooded areas.\"."
-sources = ["c.hunting_camoflauge_robe_wood"]
-status = "settled"
+sources = ["w.hunting_camoflauge_robe_wood"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:43"
 
 [[interactions]]
@@ -3821,8 +3975,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -3832,8 +3986,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -3843,17 +3997,18 @@ action = "opheld2 Wear when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
 id = "dwarf_jumper1-examine-2"
 element = "obj:dwarf_jumper1"
 action = "Examine (held, option 10)"
-outcome = "Shows the examine text \"Far too small to wear.\"."
-sources = ["c.dwarf_jumper1"]
-status = "settled"
+outcome = "Shows the examine text \"Blue top, very tiny.\"."
+sources = ["w.dwarf_jumper1"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -3869,9 +4024,10 @@ impl = "content/647/scripts/player/scripts/pickup.rs2:6"
 id = "dwarf_jumper1-gexamine"
 element = "obj:dwarf_jumper1"
 action = "Examine (ground)"
-outcome = "Shows the examine text \"Far too small to wear.\"."
-sources = ["c.dwarf_jumper1"]
-status = "settled"
+outcome = "Shows the examine text \"Blue top, very tiny.\"."
+sources = ["w.dwarf_jumper1"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -3887,9 +4043,10 @@ impl = "content/647/scripts/player/scripts/equip.rs2:42"
 id = "dwarf_jumper1-worn-10"
 element = "obj:dwarf_jumper1"
 action = "worn Examine (equipment tab, torso)"
-outcome = "Shows the examine text \"Far too small to wear.\"."
-sources = ["c.dwarf_jumper1"]
-status = "settled"
+outcome = "Shows the examine text \"Blue top, very tiny.\"."
+sources = ["w.dwarf_jumper1"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:43"
 
 [[interactions]]
@@ -3919,8 +4076,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -3930,8 +4087,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -3941,18 +4098,19 @@ action = "opheld2 Wear when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
 id = "dwarf_jumper2-examine"
 element = "obj:dwarf_jumper2"
 action = "Examine (held, option 10)"
-outcome = "Shows the examine text \"Yellow top, too small for me.\"."
-sources = ["c.dwarf_jumper2"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
+sources = []
 
 [[interactions]]
 id = "dwarf_jumper2-take"
@@ -3967,10 +4125,11 @@ impl = "content/647/scripts/player/scripts/pickup.rs2:6"
 id = "dwarf_jumper2-gexamine"
 element = "obj:dwarf_jumper2"
 action = "Examine (ground)"
-outcome = "Shows the examine text \"Yellow top, too small for me.\"."
-sources = ["c.dwarf_jumper2"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "rs-engine/src/handlers/opobj.rs:97"
+sources = []
 
 [[interactions]]
 id = "dwarf_jumper2-worn-1"
@@ -3985,10 +4144,11 @@ impl = "content/647/scripts/player/scripts/equip.rs2:42"
 id = "dwarf_jumper2-worn-10"
 element = "obj:dwarf_jumper2"
 action = "worn Examine (equipment tab, torso)"
-outcome = "Shows the examine text \"Yellow top, too small for me.\"."
-sources = ["c.dwarf_jumper2"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "content/647/scripts/player/scripts/equip.rs2:43"
+sources = []
 
 [[interactions]]
 id = "dwarf_jumper2-use-default"
@@ -4017,8 +4177,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -4028,8 +4188,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -4039,18 +4199,19 @@ action = "opheld2 Wear when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
 id = "dwarf_jumper3-examine"
 element = "obj:dwarf_jumper3"
 action = "Examine (held, option 10)"
-outcome = "Shows the examine text \"Blue top, very tiny.\"."
-sources = ["c.dwarf_jumper3"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
+sources = []
 
 [[interactions]]
 id = "dwarf_jumper3-take"
@@ -4065,10 +4226,11 @@ impl = "content/647/scripts/player/scripts/pickup.rs2:6"
 id = "dwarf_jumper3-gexamine"
 element = "obj:dwarf_jumper3"
 action = "Examine (ground)"
-outcome = "Shows the examine text \"Blue top, very tiny.\"."
-sources = ["c.dwarf_jumper3"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "rs-engine/src/handlers/opobj.rs:97"
+sources = []
 
 [[interactions]]
 id = "dwarf_jumper3-worn-1"
@@ -4083,10 +4245,11 @@ impl = "content/647/scripts/player/scripts/equip.rs2:42"
 id = "dwarf_jumper3-worn-10"
 element = "obj:dwarf_jumper3"
 action = "worn Examine (equipment tab, torso)"
-outcome = "Shows the examine text \"Blue top, very tiny.\"."
-sources = ["c.dwarf_jumper3"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "content/647/scripts/player/scripts/equip.rs2:43"
+sources = []
 
 [[interactions]]
 id = "dwarf_jumper3-use-default"
@@ -4115,8 +4278,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -4126,8 +4289,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -4137,18 +4300,19 @@ action = "opheld2 Wear when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
 id = "yak_hide_armour_body-examine"
 element = "obj:yak_hide_armour_body"
 action = "Examine (held, option 10)"
-outcome = "Shows the examine text \"Smelly yak body armour.\"."
-sources = ["c.yak_hide_armour_body"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
+sources = []
 
 [[interactions]]
 id = "yak_hide_armour_body-take"
@@ -4163,10 +4327,11 @@ impl = "content/647/scripts/player/scripts/pickup.rs2:6"
 id = "yak_hide_armour_body-gexamine"
 element = "obj:yak_hide_armour_body"
 action = "Examine (ground)"
-outcome = "Shows the examine text \"Smelly yak body armour.\"."
-sources = ["c.yak_hide_armour_body"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "rs-engine/src/handlers/opobj.rs:97"
+sources = []
 
 [[interactions]]
 id = "yak_hide_armour_body-worn-1"
@@ -4181,10 +4346,11 @@ impl = "content/647/scripts/player/scripts/equip.rs2:42"
 id = "yak_hide_armour_body-worn-10"
 element = "obj:yak_hide_armour_body"
 action = "worn Examine (equipment tab, torso)"
-outcome = "Shows the examine text \"Smelly yak body armour.\"."
-sources = ["c.yak_hide_armour_body"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "content/647/scripts/player/scripts/equip.rs2:43"
+sources = []
 
 [[interactions]]
 id = "yak_hide_armour_body-use-default"
@@ -4213,8 +4379,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -4224,8 +4390,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -4235,8 +4401,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -4244,8 +4410,9 @@ id = "trail_zamorak_chest-examine-2"
 element = "obj:trail_zamorak_chest"
 action = "Examine (held, option 10)"
 outcome = "Shows the examine text \"Zamorak blessed dragonhide body armour.\"."
-sources = ["c.trail_zamorak_chest"]
-status = "settled"
+sources = ["w.trail_zamorak_chest"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -4262,8 +4429,9 @@ id = "trail_zamorak_chest-gexamine"
 element = "obj:trail_zamorak_chest"
 action = "Examine (ground)"
 outcome = "Shows the examine text \"Zamorak blessed dragonhide body armour.\"."
-sources = ["c.trail_zamorak_chest"]
-status = "settled"
+sources = ["w.trail_zamorak_chest"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -4280,8 +4448,9 @@ id = "trail_zamorak_chest-worn-10"
 element = "obj:trail_zamorak_chest"
 action = "worn Examine (equipment tab, torso)"
 outcome = "Shows the examine text \"Zamorak blessed dragonhide body armour.\"."
-sources = ["c.trail_zamorak_chest"]
-status = "settled"
+sources = ["w.trail_zamorak_chest"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:43"
 
 [[interactions]]
@@ -4300,8 +4469,8 @@ element = "obj:rune_platebody_zamorak"
 action = "opheld2 Wear"
 outcome = "unknown"
 status = "unknown"
-impl = "content/647/scripts/levelrequire/scripts/tier40.rs2:39"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier40.rs2:39"
 sources = []
 
 [[interactions]]
@@ -4311,8 +4480,8 @@ action = "opheld2 Wear below the level check @levelrequire_dragon_slayer_quest_d
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You are not a high enough level to use this item.\" then \"You need to have a ... level of N.\""
-impl = "content/647/scripts/levelrequire/scripts/tier40.rs2:39"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier40.rs2:39"
 sources = []
 
 [[interactions]]
@@ -4322,8 +4491,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -4333,8 +4502,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -4344,17 +4513,18 @@ action = "opheld2 Wear when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
 id = "rune_platebody_zamorak-examine-2"
 element = "obj:rune_platebody_zamorak"
 action = "Examine (held, option 10)"
-outcome = "Shows the examine text \"A rune platebody in the colours of Zamorak.\"."
-sources = ["c.rune_platebody_zamorak"]
-status = "settled"
+outcome = "Shows the examine text \"Rune platebody in the colours of Zamorak.\"."
+sources = ["w.rune_platebody_zamorak"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -4370,9 +4540,10 @@ impl = "content/647/scripts/player/scripts/pickup.rs2:6"
 id = "rune_platebody_zamorak-gexamine"
 element = "obj:rune_platebody_zamorak"
 action = "Examine (ground)"
-outcome = "Shows the examine text \"A rune platebody in the colours of Zamorak.\"."
-sources = ["c.rune_platebody_zamorak"]
-status = "settled"
+outcome = "Shows the examine text \"Rune platebody in the colours of Zamorak.\"."
+sources = ["w.rune_platebody_zamorak"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -4388,9 +4559,10 @@ impl = "content/647/scripts/player/scripts/equip.rs2:42"
 id = "rune_platebody_zamorak-worn-10"
 element = "obj:rune_platebody_zamorak"
 action = "worn Examine (equipment tab, torso)"
-outcome = "Shows the examine text \"A rune platebody in the colours of Zamorak.\"."
-sources = ["c.rune_platebody_zamorak"]
-status = "settled"
+outcome = "Shows the examine text \"Rune platebody in the colours of Zamorak.\"."
+sources = ["w.rune_platebody_zamorak"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:43"
 
 [[interactions]]
@@ -4420,8 +4592,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -4431,8 +4603,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -4442,18 +4614,19 @@ action = "opheld2 Wear when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
 id = "zamrobetop-examine"
 element = "obj:zamrobetop"
 action = "Examine (held, option 10)"
-outcome = "Shows the examine text \"A robe worn by worshippers of Zamorak.\"."
-sources = ["c.zamrobetop"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
+sources = []
 
 [[interactions]]
 id = "zamrobetop-take"
@@ -4468,10 +4641,11 @@ impl = "content/647/scripts/player/scripts/pickup.rs2:6"
 id = "zamrobetop-gexamine"
 element = "obj:zamrobetop"
 action = "Examine (ground)"
-outcome = "Shows the examine text \"A robe worn by worshippers of Zamorak.\"."
-sources = ["c.zamrobetop"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "rs-engine/src/handlers/opobj.rs:97"
+sources = []
 
 [[interactions]]
 id = "zamrobetop-worn-1"
@@ -4486,10 +4660,11 @@ impl = "content/647/scripts/player/scripts/equip.rs2:42"
 id = "zamrobetop-worn-10"
 element = "obj:zamrobetop"
 action = "worn Examine (equipment tab, torso)"
-outcome = "Shows the examine text \"A robe worn by worshippers of Zamorak.\"."
-sources = ["c.zamrobetop"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "content/647/scripts/player/scripts/equip.rs2:43"
+sources = []
 
 [[interactions]]
 id = "zamrobetop-use-default"
@@ -4518,8 +4693,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -4529,8 +4704,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -4540,17 +4715,18 @@ action = "opheld2 Wear when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
 id = "trail_zamorak_robe_t-examine-2"
 element = "obj:trail_zamorak_robe_t"
 action = "Examine (held, option 10)"
-outcome = "Shows the examine text \"Blessed vestments of Zamorak.\"."
-sources = ["c.trail_zamorak_robe_t"]
-status = "settled"
+outcome = "Shows the examine text \"Zamorak Vestments.\"."
+sources = ["w.trail_zamorak_robe_t"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -4566,9 +4742,10 @@ impl = "content/647/scripts/player/scripts/pickup.rs2:6"
 id = "trail_zamorak_robe_t-gexamine"
 element = "obj:trail_zamorak_robe_t"
 action = "Examine (ground)"
-outcome = "Shows the examine text \"Blessed vestments of Zamorak.\"."
-sources = ["c.trail_zamorak_robe_t"]
-status = "settled"
+outcome = "Shows the examine text \"Zamorak Vestments.\"."
+sources = ["w.trail_zamorak_robe_t"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -4584,9 +4761,10 @@ impl = "content/647/scripts/player/scripts/equip.rs2:42"
 id = "trail_zamorak_robe_t-worn-10"
 element = "obj:trail_zamorak_robe_t"
 action = "worn Examine (equipment tab, torso)"
-outcome = "Shows the examine text \"Blessed vestments of Zamorak.\"."
-sources = ["c.trail_zamorak_robe_t"]
-status = "settled"
+outcome = "Shows the examine text \"Zamorak Vestments.\"."
+sources = ["w.trail_zamorak_robe_t"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:43"
 
 [[interactions]]
@@ -4616,8 +4794,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -4627,8 +4805,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -4638,8 +4816,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -4648,8 +4826,8 @@ element = "obj:rand_chainbody_6"
 action = "opheld3 Bind"
 outcome = "unknown"
 status = "unknown"
-impl_gap = "no [opheld3,rand_chainbody_6] or [opheld3,_category] handler; the client shows 'Bind' and the engine does nothing (rs-engine/src/handlers/opheld.rs:228)"
 needs = "a 2011 source for this outcome"
+impl_gap = "no [opheld3,rand_chainbody_6] or [opheld3,_category] handler; the client shows 'Bind' and the engine does nothing (rs-engine/src/handlers/opheld.rs:228)"
 sources = []
 
 [[interactions]]
@@ -4657,8 +4835,9 @@ id = "rand_chainbody_6-examine-2"
 element = "obj:rand_chainbody_6"
 action = "Examine (held, option 10)"
 outcome = "Shows the examine text \"A series of connected metal rings.\"."
-sources = ["c.rand_chainbody_6"]
-status = "settled"
+sources = ["w.rand_chainbody_6"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -4675,8 +4854,9 @@ id = "rand_chainbody_6-gexamine"
 element = "obj:rand_chainbody_6"
 action = "Examine (ground)"
 outcome = "Shows the examine text \"A series of connected metal rings.\"."
-sources = ["c.rand_chainbody_6"]
-status = "settled"
+sources = ["w.rand_chainbody_6"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -4693,8 +4873,9 @@ id = "rand_chainbody_6-worn-10"
 element = "obj:rand_chainbody_6"
 action = "worn Examine (equipment tab, torso)"
 outcome = "Shows the examine text \"A series of connected metal rings.\"."
-sources = ["c.rand_chainbody_6"]
-status = "settled"
+sources = ["w.rand_chainbody_6"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:43"
 
 [[interactions]]
@@ -4724,8 +4905,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -4735,8 +4916,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -4746,8 +4927,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -4777,18 +4958,19 @@ action = "opheld5 Destroy, confirm No"
 outcome = "unknown"
 status = "unknown"
 note = "ours: interface closes, item kept"
-impl = "content/647/scripts/player/scripts/drop.rs2:41"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/drop.rs2:41"
 sources = []
 
 [[interactions]]
 id = "rand_chainbody_6_b-examine"
 element = "obj:rand_chainbody_6_b"
 action = "Examine (held, option 10)"
-outcome = "Shows the examine text \"A series of connected metal rings.\"."
-sources = ["c.rand_chainbody_6_b"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
+sources = []
 
 [[interactions]]
 id = "rand_chainbody_6_b-take"
@@ -4803,10 +4985,11 @@ impl = "content/647/scripts/player/scripts/pickup.rs2:6"
 id = "rand_chainbody_6_b-gexamine"
 element = "obj:rand_chainbody_6_b"
 action = "Examine (ground)"
-outcome = "Shows the examine text \"A series of connected metal rings.\"."
-sources = ["c.rand_chainbody_6_b"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "rs-engine/src/handlers/opobj.rs:97"
+sources = []
 
 [[interactions]]
 id = "rand_chainbody_6_b-worn-1"
@@ -4821,10 +5004,11 @@ impl = "content/647/scripts/player/scripts/equip.rs2:42"
 id = "rand_chainbody_6_b-worn-10"
 element = "obj:rand_chainbody_6_b"
 action = "worn Examine (equipment tab, torso)"
-outcome = "Shows the examine text \"A series of connected metal rings.\"."
-sources = ["c.rand_chainbody_6_b"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "content/647/scripts/player/scripts/equip.rs2:43"
+sources = []
 
 [[interactions]]
 id = "rand_chainbody_6_b-use-default"
@@ -4853,8 +5037,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -4864,8 +5048,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -4875,8 +5059,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -4885,8 +5069,8 @@ element = "obj:rand_platebody_6"
 action = "opheld3 Bind"
 outcome = "unknown"
 status = "unknown"
-impl_gap = "no [opheld3,rand_platebody_6] or [opheld3,_category] handler; the client shows 'Bind' and the engine does nothing (rs-engine/src/handlers/opheld.rs:228)"
 needs = "a 2011 source for this outcome"
+impl_gap = "no [opheld3,rand_platebody_6] or [opheld3,_category] handler; the client shows 'Bind' and the engine does nothing (rs-engine/src/handlers/opheld.rs:228)"
 sources = []
 
 [[interactions]]
@@ -4894,8 +5078,9 @@ id = "rand_platebody_6-examine-2"
 element = "obj:rand_platebody_6"
 action = "Examine (held, option 10)"
 outcome = "Shows the examine text \"Provides excellent protection.\"."
-sources = ["c.rand_platebody_6"]
-status = "settled"
+sources = ["w.rand_platebody_6"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -4912,8 +5097,9 @@ id = "rand_platebody_6-gexamine"
 element = "obj:rand_platebody_6"
 action = "Examine (ground)"
 outcome = "Shows the examine text \"Provides excellent protection.\"."
-sources = ["c.rand_platebody_6"]
-status = "settled"
+sources = ["w.rand_platebody_6"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -4930,8 +5116,9 @@ id = "rand_platebody_6-worn-10"
 element = "obj:rand_platebody_6"
 action = "worn Examine (equipment tab, torso)"
 outcome = "Shows the examine text \"Provides excellent protection.\"."
-sources = ["c.rand_platebody_6"]
-status = "settled"
+sources = ["w.rand_platebody_6"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:43"
 
 [[interactions]]
@@ -4961,8 +5148,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -4972,8 +5159,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -4983,8 +5170,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -5014,18 +5201,19 @@ action = "opheld5 Destroy, confirm No"
 outcome = "unknown"
 status = "unknown"
 note = "ours: interface closes, item kept"
-impl = "content/647/scripts/player/scripts/drop.rs2:41"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/drop.rs2:41"
 sources = []
 
 [[interactions]]
 id = "rand_platebody_6_b-examine"
 element = "obj:rand_platebody_6_b"
 action = "Examine (held, option 10)"
-outcome = "Shows the examine text \"Provides excellent protection.\"."
-sources = ["c.rand_platebody_6_b"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
+sources = []
 
 [[interactions]]
 id = "rand_platebody_6_b-take"
@@ -5040,10 +5228,11 @@ impl = "content/647/scripts/player/scripts/pickup.rs2:6"
 id = "rand_platebody_6_b-gexamine"
 element = "obj:rand_platebody_6_b"
 action = "Examine (ground)"
-outcome = "Shows the examine text \"Provides excellent protection.\"."
-sources = ["c.rand_platebody_6_b"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "rs-engine/src/handlers/opobj.rs:97"
+sources = []
 
 [[interactions]]
 id = "rand_platebody_6_b-worn-1"
@@ -5058,10 +5247,11 @@ impl = "content/647/scripts/player/scripts/equip.rs2:42"
 id = "rand_platebody_6_b-worn-10"
 element = "obj:rand_platebody_6_b"
 action = "worn Examine (equipment tab, torso)"
-outcome = "Shows the examine text \"Provides excellent protection.\"."
-sources = ["c.rand_platebody_6_b"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "content/647/scripts/player/scripts/equip.rs2:43"
+sources = []
 
 [[interactions]]
 id = "rand_platebody_6_b-use-default"
@@ -5090,8 +5280,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -5101,8 +5291,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -5112,8 +5302,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -5121,8 +5311,9 @@ id = "macro_digger_shirt-examine-2"
 element = "obj:macro_digger_shirt"
 action = "Examine (held, option 10)"
 outcome = "Shows the examine text \"Aside from the braaaains on the lapel, it's still quite good.\"."
-sources = ["c.macro_digger_shirt"]
-status = "settled"
+sources = ["w.macro_digger_shirt"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -5139,8 +5330,9 @@ id = "macro_digger_shirt-gexamine"
 element = "obj:macro_digger_shirt"
 action = "Examine (ground)"
 outcome = "Shows the examine text \"Aside from the braaaains on the lapel, it's still quite good.\"."
-sources = ["c.macro_digger_shirt"]
-status = "settled"
+sources = ["w.macro_digger_shirt"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -5157,8 +5349,9 @@ id = "macro_digger_shirt-worn-10"
 element = "obj:macro_digger_shirt"
 action = "worn Examine (equipment tab, torso)"
 outcome = "Shows the examine text \"Aside from the braaaains on the lapel, it's still quite good.\"."
-sources = ["c.macro_digger_shirt"]
-status = "settled"
+sources = ["w.macro_digger_shirt"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:43"
 
 [[interactions]]
@@ -5188,8 +5381,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -5199,8 +5392,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -5210,8 +5403,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -5219,8 +5412,9 @@ id = "pvpw_robe_top-examine-2"
 element = "obj:pvpw_robe_top"
 action = "Examine (held, option 10)"
 outcome = "Shows the examine text \"This item degrades in combat, and will turn to dust.\"."
-sources = ["c.pvpw_robe_top"]
-status = "settled"
+sources = ["w.pvpw_robe_top"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -5237,8 +5431,9 @@ id = "pvpw_robe_top-gexamine"
 element = "obj:pvpw_robe_top"
 action = "Examine (ground)"
 outcome = "Shows the examine text \"This item degrades in combat, and will turn to dust.\"."
-sources = ["c.pvpw_robe_top"]
-status = "settled"
+sources = ["w.pvpw_robe_top"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -5255,8 +5450,9 @@ id = "pvpw_robe_top-worn-10"
 element = "obj:pvpw_robe_top"
 action = "worn Examine (equipment tab, torso)"
 outcome = "Shows the examine text \"This item degrades in combat, and will turn to dust.\"."
-sources = ["c.pvpw_robe_top"]
-status = "settled"
+sources = ["w.pvpw_robe_top"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:43"
 
 [[interactions]]
@@ -5286,8 +5482,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -5297,8 +5493,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpos
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -5308,8 +5504,8 @@ action = "opheld2 Wear when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -5339,18 +5535,19 @@ action = "opheld5 Destroy, confirm No"
 outcome = "unknown"
 status = "unknown"
 note = "ours: interface closes, item kept"
-impl = "content/647/scripts/player/scripts/drop.rs2:41"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/drop.rs2:41"
 sources = []
 
 [[interactions]]
 id = "pvpw_robe_top_used-examine"
 element = "obj:pvpw_robe_top_used"
 action = "Examine (held, option 10)"
-outcome = "Shows the examine text \"This item degrades in combat, and will turn to dust.\"."
-sources = ["c.pvpw_robe_top_used"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
+sources = []
 
 [[interactions]]
 id = "pvpw_robe_top_used-take"
@@ -5365,10 +5562,11 @@ impl = "content/647/scripts/player/scripts/pickup.rs2:6"
 id = "pvpw_robe_top_used-gexamine"
 element = "obj:pvpw_robe_top_used"
 action = "Examine (ground)"
-outcome = "Shows the examine text \"This item degrades in combat, and will turn to dust.\"."
-sources = ["c.pvpw_robe_top_used"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "rs-engine/src/handlers/opobj.rs:97"
+sources = []
 
 [[interactions]]
 id = "pvpw_robe_top_used-worn-1"
@@ -5383,10 +5581,11 @@ impl = "content/647/scripts/player/scripts/equip.rs2:42"
 id = "pvpw_robe_top_used-worn-10"
 element = "obj:pvpw_robe_top_used"
 action = "worn Examine (equipment tab, torso)"
-outcome = "Shows the examine text \"This item degrades in combat, and will turn to dust.\"."
-sources = ["c.pvpw_robe_top_used"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "content/647/scripts/player/scripts/equip.rs2:43"
+sources = []
 
 [[interactions]]
 id = "pvpw_robe_top_used-use-default"

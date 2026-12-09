@@ -35,19 +35,39 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Rook after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "rand_surface_rook-identity"
 section = "identity"
-claim = "name 'Rook'; examine 'You're being watched.'; ops: none; size 1; wander 0"
+claim = "name 'Rook'; ops: none; size 1"
 sources = ["c-rand_surface_rook"]
 status = "settled"
 
 [[facts]]
+id = "rand_surface_rook-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "rand_surface_rook-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"You're being watched.\""
+needs = "a 2011 source for the examine text"
+sources = []
+
+[[facts]]
 id = "rand_surface_rook-spawns"
 section = "spawns"
-claim = "7 spawn(s) in maps/n*.jm2 (level x,z): L0 2035,5044; L0 3382,3617; L0 3396,3614; L0 3406,3631; L0 3417,3644; L0 3474,3691; L0 3497,3697"
-sources = ["c-rand_surface_rook"]
-status = "settled"
+claim = "Where rand_surface_rook spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 7 spawn(s) in our maps/n*.jm2 (level x,z): L0 2035,5044; L0 3382,3617; L0 3396,3614; L0 3406,3631; L0 3417,3644; L0 3474,3691; L0 3497,3697; rs-pack also packs the n group of square(s) 54_57 into the client maps archive (listed in pack/map.pack), and those group ids come from the 2011 cache index, but the text was committed in the 647 import and is not checked against the 2011 data"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []

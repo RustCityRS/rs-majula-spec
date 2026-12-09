@@ -122,7 +122,7 @@ url = "https://wiki.runescape.tylertelis.com/index.php?oldid=561266"
 [[facts]]
 id = "trident_master-id"
 section = "identity"
-claim = "name \"Penance master trident\"; examine \"A mage weapon made from the carcasses of Penance creatures .\"; members; cost 130000; tradeable no."
+claim = "name \"Penance master trident\"; members; cost 130000."
 sources = ["c.trident_master"]
 status = "settled"
 ref = "obj:trident_master"
@@ -137,18 +137,20 @@ status = "settled"
 [[facts]]
 id = "trident_master-examine"
 section = "identity"
-claim = "Examine text."
-status = "conflict"
-needs = "a dated recording of the examine text"
-sources = []
-
-[[facts.alternatives]]
-claim = "\"A mage weapon made from the carcasses of Penance creatures .\" (cache desc)"
-sources = ["c.trident_master"]
-
-[[facts.alternatives]]
-claim = "\"A mage weapon made from the carcasses of Penance creatures (upgraded)\""
+claim = "Examine text \"A mage weapon made from the carcasses of Penance creatures\"."
 sources = ["w.trident_master"]
+status = "single"
+note = "647 server desc (not a 2011 source) is \"A mage weapon made from the carcasses of Penance creatures .\": the same words with different case or punctuation. The 2011 wiki writes \"A mage weapon made from the carcasses of Penance creatures (upgraded)\"; the bracketed end is the wiki's own annotation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
+id = "trident_master-tradeable"
+section = "identity"
+claim = "Tradeable: Yes."
+sources = ["w.trident_master"]
+status = "single"
+note = "IMPL BUG: 647 server config tradeable is no; the 2011 wiki says Yes."
+needs = "a second 2011 source for tradeability (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "trident_master-ops"
@@ -160,9 +162,11 @@ status = "settled"
 [[facts]]
 id = "trident_master-wear"
 section = "items"
-claim = "Worn in wearpos righthand."
-sources = ["c.trident_master"]
-status = "settled"
+claim = "Equipment slot: weapon."
+sources = ["wb.trident_master"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos righthand"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "trident_master-req"
@@ -175,37 +179,48 @@ note = "IMPL GAP: no levelrequire tier handler for [opheld2,trident_master]; the
 [[facts]]
 id = "trident_master-bonus"
 section = "bonuses"
-claim = "Equipment bonuses."
-status = "conflict"
-needs = "a dated recording of the equipment screen, or the 2011 examine/stats on RuneHQ"
-sources = []
-
-[[facts.alternatives]]
-claim = "Bonuses: none. (cache params; attackrate in ticks)"
-sources = ["c.trident_master"]
-
-[[facts.alternatives]]
-claim = "Wiki bonuses differ: stabattack wiki 63 vs cache 0; slashattack wiki -1 vs cache 0; crushattack wiki 28 vs cache 0; magicattack wiki 17 vs cache 0; stabdefence wiki 2 vs cache 0; slashdefence wiki 3 vs cache 0; crushdefence wiki 1 vs cache 0; magicdefence wiki 17 vs cache 0; strengthbonus wiki 65 vs cache 0"
+claim = "Bonuses (2011 wiki Infobox Bonuses): stabattack +63, slashattack -1, crushattack +28, magicattack +17, stabdefence +2, slashdefence +3, crushdefence +1, magicdefence +17, strengthbonus +65; all others 0."
 sources = ["wb.trident_master"]
+status = "single"
+note = "IMPL BUG: 647 gives no bonuses; the 2011 cache holds none for this item (the 2011 server held them)."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
 id = "trident_master-weapon"
 section = "combat"
-claim = "Weapon: styles Jab (Accurate / Stab / Attack XP); Swipe (Aggressive / Slash / Strength XP); Fend (Defensive / Crush / Defence XP); attack rate: param default (4 ticks)."
+claim = "Weapon: styles Jab (Accurate / Stab / Attack XP); Swipe (Aggressive / Slash / Strength XP); Fend (Defensive / Crush / Defence XP)."
 sources = ["c.trident_master"]
 status = "settled"
+
+[[facts]]
+id = "trident_master-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate: param default (4 ticks)"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
 
 [[facts]]
 id = "trident_master-anim"
 section = "animations"
-claim = "render_emote bas_28; param_0 equip_staff."
+claim = "render_emote bas_28."
 sources = ["c.trident_master"]
 status = "settled"
 
 [[facts]]
+id = "trident_master-anim-config"
+section = "animations"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): param_0 equip_staff"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
+
+[[facts]]
 id = "trident-id"
 section = "identity"
-claim = "name \"Penance trident\"; examine \"A mage weapon made from the carcasses of Penance creatures.\"; members; cost 100000; tradeable no."
+claim = "name \"Penance trident\"; members; cost 100000."
 sources = ["c.trident"]
 status = "settled"
 ref = "obj:trident"
@@ -221,8 +236,18 @@ status = "settled"
 id = "trident-examine"
 section = "identity"
 claim = "Examine text \"A mage weapon made from the carcasses of Penance creatures.\"."
-sources = ["c.trident", "w.trident"]
-status = "settled"
+sources = ["w.trident"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
+id = "trident-tradeable"
+section = "identity"
+claim = "Tradeable: No."
+sources = ["w.trident"]
+status = "single"
+note = "647 server config (not a 2011 source): tradeable no"
+needs = "a second 2011 source for tradeability (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "trident-ops"
@@ -234,9 +259,11 @@ status = "settled"
 [[facts]]
 id = "trident-wear"
 section = "items"
-claim = "Worn in wearpos righthand."
-sources = ["c.trident"]
-status = "settled"
+claim = "Equipment slot: weapon."
+sources = ["wb.trident"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos righthand"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "trident-req"
@@ -249,37 +276,48 @@ note = "IMPL GAP: no levelrequire tier handler for [opheld2,trident]; the requir
 [[facts]]
 id = "trident-bonus"
 section = "bonuses"
-claim = "Equipment bonuses."
-status = "conflict"
-needs = "a dated recording of the equipment screen, or the 2011 examine/stats on RuneHQ"
-sources = []
-
-[[facts.alternatives]]
-claim = "Bonuses: none. (cache params; attackrate in ticks)"
-sources = ["c.trident"]
-
-[[facts.alternatives]]
-claim = "Wiki bonuses differ: magicattack wiki 17 vs cache 0; magicdefence wiki 17 vs cache 0; attackrate (default 4) wiki 5 (attack speed aspeed 5) vs cache 4"
+claim = "Bonuses (2011 wiki Infobox Bonuses): magicattack +17, magicdefence +17; all others 0. Attack speed (aspeed) 5."
 sources = ["wb.trident"]
+status = "single"
+note = "IMPL BUG: 647 gives no bonuses; the 2011 cache holds none for this item (the 2011 server held them). attackrate (default 4) 647 4 ticks, wiki aspeed 5."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
 id = "trident-weapon"
 section = "combat"
-claim = "Weapon: styles Jab (Accurate / Stab / Attack XP); Swipe (Aggressive / Slash / Strength XP); Fend (Defensive / Crush / Defence XP); attack rate: param default (4 ticks)."
+claim = "Weapon: styles Jab (Accurate / Stab / Attack XP); Swipe (Aggressive / Slash / Strength XP); Fend (Defensive / Crush / Defence XP)."
 sources = ["c.trident"]
 status = "settled"
+
+[[facts]]
+id = "trident-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate: param default (4 ticks)"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
 
 [[facts]]
 id = "trident-anim"
 section = "animations"
-claim = "render_emote bas_28; param_0 equip_staff."
+claim = "render_emote bas_28."
 sources = ["c.trident"]
 status = "settled"
 
 [[facts]]
+id = "trident-anim-config"
+section = "animations"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): param_0 equip_staff"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
+
+[[facts]]
 id = "staff_of_light-id"
 section = "identity"
-claim = "name \"Staff of light\"; examine \"Humming with power.\"; members; cost 95000; stockmarket yes."
+claim = "name \"Staff of light\"; members; cost 95000; stockmarket yes."
 sources = ["c.staff_of_light"]
 status = "settled"
 ref = "obj:staff_of_light"
@@ -295,8 +333,9 @@ status = "settled"
 id = "staff_of_light-examine"
 section = "identity"
 claim = "Examine text \"Humming with power.\"."
-sources = ["c.staff_of_light", "w.staff_of_light"]
-status = "settled"
+sources = ["w.staff_of_light"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "staff_of_light-ops"
@@ -315,9 +354,11 @@ status = "settled"
 [[facts]]
 id = "staff_of_light-wear"
 section = "items"
-claim = "Worn in wearpos righthand."
-sources = ["c.staff_of_light"]
-status = "settled"
+claim = "Equipment slot: weapon."
+sources = ["wb.staff_of_light"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos righthand"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "staff_of_light-req"
@@ -330,37 +371,48 @@ note = "IMPL GAP: no levelrequire tier handler for [opheld2,staff_of_light]; the
 [[facts]]
 id = "staff_of_light-bonus"
 section = "bonuses"
-claim = "Equipment bonuses."
-status = "conflict"
-needs = "a dated recording of the equipment screen, or the 2011 examine/stats on RuneHQ"
-sources = []
-
-[[facts.alternatives]]
-claim = "Bonuses: none. (cache params; attackrate in ticks)"
-sources = ["c.staff_of_light"]
-
-[[facts.alternatives]]
-claim = "Wiki bonuses differ: stabattack wiki 55 vs cache 0; slashattack wiki 70 vs cache 0; magicattack wiki 17 vs cache 0; slashdefence wiki 3 vs cache 0; crushdefence wiki 2 vs cache 0; magicdefence wiki 17 vs cache 0; strengthbonus wiki 72 vs cache 0; attackrate (default 4) wiki 5 (attack speed aspeed 5) vs cache 4"
+claim = "Bonuses (2011 wiki Infobox Bonuses): stabattack +55, slashattack +70, magicattack +17, slashdefence +3, crushdefence +2, magicdefence +17, strengthbonus +72; all others 0. Attack speed (aspeed) 5."
 sources = ["wb.staff_of_light"]
+status = "single"
+note = "IMPL BUG: 647 gives no bonuses; the 2011 cache holds none for this item (the 2011 server held them). attackrate (default 4) 647 4 ticks, wiki aspeed 5."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
 id = "staff_of_light-weapon"
 section = "combat"
-claim = "Weapon: styles Jab (Accurate / Stab / Attack XP); Swipe (Aggressive / Slash / Strength XP); Fend (Defensive / Crush / Defence XP); attack rate: param default (4 ticks)."
+claim = "Weapon: styles Jab (Accurate / Stab / Attack XP); Swipe (Aggressive / Slash / Strength XP); Fend (Defensive / Crush / Defence XP)."
 sources = ["c.staff_of_light"]
 status = "settled"
+
+[[facts]]
+id = "staff_of_light-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate: param default (4 ticks)"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
 
 [[facts]]
 id = "staff_of_light-anim"
 section = "animations"
-claim = "render_emote bas_28; param_0 equip_staff."
+claim = "render_emote bas_28."
 sources = ["c.staff_of_light"]
 status = "settled"
 
 [[facts]]
+id = "staff_of_light-anim-config"
+section = "animations"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): param_0 equip_staff"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
+
+[[facts]]
 id = "hunting_teasing_stick-id"
 section = "identity"
-claim = "name \"Teasing stick\"; examine \"Reduces the risk of hand severage when poking large, vicious carnivores.\"; members; cost 60; stockmarket yes."
+claim = "name \"Teasing stick\"; members; cost 60; stockmarket yes."
 sources = ["c.hunting_teasing_stick"]
 status = "settled"
 ref = "obj:hunting_teasing_stick"
@@ -376,8 +428,9 @@ status = "settled"
 id = "hunting_teasing_stick-examine"
 section = "identity"
 claim = "Examine text \"Reduces the risk of hand severage when poking large, vicious carnivores.\"."
-sources = ["c.hunting_teasing_stick", "w.hunting_teasing_stick"]
-status = "settled"
+sources = ["w.hunting_teasing_stick"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "hunting_teasing_stick-ops"
@@ -396,16 +449,27 @@ status = "settled"
 [[facts]]
 id = "hunting_teasing_stick-wear"
 section = "items"
-claim = "Worn in wearpos righthand."
-sources = ["c.hunting_teasing_stick"]
-status = "settled"
+claim = "Equipment slot."
+status = "unknown"
+note = "647 server config (not a 2011 source): wearpos righthand"
+needs = "a 2011 source for the equipment slot"
+sources = []
 
 [[facts]]
 id = "hunting_teasing_stick-weapon"
 section = "combat"
-claim = "Weapon: styles Jab (Controlled / Stab / Shared XP); Swipe (Aggressive / Slash / Strength XP); Fend (Defensive / Stab / Defence XP); attack rate: param default (4 ticks)."
+claim = "Weapon: styles Jab (Controlled / Stab / Shared XP); Swipe (Aggressive / Slash / Strength XP); Fend (Defensive / Stab / Defence XP)."
 sources = ["c.hunting_teasing_stick"]
 status = "settled"
+
+[[facts]]
+id = "hunting_teasing_stick-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate: param default (4 ticks)"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
 
 [[facts]]
 id = "hunting_teasing_stick-light"
@@ -417,7 +481,7 @@ status = "settled"
 [[facts]]
 id = "white_halberd-id"
 section = "identity"
-claim = "name \"White halberd\"; examine \"A white halberd.\"; members; cost 1920; stockmarket yes."
+claim = "name \"White halberd\"; members; cost 1920; stockmarket yes."
 sources = ["c.white_halberd"]
 status = "settled"
 ref = "obj:white_halberd"
@@ -433,8 +497,9 @@ status = "settled"
 id = "white_halberd-examine"
 section = "identity"
 claim = "Examine text \"A white halberd.\"."
-sources = ["c.white_halberd", "w.white_halberd"]
-status = "settled"
+sources = ["w.white_halberd"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "white_halberd-ops"
@@ -453,9 +518,11 @@ status = "settled"
 [[facts]]
 id = "white_halberd-wear"
 section = "items"
-claim = "Worn in wearpos righthand."
-sources = ["c.white_halberd"]
-status = "settled"
+claim = "Equipment slot: 2h."
+sources = ["wb.white_halberd"]
+status = "single"
+note = "IMPL BUG: 647 server config has wearpos righthand; the 2011 wiki slot is 2h."
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "white_halberd-req"
@@ -468,23 +535,43 @@ note = "IMPL GAP: no levelrequire tier handler for [opheld2,white_halberd]; the 
 [[facts]]
 id = "white_halberd-bonus"
 section = "bonuses"
-claim = "Bonuses: stabattack 19, slashattack 25, magicattack -4, strengthbonus 20, stabdefence -1, slashdefence 2, crushdefence 3, prayerbonus 1. Matches the 2011 wiki Infobox Bonuses for these fields."
-sources = ["c.white_halberd", "wb.white_halberd"]
-status = "settled"
+claim = "Bonuses (2011 wiki Infobox Bonuses): stabattack +19, slashattack +25, magicattack -4, stabdefence -1, slashdefence +2, crushdefence +3, strengthbonus +20, prayerbonus +1; all others 0. Attack speed (aspeed) 3."
+sources = ["wb.white_halberd"]
+status = "single"
+note = "647 server config (not a 2011 source): stabattack 19, slashattack 25, magicattack -4, strengthbonus 20, stabdefence -1, slashdefence 2, crushdefence 3, prayerbonus 1 (matches the wiki)."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
 id = "white_halberd-weapon"
 section = "combat"
-claim = "Weapon: styles Jab (Controlled / Stab / Shared XP); Swipe (Aggressive / Slash / Strength XP); Fend (Defensive / Stab / Defence XP); attack rate 7 ticks; attack range 2."
+claim = "Weapon: styles Jab (Controlled / Stab / Shared XP); Swipe (Aggressive / Slash / Strength XP); Fend (Defensive / Stab / Defence XP)."
 sources = ["c.white_halberd"]
 status = "settled"
 
 [[facts]]
+id = "white_halberd-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate 7 ticks; attack range 2"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
+
+[[facts]]
 id = "white_halberd-anim"
 section = "animations"
-claim = "render_emote bas_28; param_0 equip_sword."
+claim = "render_emote bas_28."
 sources = ["c.white_halberd"]
 status = "settled"
+
+[[facts]]
+id = "white_halberd-anim-config"
+section = "animations"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): param_0 equip_sword"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
 
 [[facts]]
 id = "white_halberd-anim-gap"
@@ -512,8 +599,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -523,8 +610,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -534,17 +621,18 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
 id = "trident_master-examine-2"
 element = "obj:trident_master"
 action = "Examine (held, option 10)"
-outcome = "Shows the examine text \"A mage weapon made from the carcasses of Penance creatures .\"."
-sources = ["c.trident_master"]
-status = "settled"
+outcome = "Shows the examine text \"A mage weapon made from the carcasses of Penance creatures\"."
+sources = ["w.trident_master"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -560,9 +648,10 @@ impl = "content/647/scripts/player/scripts/pickup.rs2:6"
 id = "trident_master-gexamine"
 element = "obj:trident_master"
 action = "Examine (ground)"
-outcome = "Shows the examine text \"A mage weapon made from the carcasses of Penance creatures .\"."
-sources = ["c.trident_master"]
-status = "settled"
+outcome = "Shows the examine text \"A mage weapon made from the carcasses of Penance creatures\"."
+sources = ["w.trident_master"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -578,9 +667,10 @@ impl = "content/647/scripts/player/scripts/equip.rs2:40"
 id = "trident_master-worn-10"
 element = "obj:trident_master"
 action = "worn Examine (equipment tab, righthand)"
-outcome = "Shows the examine text \"A mage weapon made from the carcasses of Penance creatures .\"."
-sources = ["c.trident_master"]
-status = "settled"
+outcome = "Shows the examine text \"A mage weapon made from the carcasses of Penance creatures\"."
+sources = ["w.trident_master"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]
@@ -610,8 +700,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -621,8 +711,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -632,8 +722,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -641,8 +731,9 @@ id = "trident-examine-2"
 element = "obj:trident"
 action = "Examine (held, option 10)"
 outcome = "Shows the examine text \"A mage weapon made from the carcasses of Penance creatures.\"."
-sources = ["c.trident"]
-status = "settled"
+sources = ["w.trident"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -659,8 +750,9 @@ id = "trident-gexamine"
 element = "obj:trident"
 action = "Examine (ground)"
 outcome = "Shows the examine text \"A mage weapon made from the carcasses of Penance creatures.\"."
-sources = ["c.trident"]
-status = "settled"
+sources = ["w.trident"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -677,8 +769,9 @@ id = "trident-worn-10"
 element = "obj:trident"
 action = "worn Examine (equipment tab, righthand)"
 outcome = "Shows the examine text \"A mage weapon made from the carcasses of Penance creatures.\"."
-sources = ["c.trident"]
-status = "settled"
+sources = ["w.trident"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]
@@ -708,8 +801,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -719,8 +812,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -730,8 +823,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -739,8 +832,9 @@ id = "staff_of_light-examine-2"
 element = "obj:staff_of_light"
 action = "Examine (held, option 10)"
 outcome = "Shows the examine text \"Humming with power.\"."
-sources = ["c.staff_of_light"]
-status = "settled"
+sources = ["w.staff_of_light"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -757,8 +851,9 @@ id = "staff_of_light-gexamine"
 element = "obj:staff_of_light"
 action = "Examine (ground)"
 outcome = "Shows the examine text \"Humming with power.\"."
-sources = ["c.staff_of_light"]
-status = "settled"
+sources = ["w.staff_of_light"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -775,8 +870,9 @@ id = "staff_of_light-worn-10"
 element = "obj:staff_of_light"
 action = "worn Examine (equipment tab, righthand)"
 outcome = "Shows the examine text \"Humming with power.\"."
-sources = ["c.staff_of_light"]
-status = "settled"
+sources = ["w.staff_of_light"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]
@@ -794,8 +890,9 @@ id = "hunting_teasing_stick-examine-2"
 element = "obj:hunting_teasing_stick"
 action = "Examine (held, option 10)"
 outcome = "Shows the examine text \"Reduces the risk of hand severage when poking large, vicious carnivores.\"."
-sources = ["c.hunting_teasing_stick"]
-status = "settled"
+sources = ["w.hunting_teasing_stick"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -812,8 +909,9 @@ id = "hunting_teasing_stick-gexamine"
 element = "obj:hunting_teasing_stick"
 action = "Examine (ground)"
 outcome = "Shows the examine text \"Reduces the risk of hand severage when poking large, vicious carnivores.\"."
-sources = ["c.hunting_teasing_stick"]
-status = "settled"
+sources = ["w.hunting_teasing_stick"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -830,8 +928,9 @@ id = "hunting_teasing_stick-worn-10"
 element = "obj:hunting_teasing_stick"
 action = "worn Examine (equipment tab, righthand)"
 outcome = "Shows the examine text \"Reduces the risk of hand severage when poking large, vicious carnivores.\"."
-sources = ["c.hunting_teasing_stick"]
-status = "settled"
+sources = ["w.hunting_teasing_stick"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]
@@ -861,8 +960,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -872,8 +971,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -883,8 +982,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -892,8 +991,9 @@ id = "white_halberd-examine-2"
 element = "obj:white_halberd"
 action = "Examine (held, option 10)"
 outcome = "Shows the examine text \"A white halberd.\"."
-sources = ["c.white_halberd"]
-status = "settled"
+sources = ["w.white_halberd"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -910,8 +1010,9 @@ id = "white_halberd-gexamine"
 element = "obj:white_halberd"
 action = "Examine (ground)"
 outcome = "Shows the examine text \"A white halberd.\"."
-sources = ["c.white_halberd"]
-status = "settled"
+sources = ["w.white_halberd"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -928,8 +1029,9 @@ id = "white_halberd-worn-10"
 element = "obj:white_halberd"
 action = "worn Examine (equipment tab, righthand)"
 outcome = "Shows the examine text \"A white halberd.\"."
-sources = ["c.white_halberd"]
-status = "settled"
+sources = ["w.white_halberd"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]

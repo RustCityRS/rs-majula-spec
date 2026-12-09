@@ -14,6 +14,20 @@ id = "c-swamp_candle_guy"
 kind = "cache"
 ref = "npc:swamp_candle_guy"
 
+[[sources]]
+id = "wiki-candle-seller-524430"
+kind = "wiki"
+ref = "Candle seller, revid 524430"
+date = "2011-05-18"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=524430"
+
+[[sources]]
+id = "wiki-game-controls-533770"
+kind = "wiki"
+ref = "Game controls, revid 533770"
+date = "2011-04-29"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=533770"
+
 [[facts]]
 id = "edge-aggression"
 section = "edge_cases"
@@ -25,40 +39,49 @@ sources = []
 [[facts]]
 id = "edge-multicombat"
 section = "edge_cases"
-claim = "How Candle seller behaves in multi-way combat, with several attackers and when its target logs out"
-status = "unknown"
-needs = "a dated 2011 source"
-sources = []
+claim = "The 647 cache gives no Attack option and no multinpc to npc:swamp_candle_guy (swamp_candle_guy: op1=Talk-to), so players cannot fight it and multi-way combat does not arise from player combat."
+status = "settled"
+sources = ["c-swamp_candle_guy"]
 
 [[facts]]
 id = "edge-respawn"
 section = "edge_cases"
-claim = "Observed 2011 respawn time of Candle seller after death"
-status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
-sources = []
+claim = "The 647 cache gives no Attack option and no multinpc to npc:swamp_candle_guy (swamp_candle_guy: op1=Talk-to), so players cannot fight it and a respawn after being killed does not arise from player combat."
+status = "settled"
+sources = ["c-swamp_candle_guy"]
 
 [[facts]]
 id = "swamp_candle_guy-identity"
 section = "identity"
-claim = "name 'Candle seller'; examine 'Has an odd smell about him.'; ops: 1=Talk-to; size 1"
+claim = "name 'Candle seller'; ops: 1=Talk-to; size 1"
 sources = ["c-swamp_candle_guy"]
 status = "settled"
 
 [[facts]]
+id = "swamp_candle_guy-examine"
+section = "identity"
+claim = "2011 wiki infobox examine for Candle seller: \"He has an odd smell about him.\""
+status = "single"
+note = "647 server desc (not a 2011 source): \"Has an odd smell about him.\"; IMPL MISMATCH: differs from the wiki"
+needs = "a dated 2011 recording or Wayback page showing this examine text"
+sources = ["wiki-candle-seller-524430"]
+
+[[facts]]
 id = "swamp_candle_guy-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 3170,3176"
-sources = ["c-swamp_candle_guy"]
-status = "settled"
+claim = "2011 wiki Candle seller location: Lumbridge Swamp, near the entrance to the Lumbridge Swamp Caves"
+status = "single"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 3170,3176"
+needs = "tile coordinates: a dated 2011 recording or map of the spawn"
+sources = ["wiki-candle-seller-524430"]
 
 [[interactions]]
 id = "swamp_candle_guy-op1"
 element = "npc:swamp_candle_guy"
 action = "op1 Talk-to"
-outcome = "unknown"
-status = "unknown"
+outcome = "The cache gives this npc a Talk-to option. The wiki \"Game controls\" page lists \"Talk to\" as the click on an NPC and says responses to NPCs are \"selected from a menu\". The dialogue lines have no 2011 source here."
+status = "settled"
 note = "cache op1=Talk-to; our handler [opnpc1,swamp_candle_guy]"
-needs = "a 2011 source showing what 'Talk-to' on this npc did"
 impl = "content/647/scripts/areas/area_lumbridge/scripts/candle_seller.rs2:1"
-sources = []
+sources = ["wiki-game-controls-533770", "c-swamp_candle_guy"]
+

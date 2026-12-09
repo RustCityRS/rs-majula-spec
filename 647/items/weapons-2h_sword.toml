@@ -160,7 +160,7 @@ url = "https://wiki.runescape.tylertelis.com/index.php?oldid=555307"
 [[facts]]
 id = "adamant_2h_sword-id"
 section = "identity"
-claim = "name \"Adamant 2h sword\"; examine \"An adamant 2h sword.\"; free-to-play; cost 6400; weight 9lb; stockmarket yes; category weapon_2h_sword."
+claim = "name \"Adamant 2h sword\"; free-to-play; cost 6400; stockmarket yes."
 sources = ["c.adamant_2h_sword"]
 status = "settled"
 ref = "obj:adamant_2h_sword"
@@ -175,18 +175,20 @@ status = "settled"
 [[facts]]
 id = "adamant_2h_sword-examine"
 section = "identity"
-claim = "Examine text."
-status = "conflict"
-needs = "a dated recording of the examine text"
-sources = []
-
-[[facts.alternatives]]
-claim = "\"An adamant 2h sword.\" (cache desc)"
-sources = ["c.adamant_2h_sword"]
-
-[[facts.alternatives]]
-claim = "\"A two-handed sword.\""
+claim = "Examine text \"A two-handed sword.\"."
 sources = ["w.adamant_2h_sword"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"An adamant 2h sword.\"; the 2011 wiki writes \"A two-handed sword.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
+id = "adamant_2h_sword-weight"
+section = "identity"
+claim = "Weighs 4 kg."
+sources = ["w.adamant_2h_sword"]
+status = "single"
+note = "647 server config (not a 2011 source): weight 9lb"
+needs = "a second 2011 source for the weight (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "adamant_2h_sword-ops"
@@ -205,9 +207,11 @@ status = "settled"
 [[facts]]
 id = "adamant_2h_sword-wear"
 section = "items"
-claim = "Worn in wearpos righthand, wearpos2 lefthand."
-sources = ["c.adamant_2h_sword"]
-status = "settled"
+claim = "Equipment slot: 2h."
+sources = ["wb.adamant_2h_sword"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos righthand, wearpos2 lefthand"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "adamant_2h_sword-req"
@@ -219,28 +223,48 @@ status = "settled"
 [[facts]]
 id = "adamant_2h_sword-bonus"
 section = "bonuses"
-claim = "Bonuses: stabattack -4, slashattack 43, crushattack 30, magicattack -4, strengthbonus 44, rangedefence -1. Matches the 2011 wiki Infobox Bonuses for these fields."
-sources = ["c.adamant_2h_sword", "wb.adamant_2h_sword"]
-status = "settled"
+claim = "Bonuses (2011 wiki Infobox Bonuses): stabattack -4, slashattack +43, crushattack +30, magicattack -4, rangedefence -1, strengthbonus +44; all others 0. Attack speed (aspeed) 3."
+sources = ["wb.adamant_2h_sword"]
+status = "single"
+note = "647 server config (not a 2011 source): stabattack -4, slashattack 43, crushattack 30, magicattack -4, strengthbonus 44, rangedefence -1 (matches the wiki)."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
 id = "adamant_2h_sword-weapon"
 section = "combat"
-claim = "Weapon: styles Chop (Accurate / Slash / Attack XP); Slash (Aggressive / Slash / Strength XP); Smash (Aggressive / Crush / Strength XP); Block (Defensive / Slash / Defence XP); attack rate 7 ticks."
+claim = "Weapon: styles Chop (Accurate / Slash / Attack XP); Slash (Aggressive / Slash / Strength XP); Smash (Aggressive / Crush / Strength XP); Block (Defensive / Slash / Defence XP)."
 sources = ["c.adamant_2h_sword"]
 status = "settled"
+
+[[facts]]
+id = "adamant_2h_sword-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate 7 ticks"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
 
 [[facts]]
 id = "adamant_2h_sword-anim"
 section = "animations"
-claim = "slashattack_anim human_dhsword_slash; crushattack_anim human_dhsword_chop; defend_anim human_sword_def; render_emote bas_124; slash_sound 2H_slash; crush_sound 2H_crush; param_0 equip_sword."
+claim = "render_emote bas_124."
 sources = ["c.adamant_2h_sword"]
 status = "settled"
 
 [[facts]]
+id = "adamant_2h_sword-anim-config"
+section = "animations"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): slashattack_anim human_dhsword_slash; crushattack_anim human_dhsword_chop; defend_anim human_sword_def; slash_sound 2H_slash; crush_sound 2H_crush; param_0 equip_sword"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
+
+[[facts]]
 id = "black_2h_sword-id"
 section = "identity"
-claim = "name \"Black 2h sword\"; examine \"A two handed sword.\"; free-to-play; cost 1920; weight 8lb; stockmarket yes; category weapon_2h_sword."
+claim = "name \"Black 2h sword\"; free-to-play; cost 1920; stockmarket yes."
 sources = ["c.black_2h_sword"]
 status = "settled"
 ref = "obj:black_2h_sword"
@@ -255,9 +279,20 @@ status = "settled"
 [[facts]]
 id = "black_2h_sword-examine"
 section = "identity"
-claim = "Examine text \"A two handed sword.\" (cache desc); the 2011 wiki writes \"A two-handed sword.\", the same words with different case or punctuation."
-sources = ["c.black_2h_sword", "w.black_2h_sword"]
-status = "settled"
+claim = "Examine text \"A two-handed sword.\"."
+sources = ["w.black_2h_sword"]
+status = "single"
+note = "647 server desc (not a 2011 source) is \"A two handed sword.\": the same words with different case or punctuation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
+id = "black_2h_sword-weight"
+section = "identity"
+claim = "Weighs 3 kg."
+sources = ["w.black_2h_sword"]
+status = "single"
+note = "IMPL BUG: 647 server config weight is 8lb (3.62874 kg); the 2011 wiki gives 3 kg."
+needs = "a second 2011 source for the weight (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "black_2h_sword-ops"
@@ -276,9 +311,11 @@ status = "settled"
 [[facts]]
 id = "black_2h_sword-wear"
 section = "items"
-claim = "Worn in wearpos righthand, wearpos2 lefthand."
-sources = ["c.black_2h_sword"]
-status = "settled"
+claim = "Equipment slot: 2h."
+sources = ["wb.black_2h_sword"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos righthand, wearpos2 lefthand"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "black_2h_sword-req"
@@ -290,28 +327,48 @@ status = "settled"
 [[facts]]
 id = "black_2h_sword-bonus"
 section = "bonuses"
-claim = "Bonuses: stabattack -4, slashattack 27, crushattack 21, magicattack -4, strengthbonus 26, rangedefence -1. Matches the 2011 wiki Infobox Bonuses for these fields."
-sources = ["c.black_2h_sword", "wb.black_2h_sword"]
-status = "settled"
+claim = "Bonuses (2011 wiki Infobox Bonuses): stabattack -4, slashattack +27, crushattack +21, magicattack -4, rangedefence -1, strengthbonus +26; all others 0. Attack speed (aspeed) 3."
+sources = ["wb.black_2h_sword"]
+status = "single"
+note = "647 server config (not a 2011 source): stabattack -4, slashattack 27, crushattack 21, magicattack -4, strengthbonus 26, rangedefence -1 (matches the wiki)."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
 id = "black_2h_sword-weapon"
 section = "combat"
-claim = "Weapon: styles Chop (Accurate / Slash / Attack XP); Slash (Aggressive / Slash / Strength XP); Smash (Aggressive / Crush / Strength XP); Block (Defensive / Slash / Defence XP); attack rate 7 ticks."
+claim = "Weapon: styles Chop (Accurate / Slash / Attack XP); Slash (Aggressive / Slash / Strength XP); Smash (Aggressive / Crush / Strength XP); Block (Defensive / Slash / Defence XP)."
 sources = ["c.black_2h_sword"]
 status = "settled"
+
+[[facts]]
+id = "black_2h_sword-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate 7 ticks"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
 
 [[facts]]
 id = "black_2h_sword-anim"
 section = "animations"
-claim = "slashattack_anim human_dhsword_slash; crushattack_anim human_dhsword_chop; defend_anim human_sword_def; render_emote bas_124; slash_sound 2H_slash; crush_sound 2H_crush; param_0 equip_sword."
+claim = "render_emote bas_124."
 sources = ["c.black_2h_sword"]
 status = "settled"
 
 [[facts]]
+id = "black_2h_sword-anim-config"
+section = "animations"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): slashattack_anim human_dhsword_slash; crushattack_anim human_dhsword_chop; defend_anim human_sword_def; slash_sound 2H_slash; crush_sound 2H_crush; param_0 equip_sword"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
+
+[[facts]]
 id = "bronze_2h_sword-id"
 section = "identity"
-claim = "name \"Bronze 2h sword\"; examine \"A two handed sword.\"; free-to-play; cost 80; weight 8lb; stockmarket yes; category weapon_2h_sword."
+claim = "name \"Bronze 2h sword\"; free-to-play; cost 80; stockmarket yes."
 sources = ["c.bronze_2h_sword"]
 status = "settled"
 ref = "obj:bronze_2h_sword"
@@ -326,9 +383,20 @@ status = "settled"
 [[facts]]
 id = "bronze_2h_sword-examine"
 section = "identity"
-claim = "Examine text \"A two handed sword.\" (cache desc); the 2011 wiki writes \"A two-handed sword.\", the same words with different case or punctuation."
-sources = ["c.bronze_2h_sword", "w.bronze_2h_sword"]
-status = "settled"
+claim = "Examine text \"A two-handed sword.\"."
+sources = ["w.bronze_2h_sword"]
+status = "single"
+note = "647 server desc (not a 2011 source) is \"A two handed sword.\": the same words with different case or punctuation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
+id = "bronze_2h_sword-weight"
+section = "identity"
+claim = "Weighs 3.6 kg."
+sources = ["w.bronze_2h_sword"]
+status = "single"
+note = "647 server config (not a 2011 source): weight 8lb"
+needs = "a second 2011 source for the weight (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "bronze_2h_sword-ops"
@@ -347,35 +415,57 @@ status = "settled"
 [[facts]]
 id = "bronze_2h_sword-wear"
 section = "items"
-claim = "Worn in wearpos righthand, wearpos2 lefthand."
-sources = ["c.bronze_2h_sword"]
-status = "settled"
+claim = "Equipment slot: 2h."
+sources = ["wb.bronze_2h_sword"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos righthand, wearpos2 lefthand"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "bronze_2h_sword-bonus"
 section = "bonuses"
-claim = "Bonuses: stabattack -4, slashattack 9, crushattack 8, magicattack -4, strengthbonus 10, rangedefence -1. Matches the 2011 wiki Infobox Bonuses for these fields."
-sources = ["c.bronze_2h_sword", "wb.bronze_2h_sword"]
-status = "settled"
+claim = "Bonuses (2011 wiki Infobox Bonuses): stabattack -4, slashattack +9, crushattack +8, magicattack -4, rangedefence -1, strengthbonus +10; all others 0. Attack speed (aspeed) 3."
+sources = ["wb.bronze_2h_sword"]
+status = "single"
+note = "647 server config (not a 2011 source): stabattack -4, slashattack 9, crushattack 8, magicattack -4, strengthbonus 10, rangedefence -1 (matches the wiki)."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
 id = "bronze_2h_sword-weapon"
 section = "combat"
-claim = "Weapon: styles Chop (Accurate / Slash / Attack XP); Slash (Aggressive / Slash / Strength XP); Smash (Aggressive / Crush / Strength XP); Block (Defensive / Slash / Defence XP); attack rate 7 ticks."
+claim = "Weapon: styles Chop (Accurate / Slash / Attack XP); Slash (Aggressive / Slash / Strength XP); Smash (Aggressive / Crush / Strength XP); Block (Defensive / Slash / Defence XP)."
 sources = ["c.bronze_2h_sword"]
 status = "settled"
+
+[[facts]]
+id = "bronze_2h_sword-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate 7 ticks"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
 
 [[facts]]
 id = "bronze_2h_sword-anim"
 section = "animations"
-claim = "slashattack_anim human_dhsword_slash; crushattack_anim human_dhsword_chop; defend_anim human_sword_def; render_emote bas_124; slash_sound 2H_slash; crush_sound 2H_crush; param_0 equip_sword."
+claim = "render_emote bas_124."
 sources = ["c.bronze_2h_sword"]
 status = "settled"
 
 [[facts]]
+id = "bronze_2h_sword-anim-config"
+section = "animations"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): slashattack_anim human_dhsword_slash; crushattack_anim human_dhsword_chop; defend_anim human_sword_def; slash_sound 2H_slash; crush_sound 2H_crush; param_0 equip_sword"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
+
+[[facts]]
 id = "iron_2h_sword-id"
 section = "identity"
-claim = "name \"Iron 2h sword\"; examine \"A two handed sword.\"; free-to-play; cost 280; weight 8lb; stockmarket yes; category weapon_2h_sword."
+claim = "name \"Iron 2h sword\"; free-to-play; cost 280; stockmarket yes."
 sources = ["c.iron_2h_sword"]
 status = "settled"
 ref = "obj:iron_2h_sword"
@@ -391,8 +481,18 @@ status = "settled"
 id = "iron_2h_sword-examine"
 section = "identity"
 claim = "Examine text \"A two handed sword.\"."
-sources = ["c.iron_2h_sword", "w.iron_2h_sword"]
-status = "settled"
+sources = ["w.iron_2h_sword"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
+id = "iron_2h_sword-weight"
+section = "identity"
+claim = "Weighs 3.6 kg."
+sources = ["w.iron_2h_sword"]
+status = "single"
+note = "647 server config (not a 2011 source): weight 8lb"
+needs = "a second 2011 source for the weight (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "iron_2h_sword-ops"
@@ -411,35 +511,57 @@ status = "settled"
 [[facts]]
 id = "iron_2h_sword-wear"
 section = "items"
-claim = "Worn in wearpos righthand, wearpos2 lefthand."
-sources = ["c.iron_2h_sword"]
-status = "settled"
+claim = "Equipment slot: 2h."
+sources = ["wb.iron_2h_sword"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos righthand, wearpos2 lefthand"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "iron_2h_sword-bonus"
 section = "bonuses"
-claim = "Bonuses: stabattack -4, slashattack 13, crushattack 10, magicattack -4, strengthbonus 14, rangedefence -1. Matches the 2011 wiki Infobox Bonuses for these fields."
-sources = ["c.iron_2h_sword", "wb.iron_2h_sword"]
-status = "settled"
+claim = "Bonuses (2011 wiki Infobox Bonuses): stabattack -4, slashattack +13, crushattack +10, magicattack -4, rangedefence -1, strengthbonus +14; all others 0. Attack speed (aspeed) 3."
+sources = ["wb.iron_2h_sword"]
+status = "single"
+note = "647 server config (not a 2011 source): stabattack -4, slashattack 13, crushattack 10, magicattack -4, strengthbonus 14, rangedefence -1 (matches the wiki)."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
 id = "iron_2h_sword-weapon"
 section = "combat"
-claim = "Weapon: styles Chop (Accurate / Slash / Attack XP); Slash (Aggressive / Slash / Strength XP); Smash (Aggressive / Crush / Strength XP); Block (Defensive / Slash / Defence XP); attack rate 7 ticks."
+claim = "Weapon: styles Chop (Accurate / Slash / Attack XP); Slash (Aggressive / Slash / Strength XP); Smash (Aggressive / Crush / Strength XP); Block (Defensive / Slash / Defence XP)."
 sources = ["c.iron_2h_sword"]
 status = "settled"
+
+[[facts]]
+id = "iron_2h_sword-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate 7 ticks"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
 
 [[facts]]
 id = "iron_2h_sword-anim"
 section = "animations"
-claim = "slashattack_anim human_dhsword_slash; crushattack_anim human_dhsword_chop; defend_anim human_sword_def; render_emote bas_124; slash_sound 2H_slash; crush_sound 2H_crush; param_0 equip_sword."
+claim = "render_emote bas_124."
 sources = ["c.iron_2h_sword"]
 status = "settled"
 
 [[facts]]
+id = "iron_2h_sword-anim-config"
+section = "animations"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): slashattack_anim human_dhsword_slash; crushattack_anim human_dhsword_chop; defend_anim human_sword_def; slash_sound 2H_slash; crush_sound 2H_crush; param_0 equip_sword"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
+
+[[facts]]
 id = "mithril_2h_sword-id"
 section = "identity"
-claim = "name \"Mithril 2h sword\"; examine \"A mithril 2h sword.\"; free-to-play; cost 2600; weight 7lb; stockmarket yes; category weapon_2h_sword."
+claim = "name \"Mithril 2h sword\"; free-to-play; cost 2600; stockmarket yes."
 sources = ["c.mithril_2h_sword"]
 status = "settled"
 ref = "obj:mithril_2h_sword"
@@ -454,18 +576,20 @@ status = "settled"
 [[facts]]
 id = "mithril_2h_sword-examine"
 section = "identity"
-claim = "Examine text."
-status = "conflict"
-needs = "a dated recording of the examine text"
-sources = []
-
-[[facts.alternatives]]
-claim = "\"A mithril 2h sword.\" (cache desc)"
-sources = ["c.mithril_2h_sword"]
-
-[[facts.alternatives]]
-claim = "\"A two-handed sword.\""
+claim = "Examine text \"A two-handed sword.\"."
 sources = ["w.mithril_2h_sword"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A mithril 2h sword.\"; the 2011 wiki writes \"A two-handed sword.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
+id = "mithril_2h_sword-weight"
+section = "identity"
+claim = "Weighs 3.1 kg."
+sources = ["w.mithril_2h_sword"]
+status = "single"
+note = "IMPL BUG: 647 server config weight is 7lb (3.17515 kg); the 2011 wiki gives 3.1 kg."
+needs = "a second 2011 source for the weight (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "mithril_2h_sword-ops"
@@ -484,9 +608,11 @@ status = "settled"
 [[facts]]
 id = "mithril_2h_sword-wear"
 section = "items"
-claim = "Worn in wearpos righthand, wearpos2 lefthand."
-sources = ["c.mithril_2h_sword"]
-status = "settled"
+claim = "Equipment slot: 2h."
+sources = ["wb.mithril_2h_sword"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos righthand, wearpos2 lefthand"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "mithril_2h_sword-req"
@@ -498,28 +624,48 @@ status = "settled"
 [[facts]]
 id = "mithril_2h_sword-bonus"
 section = "bonuses"
-claim = "Bonuses: stabattack -4, slashattack 30, crushattack 24, magicattack -4, strengthbonus 31, rangedefence -1. Matches the 2011 wiki Infobox Bonuses for these fields."
-sources = ["c.mithril_2h_sword", "wb.mithril_2h_sword"]
-status = "settled"
+claim = "Bonuses (2011 wiki Infobox Bonuses): stabattack -4, slashattack +30, crushattack +24, magicattack -4, rangedefence -1, strengthbonus +31; all others 0. Attack speed (aspeed) 3."
+sources = ["wb.mithril_2h_sword"]
+status = "single"
+note = "647 server config (not a 2011 source): stabattack -4, slashattack 30, crushattack 24, magicattack -4, strengthbonus 31, rangedefence -1 (matches the wiki)."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
 id = "mithril_2h_sword-weapon"
 section = "combat"
-claim = "Weapon: styles Chop (Accurate / Slash / Attack XP); Slash (Aggressive / Slash / Strength XP); Smash (Aggressive / Crush / Strength XP); Block (Defensive / Slash / Defence XP); attack rate 7 ticks."
+claim = "Weapon: styles Chop (Accurate / Slash / Attack XP); Slash (Aggressive / Slash / Strength XP); Smash (Aggressive / Crush / Strength XP); Block (Defensive / Slash / Defence XP)."
 sources = ["c.mithril_2h_sword"]
 status = "settled"
+
+[[facts]]
+id = "mithril_2h_sword-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate 7 ticks"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
 
 [[facts]]
 id = "mithril_2h_sword-anim"
 section = "animations"
-claim = "slashattack_anim human_dhsword_slash; crushattack_anim human_dhsword_chop; defend_anim human_sword_def; render_emote bas_124; slash_sound 2H_slash; crush_sound 2H_crush; param_0 equip_sword."
+claim = "render_emote bas_124."
 sources = ["c.mithril_2h_sword"]
 status = "settled"
 
 [[facts]]
+id = "mithril_2h_sword-anim-config"
+section = "animations"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): slashattack_anim human_dhsword_slash; crushattack_anim human_dhsword_chop; defend_anim human_sword_def; slash_sound 2H_slash; crush_sound 2H_crush; param_0 equip_sword"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
+
+[[facts]]
 id = "rune_2h_sword-id"
 section = "identity"
-claim = "name \"Rune 2h sword\"; examine \"A rune 2h sword.\"; free-to-play; cost 64000; weight 8lb; stockmarket yes; category weapon_2h_sword."
+claim = "name \"Rune 2h sword\"; free-to-play; cost 64000; stockmarket yes."
 sources = ["c.rune_2h_sword"]
 status = "settled"
 ref = "obj:rune_2h_sword"
@@ -534,18 +680,20 @@ status = "settled"
 [[facts]]
 id = "rune_2h_sword-examine"
 section = "identity"
-claim = "Examine text."
-status = "conflict"
-needs = "a dated recording of the examine text"
-sources = []
-
-[[facts.alternatives]]
-claim = "\"A rune 2h sword.\" (cache desc)"
-sources = ["c.rune_2h_sword"]
-
-[[facts.alternatives]]
-claim = "\"A two handed sword.\""
+claim = "Examine text \"A two handed sword.\"."
 sources = ["w.rune_2h_sword"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A rune 2h sword.\"; the 2011 wiki writes \"A two handed sword.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
+id = "rune_2h_sword-weight"
+section = "identity"
+claim = "Weighs 3.6 kg."
+sources = ["w.rune_2h_sword"]
+status = "single"
+note = "647 server config (not a 2011 source): weight 8lb"
+needs = "a second 2011 source for the weight (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "rune_2h_sword-ops"
@@ -564,9 +712,11 @@ status = "settled"
 [[facts]]
 id = "rune_2h_sword-wear"
 section = "items"
-claim = "Worn in wearpos righthand, wearpos2 lefthand."
-sources = ["c.rune_2h_sword"]
-status = "settled"
+claim = "Equipment slot: 2h."
+sources = ["wb.rune_2h_sword"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos righthand, wearpos2 lefthand"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "rune_2h_sword-req"
@@ -578,28 +728,48 @@ status = "settled"
 [[facts]]
 id = "rune_2h_sword-bonus"
 section = "bonuses"
-claim = "Bonuses: stabattack -4, slashattack 69, crushattack 50, magicattack -4, strengthbonus 70, rangedefence -1. Matches the 2011 wiki Infobox Bonuses for these fields."
-sources = ["c.rune_2h_sword", "wb.rune_2h_sword"]
-status = "settled"
+claim = "Bonuses (2011 wiki Infobox Bonuses): stabattack -4, slashattack +69, crushattack +50, magicattack -4, rangedefence -1, strengthbonus +70; all others 0. Attack speed (aspeed) 3."
+sources = ["wb.rune_2h_sword"]
+status = "single"
+note = "647 server config (not a 2011 source): stabattack -4, slashattack 69, crushattack 50, magicattack -4, strengthbonus 70, rangedefence -1 (matches the wiki)."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
 id = "rune_2h_sword-weapon"
 section = "combat"
-claim = "Weapon: styles Chop (Accurate / Slash / Attack XP); Slash (Aggressive / Slash / Strength XP); Smash (Aggressive / Crush / Strength XP); Block (Defensive / Slash / Defence XP); attack rate 7 ticks."
+claim = "Weapon: styles Chop (Accurate / Slash / Attack XP); Slash (Aggressive / Slash / Strength XP); Smash (Aggressive / Crush / Strength XP); Block (Defensive / Slash / Defence XP)."
 sources = ["c.rune_2h_sword"]
 status = "settled"
+
+[[facts]]
+id = "rune_2h_sword-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate 7 ticks"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
 
 [[facts]]
 id = "rune_2h_sword-anim"
 section = "animations"
-claim = "slashattack_anim human_dhsword_slash; crushattack_anim human_dhsword_chop; defend_anim human_sword_def; render_emote bas_124; slash_sound 2H_slash; crush_sound 2H_crush; param_0 equip_sword."
+claim = "render_emote bas_124."
 sources = ["c.rune_2h_sword"]
 status = "settled"
 
 [[facts]]
+id = "rune_2h_sword-anim-config"
+section = "animations"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): slashattack_anim human_dhsword_slash; crushattack_anim human_dhsword_chop; defend_anim human_sword_def; slash_sound 2H_slash; crush_sound 2H_crush; param_0 equip_sword"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
+
+[[facts]]
 id = "steel_2h_sword-id"
 section = "identity"
-claim = "name \"Steel 2h sword\"; examine \"A steel 2h sword.\"; free-to-play; cost 1000; weight 8lb; stockmarket yes; category weapon_2h_sword."
+claim = "name \"Steel 2h sword\"; free-to-play; cost 1000; stockmarket yes."
 sources = ["c.steel_2h_sword"]
 status = "settled"
 ref = "obj:steel_2h_sword"
@@ -614,18 +784,20 @@ status = "settled"
 [[facts]]
 id = "steel_2h_sword-examine"
 section = "identity"
-claim = "Examine text."
-status = "conflict"
-needs = "a dated recording of the examine text"
-sources = []
-
-[[facts.alternatives]]
-claim = "\"A steel 2h sword.\" (cache desc)"
-sources = ["c.steel_2h_sword"]
-
-[[facts.alternatives]]
-claim = "\"A two handed sword.\""
+claim = "Examine text \"A two handed sword.\"."
 sources = ["w.steel_2h_sword"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A steel 2h sword.\"; the 2011 wiki writes \"A two handed sword.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
+id = "steel_2h_sword-weight"
+section = "identity"
+claim = "Weighs 3 kg."
+sources = ["w.steel_2h_sword"]
+status = "single"
+note = "IMPL BUG: 647 server config weight is 8lb (3.62874 kg); the 2011 wiki gives 3 kg."
+needs = "a second 2011 source for the weight (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "steel_2h_sword-ops"
@@ -644,9 +816,11 @@ status = "settled"
 [[facts]]
 id = "steel_2h_sword-wear"
 section = "items"
-claim = "Worn in wearpos righthand, wearpos2 lefthand."
-sources = ["c.steel_2h_sword"]
-status = "settled"
+claim = "Equipment slot: 2h."
+sources = ["wb.steel_2h_sword"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos righthand, wearpos2 lefthand"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "steel_2h_sword-req"
@@ -658,23 +832,43 @@ status = "settled"
 [[facts]]
 id = "steel_2h_sword-bonus"
 section = "bonuses"
-claim = "Bonuses: stabattack -4, slashattack 21, crushattack 16, magicattack -4, strengthbonus 22, rangedefence -1. Matches the 2011 wiki Infobox Bonuses for these fields."
-sources = ["c.steel_2h_sword", "wb.steel_2h_sword"]
-status = "settled"
+claim = "Bonuses (2011 wiki Infobox Bonuses): stabattack -4, slashattack +21, crushattack +16, magicattack -4, rangedefence -1, strengthbonus +22; all others 0. Attack speed (aspeed) 3."
+sources = ["wb.steel_2h_sword"]
+status = "single"
+note = "647 server config (not a 2011 source): stabattack -4, slashattack 21, crushattack 16, magicattack -4, strengthbonus 22, rangedefence -1 (matches the wiki)."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
 id = "steel_2h_sword-weapon"
 section = "combat"
-claim = "Weapon: styles Chop (Accurate / Slash / Attack XP); Slash (Aggressive / Slash / Strength XP); Smash (Aggressive / Crush / Strength XP); Block (Defensive / Slash / Defence XP); attack rate 7 ticks."
+claim = "Weapon: styles Chop (Accurate / Slash / Attack XP); Slash (Aggressive / Slash / Strength XP); Smash (Aggressive / Crush / Strength XP); Block (Defensive / Slash / Defence XP)."
 sources = ["c.steel_2h_sword"]
 status = "settled"
 
 [[facts]]
+id = "steel_2h_sword-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate 7 ticks"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
+
+[[facts]]
 id = "steel_2h_sword-anim"
 section = "animations"
-claim = "slashattack_anim human_dhsword_slash; crushattack_anim human_dhsword_chop; defend_anim human_sword_def; render_emote bas_124; slash_sound 2H_slash; crush_sound 2H_crush; param_0 equip_sword."
+claim = "render_emote bas_124."
 sources = ["c.steel_2h_sword"]
 status = "settled"
+
+[[facts]]
+id = "steel_2h_sword-anim-config"
+section = "animations"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): slashattack_anim human_dhsword_slash; crushattack_anim human_dhsword_chop; defend_anim human_sword_def; slash_sound 2H_slash; crush_sound 2H_crush; param_0 equip_sword"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
 
 [[interactions]]
 id = "adamant_2h_sword-opheld2"
@@ -682,8 +876,8 @@ element = "obj:adamant_2h_sword"
 action = "opheld2 Wield"
 outcome = "unknown"
 status = "unknown"
-impl = "content/647/scripts/levelrequire/scripts/tier30.rs2:14"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier30.rs2:14"
 sources = []
 
 [[interactions]]
@@ -693,8 +887,8 @@ action = "opheld2 Wield below the level check @levelrequire_attack(30,)"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You are not a high enough level to use this item.\" then \"You need to have a ... level of N.\""
-impl = "content/647/scripts/levelrequire/scripts/tier30.rs2:14"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier30.rs2:14"
 sources = []
 
 [[interactions]]
@@ -704,8 +898,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -715,8 +909,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -726,17 +920,18 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
 id = "adamant_2h_sword-examine-2"
 element = "obj:adamant_2h_sword"
 action = "Examine (held, option 10)"
-outcome = "Shows the examine text \"An adamant 2h sword.\"."
-sources = ["c.adamant_2h_sword"]
-status = "settled"
+outcome = "Shows the examine text \"A two-handed sword.\"."
+sources = ["w.adamant_2h_sword"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -752,9 +947,10 @@ impl = "content/647/scripts/player/scripts/pickup.rs2:6"
 id = "adamant_2h_sword-gexamine"
 element = "obj:adamant_2h_sword"
 action = "Examine (ground)"
-outcome = "Shows the examine text \"An adamant 2h sword.\"."
-sources = ["c.adamant_2h_sword"]
-status = "settled"
+outcome = "Shows the examine text \"A two-handed sword.\"."
+sources = ["w.adamant_2h_sword"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -770,9 +966,10 @@ impl = "content/647/scripts/player/scripts/equip.rs2:40"
 id = "adamant_2h_sword-worn-10"
 element = "obj:adamant_2h_sword"
 action = "worn Examine (equipment tab, righthand)"
-outcome = "Shows the examine text \"An adamant 2h sword.\"."
-sources = ["c.adamant_2h_sword"]
-status = "settled"
+outcome = "Shows the examine text \"A two-handed sword.\"."
+sources = ["w.adamant_2h_sword"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]
@@ -791,8 +988,8 @@ element = "obj:black_2h_sword"
 action = "opheld2 Wield"
 outcome = "unknown"
 status = "unknown"
-impl = "content/647/scripts/levelrequire/scripts/tier10.rs2:11"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier10.rs2:11"
 sources = []
 
 [[interactions]]
@@ -802,8 +999,8 @@ action = "opheld2 Wield below the level check @levelrequire_attack(10,)"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You are not a high enough level to use this item.\" then \"You need to have a ... level of N.\""
-impl = "content/647/scripts/levelrequire/scripts/tier10.rs2:11"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier10.rs2:11"
 sources = []
 
 [[interactions]]
@@ -813,8 +1010,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -824,8 +1021,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -835,17 +1032,18 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
 id = "black_2h_sword-examine-2"
 element = "obj:black_2h_sword"
 action = "Examine (held, option 10)"
-outcome = "Shows the examine text \"A two handed sword.\"."
-sources = ["c.black_2h_sword"]
-status = "settled"
+outcome = "Shows the examine text \"A two-handed sword.\"."
+sources = ["w.black_2h_sword"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -861,9 +1059,10 @@ impl = "content/647/scripts/player/scripts/pickup.rs2:6"
 id = "black_2h_sword-gexamine"
 element = "obj:black_2h_sword"
 action = "Examine (ground)"
-outcome = "Shows the examine text \"A two handed sword.\"."
-sources = ["c.black_2h_sword"]
-status = "settled"
+outcome = "Shows the examine text \"A two-handed sword.\"."
+sources = ["w.black_2h_sword"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -879,9 +1078,10 @@ impl = "content/647/scripts/player/scripts/equip.rs2:40"
 id = "black_2h_sword-worn-10"
 element = "obj:black_2h_sword"
 action = "worn Examine (equipment tab, righthand)"
-outcome = "Shows the examine text \"A two handed sword.\"."
-sources = ["c.black_2h_sword"]
-status = "settled"
+outcome = "Shows the examine text \"A two-handed sword.\"."
+sources = ["w.black_2h_sword"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]
@@ -900,8 +1100,8 @@ element = "obj:bronze_2h_sword"
 action = "opheld2 Wield"
 outcome = "unknown"
 status = "unknown"
-impl = "content/647/scripts/levelrequire/scripts/tier1.rs2:14"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier1.rs2:14"
 sources = []
 
 [[interactions]]
@@ -911,8 +1111,8 @@ action = "opheld2 Wield below the level check @levelrequire_attack(1,)"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You are not a high enough level to use this item.\" then \"You need to have a ... level of N.\""
-impl = "content/647/scripts/levelrequire/scripts/tier1.rs2:14"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier1.rs2:14"
 sources = []
 
 [[interactions]]
@@ -922,8 +1122,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -933,8 +1133,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -944,17 +1144,18 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
 id = "bronze_2h_sword-examine-2"
 element = "obj:bronze_2h_sword"
 action = "Examine (held, option 10)"
-outcome = "Shows the examine text \"A two handed sword.\"."
-sources = ["c.bronze_2h_sword"]
-status = "settled"
+outcome = "Shows the examine text \"A two-handed sword.\"."
+sources = ["w.bronze_2h_sword"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -970,9 +1171,10 @@ impl = "content/647/scripts/player/scripts/pickup.rs2:6"
 id = "bronze_2h_sword-gexamine"
 element = "obj:bronze_2h_sword"
 action = "Examine (ground)"
-outcome = "Shows the examine text \"A two handed sword.\"."
-sources = ["c.bronze_2h_sword"]
-status = "settled"
+outcome = "Shows the examine text \"A two-handed sword.\"."
+sources = ["w.bronze_2h_sword"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -988,9 +1190,10 @@ impl = "content/647/scripts/player/scripts/equip.rs2:40"
 id = "bronze_2h_sword-worn-10"
 element = "obj:bronze_2h_sword"
 action = "worn Examine (equipment tab, righthand)"
-outcome = "Shows the examine text \"A two handed sword.\"."
-sources = ["c.bronze_2h_sword"]
-status = "settled"
+outcome = "Shows the examine text \"A two-handed sword.\"."
+sources = ["w.bronze_2h_sword"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]
@@ -1009,8 +1212,8 @@ element = "obj:iron_2h_sword"
 action = "opheld2 Wield"
 outcome = "unknown"
 status = "unknown"
-impl = "content/647/scripts/levelrequire/scripts/tier1.rs2:40"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier1.rs2:40"
 sources = []
 
 [[interactions]]
@@ -1020,8 +1223,8 @@ action = "opheld2 Wield below the level check @levelrequire_attack(1,)"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You are not a high enough level to use this item.\" then \"You need to have a ... level of N.\""
-impl = "content/647/scripts/levelrequire/scripts/tier1.rs2:40"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier1.rs2:40"
 sources = []
 
 [[interactions]]
@@ -1031,8 +1234,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -1042,8 +1245,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -1053,8 +1256,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -1062,8 +1265,9 @@ id = "iron_2h_sword-examine-2"
 element = "obj:iron_2h_sword"
 action = "Examine (held, option 10)"
 outcome = "Shows the examine text \"A two handed sword.\"."
-sources = ["c.iron_2h_sword"]
-status = "settled"
+sources = ["w.iron_2h_sword"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -1080,8 +1284,9 @@ id = "iron_2h_sword-gexamine"
 element = "obj:iron_2h_sword"
 action = "Examine (ground)"
 outcome = "Shows the examine text \"A two handed sword.\"."
-sources = ["c.iron_2h_sword"]
-status = "settled"
+sources = ["w.iron_2h_sword"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -1098,8 +1303,9 @@ id = "iron_2h_sword-worn-10"
 element = "obj:iron_2h_sword"
 action = "worn Examine (equipment tab, righthand)"
 outcome = "Shows the examine text \"A two handed sword.\"."
-sources = ["c.iron_2h_sword"]
-status = "settled"
+sources = ["w.iron_2h_sword"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]
@@ -1118,8 +1324,8 @@ element = "obj:mithril_2h_sword"
 action = "opheld2 Wield"
 outcome = "unknown"
 status = "unknown"
-impl = "content/647/scripts/levelrequire/scripts/tier20.rs2:14"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier20.rs2:14"
 sources = []
 
 [[interactions]]
@@ -1129,8 +1335,8 @@ action = "opheld2 Wield below the level check @levelrequire_attack(20,)"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You are not a high enough level to use this item.\" then \"You need to have a ... level of N.\""
-impl = "content/647/scripts/levelrequire/scripts/tier20.rs2:14"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier20.rs2:14"
 sources = []
 
 [[interactions]]
@@ -1140,8 +1346,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -1151,8 +1357,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -1162,17 +1368,18 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
 id = "mithril_2h_sword-examine-2"
 element = "obj:mithril_2h_sword"
 action = "Examine (held, option 10)"
-outcome = "Shows the examine text \"A mithril 2h sword.\"."
-sources = ["c.mithril_2h_sword"]
-status = "settled"
+outcome = "Shows the examine text \"A two-handed sword.\"."
+sources = ["w.mithril_2h_sword"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -1188,9 +1395,10 @@ impl = "content/647/scripts/player/scripts/pickup.rs2:6"
 id = "mithril_2h_sword-gexamine"
 element = "obj:mithril_2h_sword"
 action = "Examine (ground)"
-outcome = "Shows the examine text \"A mithril 2h sword.\"."
-sources = ["c.mithril_2h_sword"]
-status = "settled"
+outcome = "Shows the examine text \"A two-handed sword.\"."
+sources = ["w.mithril_2h_sword"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -1206,9 +1414,10 @@ impl = "content/647/scripts/player/scripts/equip.rs2:40"
 id = "mithril_2h_sword-worn-10"
 element = "obj:mithril_2h_sword"
 action = "worn Examine (equipment tab, righthand)"
-outcome = "Shows the examine text \"A mithril 2h sword.\"."
-sources = ["c.mithril_2h_sword"]
-status = "settled"
+outcome = "Shows the examine text \"A two-handed sword.\"."
+sources = ["w.mithril_2h_sword"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]
@@ -1227,8 +1436,8 @@ element = "obj:rune_2h_sword"
 action = "opheld2 Wield"
 outcome = "unknown"
 status = "unknown"
-impl = "content/647/scripts/levelrequire/scripts/tier40.rs2:14"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier40.rs2:14"
 sources = []
 
 [[interactions]]
@@ -1238,8 +1447,8 @@ action = "opheld2 Wield below the level check @levelrequire_attack(40,)"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You are not a high enough level to use this item.\" then \"You need to have a ... level of N.\""
-impl = "content/647/scripts/levelrequire/scripts/tier40.rs2:14"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier40.rs2:14"
 sources = []
 
 [[interactions]]
@@ -1249,8 +1458,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -1260,8 +1469,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -1271,17 +1480,18 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
 id = "rune_2h_sword-examine-2"
 element = "obj:rune_2h_sword"
 action = "Examine (held, option 10)"
-outcome = "Shows the examine text \"A rune 2h sword.\"."
-sources = ["c.rune_2h_sword"]
-status = "settled"
+outcome = "Shows the examine text \"A two handed sword.\"."
+sources = ["w.rune_2h_sword"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -1297,9 +1507,10 @@ impl = "content/647/scripts/player/scripts/pickup.rs2:6"
 id = "rune_2h_sword-gexamine"
 element = "obj:rune_2h_sword"
 action = "Examine (ground)"
-outcome = "Shows the examine text \"A rune 2h sword.\"."
-sources = ["c.rune_2h_sword"]
-status = "settled"
+outcome = "Shows the examine text \"A two handed sword.\"."
+sources = ["w.rune_2h_sword"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -1315,9 +1526,10 @@ impl = "content/647/scripts/player/scripts/equip.rs2:40"
 id = "rune_2h_sword-worn-10"
 element = "obj:rune_2h_sword"
 action = "worn Examine (equipment tab, righthand)"
-outcome = "Shows the examine text \"A rune 2h sword.\"."
-sources = ["c.rune_2h_sword"]
-status = "settled"
+outcome = "Shows the examine text \"A two handed sword.\"."
+sources = ["w.rune_2h_sword"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]
@@ -1336,8 +1548,8 @@ element = "obj:steel_2h_sword"
 action = "opheld2 Wield"
 outcome = "unknown"
 status = "unknown"
-impl = "content/647/scripts/levelrequire/scripts/tier5.rs2:14"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier5.rs2:14"
 sources = []
 
 [[interactions]]
@@ -1347,8 +1559,8 @@ action = "opheld2 Wield below the level check @levelrequire_attack(5,)"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You are not a high enough level to use this item.\" then \"You need to have a ... level of N.\""
-impl = "content/647/scripts/levelrequire/scripts/tier5.rs2:14"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier5.rs2:14"
 sources = []
 
 [[interactions]]
@@ -1358,8 +1570,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -1369,8 +1581,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -1380,17 +1592,18 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
 id = "steel_2h_sword-examine-2"
 element = "obj:steel_2h_sword"
 action = "Examine (held, option 10)"
-outcome = "Shows the examine text \"A steel 2h sword.\"."
-sources = ["c.steel_2h_sword"]
-status = "settled"
+outcome = "Shows the examine text \"A two handed sword.\"."
+sources = ["w.steel_2h_sword"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -1406,9 +1619,10 @@ impl = "content/647/scripts/player/scripts/pickup.rs2:6"
 id = "steel_2h_sword-gexamine"
 element = "obj:steel_2h_sword"
 action = "Examine (ground)"
-outcome = "Shows the examine text \"A steel 2h sword.\"."
-sources = ["c.steel_2h_sword"]
-status = "settled"
+outcome = "Shows the examine text \"A two handed sword.\"."
+sources = ["w.steel_2h_sword"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -1424,9 +1638,10 @@ impl = "content/647/scripts/player/scripts/equip.rs2:40"
 id = "steel_2h_sword-worn-10"
 element = "obj:steel_2h_sword"
 action = "worn Examine (equipment tab, righthand)"
-outcome = "Shows the examine text \"A steel 2h sword.\"."
-sources = ["c.steel_2h_sword"]
-status = "settled"
+outcome = "Shows the examine text \"A two handed sword.\"."
+sources = ["w.steel_2h_sword"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]

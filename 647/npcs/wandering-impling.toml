@@ -35,22 +35,33 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Wandering impling after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "ii_lost_impling-identity"
 section = "identity"
-claim = "name 'Wandering impling'; examine 'He looks a little lost.'; ops: 1=Talk-to, 3=Check-gates; size 1"
+claim = "name 'Wandering impling'; ops: 1=Talk-to, 3=Check-gates; size 1"
 sources = ["c-ii_lost_impling"]
 status = "settled"
 
 [[facts]]
+id = "ii_lost_impling-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"He looks a little lost.\""
+needs = "a 2011 source for the examine text"
+sources = []
+
+[[facts]]
 id = "ii_lost_impling-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 2424,4436"
-sources = ["c-ii_lost_impling"]
-status = "settled"
+claim = "Where ii_lost_impling spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 2424,4436; rs-pack also packs the n group of square(s) 37_69 into the client maps archive (listed in pack/map.pack), and those group ids come from the 2011 cache index, but the text was committed in the 647 import and is not checked against the 2011 data"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "ii_lost_impling-op1"

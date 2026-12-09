@@ -189,7 +189,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Pyrefiend after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -206,9 +206,17 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "pyrefiend-identity"
 section = "identity"
-claim = "name 'Pyrefiend'; examine 'A small fire demon.'; ops: 2=Attack; size 1"
+claim = "name 'Pyrefiend'; ops: 2=Attack; size 1"
 sources = ["c-pyrefiend"]
 status = "settled"
+
+[[facts]]
+id = "pyrefiend-examine"
+section = "identity"
+claim = "Examine text \"A small fire demon.\"."
+sources = ["wiki-pyrefiend"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "pyrefiend-anims"
@@ -216,14 +224,24 @@ section = "animations"
 claim = "bas bas_8"
 sources = ["c-pyrefiend"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1727; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1727; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1727 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "pyrefiend-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1727; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1727; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1727 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "pyrefiend-spawns"
 section = "spawns"
-claim = "10 spawn(s) in maps/n*.jm2 (level x,z): L0 2758,10004; L0 2760,10009; L0 2761,9998; L0 2765,10002; L0 3248,9374; L0 3249,9355; L0 3253,9363; L0 3266,9399; L0 3270,9380; L0 3271,9387"
-sources = ["c-pyrefiend"]
-status = "settled"
+claim = "Where pyrefiend spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 10 spawn(s) in our maps/n*.jm2 (level x,z): L0 2758,10004; L0 2760,10009; L0 2761,9998; L0 2765,10002; L0 3248,9374; L0 3249,9355; L0 3253,9363; L0 3266,9399; L0 3270,9380; L0 3271,9387"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "pyrefiend_1634-identity"
@@ -233,19 +251,38 @@ sources = ["c-pyrefiend_1634"]
 status = "settled"
 
 [[facts]]
+id = "pyrefiend_1634-examine"
+section = "identity"
+claim = "Examine text \"A small fire demon.\"."
+sources = ["wiki-pyrefiend"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "pyrefiend_1634-anims"
 section = "animations"
 claim = "bas bas_8"
 sources = ["c-pyrefiend_1634"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1727; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1727; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1727 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "pyrefiend_1634-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1727; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1727; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1727 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "pyrefiend_1634-spawns"
 section = "spawns"
-claim = "10 spawn(s) in maps/n*.jm2 (level x,z): L0 2758,10001; L0 2763,9999; L0 2763,10007; L0 3263,9398; L0 3274,9397; L0 3275,9389; L0 3279,9377; L0 3283,9401; L0 3285,9381; L0 3288,9393"
-sources = ["c-pyrefiend_1634"]
-status = "settled"
+claim = "Where pyrefiend_1634 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 10 spawn(s) in our maps/n*.jm2 (level x,z): L0 2758,10001; L0 2763,9999; L0 2763,10007; L0 3263,9398; L0 3274,9397; L0 3275,9389; L0 3279,9377; L0 3283,9401; L0 3285,9381; L0 3288,9393"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "pyrefiend_1635-identity"
@@ -255,19 +292,38 @@ sources = ["c-pyrefiend_1635"]
 status = "settled"
 
 [[facts]]
+id = "pyrefiend_1635-examine"
+section = "identity"
+claim = "Examine text \"A small fire demon.\"."
+sources = ["wiki-pyrefiend"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "pyrefiend_1635-anims"
 section = "animations"
 claim = "bas bas_8"
 sources = ["c-pyrefiend_1635"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1727; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1727; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1727 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "pyrefiend_1635-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1727; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1727; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1727 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "pyrefiend_1635-spawns"
 section = "spawns"
-claim = "7 spawn(s) in maps/n*.jm2 (level x,z): L0 2757,10008; L0 2758,10012; L0 2763,10001; L0 3271,9358; L0 3273,9366; L0 3277,9352; L0 3280,9368"
-sources = ["c-pyrefiend_1635"]
-status = "settled"
+claim = "Where pyrefiend_1635 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 7 spawn(s) in our maps/n*.jm2 (level x,z): L0 2757,10008; L0 2758,10012; L0 2763,10001; L0 3271,9358; L0 3273,9366; L0 3277,9352; L0 3280,9368"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "pyrefiend_1636-identity"
@@ -277,19 +333,38 @@ sources = ["c-pyrefiend_1636"]
 status = "settled"
 
 [[facts]]
+id = "pyrefiend_1636-examine"
+section = "identity"
+claim = "Examine text \"A small fire demon.\"."
+sources = ["wiki-pyrefiend"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "pyrefiend_1636-anims"
 section = "animations"
 claim = "bas bas_8"
 sources = ["c-pyrefiend_1636"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1727; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1727; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1727 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "pyrefiend_1636-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1727; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1727; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1727 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "pyrefiend_1636-spawns"
 section = "spawns"
-claim = "9 spawn(s) in maps/n*.jm2 (level x,z): L0 2760,10007; L0 2761,10003; L0 2765,10005; L0 3289,9362; L0 3298,9379; L0 3302,9350; L0 3302,9398; L0 3316,9352; L0 3318,9403"
-sources = ["c-pyrefiend_1636"]
-status = "settled"
+claim = "Where pyrefiend_1636 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 9 spawn(s) in our maps/n*.jm2 (level x,z): L0 2760,10007; L0 2761,10003; L0 2765,10005; L0 3289,9362; L0 3298,9379; L0 3302,9350; L0 3302,9398; L0 3316,9352; L0 3318,9403"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "pyrefiend_6216-identity"
@@ -299,19 +374,38 @@ sources = ["c-pyrefiend_6216"]
 status = "settled"
 
 [[facts]]
+id = "pyrefiend_6216-examine"
+section = "identity"
+claim = "Examine text \"A small fire demon.\"."
+sources = ["wiki-pyrefiend"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "pyrefiend_6216-anims"
 section = "animations"
 claim = "bas bas_8"
 sources = ["c-pyrefiend_6216"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1727; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1727; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1727 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "pyrefiend_6216-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1727; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1727; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1727 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "pyrefiend_6216-spawns"
 section = "spawns"
-claim = "4 spawn(s) in maps/n*.jm2 (level x,z): L2 2863,5307; L2 2864,5280; L2 2864,5281; L2 2873,5312"
-sources = ["c-pyrefiend_6216"]
-status = "settled"
+claim = "Where pyrefiend_6216 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 4 spawn(s) in our maps/n*.jm2 (level x,z): L2 2863,5307; L2 2864,5280; L2 2864,5281; L2 2873,5312"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "pyrefiend_8598-identity"
@@ -321,19 +415,38 @@ sources = ["c-pyrefiend_8598"]
 status = "settled"
 
 [[facts]]
+id = "pyrefiend_8598-examine"
+section = "identity"
+claim = "Examine text \"A small fire demon.\"."
+sources = ["wiki-pyrefiend"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "pyrefiend_8598-anims"
 section = "animations"
 claim = "bas bas_8"
 sources = ["c-pyrefiend_8598"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1727; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1727; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1727 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "pyrefiend_8598-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1727; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1727; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1727 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "pyrefiend_8598-spawns"
 section = "spawns"
-claim = "12 spawn(s) in maps/n*.jm2 (level x,z): L0 1841,3249; L0 1845,3253; L0 1848,3245; L0 1848,3250; L0 1850,3254; L0 1852,3248; L0 1921,3210; L0 1923,3205; L0 1925,3214; L0 1927,3210; L0 1928,3207; L0 1931,3213"
-sources = ["c-pyrefiend_8598"]
-status = "settled"
+claim = "Where pyrefiend_8598 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 12 spawn(s) in our maps/n*.jm2 (level x,z): L0 1841,3249; L0 1845,3253; L0 1848,3245; L0 1848,3250; L0 1850,3254; L0 1852,3248; L0 1921,3210; L0 1923,3205; L0 1925,3214; L0 1927,3210; L0 1928,3207; L0 1931,3213"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "pyrefiend_8616-identity"
@@ -343,19 +456,38 @@ sources = ["c-pyrefiend_8616"]
 status = "settled"
 
 [[facts]]
+id = "pyrefiend_8616-examine"
+section = "identity"
+claim = "Examine text \"A small fire demon.\"."
+sources = ["wiki-pyrefiend"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "pyrefiend_8616-anims"
 section = "animations"
 claim = "bas bas_8"
 sources = ["c-pyrefiend_8616"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1727; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1727; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1727 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "pyrefiend_8616-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1727; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1727; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1727 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "pyrefiend_8616-spawns"
 section = "spawns"
-claim = "no spawn of pyrefiend_8616 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-pyrefiend_8616"]
-status = "settled"
+claim = "Where pyrefiend_8616 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of pyrefiend_8616 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "pyrefiend_10697-identity"
@@ -365,19 +497,38 @@ sources = ["c-pyrefiend_10697"]
 status = "settled"
 
 [[facts]]
+id = "pyrefiend_10697-examine"
+section = "identity"
+claim = "Examine text \"A small fire demon.\"."
+sources = ["wiki-pyrefiend"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "pyrefiend_10697-anims"
 section = "animations"
 claim = "bas bas_8"
 sources = ["c-pyrefiend_10697"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1727; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1727; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1727 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "pyrefiend_10697-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1727; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1727; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1727 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "pyrefiend_10697-spawns"
 section = "spawns"
-claim = "no spawn of pyrefiend_10697 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-pyrefiend_10697"]
-status = "settled"
+claim = "Where pyrefiend_10697 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of pyrefiend_10697 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[interactions]]
 id = "pyrefiend-op2"

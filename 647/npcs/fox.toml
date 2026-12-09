@@ -146,7 +146,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Fox after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -163,52 +163,76 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "viking_fox-identity"
 section = "identity"
-claim = "name 'Fox'; examine 'A cunning animal.'; ops: 2=Attack; size 1; wander 5; max range 7; respawn 20 ticks"
+claim = "name 'Fox'; ops: 2=Attack; size 1"
 sources = ["c-viking_fox"]
 status = "settled"
+
+[[facts]]
+id = "viking_fox-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 5; max range 7; respawn 20 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "viking_fox-examine"
+section = "identity"
+claim = "Examine text \"A cunning animal.\"."
+sources = ["wiki-fox"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "viking_fox-combat"
 section = "combat"
-claim = "level 57; hitpoints 300; defence 20; strength 20; attackbonus 30; strengthbonus 30; stabdefence 30; slashdefence 30; crushdefence 30; magicdefence 30; rangedefence 30; damagetype ^crush_style"
+claim = "level 57; attackbonus 30; strengthbonus 30; stabdefence 30; slashdefence 30; crushdefence 30; magicdefence 30; rangedefence 30"
 sources = ["c-viking_fox"]
 status = "settled"
 
 [[facts]]
-id = "viking_fox-lp-conflict"
+id = "viking_fox-lp"
 section = "combat"
-claim = "life points of viking_fox"
-status = "conflict"
+claim = "Life points 600."
+sources = ["wiki-fox"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 300; the 2011 wiki Fox lists LP 600."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "viking_fox-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): defence 20; strength 20; damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 300"
-sources = ["c-viking_fox"]
-[[facts.alternatives]]
-claim = "2011 wiki Fox lists LP 600"
-sources = ["wiki-fox"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 300"
-sources = ["c-viking_fox"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Fox lists LP 600"
-sources = ["wiki-fox"]
 
 [[facts]]
 id = "viking_fox-anims"
 section = "animations"
-claim = "bas bas_98; attack_anim dog_update_small_dog_attack; defend_anim dog_update_fox_defend; death_anim dog_update_fox_death; attack_sound null; defend_sound null; death_sound null"
+claim = "bas bas_98"
 sources = ["c-viking_fox"]
 status = "settled"
 
 [[facts]]
+id = "viking_fox-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim dog_update_small_dog_attack; defend_anim dog_update_fox_defend; death_anim dog_update_fox_death; attack_sound null; defend_sound null; death_sound null"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
+
+[[facts]]
 id = "viking_fox-spawns"
 section = "spawns"
-claim = "10 spawn(s) in maps/n*.jm2 (level x,z): L0 2636,3609; L0 2644,3604; L0 2671,3614; L0 2676,3606; L0 2680,3616; L0 2682,3607; L0 2694,3604; L0 2710,3603; L0 2725,3602; L0 2738,3597"
-sources = ["c-viking_fox"]
-status = "settled"
+claim = "Where viking_fox spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 10 spawn(s) in our maps/n*.jm2 (level x,z): L0 2636,3609; L0 2644,3604; L0 2671,3614; L0 2676,3606; L0 2680,3616; L0 2682,3607; L0 2694,3604; L0 2710,3603; L0 2725,3602; L0 2738,3597"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "viking_fox-op2"

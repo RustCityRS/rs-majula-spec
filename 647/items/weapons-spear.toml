@@ -342,7 +342,7 @@ url = "https://wiki.runescape.tylertelis.com/index.php?oldid=555558"
 [[facts]]
 id = "adamant_spear-id"
 section = "identity"
-claim = "name \"Adamant spear\"; examine \"An adamantite tipped spear.\"; members; cost 2080; weight 6lb; stockmarket yes; category weapon_spear."
+claim = "name \"Adamant spear\"; members; cost 2080; stockmarket yes."
 sources = ["c.adamant_spear"]
 status = "settled"
 ref = "obj:adamant_spear"
@@ -357,18 +357,20 @@ status = "settled"
 [[facts]]
 id = "adamant_spear-examine"
 section = "identity"
-claim = "Examine text."
-status = "conflict"
-needs = "a dated recording of the examine text"
-sources = []
-
-[[facts.alternatives]]
-claim = "\"An adamantite tipped spear.\" (cache desc)"
-sources = ["c.adamant_spear"]
-
-[[facts.alternatives]]
-claim = "\"An adamant tipped spear.\""
+claim = "Examine text \"An adamant tipped spear.\"."
 sources = ["w.adamant_spear"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"An adamantite tipped spear.\"; the 2011 wiki writes \"An adamant tipped spear.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
+id = "adamant_spear-weight"
+section = "identity"
+claim = "Weighs 2 kg."
+sources = ["w.adamant_spear"]
+status = "single"
+note = "IMPL BUG: 647 server config weight is 6lb (2.72155 kg); the 2011 wiki gives 2 kg."
+needs = "a second 2011 source for the weight (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "adamant_spear-ops"
@@ -387,9 +389,11 @@ status = "settled"
 [[facts]]
 id = "adamant_spear-wear"
 section = "items"
-claim = "Worn in wearpos righthand, wearpos2 lefthand."
-sources = ["c.adamant_spear"]
-status = "settled"
+claim = "Equipment slot: 2h."
+sources = ["wb.adamant_spear"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos righthand, wearpos2 lefthand"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "adamant_spear-req"
@@ -401,37 +405,48 @@ status = "settled"
 [[facts]]
 id = "adamant_spear-bonus"
 section = "bonuses"
-claim = "Equipment bonuses."
-status = "conflict"
-needs = "a dated recording of the equipment screen, or the 2011 examine/stats on RuneHQ"
-sources = []
-
-[[facts.alternatives]]
-claim = "Bonuses: stabattack 24, slashattack 24, crushattack 24, strengthbonus 28, stabdefence 1, slashdefence 1. (cache params; attackrate in ticks)"
-sources = ["c.adamant_spear"]
-
-[[facts.alternatives]]
-claim = "Wiki bonuses differ: crushdefence wiki 1 vs cache 0; attackrate wiki 5 (attack speed aspeed 5) vs cache 6"
+claim = "Bonuses (2011 wiki Infobox Bonuses): stabattack +24, slashattack +24, crushattack +24, stabdefence +1, slashdefence +1, crushdefence +1, strengthbonus +28; all others 0. Attack speed (aspeed) 5."
 sources = ["wb.adamant_spear"]
+status = "single"
+note = "IMPL BUG: 647 server config differs from the 2011 wiki: crushdefence 647 0, wiki 1; attackrate 647 6 ticks, wiki aspeed 5."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
 id = "adamant_spear-weapon"
 section = "combat"
-claim = "Weapon: styles Lunge (Controlled / Stab / Shared XP); Swipe (Controlled / Slash / Shared XP); Pound (Controlled / Crush / Shared XP); Block (Defensive / Stab / Defence XP); attack rate 6 ticks."
+claim = "Weapon: styles Lunge (Controlled / Stab / Shared XP); Swipe (Controlled / Slash / Shared XP); Pound (Controlled / Crush / Shared XP); Block (Defensive / Stab / Defence XP)."
 sources = ["c.adamant_spear"]
 status = "settled"
+
+[[facts]]
+id = "adamant_spear-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate 6 ticks"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
 
 [[facts]]
 id = "adamant_spear-anim"
 section = "animations"
-claim = "stabattack_anim human_spear_spike; slashattack_anim human_scythe_sweep; crushattack_anim human_spear_lunge; defend_anim human_spear_block; render_emote bas_28; stab_sound staff_stab; slash_sound staff_crush; crush_sound staff_hit; param_0 equip_staff."
+claim = "render_emote bas_28."
 sources = ["c.adamant_spear"]
 status = "settled"
 
 [[facts]]
+id = "adamant_spear-anim-config"
+section = "animations"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): stabattack_anim human_spear_spike; slashattack_anim human_scythe_sweep; crushattack_anim human_spear_lunge; defend_anim human_spear_block; stab_sound staff_stab; slash_sound staff_crush; crush_sound staff_hit; param_0 equip_staff"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
+
+[[facts]]
 id = "tbwt_adamant_spear_kp-id"
 section = "identity"
-claim = "name \"Adamant spear (kp)\"; examine \"A Karambwan poisoned adamant tipped spear.\"; members; cost 2080; weight 6lb; tradeable no; category weapon_spear."
+claim = "name \"Adamant spear (kp)\"; members; cost 2080."
 sources = ["c.tbwt_adamant_spear_kp"]
 status = "settled"
 ref = "obj:tbwt_adamant_spear_kp"
@@ -446,18 +461,29 @@ status = "settled"
 [[facts]]
 id = "tbwt_adamant_spear_kp-examine"
 section = "identity"
-claim = "Examine text."
-status = "conflict"
-needs = "a dated recording of the examine text"
-sources = []
-
-[[facts.alternatives]]
-claim = "\"A Karambwan poisoned adamant tipped spear.\" (cache desc)"
-sources = ["c.tbwt_adamant_spear_kp"]
-
-[[facts.alternatives]]
-claim = "\"An adamant tipped spear.\""
+claim = "Examine text \"An adamant tipped spear.\"."
 sources = ["w.tbwt_adamant_spear_kp"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A Karambwan poisoned adamant tipped spear.\"; the 2011 wiki writes \"An adamant tipped spear.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
+id = "tbwt_adamant_spear_kp-weight"
+section = "identity"
+claim = "Weighs 2 kg."
+sources = ["w.tbwt_adamant_spear_kp"]
+status = "single"
+note = "IMPL BUG: 647 server config weight is 6lb (2.72155 kg); the 2011 wiki gives 2 kg."
+needs = "a second 2011 source for the weight (dated recording or Knowledge Base)"
+
+[[facts]]
+id = "tbwt_adamant_spear_kp-tradeable"
+section = "identity"
+claim = "Tradeable: Yes."
+sources = ["w.tbwt_adamant_spear_kp"]
+status = "single"
+note = "IMPL BUG: 647 server config tradeable is no; the 2011 wiki says Yes."
+needs = "a second 2011 source for tradeability (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "tbwt_adamant_spear_kp-ops"
@@ -469,9 +495,11 @@ status = "settled"
 [[facts]]
 id = "tbwt_adamant_spear_kp-wear"
 section = "items"
-claim = "Worn in wearpos righthand, wearpos2 lefthand."
-sources = ["c.tbwt_adamant_spear_kp"]
-status = "settled"
+claim = "Equipment slot: 2h."
+sources = ["wb.tbwt_adamant_spear_kp"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos righthand, wearpos2 lefthand"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "tbwt_adamant_spear_kp-req"
@@ -483,37 +511,48 @@ status = "settled"
 [[facts]]
 id = "tbwt_adamant_spear_kp-bonus"
 section = "bonuses"
-claim = "Equipment bonuses."
-status = "conflict"
-needs = "a dated recording of the equipment screen, or the 2011 examine/stats on RuneHQ"
-sources = []
-
-[[facts.alternatives]]
-claim = "Bonuses: stabattack 24, slashattack 24, crushattack 24, strengthbonus 28, stabdefence 1, slashdefence 1. (cache params; attackrate in ticks)"
-sources = ["c.tbwt_adamant_spear_kp"]
-
-[[facts.alternatives]]
-claim = "Wiki bonuses differ: crushdefence wiki 1 vs cache 0; attackrate wiki 5 (attack speed aspeed 5) vs cache 6"
+claim = "Bonuses (2011 wiki Infobox Bonuses): stabattack +24, slashattack +24, crushattack +24, stabdefence +1, slashdefence +1, crushdefence +1, strengthbonus +28; all others 0. Attack speed (aspeed) 5."
 sources = ["wb.tbwt_adamant_spear_kp"]
+status = "single"
+note = "IMPL BUG: 647 server config differs from the 2011 wiki: crushdefence 647 0, wiki 1; attackrate 647 6 ticks, wiki aspeed 5."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
 id = "tbwt_adamant_spear_kp-weapon"
 section = "combat"
-claim = "Weapon: styles Lunge (Controlled / Stab / Shared XP); Swipe (Controlled / Slash / Shared XP); Pound (Controlled / Crush / Shared XP); Block (Defensive / Stab / Defence XP); attack rate 6 ticks."
+claim = "Weapon: styles Lunge (Controlled / Stab / Shared XP); Swipe (Controlled / Slash / Shared XP); Pound (Controlled / Crush / Shared XP); Block (Defensive / Stab / Defence XP)."
 sources = ["c.tbwt_adamant_spear_kp"]
 status = "settled"
+
+[[facts]]
+id = "tbwt_adamant_spear_kp-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate 6 ticks"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
 
 [[facts]]
 id = "tbwt_adamant_spear_kp-anim"
 section = "animations"
-claim = "stabattack_anim human_spear_spike; slashattack_anim human_scythe_sweep; crushattack_anim human_spear_lunge; defend_anim human_spear_block; render_emote bas_28; stab_sound staff_stab; slash_sound staff_crush; crush_sound staff_hit; param_0 equip_staff."
+claim = "render_emote bas_28."
 sources = ["c.tbwt_adamant_spear_kp"]
 status = "settled"
 
 [[facts]]
+id = "tbwt_adamant_spear_kp-anim-config"
+section = "animations"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): stabattack_anim human_spear_spike; slashattack_anim human_scythe_sweep; crushattack_anim human_spear_lunge; defend_anim human_spear_block; stab_sound staff_stab; slash_sound staff_crush; crush_sound staff_hit; param_0 equip_staff"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
+
+[[facts]]
 id = "adamant_spear_p-id"
 section = "identity"
-claim = "name \"Adamant spear (p)\"; examine \"An adamantite tipped spear.\"; members; cost 2080; weight 6lb; stockmarket yes; category weapon_spear."
+claim = "name \"Adamant spear (p)\"; members; cost 2080; stockmarket yes."
 sources = ["c.adamant_spear_p"]
 status = "settled"
 ref = "obj:adamant_spear_p"
@@ -528,18 +567,20 @@ status = "settled"
 [[facts]]
 id = "adamant_spear_p-examine"
 section = "identity"
-claim = "Examine text."
-status = "conflict"
-needs = "a dated recording of the examine text"
-sources = []
-
-[[facts.alternatives]]
-claim = "\"An adamantite tipped spear.\" (cache desc)"
-sources = ["c.adamant_spear_p"]
-
-[[facts.alternatives]]
-claim = "\"An adamant tipped spear.\""
+claim = "Examine text \"An adamant tipped spear.\"."
 sources = ["w.adamant_spear_p"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"An adamantite tipped spear.\"; the 2011 wiki writes \"An adamant tipped spear.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
+id = "adamant_spear_p-weight"
+section = "identity"
+claim = "Weighs 2 kg."
+sources = ["w.adamant_spear_p"]
+status = "single"
+note = "IMPL BUG: 647 server config weight is 6lb (2.72155 kg); the 2011 wiki gives 2 kg."
+needs = "a second 2011 source for the weight (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "adamant_spear_p-ops"
@@ -558,9 +599,11 @@ status = "settled"
 [[facts]]
 id = "adamant_spear_p-wear"
 section = "items"
-claim = "Worn in wearpos righthand, wearpos2 lefthand."
-sources = ["c.adamant_spear_p"]
-status = "settled"
+claim = "Equipment slot: 2h."
+sources = ["wb.adamant_spear_p"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos righthand, wearpos2 lefthand"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "adamant_spear_p-req"
@@ -572,37 +615,48 @@ status = "settled"
 [[facts]]
 id = "adamant_spear_p-bonus"
 section = "bonuses"
-claim = "Equipment bonuses."
-status = "conflict"
-needs = "a dated recording of the equipment screen, or the 2011 examine/stats on RuneHQ"
-sources = []
-
-[[facts.alternatives]]
-claim = "Bonuses: stabattack 24, slashattack 24, crushattack 24, strengthbonus 28, stabdefence 1, slashdefence 1. (cache params; attackrate in ticks)"
-sources = ["c.adamant_spear_p"]
-
-[[facts.alternatives]]
-claim = "Wiki bonuses differ: crushdefence wiki 1 vs cache 0; attackrate wiki 5 (attack speed aspeed 5) vs cache 6"
+claim = "Bonuses (2011 wiki Infobox Bonuses): stabattack +24, slashattack +24, crushattack +24, stabdefence +1, slashdefence +1, crushdefence +1, strengthbonus +28; all others 0. Attack speed (aspeed) 5."
 sources = ["wb.adamant_spear_p"]
+status = "single"
+note = "IMPL BUG: 647 server config differs from the 2011 wiki: crushdefence 647 0, wiki 1; attackrate 647 6 ticks, wiki aspeed 5."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
 id = "adamant_spear_p-weapon"
 section = "combat"
-claim = "Weapon: styles Lunge (Controlled / Stab / Shared XP); Swipe (Controlled / Slash / Shared XP); Pound (Controlled / Crush / Shared XP); Block (Defensive / Stab / Defence XP); attack rate 6 ticks."
+claim = "Weapon: styles Lunge (Controlled / Stab / Shared XP); Swipe (Controlled / Slash / Shared XP); Pound (Controlled / Crush / Shared XP); Block (Defensive / Stab / Defence XP)."
 sources = ["c.adamant_spear_p"]
 status = "settled"
+
+[[facts]]
+id = "adamant_spear_p-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate 6 ticks"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
 
 [[facts]]
 id = "adamant_spear_p-anim"
 section = "animations"
-claim = "stabattack_anim human_spear_spike; slashattack_anim human_scythe_sweep; crushattack_anim human_spear_lunge; defend_anim human_spear_block; render_emote bas_28; stab_sound staff_stab; slash_sound staff_crush; crush_sound staff_hit; param_0 equip_staff."
+claim = "render_emote bas_28."
 sources = ["c.adamant_spear_p"]
 status = "settled"
 
 [[facts]]
+id = "adamant_spear_p-anim-config"
+section = "animations"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): stabattack_anim human_spear_spike; slashattack_anim human_scythe_sweep; crushattack_anim human_spear_lunge; defend_anim human_spear_block; stab_sound staff_stab; slash_sound staff_crush; crush_sound staff_hit; param_0 equip_staff"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
+
+[[facts]]
 id = "bronze_spear-id"
 section = "identity"
-claim = "name \"Bronze spear\"; examine \"A bronze tipped spear.\"; members; cost 26; weight 5lb; stockmarket yes; category weapon_spear."
+claim = "name \"Bronze spear\"; members; cost 26; stockmarket yes."
 sources = ["c.bronze_spear"]
 status = "settled"
 ref = "obj:bronze_spear"
@@ -618,8 +672,18 @@ status = "settled"
 id = "bronze_spear-examine"
 section = "identity"
 claim = "Examine text \"A bronze tipped spear.\"."
-sources = ["c.bronze_spear", "w.bronze_spear"]
-status = "settled"
+sources = ["w.bronze_spear"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
+id = "bronze_spear-weight"
+section = "identity"
+claim = "Weighs 2.2 kg."
+sources = ["w.bronze_spear"]
+status = "single"
+note = "IMPL BUG: 647 server config weight is 5lb (2.26796 kg); the 2011 wiki gives 2.2 kg."
+needs = "a second 2011 source for the weight (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "bronze_spear-ops"
@@ -638,47 +702,87 @@ status = "settled"
 [[facts]]
 id = "bronze_spear-wear"
 section = "items"
-claim = "Worn in wearpos righthand, wearpos2 lefthand."
-sources = ["c.bronze_spear"]
-status = "settled"
+claim = "Equipment slot: 2h."
+sources = ["wb.bronze_spear"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos righthand, wearpos2 lefthand"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "bronze_spear-bonus"
 section = "bonuses"
-claim = "Equipment bonuses."
-status = "conflict"
-needs = "a dated recording of the equipment screen, or the 2011 examine/stats on RuneHQ"
-sources = []
-
-[[facts.alternatives]]
-claim = "Bonuses: stabattack 5, slashattack 5, crushattack 5, strengthbonus 6, stabdefence 1, slashdefence 1. (cache params; attackrate in ticks)"
-sources = ["c.bronze_spear"]
-
-[[facts.alternatives]]
-claim = "Wiki bonuses differ: attackrate wiki 5 (attack speed aspeed 5) vs cache 6"
+claim = "Bonuses (2011 wiki Infobox Bonuses): stabattack +5, slashattack +5, crushattack +5, stabdefence +1, slashdefence +1, strengthbonus +6; all others 0. Attack speed (aspeed) 5."
 sources = ["wb.bronze_spear"]
+status = "single"
+note = "IMPL BUG: 647 server config differs from the 2011 wiki: attackrate 647 6 ticks, wiki aspeed 5."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
 id = "bronze_spear-weapon"
 section = "combat"
-claim = "Weapon: styles Lunge (Controlled / Stab / Shared XP); Swipe (Controlled / Slash / Shared XP); Pound (Controlled / Crush / Shared XP); Block (Defensive / Stab / Defence XP); attack rate 6 ticks."
+claim = "Weapon: styles Lunge (Controlled / Stab / Shared XP); Swipe (Controlled / Slash / Shared XP); Pound (Controlled / Crush / Shared XP); Block (Defensive / Stab / Defence XP)."
 sources = ["c.bronze_spear"]
 status = "settled"
+
+[[facts]]
+id = "bronze_spear-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate 6 ticks"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
 
 [[facts]]
 id = "bronze_spear-anim"
 section = "animations"
-claim = "stabattack_anim human_spear_spike; slashattack_anim human_scythe_sweep; crushattack_anim human_spear_lunge; defend_anim human_spear_block; render_emote bas_28; stab_sound staff_stab; slash_sound staff_crush; crush_sound staff_hit; param_0 equip_staff."
+claim = "render_emote bas_28."
 sources = ["c.bronze_spear"]
 status = "settled"
 
 [[facts]]
+id = "bronze_spear-anim-config"
+section = "animations"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): stabattack_anim human_spear_spike; slashattack_anim human_scythe_sweep; crushattack_anim human_spear_lunge; defend_anim human_spear_block; stab_sound staff_stab; slash_sound staff_crush; crush_sound staff_hit; param_0 equip_staff"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
+
+[[facts]]
 id = "tbwt_bronze_spear_kp-id"
 section = "identity"
-claim = "name \"Bronze spear (kp)\"; examine \"A Karambwan poisoned bronze tipped spear.\"; members; cost 26; weight 5lb; tradeable no; category weapon_spear."
+claim = "name \"Bronze spear (kp)\"; members; cost 26."
 sources = ["c.tbwt_bronze_spear_kp"]
 status = "settled"
 ref = "obj:tbwt_bronze_spear_kp"
+
+[[facts]]
+id = "tbwt_bronze_spear_kp-examine-text"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A Karambwan poisoned bronze tipped spear.\""
+needs = "a 2011 source for the examine text"
+sources = []
+
+[[facts]]
+id = "tbwt_bronze_spear_kp-weight"
+section = "identity"
+claim = "Weight."
+status = "unknown"
+note = "647 server config (not a 2011 source): weight 5lb"
+needs = "a 2011 source for the weight"
+sources = []
+
+[[facts]]
+id = "tbwt_bronze_spear_kp-tradeable"
+section = "identity"
+claim = "Tradeable or not."
+status = "unknown"
+note = "647 server config (not a 2011 source): tradeable no"
+needs = "a 2011 source for whether the item is tradeable"
+sources = []
 
 [[facts]]
 id = "tbwt_bronze_spear_kp-ops"
@@ -690,38 +794,78 @@ status = "settled"
 [[facts]]
 id = "tbwt_bronze_spear_kp-wear"
 section = "items"
-claim = "Worn in wearpos righthand, wearpos2 lefthand."
-sources = ["c.tbwt_bronze_spear_kp"]
-status = "settled"
+claim = "Equipment slot."
+status = "unknown"
+note = "647 server config (not a 2011 source): wearpos righthand, wearpos2 lefthand"
+needs = "a 2011 source for the equipment slot"
+sources = []
 
 [[facts]]
 id = "tbwt_bronze_spear_kp-bonus"
 section = "bonuses"
-claim = "Bonuses: stabattack 5, slashattack 5, crushattack 5, strengthbonus 6, stabdefence 1, slashdefence 1."
-sources = ["c.tbwt_bronze_spear_kp"]
-status = "settled"
+claim = "Equipment bonuses."
+status = "unknown"
+note = "647 server config (not a 2011 source): stabattack 5, slashattack 5, crushattack 5, strengthbonus 6, stabdefence 1, slashdefence 1"
+needs = "a 2011 source for the bonuses (dated wiki Infobox Bonuses, recording of the equipment screen)"
+sources = []
 
 [[facts]]
 id = "tbwt_bronze_spear_kp-weapon"
 section = "combat"
-claim = "Weapon: styles Lunge (Controlled / Stab / Shared XP); Swipe (Controlled / Slash / Shared XP); Pound (Controlled / Crush / Shared XP); Block (Defensive / Stab / Defence XP); attack rate 6 ticks."
+claim = "Weapon: styles Lunge (Controlled / Stab / Shared XP); Swipe (Controlled / Slash / Shared XP); Pound (Controlled / Crush / Shared XP); Block (Defensive / Stab / Defence XP)."
 sources = ["c.tbwt_bronze_spear_kp"]
 status = "settled"
+
+[[facts]]
+id = "tbwt_bronze_spear_kp-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate 6 ticks"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
 
 [[facts]]
 id = "tbwt_bronze_spear_kp-anim"
 section = "animations"
-claim = "stabattack_anim human_spear_spike; slashattack_anim human_scythe_sweep; crushattack_anim human_spear_lunge; defend_anim human_spear_block; render_emote bas_28; stab_sound staff_stab; slash_sound staff_crush; crush_sound staff_hit; param_0 equip_staff."
+claim = "render_emote bas_28."
 sources = ["c.tbwt_bronze_spear_kp"]
 status = "settled"
 
 [[facts]]
+id = "tbwt_bronze_spear_kp-anim-config"
+section = "animations"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): stabattack_anim human_spear_spike; slashattack_anim human_scythe_sweep; crushattack_anim human_spear_lunge; defend_anim human_spear_block; stab_sound staff_stab; slash_sound staff_crush; crush_sound staff_hit; param_0 equip_staff"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
+
+[[facts]]
 id = "bronze_spear_p-id"
 section = "identity"
-claim = "name \"Bronze spear (p)\"; examine \"A bronze tipped spear.\"; members; cost 26; weight 5lb; stockmarket yes; category weapon_spear."
+claim = "name \"Bronze spear (p)\"; members; cost 26; stockmarket yes."
 sources = ["c.bronze_spear_p"]
 status = "settled"
 ref = "obj:bronze_spear_p"
+
+[[facts]]
+id = "bronze_spear_p-examine-text"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A bronze tipped spear.\""
+needs = "a 2011 source for the examine text"
+sources = []
+
+[[facts]]
+id = "bronze_spear_p-weight"
+section = "identity"
+claim = "Weight."
+status = "unknown"
+note = "647 server config (not a 2011 source): weight 5lb"
+needs = "a 2011 source for the weight"
+sources = []
 
 [[facts]]
 id = "bronze_spear_p-ops"
@@ -740,35 +884,57 @@ status = "settled"
 [[facts]]
 id = "bronze_spear_p-wear"
 section = "items"
-claim = "Worn in wearpos righthand, wearpos2 lefthand."
-sources = ["c.bronze_spear_p"]
-status = "settled"
+claim = "Equipment slot."
+status = "unknown"
+note = "647 server config (not a 2011 source): wearpos righthand, wearpos2 lefthand"
+needs = "a 2011 source for the equipment slot"
+sources = []
 
 [[facts]]
 id = "bronze_spear_p-bonus"
 section = "bonuses"
-claim = "Bonuses: slashattack 5, crushattack 5, strengthbonus 6, stabdefence 1, slashdefence 1."
-sources = ["c.bronze_spear_p"]
-status = "settled"
+claim = "Equipment bonuses."
+status = "unknown"
+note = "647 server config (not a 2011 source): slashattack 5, crushattack 5, strengthbonus 6, stabdefence 1, slashdefence 1"
+needs = "a 2011 source for the bonuses (dated wiki Infobox Bonuses, recording of the equipment screen)"
+sources = []
 
 [[facts]]
 id = "bronze_spear_p-weapon"
 section = "combat"
-claim = "Weapon: styles Lunge (Controlled / Stab / Shared XP); Swipe (Controlled / Slash / Shared XP); Pound (Controlled / Crush / Shared XP); Block (Defensive / Stab / Defence XP); attack rate 6 ticks."
+claim = "Weapon: styles Lunge (Controlled / Stab / Shared XP); Swipe (Controlled / Slash / Shared XP); Pound (Controlled / Crush / Shared XP); Block (Defensive / Stab / Defence XP)."
 sources = ["c.bronze_spear_p"]
 status = "settled"
+
+[[facts]]
+id = "bronze_spear_p-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate 6 ticks"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
 
 [[facts]]
 id = "bronze_spear_p-anim"
 section = "animations"
-claim = "stabattack_anim human_spear_spike; slashattack_anim human_scythe_sweep; crushattack_anim human_spear_lunge; defend_anim human_spear_block; render_emote bas_28; stab_sound staff_stab; slash_sound staff_crush; crush_sound staff_hit; param_0 equip_staff."
+claim = "render_emote bas_28."
 sources = ["c.bronze_spear_p"]
 status = "settled"
 
 [[facts]]
+id = "bronze_spear_p-anim-config"
+section = "animations"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): stabattack_anim human_spear_spike; slashattack_anim human_scythe_sweep; crushattack_anim human_spear_lunge; defend_anim human_spear_block; stab_sound staff_stab; slash_sound staff_crush; crush_sound staff_hit; param_0 equip_staff"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
+
+[[facts]]
 id = "dragon_spear-id"
 section = "identity"
-claim = "name \"Dragon spear\"; examine \"A dragon tipped spear.\"; members; cost 62400; weight 5lb; stockmarket yes; category weapon_spear."
+claim = "name \"Dragon spear\"; members; cost 62400; stockmarket yes."
 sources = ["c.dragon_spear"]
 status = "settled"
 ref = "obj:dragon_spear"
@@ -784,8 +950,18 @@ status = "settled"
 id = "dragon_spear-examine"
 section = "identity"
 claim = "Examine text \"A dragon tipped spear.\"."
-sources = ["c.dragon_spear", "w.dragon_spear"]
-status = "settled"
+sources = ["w.dragon_spear"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
+id = "dragon_spear-weight"
+section = "identity"
+claim = "Weighs 2 kg."
+sources = ["w.dragon_spear"]
+status = "single"
+note = "647 server config (not a 2011 source): weight 5lb"
+needs = "a second 2011 source for the weight (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "dragon_spear-ops"
@@ -804,9 +980,11 @@ status = "settled"
 [[facts]]
 id = "dragon_spear-wear"
 section = "items"
-claim = "Worn in wearpos righthand, wearpos2 lefthand."
-sources = ["c.dragon_spear"]
-status = "settled"
+claim = "Equipment slot: 2h."
+sources = ["wb.dragon_spear"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos righthand, wearpos2 lefthand"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "dragon_spear-req"
@@ -818,37 +996,48 @@ status = "settled"
 [[facts]]
 id = "dragon_spear-bonus"
 section = "bonuses"
-claim = "Equipment bonuses."
-status = "conflict"
-needs = "a dated recording of the equipment screen, or the 2011 examine/stats on RuneHQ"
-sources = []
-
-[[facts.alternatives]]
-claim = "Bonuses: stabattack 55, slashattack 55, crushattack 55, strengthbonus 60, stabdefence 5, slashdefence 5, crushdefence 5, magicdefence 5, rangedefence 5. (cache params; attackrate in ticks)"
-sources = ["c.dragon_spear"]
-
-[[facts.alternatives]]
-claim = "Wiki bonuses differ: attackrate wiki 5 (attack speed aspeed 5) vs cache 6"
+claim = "Bonuses (2011 wiki Infobox Bonuses): stabattack +55, slashattack +55, crushattack +55, stabdefence +5, slashdefence +5, crushdefence +5, magicdefence +5, rangedefence +5, strengthbonus +60; all others 0. Attack speed (aspeed) 5."
 sources = ["wb.dragon_spear"]
+status = "single"
+note = "IMPL BUG: 647 server config differs from the 2011 wiki: attackrate 647 6 ticks, wiki aspeed 5."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
 id = "dragon_spear-weapon"
 section = "combat"
-claim = "Weapon: styles Lunge (Controlled / Stab / Shared XP); Swipe (Controlled / Slash / Shared XP); Pound (Controlled / Crush / Shared XP); Block (Defensive / Stab / Defence XP); attack rate 6 ticks; special attack ^true."
+claim = "Weapon: styles Lunge (Controlled / Stab / Shared XP); Swipe (Controlled / Slash / Shared XP); Pound (Controlled / Crush / Shared XP); Block (Defensive / Stab / Defence XP)."
 sources = ["c.dragon_spear"]
 status = "settled"
+
+[[facts]]
+id = "dragon_spear-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate 6 ticks; special attack ^true"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
 
 [[facts]]
 id = "dragon_spear-anim"
 section = "animations"
-claim = "stabattack_anim human_dspear_stab; slashattack_anim human_dspear_slash; crushattack_anim human_dspear_lunge; defend_anim human_dspear_block; render_emote bas_28; stab_sound staff_stab; slash_sound staff_crush; crush_sound staff_hit; param_0 equip_staff."
+claim = "render_emote bas_28."
 sources = ["c.dragon_spear"]
 status = "settled"
 
 [[facts]]
+id = "dragon_spear-anim-config"
+section = "animations"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): stabattack_anim human_dspear_stab; slashattack_anim human_dspear_slash; crushattack_anim human_dspear_lunge; defend_anim human_dspear_block; stab_sound staff_stab; slash_sound staff_crush; crush_sound staff_hit; param_0 equip_staff"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
+
+[[facts]]
 id = "tbwt_dragon_spear_kp-id"
 section = "identity"
-claim = "name \"Dragon spear (kp)\"; examine \"A Karambwan poisoned dragon tipped spear.\"; members; cost 62400; weight 5lb; tradeable no; category weapon_spear."
+claim = "name \"Dragon spear (kp)\"; members; cost 62400."
 sources = ["c.tbwt_dragon_spear_kp"]
 status = "settled"
 ref = "obj:tbwt_dragon_spear_kp"
@@ -863,18 +1052,29 @@ status = "settled"
 [[facts]]
 id = "tbwt_dragon_spear_kp-examine"
 section = "identity"
-claim = "Examine text."
-status = "conflict"
-needs = "a dated recording of the examine text"
-sources = []
-
-[[facts.alternatives]]
-claim = "\"A Karambwan poisoned dragon tipped spear.\" (cache desc)"
-sources = ["c.tbwt_dragon_spear_kp"]
-
-[[facts.alternatives]]
-claim = "\"A dragon tipped spear.\""
+claim = "Examine text \"A dragon tipped spear.\"."
 sources = ["w.tbwt_dragon_spear_kp"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A Karambwan poisoned dragon tipped spear.\"; the 2011 wiki writes \"A dragon tipped spear.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
+id = "tbwt_dragon_spear_kp-weight"
+section = "identity"
+claim = "Weighs 2 kg."
+sources = ["w.tbwt_dragon_spear_kp"]
+status = "single"
+note = "647 server config (not a 2011 source): weight 5lb"
+needs = "a second 2011 source for the weight (dated recording or Knowledge Base)"
+
+[[facts]]
+id = "tbwt_dragon_spear_kp-tradeable"
+section = "identity"
+claim = "Tradeable: Yes."
+sources = ["w.tbwt_dragon_spear_kp"]
+status = "single"
+note = "IMPL BUG: 647 server config tradeable is no; the 2011 wiki says Yes."
+needs = "a second 2011 source for tradeability (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "tbwt_dragon_spear_kp-ops"
@@ -886,9 +1086,11 @@ status = "settled"
 [[facts]]
 id = "tbwt_dragon_spear_kp-wear"
 section = "items"
-claim = "Worn in wearpos righthand, wearpos2 lefthand."
-sources = ["c.tbwt_dragon_spear_kp"]
-status = "settled"
+claim = "Equipment slot: 2h."
+sources = ["wb.tbwt_dragon_spear_kp"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos righthand, wearpos2 lefthand"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "tbwt_dragon_spear_kp-req"
@@ -900,37 +1102,48 @@ status = "settled"
 [[facts]]
 id = "tbwt_dragon_spear_kp-bonus"
 section = "bonuses"
-claim = "Equipment bonuses."
-status = "conflict"
-needs = "a dated recording of the equipment screen, or the 2011 examine/stats on RuneHQ"
-sources = []
-
-[[facts.alternatives]]
-claim = "Bonuses: stabattack 55, slashattack 55, crushattack 55, strengthbonus 60, stabdefence 5, slashdefence 5, crushdefence 5, magicdefence 5, rangedefence 5. (cache params; attackrate in ticks)"
-sources = ["c.tbwt_dragon_spear_kp"]
-
-[[facts.alternatives]]
-claim = "Wiki bonuses differ: attackrate wiki 5 (attack speed aspeed 5) vs cache 6"
+claim = "Bonuses (2011 wiki Infobox Bonuses): stabattack +55, slashattack +55, crushattack +55, stabdefence +5, slashdefence +5, crushdefence +5, magicdefence +5, rangedefence +5, strengthbonus +60; all others 0. Attack speed (aspeed) 5."
 sources = ["wb.tbwt_dragon_spear_kp"]
+status = "single"
+note = "IMPL BUG: 647 server config differs from the 2011 wiki: attackrate 647 6 ticks, wiki aspeed 5."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
 id = "tbwt_dragon_spear_kp-weapon"
 section = "combat"
-claim = "Weapon: styles Lunge (Controlled / Stab / Shared XP); Swipe (Controlled / Slash / Shared XP); Pound (Controlled / Crush / Shared XP); Block (Defensive / Stab / Defence XP); attack rate 6 ticks; special attack ^true."
+claim = "Weapon: styles Lunge (Controlled / Stab / Shared XP); Swipe (Controlled / Slash / Shared XP); Pound (Controlled / Crush / Shared XP); Block (Defensive / Stab / Defence XP)."
 sources = ["c.tbwt_dragon_spear_kp"]
 status = "settled"
+
+[[facts]]
+id = "tbwt_dragon_spear_kp-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate 6 ticks; special attack ^true"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
 
 [[facts]]
 id = "tbwt_dragon_spear_kp-anim"
 section = "animations"
-claim = "stabattack_anim human_dspear_stab; slashattack_anim human_dspear_slash; crushattack_anim human_dspear_lunge; defend_anim human_dspear_block; render_emote bas_28; stab_sound staff_stab; slash_sound staff_crush; crush_sound staff_hit; param_0 equip_staff."
+claim = "render_emote bas_28."
 sources = ["c.tbwt_dragon_spear_kp"]
 status = "settled"
 
 [[facts]]
+id = "tbwt_dragon_spear_kp-anim-config"
+section = "animations"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): stabattack_anim human_dspear_stab; slashattack_anim human_dspear_slash; crushattack_anim human_dspear_lunge; defend_anim human_dspear_block; stab_sound staff_stab; slash_sound staff_crush; crush_sound staff_hit; param_0 equip_staff"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
+
+[[facts]]
 id = "dragon_spear_p-id"
 section = "identity"
-claim = "name \"Dragon spear (p)\"; examine \"A dragon tipped spear.\"; members; cost 62400; weight 5lb; stockmarket yes; category weapon_spear."
+claim = "name \"Dragon spear (p)\"; members; cost 62400; stockmarket yes."
 sources = ["c.dragon_spear_p"]
 status = "settled"
 ref = "obj:dragon_spear_p"
@@ -946,8 +1159,18 @@ status = "settled"
 id = "dragon_spear_p-examine"
 section = "identity"
 claim = "Examine text \"A dragon tipped spear.\"."
-sources = ["c.dragon_spear_p", "w.dragon_spear_p"]
-status = "settled"
+sources = ["w.dragon_spear_p"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
+id = "dragon_spear_p-weight"
+section = "identity"
+claim = "Weighs 2 kg."
+sources = ["w.dragon_spear_p"]
+status = "single"
+note = "647 server config (not a 2011 source): weight 5lb"
+needs = "a second 2011 source for the weight (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "dragon_spear_p-ops"
@@ -966,9 +1189,11 @@ status = "settled"
 [[facts]]
 id = "dragon_spear_p-wear"
 section = "items"
-claim = "Worn in wearpos righthand, wearpos2 lefthand."
-sources = ["c.dragon_spear_p"]
-status = "settled"
+claim = "Equipment slot: 2h."
+sources = ["wb.dragon_spear_p"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos righthand, wearpos2 lefthand"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "dragon_spear_p-req"
@@ -980,37 +1205,48 @@ status = "settled"
 [[facts]]
 id = "dragon_spear_p-bonus"
 section = "bonuses"
-claim = "Equipment bonuses."
-status = "conflict"
-needs = "a dated recording of the equipment screen, or the 2011 examine/stats on RuneHQ"
-sources = []
-
-[[facts.alternatives]]
-claim = "Bonuses: stabattack 55, slashattack 55, crushattack 55, strengthbonus 60, stabdefence 5, slashdefence 5, crushdefence 5, magicdefence 5, rangedefence 5. (cache params; attackrate in ticks)"
-sources = ["c.dragon_spear_p"]
-
-[[facts.alternatives]]
-claim = "Wiki bonuses differ: attackrate wiki 5 (attack speed aspeed 5) vs cache 6"
+claim = "Bonuses (2011 wiki Infobox Bonuses): stabattack +55, slashattack +55, crushattack +55, stabdefence +5, slashdefence +5, crushdefence +5, magicdefence +5, rangedefence +5, strengthbonus +60; all others 0. Attack speed (aspeed) 5."
 sources = ["wb.dragon_spear_p"]
+status = "single"
+note = "IMPL BUG: 647 server config differs from the 2011 wiki: attackrate 647 6 ticks, wiki aspeed 5."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
 id = "dragon_spear_p-weapon"
 section = "combat"
-claim = "Weapon: styles Lunge (Controlled / Stab / Shared XP); Swipe (Controlled / Slash / Shared XP); Pound (Controlled / Crush / Shared XP); Block (Defensive / Stab / Defence XP); attack rate 6 ticks; special attack ^true."
+claim = "Weapon: styles Lunge (Controlled / Stab / Shared XP); Swipe (Controlled / Slash / Shared XP); Pound (Controlled / Crush / Shared XP); Block (Defensive / Stab / Defence XP)."
 sources = ["c.dragon_spear_p"]
 status = "settled"
+
+[[facts]]
+id = "dragon_spear_p-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate 6 ticks; special attack ^true"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
 
 [[facts]]
 id = "dragon_spear_p-anim"
 section = "animations"
-claim = "stabattack_anim human_dspear_stab; slashattack_anim human_dspear_slash; crushattack_anim human_dspear_lunge; defend_anim human_dspear_block; render_emote bas_28; stab_sound staff_stab; slash_sound staff_crush; crush_sound staff_hit; param_0 equip_staff."
+claim = "render_emote bas_28."
 sources = ["c.dragon_spear_p"]
 status = "settled"
 
 [[facts]]
+id = "dragon_spear_p-anim-config"
+section = "animations"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): stabattack_anim human_dspear_stab; slashattack_anim human_dspear_slash; crushattack_anim human_dspear_lunge; defend_anim human_dspear_block; stab_sound staff_stab; slash_sound staff_crush; crush_sound staff_hit; param_0 equip_staff"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
+
+[[facts]]
 id = "iron_spear-id"
 section = "identity"
-claim = "name \"Iron spear\"; examine \"An iron tipped spear.\"; members; cost 91; weight 5lb; stockmarket yes; category weapon_spear."
+claim = "name \"Iron spear\"; members; cost 91; stockmarket yes."
 sources = ["c.iron_spear"]
 status = "settled"
 ref = "obj:iron_spear"
@@ -1026,8 +1262,18 @@ status = "settled"
 id = "iron_spear-examine"
 section = "identity"
 claim = "Examine text \"An iron tipped spear.\"."
-sources = ["c.iron_spear", "w.iron_spear"]
-status = "settled"
+sources = ["w.iron_spear"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
+id = "iron_spear-weight"
+section = "identity"
+claim = "Weight."
+status = "unknown"
+note = "647 server config (not a 2011 source): weight 5lb"
+needs = "a 2011 source for the weight"
+sources = []
 
 [[facts]]
 id = "iron_spear-ops"
@@ -1046,47 +1292,87 @@ status = "settled"
 [[facts]]
 id = "iron_spear-wear"
 section = "items"
-claim = "Worn in wearpos righthand, wearpos2 lefthand."
-sources = ["c.iron_spear"]
-status = "settled"
+claim = "Equipment slot: 2h."
+sources = ["wb.iron_spear"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos righthand, wearpos2 lefthand"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "iron_spear-bonus"
 section = "bonuses"
-claim = "Equipment bonuses."
-status = "conflict"
-needs = "a dated recording of the equipment screen, or the 2011 examine/stats on RuneHQ"
-sources = []
-
-[[facts.alternatives]]
-claim = "Bonuses: stabattack 8, slashattack 8, crushattack 8, strengthbonus 10, stabdefence 1, slashdefence 1. (cache params; attackrate in ticks)"
-sources = ["c.iron_spear"]
-
-[[facts.alternatives]]
-claim = "Wiki bonuses differ: attackrate wiki 5 (attack speed aspeed 5) vs cache 6"
+claim = "Bonuses (2011 wiki Infobox Bonuses): stabattack +8, slashattack +8, crushattack +8, stabdefence +1, slashdefence +1, strengthbonus +10; all others 0. Attack speed (aspeed) 5."
 sources = ["wb.iron_spear"]
+status = "single"
+note = "IMPL BUG: 647 server config differs from the 2011 wiki: attackrate 647 6 ticks, wiki aspeed 5."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
 id = "iron_spear-weapon"
 section = "combat"
-claim = "Weapon: styles Lunge (Controlled / Stab / Shared XP); Swipe (Controlled / Slash / Shared XP); Pound (Controlled / Crush / Shared XP); Block (Defensive / Stab / Defence XP); attack rate 6 ticks."
+claim = "Weapon: styles Lunge (Controlled / Stab / Shared XP); Swipe (Controlled / Slash / Shared XP); Pound (Controlled / Crush / Shared XP); Block (Defensive / Stab / Defence XP)."
 sources = ["c.iron_spear"]
 status = "settled"
+
+[[facts]]
+id = "iron_spear-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate 6 ticks"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
 
 [[facts]]
 id = "iron_spear-anim"
 section = "animations"
-claim = "stabattack_anim human_spear_spike; slashattack_anim human_scythe_sweep; crushattack_anim human_spear_lunge; defend_anim human_spear_block; render_emote bas_28; stab_sound staff_stab; slash_sound staff_crush; crush_sound staff_hit; param_0 equip_staff."
+claim = "render_emote bas_28."
 sources = ["c.iron_spear"]
 status = "settled"
 
 [[facts]]
+id = "iron_spear-anim-config"
+section = "animations"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): stabattack_anim human_spear_spike; slashattack_anim human_scythe_sweep; crushattack_anim human_spear_lunge; defend_anim human_spear_block; stab_sound staff_stab; slash_sound staff_crush; crush_sound staff_hit; param_0 equip_staff"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
+
+[[facts]]
 id = "tbwt_iron_spear_kp-id"
 section = "identity"
-claim = "name \"Iron spear (kp)\"; examine \"A Karambwan poisoned iron tipped spear.\"; members; cost 91; weight 5lb; tradeable no; category weapon_spear."
+claim = "name \"Iron spear (kp)\"; members; cost 91."
 sources = ["c.tbwt_iron_spear_kp"]
 status = "settled"
 ref = "obj:tbwt_iron_spear_kp"
+
+[[facts]]
+id = "tbwt_iron_spear_kp-examine-text"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A Karambwan poisoned iron tipped spear.\""
+needs = "a 2011 source for the examine text"
+sources = []
+
+[[facts]]
+id = "tbwt_iron_spear_kp-weight"
+section = "identity"
+claim = "Weight."
+status = "unknown"
+note = "647 server config (not a 2011 source): weight 5lb"
+needs = "a 2011 source for the weight"
+sources = []
+
+[[facts]]
+id = "tbwt_iron_spear_kp-tradeable"
+section = "identity"
+claim = "Tradeable or not."
+status = "unknown"
+note = "647 server config (not a 2011 source): tradeable no"
+needs = "a 2011 source for whether the item is tradeable"
+sources = []
 
 [[facts]]
 id = "tbwt_iron_spear_kp-ops"
@@ -1098,38 +1384,78 @@ status = "settled"
 [[facts]]
 id = "tbwt_iron_spear_kp-wear"
 section = "items"
-claim = "Worn in wearpos righthand, wearpos2 lefthand."
-sources = ["c.tbwt_iron_spear_kp"]
-status = "settled"
+claim = "Equipment slot."
+status = "unknown"
+note = "647 server config (not a 2011 source): wearpos righthand, wearpos2 lefthand"
+needs = "a 2011 source for the equipment slot"
+sources = []
 
 [[facts]]
 id = "tbwt_iron_spear_kp-bonus"
 section = "bonuses"
-claim = "Bonuses: stabattack 8, slashattack 8, crushattack 8, strengthbonus 10, stabdefence 1, slashdefence 1."
-sources = ["c.tbwt_iron_spear_kp"]
-status = "settled"
+claim = "Equipment bonuses."
+status = "unknown"
+note = "647 server config (not a 2011 source): stabattack 8, slashattack 8, crushattack 8, strengthbonus 10, stabdefence 1, slashdefence 1"
+needs = "a 2011 source for the bonuses (dated wiki Infobox Bonuses, recording of the equipment screen)"
+sources = []
 
 [[facts]]
 id = "tbwt_iron_spear_kp-weapon"
 section = "combat"
-claim = "Weapon: styles Lunge (Controlled / Stab / Shared XP); Swipe (Controlled / Slash / Shared XP); Pound (Controlled / Crush / Shared XP); Block (Defensive / Stab / Defence XP); attack rate 6 ticks."
+claim = "Weapon: styles Lunge (Controlled / Stab / Shared XP); Swipe (Controlled / Slash / Shared XP); Pound (Controlled / Crush / Shared XP); Block (Defensive / Stab / Defence XP)."
 sources = ["c.tbwt_iron_spear_kp"]
 status = "settled"
+
+[[facts]]
+id = "tbwt_iron_spear_kp-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate 6 ticks"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
 
 [[facts]]
 id = "tbwt_iron_spear_kp-anim"
 section = "animations"
-claim = "stabattack_anim human_spear_spike; slashattack_anim human_scythe_sweep; crushattack_anim human_spear_lunge; defend_anim human_spear_block; render_emote bas_28; stab_sound staff_stab; slash_sound staff_crush; crush_sound staff_hit; param_0 equip_staff."
+claim = "render_emote bas_28."
 sources = ["c.tbwt_iron_spear_kp"]
 status = "settled"
 
 [[facts]]
+id = "tbwt_iron_spear_kp-anim-config"
+section = "animations"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): stabattack_anim human_spear_spike; slashattack_anim human_scythe_sweep; crushattack_anim human_spear_lunge; defend_anim human_spear_block; stab_sound staff_stab; slash_sound staff_crush; crush_sound staff_hit; param_0 equip_staff"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
+
+[[facts]]
 id = "iron_spear_p-id"
 section = "identity"
-claim = "name \"Iron spear (p)\"; examine \"An iron tipped spear.\"; members; cost 91; weight 5lb; stockmarket yes; category weapon_spear."
+claim = "name \"Iron spear (p)\"; members; cost 91; stockmarket yes."
 sources = ["c.iron_spear_p"]
 status = "settled"
 ref = "obj:iron_spear_p"
+
+[[facts]]
+id = "iron_spear_p-examine-text"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"An iron tipped spear.\""
+needs = "a 2011 source for the examine text"
+sources = []
+
+[[facts]]
+id = "iron_spear_p-weight"
+section = "identity"
+claim = "Weight."
+status = "unknown"
+note = "647 server config (not a 2011 source): weight 5lb"
+needs = "a 2011 source for the weight"
+sources = []
 
 [[facts]]
 id = "iron_spear_p-ops"
@@ -1148,35 +1474,57 @@ status = "settled"
 [[facts]]
 id = "iron_spear_p-wear"
 section = "items"
-claim = "Worn in wearpos righthand, wearpos2 lefthand."
-sources = ["c.iron_spear_p"]
-status = "settled"
+claim = "Equipment slot."
+status = "unknown"
+note = "647 server config (not a 2011 source): wearpos righthand, wearpos2 lefthand"
+needs = "a 2011 source for the equipment slot"
+sources = []
 
 [[facts]]
 id = "iron_spear_p-bonus"
 section = "bonuses"
-claim = "Bonuses: stabattack 8, slashattack 8, crushattack 8, strengthbonus 10, stabdefence 1, slashdefence 1."
-sources = ["c.iron_spear_p"]
-status = "settled"
+claim = "Equipment bonuses."
+status = "unknown"
+note = "647 server config (not a 2011 source): stabattack 8, slashattack 8, crushattack 8, strengthbonus 10, stabdefence 1, slashdefence 1"
+needs = "a 2011 source for the bonuses (dated wiki Infobox Bonuses, recording of the equipment screen)"
+sources = []
 
 [[facts]]
 id = "iron_spear_p-weapon"
 section = "combat"
-claim = "Weapon: styles Lunge (Controlled / Stab / Shared XP); Swipe (Controlled / Slash / Shared XP); Pound (Controlled / Crush / Shared XP); Block (Defensive / Stab / Defence XP); attack rate 6 ticks."
+claim = "Weapon: styles Lunge (Controlled / Stab / Shared XP); Swipe (Controlled / Slash / Shared XP); Pound (Controlled / Crush / Shared XP); Block (Defensive / Stab / Defence XP)."
 sources = ["c.iron_spear_p"]
 status = "settled"
+
+[[facts]]
+id = "iron_spear_p-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate 6 ticks"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
 
 [[facts]]
 id = "iron_spear_p-anim"
 section = "animations"
-claim = "stabattack_anim human_spear_spike; slashattack_anim human_scythe_sweep; crushattack_anim human_spear_lunge; defend_anim human_spear_block; render_emote bas_28; stab_sound staff_stab; slash_sound staff_crush; crush_sound staff_hit; param_0 equip_staff."
+claim = "render_emote bas_28."
 sources = ["c.iron_spear_p"]
 status = "settled"
 
 [[facts]]
+id = "iron_spear_p-anim-config"
+section = "animations"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): stabattack_anim human_spear_spike; slashattack_anim human_scythe_sweep; crushattack_anim human_spear_lunge; defend_anim human_spear_block; stab_sound staff_stab; slash_sound staff_crush; crush_sound staff_hit; param_0 equip_staff"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
+
+[[facts]]
 id = "mithril_spear-id"
 section = "identity"
-claim = "name \"Mithril spear\"; examine \"A mithril tipped spear.\"; members; cost 845; weight 4lb; stockmarket yes; category weapon_spear."
+claim = "name \"Mithril spear\"; members; cost 845; stockmarket yes."
 sources = ["c.mithril_spear"]
 status = "settled"
 ref = "obj:mithril_spear"
@@ -1192,8 +1540,18 @@ status = "settled"
 id = "mithril_spear-examine"
 section = "identity"
 claim = "Examine text \"A mithril tipped spear.\"."
-sources = ["c.mithril_spear", "w.mithril_spear"]
-status = "settled"
+sources = ["w.mithril_spear"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
+id = "mithril_spear-weight"
+section = "identity"
+claim = "Weighs 1.8 kg."
+sources = ["w.mithril_spear"]
+status = "single"
+note = "647 server config (not a 2011 source): weight 4lb"
+needs = "a second 2011 source for the weight (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "mithril_spear-ops"
@@ -1212,9 +1570,11 @@ status = "settled"
 [[facts]]
 id = "mithril_spear-wear"
 section = "items"
-claim = "Worn in wearpos righthand, wearpos2 lefthand."
-sources = ["c.mithril_spear"]
-status = "settled"
+claim = "Equipment slot: 2h."
+sources = ["wb.mithril_spear"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos righthand, wearpos2 lefthand"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "mithril_spear-req"
@@ -1226,40 +1586,78 @@ status = "settled"
 [[facts]]
 id = "mithril_spear-bonus"
 section = "bonuses"
-claim = "Equipment bonuses."
-status = "conflict"
-needs = "a dated recording of the equipment screen, or the 2011 examine/stats on RuneHQ"
-sources = []
-
-[[facts.alternatives]]
-claim = "Bonuses: stabattack 17, slashattack 17, crushattack 17, strengthbonus 18, stabdefence 1, slashdefence 1. (cache params; attackrate in ticks)"
-sources = ["c.mithril_spear"]
-
-[[facts.alternatives]]
-claim = "Wiki bonuses differ: attackrate wiki 5 (attack speed aspeed 5) vs cache 6"
+claim = "Bonuses (2011 wiki Infobox Bonuses): stabattack +17, slashattack +17, crushattack +17, stabdefence +1, slashdefence +1, strengthbonus +18; all others 0. Attack speed (aspeed) 5."
 sources = ["wb.mithril_spear"]
+status = "single"
+note = "IMPL BUG: 647 server config differs from the 2011 wiki: attackrate 647 6 ticks, wiki aspeed 5."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
 id = "mithril_spear-weapon"
 section = "combat"
-claim = "Weapon: styles Lunge (Controlled / Stab / Shared XP); Swipe (Controlled / Slash / Shared XP); Pound (Controlled / Crush / Shared XP); Block (Defensive / Stab / Defence XP); attack rate 6 ticks."
+claim = "Weapon: styles Lunge (Controlled / Stab / Shared XP); Swipe (Controlled / Slash / Shared XP); Pound (Controlled / Crush / Shared XP); Block (Defensive / Stab / Defence XP)."
 sources = ["c.mithril_spear"]
 status = "settled"
+
+[[facts]]
+id = "mithril_spear-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate 6 ticks"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
 
 [[facts]]
 id = "mithril_spear-anim"
 section = "animations"
-claim = "stabattack_anim human_spear_spike; slashattack_anim human_scythe_sweep; crushattack_anim human_spear_lunge; defend_anim human_spear_block; render_emote bas_28; stab_sound staff_stab; slash_sound staff_crush; crush_sound staff_hit; param_0 equip_staff."
+claim = "render_emote bas_28."
 sources = ["c.mithril_spear"]
 status = "settled"
 
 [[facts]]
+id = "mithril_spear-anim-config"
+section = "animations"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): stabattack_anim human_spear_spike; slashattack_anim human_scythe_sweep; crushattack_anim human_spear_lunge; defend_anim human_spear_block; stab_sound staff_stab; slash_sound staff_crush; crush_sound staff_hit; param_0 equip_staff"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
+
+[[facts]]
 id = "tbwt_mithril_spear_kp-id"
 section = "identity"
-claim = "name \"Mithril spear (kp)\"; examine \"A Karambwan poisoned mithril tipped spear.\"; members; cost 845; weight 4lb; tradeable no; category weapon_spear."
+claim = "name \"Mithril spear (kp)\"; members; cost 845."
 sources = ["c.tbwt_mithril_spear_kp"]
 status = "settled"
 ref = "obj:tbwt_mithril_spear_kp"
+
+[[facts]]
+id = "tbwt_mithril_spear_kp-examine-text"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A Karambwan poisoned mithril tipped spear.\""
+needs = "a 2011 source for the examine text"
+sources = []
+
+[[facts]]
+id = "tbwt_mithril_spear_kp-weight"
+section = "identity"
+claim = "Weight."
+status = "unknown"
+note = "647 server config (not a 2011 source): weight 4lb"
+needs = "a 2011 source for the weight"
+sources = []
+
+[[facts]]
+id = "tbwt_mithril_spear_kp-tradeable"
+section = "identity"
+claim = "Tradeable or not."
+status = "unknown"
+note = "647 server config (not a 2011 source): tradeable no"
+needs = "a 2011 source for whether the item is tradeable"
+sources = []
 
 [[facts]]
 id = "tbwt_mithril_spear_kp-ops"
@@ -1271,9 +1669,11 @@ status = "settled"
 [[facts]]
 id = "tbwt_mithril_spear_kp-wear"
 section = "items"
-claim = "Worn in wearpos righthand, wearpos2 lefthand."
-sources = ["c.tbwt_mithril_spear_kp"]
-status = "settled"
+claim = "Equipment slot."
+status = "unknown"
+note = "647 server config (not a 2011 source): wearpos righthand, wearpos2 lefthand"
+needs = "a 2011 source for the equipment slot"
+sources = []
 
 [[facts]]
 id = "tbwt_mithril_spear_kp-req"
@@ -1285,31 +1685,69 @@ status = "settled"
 [[facts]]
 id = "tbwt_mithril_spear_kp-bonus"
 section = "bonuses"
-claim = "Bonuses: stabattack 17, slashattack 17, crushattack 17, strengthbonus 18, stabdefence 1, slashdefence 1."
-sources = ["c.tbwt_mithril_spear_kp"]
-status = "settled"
+claim = "Equipment bonuses."
+status = "unknown"
+note = "647 server config (not a 2011 source): stabattack 17, slashattack 17, crushattack 17, strengthbonus 18, stabdefence 1, slashdefence 1"
+needs = "a 2011 source for the bonuses (dated wiki Infobox Bonuses, recording of the equipment screen)"
+sources = []
 
 [[facts]]
 id = "tbwt_mithril_spear_kp-weapon"
 section = "combat"
-claim = "Weapon: styles Lunge (Controlled / Stab / Shared XP); Swipe (Controlled / Slash / Shared XP); Pound (Controlled / Crush / Shared XP); Block (Defensive / Stab / Defence XP); attack rate 6 ticks."
+claim = "Weapon: styles Lunge (Controlled / Stab / Shared XP); Swipe (Controlled / Slash / Shared XP); Pound (Controlled / Crush / Shared XP); Block (Defensive / Stab / Defence XP)."
 sources = ["c.tbwt_mithril_spear_kp"]
 status = "settled"
+
+[[facts]]
+id = "tbwt_mithril_spear_kp-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate 6 ticks"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
 
 [[facts]]
 id = "tbwt_mithril_spear_kp-anim"
 section = "animations"
-claim = "stabattack_anim human_spear_spike; slashattack_anim human_scythe_sweep; crushattack_anim human_spear_lunge; defend_anim human_spear_block; render_emote bas_28; stab_sound staff_stab; slash_sound staff_crush; crush_sound staff_hit; param_0 equip_staff."
+claim = "render_emote bas_28."
 sources = ["c.tbwt_mithril_spear_kp"]
 status = "settled"
 
 [[facts]]
+id = "tbwt_mithril_spear_kp-anim-config"
+section = "animations"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): stabattack_anim human_spear_spike; slashattack_anim human_scythe_sweep; crushattack_anim human_spear_lunge; defend_anim human_spear_block; stab_sound staff_stab; slash_sound staff_crush; crush_sound staff_hit; param_0 equip_staff"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
+
+[[facts]]
 id = "mithril_spear_p-id"
 section = "identity"
-claim = "name \"Mithril spear (p)\"; examine \"A mithril tipped spear.\"; members; cost 845; weight 4lb; stockmarket yes; category weapon_spear."
+claim = "name \"Mithril spear (p)\"; members; cost 845; stockmarket yes."
 sources = ["c.mithril_spear_p"]
 status = "settled"
 ref = "obj:mithril_spear_p"
+
+[[facts]]
+id = "mithril_spear_p-examine-text"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A mithril tipped spear.\""
+needs = "a 2011 source for the examine text"
+sources = []
+
+[[facts]]
+id = "mithril_spear_p-weight"
+section = "identity"
+claim = "Weight."
+status = "unknown"
+note = "647 server config (not a 2011 source): weight 4lb"
+needs = "a 2011 source for the weight"
+sources = []
 
 [[facts]]
 id = "mithril_spear_p-ops"
@@ -1328,9 +1766,11 @@ status = "settled"
 [[facts]]
 id = "mithril_spear_p-wear"
 section = "items"
-claim = "Worn in wearpos righthand, wearpos2 lefthand."
-sources = ["c.mithril_spear_p"]
-status = "settled"
+claim = "Equipment slot."
+status = "unknown"
+note = "647 server config (not a 2011 source): wearpos righthand, wearpos2 lefthand"
+needs = "a 2011 source for the equipment slot"
+sources = []
 
 [[facts]]
 id = "mithril_spear_p-req"
@@ -1342,28 +1782,48 @@ status = "settled"
 [[facts]]
 id = "mithril_spear_p-bonus"
 section = "bonuses"
-claim = "Bonuses: stabattack 17, slashattack 17, crushattack 17, strengthbonus 18, stabdefence 1, slashdefence 1."
-sources = ["c.mithril_spear_p"]
-status = "settled"
+claim = "Equipment bonuses."
+status = "unknown"
+note = "647 server config (not a 2011 source): stabattack 17, slashattack 17, crushattack 17, strengthbonus 18, stabdefence 1, slashdefence 1"
+needs = "a 2011 source for the bonuses (dated wiki Infobox Bonuses, recording of the equipment screen)"
+sources = []
 
 [[facts]]
 id = "mithril_spear_p-weapon"
 section = "combat"
-claim = "Weapon: styles Lunge (Controlled / Stab / Shared XP); Swipe (Controlled / Slash / Shared XP); Pound (Controlled / Crush / Shared XP); Block (Defensive / Stab / Defence XP); attack rate 6 ticks."
+claim = "Weapon: styles Lunge (Controlled / Stab / Shared XP); Swipe (Controlled / Slash / Shared XP); Pound (Controlled / Crush / Shared XP); Block (Defensive / Stab / Defence XP)."
 sources = ["c.mithril_spear_p"]
 status = "settled"
+
+[[facts]]
+id = "mithril_spear_p-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate 6 ticks"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
 
 [[facts]]
 id = "mithril_spear_p-anim"
 section = "animations"
-claim = "stabattack_anim human_spear_spike; slashattack_anim human_scythe_sweep; crushattack_anim human_spear_lunge; defend_anim human_spear_block; render_emote bas_28; stab_sound staff_stab; slash_sound staff_crush; crush_sound staff_hit; param_0 equip_staff."
+claim = "render_emote bas_28."
 sources = ["c.mithril_spear_p"]
 status = "settled"
 
 [[facts]]
+id = "mithril_spear_p-anim-config"
+section = "animations"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): stabattack_anim human_spear_spike; slashattack_anim human_scythe_sweep; crushattack_anim human_spear_lunge; defend_anim human_spear_block; stab_sound staff_stab; slash_sound staff_crush; crush_sound staff_hit; param_0 equip_staff"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
+
+[[facts]]
 id = "rune_spear-id"
 section = "identity"
-claim = "name \"Rune spear\"; examine \"A rune tipped spear.\"; members; cost 20800; weight 5lb; stockmarket yes; category weapon_spear."
+claim = "name \"Rune spear\"; members; cost 20800; stockmarket yes."
 sources = ["c.rune_spear"]
 status = "settled"
 ref = "obj:rune_spear"
@@ -1379,8 +1839,18 @@ status = "settled"
 id = "rune_spear-examine"
 section = "identity"
 claim = "Examine text \"A rune tipped spear.\"."
-sources = ["c.rune_spear", "w.rune_spear"]
-status = "settled"
+sources = ["w.rune_spear"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
+id = "rune_spear-weight"
+section = "identity"
+claim = "Weighs 2.2 kg."
+sources = ["w.rune_spear"]
+status = "single"
+note = "IMPL BUG: 647 server config weight is 5lb (2.26796 kg); the 2011 wiki gives 2.2 kg."
+needs = "a second 2011 source for the weight (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "rune_spear-ops"
@@ -1399,9 +1869,11 @@ status = "settled"
 [[facts]]
 id = "rune_spear-wear"
 section = "items"
-claim = "Worn in wearpos righthand, wearpos2 lefthand."
-sources = ["c.rune_spear"]
-status = "settled"
+claim = "Equipment slot: 2h."
+sources = ["wb.rune_spear"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos righthand, wearpos2 lefthand"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "rune_spear-req"
@@ -1413,37 +1885,48 @@ status = "settled"
 [[facts]]
 id = "rune_spear-bonus"
 section = "bonuses"
-claim = "Equipment bonuses."
-status = "conflict"
-needs = "a dated recording of the equipment screen, or the 2011 examine/stats on RuneHQ"
-sources = []
-
-[[facts.alternatives]]
-claim = "Bonuses: stabattack 36, slashattack 36, crushattack 36, strengthbonus 42, stabdefence 1, slashdefence 1. (cache params; attackrate in ticks)"
-sources = ["c.rune_spear"]
-
-[[facts.alternatives]]
-claim = "Wiki bonuses differ: attackrate wiki 5 (attack speed aspeed 5) vs cache 6"
+claim = "Bonuses (2011 wiki Infobox Bonuses): stabattack +36, slashattack +36, crushattack +36, stabdefence +1, slashdefence +1, strengthbonus +42; all others 0. Attack speed (aspeed) 5."
 sources = ["wb.rune_spear"]
+status = "single"
+note = "IMPL BUG: 647 server config differs from the 2011 wiki: attackrate 647 6 ticks, wiki aspeed 5."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
 id = "rune_spear-weapon"
 section = "combat"
-claim = "Weapon: styles Lunge (Controlled / Stab / Shared XP); Swipe (Controlled / Slash / Shared XP); Pound (Controlled / Crush / Shared XP); Block (Defensive / Stab / Defence XP); attack rate 6 ticks."
+claim = "Weapon: styles Lunge (Controlled / Stab / Shared XP); Swipe (Controlled / Slash / Shared XP); Pound (Controlled / Crush / Shared XP); Block (Defensive / Stab / Defence XP)."
 sources = ["c.rune_spear"]
 status = "settled"
+
+[[facts]]
+id = "rune_spear-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate 6 ticks"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
 
 [[facts]]
 id = "rune_spear-anim"
 section = "animations"
-claim = "stabattack_anim human_spear_spike; slashattack_anim human_scythe_sweep; crushattack_anim human_spear_lunge; defend_anim human_spear_block; render_emote bas_28; stab_sound staff_stab; slash_sound staff_crush; crush_sound staff_hit; param_0 equip_staff."
+claim = "render_emote bas_28."
 sources = ["c.rune_spear"]
 status = "settled"
 
 [[facts]]
+id = "rune_spear-anim-config"
+section = "animations"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): stabattack_anim human_spear_spike; slashattack_anim human_scythe_sweep; crushattack_anim human_spear_lunge; defend_anim human_spear_block; stab_sound staff_stab; slash_sound staff_crush; crush_sound staff_hit; param_0 equip_staff"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
+
+[[facts]]
 id = "tbwt_rune_spear_kp-id"
 section = "identity"
-claim = "name \"Rune spear (kp)\"; examine \"A Karambwan poisoned rune tipped spear.\"; members; cost 20800; weight 5lb; tradeable no; category weapon_spear."
+claim = "name \"Rune spear (kp)\"; members; cost 20800."
 sources = ["c.tbwt_rune_spear_kp"]
 status = "settled"
 ref = "obj:tbwt_rune_spear_kp"
@@ -1458,18 +1941,29 @@ status = "settled"
 [[facts]]
 id = "tbwt_rune_spear_kp-examine"
 section = "identity"
-claim = "Examine text."
-status = "conflict"
-needs = "a dated recording of the examine text"
-sources = []
-
-[[facts.alternatives]]
-claim = "\"A Karambwan poisoned rune tipped spear.\" (cache desc)"
-sources = ["c.tbwt_rune_spear_kp"]
-
-[[facts.alternatives]]
-claim = "\"A rune tipped spear.\""
+claim = "Examine text \"A rune tipped spear.\"."
 sources = ["w.tbwt_rune_spear_kp"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A Karambwan poisoned rune tipped spear.\"; the 2011 wiki writes \"A rune tipped spear.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
+id = "tbwt_rune_spear_kp-weight"
+section = "identity"
+claim = "Weighs 2.2 kg."
+sources = ["w.tbwt_rune_spear_kp"]
+status = "single"
+note = "IMPL BUG: 647 server config weight is 5lb (2.26796 kg); the 2011 wiki gives 2.2 kg."
+needs = "a second 2011 source for the weight (dated recording or Knowledge Base)"
+
+[[facts]]
+id = "tbwt_rune_spear_kp-tradeable"
+section = "identity"
+claim = "Tradeable: Yes."
+sources = ["w.tbwt_rune_spear_kp"]
+status = "single"
+note = "IMPL BUG: 647 server config tradeable is no; the 2011 wiki says Yes."
+needs = "a second 2011 source for tradeability (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "tbwt_rune_spear_kp-ops"
@@ -1481,9 +1975,11 @@ status = "settled"
 [[facts]]
 id = "tbwt_rune_spear_kp-wear"
 section = "items"
-claim = "Worn in wearpos righthand, wearpos2 lefthand."
-sources = ["c.tbwt_rune_spear_kp"]
-status = "settled"
+claim = "Equipment slot: 2h."
+sources = ["wb.tbwt_rune_spear_kp"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos righthand, wearpos2 lefthand"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "tbwt_rune_spear_kp-req"
@@ -1495,37 +1991,48 @@ status = "settled"
 [[facts]]
 id = "tbwt_rune_spear_kp-bonus"
 section = "bonuses"
-claim = "Equipment bonuses."
-status = "conflict"
-needs = "a dated recording of the equipment screen, or the 2011 examine/stats on RuneHQ"
-sources = []
-
-[[facts.alternatives]]
-claim = "Bonuses: stabattack 36, slashattack 36, crushattack 36, strengthbonus 42, stabdefence 1, slashdefence 1. (cache params; attackrate in ticks)"
-sources = ["c.tbwt_rune_spear_kp"]
-
-[[facts.alternatives]]
-claim = "Wiki bonuses differ: attackrate wiki 5 (attack speed aspeed 5) vs cache 6"
+claim = "Bonuses (2011 wiki Infobox Bonuses): stabattack +36, slashattack +36, crushattack +36, stabdefence +1, slashdefence +1, strengthbonus +42; all others 0. Attack speed (aspeed) 5."
 sources = ["wb.tbwt_rune_spear_kp"]
+status = "single"
+note = "IMPL BUG: 647 server config differs from the 2011 wiki: attackrate 647 6 ticks, wiki aspeed 5."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
 id = "tbwt_rune_spear_kp-weapon"
 section = "combat"
-claim = "Weapon: styles Lunge (Controlled / Stab / Shared XP); Swipe (Controlled / Slash / Shared XP); Pound (Controlled / Crush / Shared XP); Block (Defensive / Stab / Defence XP); attack rate 6 ticks."
+claim = "Weapon: styles Lunge (Controlled / Stab / Shared XP); Swipe (Controlled / Slash / Shared XP); Pound (Controlled / Crush / Shared XP); Block (Defensive / Stab / Defence XP)."
 sources = ["c.tbwt_rune_spear_kp"]
 status = "settled"
+
+[[facts]]
+id = "tbwt_rune_spear_kp-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate 6 ticks"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
 
 [[facts]]
 id = "tbwt_rune_spear_kp-anim"
 section = "animations"
-claim = "stabattack_anim human_spear_spike; slashattack_anim human_scythe_sweep; crushattack_anim human_spear_lunge; defend_anim human_spear_block; render_emote bas_28; stab_sound staff_stab; slash_sound staff_crush; crush_sound staff_hit; param_0 equip_staff."
+claim = "render_emote bas_28."
 sources = ["c.tbwt_rune_spear_kp"]
 status = "settled"
 
 [[facts]]
+id = "tbwt_rune_spear_kp-anim-config"
+section = "animations"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): stabattack_anim human_spear_spike; slashattack_anim human_scythe_sweep; crushattack_anim human_spear_lunge; defend_anim human_spear_block; stab_sound staff_stab; slash_sound staff_crush; crush_sound staff_hit; param_0 equip_staff"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
+
+[[facts]]
 id = "rune_spear_p-id"
 section = "identity"
-claim = "name \"Rune spear (p)\"; examine \"A rune tipped spear.\"; members; cost 20800; weight 5lb; stockmarket yes; category weapon_spear."
+claim = "name \"Rune spear (p)\"; members; cost 20800; stockmarket yes."
 sources = ["c.rune_spear_p"]
 status = "settled"
 ref = "obj:rune_spear_p"
@@ -1541,8 +2048,18 @@ status = "settled"
 id = "rune_spear_p-examine"
 section = "identity"
 claim = "Examine text \"A rune tipped spear.\"."
-sources = ["c.rune_spear_p", "w.rune_spear_p"]
-status = "settled"
+sources = ["w.rune_spear_p"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
+id = "rune_spear_p-weight"
+section = "identity"
+claim = "Weighs 2.2 kg."
+sources = ["w.rune_spear_p"]
+status = "single"
+note = "IMPL BUG: 647 server config weight is 5lb (2.26796 kg); the 2011 wiki gives 2.2 kg."
+needs = "a second 2011 source for the weight (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "rune_spear_p-ops"
@@ -1561,9 +2078,11 @@ status = "settled"
 [[facts]]
 id = "rune_spear_p-wear"
 section = "items"
-claim = "Worn in wearpos righthand, wearpos2 lefthand."
-sources = ["c.rune_spear_p"]
-status = "settled"
+claim = "Equipment slot: 2h."
+sources = ["wb.rune_spear_p"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos righthand, wearpos2 lefthand"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "rune_spear_p-req"
@@ -1575,37 +2094,48 @@ status = "settled"
 [[facts]]
 id = "rune_spear_p-bonus"
 section = "bonuses"
-claim = "Equipment bonuses."
-status = "conflict"
-needs = "a dated recording of the equipment screen, or the 2011 examine/stats on RuneHQ"
-sources = []
-
-[[facts.alternatives]]
-claim = "Bonuses: stabattack 36, slashattack 36, crushattack 36, strengthbonus 42, stabdefence 1, slashdefence 1. (cache params; attackrate in ticks)"
-sources = ["c.rune_spear_p"]
-
-[[facts.alternatives]]
-claim = "Wiki bonuses differ: attackrate wiki 5 (attack speed aspeed 5) vs cache 6"
+claim = "Bonuses (2011 wiki Infobox Bonuses): stabattack +36, slashattack +36, crushattack +36, stabdefence +1, slashdefence +1, strengthbonus +42; all others 0. Attack speed (aspeed) 5."
 sources = ["wb.rune_spear_p"]
+status = "single"
+note = "IMPL BUG: 647 server config differs from the 2011 wiki: attackrate 647 6 ticks, wiki aspeed 5."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
 id = "rune_spear_p-weapon"
 section = "combat"
-claim = "Weapon: styles Lunge (Controlled / Stab / Shared XP); Swipe (Controlled / Slash / Shared XP); Pound (Controlled / Crush / Shared XP); Block (Defensive / Stab / Defence XP); attack rate 6 ticks."
+claim = "Weapon: styles Lunge (Controlled / Stab / Shared XP); Swipe (Controlled / Slash / Shared XP); Pound (Controlled / Crush / Shared XP); Block (Defensive / Stab / Defence XP)."
 sources = ["c.rune_spear_p"]
 status = "settled"
+
+[[facts]]
+id = "rune_spear_p-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate 6 ticks"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
 
 [[facts]]
 id = "rune_spear_p-anim"
 section = "animations"
-claim = "stabattack_anim human_spear_spike; slashattack_anim human_scythe_sweep; crushattack_anim human_spear_lunge; defend_anim human_spear_block; render_emote bas_28; stab_sound staff_stab; slash_sound staff_crush; crush_sound staff_hit; param_0 equip_staff."
+claim = "render_emote bas_28."
 sources = ["c.rune_spear_p"]
 status = "settled"
 
 [[facts]]
+id = "rune_spear_p-anim-config"
+section = "animations"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): stabattack_anim human_spear_spike; slashattack_anim human_scythe_sweep; crushattack_anim human_spear_lunge; defend_anim human_spear_block; stab_sound staff_stab; slash_sound staff_crush; crush_sound staff_hit; param_0 equip_staff"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
+
+[[facts]]
 id = "steel_spear-id"
 section = "identity"
-claim = "name \"Steel spear\"; examine \"A steel tipped spear.\"; members; cost 325; weight 5lb; stockmarket yes; category weapon_spear."
+claim = "name \"Steel spear\"; members; cost 325; stockmarket yes."
 sources = ["c.steel_spear"]
 status = "settled"
 ref = "obj:steel_spear"
@@ -1621,8 +2151,18 @@ status = "settled"
 id = "steel_spear-examine"
 section = "identity"
 claim = "Examine text \"A steel tipped spear.\"."
-sources = ["c.steel_spear", "w.steel_spear"]
-status = "settled"
+sources = ["w.steel_spear"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
+id = "steel_spear-weight"
+section = "identity"
+claim = "Weighs 2.2 kg."
+sources = ["w.steel_spear"]
+status = "single"
+note = "IMPL BUG: 647 server config weight is 5lb (2.26796 kg); the 2011 wiki gives 2.2 kg."
+needs = "a second 2011 source for the weight (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "steel_spear-ops"
@@ -1641,9 +2181,11 @@ status = "settled"
 [[facts]]
 id = "steel_spear-wear"
 section = "items"
-claim = "Worn in wearpos righthand, wearpos2 lefthand."
-sources = ["c.steel_spear"]
-status = "settled"
+claim = "Equipment slot: 2h."
+sources = ["wb.steel_spear"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos righthand, wearpos2 lefthand"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "steel_spear-req"
@@ -1655,37 +2197,48 @@ status = "settled"
 [[facts]]
 id = "steel_spear-bonus"
 section = "bonuses"
-claim = "Equipment bonuses."
-status = "conflict"
-needs = "a dated recording of the equipment screen, or the 2011 examine/stats on RuneHQ"
-sources = []
-
-[[facts.alternatives]]
-claim = "Bonuses: stabattack 12, slashattack 12, crushattack 12, strengthbonus 12, stabdefence 1, slashdefence 1. (cache params; attackrate in ticks)"
-sources = ["c.steel_spear"]
-
-[[facts.alternatives]]
-claim = "Wiki bonuses differ: attackrate wiki 5 (attack speed aspeed 5) vs cache 6"
+claim = "Bonuses (2011 wiki Infobox Bonuses): stabattack +12, slashattack +12, crushattack +12, stabdefence +1, slashdefence +1, strengthbonus +12; all others 0. Attack speed (aspeed) 5."
 sources = ["wb.steel_spear"]
+status = "single"
+note = "IMPL BUG: 647 server config differs from the 2011 wiki: attackrate 647 6 ticks, wiki aspeed 5."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
 id = "steel_spear-weapon"
 section = "combat"
-claim = "Weapon: styles Lunge (Controlled / Stab / Shared XP); Swipe (Controlled / Slash / Shared XP); Pound (Controlled / Crush / Shared XP); Block (Defensive / Stab / Defence XP); attack rate 6 ticks."
+claim = "Weapon: styles Lunge (Controlled / Stab / Shared XP); Swipe (Controlled / Slash / Shared XP); Pound (Controlled / Crush / Shared XP); Block (Defensive / Stab / Defence XP)."
 sources = ["c.steel_spear"]
 status = "settled"
+
+[[facts]]
+id = "steel_spear-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate 6 ticks"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
 
 [[facts]]
 id = "steel_spear-anim"
 section = "animations"
-claim = "stabattack_anim human_spear_spike; slashattack_anim human_scythe_sweep; crushattack_anim human_spear_lunge; defend_anim human_spear_block; render_emote bas_28; stab_sound staff_stab; slash_sound staff_crush; crush_sound staff_hit; param_0 equip_staff."
+claim = "render_emote bas_28."
 sources = ["c.steel_spear"]
 status = "settled"
 
 [[facts]]
+id = "steel_spear-anim-config"
+section = "animations"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): stabattack_anim human_spear_spike; slashattack_anim human_scythe_sweep; crushattack_anim human_spear_lunge; defend_anim human_spear_block; stab_sound staff_stab; slash_sound staff_crush; crush_sound staff_hit; param_0 equip_staff"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
+
+[[facts]]
 id = "tbwt_steel_spear_kp-id"
 section = "identity"
-claim = "name \"Steel spear (kp)\"; examine \"A Karambwan poisoned steel tipped spear.\"; members; cost 325; weight 5lb; tradeable no; category weapon_spear."
+claim = "name \"Steel spear (kp)\"; members; cost 325."
 sources = ["c.tbwt_steel_spear_kp"]
 status = "settled"
 ref = "obj:tbwt_steel_spear_kp"
@@ -1700,18 +2253,29 @@ status = "settled"
 [[facts]]
 id = "tbwt_steel_spear_kp-examine"
 section = "identity"
-claim = "Examine text."
-status = "conflict"
-needs = "a dated recording of the examine text"
-sources = []
-
-[[facts.alternatives]]
-claim = "\"A Karambwan poisoned steel tipped spear.\" (cache desc)"
-sources = ["c.tbwt_steel_spear_kp"]
-
-[[facts.alternatives]]
-claim = "\"A steel tipped spear.\""
+claim = "Examine text \"A steel tipped spear.\"."
 sources = ["w.tbwt_steel_spear_kp"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A Karambwan poisoned steel tipped spear.\"; the 2011 wiki writes \"A steel tipped spear.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
+id = "tbwt_steel_spear_kp-weight"
+section = "identity"
+claim = "Weighs 2.2 kg."
+sources = ["w.tbwt_steel_spear_kp"]
+status = "single"
+note = "IMPL BUG: 647 server config weight is 5lb (2.26796 kg); the 2011 wiki gives 2.2 kg."
+needs = "a second 2011 source for the weight (dated recording or Knowledge Base)"
+
+[[facts]]
+id = "tbwt_steel_spear_kp-tradeable"
+section = "identity"
+claim = "Tradeable: Yes."
+sources = ["w.tbwt_steel_spear_kp"]
+status = "single"
+note = "IMPL BUG: 647 server config tradeable is no; the 2011 wiki says Yes."
+needs = "a second 2011 source for tradeability (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "tbwt_steel_spear_kp-ops"
@@ -1723,9 +2287,11 @@ status = "settled"
 [[facts]]
 id = "tbwt_steel_spear_kp-wear"
 section = "items"
-claim = "Worn in wearpos righthand, wearpos2 lefthand."
-sources = ["c.tbwt_steel_spear_kp"]
-status = "settled"
+claim = "Equipment slot: 2h."
+sources = ["wb.tbwt_steel_spear_kp"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos righthand, wearpos2 lefthand"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "tbwt_steel_spear_kp-req"
@@ -1737,37 +2303,48 @@ status = "settled"
 [[facts]]
 id = "tbwt_steel_spear_kp-bonus"
 section = "bonuses"
-claim = "Equipment bonuses."
-status = "conflict"
-needs = "a dated recording of the equipment screen, or the 2011 examine/stats on RuneHQ"
-sources = []
-
-[[facts.alternatives]]
-claim = "Bonuses: stabattack 12, slashattack 12, crushattack 12, strengthbonus 12, stabdefence 1, slashdefence 1. (cache params; attackrate in ticks)"
-sources = ["c.tbwt_steel_spear_kp"]
-
-[[facts.alternatives]]
-claim = "Wiki bonuses differ: attackrate wiki 5 (attack speed aspeed 5) vs cache 6"
+claim = "Bonuses (2011 wiki Infobox Bonuses): stabattack +12, slashattack +12, crushattack +12, stabdefence +1, slashdefence +1, strengthbonus +12; all others 0. Attack speed (aspeed) 5."
 sources = ["wb.tbwt_steel_spear_kp"]
+status = "single"
+note = "IMPL BUG: 647 server config differs from the 2011 wiki: attackrate 647 6 ticks, wiki aspeed 5."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
 id = "tbwt_steel_spear_kp-weapon"
 section = "combat"
-claim = "Weapon: styles Lunge (Controlled / Stab / Shared XP); Swipe (Controlled / Slash / Shared XP); Pound (Controlled / Crush / Shared XP); Block (Defensive / Stab / Defence XP); attack rate 6 ticks."
+claim = "Weapon: styles Lunge (Controlled / Stab / Shared XP); Swipe (Controlled / Slash / Shared XP); Pound (Controlled / Crush / Shared XP); Block (Defensive / Stab / Defence XP)."
 sources = ["c.tbwt_steel_spear_kp"]
 status = "settled"
+
+[[facts]]
+id = "tbwt_steel_spear_kp-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate 6 ticks"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
 
 [[facts]]
 id = "tbwt_steel_spear_kp-anim"
 section = "animations"
-claim = "stabattack_anim human_spear_spike; slashattack_anim human_scythe_sweep; crushattack_anim human_spear_lunge; defend_anim human_spear_block; render_emote bas_28; stab_sound staff_stab; slash_sound staff_crush; crush_sound staff_hit; param_0 equip_staff."
+claim = "render_emote bas_28."
 sources = ["c.tbwt_steel_spear_kp"]
 status = "settled"
 
 [[facts]]
+id = "tbwt_steel_spear_kp-anim-config"
+section = "animations"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): stabattack_anim human_spear_spike; slashattack_anim human_scythe_sweep; crushattack_anim human_spear_lunge; defend_anim human_spear_block; stab_sound staff_stab; slash_sound staff_crush; crush_sound staff_hit; param_0 equip_staff"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
+
+[[facts]]
 id = "steel_spear_p-id"
 section = "identity"
-claim = "name \"Steel spear (p)\"; examine \"A steel tipped spear.\"; members; cost 325; weight 5lb; stockmarket yes; category weapon_spear."
+claim = "name \"Steel spear (p)\"; members; cost 325; stockmarket yes."
 sources = ["c.steel_spear_p"]
 status = "settled"
 ref = "obj:steel_spear_p"
@@ -1783,8 +2360,18 @@ status = "settled"
 id = "steel_spear_p-examine"
 section = "identity"
 claim = "Examine text \"A steel tipped spear.\"."
-sources = ["c.steel_spear_p", "w.steel_spear_p"]
-status = "settled"
+sources = ["w.steel_spear_p"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
+id = "steel_spear_p-weight"
+section = "identity"
+claim = "Weighs 2.2 kg."
+sources = ["w.steel_spear_p"]
+status = "single"
+note = "IMPL BUG: 647 server config weight is 5lb (2.26796 kg); the 2011 wiki gives 2.2 kg."
+needs = "a second 2011 source for the weight (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "steel_spear_p-ops"
@@ -1803,9 +2390,11 @@ status = "settled"
 [[facts]]
 id = "steel_spear_p-wear"
 section = "items"
-claim = "Worn in wearpos righthand, wearpos2 lefthand."
-sources = ["c.steel_spear_p"]
-status = "settled"
+claim = "Equipment slot: 2h."
+sources = ["wb.steel_spear_p"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos righthand, wearpos2 lefthand"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "steel_spear_p-req"
@@ -1817,32 +2406,43 @@ status = "settled"
 [[facts]]
 id = "steel_spear_p-bonus"
 section = "bonuses"
-claim = "Equipment bonuses."
-status = "conflict"
-needs = "a dated recording of the equipment screen, or the 2011 examine/stats on RuneHQ"
-sources = []
-
-[[facts.alternatives]]
-claim = "Bonuses: stabattack 12, slashattack 12, crushattack 12, strengthbonus 12, stabdefence 1, slashdefence 1. (cache params; attackrate in ticks)"
-sources = ["c.steel_spear_p"]
-
-[[facts.alternatives]]
-claim = "Wiki bonuses differ: attackrate wiki 5 (attack speed aspeed 5) vs cache 6"
+claim = "Bonuses (2011 wiki Infobox Bonuses): stabattack +12, slashattack +12, crushattack +12, stabdefence +1, slashdefence +1, strengthbonus +12; all others 0. Attack speed (aspeed) 5."
 sources = ["wb.steel_spear_p"]
+status = "single"
+note = "IMPL BUG: 647 server config differs from the 2011 wiki: attackrate 647 6 ticks, wiki aspeed 5."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
 id = "steel_spear_p-weapon"
 section = "combat"
-claim = "Weapon: styles Lunge (Controlled / Stab / Shared XP); Swipe (Controlled / Slash / Shared XP); Pound (Controlled / Crush / Shared XP); Block (Defensive / Stab / Defence XP); attack rate 6 ticks."
+claim = "Weapon: styles Lunge (Controlled / Stab / Shared XP); Swipe (Controlled / Slash / Shared XP); Pound (Controlled / Crush / Shared XP); Block (Defensive / Stab / Defence XP)."
 sources = ["c.steel_spear_p"]
 status = "settled"
 
 [[facts]]
+id = "steel_spear_p-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate 6 ticks"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
+
+[[facts]]
 id = "steel_spear_p-anim"
 section = "animations"
-claim = "stabattack_anim human_spear_spike; slashattack_anim human_scythe_sweep; crushattack_anim human_spear_lunge; defend_anim human_spear_block; render_emote bas_28; stab_sound staff_stab; slash_sound staff_crush; crush_sound staff_hit; param_0 equip_staff."
+claim = "render_emote bas_28."
 sources = ["c.steel_spear_p"]
 status = "settled"
+
+[[facts]]
+id = "steel_spear_p-anim-config"
+section = "animations"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): stabattack_anim human_spear_spike; slashattack_anim human_scythe_sweep; crushattack_anim human_spear_lunge; defend_anim human_spear_block; stab_sound staff_stab; slash_sound staff_crush; crush_sound staff_hit; param_0 equip_staff"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
 
 [[interactions]]
 id = "adamant_spear-opheld2"
@@ -1850,8 +2450,8 @@ element = "obj:adamant_spear"
 action = "opheld2 Wield"
 outcome = "unknown"
 status = "unknown"
-impl = "content/647/scripts/levelrequire/scripts/tier30.rs2:12"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier30.rs2:12"
 sources = []
 
 [[interactions]]
@@ -1861,8 +2461,8 @@ action = "opheld2 Wield below the level check @levelrequire_attack(30,)"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You are not a high enough level to use this item.\" then \"You need to have a ... level of N.\""
-impl = "content/647/scripts/levelrequire/scripts/tier30.rs2:12"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier30.rs2:12"
 sources = []
 
 [[interactions]]
@@ -1872,8 +2472,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -1883,8 +2483,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -1894,17 +2494,18 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
 id = "adamant_spear-examine-2"
 element = "obj:adamant_spear"
 action = "Examine (held, option 10)"
-outcome = "Shows the examine text \"An adamantite tipped spear.\"."
-sources = ["c.adamant_spear"]
-status = "settled"
+outcome = "Shows the examine text \"An adamant tipped spear.\"."
+sources = ["w.adamant_spear"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -1920,9 +2521,10 @@ impl = "content/647/scripts/player/scripts/pickup.rs2:6"
 id = "adamant_spear-gexamine"
 element = "obj:adamant_spear"
 action = "Examine (ground)"
-outcome = "Shows the examine text \"An adamantite tipped spear.\"."
-sources = ["c.adamant_spear"]
-status = "settled"
+outcome = "Shows the examine text \"An adamant tipped spear.\"."
+sources = ["w.adamant_spear"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -1938,9 +2540,10 @@ impl = "content/647/scripts/player/scripts/equip.rs2:40"
 id = "adamant_spear-worn-10"
 element = "obj:adamant_spear"
 action = "worn Examine (equipment tab, righthand)"
-outcome = "Shows the examine text \"An adamantite tipped spear.\"."
-sources = ["c.adamant_spear"]
-status = "settled"
+outcome = "Shows the examine text \"An adamant tipped spear.\"."
+sources = ["w.adamant_spear"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]
@@ -1950,8 +2553,8 @@ action = "opheldu: held item used on another held item with poison, tbwt_cleanin
 outcome = "unknown"
 status = "unknown"
 note = "handler weapon_poison.rs2:23"
-impl = "content/647/scripts/skill_combat/scripts/weapon_poison.rs2:23"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/skill_combat/scripts/weapon_poison.rs2:23"
 sources = []
 
 [[interactions]]
@@ -1970,8 +2573,8 @@ element = "obj:tbwt_adamant_spear_kp"
 action = "opheld2 Wield"
 outcome = "unknown"
 status = "unknown"
-impl = "content/647/scripts/levelrequire/scripts/tier30.rs2:16"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier30.rs2:16"
 sources = []
 
 [[interactions]]
@@ -1981,8 +2584,8 @@ action = "opheld2 Wield below the level check @levelrequire_attack(30,)"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You are not a high enough level to use this item.\" then \"You need to have a ... level of N.\""
-impl = "content/647/scripts/levelrequire/scripts/tier30.rs2:16"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier30.rs2:16"
 sources = []
 
 [[interactions]]
@@ -1992,8 +2595,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -2003,8 +2606,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -2014,17 +2617,18 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
 id = "tbwt_adamant_spear_kp-examine-2"
 element = "obj:tbwt_adamant_spear_kp"
 action = "Examine (held, option 10)"
-outcome = "Shows the examine text \"A Karambwan poisoned adamant tipped spear.\"."
-sources = ["c.tbwt_adamant_spear_kp"]
-status = "settled"
+outcome = "Shows the examine text \"An adamant tipped spear.\"."
+sources = ["w.tbwt_adamant_spear_kp"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -2040,9 +2644,10 @@ impl = "content/647/scripts/player/scripts/pickup.rs2:6"
 id = "tbwt_adamant_spear_kp-gexamine"
 element = "obj:tbwt_adamant_spear_kp"
 action = "Examine (ground)"
-outcome = "Shows the examine text \"A Karambwan poisoned adamant tipped spear.\"."
-sources = ["c.tbwt_adamant_spear_kp"]
-status = "settled"
+outcome = "Shows the examine text \"An adamant tipped spear.\"."
+sources = ["w.tbwt_adamant_spear_kp"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -2058,9 +2663,10 @@ impl = "content/647/scripts/player/scripts/equip.rs2:40"
 id = "tbwt_adamant_spear_kp-worn-10"
 element = "obj:tbwt_adamant_spear_kp"
 action = "worn Examine (equipment tab, righthand)"
-outcome = "Shows the examine text \"A Karambwan poisoned adamant tipped spear.\"."
-sources = ["c.tbwt_adamant_spear_kp"]
-status = "settled"
+outcome = "Shows the examine text \"An adamant tipped spear.\"."
+sources = ["w.tbwt_adamant_spear_kp"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]
@@ -2070,8 +2676,8 @@ action = "opheldu: held item used on another held item with poison, tbwt_cleanin
 outcome = "unknown"
 status = "unknown"
 note = "handler weapon_poison.rs2:23"
-impl = "content/647/scripts/skill_combat/scripts/weapon_poison.rs2:23"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/skill_combat/scripts/weapon_poison.rs2:23"
 sources = []
 
 [[interactions]]
@@ -2090,8 +2696,8 @@ element = "obj:adamant_spear_p"
 action = "opheld2 Wield"
 outcome = "unknown"
 status = "unknown"
-impl = "content/647/scripts/levelrequire/scripts/tier30.rs2:13"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier30.rs2:13"
 sources = []
 
 [[interactions]]
@@ -2101,8 +2707,8 @@ action = "opheld2 Wield below the level check @levelrequire_attack(30,)"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You are not a high enough level to use this item.\" then \"You need to have a ... level of N.\""
-impl = "content/647/scripts/levelrequire/scripts/tier30.rs2:13"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier30.rs2:13"
 sources = []
 
 [[interactions]]
@@ -2112,8 +2718,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -2123,8 +2729,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -2134,17 +2740,18 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
 id = "adamant_spear_p-examine-2"
 element = "obj:adamant_spear_p"
 action = "Examine (held, option 10)"
-outcome = "Shows the examine text \"An adamantite tipped spear.\"."
-sources = ["c.adamant_spear_p"]
-status = "settled"
+outcome = "Shows the examine text \"An adamant tipped spear.\"."
+sources = ["w.adamant_spear_p"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -2160,9 +2767,10 @@ impl = "content/647/scripts/player/scripts/pickup.rs2:6"
 id = "adamant_spear_p-gexamine"
 element = "obj:adamant_spear_p"
 action = "Examine (ground)"
-outcome = "Shows the examine text \"An adamantite tipped spear.\"."
-sources = ["c.adamant_spear_p"]
-status = "settled"
+outcome = "Shows the examine text \"An adamant tipped spear.\"."
+sources = ["w.adamant_spear_p"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -2178,9 +2786,10 @@ impl = "content/647/scripts/player/scripts/equip.rs2:40"
 id = "adamant_spear_p-worn-10"
 element = "obj:adamant_spear_p"
 action = "worn Examine (equipment tab, righthand)"
-outcome = "Shows the examine text \"An adamantite tipped spear.\"."
-sources = ["c.adamant_spear_p"]
-status = "settled"
+outcome = "Shows the examine text \"An adamant tipped spear.\"."
+sources = ["w.adamant_spear_p"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]
@@ -2190,8 +2799,8 @@ action = "opheldu: held item used on another held item with poison, tbwt_cleanin
 outcome = "unknown"
 status = "unknown"
 note = "handler weapon_poison.rs2:23"
-impl = "content/647/scripts/skill_combat/scripts/weapon_poison.rs2:23"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/skill_combat/scripts/weapon_poison.rs2:23"
 sources = []
 
 [[interactions]]
@@ -2210,8 +2819,8 @@ element = "obj:bronze_spear"
 action = "opheld2 Wield"
 outcome = "unknown"
 status = "unknown"
-impl = "content/647/scripts/levelrequire/scripts/tier1.rs2:12"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier1.rs2:12"
 sources = []
 
 [[interactions]]
@@ -2221,8 +2830,8 @@ action = "opheld2 Wield below the level check @levelrequire_attack(1,)"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You are not a high enough level to use this item.\" then \"You need to have a ... level of N.\""
-impl = "content/647/scripts/levelrequire/scripts/tier1.rs2:12"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier1.rs2:12"
 sources = []
 
 [[interactions]]
@@ -2232,8 +2841,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -2243,8 +2852,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -2254,8 +2863,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -2263,8 +2872,9 @@ id = "bronze_spear-examine-2"
 element = "obj:bronze_spear"
 action = "Examine (held, option 10)"
 outcome = "Shows the examine text \"A bronze tipped spear.\"."
-sources = ["c.bronze_spear"]
-status = "settled"
+sources = ["w.bronze_spear"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -2281,8 +2891,9 @@ id = "bronze_spear-gexamine"
 element = "obj:bronze_spear"
 action = "Examine (ground)"
 outcome = "Shows the examine text \"A bronze tipped spear.\"."
-sources = ["c.bronze_spear"]
-status = "settled"
+sources = ["w.bronze_spear"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -2299,8 +2910,9 @@ id = "bronze_spear-worn-10"
 element = "obj:bronze_spear"
 action = "worn Examine (equipment tab, righthand)"
 outcome = "Shows the examine text \"A bronze tipped spear.\"."
-sources = ["c.bronze_spear"]
-status = "settled"
+sources = ["w.bronze_spear"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]
@@ -2310,8 +2922,8 @@ action = "opheldu: held item used on another held item with poison, tbwt_cleanin
 outcome = "unknown"
 status = "unknown"
 note = "handler weapon_poison.rs2:23"
-impl = "content/647/scripts/skill_combat/scripts/weapon_poison.rs2:23"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/skill_combat/scripts/weapon_poison.rs2:23"
 sources = []
 
 [[interactions]]
@@ -2330,8 +2942,8 @@ element = "obj:tbwt_bronze_spear_kp"
 action = "opheld2 Wield"
 outcome = "unknown"
 status = "unknown"
-impl = "content/647/scripts/levelrequire/scripts/tier1.rs2:16"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier1.rs2:16"
 sources = []
 
 [[interactions]]
@@ -2341,8 +2953,8 @@ action = "opheld2 Wield below the level check @levelrequire_attack(1,)"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You are not a high enough level to use this item.\" then \"You need to have a ... level of N.\""
-impl = "content/647/scripts/levelrequire/scripts/tier1.rs2:16"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier1.rs2:16"
 sources = []
 
 [[interactions]]
@@ -2352,8 +2964,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -2363,8 +2975,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -2374,18 +2986,19 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
 id = "tbwt_bronze_spear_kp-examine"
 element = "obj:tbwt_bronze_spear_kp"
 action = "Examine (held, option 10)"
-outcome = "Shows the examine text \"A Karambwan poisoned bronze tipped spear.\"."
-sources = ["c.tbwt_bronze_spear_kp"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
+sources = []
 
 [[interactions]]
 id = "tbwt_bronze_spear_kp-take"
@@ -2400,10 +3013,11 @@ impl = "content/647/scripts/player/scripts/pickup.rs2:6"
 id = "tbwt_bronze_spear_kp-gexamine"
 element = "obj:tbwt_bronze_spear_kp"
 action = "Examine (ground)"
-outcome = "Shows the examine text \"A Karambwan poisoned bronze tipped spear.\"."
-sources = ["c.tbwt_bronze_spear_kp"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "rs-engine/src/handlers/opobj.rs:97"
+sources = []
 
 [[interactions]]
 id = "tbwt_bronze_spear_kp-worn-1"
@@ -2418,10 +3032,11 @@ impl = "content/647/scripts/player/scripts/equip.rs2:40"
 id = "tbwt_bronze_spear_kp-worn-10"
 element = "obj:tbwt_bronze_spear_kp"
 action = "worn Examine (equipment tab, righthand)"
-outcome = "Shows the examine text \"A Karambwan poisoned bronze tipped spear.\"."
-sources = ["c.tbwt_bronze_spear_kp"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
+sources = []
 
 [[interactions]]
 id = "tbwt_bronze_spear_kp-opheldu-1"
@@ -2430,8 +3045,8 @@ action = "opheldu: held item used on another held item with poison, tbwt_cleanin
 outcome = "unknown"
 status = "unknown"
 note = "handler weapon_poison.rs2:23"
-impl = "content/647/scripts/skill_combat/scripts/weapon_poison.rs2:23"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/skill_combat/scripts/weapon_poison.rs2:23"
 sources = []
 
 [[interactions]]
@@ -2450,8 +3065,8 @@ element = "obj:bronze_spear_p"
 action = "opheld2 Wield"
 outcome = "unknown"
 status = "unknown"
-impl = "content/647/scripts/levelrequire/scripts/tier1.rs2:13"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier1.rs2:13"
 sources = []
 
 [[interactions]]
@@ -2461,8 +3076,8 @@ action = "opheld2 Wield below the level check @levelrequire_attack(1,)"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You are not a high enough level to use this item.\" then \"You need to have a ... level of N.\""
-impl = "content/647/scripts/levelrequire/scripts/tier1.rs2:13"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier1.rs2:13"
 sources = []
 
 [[interactions]]
@@ -2472,8 +3087,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -2483,8 +3098,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -2494,18 +3109,19 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
 id = "bronze_spear_p-examine"
 element = "obj:bronze_spear_p"
 action = "Examine (held, option 10)"
-outcome = "Shows the examine text \"A bronze tipped spear.\"."
-sources = ["c.bronze_spear_p"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
+sources = []
 
 [[interactions]]
 id = "bronze_spear_p-take"
@@ -2520,10 +3136,11 @@ impl = "content/647/scripts/player/scripts/pickup.rs2:6"
 id = "bronze_spear_p-gexamine"
 element = "obj:bronze_spear_p"
 action = "Examine (ground)"
-outcome = "Shows the examine text \"A bronze tipped spear.\"."
-sources = ["c.bronze_spear_p"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "rs-engine/src/handlers/opobj.rs:97"
+sources = []
 
 [[interactions]]
 id = "bronze_spear_p-worn-1"
@@ -2538,10 +3155,11 @@ impl = "content/647/scripts/player/scripts/equip.rs2:40"
 id = "bronze_spear_p-worn-10"
 element = "obj:bronze_spear_p"
 action = "worn Examine (equipment tab, righthand)"
-outcome = "Shows the examine text \"A bronze tipped spear.\"."
-sources = ["c.bronze_spear_p"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
+sources = []
 
 [[interactions]]
 id = "bronze_spear_p-opheldu-1"
@@ -2550,8 +3168,8 @@ action = "opheldu: held item used on another held item with poison, tbwt_cleanin
 outcome = "unknown"
 status = "unknown"
 note = "handler weapon_poison.rs2:23"
-impl = "content/647/scripts/skill_combat/scripts/weapon_poison.rs2:23"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/skill_combat/scripts/weapon_poison.rs2:23"
 sources = []
 
 [[interactions]]
@@ -2570,8 +3188,8 @@ element = "obj:dragon_spear"
 action = "opheld2 Wield"
 outcome = "unknown"
 status = "unknown"
-impl = "content/647/scripts/levelrequire/scripts/tier60.rs2:7"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier60.rs2:7"
 sources = []
 
 [[interactions]]
@@ -2581,8 +3199,8 @@ action = "opheld2 Wield below the level check @levelrequire_attack_caps(60,)"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You are not a high enough level to use this item.\" then \"You need to have a ... level of N.\""
-impl = "content/647/scripts/levelrequire/scripts/tier60.rs2:7"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier60.rs2:7"
 sources = []
 
 [[interactions]]
@@ -2592,8 +3210,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -2603,8 +3221,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -2614,8 +3232,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -2623,8 +3241,9 @@ id = "dragon_spear-examine-2"
 element = "obj:dragon_spear"
 action = "Examine (held, option 10)"
 outcome = "Shows the examine text \"A dragon tipped spear.\"."
-sources = ["c.dragon_spear"]
-status = "settled"
+sources = ["w.dragon_spear"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -2641,8 +3260,9 @@ id = "dragon_spear-gexamine"
 element = "obj:dragon_spear"
 action = "Examine (ground)"
 outcome = "Shows the examine text \"A dragon tipped spear.\"."
-sources = ["c.dragon_spear"]
-status = "settled"
+sources = ["w.dragon_spear"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -2659,8 +3279,9 @@ id = "dragon_spear-worn-10"
 element = "obj:dragon_spear"
 action = "worn Examine (equipment tab, righthand)"
 outcome = "Shows the examine text \"A dragon tipped spear.\"."
-sources = ["c.dragon_spear"]
-status = "settled"
+sources = ["w.dragon_spear"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]
@@ -2670,8 +3291,8 @@ action = "opheldu: held item used on another held item with poison, tbwt_cleanin
 outcome = "unknown"
 status = "unknown"
 note = "handler weapon_poison.rs2:23"
-impl = "content/647/scripts/skill_combat/scripts/weapon_poison.rs2:23"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/skill_combat/scripts/weapon_poison.rs2:23"
 sources = []
 
 [[interactions]]
@@ -2690,8 +3311,8 @@ element = "obj:tbwt_dragon_spear_kp"
 action = "opheld2 Wield"
 outcome = "unknown"
 status = "unknown"
-impl = "content/647/scripts/levelrequire/scripts/tier60.rs2:9"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier60.rs2:9"
 sources = []
 
 [[interactions]]
@@ -2701,8 +3322,8 @@ action = "opheld2 Wield below the level check @levelrequire_attack(60,)"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You are not a high enough level to use this item.\" then \"You need to have a ... level of N.\""
-impl = "content/647/scripts/levelrequire/scripts/tier60.rs2:9"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier60.rs2:9"
 sources = []
 
 [[interactions]]
@@ -2712,8 +3333,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -2723,8 +3344,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -2734,17 +3355,18 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
 id = "tbwt_dragon_spear_kp-examine-2"
 element = "obj:tbwt_dragon_spear_kp"
 action = "Examine (held, option 10)"
-outcome = "Shows the examine text \"A Karambwan poisoned dragon tipped spear.\"."
-sources = ["c.tbwt_dragon_spear_kp"]
-status = "settled"
+outcome = "Shows the examine text \"A dragon tipped spear.\"."
+sources = ["w.tbwt_dragon_spear_kp"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -2760,9 +3382,10 @@ impl = "content/647/scripts/player/scripts/pickup.rs2:6"
 id = "tbwt_dragon_spear_kp-gexamine"
 element = "obj:tbwt_dragon_spear_kp"
 action = "Examine (ground)"
-outcome = "Shows the examine text \"A Karambwan poisoned dragon tipped spear.\"."
-sources = ["c.tbwt_dragon_spear_kp"]
-status = "settled"
+outcome = "Shows the examine text \"A dragon tipped spear.\"."
+sources = ["w.tbwt_dragon_spear_kp"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -2778,9 +3401,10 @@ impl = "content/647/scripts/player/scripts/equip.rs2:40"
 id = "tbwt_dragon_spear_kp-worn-10"
 element = "obj:tbwt_dragon_spear_kp"
 action = "worn Examine (equipment tab, righthand)"
-outcome = "Shows the examine text \"A Karambwan poisoned dragon tipped spear.\"."
-sources = ["c.tbwt_dragon_spear_kp"]
-status = "settled"
+outcome = "Shows the examine text \"A dragon tipped spear.\"."
+sources = ["w.tbwt_dragon_spear_kp"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]
@@ -2790,8 +3414,8 @@ action = "opheldu: held item used on another held item with poison, tbwt_cleanin
 outcome = "unknown"
 status = "unknown"
 note = "handler weapon_poison.rs2:23"
-impl = "content/647/scripts/skill_combat/scripts/weapon_poison.rs2:23"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/skill_combat/scripts/weapon_poison.rs2:23"
 sources = []
 
 [[interactions]]
@@ -2810,8 +3434,8 @@ element = "obj:dragon_spear_p"
 action = "opheld2 Wield"
 outcome = "unknown"
 status = "unknown"
-impl = "content/647/scripts/levelrequire/scripts/tier60.rs2:8"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier60.rs2:8"
 sources = []
 
 [[interactions]]
@@ -2821,8 +3445,8 @@ action = "opheld2 Wield below the level check @levelrequire_attack_caps(60,)"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You are not a high enough level to use this item.\" then \"You need to have a ... level of N.\""
-impl = "content/647/scripts/levelrequire/scripts/tier60.rs2:8"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier60.rs2:8"
 sources = []
 
 [[interactions]]
@@ -2832,8 +3456,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -2843,8 +3467,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -2854,8 +3478,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -2863,8 +3487,9 @@ id = "dragon_spear_p-examine-2"
 element = "obj:dragon_spear_p"
 action = "Examine (held, option 10)"
 outcome = "Shows the examine text \"A dragon tipped spear.\"."
-sources = ["c.dragon_spear_p"]
-status = "settled"
+sources = ["w.dragon_spear_p"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -2881,8 +3506,9 @@ id = "dragon_spear_p-gexamine"
 element = "obj:dragon_spear_p"
 action = "Examine (ground)"
 outcome = "Shows the examine text \"A dragon tipped spear.\"."
-sources = ["c.dragon_spear_p"]
-status = "settled"
+sources = ["w.dragon_spear_p"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -2899,8 +3525,9 @@ id = "dragon_spear_p-worn-10"
 element = "obj:dragon_spear_p"
 action = "worn Examine (equipment tab, righthand)"
 outcome = "Shows the examine text \"A dragon tipped spear.\"."
-sources = ["c.dragon_spear_p"]
-status = "settled"
+sources = ["w.dragon_spear_p"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]
@@ -2910,8 +3537,8 @@ action = "opheldu: held item used on another held item with poison, tbwt_cleanin
 outcome = "unknown"
 status = "unknown"
 note = "handler weapon_poison.rs2:23"
-impl = "content/647/scripts/skill_combat/scripts/weapon_poison.rs2:23"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/skill_combat/scripts/weapon_poison.rs2:23"
 sources = []
 
 [[interactions]]
@@ -2930,8 +3557,8 @@ element = "obj:iron_spear"
 action = "opheld2 Wield"
 outcome = "unknown"
 status = "unknown"
-impl = "content/647/scripts/levelrequire/scripts/tier1.rs2:38"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier1.rs2:38"
 sources = []
 
 [[interactions]]
@@ -2941,8 +3568,8 @@ action = "opheld2 Wield below the level check @levelrequire_attack(1,)"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You are not a high enough level to use this item.\" then \"You need to have a ... level of N.\""
-impl = "content/647/scripts/levelrequire/scripts/tier1.rs2:38"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier1.rs2:38"
 sources = []
 
 [[interactions]]
@@ -2952,8 +3579,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -2963,8 +3590,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -2974,8 +3601,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -2983,8 +3610,9 @@ id = "iron_spear-examine-2"
 element = "obj:iron_spear"
 action = "Examine (held, option 10)"
 outcome = "Shows the examine text \"An iron tipped spear.\"."
-sources = ["c.iron_spear"]
-status = "settled"
+sources = ["w.iron_spear"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -3001,8 +3629,9 @@ id = "iron_spear-gexamine"
 element = "obj:iron_spear"
 action = "Examine (ground)"
 outcome = "Shows the examine text \"An iron tipped spear.\"."
-sources = ["c.iron_spear"]
-status = "settled"
+sources = ["w.iron_spear"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -3019,8 +3648,9 @@ id = "iron_spear-worn-10"
 element = "obj:iron_spear"
 action = "worn Examine (equipment tab, righthand)"
 outcome = "Shows the examine text \"An iron tipped spear.\"."
-sources = ["c.iron_spear"]
-status = "settled"
+sources = ["w.iron_spear"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]
@@ -3030,8 +3660,8 @@ action = "opheldu: held item used on another held item with poison, tbwt_cleanin
 outcome = "unknown"
 status = "unknown"
 note = "handler weapon_poison.rs2:23"
-impl = "content/647/scripts/skill_combat/scripts/weapon_poison.rs2:23"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/skill_combat/scripts/weapon_poison.rs2:23"
 sources = []
 
 [[interactions]]
@@ -3050,8 +3680,8 @@ element = "obj:tbwt_iron_spear_kp"
 action = "opheld2 Wield"
 outcome = "unknown"
 status = "unknown"
-impl = "content/647/scripts/levelrequire/scripts/tier1.rs2:42"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier1.rs2:42"
 sources = []
 
 [[interactions]]
@@ -3061,8 +3691,8 @@ action = "opheld2 Wield below the level check @levelrequire_attack(1,)"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You are not a high enough level to use this item.\" then \"You need to have a ... level of N.\""
-impl = "content/647/scripts/levelrequire/scripts/tier1.rs2:42"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier1.rs2:42"
 sources = []
 
 [[interactions]]
@@ -3072,8 +3702,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -3083,8 +3713,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -3094,18 +3724,19 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
 id = "tbwt_iron_spear_kp-examine"
 element = "obj:tbwt_iron_spear_kp"
 action = "Examine (held, option 10)"
-outcome = "Shows the examine text \"A Karambwan poisoned iron tipped spear.\"."
-sources = ["c.tbwt_iron_spear_kp"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
+sources = []
 
 [[interactions]]
 id = "tbwt_iron_spear_kp-take"
@@ -3120,10 +3751,11 @@ impl = "content/647/scripts/player/scripts/pickup.rs2:6"
 id = "tbwt_iron_spear_kp-gexamine"
 element = "obj:tbwt_iron_spear_kp"
 action = "Examine (ground)"
-outcome = "Shows the examine text \"A Karambwan poisoned iron tipped spear.\"."
-sources = ["c.tbwt_iron_spear_kp"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "rs-engine/src/handlers/opobj.rs:97"
+sources = []
 
 [[interactions]]
 id = "tbwt_iron_spear_kp-worn-1"
@@ -3138,10 +3770,11 @@ impl = "content/647/scripts/player/scripts/equip.rs2:40"
 id = "tbwt_iron_spear_kp-worn-10"
 element = "obj:tbwt_iron_spear_kp"
 action = "worn Examine (equipment tab, righthand)"
-outcome = "Shows the examine text \"A Karambwan poisoned iron tipped spear.\"."
-sources = ["c.tbwt_iron_spear_kp"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
+sources = []
 
 [[interactions]]
 id = "tbwt_iron_spear_kp-opheldu-1"
@@ -3150,8 +3783,8 @@ action = "opheldu: held item used on another held item with poison, tbwt_cleanin
 outcome = "unknown"
 status = "unknown"
 note = "handler weapon_poison.rs2:23"
-impl = "content/647/scripts/skill_combat/scripts/weapon_poison.rs2:23"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/skill_combat/scripts/weapon_poison.rs2:23"
 sources = []
 
 [[interactions]]
@@ -3170,8 +3803,8 @@ element = "obj:iron_spear_p"
 action = "opheld2 Wield"
 outcome = "unknown"
 status = "unknown"
-impl = "content/647/scripts/levelrequire/scripts/tier1.rs2:39"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier1.rs2:39"
 sources = []
 
 [[interactions]]
@@ -3181,8 +3814,8 @@ action = "opheld2 Wield below the level check @levelrequire_attack(1,)"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You are not a high enough level to use this item.\" then \"You need to have a ... level of N.\""
-impl = "content/647/scripts/levelrequire/scripts/tier1.rs2:39"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier1.rs2:39"
 sources = []
 
 [[interactions]]
@@ -3192,8 +3825,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -3203,8 +3836,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -3214,18 +3847,19 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
 id = "iron_spear_p-examine"
 element = "obj:iron_spear_p"
 action = "Examine (held, option 10)"
-outcome = "Shows the examine text \"An iron tipped spear.\"."
-sources = ["c.iron_spear_p"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
+sources = []
 
 [[interactions]]
 id = "iron_spear_p-take"
@@ -3240,10 +3874,11 @@ impl = "content/647/scripts/player/scripts/pickup.rs2:6"
 id = "iron_spear_p-gexamine"
 element = "obj:iron_spear_p"
 action = "Examine (ground)"
-outcome = "Shows the examine text \"An iron tipped spear.\"."
-sources = ["c.iron_spear_p"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "rs-engine/src/handlers/opobj.rs:97"
+sources = []
 
 [[interactions]]
 id = "iron_spear_p-worn-1"
@@ -3258,10 +3893,11 @@ impl = "content/647/scripts/player/scripts/equip.rs2:40"
 id = "iron_spear_p-worn-10"
 element = "obj:iron_spear_p"
 action = "worn Examine (equipment tab, righthand)"
-outcome = "Shows the examine text \"An iron tipped spear.\"."
-sources = ["c.iron_spear_p"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
+sources = []
 
 [[interactions]]
 id = "iron_spear_p-opheldu-1"
@@ -3270,8 +3906,8 @@ action = "opheldu: held item used on another held item with poison, tbwt_cleanin
 outcome = "unknown"
 status = "unknown"
 note = "handler weapon_poison.rs2:23"
-impl = "content/647/scripts/skill_combat/scripts/weapon_poison.rs2:23"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/skill_combat/scripts/weapon_poison.rs2:23"
 sources = []
 
 [[interactions]]
@@ -3290,8 +3926,8 @@ element = "obj:mithril_spear"
 action = "opheld2 Wield"
 outcome = "unknown"
 status = "unknown"
-impl = "content/647/scripts/levelrequire/scripts/tier20.rs2:12"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier20.rs2:12"
 sources = []
 
 [[interactions]]
@@ -3301,8 +3937,8 @@ action = "opheld2 Wield below the level check @levelrequire_attack(20,)"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You are not a high enough level to use this item.\" then \"You need to have a ... level of N.\""
-impl = "content/647/scripts/levelrequire/scripts/tier20.rs2:12"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier20.rs2:12"
 sources = []
 
 [[interactions]]
@@ -3312,8 +3948,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -3323,8 +3959,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -3334,8 +3970,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -3343,8 +3979,9 @@ id = "mithril_spear-examine-2"
 element = "obj:mithril_spear"
 action = "Examine (held, option 10)"
 outcome = "Shows the examine text \"A mithril tipped spear.\"."
-sources = ["c.mithril_spear"]
-status = "settled"
+sources = ["w.mithril_spear"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -3361,8 +3998,9 @@ id = "mithril_spear-gexamine"
 element = "obj:mithril_spear"
 action = "Examine (ground)"
 outcome = "Shows the examine text \"A mithril tipped spear.\"."
-sources = ["c.mithril_spear"]
-status = "settled"
+sources = ["w.mithril_spear"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -3379,8 +4017,9 @@ id = "mithril_spear-worn-10"
 element = "obj:mithril_spear"
 action = "worn Examine (equipment tab, righthand)"
 outcome = "Shows the examine text \"A mithril tipped spear.\"."
-sources = ["c.mithril_spear"]
-status = "settled"
+sources = ["w.mithril_spear"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]
@@ -3390,8 +4029,8 @@ action = "opheldu: held item used on another held item with poison, tbwt_cleanin
 outcome = "unknown"
 status = "unknown"
 note = "handler weapon_poison.rs2:23"
-impl = "content/647/scripts/skill_combat/scripts/weapon_poison.rs2:23"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/skill_combat/scripts/weapon_poison.rs2:23"
 sources = []
 
 [[interactions]]
@@ -3410,8 +4049,8 @@ element = "obj:tbwt_mithril_spear_kp"
 action = "opheld2 Wield"
 outcome = "unknown"
 status = "unknown"
-impl = "content/647/scripts/levelrequire/scripts/tier20.rs2:17"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier20.rs2:17"
 sources = []
 
 [[interactions]]
@@ -3421,8 +4060,8 @@ action = "opheld2 Wield below the level check @levelrequire_attack(20,)"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You are not a high enough level to use this item.\" then \"You need to have a ... level of N.\""
-impl = "content/647/scripts/levelrequire/scripts/tier20.rs2:17"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier20.rs2:17"
 sources = []
 
 [[interactions]]
@@ -3432,8 +4071,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -3443,8 +4082,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -3454,18 +4093,19 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
 id = "tbwt_mithril_spear_kp-examine"
 element = "obj:tbwt_mithril_spear_kp"
 action = "Examine (held, option 10)"
-outcome = "Shows the examine text \"A Karambwan poisoned mithril tipped spear.\"."
-sources = ["c.tbwt_mithril_spear_kp"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
+sources = []
 
 [[interactions]]
 id = "tbwt_mithril_spear_kp-take"
@@ -3480,10 +4120,11 @@ impl = "content/647/scripts/player/scripts/pickup.rs2:6"
 id = "tbwt_mithril_spear_kp-gexamine"
 element = "obj:tbwt_mithril_spear_kp"
 action = "Examine (ground)"
-outcome = "Shows the examine text \"A Karambwan poisoned mithril tipped spear.\"."
-sources = ["c.tbwt_mithril_spear_kp"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "rs-engine/src/handlers/opobj.rs:97"
+sources = []
 
 [[interactions]]
 id = "tbwt_mithril_spear_kp-worn-1"
@@ -3498,10 +4139,11 @@ impl = "content/647/scripts/player/scripts/equip.rs2:40"
 id = "tbwt_mithril_spear_kp-worn-10"
 element = "obj:tbwt_mithril_spear_kp"
 action = "worn Examine (equipment tab, righthand)"
-outcome = "Shows the examine text \"A Karambwan poisoned mithril tipped spear.\"."
-sources = ["c.tbwt_mithril_spear_kp"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
+sources = []
 
 [[interactions]]
 id = "tbwt_mithril_spear_kp-opheldu-1"
@@ -3510,8 +4152,8 @@ action = "opheldu: held item used on another held item with poison, tbwt_cleanin
 outcome = "unknown"
 status = "unknown"
 note = "handler weapon_poison.rs2:23"
-impl = "content/647/scripts/skill_combat/scripts/weapon_poison.rs2:23"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/skill_combat/scripts/weapon_poison.rs2:23"
 sources = []
 
 [[interactions]]
@@ -3530,8 +4172,8 @@ element = "obj:mithril_spear_p"
 action = "opheld2 Wield"
 outcome = "unknown"
 status = "unknown"
-impl = "content/647/scripts/levelrequire/scripts/tier20.rs2:13"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier20.rs2:13"
 sources = []
 
 [[interactions]]
@@ -3541,8 +4183,8 @@ action = "opheld2 Wield below the level check @levelrequire_attack(20,)"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You are not a high enough level to use this item.\" then \"You need to have a ... level of N.\""
-impl = "content/647/scripts/levelrequire/scripts/tier20.rs2:13"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier20.rs2:13"
 sources = []
 
 [[interactions]]
@@ -3552,8 +4194,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -3563,8 +4205,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -3574,18 +4216,19 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
 id = "mithril_spear_p-examine"
 element = "obj:mithril_spear_p"
 action = "Examine (held, option 10)"
-outcome = "Shows the examine text \"A mithril tipped spear.\"."
-sources = ["c.mithril_spear_p"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
+sources = []
 
 [[interactions]]
 id = "mithril_spear_p-take"
@@ -3600,10 +4243,11 @@ impl = "content/647/scripts/player/scripts/pickup.rs2:6"
 id = "mithril_spear_p-gexamine"
 element = "obj:mithril_spear_p"
 action = "Examine (ground)"
-outcome = "Shows the examine text \"A mithril tipped spear.\"."
-sources = ["c.mithril_spear_p"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "rs-engine/src/handlers/opobj.rs:97"
+sources = []
 
 [[interactions]]
 id = "mithril_spear_p-worn-1"
@@ -3618,10 +4262,11 @@ impl = "content/647/scripts/player/scripts/equip.rs2:40"
 id = "mithril_spear_p-worn-10"
 element = "obj:mithril_spear_p"
 action = "worn Examine (equipment tab, righthand)"
-outcome = "Shows the examine text \"A mithril tipped spear.\"."
-sources = ["c.mithril_spear_p"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
+sources = []
 
 [[interactions]]
 id = "mithril_spear_p-opheldu-1"
@@ -3630,8 +4275,8 @@ action = "opheldu: held item used on another held item with poison, tbwt_cleanin
 outcome = "unknown"
 status = "unknown"
 note = "handler weapon_poison.rs2:23"
-impl = "content/647/scripts/skill_combat/scripts/weapon_poison.rs2:23"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/skill_combat/scripts/weapon_poison.rs2:23"
 sources = []
 
 [[interactions]]
@@ -3650,8 +4295,8 @@ element = "obj:rune_spear"
 action = "opheld2 Wield"
 outcome = "unknown"
 status = "unknown"
-impl = "content/647/scripts/levelrequire/scripts/tier40.rs2:12"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier40.rs2:12"
 sources = []
 
 [[interactions]]
@@ -3661,8 +4306,8 @@ action = "opheld2 Wield below the level check @levelrequire_attack(40,)"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You are not a high enough level to use this item.\" then \"You need to have a ... level of N.\""
-impl = "content/647/scripts/levelrequire/scripts/tier40.rs2:12"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier40.rs2:12"
 sources = []
 
 [[interactions]]
@@ -3672,8 +4317,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -3683,8 +4328,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -3694,8 +4339,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -3703,8 +4348,9 @@ id = "rune_spear-examine-2"
 element = "obj:rune_spear"
 action = "Examine (held, option 10)"
 outcome = "Shows the examine text \"A rune tipped spear.\"."
-sources = ["c.rune_spear"]
-status = "settled"
+sources = ["w.rune_spear"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -3721,8 +4367,9 @@ id = "rune_spear-gexamine"
 element = "obj:rune_spear"
 action = "Examine (ground)"
 outcome = "Shows the examine text \"A rune tipped spear.\"."
-sources = ["c.rune_spear"]
-status = "settled"
+sources = ["w.rune_spear"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -3739,8 +4386,9 @@ id = "rune_spear-worn-10"
 element = "obj:rune_spear"
 action = "worn Examine (equipment tab, righthand)"
 outcome = "Shows the examine text \"A rune tipped spear.\"."
-sources = ["c.rune_spear"]
-status = "settled"
+sources = ["w.rune_spear"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]
@@ -3750,8 +4398,8 @@ action = "opheldu: held item used on another held item with poison, tbwt_cleanin
 outcome = "unknown"
 status = "unknown"
 note = "handler weapon_poison.rs2:23"
-impl = "content/647/scripts/skill_combat/scripts/weapon_poison.rs2:23"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/skill_combat/scripts/weapon_poison.rs2:23"
 sources = []
 
 [[interactions]]
@@ -3770,8 +4418,8 @@ element = "obj:tbwt_rune_spear_kp"
 action = "opheld2 Wield"
 outcome = "unknown"
 status = "unknown"
-impl = "content/647/scripts/levelrequire/scripts/tier40.rs2:16"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier40.rs2:16"
 sources = []
 
 [[interactions]]
@@ -3781,8 +4429,8 @@ action = "opheld2 Wield below the level check @levelrequire_attack(40,)"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You are not a high enough level to use this item.\" then \"You need to have a ... level of N.\""
-impl = "content/647/scripts/levelrequire/scripts/tier40.rs2:16"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier40.rs2:16"
 sources = []
 
 [[interactions]]
@@ -3792,8 +4440,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -3803,8 +4451,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -3814,17 +4462,18 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
 id = "tbwt_rune_spear_kp-examine-2"
 element = "obj:tbwt_rune_spear_kp"
 action = "Examine (held, option 10)"
-outcome = "Shows the examine text \"A Karambwan poisoned rune tipped spear.\"."
-sources = ["c.tbwt_rune_spear_kp"]
-status = "settled"
+outcome = "Shows the examine text \"A rune tipped spear.\"."
+sources = ["w.tbwt_rune_spear_kp"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -3840,9 +4489,10 @@ impl = "content/647/scripts/player/scripts/pickup.rs2:6"
 id = "tbwt_rune_spear_kp-gexamine"
 element = "obj:tbwt_rune_spear_kp"
 action = "Examine (ground)"
-outcome = "Shows the examine text \"A Karambwan poisoned rune tipped spear.\"."
-sources = ["c.tbwt_rune_spear_kp"]
-status = "settled"
+outcome = "Shows the examine text \"A rune tipped spear.\"."
+sources = ["w.tbwt_rune_spear_kp"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -3858,9 +4508,10 @@ impl = "content/647/scripts/player/scripts/equip.rs2:40"
 id = "tbwt_rune_spear_kp-worn-10"
 element = "obj:tbwt_rune_spear_kp"
 action = "worn Examine (equipment tab, righthand)"
-outcome = "Shows the examine text \"A Karambwan poisoned rune tipped spear.\"."
-sources = ["c.tbwt_rune_spear_kp"]
-status = "settled"
+outcome = "Shows the examine text \"A rune tipped spear.\"."
+sources = ["w.tbwt_rune_spear_kp"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]
@@ -3870,8 +4521,8 @@ action = "opheldu: held item used on another held item with poison, tbwt_cleanin
 outcome = "unknown"
 status = "unknown"
 note = "handler weapon_poison.rs2:23"
-impl = "content/647/scripts/skill_combat/scripts/weapon_poison.rs2:23"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/skill_combat/scripts/weapon_poison.rs2:23"
 sources = []
 
 [[interactions]]
@@ -3890,8 +4541,8 @@ element = "obj:rune_spear_p"
 action = "opheld2 Wield"
 outcome = "unknown"
 status = "unknown"
-impl = "content/647/scripts/levelrequire/scripts/tier40.rs2:13"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier40.rs2:13"
 sources = []
 
 [[interactions]]
@@ -3901,8 +4552,8 @@ action = "opheld2 Wield below the level check @levelrequire_attack(40,)"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You are not a high enough level to use this item.\" then \"You need to have a ... level of N.\""
-impl = "content/647/scripts/levelrequire/scripts/tier40.rs2:13"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier40.rs2:13"
 sources = []
 
 [[interactions]]
@@ -3912,8 +4563,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -3923,8 +4574,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -3934,8 +4585,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -3943,8 +4594,9 @@ id = "rune_spear_p-examine-2"
 element = "obj:rune_spear_p"
 action = "Examine (held, option 10)"
 outcome = "Shows the examine text \"A rune tipped spear.\"."
-sources = ["c.rune_spear_p"]
-status = "settled"
+sources = ["w.rune_spear_p"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -3961,8 +4613,9 @@ id = "rune_spear_p-gexamine"
 element = "obj:rune_spear_p"
 action = "Examine (ground)"
 outcome = "Shows the examine text \"A rune tipped spear.\"."
-sources = ["c.rune_spear_p"]
-status = "settled"
+sources = ["w.rune_spear_p"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -3979,8 +4632,9 @@ id = "rune_spear_p-worn-10"
 element = "obj:rune_spear_p"
 action = "worn Examine (equipment tab, righthand)"
 outcome = "Shows the examine text \"A rune tipped spear.\"."
-sources = ["c.rune_spear_p"]
-status = "settled"
+sources = ["w.rune_spear_p"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]
@@ -3990,8 +4644,8 @@ action = "opheldu: held item used on another held item with poison, tbwt_cleanin
 outcome = "unknown"
 status = "unknown"
 note = "handler weapon_poison.rs2:23"
-impl = "content/647/scripts/skill_combat/scripts/weapon_poison.rs2:23"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/skill_combat/scripts/weapon_poison.rs2:23"
 sources = []
 
 [[interactions]]
@@ -4010,8 +4664,8 @@ element = "obj:steel_spear"
 action = "opheld2 Wield"
 outcome = "unknown"
 status = "unknown"
-impl = "content/647/scripts/levelrequire/scripts/tier5.rs2:12"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier5.rs2:12"
 sources = []
 
 [[interactions]]
@@ -4021,8 +4675,8 @@ action = "opheld2 Wield below the level check @levelrequire_attack(5,)"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You are not a high enough level to use this item.\" then \"You need to have a ... level of N.\""
-impl = "content/647/scripts/levelrequire/scripts/tier5.rs2:12"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier5.rs2:12"
 sources = []
 
 [[interactions]]
@@ -4032,8 +4686,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -4043,8 +4697,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -4054,8 +4708,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -4063,8 +4717,9 @@ id = "steel_spear-examine-2"
 element = "obj:steel_spear"
 action = "Examine (held, option 10)"
 outcome = "Shows the examine text \"A steel tipped spear.\"."
-sources = ["c.steel_spear"]
-status = "settled"
+sources = ["w.steel_spear"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -4081,8 +4736,9 @@ id = "steel_spear-gexamine"
 element = "obj:steel_spear"
 action = "Examine (ground)"
 outcome = "Shows the examine text \"A steel tipped spear.\"."
-sources = ["c.steel_spear"]
-status = "settled"
+sources = ["w.steel_spear"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -4099,8 +4755,9 @@ id = "steel_spear-worn-10"
 element = "obj:steel_spear"
 action = "worn Examine (equipment tab, righthand)"
 outcome = "Shows the examine text \"A steel tipped spear.\"."
-sources = ["c.steel_spear"]
-status = "settled"
+sources = ["w.steel_spear"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]
@@ -4110,8 +4767,8 @@ action = "opheldu: held item used on another held item with poison, tbwt_cleanin
 outcome = "unknown"
 status = "unknown"
 note = "handler weapon_poison.rs2:23"
-impl = "content/647/scripts/skill_combat/scripts/weapon_poison.rs2:23"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/skill_combat/scripts/weapon_poison.rs2:23"
 sources = []
 
 [[interactions]]
@@ -4130,8 +4787,8 @@ element = "obj:tbwt_steel_spear_kp"
 action = "opheld2 Wield"
 outcome = "unknown"
 status = "unknown"
-impl = "content/647/scripts/levelrequire/scripts/tier5.rs2:16"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier5.rs2:16"
 sources = []
 
 [[interactions]]
@@ -4141,8 +4798,8 @@ action = "opheld2 Wield below the level check @levelrequire_attack(5,)"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You are not a high enough level to use this item.\" then \"You need to have a ... level of N.\""
-impl = "content/647/scripts/levelrequire/scripts/tier5.rs2:16"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier5.rs2:16"
 sources = []
 
 [[interactions]]
@@ -4152,8 +4809,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -4163,8 +4820,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -4174,17 +4831,18 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
 id = "tbwt_steel_spear_kp-examine-2"
 element = "obj:tbwt_steel_spear_kp"
 action = "Examine (held, option 10)"
-outcome = "Shows the examine text \"A Karambwan poisoned steel tipped spear.\"."
-sources = ["c.tbwt_steel_spear_kp"]
-status = "settled"
+outcome = "Shows the examine text \"A steel tipped spear.\"."
+sources = ["w.tbwt_steel_spear_kp"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -4200,9 +4858,10 @@ impl = "content/647/scripts/player/scripts/pickup.rs2:6"
 id = "tbwt_steel_spear_kp-gexamine"
 element = "obj:tbwt_steel_spear_kp"
 action = "Examine (ground)"
-outcome = "Shows the examine text \"A Karambwan poisoned steel tipped spear.\"."
-sources = ["c.tbwt_steel_spear_kp"]
-status = "settled"
+outcome = "Shows the examine text \"A steel tipped spear.\"."
+sources = ["w.tbwt_steel_spear_kp"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -4218,9 +4877,10 @@ impl = "content/647/scripts/player/scripts/equip.rs2:40"
 id = "tbwt_steel_spear_kp-worn-10"
 element = "obj:tbwt_steel_spear_kp"
 action = "worn Examine (equipment tab, righthand)"
-outcome = "Shows the examine text \"A Karambwan poisoned steel tipped spear.\"."
-sources = ["c.tbwt_steel_spear_kp"]
-status = "settled"
+outcome = "Shows the examine text \"A steel tipped spear.\"."
+sources = ["w.tbwt_steel_spear_kp"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]
@@ -4230,8 +4890,8 @@ action = "opheldu: held item used on another held item with poison, tbwt_cleanin
 outcome = "unknown"
 status = "unknown"
 note = "handler weapon_poison.rs2:23"
-impl = "content/647/scripts/skill_combat/scripts/weapon_poison.rs2:23"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/skill_combat/scripts/weapon_poison.rs2:23"
 sources = []
 
 [[interactions]]
@@ -4250,8 +4910,8 @@ element = "obj:steel_spear_p"
 action = "opheld2 Wield"
 outcome = "unknown"
 status = "unknown"
-impl = "content/647/scripts/levelrequire/scripts/tier5.rs2:13"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier5.rs2:13"
 sources = []
 
 [[interactions]]
@@ -4261,8 +4921,8 @@ action = "opheld2 Wield below the level check @levelrequire_attack(5,)"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You are not a high enough level to use this item.\" then \"You need to have a ... level of N.\""
-impl = "content/647/scripts/levelrequire/scripts/tier5.rs2:13"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/levelrequire/scripts/tier5.rs2:13"
 sources = []
 
 [[interactions]]
@@ -4272,8 +4932,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -4283,8 +4943,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -4294,8 +4954,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -4303,8 +4963,9 @@ id = "steel_spear_p-examine-2"
 element = "obj:steel_spear_p"
 action = "Examine (held, option 10)"
 outcome = "Shows the examine text \"A steel tipped spear.\"."
-sources = ["c.steel_spear_p"]
-status = "settled"
+sources = ["w.steel_spear_p"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -4321,8 +4982,9 @@ id = "steel_spear_p-gexamine"
 element = "obj:steel_spear_p"
 action = "Examine (ground)"
 outcome = "Shows the examine text \"A steel tipped spear.\"."
-sources = ["c.steel_spear_p"]
-status = "settled"
+sources = ["w.steel_spear_p"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -4339,8 +5001,9 @@ id = "steel_spear_p-worn-10"
 element = "obj:steel_spear_p"
 action = "worn Examine (equipment tab, righthand)"
 outcome = "Shows the examine text \"A steel tipped spear.\"."
-sources = ["c.steel_spear_p"]
-status = "settled"
+sources = ["w.steel_spear_p"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]
@@ -4350,8 +5013,8 @@ action = "opheldu: held item used on another held item with poison, tbwt_cleanin
 outcome = "unknown"
 status = "unknown"
 note = "handler weapon_poison.rs2:23"
-impl = "content/647/scripts/skill_combat/scripts/weapon_poison.rs2:23"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/skill_combat/scripts/weapon_poison.rs2:23"
 sources = []
 
 [[interactions]]

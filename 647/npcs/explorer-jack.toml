@@ -19,6 +19,13 @@ id = "c-tutorial3_explorer_jack"
 kind = "cache"
 ref = "npc:tutorial3_explorer_jack"
 
+[[sources]]
+id = "wiki-game-controls-533770"
+kind = "wiki"
+ref = "Game controls, revid 533770"
+date = "2011-04-29"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=533770"
+
 [[facts]]
 id = "edge-aggression"
 section = "edge_cases"
@@ -30,58 +37,86 @@ sources = []
 [[facts]]
 id = "edge-multicombat"
 section = "edge_cases"
-claim = "How Explorer Jack behaves in multi-way combat, with several attackers and when its target logs out"
-status = "unknown"
-needs = "a dated 2011 source"
-sources = []
+claim = "The 647 cache gives no Attack option and no multinpc to npc:atlum_explorer_jack, npc:tutorial3_explorer_jack (atlum_explorer_jack: op1=Talk-to, op3=Claim-rewards; tutorial3_explorer_jack: op1=Talk-to), so players cannot fight it and multi-way combat does not arise from player combat."
+status = "settled"
+sources = ["c-atlum_explorer_jack", "c-tutorial3_explorer_jack"]
 
 [[facts]]
 id = "edge-respawn"
 section = "edge_cases"
-claim = "Observed 2011 respawn time of Explorer Jack after death"
-status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
-sources = []
+claim = "The 647 cache gives no Attack option and no multinpc to npc:atlum_explorer_jack, npc:tutorial3_explorer_jack (atlum_explorer_jack: op1=Talk-to, op3=Claim-rewards; tutorial3_explorer_jack: op1=Talk-to), so players cannot fight it and a respawn after being killed does not arise from player combat."
+status = "settled"
+sources = ["c-atlum_explorer_jack", "c-tutorial3_explorer_jack"]
 
 [[facts]]
 id = "atlum_explorer_jack-identity"
 section = "identity"
-claim = "name 'Explorer Jack'; examine 'He looks like a professional explorer.'; ops: 1=Talk-to, 3=Claim-rewards; size 1"
+claim = "name 'Explorer Jack'; ops: 1=Talk-to, 3=Claim-rewards; size 1"
 sources = ["c-atlum_explorer_jack"]
 status = "settled"
+
+[[facts]]
+id = "atlum_explorer_jack-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"He looks like a professional explorer.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "atlum_explorer_jack-spawns"
 section = "spawns"
-claim = "no spawn of atlum_explorer_jack in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-atlum_explorer_jack"]
-status = "settled"
+claim = "Where atlum_explorer_jack spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of atlum_explorer_jack in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "tutorial3_explorer_jack-identity"
 section = "identity"
-claim = "name 'Explorer Jack'; examine 'He looks like a professional explorer.'; ops: 1=Talk-to; size 1; wander 0"
+claim = "name 'Explorer Jack'; ops: 1=Talk-to; size 1"
 sources = ["c-tutorial3_explorer_jack"]
 status = "settled"
 
 [[facts]]
+id = "tutorial3_explorer_jack-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "tutorial3_explorer_jack-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"He looks like a professional explorer.\""
+needs = "a 2011 source for the examine text"
+sources = []
+
+[[facts]]
 id = "tutorial3_explorer_jack-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 3204,3241"
-sources = ["c-tutorial3_explorer_jack"]
-status = "settled"
+claim = "Where tutorial3_explorer_jack spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 3204,3241"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "atlum_explorer_jack-op1"
 element = "npc:atlum_explorer_jack"
 action = "op1 Talk-to"
-outcome = "unknown"
-status = "unknown"
+outcome = "The cache gives this npc a Talk-to option. The wiki \"Game controls\" page lists \"Talk to\" as the click on an NPC and says responses to NPCs are \"selected from a menu\". The dialogue lines have no 2011 source here."
+status = "settled"
 note = "cache op1=Talk-to"
-needs = "a 2011 source showing what 'Talk-to' on this npc did"
 impl_gap = "no [opnpc1,atlum_explorer_jack], [opnpc1,_] or [opnpc1,_] handler; the engine sets the interaction up (rs-engine/src/handlers/opnpc.rs:143) and no script runs"
 gapkind = "no [opnpc1] handler"
-sources = []
+sources = ["wiki-game-controls-533770", "c-atlum_explorer_jack"]
 
 [[interactions]]
 id = "atlum_explorer_jack-op3"
@@ -99,9 +134,9 @@ sources = []
 id = "tutorial3_explorer_jack-op1"
 element = "npc:tutorial3_explorer_jack"
 action = "op1 Talk-to"
-outcome = "unknown"
-status = "unknown"
+outcome = "The cache gives this npc a Talk-to option. The wiki \"Game controls\" page lists \"Talk to\" as the click on an NPC and says responses to NPCs are \"selected from a menu\". The dialogue lines have no 2011 source here."
+status = "settled"
 note = "cache op1=Talk-to; our handler [opnpc1,tutorial3_explorer_jack]"
-needs = "a 2011 source showing what 'Talk-to' on this npc did"
 impl = "content/647/scripts/quests/quest_unstable/scripts/uf_freedom.rs2:266"
-sources = []
+sources = ["wiki-game-controls-533770", "c-tutorial3_explorer_jack"]
+

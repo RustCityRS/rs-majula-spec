@@ -42,15 +42,24 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of mdaughter multi bear after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "mdaughter_multi_bear-identity"
 section = "identity"
-claim = "unnamed (debugname mdaughter_multi_bear); examine 'Is that a bear... or a man?'; ops: 1=Talk-to, 2=Attack; size 2; multinpc 0,mdaughter_bearman; multivar mdaughter_bear_multi_state"
+claim = "unnamed (debugname mdaughter_multi_bear); ops: 1=Talk-to, 2=Attack; size 2; multinpc 0,mdaughter_bearman; multivar mdaughter_bear_multi_state"
 sources = ["c-mdaughter_multi_bear"]
 status = "settled"
+
+[[facts]]
+id = "mdaughter_multi_bear-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"Is that a bear... or a man?\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "mdaughter_multi_bear-anims"
@@ -58,14 +67,24 @@ section = "animations"
 claim = "bas bas_917"
 sources = ["c-mdaughter_multi_bear"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 581; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 581; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 581 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "mdaughter_multi_bear-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 581; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 581; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 581 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "mdaughter_multi_bear-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 2786,10081"
-sources = ["c-mdaughter_multi_bear"]
-status = "settled"
+claim = "Where mdaughter_multi_bear spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 2786,10081"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "mdaughter_multi_bear-op1"

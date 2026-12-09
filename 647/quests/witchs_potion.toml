@@ -12,6 +12,14 @@ debugname = "witchs_potion"
 code = ["content/647/scripts/areas/area_rimmington/scripts", "content/647/scripts/drop tables/scripts", "content/647/scripts/quests/quest_hetty/scripts"]
 
 [[sources]]
+id = "wiki-members"
+kind = "wiki"
+ref = "Witch's Potion, revid 561677"
+date = "2011-04-18"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=561677"
+note = "Sets the members flag above: Free-to-play; no longer a quest; members = No."
+
+[[sources]]
 id = "cache-quest"
 kind = "cache"
 ref = "quest:witchs_potion"
@@ -87,7 +95,7 @@ needs = "A dated recording, or a second dated source of a different kind."
 id = "req-members"
 section = "requirements"
 claim = "Free-to-play miniquest."
-sources = ["wiki-quest"]
+sources = ["wiki-quest", "wiki-members"]
 status = "single"
 needs = "A second dated source (RuneHQ or Jagex KB on Wayback, or a recording on a free world); the cache quest has no members flag."
 
@@ -588,3 +596,133 @@ impl = "content/647/scripts/quests/quest_hetty/scripts/quest_hetty.rs2:13"
 sources = ["rec-cuYC6VjUrKk"]
 note = "rec-cuYC6VjUrKk 126s (OCR 0.88, eye read)"
 status = "settled"
+
+[[sources]]
+id = "wiki-hetty"
+kind = "wiki"
+ref = "Hetty, revid 537034"
+date = "2011-05-18"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=537034"
+
+[[sources]]
+id = "wiki-rat"
+kind = "wiki"
+ref = "Rat, revid 549216"
+date = "2011-05-18"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=549216"
+
+[[sources]]
+id = "wiki-rats-tail"
+kind = "wiki"
+ref = "Rat's tail, revid 549235"
+date = "2011-05-21"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=549235"
+
+[[sources]]
+id = "wiki-burnt-meat"
+kind = "wiki"
+ref = "Burnt meat, revid 524018"
+date = "2011-03-22"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=524018"
+
+[[sources]]
+id = "cache-loc-hettycauldron-drink"
+kind = "cache"
+ref = "loc:hettycauldron_drink"
+
+[[interactions]]
+id = "witch-click-1"
+element = "npc:hetty"
+action = "Talk-to (op1)"
+when = "every quest state"
+outcome = "Dialogue per state (see [[dialogue]])."
+status = "settled"
+impl = "content/647/scripts/areas/area_rimmington/scripts/hetty.rs2:9"
+sources = ["wiki-quest", "wiki-hetty", "rec-cuYC6VjUrKk"]
+
+[[interactions]]
+id = "witch-click-2"
+element = "npc:hetty"
+action = "Talk-to with all four ingredients"
+when = "started, burnt meat + rat's tail + eye of newt + onion in inventory"
+outcome = "Ingredients handed over, cauldron changes to its Drink-from form."
+status = "settled"
+impl = "content/647/scripts/areas/area_rimmington/scripts/hetty.rs2:28"
+sources = ["wiki-quest","rec-cuYC6VjUrKk","cache-loc-hettycauldron-drink"]
+
+[[interactions]]
+id = "witch-click-3"
+element = "loc:hettycauldron"
+action = "any click before the ingredients are in"
+when = "quest not started / started"
+outcome = "No option exists on the cauldron; nothing happens."
+status = "settled"
+note = "Cache: hettycauldron has no ops."
+impl = "content/647/scripts/quests/quest_hetty/scripts/quest_hetty.rs2:9"
+sources = ["cache-loc-hettycauldron"]
+
+[[interactions]]
+id = "witch-click-4"
+element = "loc:hettycauldron_drink"
+action = "Drink-from (op1)"
+when = "ingredients handed in"
+outcome = "Mesbox 'You drink from the cauldron...'; 325 Magic XP; quest complete."
+status = "settled"
+note = "Recording shows the drink mesbox at 126s and a 'Congratulations! Quest complete!' line; the 2011-05 miniquest finish (no scroll) is not shown in a dated source. Footage date unproven."
+impl = "content/647/scripts/quests/quest_hetty/scripts/quest_hetty.rs2:9"
+sources = ["wiki-quest","rec-cuYC6VjUrKk","cache-loc-hettycauldron-drink"]
+
+[[interactions]]
+id = "witch-click-5"
+element = "npc:rat"
+action = "Attack (op1/op2) a normal rat"
+when = "started"
+outcome = "Combat; the rat drops a rat's tail."
+status = "single"
+needs = "a 2011 recording of the drop and which rats drop it"
+impl = "content/647/scripts/drop tables/scripts/rat.rs2"
+sources = ["wiki-rat","wiki-rats-tail"]
+
+[[interactions]]
+id = "witch-click-6"
+element = "obj:rats_tail"
+action = "Take (ground item)"
+when = "after the drop"
+outcome = "Rat's tail enters inventory."
+status = "unknown"
+needs = "2011 recording of picking up a rat's tail"
+impl_gap = "no handler found"
+sources = []
+
+[[interactions]]
+id = "witch-click-7"
+element = "obj:raw_beef"
+action = "use raw meat on a fire/range"
+when = "started"
+outcome = "Meat cooks or burns; wiki says repeating on cooked meat always ends in burnt meat."
+status = "single"
+note = "IMPL GAP: cooking handler for burning cooked meat not confirmed."
+needs = "2011 recording and the exact chat messages (burning cooked meat; deliberate burn)"
+impl_gap = "no handler found"
+sources = ["wiki-quest","wiki-burnt-meat"]
+
+[[interactions]]
+id = "witch-click-8"
+element = "obj:burnt_meat"
+action = "use on Hetty"
+when = "started"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for using an ingredient directly on Hetty"
+impl_gap = "no handler found"
+sources = []
+
+[[interactions]]
+id = "witch-click-9"
+element = "npc:imp"
+action = "Attack (kill)"
+when = "started"
+outcome = "Imp may drop burnt meat."
+status = "single"
+impl = "content/647/scripts/drop tables/scripts/imp.rs2:39"
+sources = ["wiki-quest"]

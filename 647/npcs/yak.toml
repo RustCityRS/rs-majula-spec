@@ -153,7 +153,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Yak after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -170,9 +170,18 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "yak-identity"
 section = "identity"
-claim = "name 'Yak'; examine 'A hairy, smelly, grazing animal.'; ops: 2=Attack; size 2"
+claim = "name 'Yak'; ops: 2=Attack; size 2"
 sources = ["c-yak"]
 status = "settled"
+
+[[facts]]
+id = "yak-examine"
+section = "identity"
+claim = "Examine text \"A hairy, smelly, grazing animal.|attack speed = 6\"."
+sources = ["wiki-yak"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A hairy, smelly, grazing animal.\"; the 2011 wiki writes \"A hairy, smelly, grazing animal.|attack speed = 6\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "yak-void"
@@ -188,14 +197,24 @@ section = "animations"
 claim = "bas bas_11"
 sources = ["c-yak"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1338; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1338; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1338 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "yak-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1338; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1338; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1338 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "yak-spawns"
 section = "spawns"
-claim = "6 spawn(s) in maps/n*.jm2 (level x,z): L0 2318,3794; L0 2321,3793; L0 2321,3797; L0 2322,3789; L0 2325,3791; L0 2325,3796"
-sources = ["c-yak"]
-status = "settled"
+claim = "Where yak spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 6 spawn(s) in our maps/n*.jm2 (level x,z): L0 2318,3794; L0 2321,3793; L0 2321,3797; L0 2322,3789; L0 2325,3791; L0 2325,3796"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "yak-op2"

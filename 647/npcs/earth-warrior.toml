@@ -212,7 +212,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Earth warrior after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -229,30 +229,77 @@ gapkind = "wiki drop item missing from our table"
 [[facts]]
 id = "earthwarrior-identity"
 section = "identity"
-claim = "name 'Earth warrior'; examine 'A strange, inhuman, elemental warrior.'; ops: 2=Attack; size 1; wander 4; max range 6; respawn 60 ticks; huntmode cowardly; huntrange 5"
+claim = "name 'Earth warrior'; ops: 2=Attack; size 1"
 sources = ["c-earthwarrior"]
 status = "settled"
+
+[[facts]]
+id = "earthwarrior-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 4; max range 6; respawn 60 ticks; huntmode cowardly; huntrange 5"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "earthwarrior-examine"
+section = "identity"
+claim = "Examine text \"A strange inhuman elemental warrior.\"."
+sources = ["wiki-earth-warrior"]
+status = "single"
+note = "647 server desc (not a 2011 source) is \"A strange, inhuman, elemental warrior.\": the same words with different case or punctuation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "earthwarrior-combat"
 section = "combat"
-claim = "level 51; hitpoints 510; attack 42; defence 42; strength 42; stabdefence 30; slashdefence 40; crushdefence 20; magicdefence 10; rangedefence 30; damagetype ^crush_style"
+claim = "level 51; stabdefence 30; slashdefence 40; crushdefence 20; magicdefence 10; rangedefence 30"
 sources = ["c-earthwarrior"]
 status = "settled"
+
+[[facts]]
+id = "earthwarrior-lp"
+section = "combat"
+claim = "Life points."
+status = "unknown"
+note = "647 server config (not a 2011 source): hitpoints 510"
+needs = "a 2011 source for this npc's life points"
+sources = []
+
+[[facts]]
+id = "earthwarrior-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 42; defence 42; strength 42; damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "earthwarrior-anims"
 section = "animations"
-claim = "bas bas_4; attack_anim human_blunt_pound; defend_anim human_blunt_block; death_anim human_death; attack_sound warhammer_crush; defend_sound blade5; death_sound black_knight_death"
+claim = "bas bas_4"
 sources = ["c-earthwarrior"]
 status = "settled"
 
 [[facts]]
+id = "earthwarrior-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_blunt_pound; defend_anim human_blunt_block; death_anim human_death; attack_sound warhammer_crush; defend_sound blade5; death_sound black_knight_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
+
+[[facts]]
 id = "earthwarrior-spawns"
 section = "spawns"
-claim = "19 spawn(s) in maps/n*.jm2 (level x,z): L0 3116,9992; L0 3118,9974; L0 3118,9989; L0 3119,9971; L0 3120,9976; L0 3121,9992; L0 3122,9996; L0 3123,9988; L0 3124,9974; L0 3124,9994; L0 3126,9992; L0 3139,5529; L0 3141,5526; L0 3141,5531; L0 3143,5524; L0 3145,5534; L0 3149,5531; L0 3150,5520; L0 3150,5526"
-sources = ["c-earthwarrior"]
-status = "settled"
+claim = "Where earthwarrior spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 19 spawn(s) in our maps/n*.jm2 (level x,z): L0 3116,9992; L0 3118,9974; L0 3118,9989; L0 3119,9971; L0 3120,9976; L0 3121,9992; L0 3122,9996; L0 3123,9988; L0 3124,9974; L0 3124,9994; L0 3126,9992; L0 3139,5529; L0 3141,5526; L0 3141,5531; L0 3143,5524; L0 3145,5534; L0 3149,5531; L0 3150,5520; L0 3150,5526; rs-pack also packs the n group of square(s) 48_155 into the client maps archive (listed in pack/map.pack), and those group ids come from the 2011 cache index, but the text was committed in the 647 import and is not checked against the 2011 data"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "earth_warrior_10178-identity"
@@ -262,18 +309,38 @@ sources = ["c-earth_warrior_10178"]
 status = "settled"
 
 [[facts]]
+id = "earth_warrior_10178-examine"
+section = "identity"
+claim = "Examine text \"A strange inhuman elemental warrior.\"."
+sources = ["wiki-earth-warrior"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "earth_warrior_10178-anims"
 section = "animations"
-claim = "bas bas_4; attack_anim human_blunt_pound; defend_anim human_blunt_block; death_anim human_death; attack_sound warhammer_crush; defend_sound blade5; death_sound black_knight_death"
+claim = "bas bas_4"
 sources = ["c-earth_warrior_10178"]
 status = "settled"
 
 [[facts]]
+id = "earth_warrior_10178-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_blunt_pound; defend_anim human_blunt_block; death_anim human_death; attack_sound warhammer_crush; defend_sound blade5; death_sound black_knight_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
+
+[[facts]]
 id = "earth_warrior_10178-spawns"
 section = "spawns"
-claim = "no spawn of earth_warrior_10178 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-earth_warrior_10178"]
-status = "settled"
+claim = "Where earth_warrior_10178 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of earth_warrior_10178 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "earth_warrior_10179-identity"
@@ -283,18 +350,38 @@ sources = ["c-earth_warrior_10179"]
 status = "settled"
 
 [[facts]]
+id = "earth_warrior_10179-examine"
+section = "identity"
+claim = "Examine text \"A strange inhuman elemental warrior.\"."
+sources = ["wiki-earth-warrior"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "earth_warrior_10179-anims"
 section = "animations"
-claim = "bas bas_4; attack_anim human_blunt_pound; defend_anim human_blunt_block; death_anim human_death; attack_sound warhammer_crush; defend_sound blade5; death_sound black_knight_death"
+claim = "bas bas_4"
 sources = ["c-earth_warrior_10179"]
 status = "settled"
 
 [[facts]]
+id = "earth_warrior_10179-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_blunt_pound; defend_anim human_blunt_block; death_anim human_death; attack_sound warhammer_crush; defend_sound blade5; death_sound black_knight_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
+
+[[facts]]
 id = "earth_warrior_10179-spawns"
 section = "spawns"
-claim = "no spawn of earth_warrior_10179 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-earth_warrior_10179"]
-status = "settled"
+claim = "Where earth_warrior_10179 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of earth_warrior_10179 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "earth_warrior_10180-identity"
@@ -304,18 +391,38 @@ sources = ["c-earth_warrior_10180"]
 status = "settled"
 
 [[facts]]
+id = "earth_warrior_10180-examine"
+section = "identity"
+claim = "Examine text \"A strange inhuman elemental warrior.\"."
+sources = ["wiki-earth-warrior"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "earth_warrior_10180-anims"
 section = "animations"
-claim = "bas bas_4; attack_anim human_blunt_pound; defend_anim human_blunt_block; death_anim human_death; attack_sound warhammer_crush; defend_sound blade5; death_sound black_knight_death"
+claim = "bas bas_4"
 sources = ["c-earth_warrior_10180"]
 status = "settled"
 
 [[facts]]
+id = "earth_warrior_10180-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_blunt_pound; defend_anim human_blunt_block; death_anim human_death; attack_sound warhammer_crush; defend_sound blade5; death_sound black_knight_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
+
+[[facts]]
 id = "earth_warrior_10180-spawns"
 section = "spawns"
-claim = "no spawn of earth_warrior_10180 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-earth_warrior_10180"]
-status = "settled"
+claim = "Where earth_warrior_10180 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of earth_warrior_10180 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "earth_warrior_10181-identity"
@@ -325,18 +432,38 @@ sources = ["c-earth_warrior_10181"]
 status = "settled"
 
 [[facts]]
+id = "earth_warrior_10181-examine"
+section = "identity"
+claim = "Examine text \"A strange inhuman elemental warrior.\"."
+sources = ["wiki-earth-warrior"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "earth_warrior_10181-anims"
 section = "animations"
-claim = "bas bas_4; attack_anim human_blunt_pound; defend_anim human_blunt_block; death_anim human_death; attack_sound warhammer_crush; defend_sound blade5; death_sound black_knight_death"
+claim = "bas bas_4"
 sources = ["c-earth_warrior_10181"]
 status = "settled"
 
 [[facts]]
+id = "earth_warrior_10181-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_blunt_pound; defend_anim human_blunt_block; death_anim human_death; attack_sound warhammer_crush; defend_sound blade5; death_sound black_knight_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
+
+[[facts]]
 id = "earth_warrior_10181-spawns"
 section = "spawns"
-claim = "no spawn of earth_warrior_10181 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-earth_warrior_10181"]
-status = "settled"
+claim = "Where earth_warrior_10181 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of earth_warrior_10181 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "earth_warrior_10182-identity"
@@ -346,18 +473,38 @@ sources = ["c-earth_warrior_10182"]
 status = "settled"
 
 [[facts]]
+id = "earth_warrior_10182-examine"
+section = "identity"
+claim = "Examine text \"A strange inhuman elemental warrior.\"."
+sources = ["wiki-earth-warrior"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "earth_warrior_10182-anims"
 section = "animations"
-claim = "bas bas_4; attack_anim human_blunt_pound; defend_anim human_blunt_block; death_anim human_death; attack_sound warhammer_crush; defend_sound blade5; death_sound black_knight_death"
+claim = "bas bas_4"
 sources = ["c-earth_warrior_10182"]
 status = "settled"
 
 [[facts]]
+id = "earth_warrior_10182-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_blunt_pound; defend_anim human_blunt_block; death_anim human_death; attack_sound warhammer_crush; defend_sound blade5; death_sound black_knight_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
+
+[[facts]]
 id = "earth_warrior_10182-spawns"
 section = "spawns"
-claim = "no spawn of earth_warrior_10182 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-earth_warrior_10182"]
-status = "settled"
+claim = "Where earth_warrior_10182 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of earth_warrior_10182 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "earth_warrior_10183-identity"
@@ -367,18 +514,38 @@ sources = ["c-earth_warrior_10183"]
 status = "settled"
 
 [[facts]]
+id = "earth_warrior_10183-examine"
+section = "identity"
+claim = "Examine text \"A strange inhuman elemental warrior.\"."
+sources = ["wiki-earth-warrior"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "earth_warrior_10183-anims"
 section = "animations"
-claim = "bas bas_4; attack_anim human_blunt_pound; defend_anim human_blunt_block; death_anim human_death; attack_sound warhammer_crush; defend_sound blade5; death_sound black_knight_death"
+claim = "bas bas_4"
 sources = ["c-earth_warrior_10183"]
 status = "settled"
 
 [[facts]]
+id = "earth_warrior_10183-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_blunt_pound; defend_anim human_blunt_block; death_anim human_death; attack_sound warhammer_crush; defend_sound blade5; death_sound black_knight_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
+
+[[facts]]
 id = "earth_warrior_10183-spawns"
 section = "spawns"
-claim = "no spawn of earth_warrior_10183 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-earth_warrior_10183"]
-status = "settled"
+claim = "Where earth_warrior_10183 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of earth_warrior_10183 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "earth_warrior_10184-identity"
@@ -388,18 +555,38 @@ sources = ["c-earth_warrior_10184"]
 status = "settled"
 
 [[facts]]
+id = "earth_warrior_10184-examine"
+section = "identity"
+claim = "Examine text \"A strange inhuman elemental warrior.\"."
+sources = ["wiki-earth-warrior"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "earth_warrior_10184-anims"
 section = "animations"
-claim = "bas bas_4; attack_anim human_blunt_pound; defend_anim human_blunt_block; death_anim human_death; attack_sound warhammer_crush; defend_sound blade5; death_sound black_knight_death"
+claim = "bas bas_4"
 sources = ["c-earth_warrior_10184"]
 status = "settled"
 
 [[facts]]
+id = "earth_warrior_10184-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_blunt_pound; defend_anim human_blunt_block; death_anim human_death; attack_sound warhammer_crush; defend_sound blade5; death_sound black_knight_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
+
+[[facts]]
 id = "earth_warrior_10184-spawns"
 section = "spawns"
-claim = "no spawn of earth_warrior_10184 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-earth_warrior_10184"]
-status = "settled"
+claim = "Where earth_warrior_10184 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of earth_warrior_10184 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "earth_warrior_10185-identity"
@@ -409,18 +596,38 @@ sources = ["c-earth_warrior_10185"]
 status = "settled"
 
 [[facts]]
+id = "earth_warrior_10185-examine"
+section = "identity"
+claim = "Examine text \"A strange inhuman elemental warrior.\"."
+sources = ["wiki-earth-warrior"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "earth_warrior_10185-anims"
 section = "animations"
-claim = "bas bas_4; attack_anim human_blunt_pound; defend_anim human_blunt_block; death_anim human_death; attack_sound warhammer_crush; defend_sound blade5; death_sound black_knight_death"
+claim = "bas bas_4"
 sources = ["c-earth_warrior_10185"]
 status = "settled"
 
 [[facts]]
+id = "earth_warrior_10185-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_blunt_pound; defend_anim human_blunt_block; death_anim human_death; attack_sound warhammer_crush; defend_sound blade5; death_sound black_knight_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
+
+[[facts]]
 id = "earth_warrior_10185-spawns"
 section = "spawns"
-claim = "no spawn of earth_warrior_10185 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-earth_warrior_10185"]
-status = "settled"
+claim = "Where earth_warrior_10185 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of earth_warrior_10185 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "earth_warrior_10186-identity"
@@ -430,18 +637,38 @@ sources = ["c-earth_warrior_10186"]
 status = "settled"
 
 [[facts]]
+id = "earth_warrior_10186-examine"
+section = "identity"
+claim = "Examine text \"A strange inhuman elemental warrior.\"."
+sources = ["wiki-earth-warrior"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "earth_warrior_10186-anims"
 section = "animations"
-claim = "bas bas_4; attack_anim human_blunt_pound; defend_anim human_blunt_block; death_anim human_death; attack_sound warhammer_crush; defend_sound blade5; death_sound black_knight_death"
+claim = "bas bas_4"
 sources = ["c-earth_warrior_10186"]
 status = "settled"
 
 [[facts]]
+id = "earth_warrior_10186-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_blunt_pound; defend_anim human_blunt_block; death_anim human_death; attack_sound warhammer_crush; defend_sound blade5; death_sound black_knight_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
+
+[[facts]]
 id = "earth_warrior_10186-spawns"
 section = "spawns"
-claim = "no spawn of earth_warrior_10186 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-earth_warrior_10186"]
-status = "settled"
+claim = "Where earth_warrior_10186 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of earth_warrior_10186 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "earth_warrior_10187-identity"
@@ -451,18 +678,38 @@ sources = ["c-earth_warrior_10187"]
 status = "settled"
 
 [[facts]]
+id = "earth_warrior_10187-examine"
+section = "identity"
+claim = "Examine text \"A strange inhuman elemental warrior.\"."
+sources = ["wiki-earth-warrior"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "earth_warrior_10187-anims"
 section = "animations"
-claim = "bas bas_4; attack_anim human_blunt_pound; defend_anim human_blunt_block; death_anim human_death; attack_sound warhammer_crush; defend_sound blade5; death_sound black_knight_death"
+claim = "bas bas_4"
 sources = ["c-earth_warrior_10187"]
 status = "settled"
 
 [[facts]]
+id = "earth_warrior_10187-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_blunt_pound; defend_anim human_blunt_block; death_anim human_death; attack_sound warhammer_crush; defend_sound blade5; death_sound black_knight_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
+
+[[facts]]
 id = "earth_warrior_10187-spawns"
 section = "spawns"
-claim = "no spawn of earth_warrior_10187 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-earth_warrior_10187"]
-status = "settled"
+claim = "Where earth_warrior_10187 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of earth_warrior_10187 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[interactions]]
 id = "earthwarrior-op2"

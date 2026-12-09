@@ -166,44 +166,57 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of General Khazard after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "general_khazard-identity"
 section = "identity"
-claim = "name 'General Khazard'; examine 'He looks really nasty. Smells bad too.'; ops: 1=Talk-to; size 1; wander 1; max range 25"
+claim = "name 'General Khazard'; ops: 1=Talk-to; size 1"
 sources = ["c-general_khazard"]
 status = "settled"
+
+[[facts]]
+id = "general_khazard-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 1; max range 25"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "general_khazard-examine"
+section = "identity"
+claim = "Examine text \"He looks really nasty. Smells bad too.\"."
+sources = ["wiki-general-khazard"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "general_khazard-combat"
 section = "combat"
-claim = "level 0; hitpoints 1700; attack 75; defence 80; strength 78; damagetype ^slash_style"
+claim = "level 0"
 sources = ["c-general_khazard"]
 status = "settled"
 
 [[facts]]
-id = "general_khazard-lp-conflict"
+id = "general_khazard-lp"
 section = "combat"
-claim = "life points of general_khazard"
-status = "conflict"
+claim = "Life points 9609."
+sources = ["wiki-general-khazard"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 1700; the 2011 wiki General Khazard (monster) lists LP 9609."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "general_khazard-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 75; defence 80; strength 78; damagetype ^slash_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 1700"
-sources = ["c-general_khazard"]
-[[facts.alternatives]]
-claim = "2011 wiki General Khazard (monster) lists LP 9609"
-sources = ["wiki-general-khazard"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 1700"
-sources = ["c-general_khazard"]
-
-[[facts.alternatives]]
-claim = "2011 wiki General Khazard (monster) lists LP 9609"
-sources = ["wiki-general-khazard"]
 
 [[facts]]
 id = "general_khazard-void"
@@ -216,16 +229,27 @@ needs = "a May 2011 source; Void is 634"
 [[facts]]
 id = "general_khazard-anims"
 section = "animations"
-claim = "bas bas_111; attack_anim human_dhsword_chop; defend_anim human_dhsword_def; attack_sound 2H_slash"
+claim = "bas bas_111"
 sources = ["c-general_khazard"]
 status = "settled"
 
 [[facts]]
+id = "general_khazard-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_dhsword_chop; defend_anim human_dhsword_def; attack_sound 2H_slash"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
+
+[[facts]]
 id = "general_khazard-spawns"
 section = "spawns"
-claim = "no spawn of general_khazard in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-general_khazard"]
-status = "settled"
+claim = "Where general_khazard spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of general_khazard in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "general_khazard_7551-identity"
@@ -235,25 +259,46 @@ sources = ["c-general_khazard_7551"]
 status = "settled"
 
 [[facts]]
+id = "general_khazard_7551-examine"
+section = "identity"
+claim = "Examine text \"He looks really nasty. Smells bad too.\"."
+sources = ["wiki-general-khazard"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "general_khazard_7551-spawns"
 section = "spawns"
-claim = "no spawn of general_khazard_7551 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-general_khazard_7551"]
-status = "settled"
+claim = "Where general_khazard_7551 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of general_khazard_7551 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "general_khazard_7552-identity"
 section = "identity"
-claim = "name 'General Khazard'; examine 'He looks really nasty. Smells bad too.'; ops: 1=Talk-to, 2=Attack; size 1"
+claim = "name 'General Khazard'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-general_khazard_7552"]
 status = "settled"
 
 [[facts]]
+id = "general_khazard_7552-examine"
+section = "identity"
+claim = "Examine text \"He looks really nasty. Smells bad too.\"."
+sources = ["wiki-general-khazard"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "general_khazard_7552-spawns"
 section = "spawns"
-claim = "no spawn of general_khazard_7552 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-general_khazard_7552"]
-status = "settled"
+claim = "Where general_khazard_7552 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of general_khazard_7552 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "general_khazard_7553-identity"
@@ -263,11 +308,22 @@ sources = ["c-general_khazard_7553"]
 status = "settled"
 
 [[facts]]
+id = "general_khazard_7553-examine"
+section = "identity"
+claim = "Examine text \"He looks really nasty. Smells bad too.\"."
+sources = ["wiki-general-khazard"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "general_khazard_7553-spawns"
 section = "spawns"
-claim = "no spawn of general_khazard_7553 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-general_khazard_7553"]
-status = "settled"
+claim = "Where general_khazard_7553 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of general_khazard_7553 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[interactions]]
 id = "general_khazard-op1"

@@ -176,7 +176,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Tribesman after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -193,16 +193,52 @@ gapkind = "wiki drop item missing from our table"
 [[facts]]
 id = "tribesman-identity"
 section = "identity"
-claim = "name 'Tribesman'; examine 'A vicious warrior.'; ops: 2=Attack; size 1; respawn 100 ticks; huntmode cowardly; huntrange 1"
+claim = "name 'Tribesman'; ops: 2=Attack; size 1"
 sources = ["c-tribesman"]
 status = "settled"
 
 [[facts]]
+id = "tribesman-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): respawn 100 ticks; huntmode cowardly; huntrange 1"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "tribesman-examine"
+section = "identity"
+claim = "Examine text \"A primitive warrior. A vicious warrior.\"."
+sources = ["wiki-tribesman"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A vicious warrior.\"; the 2011 wiki writes \"A primitive warrior. A vicious warrior.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "tribesman-combat"
 section = "combat"
-claim = "level 32; hitpoints 390; attack 23; defence 26; strength 27; attackbonus 8; strengthbonus 5; stabdefence 4; slashdefence 6; crushdefence 6; damagetype ^stab_style; poison_severity 55"
+claim = "level 32; attackbonus 8; strengthbonus 5; stabdefence 4; slashdefence 6; crushdefence 6"
 sources = ["c-tribesman"]
 status = "settled"
+
+[[facts]]
+id = "tribesman-lp"
+section = "combat"
+claim = "Life points 390."
+sources = ["wiki-tribesman"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 390"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "tribesman-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 23; defence 26; strength 27; damagetype ^stab_style; poison_severity 55"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "tribesman-void"
@@ -215,16 +251,27 @@ needs = "a May 2011 source; Void is 634"
 [[facts]]
 id = "tribesman-anims"
 section = "animations"
-claim = "bas bas_886; attack_anim human_spear_spike; defend_anim human_spear_block; attack_sound staff_stab"
+claim = "bas bas_886"
 sources = ["c-tribesman"]
 status = "settled"
 
 [[facts]]
+id = "tribesman-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_spear_spike; defend_anim human_spear_block; attack_sound staff_stab"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
+
+[[facts]]
 id = "tribesman-spawns"
 section = "spawns"
-claim = "21 spawn(s) in maps/n*.jm2 (level x,z): L0 2723,3159; L0 2724,3158; L0 2724,3161; L0 2725,3163; L0 2728,3158; L0 2729,3158; L0 2729,3164; L0 2730,3162; L0 2731,3161; L0 2771,3014; L0 2773,3017; L0 2777,3068; L0 2801,3067; L0 2842,3017; L0 2850,3057; L0 2852,3053; L0 2918,2987; L0 2937,2993; L0 2938,2995; L0 2940,2991; L0 2942,2995"
-sources = ["c-tribesman"]
-status = "settled"
+claim = "Where tribesman spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 21 spawn(s) in our maps/n*.jm2 (level x,z): L0 2723,3159; L0 2724,3158; L0 2724,3161; L0 2725,3163; L0 2728,3158; L0 2729,3158; L0 2729,3164; L0 2730,3162; L0 2731,3161; L0 2771,3014; L0 2773,3017; L0 2777,3068; L0 2801,3067; L0 2842,3017; L0 2850,3057; L0 2852,3053; L0 2918,2987; L0 2937,2993; L0 2938,2995; L0 2940,2991; L0 2942,2995"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "tbwcu_tribesman-identity"
@@ -234,11 +281,22 @@ sources = ["c-tbwcu_tribesman"]
 status = "settled"
 
 [[facts]]
+id = "tbwcu_tribesman-examine"
+section = "identity"
+claim = "Examine text \"A primitive warrior. A vicious warrior.\"."
+sources = ["wiki-tribesman"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "tbwcu_tribesman-spawns"
 section = "spawns"
-claim = "no spawn of tbwcu_tribesman in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-tbwcu_tribesman"]
-status = "settled"
+claim = "Where tbwcu_tribesman spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of tbwcu_tribesman in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[interactions]]
 id = "tribesman-op2"

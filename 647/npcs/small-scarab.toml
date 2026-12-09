@@ -168,15 +168,24 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Small scarab after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "small_scarab-identity"
 section = "identity"
-claim = "name 'Small scarab'; examine 'This dung beetle has mistaken you for its staple diet.'; ops: 2=Attack; size 1"
+claim = "name 'Small scarab'; ops: 2=Attack; size 1"
 sources = ["c-small_scarab"]
 status = "settled"
+
+[[facts]]
+id = "small_scarab-examine"
+section = "identity"
+claim = "Examine text \"\"This dung beetle has mistaken you for its staple diet.\"\"."
+sources = ["wiki-small-scarab"]
+status = "single"
+note = "647 server desc (not a 2011 source) is \"This dung beetle has mistaken you for its staple diet.\": the same words with different case or punctuation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "small_scarab-anims"
@@ -184,14 +193,24 @@ section = "animations"
 claim = "bas bas_424"
 sources = ["c-small_scarab"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1279; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1279; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1279 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "small_scarab-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1279; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1279; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1279 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "small_scarab-spawns"
 section = "spawns"
-claim = "59 spawn(s) in maps/n*.jm2 (level x,z): L0 1550,4834; L0 1551,4827; L0 1552,4823; L0 1553,4837; L0 1554,4818; L0 1554,4822; L0 1555,4827; L0 1556,4837; L0 1558,4828; L0 1559,4818; L0 1560,4822; L0 1560,4825; L0 1560,4837; L0 1561,4817; L0 1561,4846; L0 1563,4814; L0 1563,4828; L0 1563,4838; L0 1564,4816; L0 1564,4823; L0 1564,4847; L0 1565,4813; L0 1566,4810; L0 1566,4826; L0 1566,4831; L0 1567,4813; L0 1567,4836; L0 1568,4833; L0 1568,4846; L0 1569,4825; L0 1569,4829; L0 1570,4812; L0 1571,4845; L0 1572,4813; L0 1572,4815; L0 1572,4826; L0 1574,4817; L0 1574,4825; L0 1574,4842; L0 1576,4821; L0 1576,4827; L0 1577,4818; L0 1578,4841; L0 1580,4826; L0 1581,4818; L0 1581,4840; L0 1582,4829; L0 1583,4819; L0 1583,4835; L0 1583,4837; L0 1584,4824; L0 1584,4832; L0 1587,4822; L0 1587,4825; L0 1587,4835; L0 1589,4826; L0 1589,4833; L0 1590,4834; L0 1591,4829"
-sources = ["c-small_scarab"]
-status = "settled"
+claim = "Where small_scarab spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 59 spawn(s) in our maps/n*.jm2 (level x,z): L0 1550,4834; L0 1551,4827; L0 1552,4823; L0 1553,4837; L0 1554,4818; L0 1554,4822; L0 1555,4827; L0 1556,4837; L0 1558,4828; L0 1559,4818; L0 1560,4822; L0 1560,4825; L0 1560,4837; L0 1561,4817; L0 1561,4846; L0 1563,4814; L0 1563,4828; L0 1563,4838; L0 1564,4816; L0 1564,4823; L0 1564,4847; L0 1565,4813; L0 1566,4810; L0 1566,4826; L0 1566,4831; L0 1567,4813; L0 1567,4836; L0 1568,4833; L0 1568,4846; L0 1569,4825; L0 1569,4829; L0 1570,4812; L0 1571,4845; L0 1572,4813; L0 1572,4815; L0 1572,4826; L0 1574,4817; L0 1574,4825; L0 1574,4842; L0 1576,4821; L0 1576,4827; L0 1577,4818; L0 1578,4841; L0 1580,4826; L0 1581,4818; L0 1581,4840; L0 1582,4829; L0 1583,4819; L0 1583,4835; L0 1583,4837; L0 1584,4824; L0 1584,4832; L0 1587,4822; L0 1587,4825; L0 1587,4835; L0 1589,4826; L0 1589,4833; L0 1590,4834; L0 1591,4829"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "mom2_scarab_undead1-identity"
@@ -206,14 +225,24 @@ section = "animations"
 claim = "bas bas_424"
 sources = ["c-mom2_scarab_undead1"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1279; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1279; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1279 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "mom2_scarab_undead1-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1279; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1279; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1279 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "mom2_scarab_undead1-spawns"
 section = "spawns"
-claim = "no spawn of mom2_scarab_undead1 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-mom2_scarab_undead1"]
-status = "settled"
+claim = "Where mom2_scarab_undead1 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of mom2_scarab_undead1 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "mom2_scarab_undead2-identity"
@@ -228,14 +257,24 @@ section = "animations"
 claim = "bas bas_424"
 sources = ["c-mom2_scarab_undead2"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1279; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1279; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1279 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "mom2_scarab_undead2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1279; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1279; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1279 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "mom2_scarab_undead2-spawns"
 section = "spawns"
-claim = "no spawn of mom2_scarab_undead2 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-mom2_scarab_undead2"]
-status = "settled"
+claim = "Where mom2_scarab_undead2 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of mom2_scarab_undead2 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "mom2_scarab_undead3-identity"
@@ -250,14 +289,24 @@ section = "animations"
 claim = "bas bas_424"
 sources = ["c-mom2_scarab_undead3"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1279; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1279; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1279 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "mom2_scarab_undead3-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1279; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1279; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1279 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "mom2_scarab_undead3-spawns"
 section = "spawns"
-claim = "no spawn of mom2_scarab_undead3 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-mom2_scarab_undead3"]
-status = "settled"
+claim = "Where mom2_scarab_undead3 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of mom2_scarab_undead3 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "apmeken_scarab_swarm-identity"
@@ -272,14 +321,24 @@ section = "animations"
 claim = "bas bas_424"
 sources = ["c-apmeken_scarab_swarm"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1279; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1279; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1279 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "apmeken_scarab_swarm-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1279; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1279; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1279 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "apmeken_scarab_swarm-spawns"
 section = "spawns"
-claim = "no spawn of apmeken_scarab_swarm in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-apmeken_scarab_swarm"]
-status = "settled"
+claim = "Where apmeken_scarab_swarm spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of apmeken_scarab_swarm in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[interactions]]
 id = "small_scarab-op2"

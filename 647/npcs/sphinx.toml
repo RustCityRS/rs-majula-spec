@@ -40,22 +40,33 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Sphinx after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "sphinx-identity"
 section = "identity"
-claim = "name 'Sphinx'; examine 'An awe inspiring combination of a lady, a lion and an eagle.'; ops: 1=Talk-to; size 3"
+claim = "name 'Sphinx'; ops: 1=Talk-to; size 3"
 sources = ["c-sphinx"]
 status = "settled"
 
 [[facts]]
+id = "sphinx-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"An awe inspiring combination of a lady, a lion and an eagle.\""
+needs = "a 2011 source for the examine text"
+sources = []
+
+[[facts]]
 id = "sphinx-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 3298,2787"
-sources = ["c-sphinx"]
-status = "settled"
+claim = "Where sphinx spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 3298,2787"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "sphinx_2637-identity"
@@ -67,9 +78,11 @@ status = "settled"
 [[facts]]
 id = "sphinx_2637-spawns"
 section = "spawns"
-claim = "no spawn of sphinx_2637 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-sphinx_2637"]
-status = "settled"
+claim = "Where sphinx_2637 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of sphinx_2637 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[interactions]]
 id = "sphinx-op1"

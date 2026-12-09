@@ -146,36 +146,82 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Crypt spider after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "barrows_spider-identity"
 section = "identity"
-claim = "name 'Crypt spider'; examine 'Incey wincey.'; ops: 2=Attack; size 1; wander 8; max range 10; respawn 70 ticks"
+claim = "name 'Crypt spider'; ops: 2=Attack; size 1"
 sources = ["c-barrows_spider"]
 status = "settled"
+
+[[facts]]
+id = "barrows_spider-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 8; max range 10; respawn 70 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "barrows_spider-examine"
+section = "identity"
+claim = "Examine text \"Incey wincey.\"."
+sources = ["wiki-crypt-spider"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "barrows_spider-combat"
 section = "combat"
-claim = "level 56; hitpoints 600; attackbonus -35; strengthbonus -58; stabdefence -53; slashdefence -53; crushdefence -53; magicdefence -53; rangedefence -53; damagetype ^stab_style"
+claim = "level 56; attackbonus -35; strengthbonus -58; stabdefence -53; slashdefence -53; crushdefence -53; magicdefence -53; rangedefence -53"
 sources = ["c-barrows_spider"]
 status = "settled"
+
+[[facts]]
+id = "barrows_spider-lp"
+section = "combat"
+claim = "Life points 600."
+sources = ["wiki-crypt-spider"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 600"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "barrows_spider-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "barrows_spider-anims"
 section = "animations"
-claim = "bas bas_99; attack_anim small_spider_update_attack; defend_anim small_spider_update_defend; death_anim small_spider_update_death; attack_sound small_spider_attack; defend_sound small_spider_hit; death_sound small_spider_death"
+claim = "bas bas_99"
 sources = ["c-barrows_spider"]
 status = "settled"
 
 [[facts]]
+id = "barrows_spider-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim small_spider_update_attack; defend_anim small_spider_update_defend; death_anim small_spider_update_death; attack_sound small_spider_attack; defend_sound small_spider_hit; death_sound small_spider_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
+
+[[facts]]
 id = "barrows_spider-spawns"
 section = "spawns"
-claim = "11 spawn(s) in maps/n*.jm2 (level x,z): L0 3287,5483; L0 3289,5465; L0 3292,5478; L0 3293,5469; L0 3296,5473; L0 3299,5477; L0 3566,9693; L0 3567,9698; L0 3569,9695; L0 3570,9691; L0 3572,9697"
-sources = ["c-barrows_spider"]
-status = "settled"
+claim = "Where barrows_spider spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 11 spawn(s) in our maps/n*.jm2 (level x,z): L0 3287,5483; L0 3289,5465; L0 3292,5478; L0 3293,5469; L0 3296,5473; L0 3299,5477; L0 3566,9693; L0 3567,9698; L0 3569,9695; L0 3570,9691; L0 3572,9697"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "barrows_spider-op2"

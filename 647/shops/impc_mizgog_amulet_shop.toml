@@ -27,29 +27,56 @@ id = "cache-npc-wizard_mizgog"
 kind = "cache"
 ref = "npc:wizard_mizgog"
 
+[[sources]]
+id = "wiki-members-561737"
+kind = "wiki"
+ref = "Wizard Mizgog, revid 561737"
+date = "2011-05-18"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=561737"
+
 [[facts]]
 id = "inv"
 section = "identity"
-claim = "Shop inv 'impc_mizgog_amulet_shop': 1 stock lines, size 1, specialist (allstock=no: buys only its own stock lines), restock=yes, scope=temp."
+claim = "Shop inv 'impc_mizgog_amulet_shop': size 1."
 sources = ["cache-inv-impc_mizgog_amulet_shop"]
 status = "settled"
 note = "cache: content/647/scripts/_unpack/all.inv:4415"
 
 [[facts]]
+id = "general"
+section = "identity"
+claim = "Is this a general store (buys any tradeable item)?"
+status = "unknown"
+needs = "a 2011 page (wiki infobox general=) or a recording of selling an unstocked item to this shop"
+note = "647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:4415 allstock=no."
+sources = []
+
+[[facts]]
+id = "restock"
+section = "identity"
+claim = "How fast the stock refills after a player buys or sells."
+status = "unknown"
+needs = "a dated 2011 recording timing a restock, or a 2011 page giving the rate"
+note = "647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:4415 restock=yes."
+sources = []
+
+[[facts]]
 id = "personalised"
 section = "identity"
 claim = "Stock is personalised: each player has their own copy, and a bought or sold item changes only that player's stock (since 2 September 2009)."
-sources = ["cache-inv-impc_mizgog_amulet_shop", "wiki-shop-553252"]
-status = "settled"
-note = "cache content/647/scripts/_unpack/all.inv:4415 block: scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
+sources = ["wiki-shop-553252"]
+status = "single"
+needs = "a second dated source (a 2011 recording of two players at one shop)"
+note = "Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\" 647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:4415 scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy."
 
 [[facts]]
 id = "currency"
 section = "identity"
 claim = "Currency: coins."
-sources = ["cache-inv-impc_mizgog_amulet_shop"]
-status = "settled"
+status = "unknown"
+needs = "a 2011 page or recording naming what this shop takes"
 note = "Ours: %shop_currency = coins (content/647/scripts/shop/scripts/shop.rs2:43); no shop here pays in another currency."
+sources = []
 
 [[facts]]
 id = "wiki-identity"
@@ -62,41 +89,54 @@ sources = []
 [[facts]]
 id = "provenance"
 section = "other"
-claim = "Where the cache stock list came from (the inv's own comments): Wizard Mizgog's amulets of accuracy: cache 786's inv 602, one slot (void-634's | mizgogs_amulets_of_accuracy, 30 amulets). \"Buy up to 30 amulets per day\" | (2011 wiki, Imp Catcher, 2011-05-16). Whether that is per player or per world | has no source. Here the world's shop holds 30 and restocks one every 4800 | ticks, a day's worth spread over the 30. | 603"
-sources = ["cache-inv-impc_mizgog_amulet_shop"]
-status = "settled"
-note = "Comments only: a URL here is a lead, not a 2011 source. See REVIEW/shops.md for non-2011 ones."
+claim = "Where our stock list came from (the inv's own comments)."
+status = "unknown"
+needs = "a 2011 source for this shop's stock list (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): Wizard Mizgog's amulets of accuracy: cache 786's inv 602, one slot (void-634's | mizgogs_amulets_of_accuracy, 30 amulets). \"Buy up to 30 amulets per day\" | (2011 wiki, Imp Catcher, 2011-05-16). Whether that is per player or per world | has no source. Here the world's shop holds 30 and restocks one every 4800 | ticks, a day's worth spread over the 30. | 603 (a URL here is a lead, not a 2011 source; see REVIEW/shops.md for non-2011 ones)"
+sources = []
 
 [[facts]]
 id = "keeper-wizard_mizgog"
 section = "npcs"
-claim = "Shopkeeper Wizard Mizgog (npc:wizard_mizgog) opens this shop (owned_shop param); ops: op1 Talk-to; op3 Trade."
-sources = ["cache-npc-wizard_mizgog", "cache-inv-impc_mizgog_amulet_shop"]
+claim = "Wizard Mizgog (npc:wizard_mizgog) has cache ops: op1 Talk-to; op3 Trade."
+sources = ["cache-npc-wizard_mizgog"]
 status = "settled"
-note = "category=None"
+note = "Ours: this npc opens the shop via owned_shop param (647 server config (not a 2011 source) for the owned_shop param and category=None); no 2011 source here names it as the owner."
 
 [[facts]]
 id = "prices-wizard_mizgog"
 section = "stock"
-claim = "Wizard Mizgog: shop_sell_multiplier=1000, shop_buy_multiplier=default, shop_delta=default, title ''."
-sources = ["cache-npc-wizard_mizgog"]
-status = "settled"
-note = "The shop pays cost * shop_buy_multiplier / 1000 at base stock, less shop_delta/1000 of cost per unit held over base (content/647/scripts/shop/scripts/shop.rs2:285). It sells at the item's cost up to 130% as stock runs out (content/647/scripts/shop/scripts/shop.rs2:223)."
+claim = "Wizard Mizgog: what the shop pays and charges relative to the item's value."
+status = "unknown"
+needs = "a 2011 source giving this shop's buy and sell rates (wiki StoreLine Buy/Sell columns, a recording)"
+note = "647 server config (not a 2011 source): npc:wizard_mizgog shop_sell_multiplier=1000, shop_buy_multiplier=default, shop_delta=default, title ''. Ours: the shop pays cost * shop_buy_multiplier / 1000 at base stock, less shop_delta/1000 of cost per unit held over base (content/647/scripts/shop/scripts/shop.rs2:285); it sells at the item's cost up to 130% as stock runs out (content/647/scripts/shop/scripts/shop.rs2:223)."
+sources = []
 
 [[facts]]
 id = "price-rule"
 section = "stock"
 claim = "Buying from the shop: price = item cost while the shop holds at least its base stock, rising linearly to 130% at stock 0; items with no base stock sell at cost. Selling to the shop: cost * buy multiplier, falling as the shop's stock grows past base."
-sources = ["cache-inv-impc_mizgog_amulet_shop"]
-status = "settled"
-note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content/647/scripts/shop/scripts/shop.rs2:238 (selling). The 130% is from 2011's clientscript 2720 (shop.rs2 comment); the cache does not hold it."
+status = "unknown"
+needs = "a 2011 source giving the numbers (a recording of prices changing as stock is bought out or sold in)"
+note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content/647/scripts/shop/scripts/shop.rs2:238 (selling). The 130% is from 2011's clientscript 2720 (shop.rs2 comment). Wiki 'Shop' rev 553252 describes it only in words: selling many of an item to a shop pays gradually less, and buying out its stock raises the price."
+sources = []
 
 [[facts]]
 id = "stock-amulet_of_accuracy"
 section = "stock"
-claim = "Slot 1: Amulet of accuracy (obj:amulet_of_accuracy), base stock 30; the cache stock line's third field is 4800."
-sources = ["cache-inv-impc_mizgog_amulet_shop"]
-status = "settled"
+claim = "Amulet of accuracy (obj:amulet_of_accuracy) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:impc_mizgog_amulet_shop slot 1, base stock 30, third field 4800 (content/647/scripts/_unpack/all.inv:4415)."
+sources = []
+
+[[facts]]
+id = "members"
+section = "identity"
+claim = "Free-to-play shop. 2011 wiki owner Wizard Mizgog's page: members=No, location Wizard's Tower."
+sources = ["wiki-members-561737"]
+status = "single"
+needs = "a second dated source (RuneHQ via Wayback, or a 2011 recording at the shop)"
 
 [[interactions]]
 id = "wizard_mizgog-op1"

@@ -221,7 +221,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Lesser demon after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -249,16 +249,52 @@ gapkind = "wiki drop item missing from our table"
 [[facts]]
 id = "lesser_demon-identity"
 section = "identity"
-claim = "name 'Lesser demon'; examine 'Lesser, but still pretty big.'; ops: 2=Attack; size 2; wander 6; max range 16; respawn 60 ticks; huntmode cowardly; huntrange 2"
+claim = "name 'Lesser demon'; ops: 2=Attack; size 2"
 sources = ["c-lesser_demon"]
 status = "settled"
 
 [[facts]]
+id = "lesser_demon-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 6; max range 16; respawn 60 ticks; huntmode cowardly; huntrange 2"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "lesser_demon-examine"
+section = "identity"
+claim = "Examine text \"Lesser, but still pretty big. During Do No Evil: This demon is under Eruni's influence.\"."
+sources = ["wiki-lesser-demon"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"Lesser, but still pretty big.\"; the 2011 wiki writes \"Lesser, but still pretty big. During Do No Evil: This demon is under Eruni's influence.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "lesser_demon-combat"
 section = "combat"
-claim = "level 82; hitpoints 790; attack 68; defence 71; strength 70; magicdefence -10; damagetype ^slash_style; demonbane_vulnerable yes"
+claim = "level 82; magicdefence -10"
 sources = ["c-lesser_demon"]
 status = "settled"
+
+[[facts]]
+id = "lesser_demon-lp"
+section = "combat"
+claim = "Life points 790."
+sources = ["wiki-lesser-demon"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 790"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "lesser_demon-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 68; defence 71; strength 70; damagetype ^slash_style; demonbane_vulnerable yes"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "lesser_demon-void"
@@ -271,156 +307,402 @@ needs = "a May 2011 source; Void is 634"
 [[facts]]
 id = "lesser_demon-anims"
 section = "animations"
-claim = "bas bas_75; attack_anim demon_attack; defend_anim demon_block; death_anim qip_ds_delrith_banished; attack_sound synth_397; defend_sound demon_hit; death_sound demon_death"
+claim = "bas bas_75"
 sources = ["c-lesser_demon"]
 status = "settled"
+
+[[facts]]
+id = "lesser_demon-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim demon_attack; defend_anim demon_block; death_anim qip_ds_delrith_banished; attack_sound synth_397; defend_sound demon_hit; death_sound demon_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "lesser_demon-spawns"
 section = "spawns"
-claim = "9 spawn(s) in maps/n*.jm2 (level x,z): L0 1181,4556; L0 1189,4584; L0 2416,4684; L0 2831,9562; L0 2835,9602; L0 2840,9552; L0 2931,9807; L0 3096,3703; L2 3110,3157"
-sources = ["c-lesser_demon"]
-status = "settled"
+claim = "Where lesser_demon spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 9 spawn(s) in our maps/n*.jm2 (level x,z): L0 1181,4556; L0 1189,4584; L0 2416,4684; L0 2831,9562; L0 2835,9602; L0 2840,9552; L0 2931,9807; L0 3096,3703; L2 3110,3157"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "lesser_demon_4694-identity"
 section = "identity"
-claim = "name 'Lesser demon'; ops: 2=Attack; size 2; wander 6; max range 16; respawn 60 ticks; huntmode cowardly; huntrange 2"
+claim = "name 'Lesser demon'; ops: 2=Attack; size 2"
 sources = ["c-lesser_demon_4694"]
 status = "settled"
+
+[[facts]]
+id = "lesser_demon_4694-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 6; max range 16; respawn 60 ticks; huntmode cowardly; huntrange 2"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "lesser_demon_4694-examine"
+section = "identity"
+claim = "Examine text \"Lesser, but still pretty big. During Do No Evil: This demon is under Eruni's influence.\"."
+sources = ["wiki-lesser-demon"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "lesser_demon_4694-combat"
 section = "combat"
-claim = "level 82; hitpoints 790; attack 68; defence 71; strength 70; magicdefence -10; damagetype ^slash_style; demonbane_vulnerable yes"
+claim = "level 82; magicdefence -10"
 sources = ["c-lesser_demon_4694"]
 status = "settled"
+
+[[facts]]
+id = "lesser_demon_4694-lp"
+section = "combat"
+claim = "Life points 790."
+sources = ["wiki-lesser-demon"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 790"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "lesser_demon_4694-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 68; defence 71; strength 70; damagetype ^slash_style; demonbane_vulnerable yes"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "lesser_demon_4694-anims"
 section = "animations"
-claim = "bas bas_75; attack_anim demon_attack; defend_anim demon_block; death_anim qip_ds_delrith_banished; attack_sound synth_397; defend_sound demon_hit; death_sound demon_death"
+claim = "bas bas_75"
 sources = ["c-lesser_demon_4694"]
 status = "settled"
+
+[[facts]]
+id = "lesser_demon_4694-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim demon_attack; defend_anim demon_block; death_anim qip_ds_delrith_banished; attack_sound synth_397; defend_sound demon_hit; death_sound demon_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "lesser_demon_4694-spawns"
 section = "spawns"
-claim = "11 spawn(s) in maps/n*.jm2 (level x,z): L0 1177,4561; L0 1181,4584; L0 1182,4592; L0 2413,4681; L0 2839,9604; L0 2841,9559; L0 2843,9559; L0 2932,9810; L0 3017,3852; L0 3094,3869; L0 3103,3709"
-sources = ["c-lesser_demon_4694"]
-status = "settled"
+claim = "Where lesser_demon_4694 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 11 spawn(s) in our maps/n*.jm2 (level x,z): L0 1177,4561; L0 1181,4584; L0 1182,4592; L0 2413,4681; L0 2839,9604; L0 2841,9559; L0 2843,9559; L0 2932,9810; L0 3017,3852; L0 3094,3869; L0 3103,3709"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "lesser_demon_4695-identity"
 section = "identity"
-claim = "name 'Lesser demon'; ops: 2=Attack; size 2; wander 6; max range 16; respawn 60 ticks; huntmode cowardly; huntrange 2"
+claim = "name 'Lesser demon'; ops: 2=Attack; size 2"
 sources = ["c-lesser_demon_4695"]
 status = "settled"
+
+[[facts]]
+id = "lesser_demon_4695-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 6; max range 16; respawn 60 ticks; huntmode cowardly; huntrange 2"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "lesser_demon_4695-examine"
+section = "identity"
+claim = "Examine text \"Lesser, but still pretty big. During Do No Evil: This demon is under Eruni's influence.\"."
+sources = ["wiki-lesser-demon"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "lesser_demon_4695-combat"
 section = "combat"
-claim = "level 82; hitpoints 790; attack 68; defence 71; strength 70; magicdefence -10; damagetype ^slash_style; demonbane_vulnerable yes"
+claim = "level 82; magicdefence -10"
 sources = ["c-lesser_demon_4695"]
 status = "settled"
+
+[[facts]]
+id = "lesser_demon_4695-lp"
+section = "combat"
+claim = "Life points 790."
+sources = ["wiki-lesser-demon"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 790"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "lesser_demon_4695-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 68; defence 71; strength 70; damagetype ^slash_style; demonbane_vulnerable yes"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "lesser_demon_4695-anims"
 section = "animations"
-claim = "bas bas_75; attack_anim demon_attack; defend_anim demon_block; death_anim qip_ds_delrith_banished; attack_sound synth_397; defend_sound demon_hit; death_sound demon_death"
+claim = "bas bas_75"
 sources = ["c-lesser_demon_4695"]
 status = "settled"
+
+[[facts]]
+id = "lesser_demon_4695-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim demon_attack; defend_anim demon_block; death_anim qip_ds_delrith_banished; attack_sound synth_397; defend_sound demon_hit; death_sound demon_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "lesser_demon_4695-spawns"
 section = "spawns"
-claim = "11 spawn(s) in maps/n*.jm2 (level x,z): L0 1170,4564; L0 1189,4577; L0 1194,4589; L0 2412,4677; L0 2631,9880; L0 2837,3280; L0 2837,9565; L0 2838,9610; L0 2926,9802; L0 3015,3851; L0 3098,3699"
-sources = ["c-lesser_demon_4695"]
-status = "settled"
+claim = "Where lesser_demon_4695 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 11 spawn(s) in our maps/n*.jm2 (level x,z): L0 1170,4564; L0 1189,4577; L0 1194,4589; L0 2412,4677; L0 2631,9880; L0 2837,3280; L0 2837,9565; L0 2838,9610; L0 2926,9802; L0 3015,3851; L0 3098,3699"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "lesser_demon_4696-identity"
 section = "identity"
-claim = "name 'Lesser demon'; ops: 2=Attack; size 2; wander 6; max range 16; respawn 60 ticks; huntmode cowardly; huntrange 2"
+claim = "name 'Lesser demon'; ops: 2=Attack; size 2"
 sources = ["c-lesser_demon_4696"]
 status = "settled"
+
+[[facts]]
+id = "lesser_demon_4696-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 6; max range 16; respawn 60 ticks; huntmode cowardly; huntrange 2"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "lesser_demon_4696-examine"
+section = "identity"
+claim = "Examine text \"Lesser, but still pretty big. During Do No Evil: This demon is under Eruni's influence.\"."
+sources = ["wiki-lesser-demon"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "lesser_demon_4696-combat"
 section = "combat"
-claim = "level 82; hitpoints 790; attack 68; defence 71; strength 70; magicdefence -10; damagetype ^slash_style; demonbane_vulnerable yes"
+claim = "level 82; magicdefence -10"
 sources = ["c-lesser_demon_4696"]
 status = "settled"
+
+[[facts]]
+id = "lesser_demon_4696-lp"
+section = "combat"
+claim = "Life points 790."
+sources = ["wiki-lesser-demon"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 790"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "lesser_demon_4696-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 68; defence 71; strength 70; damagetype ^slash_style; demonbane_vulnerable yes"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "lesser_demon_4696-anims"
 section = "animations"
-claim = "bas bas_75; attack_anim demon_attack; defend_anim demon_block; death_anim qip_ds_delrith_banished; attack_sound synth_397; defend_sound demon_hit; death_sound demon_death"
+claim = "bas bas_75"
 sources = ["c-lesser_demon_4696"]
 status = "settled"
+
+[[facts]]
+id = "lesser_demon_4696-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim demon_attack; defend_anim demon_block; death_anim qip_ds_delrith_banished; attack_sound synth_397; defend_sound demon_hit; death_sound demon_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "lesser_demon_4696-spawns"
 section = "spawns"
-claim = "10 spawn(s) in maps/n*.jm2 (level x,z): L0 1164,4569; L0 1183,4578; L0 1201,4592; L0 2632,9874; L0 2836,9558; L0 2845,9612; L0 2931,9798; L0 3014,3848; L0 3091,3861; L0 3096,3691"
-sources = ["c-lesser_demon_4696"]
-status = "settled"
+claim = "Where lesser_demon_4696 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 10 spawn(s) in our maps/n*.jm2 (level x,z): L0 1164,4569; L0 1183,4578; L0 1201,4592; L0 2632,9874; L0 2836,9558; L0 2845,9612; L0 2931,9798; L0 3014,3848; L0 3091,3861; L0 3096,3691"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "lesser_demon_4697-identity"
 section = "identity"
-claim = "name 'Lesser demon'; ops: 2=Attack; size 2; wander 6; max range 16; respawn 60 ticks; huntmode cowardly; huntrange 2"
+claim = "name 'Lesser demon'; ops: 2=Attack; size 2"
 sources = ["c-lesser_demon_4697"]
 status = "settled"
+
+[[facts]]
+id = "lesser_demon_4697-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 6; max range 16; respawn 60 ticks; huntmode cowardly; huntrange 2"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "lesser_demon_4697-examine"
+section = "identity"
+claim = "Examine text \"Lesser, but still pretty big. During Do No Evil: This demon is under Eruni's influence.\"."
+sources = ["wiki-lesser-demon"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "lesser_demon_4697-combat"
 section = "combat"
-claim = "level 82; hitpoints 790; attack 68; defence 71; strength 70; magicdefence -10; damagetype ^slash_style; demonbane_vulnerable yes"
+claim = "level 82; magicdefence -10"
 sources = ["c-lesser_demon_4697"]
 status = "settled"
+
+[[facts]]
+id = "lesser_demon_4697-lp"
+section = "combat"
+claim = "Life points 790."
+sources = ["wiki-lesser-demon"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 790"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "lesser_demon_4697-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 68; defence 71; strength 70; damagetype ^slash_style; demonbane_vulnerable yes"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "lesser_demon_4697-anims"
 section = "animations"
-claim = "bas bas_75; attack_anim demon_attack; defend_anim demon_block; death_anim qip_ds_delrith_banished; attack_sound synth_397; defend_sound demon_hit; death_sound demon_death"
+claim = "bas bas_75"
 sources = ["c-lesser_demon_4697"]
 status = "settled"
+
+[[facts]]
+id = "lesser_demon_4697-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim demon_attack; defend_anim demon_block; death_anim qip_ds_delrith_banished; attack_sound synth_397; defend_sound demon_hit; death_sound demon_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "lesser_demon_4697-spawns"
 section = "spawns"
-claim = "11 spawn(s) in maps/n*.jm2 (level x,z): L0 1171,4572; L0 1175,4579; L0 1196,4584; L0 2630,9867; L0 2832,3278; L0 2837,9623; L0 2843,9557; L0 2936,9793; L0 3016,3845; L0 3105,3695; L0 3324,3856"
-sources = ["c-lesser_demon_4697"]
-status = "settled"
+claim = "Where lesser_demon_4697 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 11 spawn(s) in our maps/n*.jm2 (level x,z): L0 1171,4572; L0 1175,4579; L0 1196,4584; L0 2630,9867; L0 2832,3278; L0 2837,9623; L0 2843,9557; L0 2936,9793; L0 3016,3845; L0 3105,3695; L0 3324,3856"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "dragonslayer_demon-identity"
 section = "identity"
-claim = "name 'Lesser demon'; ops: 2=Attack; size 2; wander 6; max range 16; respawn 60 ticks; huntmode cowardly; huntrange 2"
+claim = "name 'Lesser demon'; ops: 2=Attack; size 2"
 sources = ["c-dragonslayer_demon"]
 status = "settled"
+
+[[facts]]
+id = "dragonslayer_demon-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 6; max range 16; respawn 60 ticks; huntmode cowardly; huntrange 2"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "dragonslayer_demon-examine"
+section = "identity"
+claim = "Examine text \"Lesser, but still pretty big. During Do No Evil: This demon is under Eruni's influence.\"."
+sources = ["wiki-lesser-demon"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "dragonslayer_demon-combat"
 section = "combat"
-claim = "level 82; hitpoints 790; attack 68; defence 71; strength 70; magicdefence -10; damagetype ^slash_style; demonbane_vulnerable yes"
+claim = "level 82; magicdefence -10"
 sources = ["c-dragonslayer_demon"]
 status = "settled"
+
+[[facts]]
+id = "dragonslayer_demon-lp"
+section = "combat"
+claim = "Life points 790."
+sources = ["wiki-lesser-demon"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 790"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "dragonslayer_demon-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 68; defence 71; strength 70; damagetype ^slash_style; demonbane_vulnerable yes"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "dragonslayer_demon-anims"
 section = "animations"
-claim = "bas bas_75; attack_anim demon_attack; defend_anim demon_block; death_anim qip_ds_delrith_banished; attack_sound synth_397; defend_sound demon_hit; death_sound demon_death"
+claim = "bas bas_75"
 sources = ["c-dragonslayer_demon"]
 status = "settled"
 
 [[facts]]
+id = "dragonslayer_demon-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim demon_attack; defend_anim demon_block; death_anim qip_ds_delrith_banished; attack_sound synth_397; defend_sound demon_hit; death_sound demon_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
+
+[[facts]]
 id = "dragonslayer_demon-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 2936,9650"
-sources = ["c-dragonslayer_demon"]
-status = "settled"
+claim = "Where dragonslayer_demon spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 2936,9650"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "lesser_demon_10492-identity"
@@ -430,18 +712,38 @@ sources = ["c-lesser_demon_10492"]
 status = "settled"
 
 [[facts]]
+id = "lesser_demon_10492-examine"
+section = "identity"
+claim = "Examine text \"Lesser, but still pretty big. During Do No Evil: This demon is under Eruni's influence.\"."
+sources = ["wiki-lesser-demon"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "lesser_demon_10492-anims"
 section = "animations"
-claim = "bas bas_75; attack_anim demon_attack; defend_anim demon_block; death_anim qip_ds_delrith_banished; attack_sound synth_397; defend_sound demon_hit; death_sound demon_death"
+claim = "bas bas_75"
 sources = ["c-lesser_demon_10492"]
 status = "settled"
 
 [[facts]]
+id = "lesser_demon_10492-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim demon_attack; defend_anim demon_block; death_anim qip_ds_delrith_banished; attack_sound synth_397; defend_sound demon_hit; death_sound demon_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
+
+[[facts]]
 id = "lesser_demon_10492-spawns"
 section = "spawns"
-claim = "no spawn of lesser_demon_10492 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-lesser_demon_10492"]
-status = "settled"
+claim = "Where lesser_demon_10492 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of lesser_demon_10492 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "lesser_demon_10493-identity"
@@ -451,18 +753,38 @@ sources = ["c-lesser_demon_10493"]
 status = "settled"
 
 [[facts]]
+id = "lesser_demon_10493-examine"
+section = "identity"
+claim = "Examine text \"Lesser, but still pretty big. During Do No Evil: This demon is under Eruni's influence.\"."
+sources = ["wiki-lesser-demon"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "lesser_demon_10493-anims"
 section = "animations"
-claim = "bas bas_75; attack_anim demon_attack; defend_anim demon_block; death_anim qip_ds_delrith_banished; attack_sound synth_397; defend_sound demon_hit; death_sound demon_death"
+claim = "bas bas_75"
 sources = ["c-lesser_demon_10493"]
 status = "settled"
 
 [[facts]]
+id = "lesser_demon_10493-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim demon_attack; defend_anim demon_block; death_anim qip_ds_delrith_banished; attack_sound synth_397; defend_sound demon_hit; death_sound demon_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
+
+[[facts]]
 id = "lesser_demon_10493-spawns"
 section = "spawns"
-claim = "no spawn of lesser_demon_10493 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-lesser_demon_10493"]
-status = "settled"
+claim = "Where lesser_demon_10493 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of lesser_demon_10493 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "lesser_demon_10494-identity"
@@ -472,18 +794,38 @@ sources = ["c-lesser_demon_10494"]
 status = "settled"
 
 [[facts]]
+id = "lesser_demon_10494-examine"
+section = "identity"
+claim = "Examine text \"Lesser, but still pretty big. During Do No Evil: This demon is under Eruni's influence.\"."
+sources = ["wiki-lesser-demon"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "lesser_demon_10494-anims"
 section = "animations"
-claim = "bas bas_75; attack_anim demon_attack; defend_anim demon_block; death_anim qip_ds_delrith_banished; attack_sound synth_397; defend_sound demon_hit; death_sound demon_death"
+claim = "bas bas_75"
 sources = ["c-lesser_demon_10494"]
 status = "settled"
 
 [[facts]]
+id = "lesser_demon_10494-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim demon_attack; defend_anim demon_block; death_anim qip_ds_delrith_banished; attack_sound synth_397; defend_sound demon_hit; death_sound demon_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
+
+[[facts]]
 id = "lesser_demon_10494-spawns"
 section = "spawns"
-claim = "no spawn of lesser_demon_10494 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-lesser_demon_10494"]
-status = "settled"
+claim = "Where lesser_demon_10494 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of lesser_demon_10494 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "lesser_demon_10495-identity"
@@ -493,18 +835,38 @@ sources = ["c-lesser_demon_10495"]
 status = "settled"
 
 [[facts]]
+id = "lesser_demon_10495-examine"
+section = "identity"
+claim = "Examine text \"Lesser, but still pretty big. During Do No Evil: This demon is under Eruni's influence.\"."
+sources = ["wiki-lesser-demon"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "lesser_demon_10495-anims"
 section = "animations"
-claim = "bas bas_75; attack_anim demon_attack; defend_anim demon_block; death_anim qip_ds_delrith_banished; attack_sound synth_397; defend_sound demon_hit; death_sound demon_death"
+claim = "bas bas_75"
 sources = ["c-lesser_demon_10495"]
 status = "settled"
 
 [[facts]]
+id = "lesser_demon_10495-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim demon_attack; defend_anim demon_block; death_anim qip_ds_delrith_banished; attack_sound synth_397; defend_sound demon_hit; death_sound demon_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
+
+[[facts]]
 id = "lesser_demon_10495-spawns"
 section = "spawns"
-claim = "no spawn of lesser_demon_10495 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-lesser_demon_10495"]
-status = "settled"
+claim = "Where lesser_demon_10495 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of lesser_demon_10495 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "apmeken_demon-identity"
@@ -514,25 +876,63 @@ sources = ["c-apmeken_demon"]
 status = "settled"
 
 [[facts]]
+id = "apmeken_demon-examine"
+section = "identity"
+claim = "Examine text \"Lesser, but still pretty big. During Do No Evil: This demon is under Eruni's influence.\"."
+sources = ["wiki-lesser-demon"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "apmeken_demon-combat"
 section = "combat"
-claim = "level 82; hitpoints 790; attack 68; defence 71; strength 70; magicdefence -10; damagetype ^slash_style"
+claim = "level 82; magicdefence -10"
 sources = ["c-apmeken_demon"]
 status = "settled"
+
+[[facts]]
+id = "apmeken_demon-lp"
+section = "combat"
+claim = "Life points 790."
+sources = ["wiki-lesser-demon"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 790"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "apmeken_demon-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 68; defence 71; strength 70; damagetype ^slash_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "apmeken_demon-anims"
 section = "animations"
-claim = "bas bas_75; attack_anim demon_attack; defend_anim demon_block; death_anim qip_ds_delrith_banished; attack_sound synth_397; defend_sound demon_hit; death_sound demon_death"
+claim = "bas bas_75"
 sources = ["c-apmeken_demon"]
 status = "settled"
 
 [[facts]]
+id = "apmeken_demon-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim demon_attack; defend_anim demon_block; death_anim qip_ds_delrith_banished; attack_sound synth_397; defend_sound demon_hit; death_sound demon_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
+
+[[facts]]
 id = "apmeken_demon-spawns"
 section = "spawns"
-claim = "no spawn of apmeken_demon in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-apmeken_demon"]
-status = "settled"
+claim = "Where apmeken_demon spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of apmeken_demon in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[interactions]]
 id = "lesser_demon-op2"

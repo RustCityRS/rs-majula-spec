@@ -138,10 +138,10 @@ needs = "a second dated 2011 source (recording or cache) for this value"
 [[facts]]
 id = "edge-aggression"
 section = "edge_cases"
-claim = "Whether Duck is aggressive, how long its tolerance lasts and when it stops chasing"
-status = "unknown"
-needs = "a dated 2011 recording or wiki statement of aggression/tolerance for this npc"
-sources = []
+claim = "Duck is not aggressive (wiki infobox aggressive = No); no tolerance or chase behaviour is stated."
+status = "single"
+sources = ["wiki-duck"]
+needs = "a second dated 2011 source (recording or Knowledge Base)"
 
 [[facts]]
 id = "edge-multicombat"
@@ -156,7 +156,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Duck after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -173,67 +173,177 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "duck-identity"
 section = "identity"
-claim = "name 'Duck'; examine 'Quackers.'; ops: 2=Attack; size 1; category duck; wander 35; max range 40; respawn 100 ticks; moverestrict blocked"
+claim = "name 'Duck'; ops: 2=Attack; size 1"
 sources = ["c-duck"]
 status = "settled"
+
+[[facts]]
+id = "duck-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category duck; wander 35; max range 40; respawn 100 ticks; moverestrict blocked"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "duck-examine"
+section = "identity"
+claim = "Examine text \"Male - Quackers. Female - She quackers. Land - Waddle waddle waddle quack.\"."
+sources = ["wiki-duck"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"Quackers.\"; the 2011 wiki writes \"Male - Quackers. Female - She quackers. Land - Waddle waddle waddle quack.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "duck-combat"
 section = "combat"
-claim = "level 1; hitpoints 30; attackbonus -47; strengthbonus -42; stabdefence -42; slashdefence -42; crushdefence -42; magicdefence -42; rangedefence -42; damagetype ^stab_style"
+claim = "level 1; attackbonus -47; strengthbonus -42; stabdefence -42; slashdefence -42; crushdefence -42; magicdefence -42; rangedefence -42"
 sources = ["c-duck"]
 status = "settled"
+
+[[facts]]
+id = "duck-lp"
+section = "combat"
+claim = "Life points 30."
+sources = ["wiki-duck"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 30"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "duck-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "duck-anims"
 section = "animations"
-claim = "bas bas_742; defend_anim duck_defend; death_anim duck_death; attack_sound quack; defend_sound duck_hit; death_sound duck_death"
+claim = "bas bas_742"
 sources = ["c-duck"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1539 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "duck-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1539 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): defend_anim duck_defend; death_anim duck_death; attack_sound quack; defend_sound duck_hit; death_sound duck_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "duck-spawns"
 section = "spawns"
-claim = "79 spawn(s) in maps/n*.jm2 (level x,z): L0 2391,3413; L0 2395,3412; L0 2401,3409; L0 2402,3409; L0 2404,3406; L0 2594,3446; L0 2595,3449; L0 2596,3453; L0 2598,3440; L0 2598,3444; L0 2600,3435; L0 2605,3433; L0 2615,3423; L0 2616,3420; L0 2616,3447; L0 2616,3450; L0 2617,3407; L0 2617,3425; L0 2619,3409; L0 2619,3421; L0 2619,3445; L0 2620,3405; L0 2620,3407; L0 2620,3449; L0 2621,3446; L0 2662,4686; L0 2664,4682; L0 2666,4687; L0 2668,4678; L0 2668,4682; L0 2668,4688; L0 2670,4682; L0 2977,3357; L0 2981,3358; L0 2992,3383; L0 3015,3284; L0 3019,3284; L0 3140,3387; L0 3143,3384; L0 3144,3269; L0 3146,3382; L0 3148,3372; L0 3150,3368; L0 3150,3371; L0 3150,3373; L0 3152,3356; L0 3152,3360; L0 3153,3354; L0 3153,3358; L0 3168,3347; L0 3169,3270; L0 3170,3347; L0 3170,3354; L0 3171,3355; L0 3172,3354; L0 3181,3348; L0 3183,3348; L0 3191,3342; L0 3194,3341; L0 3194,3343; L0 3196,3339; L0 3211,3322; L0 3214,3314; L0 3214,3318; L0 3216,3314; L0 3218,3287; L0 3223,3281; L0 3231,3271; L0 3233,3267; L0 3233,3270; L0 3235,3259; L0 3235,3265; L0 3238,3244; L0 3241,3230; L0 3241,3234; L0 3243,3228; L0 3247,3221; L0 3248,3220; L0 3259,3212"
-sources = ["c-duck"]
-status = "settled"
+claim = "Where duck spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 79 spawn(s) in our maps/n*.jm2 (level x,z): L0 2391,3413; L0 2395,3412; L0 2401,3409; L0 2402,3409; L0 2404,3406; L0 2594,3446; L0 2595,3449; L0 2596,3453; L0 2598,3440; L0 2598,3444; L0 2600,3435; L0 2605,3433; L0 2615,3423; L0 2616,3420; L0 2616,3447; L0 2616,3450; L0 2617,3407; L0 2617,3425; L0 2619,3409; L0 2619,3421; L0 2619,3445; L0 2620,3405; L0 2620,3407; L0 2620,3449; L0 2621,3446; L0 2662,4686; L0 2664,4682; L0 2666,4687; L0 2668,4678; L0 2668,4682; L0 2668,4688; L0 2670,4682; L0 2977,3357; L0 2981,3358; L0 2992,3383; L0 3015,3284; L0 3019,3284; L0 3140,3387; L0 3143,3384; L0 3144,3269; L0 3146,3382; L0 3148,3372; L0 3150,3368; L0 3150,3371; L0 3150,3373; L0 3152,3356; L0 3152,3360; L0 3153,3354; L0 3153,3358; L0 3168,3347; L0 3169,3270; L0 3170,3347; L0 3170,3354; L0 3171,3355; L0 3172,3354; L0 3181,3348; L0 3183,3348; L0 3191,3342; L0 3194,3341; L0 3194,3343; L0 3196,3339; L0 3211,3322; L0 3214,3314; L0 3214,3318; L0 3216,3314; L0 3218,3287; L0 3223,3281; L0 3231,3271; L0 3233,3267; L0 3233,3270; L0 3235,3259; L0 3235,3265; L0 3238,3244; L0 3241,3230; L0 3241,3234; L0 3243,3228; L0 3247,3221; L0 3248,3220; L0 3259,3212; rs-pack also packs the n group of square(s) 50_51 into the client maps archive (listed in pack/map.pack), and those group ids come from the 2011 cache index, but the text was committed in the 647 import and is not checked against the 2011 data"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "duck_female-identity"
 section = "identity"
-claim = "name 'Duck'; examine 'She quackers.'; ops: 2=Attack; size 1; category duck; wander 35; max range 40; respawn 100 ticks; moverestrict blocked"
+claim = "name 'Duck'; ops: 2=Attack; size 1"
 sources = ["c-duck_female"]
 status = "settled"
+
+[[facts]]
+id = "duck_female-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category duck; wander 35; max range 40; respawn 100 ticks; moverestrict blocked"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "duck_female-examine"
+section = "identity"
+claim = "Examine text \"Male - Quackers. Female - She quackers. Land - Waddle waddle waddle quack.\"."
+sources = ["wiki-duck"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"She quackers.\"; the 2011 wiki writes \"Male - Quackers. Female - She quackers. Land - Waddle waddle waddle quack.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "duck_female-combat"
 section = "combat"
-claim = "level 1; hitpoints 30; attackbonus -47; strengthbonus -42; stabdefence -42; slashdefence -42; crushdefence -42; magicdefence -42; rangedefence -42; damagetype ^stab_style"
+claim = "level 1; attackbonus -47; strengthbonus -42; stabdefence -42; slashdefence -42; crushdefence -42; magicdefence -42; rangedefence -42"
 sources = ["c-duck_female"]
 status = "settled"
+
+[[facts]]
+id = "duck_female-lp"
+section = "combat"
+claim = "Life points 30."
+sources = ["wiki-duck"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 30"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "duck_female-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "duck_female-anims"
 section = "animations"
-claim = "bas bas_742; defend_anim duck_defend; death_anim duck_death; attack_sound quack; defend_sound duck_hit; death_sound duck_death"
+claim = "bas bas_742"
 sources = ["c-duck_female"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1539 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "duck_female-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1539 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): defend_anim duck_defend; death_anim duck_death; attack_sound quack; defend_sound duck_hit; death_sound duck_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "duck_female-spawns"
 section = "spawns"
-claim = "104 spawn(s) in maps/n*.jm2 (level x,z): L0 2393,3411; L0 2593,3445; L0 2593,3454; L0 2594,3452; L0 2595,3447; L0 2595,3454; L0 2596,3439; L0 2597,3443; L0 2597,3446; L0 2598,3437; L0 2598,3454; L0 2599,3434; L0 2600,3440; L0 2600,3445; L0 2601,3436; L0 2602,3433; L0 2604,3430; L0 2604,3434; L0 2605,3432; L0 2607,3433; L0 2613,3422; L0 2614,3424; L0 2614,3449; L0 2615,3421; L0 2615,3425; L0 2615,3453; L0 2616,3423; L0 2617,3405; L0 2617,3410; L0 2617,3445; L0 2617,3448; L0 2618,3406; L0 2618,3422; L0 2619,3424; L0 2619,3447; L0 2619,3450; L0 2620,3403; L0 2621,3405; L0 2621,3410; L0 2621,3444; L0 2662,4683; L0 2662,4685; L0 2663,4686; L0 2664,4681; L0 2665,4684; L0 2666,4679; L0 2666,4682; L0 2666,4686; L0 2667,4677; L0 2668,4679; L0 2668,4687; L0 2669,4684; L0 2670,4679; L0 2670,4681; L0 2670,4688; L0 2968,3359; L0 2974,3359; L0 2976,3359; L0 2978,3356; L0 2979,3359; L0 2989,3384; L0 2992,3384; L0 3016,3284; L0 3020,3284; L0 3142,3386; L0 3143,3275; L0 3144,3382; L0 3147,3380; L0 3148,3374; L0 3150,3370; L0 3151,3366; L0 3151,3371; L0 3152,3357; L0 3152,3386; L0 3155,3352; L0 3155,3355; L0 3161,3351; L0 3162,3350; L0 3164,3348; L0 3167,3346; L0 3169,3346; L0 3169,3354; L0 3169,3355; L0 3170,3270; L0 3170,3345; L0 3171,3346; L0 3171,3347; L0 3171,3353; L0 3171,3354; L0 3173,3351; L0 3173,3353; L0 3183,3347; L0 3187,3344; L0 3214,3313; L0 3214,3320; L0 3215,3303; L0 3219,3285; L0 3219,3288; L0 3234,3267; L0 3234,3268; L0 3238,3238; L0 3238,3246; L0 3239,3235; L0 3982,3357"
-sources = ["c-duck_female"]
-status = "settled"
+claim = "Where duck_female spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 104 spawn(s) in our maps/n*.jm2 (level x,z): L0 2393,3411; L0 2593,3445; L0 2593,3454; L0 2594,3452; L0 2595,3447; L0 2595,3454; L0 2596,3439; L0 2597,3443; L0 2597,3446; L0 2598,3437; L0 2598,3454; L0 2599,3434; L0 2600,3440; L0 2600,3445; L0 2601,3436; L0 2602,3433; L0 2604,3430; L0 2604,3434; L0 2605,3432; L0 2607,3433; L0 2613,3422; L0 2614,3424; L0 2614,3449; L0 2615,3421; L0 2615,3425; L0 2615,3453; L0 2616,3423; L0 2617,3405; L0 2617,3410; L0 2617,3445; L0 2617,3448; L0 2618,3406; L0 2618,3422; L0 2619,3424; L0 2619,3447; L0 2619,3450; L0 2620,3403; L0 2621,3405; L0 2621,3410; L0 2621,3444; L0 2662,4683; L0 2662,4685; L0 2663,4686; L0 2664,4681; L0 2665,4684; L0 2666,4679; L0 2666,4682; L0 2666,4686; L0 2667,4677; L0 2668,4679; L0 2668,4687; L0 2669,4684; L0 2670,4679; L0 2670,4681; L0 2670,4688; L0 2968,3359; L0 2974,3359; L0 2976,3359; L0 2978,3356; L0 2979,3359; L0 2989,3384; L0 2992,3384; L0 3016,3284; L0 3020,3284; L0 3142,3386; L0 3143,3275; L0 3144,3382; L0 3147,3380; L0 3148,3374; L0 3150,3370; L0 3151,3366; L0 3151,3371; L0 3152,3357; L0 3152,3386; L0 3155,3352; L0 3155,3355; L0 3161,3351; L0 3162,3350; L0 3164,3348; L0 3167,3346; L0 3169,3346; L0 3169,3354; L0 3169,3355; L0 3170,3270; L0 3170,3345; L0 3171,3346; L0 3171,3347; L0 3171,3353; L0 3171,3354; L0 3173,3351; L0 3173,3353; L0 3183,3347; L0 3187,3344; L0 3214,3313; L0 3214,3320; L0 3215,3303; L0 3219,3285; L0 3219,3288; L0 3234,3267; L0 3234,3268; L0 3238,3238; L0 3238,3246; L0 3239,3235; L0 3982,3357; rs-pack also packs the n group of square(s) 50_51 into the client maps archive (listed in pack/map.pack), and those group ids come from the 2011 cache index, but the text was committed in the 647 import and is not checked against the 2011 data"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "duck_update_on_land_duck-identity"
 section = "identity"
-claim = "name 'Duck'; examine 'Waddle waddle waddle quack.'; ops: 2=Attack; size 1; category duck"
+claim = "name 'Duck'; ops: 2=Attack; size 1"
 sources = ["c-duck_update_on_land_duck"]
 status = "settled"
+
+[[facts]]
+id = "duck_update_on_land_duck-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category duck"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "duck_update_on_land_duck-examine"
+section = "identity"
+claim = "Examine text \"Male - Quackers. Female - She quackers. Land - Waddle waddle waddle quack.\"."
+sources = ["wiki-duck"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"Waddle waddle waddle quack.\"; the 2011 wiki writes \"Male - Quackers. Female - She quackers. Land - Waddle waddle waddle quack.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "duck_update_on_land_duck-anims"
@@ -241,14 +351,24 @@ section = "animations"
 claim = "bas bas_1406"
 sources = ["c-duck_update_on_land_duck"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1539; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1539; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1539 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "duck_update_on_land_duck-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1539; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1539; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1539 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "duck_update_on_land_duck-spawns"
 section = "spawns"
-claim = "6 spawn(s) in maps/n*.jm2 (level x,z): L0 2990,3379; L0 3137,3274; L0 3150,3274; L0 3169,3274; L0 3226,3283; L0 3229,3280"
-sources = ["c-duck_update_on_land_duck"]
-status = "settled"
+claim = "Ducks on the shore beside the Lumbridge chicken coop and at the Falador Park pond (area only, no tiles)."
+status = "single"
+note = "647 server config (not a 2011 source): 6 spawn(s) in our maps/n*.jm2 (level x,z): L0 2990,3379; L0 3137,3274; L0 3150,3274; L0 3169,3274; L0 3226,3283; L0 3229,3280; rs-pack also packs the n group of square(s) 50_51 into the client maps archive (listed in pack/map.pack), and those group ids come from the 2011 cache index, but the text was committed in the 647 import and is not checked against the 2011 data"
+sources = ["wiki-duck"]
+needs = "a dated 2011 source giving tiles"
 
 [[interactions]]
 id = "duck-op2"

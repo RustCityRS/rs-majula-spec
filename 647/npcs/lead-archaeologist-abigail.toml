@@ -35,22 +35,42 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Lead archaeologist Abigail after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "scab_archaeo_1-identity"
 section = "identity"
-claim = "name 'Lead archaeologist Abigail'; examine 'She looks a bit dirty from digging.'; ops: 1=Talk-to; size 1; wander 0"
+claim = "name 'Lead archaeologist Abigail'; ops: 1=Talk-to; size 1"
 sources = ["c-scab_archaeo_1"]
 status = "settled"
 
 [[facts]]
+id = "scab_archaeo_1-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "scab_archaeo_1-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"She looks a bit dirty from digging.\""
+needs = "a 2011 source for the examine text"
+sources = []
+
+[[facts]]
 id = "scab_archaeo_1-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L1 3409,2812"
-sources = ["c-scab_archaeo_1"]
-status = "settled"
+claim = "Where scab_archaeo_1 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L1 3409,2812; rs-pack also packs the n group of square(s) 53_43 into the client maps archive (listed in pack/map.pack), and those group ids come from the 2011 cache index, but the text was committed in the 647 import and is not checked against the 2011 data"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "scab_archaeo_1-op1"

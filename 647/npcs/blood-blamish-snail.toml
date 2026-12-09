@@ -156,7 +156,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Blood Blamish Snail after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -173,38 +173,51 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "blood_blamish_snail-identity"
 section = "identity"
-claim = "name 'Blood Blamish Snail'; examine 'A blood coloured blamish snail, these types are said to spit acid.'; ops: 2=Attack; size 1; category snail; wander 60; max range 62; respawn 100 ticks"
+claim = "name 'Blood Blamish Snail'; ops: 2=Attack; size 1"
 sources = ["c-blood_blamish_snail"]
 status = "settled"
+
+[[facts]]
+id = "blood_blamish_snail-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category snail; wander 60; max range 62; respawn 100 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "blood_blamish_snail-examine"
+section = "identity"
+claim = "Examine text \"A blood coloured blamish snail, these types are said to spit acid.\"."
+sources = ["wiki-blood-blamish-snail"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "blood_blamish_snail-combat"
 section = "combat"
-claim = "level 20; hitpoints 130; attack 0; defence 45; strength 0; ranged 12; attackbonus 10; strengthbonus 10; stabdefence 5; slashdefence 5; crushdefence 30; magicdefence 5; rangedefence 50; damagetype ^stab_style; attackrate 6"
+claim = "level 20; attackbonus 10; strengthbonus 10; stabdefence 5; slashdefence 5; crushdefence 30; magicdefence 5; rangedefence 50"
 sources = ["c-blood_blamish_snail"]
 status = "settled"
 
 [[facts]]
-id = "blood_blamish_snail-lp-conflict"
+id = "blood_blamish_snail-lp"
 section = "combat"
-claim = "life points of blood_blamish_snail"
-status = "conflict"
+claim = "Life points 100."
+sources = ["wiki-blood-blamish-snail"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 130; the 2011 wiki Blood Blamish Snail lists LP 100."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "blood_blamish_snail-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 0; defence 45; strength 0; ranged 12; damagetype ^stab_style; attackrate 6"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 130"
-sources = ["c-blood_blamish_snail"]
-[[facts.alternatives]]
-claim = "2011 wiki Blood Blamish Snail lists LP 100"
-sources = ["wiki-blood-blamish-snail"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 130"
-sources = ["c-blood_blamish_snail"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Blood Blamish Snail lists LP 100"
-sources = ["wiki-blood-blamish-snail"]
 
 [[facts]]
 id = "blood_blamish_snail-void"
@@ -217,44 +230,101 @@ needs = "a May 2011 source; Void is 634"
 [[facts]]
 id = "blood_blamish_snail-anims"
 section = "animations"
-claim = "bas bas_305; attack_anim snail_attack; defend_anim snail_defend; death_anim snail_death; defend_sound snail_hit; death_sound snail_death; rangeattack_sound snail_spit"
+claim = "bas bas_305"
 sources = ["c-blood_blamish_snail"]
 status = "settled"
+
+[[facts]]
+id = "blood_blamish_snail-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim snail_attack; defend_anim snail_defend; death_anim snail_death; defend_sound snail_hit; death_sound snail_death; rangeattack_sound snail_spit"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "blood_blamish_snail-spawns"
 section = "spawns"
-claim = "3 spawn(s) in maps/n*.jm2 (level x,z): L0 3519,3439; L0 3531,3438; L0 3558,3453"
-sources = ["c-blood_blamish_snail"]
-status = "settled"
+claim = "Where blood_blamish_snail spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 3 spawn(s) in our maps/n*.jm2 (level x,z): L0 3519,3439; L0 3531,3438; L0 3558,3453"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "mmsnailpoint_red+black-identity"
 section = "identity"
-claim = "name 'Blood Blamish Snail'; examine 'A blood coloured blamish snail, these types are said to spit acid.'; ops: 2=Attack; size 1; category snail; wander 40; max range 42; respawn 100 ticks"
+claim = "name 'Blood Blamish Snail'; ops: 2=Attack; size 1"
 sources = ["c-mmsnailpoint_red+black"]
 status = "settled"
+
+[[facts]]
+id = "mmsnailpoint_red+black-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category snail; wander 40; max range 42; respawn 100 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "mmsnailpoint_red+black-examine"
+section = "identity"
+claim = "Examine text \"A blood coloured blamish snail, these types are said to spit acid.\"."
+sources = ["wiki-blood-blamish-snail"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "mmsnailpoint_red+black-combat"
 section = "combat"
-claim = "level 20; hitpoints 100; attack 0; defence 30; strength 0; ranged 21; attackbonus 10; strengthbonus 10; stabdefence 5; slashdefence 5; crushdefence 30; magicdefence 5; rangedefence 50; damagetype ^stab_style; attackrate 6"
+claim = "level 20; attackbonus 10; strengthbonus 10; stabdefence 5; slashdefence 5; crushdefence 30; magicdefence 5; rangedefence 50"
 sources = ["c-mmsnailpoint_red+black"]
 status = "settled"
+
+[[facts]]
+id = "mmsnailpoint_red+black-lp"
+section = "combat"
+claim = "Life points 100."
+sources = ["wiki-blood-blamish-snail"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 100"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "mmsnailpoint_red+black-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 0; defence 30; strength 0; ranged 21; damagetype ^stab_style; attackrate 6"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "mmsnailpoint_red+black-anims"
 section = "animations"
-claim = "bas bas_305; attack_anim snail_attack; defend_anim snail_defend; death_anim snail_death; defend_sound snail_hit; death_sound snail_death; rangeattack_sound snail_spit"
+claim = "bas bas_305"
 sources = ["c-mmsnailpoint_red+black"]
 status = "settled"
 
 [[facts]]
+id = "mmsnailpoint_red+black-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim snail_attack; defend_anim snail_defend; death_anim snail_death; defend_sound snail_hit; death_sound snail_death; rangeattack_sound snail_spit"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
+
+[[facts]]
 id = "mmsnailpoint_red+black-spawns"
 section = "spawns"
-claim = "4 spawn(s) in maps/n*.jm2 (level x,z): L0 3471,3346; L0 3486,3442; L0 3496,3444; L0 3534,3428"
-sources = ["c-mmsnailpoint_red+black"]
-status = "settled"
+claim = "Where mmsnailpoint_red+black spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 4 spawn(s) in our maps/n*.jm2 (level x,z): L0 3471,3346; L0 3486,3442; L0 3496,3444; L0 3534,3428"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "blood_blamish_snail-op2"

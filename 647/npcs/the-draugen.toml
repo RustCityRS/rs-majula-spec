@@ -148,58 +148,82 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of The Draugen after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "viking_draugen-identity"
 section = "identity"
-claim = "name 'The Draugen'; examine 'A fearful spirit of the drowned.'; ops: 2=Attack; size 1; wander 5; max range 20; params npc_forcemulti=^true"
+claim = "name 'The Draugen'; ops: 2=Attack; size 1"
 sources = ["c-viking_draugen"]
 status = "settled"
+
+[[facts]]
+id = "viking_draugen-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 5; max range 20; params npc_forcemulti=^true"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "viking_draugen-examine"
+section = "identity"
+claim = "Examine text \"A fearful spirit of the drowned.\"."
+sources = ["wiki-the-draugen"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "viking_draugen-combat"
 section = "combat"
-claim = "level 69; hitpoints 600; attack 60; defence 60; strength 60; stabdefence 100; slashdefence 100; crushdefence 100; magicdefence 500; rangedefence 500; damagetype ^crush_style"
+claim = "level 69; stabdefence 100; slashdefence 100; crushdefence 100; magicdefence 500; rangedefence 500"
 sources = ["c-viking_draugen"]
 status = "settled"
 
 [[facts]]
-id = "viking_draugen-lp-conflict"
+id = "viking_draugen-lp"
 section = "combat"
-claim = "life points of viking_draugen"
-status = "conflict"
+claim = "Life points 690."
+sources = ["wiki-the-draugen"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 600; the 2011 wiki The Draugen lists LP 690."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "viking_draugen-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 60; defence 60; strength 60; damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 600"
-sources = ["c-viking_draugen"]
-[[facts.alternatives]]
-claim = "2011 wiki The Draugen lists LP 690"
-sources = ["wiki-the-draugen"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 600"
-sources = ["c-viking_draugen"]
-
-[[facts.alternatives]]
-claim = "2011 wiki The Draugen lists LP 690"
-sources = ["wiki-the-draugen"]
 
 [[facts]]
 id = "viking_draugen-anims"
 section = "animations"
-claim = "bas bas_4; attack_anim human_sword_slash; defend_anim human_sword_def; attack_sound human_attack; defend_sound ghost_hit"
+claim = "bas bas_4"
 sources = ["c-viking_draugen"]
 status = "settled"
 
 [[facts]]
+id = "viking_draugen-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_sword_slash; defend_anim human_sword_def; attack_sound human_attack; defend_sound ghost_hit"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
+
+[[facts]]
 id = "viking_draugen-spawns"
 section = "spawns"
-claim = "no spawn of viking_draugen in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-viking_draugen"]
-status = "settled"
+claim = "Where viking_draugen spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of viking_draugen in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[interactions]]
 id = "viking_draugen-op2"

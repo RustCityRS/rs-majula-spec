@@ -40,36 +40,74 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Rantz after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "rantz-identity"
 section = "identity"
-claim = "name 'Rantz'; examine 'A large dim looking humanoid.'; ops: 1=Talk-to; size 2; wander 2"
+claim = "name 'Rantz'; ops: 1=Talk-to; size 2"
 sources = ["c-rantz"]
 status = "settled"
+
+[[facts]]
+id = "rantz-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 2"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "rantz-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A large dim looking humanoid.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "rantz-combat"
 section = "combat"
-claim = "level 0; damagetype ^crush_style"
+claim = "level 0"
 sources = ["c-rantz"]
 status = "settled"
+
+[[facts]]
+id = "rantz-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "rantz-anims"
 section = "animations"
-claim = "bas bas_1476; death_anim ogre_death; death_sound giant_death"
+claim = "bas bas_1476"
 sources = ["c-rantz"]
 status = "settled"
 
 [[facts]]
+id = "rantz-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): death_anim ogre_death; death_sound giant_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
+
+[[facts]]
 id = "rantz-spawns"
 section = "spawns"
-claim = "no spawn of rantz in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-rantz"]
-status = "settled"
+claim = "Where rantz spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of rantz in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "100_rantz-identity"
@@ -81,9 +119,11 @@ status = "settled"
 [[facts]]
 id = "100_rantz-spawns"
 section = "spawns"
-claim = "no spawn of 100_rantz in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-100_rantz"]
-status = "settled"
+claim = "Where 100_rantz spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of 100_rantz in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[interactions]]
 id = "rantz-op1"

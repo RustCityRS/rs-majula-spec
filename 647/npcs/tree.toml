@@ -47,33 +47,73 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Tree after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "nasty_tree_swamp-identity"
 section = "identity"
-claim = "name 'Tree'; examine 'It's bark is worse than its swipe.'; ops: none; size 1; wander 0; defaultmode none; huntmode aggressive_melee; huntrange 1; moverestrict nomove"
+claim = "name 'Tree'; ops: none; size 1"
 sources = ["c-nasty_tree_swamp"]
 status = "settled"
+
+[[facts]]
+id = "nasty_tree_swamp-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0; defaultmode none; huntmode aggressive_melee; huntrange 1; moverestrict nomove"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "nasty_tree_swamp-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"It's bark is worse than its swipe.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "nasty_tree_swamp-combat"
 section = "combat"
-claim = "level 0; hitpoints 2500; attack 20; defence 40; strength 20; stabdefence 40; slashdefence 10; crushdefence 60; magicdefence 10; damagetype ^crush_style"
+claim = "level 0; stabdefence 40; slashdefence 10; crushdefence 60; magicdefence 10"
 sources = ["c-nasty_tree_swamp"]
 status = "settled"
 
 [[facts]]
-id = "nasty_tree_swamp-anims"
+id = "nasty_tree_swamp-lp"
+section = "combat"
+claim = "Life points."
+status = "unknown"
+note = "647 server config (not a 2011 source): hitpoints 2500"
+needs = "a 2011 source for this npc's life points"
+sources = []
+
+[[facts]]
+id = "nasty_tree_swamp-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 20; defence 40; strength 20; damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
+
+[[facts]]
+id = "nasty_tree_swamp-anim-config"
 section = "animations"
-claim = "attack_anim deadtree_attack; attack_sound nasty_tree_attack"
-sources = ["c-nasty_tree_swamp"]
-status = "settled"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim deadtree_attack; attack_sound nasty_tree_attack"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "nasty_tree_swamp-spawns"
 section = "spawns"
-claim = "15 spawn(s) in maps/n*.jm2 (level x,z): L0 3556,3470; L0 3570,3507; L0 3577,3493; L0 3579,3477; L0 3586,3482; L0 3596,3477; L0 3600,3506; L0 3607,3497; L0 3610,3465; L0 3613,3491; L0 3617,3514; L0 3619,3502; L0 3628,3476; L0 3629,3509; L0 3630,3489"
-sources = ["c-nasty_tree_swamp"]
-status = "settled"
+claim = "Where nasty_tree_swamp spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 15 spawn(s) in our maps/n*.jm2 (level x,z): L0 3556,3470; L0 3570,3507; L0 3577,3493; L0 3579,3477; L0 3586,3482; L0 3596,3477; L0 3600,3506; L0 3607,3497; L0 3610,3465; L0 3613,3491; L0 3617,3514; L0 3619,3502; L0 3628,3476; L0 3629,3509; L0 3630,3489"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []

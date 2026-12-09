@@ -67,22 +67,33 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Held vampyre juvinate after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "held_vampyre_juvinate-identity"
 section = "identity"
-claim = "name 'Held vampyre juvinate'; examine 'A juvinate vampyre. It looks really hungry!'; ops: 2=Attack; size 1"
+claim = "name 'Held vampyre juvinate'; ops: 2=Attack; size 1"
 sources = ["c-held_vampyre_juvinate"]
 status = "settled"
 
 [[facts]]
+id = "held_vampyre_juvinate-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A juvinate vampyre. It looks really hungry!\""
+needs = "a 2011 source for the examine text"
+sources = []
+
+[[facts]]
 id = "held_vampyre_juvinate-spawns"
 section = "spawns"
-claim = "no spawn of held_vampyre_juvinate in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-held_vampyre_juvinate"]
-status = "settled"
+claim = "Where held_vampyre_juvinate spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of held_vampyre_juvinate in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "held_vampyre_juvinate_3527-identity"
@@ -94,37 +105,61 @@ status = "settled"
 [[facts]]
 id = "held_vampyre_juvinate_3527-spawns"
 section = "spawns"
-claim = "no spawn of held_vampyre_juvinate_3527 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-held_vampyre_juvinate_3527"]
-status = "settled"
+claim = "Where held_vampyre_juvinate_3527 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of held_vampyre_juvinate_3527 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "held_vampyre_juvinate_4461-identity"
 section = "identity"
-claim = "name 'Held vampyre juvinate'; examine 'A juvinate vampyre. It looks really hungry!'; ops: 2=Attack; size 1"
+claim = "name 'Held vampyre juvinate'; ops: 2=Attack; size 1"
 sources = ["c-held_vampyre_juvinate_4461"]
 status = "settled"
+
+[[facts]]
+id = "held_vampyre_juvinate_4461-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A juvinate vampyre. It looks really hungry!\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "held_vampyre_juvinate_4461-spawns"
 section = "spawns"
-claim = "no spawn of held_vampyre_juvinate_4461 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-held_vampyre_juvinate_4461"]
-status = "settled"
+claim = "Where held_vampyre_juvinate_4461 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of held_vampyre_juvinate_4461 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "held_vampyre_juvinate_4462-identity"
 section = "identity"
-claim = "name 'Held vampyre juvinate'; examine 'A juvinate vampyre. It looks really hungry!'; ops: 2=Attack; size 1"
+claim = "name 'Held vampyre juvinate'; ops: 2=Attack; size 1"
 sources = ["c-held_vampyre_juvinate_4462"]
 status = "settled"
 
 [[facts]]
+id = "held_vampyre_juvinate_4462-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A juvinate vampyre. It looks really hungry!\""
+needs = "a 2011 source for the examine text"
+sources = []
+
+[[facts]]
 id = "held_vampyre_juvinate_4462-spawns"
 section = "spawns"
-claim = "no spawn of held_vampyre_juvinate_4462 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-held_vampyre_juvinate_4462"]
-status = "settled"
+claim = "Where held_vampyre_juvinate_4462 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of held_vampyre_juvinate_4462 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "held_vampyre_juvinate_4780-identity"
@@ -139,14 +174,24 @@ section = "animations"
 claim = "bas bas_1010"
 sources = ["c-held_vampyre_juvinate_4780"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1098; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1098; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1098 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "held_vampyre_juvinate_4780-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1098; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1098; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1098 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "held_vampyre_juvinate_4780-spawns"
 section = "spawns"
-claim = "no spawn of held_vampyre_juvinate_4780 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-held_vampyre_juvinate_4780"]
-status = "settled"
+claim = "Where held_vampyre_juvinate_4780 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of held_vampyre_juvinate_4780 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "held_vampyre_juvinate_4781-identity"
@@ -161,14 +206,24 @@ section = "animations"
 claim = "bas bas_1010"
 sources = ["c-held_vampyre_juvinate_4781"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1098; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1098; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1098 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "held_vampyre_juvinate_4781-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1098; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1098; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1098 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "held_vampyre_juvinate_4781-spawns"
 section = "spawns"
-claim = "no spawn of held_vampyre_juvinate_4781 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-held_vampyre_juvinate_4781"]
-status = "settled"
+claim = "Where held_vampyre_juvinate_4781 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of held_vampyre_juvinate_4781 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[interactions]]
 id = "held_vampyre_juvinate-op2"

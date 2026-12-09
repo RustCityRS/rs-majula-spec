@@ -164,7 +164,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Knight of Ardougne after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -181,38 +181,51 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "knight_of_ardougne-identity"
 section = "identity"
-claim = "name 'Knight of Ardougne'; examine 'A member of Ardougne's militia.'; ops: 2=Attack; size 1; wander 15; max range 17; respawn 50 ticks; params market_guard=1"
+claim = "name 'Knight of Ardougne'; ops: 2=Attack; size 1"
 sources = ["c-knight_of_ardougne"]
 status = "settled"
+
+[[facts]]
+id = "knight_of_ardougne-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 15; max range 17; respawn 50 ticks; params market_guard=1"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "knight_of_ardougne-examine"
+section = "identity"
+claim = "Examine text \"A member of Ardougne's militia.\"."
+sources = ["wiki-knight-of-ardougne"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "knight_of_ardougne-combat"
 section = "combat"
-claim = "level 46; hitpoints 520; attack 38; defence 31; strength 40; attackbonus 8; strengthbonus 10; stabdefence 39; slashdefence 40; crushdefence 36; magicdefence -11; rangedefence 36; damagetype ^slash_style; attackrate 5"
+claim = "level 46; attackbonus 8; strengthbonus 10; stabdefence 39; slashdefence 40; crushdefence 36; magicdefence -11; rangedefence 36"
 sources = ["c-knight_of_ardougne"]
 status = "settled"
 
 [[facts]]
-id = "knight_of_ardougne-lp-conflict"
+id = "knight_of_ardougne-lp"
 section = "combat"
-claim = "life points of knight_of_ardougne"
-status = "conflict"
+claim = "Life points 530."
+sources = ["wiki-knight-of-ardougne"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 520; the 2011 wiki Knight of Ardougne lists LP 530."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "knight_of_ardougne-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 38; defence 31; strength 40; damagetype ^slash_style; attackrate 5"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 520"
-sources = ["c-knight_of_ardougne"]
-[[facts.alternatives]]
-claim = "2011 wiki Knight of Ardougne lists LP 530"
-sources = ["wiki-knight-of-ardougne"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 520"
-sources = ["c-knight_of_ardougne"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Knight of Ardougne lists LP 530"
-sources = ["wiki-knight-of-ardougne"]
 
 [[facts]]
 id = "knight_of_ardougne-void"
@@ -225,66 +238,102 @@ needs = "a May 2011 source; Void is 634"
 [[facts]]
 id = "knight_of_ardougne-anims"
 section = "animations"
-claim = "bas bas_4; attack_anim human_sword_slash; defend_anim human_sword_def; attack_sound armed_skeleton; defend_sound blade5"
+claim = "bas bas_4"
 sources = ["c-knight_of_ardougne"]
 status = "settled"
+
+[[facts]]
+id = "knight_of_ardougne-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_sword_slash; defend_anim human_sword_def; attack_sound armed_skeleton; defend_sound blade5"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "knight_of_ardougne-spawns"
 section = "spawns"
-claim = "5 spawn(s) in maps/n*.jm2 (level x,z): L0 2582,3297; L0 2652,3318; L0 2653,3300; L0 2669,3298; L0 2671,3313"
-sources = ["c-knight_of_ardougne"]
-status = "settled"
+claim = "Where knight_of_ardougne spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 5 spawn(s) in our maps/n*.jm2 (level x,z): L0 2582,3297; L0 2652,3318; L0 2653,3300; L0 2669,3298; L0 2671,3313; rs-pack also packs the n group of square(s) 40_51, 41_51 into the client maps archive (listed in pack/map.pack), and those group ids come from the 2011 cache index, but the text was committed in the 647 import and is not checked against the 2011 data"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "knight_of_ardougne2-identity"
 section = "identity"
-claim = "name 'Knight of Ardougne'; examine 'To protect and serve the populace of Ardougne.'; ops: 2=Attack; size 1; wander 15; max range 17; respawn 50 ticks; params market_guard=1"
+claim = "name 'Knight of Ardougne'; ops: 2=Attack; size 1"
 sources = ["c-knight_of_ardougne2"]
 status = "settled"
+
+[[facts]]
+id = "knight_of_ardougne2-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 15; max range 17; respawn 50 ticks; params market_guard=1"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "knight_of_ardougne2-examine"
+section = "identity"
+claim = "Examine text \"A member of Ardougne's militia.\"."
+sources = ["wiki-knight-of-ardougne"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"To protect and serve the populace of Ardougne.\"; the 2011 wiki writes \"A member of Ardougne's militia.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "knight_of_ardougne2-combat"
 section = "combat"
-claim = "level 46; hitpoints 520; attack 38; defence 31; strength 40; attackbonus 8; strengthbonus 10; stabdefence 39; slashdefence 40; crushdefence 36; magicdefence -11; rangedefence 36; damagetype ^slash_style; attackrate 5"
+claim = "level 46; attackbonus 8; strengthbonus 10; stabdefence 39; slashdefence 40; crushdefence 36; magicdefence -11; rangedefence 36"
 sources = ["c-knight_of_ardougne2"]
 status = "settled"
 
 [[facts]]
-id = "knight_of_ardougne2-lp-conflict"
+id = "knight_of_ardougne2-lp"
 section = "combat"
-claim = "life points of knight_of_ardougne2"
-status = "conflict"
+claim = "Life points 530."
+sources = ["wiki-knight-of-ardougne"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 520; the 2011 wiki Knight of Ardougne lists LP 530."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "knight_of_ardougne2-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 38; defence 31; strength 40; damagetype ^slash_style; attackrate 5"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 520"
-sources = ["c-knight_of_ardougne2"]
-[[facts.alternatives]]
-claim = "2011 wiki Knight of Ardougne lists LP 530"
-sources = ["wiki-knight-of-ardougne"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 520"
-sources = ["c-knight_of_ardougne2"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Knight of Ardougne lists LP 530"
-sources = ["wiki-knight-of-ardougne"]
 
 [[facts]]
 id = "knight_of_ardougne2-anims"
 section = "animations"
-claim = "bas bas_118; attack_anim human_sword_slash; defend_anim human_sword_def; attack_sound armed_skeleton; defend_sound blade5"
+claim = "bas bas_118"
 sources = ["c-knight_of_ardougne2"]
 status = "settled"
 
 [[facts]]
+id = "knight_of_ardougne2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_sword_slash; defend_anim human_sword_def; attack_sound armed_skeleton; defend_sound blade5"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
+
+[[facts]]
 id = "knight_of_ardougne2-spawns"
 section = "spawns"
-claim = "no spawn of knight_of_ardougne2 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-knight_of_ardougne2"]
-status = "settled"
+claim = "Where knight_of_ardougne2 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of knight_of_ardougne2 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[interactions]]
 id = "knight_of_ardougne-op2"

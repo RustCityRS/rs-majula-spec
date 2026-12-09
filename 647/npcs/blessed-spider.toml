@@ -121,37 +121,83 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Blessed spider after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "blessed_spider-identity"
 section = "identity"
-claim = "name 'Blessed spider'; examine 'A nasty spider, blessed by Zamorak.'; ops: 2=Attack; size 1; wander 10; max range 12; respawn 600 ticks; huntmode cowardly; huntrange 1"
+claim = "name 'Blessed spider'; ops: 2=Attack; size 1"
 sources = ["c-blessed_spider"]
 status = "settled"
+
+[[facts]]
+id = "blessed_spider-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 10; max range 12; respawn 600 ticks; huntmode cowardly; huntrange 1"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "blessed_spider-examine"
+section = "identity"
+claim = "Examine text \"It's one of Iban's pets.\"."
+sources = ["wiki-blessed-spider"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A nasty spider, blessed by Zamorak.\"; the 2011 wiki writes \"It's one of Iban's pets.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "blessed_spider-combat"
 section = "combat"
-claim = "level 39; hitpoints 320; attack 35; defence 35; strength 35; stabdefence 15; slashdefence 16; crushdefence 7; magicdefence 12; rangedefence 16; damagetype ^crush_style"
+claim = "level 39; stabdefence 15; slashdefence 16; crushdefence 7; magicdefence 12; rangedefence 16"
 sources = ["c-blessed_spider"]
 status = "settled"
+
+[[facts]]
+id = "blessed_spider-lp"
+section = "combat"
+claim = "Life points 320."
+sources = ["wiki-blessed-spider"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 320"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "blessed_spider-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 35; defence 35; strength 35; damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "blessed_spider-anims"
 section = "animations"
-claim = "bas bas_17; attack_anim giantspider_attack; defend_anim giantspider_block; death_anim giantspider_death; attack_sound small_rock_crab_attack; defend_sound small_rock_crab_hit; death_sound small_rock_crab_death"
+claim = "bas bas_17"
 sources = ["c-blessed_spider"]
 status = "settled"
-note = "IMPL BUG: attack_anim giantspider_attack is on skeleton base 306; the npc model is base 1248; defend_anim giantspider_block is on skeleton base 306; the npc model is base 1248; death_anim giantspider_death is on skeleton base 306; the npc model is base 1248 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "blessed_spider-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: attack_anim giantspider_attack is on skeleton base 306; the npc model is base 1248; defend_anim giantspider_block is on skeleton base 306; the npc model is base 1248; death_anim giantspider_death is on skeleton base 306; the npc model is base 1248 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): attack_anim giantspider_attack; defend_anim giantspider_block; death_anim giantspider_death; attack_sound small_rock_crab_attack; defend_sound small_rock_crab_hit; death_sound small_rock_crab_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "blessed_spider-spawns"
 section = "spawns"
-claim = "52 spawn(s) in maps/n*.jm2 (level x,z): L0 2347,9916; L0 2348,9914; L0 2349,9894; L0 2349,9899; L0 2349,9918; L0 2350,9896; L0 2350,9911; L0 2351,9895; L0 2351,9896; L0 2351,9910; L0 2352,9897; L0 2352,9899; L0 2352,9914; L0 2353,9896; L0 2353,9916; L0 2354,9902; L0 2354,9903; L0 2355,9902; L0 2355,9910; L0 2355,9911; L0 2356,9909; L0 2357,9902; L0 2357,9916; L0 2358,9916; L0 2359,9912; L0 2360,9911; L0 2360,9912; L0 2360,9914; L0 2361,9906; L0 2363,9908; L0 2364,9912; L0 2395,9683; L0 2397,9684; L0 2400,9682; L0 2402,9680; L0 2432,9723; L0 2433,9686; L0 2433,9692; L0 2433,9720; L0 2434,9688; L0 2434,9693; L0 2434,9722; L0 2434,9725; L0 2435,9690; L0 2435,9724; L0 2436,9722; L0 2436,9724; L0 2437,9692; L0 2438,9687; L0 2438,9722; L0 2439,9689; L0 2440,9690"
-sources = ["c-blessed_spider"]
-status = "settled"
+claim = "Where blessed_spider spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 52 spawn(s) in our maps/n*.jm2 (level x,z): L0 2347,9916; L0 2348,9914; L0 2349,9894; L0 2349,9899; L0 2349,9918; L0 2350,9896; L0 2350,9911; L0 2351,9895; L0 2351,9896; L0 2351,9910; L0 2352,9897; L0 2352,9899; L0 2352,9914; L0 2353,9896; L0 2353,9916; L0 2354,9902; L0 2354,9903; L0 2355,9902; L0 2355,9910; L0 2355,9911; L0 2356,9909; L0 2357,9902; L0 2357,9916; L0 2358,9916; L0 2359,9912; L0 2360,9911; L0 2360,9912; L0 2360,9914; L0 2361,9906; L0 2363,9908; L0 2364,9912; L0 2395,9683; L0 2397,9684; L0 2400,9682; L0 2402,9680; L0 2432,9723; L0 2433,9686; L0 2433,9692; L0 2433,9720; L0 2434,9688; L0 2434,9693; L0 2434,9722; L0 2434,9725; L0 2435,9690; L0 2435,9724; L0 2436,9722; L0 2436,9724; L0 2437,9692; L0 2438,9687; L0 2438,9722; L0 2439,9689; L0 2440,9690"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "blessed_spider-op2"

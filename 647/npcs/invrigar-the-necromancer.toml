@@ -143,7 +143,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Invrigar the Necromancer after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -160,16 +160,52 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "invrigar_the_necromancer-identity"
 section = "identity"
-claim = "name 'Invrigar the Necromancer'; examine 'An evil user of Magic powers.'; ops: 2=Attack; size 1; respawn 100 ticks"
+claim = "name 'Invrigar the Necromancer'; ops: 2=Attack; size 1"
 sources = ["c-invrigar_the_necromancer"]
 status = "settled"
 
 [[facts]]
+id = "invrigar_the_necromancer-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): respawn 100 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "invrigar_the_necromancer-examine"
+section = "identity"
+claim = "Examine text \"An evil user of Magic powers\"."
+sources = ["wiki-invrigar-the-necromancer"]
+status = "single"
+note = "647 server desc (not a 2011 source) is \"An evil user of Magic powers.\": the same words with different case or punctuation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "invrigar_the_necromancer-combat"
 section = "combat"
-claim = "level 20; hitpoints 240; attack 17; defence 14; strength 17; magic 18; magicdefence 3; damagetype ^crush_style"
+claim = "level 20; magicdefence 3"
 sources = ["c-invrigar_the_necromancer"]
 status = "settled"
+
+[[facts]]
+id = "invrigar_the_necromancer-lp"
+section = "combat"
+claim = "Life points 240."
+sources = ["wiki-invrigar-the-necromancer"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 240"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "invrigar_the_necromancer-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 17; defence 14; strength 17; magic 18; damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "invrigar_the_necromancer-void"
@@ -182,9 +218,11 @@ needs = "a May 2011 source; Void is 634"
 [[facts]]
 id = "invrigar_the_necromancer-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L1 2667,3241"
-sources = ["c-invrigar_the_necromancer"]
-status = "settled"
+claim = "Where invrigar_the_necromancer spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L1 2667,3241"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "invrigar_the_necromancer-op2"

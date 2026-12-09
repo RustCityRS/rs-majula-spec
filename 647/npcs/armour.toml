@@ -35,19 +35,39 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Armour after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "fai_draynor_suit_of_armour_npc_south-identity"
 section = "identity"
-claim = "name 'Armour'; examine 'A suit of armour.'; ops: none; size 1; wander 0"
+claim = "name 'Armour'; ops: none; size 1"
 sources = ["c-fai_draynor_suit_of_armour_npc_south"]
 status = "settled"
 
 [[facts]]
+id = "fai_draynor_suit_of_armour_npc_south-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "fai_draynor_suit_of_armour_npc_south-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A suit of armour.\""
+needs = "a 2011 source for the examine text"
+sources = []
+
+[[facts]]
 id = "fai_draynor_suit_of_armour_npc_south-spawns"
 section = "spawns"
-claim = "4 spawn(s) in maps/n*.jm2 (level x,z): L0 3113,3363; L0 3119,3366; L1 3105,3369; L1 3114,3373"
-sources = ["c-fai_draynor_suit_of_armour_npc_south"]
-status = "settled"
+claim = "Where fai_draynor_suit_of_armour_npc_south spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 4 spawn(s) in our maps/n*.jm2 (level x,z): L0 3113,3363; L0 3119,3366; L1 3105,3369; L1 3114,3373; rs-pack also packs the n group of square(s) 48_52 into the client maps archive (listed in pack/map.pack), and those group ids come from the 2011 cache index, but the text was committed in the 647 import and is not checked against the 2011 data"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []

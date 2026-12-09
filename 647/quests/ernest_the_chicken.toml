@@ -12,6 +12,14 @@ debugname = "ernest_the_chicken"
 code = ["content/647/scripts/areas/area_draynor/scripts", "content/647/scripts/quests/quest_haunted/scripts"]
 
 [[sources]]
+id = "wiki-f2p-quest-list"
+kind = "wiki"
+ref = "List of quests/Free-to-play, revid 540834"
+date = "2011-04-16"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=540834"
+note = "Sets the members flag above: this quest is on the free-to-play list (cache quest configs carry no members flag)."
+
+[[sources]]
 id = "cache-quest"
 kind = "cache"
 ref = "quest:ernest_the_chicken"
@@ -279,7 +287,7 @@ impl = "content/647/scripts/quests/quest_haunted/scripts/quest_haunted.rs2:125"
 id = "req-members"
 section = "requirements"
 claim = "Free-to-play quest."
-sources = ["wiki-quest"]
+sources = ["wiki-quest", "wiki-f2p-quest-list"]
 status = "single"
 needs = "A second dated source (RuneHQ or Jagex KB on Wayback, or a recording on a free world); the cache quest has no members flag."
 
@@ -1085,3 +1093,346 @@ branch = "oploc1,hauntedfountain"
 impl = "content/647/scripts/quests/quest_haunted/scripts/quest_haunted.rs2:82"
 sources = ["void-DraynorFountain"]
 status = "gap"
+
+# ---------- click table (interactions) ----------
+
+[[interactions]]
+id = "ernest-click-1"
+element = "loc:fai_draynor_exterior_wall_door_closed / _mirror_closed (manor front doors)"
+action = "op1 Open (Large door), from outside"
+when = "any stage"
+outcome = "The player goes in and the message 'The doors slam shut behind you.' appears; the doors close behind."
+status = "settled"
+impl = "content/647/scripts/quests/quest_haunted/scripts/quest_haunted.rs2:15"
+sources = ["rec-Z92YzWbiVCM", "rec-dWENddArDx0", "rec-7DRn18abcC0", "cache-loc-fai_draynor_exterior_wall_door_closed"]
+
+[[interactions]]
+id = "ernest-click-2"
+element = "loc:fai_draynor_exterior_wall_door_closed"
+action = "op1 Open, from inside"
+when = "any"
+outcome = "unknown"
+status = "unknown"
+impl = "content/647/scripts/quests/quest_haunted/scripts/quest_haunted.rs2:19"
+note = "647 says \"The doors won't open.\" (from the 2011 wiki Vampire Slayer line that the main entrance cannot be used to leave; no message text in any 2011 source)."
+needs = "A recording of clicking the front doors from inside."
+sources = []
+
+[[interactions]]
+id = "ernest-click-3"
+element = "loc:hauntedcompostheap"
+action = "op1 Search"
+when = "any"
+outcome = "unknown"
+status = "unknown"
+impl = "content/647/scripts/quests/quest_haunted/scripts/quest_haunted.rs2:27"
+note = "647 shows a box 'I'm not looking through that with my hands!'. The wiki trivia only says there is a glitch where you can dig into the heap by hand."
+needs = "A recording of Search on the heap."
+sources = []
+
+[[interactions]]
+id = "ernest-click-4"
+element = "loc:hauntedcompostheap"
+action = "use a spade on the heap"
+when = "no closet key in inventory, quest not complete"
+outcome = "Messages 'You dig through the compost...' then '...and find a small key.' and a small key is added."
+status = "settled"
+impl = "content/647/scripts/quests/quest_haunted/scripts/quest_haunted.rs2:30"
+note = "IMPL BUG: 647 messages are 'You dig through the compost heap.' and 'You find a small key.'; the recordings show 'You dig through the compost...' and '...and find a small key.'."
+sources = ["rec-7DRn18abcC0", "rec-Z92YzWbiVCM", "rec-dWENddArDx0", "rec-slL0wSpwCWQ"]
+
+[[interactions]]
+id = "ernest-click-5"
+element = "loc:hauntedcompostheap"
+action = "use a spade on the heap"
+when = "already carrying the small key, or quest complete"
+outcome = "unknown"
+status = "unknown"
+impl = "content/647/scripts/quests/quest_haunted/scripts/quest_haunted.rs2:43"
+note = "647 says 'You find nothing of interest.'."
+needs = "A recording of digging the heap a second time."
+sources = []
+
+[[interactions]]
+id = "ernest-click-6"
+element = "loc:hauntedcompostheap"
+action = "use a spade on the heap"
+when = "inventory full"
+outcome = "unknown"
+status = "unknown"
+impl_gap = "647 adds the key with inv_add and no full-inventory check"
+needs = "A recording of digging with a full inventory."
+sources = []
+
+[[interactions]]
+id = "ernest-click-7"
+element = "loc:hauntedcompostheap"
+action = "use any other item on the heap"
+when = "not a spade"
+outcome = "Nothing interesting happens."
+status = "settled"
+impl = "content/647/scripts/quests/quest_haunted/scripts/quest_haunted.rs2:31"
+note = "The OCR shows 'Nothing interesting happens.' beside the dig lines; which item was used is not visible, so this is only the generic use-with message."
+sources = ["rec-7DRn18abcC0", "rec-dWENddArDx0"]
+
+[[interactions]]
+id = "ernest-click-8"
+element = "loc:closet_door"
+action = "op1 Open (the door behind the stairs)"
+when = "locked, no key used"
+outcome = "'The door is locked.'"
+status = "settled"
+impl = "content/647/scripts/quests/quest_haunted/scripts/quest_haunted.rs2:45"
+note = "The recording (2011-05-04 upload) shows 'The door is locked.' next to the basement-lever lines, so which door was clicked is not certain; the wiki says the tiny door is locked until you have the key."
+sources = ["rec-sbY-Uq0JI4M", "cache-loc-closet_door"]
+
+[[interactions]]
+id = "ernest-click-9"
+element = "loc:closet_door"
+action = "use the small key on the door"
+when = "closet key in inventory"
+outcome = "'You unlock the door.' and the player goes through (the skeleton in the room attacks)."
+status = "settled"
+impl = "content/647/scripts/quests/quest_haunted/scripts/quest_haunted.rs2:56"
+note = "647 also sends 'You go through the door.' which the recording does not show."
+sources = ["rec-Z92YzWbiVCM", "wiki-quest"]
+
+[[interactions]]
+id = "ernest-click-10"
+element = "loc:closet_door"
+action = "use any other item on the door"
+when = "not the closet key"
+outcome = "unknown"
+status = "unknown"
+impl = "content/647/scripts/quests/quest_haunted/scripts/quest_haunted.rs2:50"
+needs = "A recording."
+sources = []
+
+[[interactions]]
+id = "ernest-click-11"
+element = "loc:hauntedfountain"
+action = "op1 Search"
+when = "poisoned the fish (varp set), no pressure gauge"
+outcome = "Chat: 'There seems to be a pressure gauge in here...' then '...and a lot of dead fish.'; then 'You retrieve the pressure gauge from the fountain.' and the gauge is added."
+status = "settled"
+impl = "content/647/scripts/quests/quest_haunted/scripts/quest_haunted.rs2:62"
+note = "IMPL BUG: 647 message is 'You get the pressure gauge from the fountain.'; recordings say 'You retrieve the pressure gauge from the fountain.'."
+sources = ["rec-7DRn18abcC0", "rec-Z92YzWbiVCM", "rec-dWENddArDx0", "rec-slL0wSpwCWQ", "cache-loc-hauntedfountain"]
+
+[[interactions]]
+id = "ernest-click-12"
+element = "loc:hauntedfountain"
+action = "op1 Search"
+when = "fish not poisoned"
+outcome = "'Something in the water bites you.' and the player is hurt (10 life points per the wiki)."
+status = "settled"
+impl = "content/647/scripts/quests/quest_haunted/scripts/quest_haunted.rs2:77"
+note = "Recording 7DRn18abcC0 ~245-257s: three bites. 647 adds the chat 'Ow!' and '... and a lot of piranhas! I can't get the gauge out.', which no 2011 source shows."
+sources = ["rec-7DRn18abcC0", "wiki-quest"]
+
+[[interactions]]
+id = "ernest-click-13"
+element = "loc:hauntedfountain"
+action = "op1 Search"
+when = "already has the pressure gauge, or quest complete"
+outcome = "unknown"
+status = "unknown"
+impl = "content/647/scripts/quests/quest_haunted/scripts/quest_haunted.rs2:67"
+note = "647 chats \"It's full of dead fish!\"."
+needs = "A recording of searching the fountain with the gauge."
+sources = []
+
+[[interactions]]
+id = "ernest-click-14"
+element = "loc:hauntedfountain"
+action = "op1 Search"
+when = "inventory full, fish poisoned"
+outcome = "unknown"
+status = "unknown"
+impl_gap = "647 adds the gauge with inv_add and no full-inventory check"
+needs = "A recording."
+sources = []
+
+[[interactions]]
+id = "ernest-click-15"
+element = "loc:hauntedfountain"
+action = "use poisoned fish food on the fountain"
+when = "carrying poisoned fish food"
+outcome = "'You pour the poisoned fish food into the fountain.', 'The piranhas start eating the food...', '...then die and float to the surface.' The fish are dead."
+status = "settled"
+impl = "content/647/scripts/quests/quest_haunted/scripts/quest_haunted.rs2:97"
+sources = ["rec-7DRn18abcC0", "rec-Z92YzWbiVCM", "rec-dWENddArDx0", "rec-slL0wSpwCWQ", "rec-sbY-Uq0JI4M"]
+
+[[interactions]]
+id = "ernest-click-16"
+element = "loc:hauntedfountain"
+action = "use plain fish food on the fountain"
+when = "carrying fish food, not poisoned"
+outcome = "'You pour the fish food into the fountain.', 'The piranhas start eating the food...', 'Now they seem hungrier than ever!' and the player gets bitten."
+status = "settled"
+impl_gap = "647 only accepts poisoned fish food on the fountain; plain fish food gets the default message"
+note = "IMPL BUG: the recording shows these lines; 647 does not handle fish food here (the wiki also says using only the poison on the fountain bites you for 10)."
+sources = ["rec-7DRn18abcC0"]
+
+[[interactions]]
+id = "ernest-click-17"
+element = "loc:hauntedfountain"
+action = "use poison on the fountain"
+when = "carrying poison"
+outcome = "The player is bitten for 10 life points (wiki: 'If you only use the poison on the fountain without poisoning the food, you'll also take 10 life points of damage.')."
+status = "single"
+impl_gap = "647 has no handler for poison on the fountain"
+note = "IMPL BUG: the 2011 wiki says poison on the fountain bites; 647 gives the default message. No message text given."
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "ernest-click-18"
+element = "obj:poison + obj:fish_food"
+action = "use poison on fish food (either way)"
+when = "carrying both"
+outcome = "'You poison the fish food.' and poisoned fish food replaces the two."
+status = "settled"
+impl = "content/647/scripts/quests/quest_haunted/scripts/quest_haunted.rs2:85"
+sources = ["rec-7DRn18abcC0", "rec-Z92YzWbiVCM", "rec-dWENddArDx0"]
+
+[[interactions]]
+id = "ernest-click-19"
+element = "loc:fai_draynor_candle_lever (candle sconce)"
+action = "op1 Search"
+when = "from the room side (east)"
+outcome = "The player finds the way down to the basement. The message text is unknown."
+status = "single"
+impl = "content/647/scripts/quests/quest_haunted/scripts/quest_haunted.rs2:116"
+note = "Wiki: 'searching the candles hanging on the wall in the westernmost room on the ground floor'. 647 says \"You've found a secret door!\" and teleports the player; the recordings show the player saying 'Search the candle' and then pulling levers, with no readable message."
+needs = "A frame of the message on searching the sconce."
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "ernest-click-20"
+element = "loc:hauntedleverup (exit lever, basement oil-can room)"
+action = "op1 Pull"
+when = "in the oil can room"
+outcome = "'The lever opens a secret door.' and the player leaves the room."
+status = "settled"
+impl = "content/647/scripts/quests/quest_haunted/scripts/quest_haunted.rs2:125"
+note = "Message appears in each recording's lever sequence. 647 says 'The lever opens the secret door!' with 'the'. IMPL BUG on that wording."
+sources = ["rec-7DRn18abcC0", "rec-Z92YzWbiVCM", "rec-dWENddArDx0", "rec-slL0wSpwCWQ", "rec-sbY-Uq0JI4M"]
+
+[[interactions]]
+id = "ernest-click-21"
+element = "loc:basement levers A-F"
+action = "op1 Pull"
+when = "any lever, any state"
+outcome = "'You pull lever X up.' or 'You pull lever X down.' then 'You hear a clunk.' The lever toggles."
+status = "settled"
+impl = "content/647/scripts/quests/quest_haunted/scripts/quest_haunted.rs2:146"
+note = "Recordings show 'You pull lever B down.', 'You pull lever R up.' (the OCR reads A as R), then 'You hear a clunk.'. Levers start down per the wiki."
+sources = ["rec-7DRn18abcC0", "rec-Z92YzWbiVCM", "rec-dWENddArDx0", "rec-slL0wSpwCWQ", "rec-sbY-Uq0JI4M"]
+
+[[interactions]]
+id = "ernest-click-22"
+element = "loc:basement levers A-F"
+action = "op2 (Check)"
+when = "any"
+outcome = "'The lever is down.' or 'The lever is up.'"
+status = "settled"
+impl = "content/647/scripts/quests/quest_haunted/scripts/quest_haunted.rs2:160"
+note = "Only 'The lever is down.' appears in the OCR; 'The lever is up.' is the mirror and is not shown. Op2 name not in the cache ids cited here."
+sources = ["rec-sbY-Uq0JI4M"]
+
+[[interactions]]
+id = "ernest-click-23"
+element = "loc:basement doors (haunted doors, nine)"
+action = "op1 Open"
+when = "levers in the right state for that door"
+outcome = "The player passes through to the next room."
+status = "single"
+impl = "content/647/scripts/quests/quest_haunted/scripts/quest_haunted.rs2:209"
+note = "Wiki gives the 22-step order of lever pulls and door entries; how the player is moved is not described."
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "ernest-click-24"
+element = "loc:basement doors"
+action = "op1 Open"
+when = "levers in the wrong state"
+outcome = "'The door is locked.'"
+status = "settled"
+impl = "content/647/scripts/quests/quest_haunted/scripts/quest_haunted.rs2:211"
+note = "IMPL BUG: 647 says 'This door is locked.'; recording 2011-05-04 shows 'The door is locked.' after pulling levers."
+sources = ["rec-sbY-Uq0JI4M"]
+
+[[interactions]]
+id = "ernest-click-25"
+element = "obj:oil can / rubber tube / fish food / poison / spade"
+action = "Take from the ground"
+when = "inventory has room"
+outcome = "The item is picked up."
+status = "single"
+impl_gap = "generic ground-item pickup; the specific spawns were not checked here"
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "ernest-click-26"
+element = "obj:oil can / rubber tube / fish food / poison"
+action = "Take from the ground"
+when = "inventory full"
+outcome = "unknown"
+status = "unknown"
+impl_gap = "generic ground-item pickup"
+needs = "A recording of the full-inventory message."
+sources = []
+
+[[interactions]]
+id = "ernest-click-27"
+element = "npc:veronica"
+action = "op1 Talk-to"
+when = "not started / started / complete"
+outcome = "Dialogue (see [[dialogue]])."
+status = "settled"
+impl = "content/647/scripts/areas/area_draynor/scripts/veronica.rs2:1"
+sources = ["cache-npc-veronica"]
+
+[[interactions]]
+id = "ernest-click-28"
+element = "npc:professor_oddenstein"
+action = "op1 Talk-to"
+when = "any stage; with or without the three parts"
+outcome = "Dialogue (see [[dialogue]]); with all three parts: 'You give a rubber tube, a pressure gauge and a can of oil to the professor.', 'Oddenstein starts up the machine.', 'The machine hums and shakes.', 'Ernest hands you 3,000 coins, 10 eggs and 300 feathers.', 'Congratulations! Quest complete!'"
+status = "settled"
+impl = "content/647/scripts/areas/area_draynor/scripts/professor_oddenstein.rs2:63"
+note = "Wiki: if you did not get the rewards you can talk to him again to claim them."
+sources = ["rec-7DRn18abcC0", "rec-Z92YzWbiVCM", "rec-sbY-Uq0JI4M", "cache-npc-professor_oddenstein"]
+
+[[interactions]]
+id = "ernest-click-29"
+element = "npc:professor_oddenstein"
+action = "op1 Talk-to after the quest, rewards not received"
+when = "quest complete, rewards missed"
+outcome = "The professor gives the rewards again."
+status = "single"
+impl_gap = "647 queue haunted_quest_complete is the only place rewards are given"
+needs = "A recording of the re-claim."
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "ernest-click-30"
+element = "scroll"
+action = "quest complete scroll"
+when = "just finished"
+outcome = "Gaining a total of four Quest Points; rewards 3,000 coins, 10 eggs, 300 feathers."
+status = "settled"
+impl = "content/647/scripts/quests/quest_haunted/scripts/quest_haunted.rs2:228"
+sources = ["rec-Z92YzWbiVCM", "rec-sbY-Uq0JI4M"]
+
+[[interactions]]
+id = "ernest-click-31"
+element = "journal"
+action = "quest list entry: Ernest the Chicken"
+when = "not started, started, spoke to professor (with each part carried or not), complete"
+outcome = "unknown"
+status = "unknown"
+impl = "content/647/scripts/quests/quest_haunted/scripts/haunted_journal.rs2:5"
+note = "The 647 journal text comes from the OSRS quest-journal repo, not a 2011 source."
+needs = "A recording of the journal at each stage."
+sources = []

@@ -146,37 +146,82 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Skeleton warlock after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "skull_skeleton-identity"
 section = "identity"
-claim = "name 'Skeleton warlock'; examine 'It rattles when it moves.'; ops: 2=Attack; size 1; wander 3; max range 5"
+claim = "name 'Skeleton warlock'; ops: 2=Attack; size 1"
 sources = ["c-skull_skeleton"]
 status = "settled"
+
+[[facts]]
+id = "skull_skeleton-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 3; max range 5"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "skull_skeleton-examine"
+section = "identity"
+claim = "Examine text \"It rattles when it moves.\"."
+sources = ["wiki-skeleton-warlock"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "skull_skeleton-combat"
 section = "combat"
-claim = "level 11; hitpoints 180; attack 10; defence 7; strength 11; magic 10; stabdefence 5; slashdefence 5; crushdefence -5; rangedefence 5; damagetype ^crush_style; undead ^true"
+claim = "level 11; stabdefence 5; slashdefence 5; crushdefence -5; rangedefence 5"
 sources = ["c-skull_skeleton"]
 status = "settled"
+
+[[facts]]
+id = "skull_skeleton-lp"
+section = "combat"
+claim = "Life points 180."
+sources = ["wiki-skeleton-warlock"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 180"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "skull_skeleton-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 10; defence 7; strength 11; magic 10; damagetype ^crush_style; undead ^true"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "skull_skeleton-anims"
 section = "animations"
-claim = "bas bas_1; attack_anim skeleton_attack; defend_anim skeleton_update_defend; death_anim skeleton_update_death; attack_sound skeleton_attack; defend_sound skelly_hit; death_sound skeleton_death"
+claim = "bas bas_1"
 sources = ["c-skull_skeleton"]
 status = "settled"
-note = "IMPL BUG: attack_anim skeleton_attack is on skeleton base 1291; the npc model is base 0; defend_anim skeleton_update_defend is on skeleton base 1291; the npc model is base 0; death_anim skeleton_update_death is on skeleton base 1291; the npc model is base 0 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "skull_skeleton-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: attack_anim skeleton_attack is on skeleton base 1291; the npc model is base 0; defend_anim skeleton_update_defend is on skeleton base 1291; the npc model is base 0; death_anim skeleton_update_death is on skeleton base 1291; the npc model is base 0 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): attack_anim skeleton_attack; defend_anim skeleton_update_defend; death_anim skeleton_update_death; attack_sound skeleton_attack; defend_sound skelly_hit; death_sound skeleton_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "skull_skeleton-spawns"
 section = "spawns"
-claim = "no spawn of skull_skeleton in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-skull_skeleton"]
-status = "settled"
+claim = "Where skull_skeleton spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of skull_skeleton in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[interactions]]
 id = "skull_skeleton-op2"

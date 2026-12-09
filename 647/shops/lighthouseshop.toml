@@ -37,26 +37,46 @@ url = "https://web.archive.org/web/20110104001321/http://www.runescape.com/kbase
 [[facts]]
 id = "inv"
 section = "identity"
-claim = "Shop inv 'lighthouseshop': 24 stock lines, size 40, general store (allstock=yes: buys any tradeable item), restock=yes, scope=temp."
+claim = "Shop inv 'lighthouseshop': size 40."
 sources = ["cache-inv-lighthouseshop"]
 status = "settled"
 note = "cache: content/647/scripts/_unpack/all.inv:2794"
 
 [[facts]]
+id = "general"
+section = "identity"
+claim = "Is this a general store (buys any tradeable item)?"
+status = "unknown"
+needs = "a 2011 page (wiki infobox general=) or a recording of selling an unstocked item to this shop"
+note = "647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:2794 allstock=yes."
+sources = []
+
+[[facts]]
+id = "restock"
+section = "identity"
+claim = "How fast the stock refills after a player buys or sells."
+status = "unknown"
+needs = "a dated 2011 recording timing a restock, or a 2011 page giving the rate"
+note = "647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:2794 restock=yes."
+sources = []
+
+[[facts]]
 id = "personalised"
 section = "identity"
 claim = "Stock is personalised: each player has their own copy, and a bought or sold item changes only that player's stock (since 2 September 2009)."
-sources = ["cache-inv-lighthouseshop", "wiki-shop-553252"]
-status = "settled"
-note = "cache content/647/scripts/_unpack/all.inv:2794 block: scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
+sources = ["wiki-shop-553252"]
+status = "single"
+needs = "a second dated source (a 2011 recording of two players at one shop)"
+note = "Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\" 647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:2794 scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy."
 
 [[facts]]
 id = "currency"
 section = "identity"
 claim = "Currency: coins."
-sources = ["cache-inv-lighthouseshop"]
-status = "settled"
+status = "unknown"
+needs = "a 2011 page or recording naming what this shop takes"
 note = "Ours: %shop_currency = coins (content/647/scripts/shop/scripts/shop.rs2:43); no shop here pays in another currency."
+sources = []
 
 [[facts]]
 id = "wiki-identity"
@@ -67,211 +87,255 @@ needs = "the shop's 2011 name and location (wiki page revision before 2011-05-23
 sources = []
 
 [[facts]]
-id = "members-stock"
-section = "stock"
-claim = "8 stock lines are members' items: unlit_candle, pestle_and_mortar, gin, brandy, vodka, grog, whisky, greenmans_ale."
-sources = ["cache-inv-lighthouseshop"]
-status = "settled"
-
-[[facts]]
 id = "provenance"
 section = "other"
-claim = "Where the cache stock list came from (the inv's own comments): vodka restock time taken from rs3. | 215"
-sources = ["cache-inv-lighthouseshop"]
-status = "settled"
-note = "Comments only: a URL here is a lead, not a 2011 source. See REVIEW/shops.md for non-2011 ones."
+claim = "Where our stock list came from (the inv's own comments)."
+status = "unknown"
+needs = "a 2011 source for this shop's stock list (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): vodka restock time taken from rs3. | 215 (a URL here is a lead, not a 2011 source; see REVIEW/shops.md for non-2011 ones)"
+sources = []
 
 [[facts]]
 id = "keeper-horror_lighthousekeeeper_well"
 section = "npcs"
-claim = "Shopkeeper Jossik (npc:horror_lighthousekeeeper_well) opens this shop (owned_shop param); ops: op1 Talk-to; op3 Trade; op4 Holy-book."
-sources = ["cache-npc-horror_lighthousekeeeper_well", "cache-inv-lighthouseshop"]
+claim = "Jossik (npc:horror_lighthousekeeeper_well) has cache ops: op1 Talk-to; op3 Trade; op4 Holy-book."
+sources = ["cache-npc-horror_lighthousekeeeper_well"]
 status = "settled"
-note = "category=shop_keeper"
+note = "Ours: this npc opens the shop via owned_shop param (647 server config (not a 2011 source) for the owned_shop param and category=shop_keeper); no 2011 source here names it as the owner."
 
 [[facts]]
 id = "prices-horror_lighthousekeeeper_well"
 section = "stock"
-claim = "Jossik: shop_sell_multiplier=1100, shop_buy_multiplier=550, shop_delta=30, title 'The Lighthouse Store'."
-sources = ["cache-npc-horror_lighthousekeeeper_well"]
-status = "settled"
-note = "The shop pays cost * shop_buy_multiplier / 1000 at base stock, less shop_delta/1000 of cost per unit held over base (content/647/scripts/shop/scripts/shop.rs2:285). It sells at the item's cost up to 130% as stock runs out (content/647/scripts/shop/scripts/shop.rs2:223)."
+claim = "Jossik: what the shop pays and charges relative to the item's value."
+status = "unknown"
+needs = "a 2011 source giving this shop's buy and sell rates (wiki StoreLine Buy/Sell columns, a recording)"
+note = "647 server config (not a 2011 source): npc:horror_lighthousekeeeper_well shop_sell_multiplier=1100, shop_buy_multiplier=550, shop_delta=30, title 'The Lighthouse Store'. Ours: the shop pays cost * shop_buy_multiplier / 1000 at base stock, less shop_delta/1000 of cost per unit held over base (content/647/scripts/shop/scripts/shop.rs2:285); it sells at the item's cost up to 130% as stock runs out (content/647/scripts/shop/scripts/shop.rs2:223)."
+sources = []
 
 [[facts]]
 id = "price-rule"
 section = "stock"
 claim = "Buying from the shop: price = item cost while the shop holds at least its base stock, rising linearly to 130% at stock 0; items with no base stock sell at cost. Selling to the shop: cost * buy multiplier, falling as the shop's stock grows past base."
-sources = ["cache-inv-lighthouseshop"]
-status = "settled"
-note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content/647/scripts/shop/scripts/shop.rs2:238 (selling). The 130% is from 2011's clientscript 2720 (shop.rs2 comment); the cache does not hold it."
+status = "unknown"
+needs = "a 2011 source giving the numbers (a recording of prices changing as stock is bought out or sold in)"
+note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content/647/scripts/shop/scripts/shop.rs2:238 (selling). The 130% is from 2011's clientscript 2720 (shop.rs2 comment). Wiki 'Shop' rev 553252 describes it only in words: selling many of an item to a shop pays gradually less, and buying out its stock raises the price."
+sources = []
 
 [[facts]]
 id = "stock-rope"
 section = "stock"
-claim = "Slot 1: Rope (obj:rope), base stock 10; the cache stock line's third field is 200."
-sources = ["cache-inv-lighthouseshop"]
-status = "settled"
+claim = "Rope (obj:rope) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:lighthouseshop slot 1, base stock 10, third field 200 (content/647/scripts/_unpack/all.inv:2794)."
+sources = []
 
 [[facts]]
 id = "stock-hammer"
 section = "stock"
-claim = "Slot 2: Hammer (obj:hammer), base stock 10; the cache stock line's third field is 500."
-sources = ["cache-inv-lighthouseshop"]
-status = "settled"
+claim = "Hammer (obj:hammer) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:lighthouseshop slot 2, base stock 10, third field 500 (content/647/scripts/_unpack/all.inv:2794)."
+sources = []
 
 [[facts]]
 id = "stock-chisel"
 section = "stock"
-claim = "Slot 3: Chisel (obj:chisel), base stock 10; the cache stock line's third field is 500."
-sources = ["cache-inv-lighthouseshop"]
-status = "settled"
+claim = "Chisel (obj:chisel) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:lighthouseshop slot 3, base stock 10, third field 500 (content/647/scripts/_unpack/all.inv:2794)."
+sources = []
 
 [[facts]]
 id = "stock-knife"
 section = "stock"
-claim = "Slot 4: Knife (obj:knife), base stock 10; the cache stock line's third field is 500."
-sources = ["cache-inv-lighthouseshop"]
-status = "settled"
+claim = "Knife (obj:knife) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:lighthouseshop slot 4, base stock 10, third field 500 (content/647/scripts/_unpack/all.inv:2794)."
+sources = []
 
 [[facts]]
 id = "stock-spade"
 section = "stock"
-claim = "Slot 5: Spade (obj:spade), base stock 10; the cache stock line's third field is 500."
-sources = ["cache-inv-lighthouseshop"]
-status = "settled"
+claim = "Spade (obj:spade) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:lighthouseshop slot 5, base stock 10, third field 500 (content/647/scripts/_unpack/all.inv:2794)."
+sources = []
 
 [[facts]]
 id = "stock-tinderbox"
 section = "stock"
-claim = "Slot 6: Tinderbox (obj:tinderbox), base stock 5; the cache stock line's third field is 500."
-sources = ["cache-inv-lighthouseshop"]
-status = "settled"
+claim = "Tinderbox (obj:tinderbox) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:lighthouseshop slot 6, base stock 5, third field 500 (content/647/scripts/_unpack/all.inv:2794)."
+sources = []
 
 [[facts]]
 id = "stock-unlit_candle"
 section = "stock"
-claim = "Slot 7: Candle (obj:unlit_candle), base stock 10; the cache stock line's third field is 500."
-sources = ["cache-inv-lighthouseshop"]
-status = "settled"
+claim = "Candle (obj:unlit_candle) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:lighthouseshop slot 7, base stock 10, third field 500 (content/647/scripts/_unpack/all.inv:2794)."
+sources = []
 
 [[facts]]
 id = "stock-poison"
 section = "stock"
-claim = "Slot 8: Poison (obj:poison), base stock 10; the cache stock line's third field is 200."
-sources = ["cache-inv-lighthouseshop"]
-status = "settled"
+claim = "Poison (obj:poison) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:lighthouseshop slot 8, base stock 10, third field 200 (content/647/scripts/_unpack/all.inv:2794)."
+sources = []
 
 [[facts]]
 id = "stock-pestle_and_mortar"
 section = "stock"
-claim = "Slot 9: Pestle and mortar (obj:pestle_and_mortar), base stock 10; the cache stock line's third field is 500."
-sources = ["cache-inv-lighthouseshop"]
-status = "settled"
+claim = "Pestle and mortar (obj:pestle_and_mortar) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:lighthouseshop slot 9, base stock 10, third field 500 (content/647/scripts/_unpack/all.inv:2794)."
+sources = []
 
 [[facts]]
 id = "stock-pot_empty"
 section = "stock"
-claim = "Slot 10: Empty pot (obj:pot_empty), base stock 10; the cache stock line's third field is 500."
-sources = ["cache-inv-lighthouseshop"]
-status = "settled"
+claim = "Empty pot (obj:pot_empty) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:lighthouseshop slot 10, base stock 10, third field 500 (content/647/scripts/_unpack/all.inv:2794)."
+sources = []
 
 [[facts]]
 id = "stock-bucket_empty"
 section = "stock"
-claim = "Slot 11: Bucket (obj:bucket_empty), base stock 5; the cache stock line's third field is 500."
-sources = ["cache-inv-lighthouseshop"]
-status = "settled"
+claim = "Bucket (obj:bucket_empty) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:lighthouseshop slot 11, base stock 5, third field 500 (content/647/scripts/_unpack/all.inv:2794)."
+sources = []
 
 [[facts]]
 id = "stock-bucket_water"
 section = "stock"
-claim = "Slot 12: Bucket of water (obj:bucket_water), base stock 5; the cache stock line's third field is 500."
-sources = ["cache-inv-lighthouseshop"]
-status = "settled"
+claim = "Bucket of water (obj:bucket_water) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:lighthouseshop slot 12, base stock 5, third field 500 (content/647/scripts/_unpack/all.inv:2794)."
+sources = []
 
 [[facts]]
 id = "stock-jug_empty"
 section = "stock"
-claim = "Slot 13: Jug (obj:jug_empty), base stock 5; the cache stock line's third field is 200."
-sources = ["cache-inv-lighthouseshop"]
-status = "settled"
+claim = "Jug (obj:jug_empty) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:lighthouseshop slot 13, base stock 5, third field 200 (content/647/scripts/_unpack/all.inv:2794)."
+sources = []
 
 [[facts]]
 id = "stock-jug_water"
 section = "stock"
-claim = "Slot 14: Jug of water (obj:jug_water), base stock 5; the cache stock line's third field is 500."
-sources = ["cache-inv-lighthouseshop"]
-status = "settled"
+claim = "Jug of water (obj:jug_water) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:lighthouseshop slot 14, base stock 5, third field 500 (content/647/scripts/_unpack/all.inv:2794)."
+sources = []
 
 [[facts]]
 id = "stock-vial_empty"
 section = "stock"
-claim = "Slot 15: Vial (obj:vial_empty), base stock 100; the cache stock line's third field is 500."
-sources = ["cache-inv-lighthouseshop"]
-status = "settled"
+claim = "Vial (obj:vial_empty) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:lighthouseshop slot 15, base stock 100, third field 500 (content/647/scripts/_unpack/all.inv:2794)."
+sources = []
 
 [[facts]]
 id = "stock-vial_water"
 section = "stock"
-claim = "Slot 16: Vial of water (obj:vial_water), base stock 100; the cache stock line's third field is 500."
-sources = ["cache-inv-lighthouseshop"]
-status = "settled"
+claim = "Vial of water (obj:vial_water) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:lighthouseshop slot 16, base stock 100, third field 500 (content/647/scripts/_unpack/all.inv:2794)."
+sources = []
 
 [[facts]]
 id = "stock-gin"
 section = "stock"
-claim = "Slot 17: Gin (obj:gin), base stock 5; the cache stock line's third field is 500."
-sources = ["cache-inv-lighthouseshop"]
-status = "settled"
+claim = "Gin (obj:gin) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:lighthouseshop slot 17, base stock 5, third field 500 (content/647/scripts/_unpack/all.inv:2794)."
+sources = []
 
 [[facts]]
 id = "stock-brandy"
 section = "stock"
-claim = "Slot 18: Brandy (obj:brandy), base stock 5; the cache stock line's third field is 500."
-sources = ["cache-inv-lighthouseshop"]
-status = "settled"
+claim = "Brandy (obj:brandy) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:lighthouseshop slot 18, base stock 5, third field 500 (content/647/scripts/_unpack/all.inv:2794)."
+sources = []
 
 [[facts]]
 id = "stock-vodka"
 section = "stock"
-claim = "Slot 19: Vodka (obj:vodka), base stock 5; the cache stock line's third field is 500."
-sources = ["cache-inv-lighthouseshop"]
-status = "settled"
+claim = "Vodka (obj:vodka) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:lighthouseshop slot 19, base stock 5, third field 500 (content/647/scripts/_unpack/all.inv:2794)."
+sources = []
 
 [[facts]]
 id = "stock-grog"
 section = "stock"
-claim = "Slot 20: Grog (obj:grog), base stock 5; the cache stock line's third field is 500."
-sources = ["cache-inv-lighthouseshop"]
-status = "settled"
+claim = "Grog (obj:grog) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:lighthouseshop slot 20, base stock 5, third field 500 (content/647/scripts/_unpack/all.inv:2794)."
+sources = []
 
 [[facts]]
 id = "stock-whisky"
 section = "stock"
-claim = "Slot 21: Whisky (obj:whisky), base stock 5; the cache stock line's third field is 500."
-sources = ["cache-inv-lighthouseshop"]
-status = "settled"
+claim = "Whisky (obj:whisky) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:lighthouseshop slot 21, base stock 5, third field 500 (content/647/scripts/_unpack/all.inv:2794)."
+sources = []
 
 [[facts]]
 id = "stock-greenmans_ale"
 section = "stock"
-claim = "Slot 22: Greenman's ale (obj:greenmans_ale), base stock 5; the cache stock line's third field is 500."
-sources = ["cache-inv-lighthouseshop"]
-status = "settled"
+claim = "Greenman's ale (obj:greenmans_ale) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:lighthouseshop slot 22, base stock 5, third field 500 (content/647/scripts/_unpack/all.inv:2794)."
+sources = []
 
 [[facts]]
 id = "stock-dwarven_stout"
 section = "stock"
-claim = "Slot 23: Dwarven stout (obj:dwarven_stout), base stock 5; the cache stock line's third field is 500."
-sources = ["cache-inv-lighthouseshop"]
-status = "settled"
+claim = "Dwarven stout (obj:dwarven_stout) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:lighthouseshop slot 23, base stock 5, third field 500 (content/647/scripts/_unpack/all.inv:2794)."
+sources = []
 
 [[facts]]
 id = "stock-wizards_mind_bomb"
 section = "stock"
-claim = "Slot 24: Wizard's mind bomb (obj:wizards_mind_bomb), base stock 5; the cache stock line's third field is 500."
-sources = ["cache-inv-lighthouseshop"]
-status = "settled"
+claim = "Wizard's mind bomb (obj:wizards_mind_bomb) is in this shop's stock."
+status = "unknown"
+needs = "a 2011 source listing this shop's stock (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): inv:lighthouseshop slot 24, base stock 5, third field 500 (content/647/scripts/_unpack/all.inv:2794)."
+sources = []
 
 [[interactions]]
 id = "horror_lighthousekeeeper_well-op1"

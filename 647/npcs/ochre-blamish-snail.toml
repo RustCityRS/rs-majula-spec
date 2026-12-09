@@ -143,7 +143,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Ochre Blamish Snail after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -160,58 +160,150 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "mmsnailround_yellow-identity"
 section = "identity"
-claim = "name 'Ochre Blamish Snail'; examine 'A muddy coloured blamish snail, these types are said to spit acid.'; ops: 2=Attack; size 1; category snail; wander 15; max range 17; respawn 100 ticks"
+claim = "name 'Ochre Blamish Snail'; ops: 2=Attack; size 1"
 sources = ["c-mmsnailround_yellow"]
 status = "settled"
+
+[[facts]]
+id = "mmsnailround_yellow-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category snail; wander 15; max range 17; respawn 100 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "mmsnailround_yellow-examine"
+section = "identity"
+claim = "Examine text \"A muddy coloured blamish snail, these types are said to spit acid.\"."
+sources = ["wiki-ochre-blamish-snail"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "mmsnailround_yellow-combat"
 section = "combat"
-claim = "level 10; hitpoints 100; attack 0; defence 18; strength 0; ranged 7; attackbonus 10; strengthbonus 10; stabdefence 5; slashdefence 5; crushdefence 30; magicdefence 5; rangedefence 50; damagetype ^stab_style; attackrate 6"
+claim = "level 10; attackbonus 10; strengthbonus 10; stabdefence 5; slashdefence 5; crushdefence 30; magicdefence 5; rangedefence 50"
 sources = ["c-mmsnailround_yellow"]
 status = "settled"
+
+[[facts]]
+id = "mmsnailround_yellow-lp"
+section = "combat"
+claim = "Life points: one of 100, 200 (the wiki page covers several variants)."
+sources = ["wiki-ochre-blamish-snail"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 100"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "mmsnailround_yellow-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 0; defence 18; strength 0; ranged 7; damagetype ^stab_style; attackrate 6"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "mmsnailround_yellow-anims"
 section = "animations"
-claim = "bas bas_305; attack_anim snail_attack; defend_anim snail_defend; death_anim snail_death; defend_sound snail_hit; death_sound snail_death; rangeattack_sound snail_spit"
+claim = "bas bas_305"
 sources = ["c-mmsnailround_yellow"]
 status = "settled"
+
+[[facts]]
+id = "mmsnailround_yellow-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim snail_attack; defend_anim snail_defend; death_anim snail_death; defend_sound snail_hit; death_sound snail_death; rangeattack_sound snail_spit"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "mmsnailround_yellow-spawns"
 section = "spawns"
-claim = "25 spawn(s) in maps/n*.jm2 (level x,z): L0 3422,3406; L0 3424,3427; L0 3425,3278; L0 3426,3277; L0 3428,3400; L0 3430,3375; L0 3438,3312; L0 3439,3398; L0 3445,3284; L0 3446,3405; L0 3447,3269; L0 3452,3308; L0 3456,3418; L0 3467,3404; L0 3471,3402; L0 3477,3368; L0 3480,3363; L0 3483,3440; L0 3485,3443; L0 3494,3389; L0 3496,3386; L0 3496,3421; L0 3504,3424; L0 3505,3418; L0 3540,3430"
-sources = ["c-mmsnailround_yellow"]
-status = "settled"
+claim = "Where mmsnailround_yellow spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 25 spawn(s) in our maps/n*.jm2 (level x,z): L0 3422,3406; L0 3424,3427; L0 3425,3278; L0 3426,3277; L0 3428,3400; L0 3430,3375; L0 3438,3312; L0 3439,3398; L0 3445,3284; L0 3446,3405; L0 3447,3269; L0 3452,3308; L0 3456,3418; L0 3467,3404; L0 3471,3402; L0 3477,3368; L0 3480,3363; L0 3483,3440; L0 3485,3443; L0 3494,3389; L0 3496,3386; L0 3496,3421; L0 3504,3424; L0 3505,3418; L0 3540,3430"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "mmsnailpoint_yellow-identity"
 section = "identity"
-claim = "name 'Ochre Blamish Snail'; examine 'A muddy coloured blamish snail, these types are said to spit acid.'; ops: 2=Attack; size 1; category snail; wander 25; max range 27; respawn 100 ticks"
+claim = "name 'Ochre Blamish Snail'; ops: 2=Attack; size 1"
 sources = ["c-mmsnailpoint_yellow"]
 status = "settled"
+
+[[facts]]
+id = "mmsnailpoint_yellow-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category snail; wander 25; max range 27; respawn 100 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "mmsnailpoint_yellow-examine"
+section = "identity"
+claim = "Examine text \"A muddy coloured blamish snail, these types are said to spit acid.\"."
+sources = ["wiki-ochre-blamish-snail"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "mmsnailpoint_yellow-combat"
 section = "combat"
-claim = "level 15; hitpoints 200; attack 0; defence 25; strength 0; ranged 8; attackbonus 10; strengthbonus 10; stabdefence 5; slashdefence 5; crushdefence 30; magicdefence 5; rangedefence 50; damagetype ^stab_style; attackrate 6"
+claim = "level 15; attackbonus 10; strengthbonus 10; stabdefence 5; slashdefence 5; crushdefence 30; magicdefence 5; rangedefence 50"
 sources = ["c-mmsnailpoint_yellow"]
 status = "settled"
+
+[[facts]]
+id = "mmsnailpoint_yellow-lp"
+section = "combat"
+claim = "Life points: one of 100, 200 (the wiki page covers several variants)."
+sources = ["wiki-ochre-blamish-snail"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 200"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "mmsnailpoint_yellow-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 0; defence 25; strength 0; ranged 8; damagetype ^stab_style; attackrate 6"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "mmsnailpoint_yellow-anims"
 section = "animations"
-claim = "bas bas_305; attack_anim snail_attack; defend_anim snail_defend; death_anim snail_death; defend_sound snail_hit; death_sound snail_death; rangeattack_sound snail_spit"
+claim = "bas bas_305"
 sources = ["c-mmsnailpoint_yellow"]
 status = "settled"
 
 [[facts]]
+id = "mmsnailpoint_yellow-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim snail_attack; defend_anim snail_defend; death_anim snail_death; defend_sound snail_hit; death_sound snail_death; rangeattack_sound snail_spit"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
+
+[[facts]]
 id = "mmsnailpoint_yellow-spawns"
 section = "spawns"
-claim = "15 spawn(s) in maps/n*.jm2 (level x,z): L0 3411,3387; L0 3422,3377; L0 3426,3275; L0 3431,3309; L0 3441,3353; L0 3447,3267; L0 3452,3307; L0 3463,3357; L0 3467,3409; L0 3467,3410; L0 3473,3348; L0 3477,3367; L0 3480,3424; L0 3484,3442; L0 3545,3440"
-sources = ["c-mmsnailpoint_yellow"]
-status = "settled"
+claim = "Where mmsnailpoint_yellow spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 15 spawn(s) in our maps/n*.jm2 (level x,z): L0 3411,3387; L0 3422,3377; L0 3426,3275; L0 3431,3309; L0 3441,3353; L0 3447,3267; L0 3452,3307; L0 3463,3357; L0 3467,3409; L0 3467,3410; L0 3473,3348; L0 3477,3367; L0 3480,3424; L0 3484,3442; L0 3545,3440"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "mmsnailround_yellow-op2"

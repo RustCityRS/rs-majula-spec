@@ -53,7 +53,7 @@ url = "http://138.197.104.72:8090/index.php?oldid=559834&action=raw"
 [[facts]]
 id = "mourning_paint_gun-id"
 section = "identity"
-claim = "name \"Fixed device\"; examine \"A device for firing dye.\"; members; cost 150; tradeable no."
+claim = "name \"Fixed device\"; members; cost 150."
 sources = ["c.mourning_paint_gun"]
 status = "settled"
 ref = "obj:mourning_paint_gun"
@@ -69,8 +69,18 @@ status = "settled"
 id = "mourning_paint_gun-examine"
 section = "identity"
 claim = "Examine text \"A device for firing dye.\"."
-sources = ["c.mourning_paint_gun", "w.mourning_paint_gun"]
-status = "settled"
+sources = ["w.mourning_paint_gun"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
+id = "mourning_paint_gun-tradeable"
+section = "identity"
+claim = "Tradeable: No."
+sources = ["w.mourning_paint_gun"]
+status = "single"
+note = "647 server config (not a 2011 source): tradeable no"
+needs = "a second 2011 source for tradeability (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "mourning_paint_gun-ops"
@@ -82,23 +92,36 @@ status = "settled"
 [[facts]]
 id = "mourning_paint_gun-wear"
 section = "items"
-claim = "Worn in wearpos righthand."
-sources = ["c.mourning_paint_gun"]
-status = "settled"
+claim = "Equipment slot: 2h."
+sources = ["wb.mourning_paint_gun"]
+status = "single"
+note = "IMPL BUG: 647 server config has wearpos righthand; the 2011 wiki slot is 2h."
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "mourning_paint_gun-bonus"
 section = "bonuses"
-claim = "Bonuses: none. Matches the 2011 wiki Infobox Bonuses for these fields."
-sources = ["c.mourning_paint_gun", "wb.mourning_paint_gun"]
-status = "settled"
+claim = "Bonuses (2011 wiki Infobox Bonuses): all 0."
+sources = ["wb.mourning_paint_gun"]
+status = "single"
+note = "647 server config (not a 2011 source): no bonus params (matches the wiki)."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
 id = "mourning_paint_gun-weapon"
 section = "combat"
-claim = "Weapon: styles Aim and fire (Aim and fire); Kick (Aggressive / Crush / Strength XP); attack rate: param default (4 ticks)."
+claim = "Weapon: styles Aim and fire (Aim and fire); Kick (Aggressive / Crush / Strength XP)."
 sources = ["c.mourning_paint_gun"]
 status = "settled"
+
+[[facts]]
+id = "mourning_paint_gun-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate: param default (4 ticks)"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
 
 [[facts]]
 id = "mourning_paint_gun-anim"
@@ -113,8 +136,8 @@ element = "obj:mourning_paint_gun"
 action = "opheld1 Empty"
 outcome = "unknown"
 status = "unknown"
-impl_gap = "no [opheld1,mourning_paint_gun] or [opheld1,_category] handler; the client shows 'Empty' and the engine does nothing (rs-engine/src/handlers/opheld.rs:228)"
 needs = "a 2011 source for this outcome"
+impl_gap = "no [opheld1,mourning_paint_gun] or [opheld1,_category] handler; the client shows 'Empty' and the engine does nothing (rs-engine/src/handlers/opheld.rs:228)"
 sources = []
 
 [[interactions]]
@@ -134,8 +157,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -145,8 +168,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -156,8 +179,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -165,8 +188,9 @@ id = "mourning_paint_gun-examine-2"
 element = "obj:mourning_paint_gun"
 action = "Examine (held, option 10)"
 outcome = "Shows the examine text \"A device for firing dye.\"."
-sources = ["c.mourning_paint_gun"]
-status = "settled"
+sources = ["w.mourning_paint_gun"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -183,8 +207,9 @@ id = "mourning_paint_gun-gexamine"
 element = "obj:mourning_paint_gun"
 action = "Examine (ground)"
 outcome = "Shows the examine text \"A device for firing dye.\"."
-sources = ["c.mourning_paint_gun"]
-status = "settled"
+sources = ["w.mourning_paint_gun"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -201,8 +226,9 @@ id = "mourning_paint_gun-worn-10"
 element = "obj:mourning_paint_gun"
 action = "worn Examine (equipment tab, righthand)"
 outcome = "Shows the examine text \"A device for firing dye.\"."
-sources = ["c.mourning_paint_gun"]
-status = "settled"
+sources = ["w.mourning_paint_gun"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]

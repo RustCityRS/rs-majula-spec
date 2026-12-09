@@ -64,7 +64,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Ravenous locust after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -77,9 +77,11 @@ status = "settled"
 [[facts]]
 id = "lore_locust-spawns"
 section = "spawns"
-claim = "no spawn of lore_locust in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-lore_locust"]
-status = "settled"
+claim = "Where lore_locust spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of lore_locust in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "lore_locust_combat-identity"
@@ -94,28 +96,49 @@ section = "animations"
 claim = "bas bas_1305"
 sources = ["c-lore_locust_combat"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1752; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1752; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1752 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "lore_locust_combat-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1752; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1752; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1752 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "lore_locust_combat-spawns"
 section = "spawns"
-claim = "no spawn of lore_locust_combat in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-lore_locust_combat"]
-status = "settled"
+claim = "Where lore_locust_combat spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of lore_locust_combat in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "sfa_lore_locust-identity"
 section = "identity"
-claim = "name 'Ravenous locust'; examine 'It's like a little stomach on wings.'; ops: none; size 1"
+claim = "name 'Ravenous locust'; ops: none; size 1"
 sources = ["c-sfa_lore_locust"]
 status = "settled"
 
 [[facts]]
+id = "sfa_lore_locust-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"It's like a little stomach on wings.\""
+needs = "a 2011 source for the examine text"
+sources = []
+
+[[facts]]
 id = "sfa_lore_locust-spawns"
 section = "spawns"
-claim = "4 spawn(s) in maps/n*.jm2 (level x,z): L0 3692,5575; L0 3707,5522; L0 3723,5557; L0 3731,5601"
-sources = ["c-sfa_lore_locust"]
-status = "settled"
+claim = "Where sfa_lore_locust spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 4 spawn(s) in our maps/n*.jm2 (level x,z): L0 3692,5575; L0 3707,5522; L0 3723,5557; L0 3731,5601"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "lore_locust-op1"

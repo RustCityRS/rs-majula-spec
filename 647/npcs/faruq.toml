@@ -35,22 +35,33 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Faruq after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "emrg_faruq-identity"
 section = "identity"
-claim = "name 'Faruq'; examine 'He's not from around here.'; ops: 1=Talk-to, 3=Trade; size 1"
+claim = "name 'Faruq'; ops: 1=Talk-to, 3=Trade; size 1"
 sources = ["c-emrg_faruq"]
 status = "settled"
 
 [[facts]]
+id = "emrg_faruq-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"He's not from around here.\""
+needs = "a 2011 source for the examine text"
+sources = []
+
+[[facts]]
 id = "emrg_faruq-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 3301,3208"
-sources = ["c-emrg_faruq"]
-status = "settled"
+claim = "Where emrg_faruq spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 3301,3208; rs-pack also packs the n group of square(s) 51_50 into the client maps archive (listed in pack/map.pack), and those group ids come from the 2011 cache index, but the text was committed in the 647 import and is not checked against the 2011 data"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "emrg_faruq-op1"

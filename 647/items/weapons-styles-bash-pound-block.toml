@@ -153,7 +153,7 @@ url = "https://wiki.runescape.tylertelis.com/index.php?oldid=562677"
 [[facts]]
 id = "makinghistory_guthix_polestaff-id"
 section = "identity"
-claim = "name \"Guthix mjolnir\"; examine \"A Guthix Mjolnir.\"; members; cost 625; stockmarket yes."
+claim = "name \"Guthix mjolnir\"; members; cost 625; stockmarket yes."
 sources = ["c.makinghistory_guthix_polestaff"]
 status = "settled"
 ref = "obj:makinghistory_guthix_polestaff"
@@ -169,8 +169,9 @@ status = "settled"
 id = "makinghistory_guthix_polestaff-examine"
 section = "identity"
 claim = "Examine text \"A Guthix Mjolnir.\"."
-sources = ["c.makinghistory_guthix_polestaff", "w.makinghistory_guthix_polestaff"]
-status = "settled"
+sources = ["w.makinghistory_guthix_polestaff"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "makinghistory_guthix_polestaff-ops"
@@ -189,32 +190,36 @@ status = "settled"
 [[facts]]
 id = "makinghistory_guthix_polestaff-wear"
 section = "items"
-claim = "Worn in wearpos righthand."
-sources = ["c.makinghistory_guthix_polestaff"]
-status = "settled"
+claim = "Equipment slot: weapon."
+sources = ["wb.makinghistory_guthix_polestaff"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos righthand"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "makinghistory_guthix_polestaff-bonus"
 section = "bonuses"
-claim = "Equipment bonuses."
-status = "conflict"
-needs = "a dated recording of the equipment screen, or the 2011 examine/stats on RuneHQ"
-sources = []
-
-[[facts.alternatives]]
-claim = "Bonuses: none. (cache params; attackrate in ticks)"
-sources = ["c.makinghistory_guthix_polestaff"]
-
-[[facts.alternatives]]
-claim = "Wiki bonuses differ: crushattack wiki 11 vs cache 0; strengthbonus wiki 14 vs cache 0"
+claim = "Bonuses (2011 wiki Infobox Bonuses): crushattack +11, strengthbonus +14; all others 0."
 sources = ["wb.makinghistory_guthix_polestaff"]
+status = "single"
+note = "IMPL BUG: 647 gives no bonuses; the 2011 cache holds none for this item (the 2011 server held them)."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
 id = "makinghistory_guthix_polestaff-weapon"
 section = "combat"
-claim = "Weapon: styles Bash (Accurate / Crush / Attack XP); Pound (Aggressive / Crush / Strength XP); Block (Defensive / Crush / Defence XP); attack rate: param default (4 ticks)."
+claim = "Weapon: styles Bash (Accurate / Crush / Attack XP); Pound (Aggressive / Crush / Strength XP); Block (Defensive / Crush / Defence XP)."
 sources = ["c.makinghistory_guthix_polestaff"]
 status = "settled"
+
+[[facts]]
+id = "makinghistory_guthix_polestaff-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate: param default (4 ticks)"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
 
 [[facts]]
 id = "makinghistory_guthix_polestaff-anim"
@@ -226,7 +231,7 @@ status = "settled"
 [[facts]]
 id = "ntk_jewelled_sceptre_0-id"
 section = "identity"
-claim = "name \"Pharaoh's sceptre\"; examine \"This sceptre has no remaining charges.\"; members; cost 10000; stockmarket yes."
+claim = "name \"Pharaoh's sceptre\"; members; cost 10000; stockmarket yes."
 sources = ["c.ntk_jewelled_sceptre_0"]
 status = "settled"
 ref = "obj:ntk_jewelled_sceptre_0"
@@ -241,18 +246,11 @@ status = "settled"
 [[facts]]
 id = "ntk_jewelled_sceptre_0-examine"
 section = "identity"
-claim = "Examine text."
-status = "conflict"
-needs = "a dated recording of the examine text"
-sources = []
-
-[[facts.alternatives]]
-claim = "\"This sceptre has no remaining charges.\" (cache desc)"
-sources = ["c.ntk_jewelled_sceptre_0"]
-
-[[facts.alternatives]]
-claim = "\"\"This sceptre is fully charged.\" or \"This Sceptre has x remaining charges.\"\""
+claim = "Examine text \"\"This sceptre is fully charged.\" or \"This Sceptre has x remaining charges.\"\"."
 sources = ["w.ntk_jewelled_sceptre_0"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"This sceptre has no remaining charges.\"; the 2011 wiki writes \"\"This sceptre is fully charged.\" or \"This Sceptre has x remaining charges.\"\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "ntk_jewelled_sceptre_0-ops"
@@ -271,9 +269,11 @@ status = "settled"
 [[facts]]
 id = "ntk_jewelled_sceptre_0-wear"
 section = "items"
-claim = "Worn in wearpos righthand."
-sources = ["c.ntk_jewelled_sceptre_0"]
-status = "settled"
+claim = "Equipment slot: weapon."
+sources = ["wb.ntk_jewelled_sceptre_0"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos righthand"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "ntk_jewelled_sceptre_0-req"
@@ -286,40 +286,60 @@ note = "IMPL GAP: no levelrequire tier handler for [opheld2,ntk_jewelled_sceptre
 [[facts]]
 id = "ntk_jewelled_sceptre_0-bonus"
 section = "bonuses"
-claim = "Equipment bonuses."
-status = "conflict"
-needs = "a dated recording of the equipment screen, or the 2011 examine/stats on RuneHQ"
-sources = []
-
-[[facts.alternatives]]
-claim = "Bonuses: none. (cache params; attackrate in ticks)"
-sources = ["c.ntk_jewelled_sceptre_0"]
-
-[[facts.alternatives]]
-claim = "Wiki bonuses differ: stabattack wiki 7 vs cache 0; slashattack wiki -1 vs cache 0; crushattack wiki 25 vs cache 0; magicattack wiki 10 vs cache 0; stabdefence wiki 2 vs cache 0; slashdefence wiki 3 vs cache 0; crushdefence wiki 1 vs cache 0; magicdefence wiki 10 vs cache 0; strengthbonus wiki 32 vs cache 0; attackrate (default 4) wiki 5 (attack speed aspeed 5) vs cache 4"
+claim = "Bonuses (2011 wiki Infobox Bonuses): stabattack +7, slashattack -1, crushattack +25, magicattack +10, stabdefence +2, slashdefence +3, crushdefence +1, magicdefence +10, strengthbonus +32; all others 0. Attack speed (aspeed) 5."
 sources = ["wb.ntk_jewelled_sceptre_0"]
+status = "single"
+note = "IMPL BUG: 647 gives no bonuses; the 2011 cache holds none for this item (the 2011 server held them). attackrate (default 4) 647 4 ticks, wiki aspeed 5."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
 id = "ntk_jewelled_sceptre_0-weapon"
 section = "combat"
-claim = "Weapon: styles Bash (Accurate / Crush / Attack XP); Pound (Aggressive / Crush / Strength XP); Block (Defensive / Crush / Defence XP); attack rate: param default (4 ticks)."
+claim = "Weapon: styles Bash (Accurate / Crush / Attack XP); Pound (Aggressive / Crush / Strength XP); Block (Defensive / Crush / Defence XP)."
 sources = ["c.ntk_jewelled_sceptre_0"]
 status = "settled"
+
+[[facts]]
+id = "ntk_jewelled_sceptre_0-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate: param default (4 ticks)"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
 
 [[facts]]
 id = "ntk_jewelled_sceptre_0-anim"
 section = "animations"
-claim = "render_emote bas_28; param_0 equip_staff."
+claim = "render_emote bas_28."
 sources = ["c.ntk_jewelled_sceptre_0"]
 status = "settled"
 
 [[facts]]
+id = "ntk_jewelled_sceptre_0-anim-config"
+section = "animations"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): param_0 equip_staff"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
+
+[[facts]]
 id = "ntk_jewelled_sceptre_3-id"
 section = "identity"
-claim = "name \"Pharaoh's sceptre (3)\"; examine \"This sceptre is fully charged.\"; members; cost 10000; stockmarket yes."
+claim = "name \"Pharaoh's sceptre (3)\"; members; cost 10000; stockmarket yes."
 sources = ["c.ntk_jewelled_sceptre_3"]
 status = "settled"
 ref = "obj:ntk_jewelled_sceptre_3"
+
+[[facts]]
+id = "ntk_jewelled_sceptre_3-examine-text"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"This sceptre is fully charged.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "ntk_jewelled_sceptre_3-ops"
@@ -338,9 +358,11 @@ status = "settled"
 [[facts]]
 id = "ntk_jewelled_sceptre_3-wear"
 section = "items"
-claim = "Worn in wearpos righthand."
-sources = ["c.ntk_jewelled_sceptre_3"]
-status = "settled"
+claim = "Equipment slot."
+status = "unknown"
+note = "647 server config (not a 2011 source): wearpos righthand"
+needs = "a 2011 source for the equipment slot"
+sources = []
 
 [[facts]]
 id = "ntk_jewelled_sceptre_3-req"
@@ -353,21 +375,39 @@ note = "IMPL GAP: no levelrequire tier handler for [opheld2,ntk_jewelled_sceptre
 [[facts]]
 id = "ntk_jewelled_sceptre_3-weapon"
 section = "combat"
-claim = "Weapon: styles Bash (Accurate / Crush / Attack XP); Pound (Aggressive / Crush / Strength XP); Block (Defensive / Crush / Defence XP); attack rate: param default (4 ticks)."
+claim = "Weapon: styles Bash (Accurate / Crush / Attack XP); Pound (Aggressive / Crush / Strength XP); Block (Defensive / Crush / Defence XP)."
 sources = ["c.ntk_jewelled_sceptre_3"]
 status = "settled"
+
+[[facts]]
+id = "ntk_jewelled_sceptre_3-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate: param default (4 ticks)"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
 
 [[facts]]
 id = "ntk_jewelled_sceptre_3-anim"
 section = "animations"
-claim = "render_emote bas_28; param_0 equip_staff."
+claim = "render_emote bas_28."
 sources = ["c.ntk_jewelled_sceptre_3"]
 status = "settled"
 
 [[facts]]
+id = "ntk_jewelled_sceptre_3-anim-config"
+section = "animations"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): param_0 equip_staff"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
+
+[[facts]]
 id = "makinghistory_saradomin_polestaff-id"
 section = "identity"
-claim = "name \"Saradomin mjolnir\"; examine \"A Saradomin Mjolnir.\"; members; cost 625; stockmarket yes."
+claim = "name \"Saradomin mjolnir\"; members; cost 625; stockmarket yes."
 sources = ["c.makinghistory_saradomin_polestaff"]
 status = "settled"
 ref = "obj:makinghistory_saradomin_polestaff"
@@ -383,8 +423,9 @@ status = "settled"
 id = "makinghistory_saradomin_polestaff-examine"
 section = "identity"
 claim = "Examine text \"A Saradomin Mjolnir.\"."
-sources = ["c.makinghistory_saradomin_polestaff", "w.makinghistory_saradomin_polestaff"]
-status = "settled"
+sources = ["w.makinghistory_saradomin_polestaff"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "makinghistory_saradomin_polestaff-ops"
@@ -403,32 +444,36 @@ status = "settled"
 [[facts]]
 id = "makinghistory_saradomin_polestaff-wear"
 section = "items"
-claim = "Worn in wearpos righthand."
-sources = ["c.makinghistory_saradomin_polestaff"]
-status = "settled"
+claim = "Equipment slot: weapon."
+sources = ["wb.makinghistory_saradomin_polestaff"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos righthand"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "makinghistory_saradomin_polestaff-bonus"
 section = "bonuses"
-claim = "Equipment bonuses."
-status = "conflict"
-needs = "a dated recording of the equipment screen, or the 2011 examine/stats on RuneHQ"
-sources = []
-
-[[facts.alternatives]]
-claim = "Bonuses: none. (cache params; attackrate in ticks)"
-sources = ["c.makinghistory_saradomin_polestaff"]
-
-[[facts.alternatives]]
-claim = "Wiki bonuses differ: crushattack wiki 11 vs cache 0; strengthbonus wiki 14 vs cache 0"
+claim = "Bonuses (2011 wiki Infobox Bonuses): crushattack +11, strengthbonus +14; all others 0."
 sources = ["wb.makinghistory_saradomin_polestaff"]
+status = "single"
+note = "IMPL BUG: 647 gives no bonuses; the 2011 cache holds none for this item (the 2011 server held them)."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
 id = "makinghistory_saradomin_polestaff-weapon"
 section = "combat"
-claim = "Weapon: styles Bash (Accurate / Crush / Attack XP); Pound (Aggressive / Crush / Strength XP); Block (Defensive / Crush / Defence XP); attack rate: param default (4 ticks)."
+claim = "Weapon: styles Bash (Accurate / Crush / Attack XP); Pound (Aggressive / Crush / Strength XP); Block (Defensive / Crush / Defence XP)."
 sources = ["c.makinghistory_saradomin_polestaff"]
 status = "settled"
+
+[[facts]]
+id = "makinghistory_saradomin_polestaff-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate: param default (4 ticks)"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
 
 [[facts]]
 id = "makinghistory_saradomin_polestaff-anim"
@@ -440,7 +485,7 @@ status = "settled"
 [[facts]]
 id = "sos_skull_sceptre-id"
 section = "identity"
-claim = "name \"Skull sceptre\"; examine \"A fragile magical Sceptre.\"; free-to-play; tradeable no."
+claim = "name \"Skull sceptre\"; free-to-play."
 sources = ["c.sos_skull_sceptre"]
 status = "settled"
 ref = "obj:sos_skull_sceptre"
@@ -456,8 +501,18 @@ status = "settled"
 id = "sos_skull_sceptre-examine"
 section = "identity"
 claim = "Examine text \"A fragile magical Sceptre.\"."
-sources = ["c.sos_skull_sceptre", "w.sos_skull_sceptre"]
-status = "settled"
+sources = ["w.sos_skull_sceptre"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
+id = "sos_skull_sceptre-tradeable"
+section = "identity"
+claim = "Tradeable: No."
+sources = ["w.sos_skull_sceptre"]
+status = "single"
+note = "647 server config (not a 2011 source): tradeable no"
+needs = "a second 2011 source for tradeability (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "sos_skull_sceptre-ops"
@@ -469,44 +524,57 @@ status = "settled"
 [[facts]]
 id = "sos_skull_sceptre-wear"
 section = "items"
-claim = "Worn in wearpos righthand."
-sources = ["c.sos_skull_sceptre"]
-status = "settled"
+claim = "Equipment slot: weapon."
+sources = ["wb.sos_skull_sceptre"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos righthand"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "sos_skull_sceptre-bonus"
 section = "bonuses"
-claim = "Equipment bonuses."
-status = "conflict"
-needs = "a dated recording of the equipment screen, or the 2011 examine/stats on RuneHQ"
-sources = []
-
-[[facts.alternatives]]
-claim = "Bonuses: none. (cache params; attackrate in ticks)"
-sources = ["c.sos_skull_sceptre"]
-
-[[facts.alternatives]]
-claim = "Wiki bonuses differ: slashattack wiki -1 vs cache 0; crushattack wiki 7 vs cache 0; magicattack wiki 4 vs cache 0; stabdefence wiki 2 vs cache 0; slashdefence wiki 3 vs cache 0; crushdefence wiki 1 vs cache 0; magicdefence wiki 4 vs cache 0; strengthbonus wiki 3 vs cache 0; attackrate (default 4) wiki 5 (attack speed aspeed 5) vs cache 4"
+claim = "Bonuses (2011 wiki Infobox Bonuses): slashattack -1, crushattack +7, magicattack +4, stabdefence +2, slashdefence +3, crushdefence +1, magicdefence +4, strengthbonus +3; all others 0. Attack speed (aspeed) 5."
 sources = ["wb.sos_skull_sceptre"]
+status = "single"
+note = "IMPL BUG: 647 gives no bonuses; the 2011 cache holds none for this item (the 2011 server held them). attackrate (default 4) 647 4 ticks, wiki aspeed 5."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
 id = "sos_skull_sceptre-weapon"
 section = "combat"
-claim = "Weapon: styles Bash (Accurate / Crush / Attack XP); Pound (Aggressive / Crush / Strength XP); Block (Defensive / Crush / Defence XP); attack rate: param default (4 ticks)."
+claim = "Weapon: styles Bash (Accurate / Crush / Attack XP); Pound (Aggressive / Crush / Strength XP); Block (Defensive / Crush / Defence XP)."
 sources = ["c.sos_skull_sceptre"]
 status = "settled"
+
+[[facts]]
+id = "sos_skull_sceptre-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate: param default (4 ticks)"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
 
 [[facts]]
 id = "sos_skull_sceptre-anim"
 section = "animations"
-claim = "render_emote bas_28; param_0 equip_staff."
+claim = "render_emote bas_28."
 sources = ["c.sos_skull_sceptre"]
 status = "settled"
 
 [[facts]]
+id = "sos_skull_sceptre-anim-config"
+section = "animations"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): param_0 equip_staff"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
+
+[[facts]]
 id = "makinghistory_zamorak_polestaff-id"
 section = "identity"
-claim = "name \"Zamorak mjolnir\"; examine \"A Zamorak Mjolnir.\"; members; cost 625; stockmarket yes."
+claim = "name \"Zamorak mjolnir\"; members; cost 625; stockmarket yes."
 sources = ["c.makinghistory_zamorak_polestaff"]
 status = "settled"
 ref = "obj:makinghistory_zamorak_polestaff"
@@ -521,9 +589,11 @@ status = "settled"
 [[facts]]
 id = "makinghistory_zamorak_polestaff-examine"
 section = "identity"
-claim = "Examine text \"A Zamorak Mjolnir.\" (cache desc); the 2011 wiki writes \"A Zamorak mjolnir.\", the same words with different case or punctuation."
-sources = ["c.makinghistory_zamorak_polestaff", "w.makinghistory_zamorak_polestaff"]
-status = "settled"
+claim = "Examine text \"A Zamorak mjolnir.\"."
+sources = ["w.makinghistory_zamorak_polestaff"]
+status = "single"
+note = "647 server desc (not a 2011 source) is \"A Zamorak Mjolnir.\": the same words with different case or punctuation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "makinghistory_zamorak_polestaff-ops"
@@ -542,32 +612,36 @@ status = "settled"
 [[facts]]
 id = "makinghistory_zamorak_polestaff-wear"
 section = "items"
-claim = "Worn in wearpos righthand."
-sources = ["c.makinghistory_zamorak_polestaff"]
-status = "settled"
+claim = "Equipment slot: weapon."
+sources = ["wb.makinghistory_zamorak_polestaff"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos righthand"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "makinghistory_zamorak_polestaff-bonus"
 section = "bonuses"
-claim = "Equipment bonuses."
-status = "conflict"
-needs = "a dated recording of the equipment screen, or the 2011 examine/stats on RuneHQ"
-sources = []
-
-[[facts.alternatives]]
-claim = "Bonuses: none. (cache params; attackrate in ticks)"
-sources = ["c.makinghistory_zamorak_polestaff"]
-
-[[facts.alternatives]]
-claim = "Wiki bonuses differ: crushattack wiki 11 vs cache 0; strengthbonus wiki 14 vs cache 0"
+claim = "Bonuses (2011 wiki Infobox Bonuses): crushattack +11, strengthbonus +14; all others 0."
 sources = ["wb.makinghistory_zamorak_polestaff"]
+status = "single"
+note = "IMPL BUG: 647 gives no bonuses; the 2011 cache holds none for this item (the 2011 server held them)."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
 id = "makinghistory_zamorak_polestaff-weapon"
 section = "combat"
-claim = "Weapon: styles Bash (Accurate / Crush / Attack XP); Pound (Aggressive / Crush / Strength XP); Block (Defensive / Crush / Defence XP); attack rate: param default (4 ticks)."
+claim = "Weapon: styles Bash (Accurate / Crush / Attack XP); Pound (Aggressive / Crush / Strength XP); Block (Defensive / Crush / Defence XP)."
 sources = ["c.makinghistory_zamorak_polestaff"]
 status = "settled"
+
+[[facts]]
+id = "makinghistory_zamorak_polestaff-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate: param default (4 ticks)"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
 
 [[facts]]
 id = "makinghistory_zamorak_polestaff-anim"
@@ -593,8 +667,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -604,8 +678,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -615,8 +689,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -646,8 +720,8 @@ action = "opheld5 Destroy, confirm No"
 outcome = "unknown"
 status = "unknown"
 note = "ours: interface closes, item kept"
-impl = "content/647/scripts/player/scripts/drop.rs2:41"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/drop.rs2:41"
 sources = []
 
 [[interactions]]
@@ -655,8 +729,9 @@ id = "makinghistory_guthix_polestaff-examine-2"
 element = "obj:makinghistory_guthix_polestaff"
 action = "Examine (held, option 10)"
 outcome = "Shows the examine text \"A Guthix Mjolnir.\"."
-sources = ["c.makinghistory_guthix_polestaff"]
-status = "settled"
+sources = ["w.makinghistory_guthix_polestaff"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -673,8 +748,9 @@ id = "makinghistory_guthix_polestaff-gexamine"
 element = "obj:makinghistory_guthix_polestaff"
 action = "Examine (ground)"
 outcome = "Shows the examine text \"A Guthix Mjolnir.\"."
-sources = ["c.makinghistory_guthix_polestaff"]
-status = "settled"
+sources = ["w.makinghistory_guthix_polestaff"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -691,8 +767,9 @@ id = "makinghistory_guthix_polestaff-worn-10"
 element = "obj:makinghistory_guthix_polestaff"
 action = "worn Examine (equipment tab, righthand)"
 outcome = "Shows the examine text \"A Guthix Mjolnir.\"."
-sources = ["c.makinghistory_guthix_polestaff"]
-status = "settled"
+sources = ["w.makinghistory_guthix_polestaff"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]
@@ -711,8 +788,8 @@ element = "obj:ntk_jewelled_sceptre_0"
 action = "opheld1 Teleport"
 outcome = "unknown"
 status = "unknown"
-impl_gap = "no [opheld1,ntk_jewelled_sceptre_0] or [opheld1,_category] handler; the client shows 'Teleport' and the engine does nothing (rs-engine/src/handlers/opheld.rs:228)"
 needs = "a 2011 source for this outcome"
+impl_gap = "no [opheld1,ntk_jewelled_sceptre_0] or [opheld1,_category] handler; the client shows 'Teleport' and the engine does nothing (rs-engine/src/handlers/opheld.rs:228)"
 sources = []
 
 [[interactions]]
@@ -732,8 +809,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -743,8 +820,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -754,17 +831,18 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
 id = "ntk_jewelled_sceptre_0-examine-2"
 element = "obj:ntk_jewelled_sceptre_0"
 action = "Examine (held, option 10)"
-outcome = "Shows the examine text \"This sceptre has no remaining charges.\"."
-sources = ["c.ntk_jewelled_sceptre_0"]
-status = "settled"
+outcome = "Shows the examine text \"\"This sceptre is fully charged.\" or \"This Sceptre has x remaining charges.\"\"."
+sources = ["w.ntk_jewelled_sceptre_0"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -780,9 +858,10 @@ impl = "content/647/scripts/player/scripts/pickup.rs2:6"
 id = "ntk_jewelled_sceptre_0-gexamine"
 element = "obj:ntk_jewelled_sceptre_0"
 action = "Examine (ground)"
-outcome = "Shows the examine text \"This sceptre has no remaining charges.\"."
-sources = ["c.ntk_jewelled_sceptre_0"]
-status = "settled"
+outcome = "Shows the examine text \"\"This sceptre is fully charged.\" or \"This Sceptre has x remaining charges.\"\"."
+sources = ["w.ntk_jewelled_sceptre_0"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -798,9 +877,10 @@ impl = "content/647/scripts/player/scripts/equip.rs2:40"
 id = "ntk_jewelled_sceptre_0-worn-10"
 element = "obj:ntk_jewelled_sceptre_0"
 action = "worn Examine (equipment tab, righthand)"
-outcome = "Shows the examine text \"This sceptre has no remaining charges.\"."
-sources = ["c.ntk_jewelled_sceptre_0"]
-status = "settled"
+outcome = "Shows the examine text \"\"This sceptre is fully charged.\" or \"This Sceptre has x remaining charges.\"\"."
+sources = ["w.ntk_jewelled_sceptre_0"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]
@@ -819,8 +899,8 @@ element = "obj:ntk_jewelled_sceptre_3"
 action = "opheld1 Teleport"
 outcome = "unknown"
 status = "unknown"
-impl_gap = "no [opheld1,ntk_jewelled_sceptre_3] or [opheld1,_category] handler; the client shows 'Teleport' and the engine does nothing (rs-engine/src/handlers/opheld.rs:228)"
 needs = "a 2011 source for this outcome"
+impl_gap = "no [opheld1,ntk_jewelled_sceptre_3] or [opheld1,_category] handler; the client shows 'Teleport' and the engine does nothing (rs-engine/src/handlers/opheld.rs:228)"
 sources = []
 
 [[interactions]]
@@ -840,8 +920,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -851,8 +931,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -862,18 +942,19 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
 id = "ntk_jewelled_sceptre_3-examine"
 element = "obj:ntk_jewelled_sceptre_3"
 action = "Examine (held, option 10)"
-outcome = "Shows the examine text \"This sceptre is fully charged.\"."
-sources = ["c.ntk_jewelled_sceptre_3"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
+sources = []
 
 [[interactions]]
 id = "ntk_jewelled_sceptre_3-take"
@@ -888,10 +969,11 @@ impl = "content/647/scripts/player/scripts/pickup.rs2:6"
 id = "ntk_jewelled_sceptre_3-gexamine"
 element = "obj:ntk_jewelled_sceptre_3"
 action = "Examine (ground)"
-outcome = "Shows the examine text \"This sceptre is fully charged.\"."
-sources = ["c.ntk_jewelled_sceptre_3"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "rs-engine/src/handlers/opobj.rs:97"
+sources = []
 
 [[interactions]]
 id = "ntk_jewelled_sceptre_3-worn-1"
@@ -906,10 +988,11 @@ impl = "content/647/scripts/player/scripts/equip.rs2:40"
 id = "ntk_jewelled_sceptre_3-worn-10"
 element = "obj:ntk_jewelled_sceptre_3"
 action = "worn Examine (equipment tab, righthand)"
-outcome = "Shows the examine text \"This sceptre is fully charged.\"."
-sources = ["c.ntk_jewelled_sceptre_3"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
+sources = []
 
 [[interactions]]
 id = "ntk_jewelled_sceptre_3-use-default"
@@ -938,8 +1021,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -949,8 +1032,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -960,8 +1043,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -991,8 +1074,8 @@ action = "opheld5 Destroy, confirm No"
 outcome = "unknown"
 status = "unknown"
 note = "ours: interface closes, item kept"
-impl = "content/647/scripts/player/scripts/drop.rs2:41"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/drop.rs2:41"
 sources = []
 
 [[interactions]]
@@ -1000,8 +1083,9 @@ id = "makinghistory_saradomin_polestaff-examine-2"
 element = "obj:makinghistory_saradomin_polestaff"
 action = "Examine (held, option 10)"
 outcome = "Shows the examine text \"A Saradomin Mjolnir.\"."
-sources = ["c.makinghistory_saradomin_polestaff"]
-status = "settled"
+sources = ["w.makinghistory_saradomin_polestaff"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -1018,8 +1102,9 @@ id = "makinghistory_saradomin_polestaff-gexamine"
 element = "obj:makinghistory_saradomin_polestaff"
 action = "Examine (ground)"
 outcome = "Shows the examine text \"A Saradomin Mjolnir.\"."
-sources = ["c.makinghistory_saradomin_polestaff"]
-status = "settled"
+sources = ["w.makinghistory_saradomin_polestaff"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -1036,8 +1121,9 @@ id = "makinghistory_saradomin_polestaff-worn-10"
 element = "obj:makinghistory_saradomin_polestaff"
 action = "worn Examine (equipment tab, righthand)"
 outcome = "Shows the examine text \"A Saradomin Mjolnir.\"."
-sources = ["c.makinghistory_saradomin_polestaff"]
-status = "settled"
+sources = ["w.makinghistory_saradomin_polestaff"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]
@@ -1067,8 +1153,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -1078,8 +1164,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -1089,8 +1175,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -1099,8 +1185,8 @@ element = "obj:sos_skull_sceptre"
 action = "opheld3 Invoke"
 outcome = "unknown"
 status = "unknown"
-impl_gap = "no [opheld3,sos_skull_sceptre] or [opheld3,_category] handler; the client shows 'Invoke' and the engine does nothing (rs-engine/src/handlers/opheld.rs:228)"
 needs = "a 2011 source for this outcome"
+impl_gap = "no [opheld3,sos_skull_sceptre] or [opheld3,_category] handler; the client shows 'Invoke' and the engine does nothing (rs-engine/src/handlers/opheld.rs:228)"
 sources = []
 
 [[interactions]]
@@ -1109,8 +1195,8 @@ element = "obj:sos_skull_sceptre"
 action = "opheld4 Divine"
 outcome = "unknown"
 status = "unknown"
-impl_gap = "no [opheld4,sos_skull_sceptre] or [opheld4,_category] handler; the client shows 'Divine' and the engine does nothing (rs-engine/src/handlers/opheld.rs:228)"
 needs = "a 2011 source for this outcome"
+impl_gap = "no [opheld4,sos_skull_sceptre] or [opheld4,_category] handler; the client shows 'Divine' and the engine does nothing (rs-engine/src/handlers/opheld.rs:228)"
 sources = []
 
 [[interactions]]
@@ -1140,8 +1226,8 @@ action = "opheld5 Destroy, confirm No"
 outcome = "unknown"
 status = "unknown"
 note = "ours: interface closes, item kept"
-impl = "content/647/scripts/player/scripts/drop.rs2:41"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/drop.rs2:41"
 sources = []
 
 [[interactions]]
@@ -1149,8 +1235,9 @@ id = "sos_skull_sceptre-examine-2"
 element = "obj:sos_skull_sceptre"
 action = "Examine (held, option 10)"
 outcome = "Shows the examine text \"A fragile magical Sceptre.\"."
-sources = ["c.sos_skull_sceptre"]
-status = "settled"
+sources = ["w.sos_skull_sceptre"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -1167,8 +1254,9 @@ id = "sos_skull_sceptre-gexamine"
 element = "obj:sos_skull_sceptre"
 action = "Examine (ground)"
 outcome = "Shows the examine text \"A fragile magical Sceptre.\"."
-sources = ["c.sos_skull_sceptre"]
-status = "settled"
+sources = ["w.sos_skull_sceptre"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -1185,8 +1273,9 @@ id = "sos_skull_sceptre-worn-10"
 element = "obj:sos_skull_sceptre"
 action = "worn Examine (equipment tab, righthand)"
 outcome = "Shows the examine text \"A fragile magical Sceptre.\"."
-sources = ["c.sos_skull_sceptre"]
-status = "settled"
+sources = ["w.sos_skull_sceptre"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]
@@ -1216,8 +1305,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -1227,8 +1316,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -1238,8 +1327,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -1269,17 +1358,18 @@ action = "opheld5 Destroy, confirm No"
 outcome = "unknown"
 status = "unknown"
 note = "ours: interface closes, item kept"
-impl = "content/647/scripts/player/scripts/drop.rs2:41"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/drop.rs2:41"
 sources = []
 
 [[interactions]]
 id = "makinghistory_zamorak_polestaff-examine-2"
 element = "obj:makinghistory_zamorak_polestaff"
 action = "Examine (held, option 10)"
-outcome = "Shows the examine text \"A Zamorak Mjolnir.\"."
-sources = ["c.makinghistory_zamorak_polestaff"]
-status = "settled"
+outcome = "Shows the examine text \"A Zamorak mjolnir.\"."
+sources = ["w.makinghistory_zamorak_polestaff"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -1295,9 +1385,10 @@ impl = "content/647/scripts/player/scripts/pickup.rs2:6"
 id = "makinghistory_zamorak_polestaff-gexamine"
 element = "obj:makinghistory_zamorak_polestaff"
 action = "Examine (ground)"
-outcome = "Shows the examine text \"A Zamorak Mjolnir.\"."
-sources = ["c.makinghistory_zamorak_polestaff"]
-status = "settled"
+outcome = "Shows the examine text \"A Zamorak mjolnir.\"."
+sources = ["w.makinghistory_zamorak_polestaff"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -1313,9 +1404,10 @@ impl = "content/647/scripts/player/scripts/equip.rs2:40"
 id = "makinghistory_zamorak_polestaff-worn-10"
 element = "obj:makinghistory_zamorak_polestaff"
 action = "worn Examine (equipment tab, righthand)"
-outcome = "Shows the examine text \"A Zamorak Mjolnir.\"."
-sources = ["c.makinghistory_zamorak_polestaff"]
-status = "settled"
+outcome = "Shows the examine text \"A Zamorak mjolnir.\"."
+sources = ["w.makinghistory_zamorak_polestaff"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]

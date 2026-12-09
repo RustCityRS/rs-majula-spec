@@ -40,36 +40,67 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Tanner after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "tanner-identity"
 section = "identity"
-claim = "name 'Tanner'; examine 'Manufacturer of fine leathers.'; ops: 1=Talk-to, 3=Trade; size 1; moverestrict indoors"
+claim = "name 'Tanner'; ops: 1=Talk-to, 3=Trade; size 1"
 sources = ["c-tanner"]
 status = "settled"
+
+[[facts]]
+id = "tanner-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): moverestrict indoors"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "tanner-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"Manufacturer of fine leathers.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "tanner-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L1 2934,3284"
-sources = ["c-tanner"]
-status = "settled"
+claim = "Where tanner spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L1 2934,3284"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "advisor_varrock_tannery_shopkeeper-identity"
 section = "identity"
-claim = "name 'Tanner'; examine 'He has a certain bovine aroma.'; ops: 1=Talk-to; size 1"
+claim = "name 'Tanner'; ops: 1=Talk-to; size 1"
 sources = ["c-advisor_varrock_tannery_shopkeeper"]
 status = "settled"
 
 [[facts]]
+id = "advisor_varrock_tannery_shopkeeper-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"He has a certain bovine aroma.\""
+needs = "a 2011 source for the examine text"
+sources = []
+
+[[facts]]
 id = "advisor_varrock_tannery_shopkeeper-spawns"
 section = "spawns"
-claim = "no spawn of advisor_varrock_tannery_shopkeeper in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-advisor_varrock_tannery_shopkeeper"]
-status = "settled"
+claim = "Where advisor_varrock_tannery_shopkeeper spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of advisor_varrock_tannery_shopkeeper in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[interactions]]
 id = "tanner-op1"

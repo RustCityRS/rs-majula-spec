@@ -40,22 +40,33 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Matthias after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "hunting_npc_falconer-identity"
 section = "identity"
-claim = "name 'Matthias'; examine 'He's wearing a single glove; how strange.'; ops: 1=Talk-to, 3=Falconry; size 1"
+claim = "name 'Matthias'; ops: 1=Talk-to, 3=Falconry; size 1"
 sources = ["c-hunting_npc_falconer"]
 status = "settled"
 
 [[facts]]
+id = "hunting_npc_falconer-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"He's wearing a single glove; how strange.\""
+needs = "a 2011 source for the examine text"
+sources = []
+
+[[facts]]
 id = "hunting_npc_falconer-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 2376,3606"
-sources = ["c-hunting_npc_falconer"]
-status = "settled"
+claim = "Where hunting_npc_falconer spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 2376,3606"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "hunting_npc_falconer_nobird-identity"
@@ -67,9 +78,11 @@ status = "settled"
 [[facts]]
 id = "hunting_npc_falconer_nobird-spawns"
 section = "spawns"
-claim = "no spawn of hunting_npc_falconer_nobird in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-hunting_npc_falconer_nobird"]
-status = "settled"
+claim = "Where hunting_npc_falconer_nobird spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of hunting_npc_falconer_nobird in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[interactions]]
 id = "hunting_npc_falconer-op1"

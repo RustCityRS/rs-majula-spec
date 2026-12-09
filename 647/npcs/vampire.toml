@@ -174,7 +174,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Vampire after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -191,9 +191,18 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "vampire-identity"
 section = "identity"
-claim = "name 'Vampire'; examine 'An earth elemental.'; ops: none; size 1"
+claim = "name 'Vampire'; ops: none; size 1"
 sources = ["c-vampire"]
 status = "settled"
+
+[[facts]]
+id = "vampire-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"An earth elemental.\"; the 2011 wiki Vampire lists 1 examine texts and none is this one: \"It looks really hungry! (level 61) / Where did that come from? (level 72) / It looks really hungry. (level 77)\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "vampire-void"
@@ -206,79 +215,186 @@ needs = "a May 2011 source; Void is 634"
 [[facts]]
 id = "vampire-spawns"
 section = "spawns"
-claim = "no spawn of vampire in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-vampire"]
-status = "settled"
+claim = "Where vampire spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of vampire in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "vampire_flyer-identity"
 section = "identity"
-claim = "name 'Vampire'; examine 'Where did that come from?'; ops: 2=Attack; size 1; category vampire; wander 5; max range 7; huntmode cowardly; huntrange 2"
+claim = "name 'Vampire'; ops: 2=Attack; size 1"
 sources = ["c-vampire_flyer"]
 status = "settled"
+
+[[facts]]
+id = "vampire_flyer-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category vampire; wander 5; max range 7; huntmode cowardly; huntrange 2"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "vampire_flyer-examine"
+section = "identity"
+claim = "Examine text \"Where did that come from?\"."
+sources = ["wiki-vampire"]
+status = "single"
+note = "The 2011 wiki writes \"Where did that come from? (level 72)\"; the bracketed end is the wiki's own annotation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "vampire_flyer-combat"
 section = "combat"
-claim = "level 72; hitpoints 500; attack 65; defence 65; strength 70; magic 50; damagetype ^stab_style"
+claim = "level 72"
 sources = ["c-vampire_flyer"]
 status = "settled"
+
+[[facts]]
+id = "vampire_flyer-lp"
+section = "combat"
+claim = "Life points: one of 400, 500, 600 (the wiki page covers several variants)."
+sources = ["wiki-vampire"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 500"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "vampire_flyer-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 65; defence 65; strength 70; magic 50; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "vampire_flyer-anims"
 section = "animations"
-claim = "bas bas_4; attack_anim vamp_claw; defend_anim human_unarmedblock; attack_sound vampire_attack; defend_sound vampire_hit; death_sound vampire_death"
+claim = "bas bas_4"
 sources = ["c-vampire_flyer"]
 status = "settled"
+
+[[facts]]
+id = "vampire_flyer-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim vamp_claw; defend_anim human_unarmedblock; attack_sound vampire_attack; defend_sound vampire_hit; death_sound vampire_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "vampire_flyer-spawns"
 section = "spawns"
-claim = "no spawn of vampire_flyer in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-vampire_flyer"]
-status = "settled"
+claim = "Where vampire_flyer spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of vampire_flyer in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "vampire_juve-identity"
 section = "identity"
-claim = "name 'Vampire'; examine 'A feral vampyre. It looks really hungry!'; ops: 2=Attack; size 1; category vampire; wander 15; max range 30; respawn 50 ticks; huntmode cowardly; huntrange 4"
+claim = "name 'Vampire'; ops: 2=Attack; size 1"
 sources = ["c-vampire_juve"]
 status = "settled"
+
+[[facts]]
+id = "vampire_juve-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category vampire; wander 15; max range 30; respawn 50 ticks; huntmode cowardly; huntrange 4"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "vampire_juve-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A feral vampyre. It looks really hungry!\"; the 2011 wiki Vampire lists 1 examine texts and none is this one: \"It looks really hungry! (level 61) / Where did that come from? (level 72) / It looks really hungry. (level 77)\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "vampire_juve-combat"
 section = "combat"
-claim = "level 61; hitpoints 400; attack 55; defence 55; strength 60; magic 40; damagetype ^stab_style"
+claim = "level 61"
 sources = ["c-vampire_juve"]
 status = "settled"
+
+[[facts]]
+id = "vampire_juve-lp"
+section = "combat"
+claim = "Life points: one of 400, 500, 600 (the wiki page covers several variants)."
+sources = ["wiki-vampire"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 400"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "vampire_juve-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 55; defence 55; strength 60; magic 40; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "vampire_juve-anims"
 section = "animations"
-claim = "bas bas_4; attack_anim vamp_claw; defend_anim human_unarmedblock; death_anim human_death; attack_sound vampire_attack; defend_sound steel_mail; death_sound vampire_death"
+claim = "bas bas_4"
 sources = ["c-vampire_juve"]
 status = "settled"
+
+[[facts]]
+id = "vampire_juve-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim vamp_claw; defend_anim human_unarmedblock; death_anim human_death; attack_sound vampire_attack; defend_sound steel_mail; death_sound vampire_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "vampire_juve-spawns"
 section = "spawns"
-claim = "23 spawn(s) in maps/n*.jm2 (level x,z): L0 3458,3225; L0 3459,3229; L0 3459,3234; L0 3460,3231; L0 3461,3236; L0 3462,3240; L0 3585,3478; L0 3586,3480; L0 3586,3496; L0 3592,3477; L0 3593,3458; L0 3593,3508; L0 3595,3491; L0 3597,3479; L0 3607,3466; L0 3617,3477; L0 3618,3514; L0 3631,3471; L0 3631,3499; L0 3632,3459; L0 3632,3475; L0 3638,3472; L0 3646,3467"
-sources = ["c-vampire_juve"]
-status = "settled"
+claim = "Where vampire_juve spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 23 spawn(s) in our maps/n*.jm2 (level x,z): L0 3458,3225; L0 3459,3229; L0 3459,3234; L0 3460,3231; L0 3461,3236; L0 3462,3240; L0 3585,3478; L0 3586,3480; L0 3586,3496; L0 3592,3477; L0 3593,3458; L0 3593,3508; L0 3595,3491; L0 3597,3479; L0 3607,3466; L0 3617,3477; L0 3618,3514; L0 3631,3471; L0 3631,3499; L0 3632,3459; L0 3632,3475; L0 3638,3472; L0 3646,3467"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "vampire_6214-identity"
 section = "identity"
-claim = "name 'Vampire'; examine 'It looks really hungry.'; ops: 2=Attack; size 1"
+claim = "name 'Vampire'; ops: 2=Attack; size 1"
 sources = ["c-vampire_6214"]
 status = "settled"
 
 [[facts]]
+id = "vampire_6214-examine"
+section = "identity"
+claim = "Examine text \"It looks really hungry.\"."
+sources = ["wiki-vampire"]
+status = "single"
+note = "The 2011 wiki writes \"It looks really hungry. (level 77)\"; the bracketed end is the wiki's own annotation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "vampire_6214-spawns"
 section = "spawns"
-claim = "13 spawn(s) in maps/n*.jm2 (level x,z): L2 2829,5330; L2 2853,5327; L2 2854,5347; L2 2862,5292; L2 2878,5286; L2 2880,5318; L2 2880,5332; L2 2885,5312; L2 2888,5320; L2 2894,5325; L2 2898,5312; L2 2950,5272; L2 2954,5275"
-sources = ["c-vampire_6214"]
-status = "settled"
+claim = "Where vampire_6214 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 13 spawn(s) in our maps/n*.jm2 (level x,z): L2 2829,5330; L2 2853,5327; L2 2854,5347; L2 2862,5292; L2 2878,5286; L2 2880,5318; L2 2880,5332; L2 2885,5312; L2 2888,5320; L2 2894,5325; L2 2898,5312; L2 2950,5272; L2 2954,5275"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "vampire_flyer-op2"

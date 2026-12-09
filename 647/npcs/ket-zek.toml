@@ -151,15 +151,24 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Ket-Zek after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "tzhaar_fightcave_swarm_5a-identity"
 section = "identity"
-claim = "name 'Ket-Zek'; examine 'Good doggy-lizard-thing...'; ops: 2=Attack; size 5"
+claim = "name 'Ket-Zek'; ops: 2=Attack; size 5"
 sources = ["c-tzhaar_fightcave_swarm_5a"]
 status = "settled"
+
+[[facts]]
+id = "tzhaar_fightcave_swarm_5a-examine"
+section = "identity"
+claim = "Examine text \"That's one hot dog!\"."
+sources = ["wiki-ket-zek"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"Good doggy-lizard-thing...\"; the 2011 wiki writes \"That's one hot dog!\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "tzhaar_fightcave_swarm_5a-anims"
@@ -167,14 +176,24 @@ section = "animations"
 claim = "bas bas_477"
 sources = ["c-tzhaar_fightcave_swarm_5a"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2046; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2046; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2046 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "tzhaar_fightcave_swarm_5a-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2046; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2046; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2046 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "tzhaar_fightcave_swarm_5a-spawns"
 section = "spawns"
-claim = "no spawn of tzhaar_fightcave_swarm_5a in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-tzhaar_fightcave_swarm_5a"]
-status = "settled"
+claim = "Where tzhaar_fightcave_swarm_5a spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of tzhaar_fightcave_swarm_5a in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "tzhaar_fightcave_swarm_5b-identity"
@@ -184,19 +203,38 @@ sources = ["c-tzhaar_fightcave_swarm_5b"]
 status = "settled"
 
 [[facts]]
+id = "tzhaar_fightcave_swarm_5b-examine"
+section = "identity"
+claim = "Examine text \"That's one hot dog!\"."
+sources = ["wiki-ket-zek"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "tzhaar_fightcave_swarm_5b-anims"
 section = "animations"
 claim = "bas bas_477"
 sources = ["c-tzhaar_fightcave_swarm_5b"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2046; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2046; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2046 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "tzhaar_fightcave_swarm_5b-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2046; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2046; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2046 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "tzhaar_fightcave_swarm_5b-spawns"
 section = "spawns"
-claim = "no spawn of tzhaar_fightcave_swarm_5b in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-tzhaar_fightcave_swarm_5b"]
-status = "settled"
+claim = "Where tzhaar_fightcave_swarm_5b spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of tzhaar_fightcave_swarm_5b in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[interactions]]
 id = "tzhaar_fightcave_swarm_5a-op2"

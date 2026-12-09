@@ -151,7 +151,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Crocodile after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -168,9 +168,17 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "crocodile-identity"
 section = "identity"
-claim = "name 'Crocodile'; examine 'Never smile at a...'; ops: 2=Attack; size 2"
+claim = "name 'Crocodile'; ops: 2=Attack; size 2"
 sources = ["c-crocodile"]
 status = "settled"
+
+[[facts]]
+id = "crocodile-examine"
+section = "identity"
+claim = "Examine text \"Never smile at a...\"."
+sources = ["wiki-crocodile"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "crocodile-anims"
@@ -178,14 +186,24 @@ section = "animations"
 claim = "bas bas_247"
 sources = ["c-crocodile"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1762; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1762; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1762 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "crocodile-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1762; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1762; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1762 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "crocodile-spawns"
 section = "spawns"
-claim = "28 spawn(s) in maps/n*.jm2 (level x,z): L0 3251,2837; L0 3252,2831; L0 3253,2843; L0 3253,2885; L0 3254,2870; L0 3255,2851; L0 3255,2859; L0 3257,2892; L0 3276,2828; L0 3276,2835; L0 3276,2870; L0 3276,2876; L0 3279,2839; L0 3279,2881; L0 3280,2824; L0 3284,2837; L0 3284,2866; L0 3284,2884; L0 3292,2845; L0 3296,2920; L0 3300,2922; L0 3300,2930; L0 3301,2899; L0 3305,2926; L0 3308,2898; L0 3311,2929; L0 3322,2905; L0 3325,2904"
-sources = ["c-crocodile"]
-status = "settled"
+claim = "Where crocodile spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 28 spawn(s) in our maps/n*.jm2 (level x,z): L0 3251,2837; L0 3252,2831; L0 3253,2843; L0 3253,2885; L0 3254,2870; L0 3255,2851; L0 3255,2859; L0 3257,2892; L0 3276,2828; L0 3276,2835; L0 3276,2870; L0 3276,2876; L0 3279,2839; L0 3279,2881; L0 3280,2824; L0 3284,2837; L0 3284,2866; L0 3284,2884; L0 3292,2845; L0 3296,2920; L0 3300,2922; L0 3300,2930; L0 3301,2899; L0 3305,2926; L0 3308,2898; L0 3311,2929; L0 3322,2905; L0 3325,2904"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "crocodile_6779-identity"
@@ -195,19 +213,38 @@ sources = ["c-crocodile_6779"]
 status = "settled"
 
 [[facts]]
+id = "crocodile_6779-examine"
+section = "identity"
+claim = "Examine text \"Never smile at a...\"."
+sources = ["wiki-crocodile"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "crocodile_6779-anims"
 section = "animations"
 claim = "bas bas_247"
 sources = ["c-crocodile_6779"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1762; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1762; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1762 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "crocodile_6779-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1762; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1762; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1762 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "crocodile_6779-spawns"
 section = "spawns"
-claim = "17 spawn(s) in maps/n*.jm2 (level x,z): L0 3337,2762; L0 3340,2767; L0 3345,2763; L0 3350,2766; L0 3352,2761; L0 3356,2769; L0 3358,2758; L0 3359,2763; L0 3365,2769; L0 3368,2764; L0 3375,2762; L0 3392,2759; L0 3408,2763; L0 3410,2786; L0 3420,2778; L0 3427,2792; L0 3429,2802"
-sources = ["c-crocodile_6779"]
-status = "settled"
+claim = "Where crocodile_6779 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 17 spawn(s) in our maps/n*.jm2 (level x,z): L0 3337,2762; L0 3340,2767; L0 3345,2763; L0 3350,2766; L0 3352,2761; L0 3356,2769; L0 3358,2758; L0 3359,2763; L0 3365,2769; L0 3368,2764; L0 3375,2762; L0 3392,2759; L0 3408,2763; L0 3410,2786; L0 3420,2778; L0 3427,2792; L0 3429,2802; rs-pack also packs the n group of square(s) 53_43 into the client maps archive (listed in pack/map.pack), and those group ids come from the 2011 cache index, but the text was committed in the 647 import and is not checked against the 2011 data"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "crocodile-op2"

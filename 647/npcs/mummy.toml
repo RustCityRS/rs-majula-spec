@@ -264,7 +264,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Mummy after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -281,30 +281,68 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "pattern_mummy_desk-identity"
 section = "identity"
-claim = "name 'Mummy'; examine 'If the mummy is at school, where are the kids?'; ops: none; size 2; wander 0; huntmode cowardly; huntrange 1"
+claim = "name 'Mummy'; ops: none; size 2"
 sources = ["c-pattern_mummy_desk"]
 status = "settled"
+
+[[facts]]
+id = "pattern_mummy_desk-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0; huntmode cowardly; huntrange 1"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "pattern_mummy_desk-examine"
+section = "identity"
+claim = "Examine text \"See article\"."
+sources = ["wiki-mummy"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"If the mummy is at school, where are the kids?\"; the 2011 wiki writes \"See article\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "pattern_mummy_desk-anims"
 section = "animations"
-claim = "bas bas_678; attack_anim mummy_attack; defend_anim mummy_block; death_anim mummy_death; attack_sound mummy_attack; defend_sound mummy_hit; death_sound mummy_death"
+claim = "bas bas_678"
 sources = ["c-pattern_mummy_desk"]
 status = "settled"
+
+[[facts]]
+id = "pattern_mummy_desk-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim mummy_attack; defend_anim mummy_block; death_anim mummy_death; attack_sound mummy_attack; defend_sound mummy_hit; death_sound mummy_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "pattern_mummy_desk-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 1887,5026"
-sources = ["c-pattern_mummy_desk"]
-status = "settled"
+claim = "Where pattern_mummy_desk spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 1887,5026"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "deserttreasure_mummy_1-identity"
 section = "identity"
-claim = "name 'Mummy'; examine 'Highly flammable!'; ops: 2=Attack; size 1"
+claim = "name 'Mummy'; ops: 2=Attack; size 1"
 sources = ["c-deserttreasure_mummy_1"]
 status = "settled"
+
+[[facts]]
+id = "deserttreasure_mummy_1-examine"
+section = "identity"
+claim = "Examine text \"See article\"."
+sources = ["wiki-mummy"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"Highly flammable!\"; the 2011 wiki writes \"See article\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "deserttreasure_mummy_1-anims"
@@ -312,21 +350,40 @@ section = "animations"
 claim = "bas bas_244"
 sources = ["c-deserttreasure_mummy_1"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1286; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1286; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1286 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "deserttreasure_mummy_1-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1286; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1286; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1286 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "deserttreasure_mummy_1-spawns"
 section = "spawns"
-claim = "no spawn of deserttreasure_mummy_1 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-deserttreasure_mummy_1"]
-status = "settled"
+claim = "Where deserttreasure_mummy_1 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of deserttreasure_mummy_1 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "deserttreasure_mummy_2-identity"
 section = "identity"
-claim = "name 'Mummy'; examine 'A tightly-wrapped monster.'; ops: 2=Attack; size 1"
+claim = "name 'Mummy'; ops: 2=Attack; size 1"
 sources = ["c-deserttreasure_mummy_2"]
 status = "settled"
+
+[[facts]]
+id = "deserttreasure_mummy_2-examine"
+section = "identity"
+claim = "Examine text \"See article\"."
+sources = ["wiki-mummy"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A tightly-wrapped monster.\"; the 2011 wiki writes \"See article\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "deserttreasure_mummy_2-anims"
@@ -334,21 +391,40 @@ section = "animations"
 claim = "bas bas_244"
 sources = ["c-deserttreasure_mummy_2"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1286; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1286; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1286 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "deserttreasure_mummy_2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1286; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1286; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1286 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "deserttreasure_mummy_2-spawns"
 section = "spawns"
-claim = "no spawn of deserttreasure_mummy_2 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-deserttreasure_mummy_2"]
-status = "settled"
+claim = "Where deserttreasure_mummy_2 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of deserttreasure_mummy_2 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "deserttreasure_mummy_3-identity"
 section = "identity"
-claim = "name 'Mummy'; examine 'Spooky, bandaged dead dude.'; ops: 2=Attack; size 1"
+claim = "name 'Mummy'; ops: 2=Attack; size 1"
 sources = ["c-deserttreasure_mummy_3"]
 status = "settled"
+
+[[facts]]
+id = "deserttreasure_mummy_3-examine"
+section = "identity"
+claim = "Examine text \"See article\"."
+sources = ["wiki-mummy"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"Spooky, bandaged dead dude.\"; the 2011 wiki writes \"See article\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "deserttreasure_mummy_3-anims"
@@ -356,21 +432,40 @@ section = "animations"
 claim = "bas bas_244"
 sources = ["c-deserttreasure_mummy_3"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1286; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1286; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1286 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "deserttreasure_mummy_3-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1286; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1286; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1286 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "deserttreasure_mummy_3-spawns"
 section = "spawns"
-claim = "no spawn of deserttreasure_mummy_3 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-deserttreasure_mummy_3"]
-status = "settled"
+claim = "Where deserttreasure_mummy_3 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of deserttreasure_mummy_3 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "deserttreasure_mummy_4-identity"
 section = "identity"
-claim = "name 'Mummy'; examine 'A victim of poor first aid.'; ops: 2=Attack; size 1"
+claim = "name 'Mummy'; ops: 2=Attack; size 1"
 sources = ["c-deserttreasure_mummy_4"]
 status = "settled"
+
+[[facts]]
+id = "deserttreasure_mummy_4-examine"
+section = "identity"
+claim = "Examine text \"See article\"."
+sources = ["wiki-mummy"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A victim of poor first aid.\"; the 2011 wiki writes \"See article\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "deserttreasure_mummy_4-anims"
@@ -378,21 +473,40 @@ section = "animations"
 claim = "bas bas_244"
 sources = ["c-deserttreasure_mummy_4"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1286; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1286; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1286 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "deserttreasure_mummy_4-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1286; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1286; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1286 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "deserttreasure_mummy_4-spawns"
 section = "spawns"
-claim = "no spawn of deserttreasure_mummy_4 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-deserttreasure_mummy_4"]
-status = "settled"
+claim = "Where deserttreasure_mummy_4 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of deserttreasure_mummy_4 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "deserttreasure_mummy_5-identity"
 section = "identity"
-claim = "name 'Mummy'; examine 'But who's the daddy?'; ops: 2=Attack; size 1"
+claim = "name 'Mummy'; ops: 2=Attack; size 1"
 sources = ["c-deserttreasure_mummy_5"]
 status = "settled"
+
+[[facts]]
+id = "deserttreasure_mummy_5-examine"
+section = "identity"
+claim = "Examine text \"See article\"."
+sources = ["wiki-mummy"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"But who's the daddy?\"; the 2011 wiki writes \"See article\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "deserttreasure_mummy_5-anims"
@@ -400,21 +514,40 @@ section = "animations"
 claim = "bas bas_244"
 sources = ["c-deserttreasure_mummy_5"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1286; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1286; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1286 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "deserttreasure_mummy_5-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1286; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1286; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1286 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "deserttreasure_mummy_5-spawns"
 section = "spawns"
-claim = "no spawn of deserttreasure_mummy_5 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-deserttreasure_mummy_5"]
-status = "settled"
+claim = "Where deserttreasure_mummy_5 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of deserttreasure_mummy_5 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "deserttreasure_mummy_2_on_fire-identity"
 section = "identity"
-claim = "name 'Mummy'; examine 'Spooky, bandaged dead dude.'; ops: 2=Attack; size 1"
+claim = "name 'Mummy'; ops: 2=Attack; size 1"
 sources = ["c-deserttreasure_mummy_2_on_fire"]
 status = "settled"
+
+[[facts]]
+id = "deserttreasure_mummy_2_on_fire-examine"
+section = "identity"
+claim = "Examine text \"See article\"."
+sources = ["wiki-mummy"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"Spooky, bandaged dead dude.\"; the 2011 wiki writes \"See article\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "deserttreasure_mummy_2_on_fire-anims"
@@ -422,21 +555,40 @@ section = "animations"
 claim = "bas bas_244"
 sources = ["c-deserttreasure_mummy_2_on_fire"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1286; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1286; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1286 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "deserttreasure_mummy_2_on_fire-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1286; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1286; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1286 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "deserttreasure_mummy_2_on_fire-spawns"
 section = "spawns"
-claim = "no spawn of deserttreasure_mummy_2_on_fire in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-deserttreasure_mummy_2_on_fire"]
-status = "settled"
+claim = "Where deserttreasure_mummy_2_on_fire spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of deserttreasure_mummy_2_on_fire in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "deserttreasure_mummy_3_on_fire-identity"
 section = "identity"
-claim = "name 'Mummy'; examine 'Spooky, bandaged dead dude.'; ops: 2=Attack; size 1"
+claim = "name 'Mummy'; ops: 2=Attack; size 1"
 sources = ["c-deserttreasure_mummy_3_on_fire"]
 status = "settled"
+
+[[facts]]
+id = "deserttreasure_mummy_3_on_fire-examine"
+section = "identity"
+claim = "Examine text \"See article\"."
+sources = ["wiki-mummy"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"Spooky, bandaged dead dude.\"; the 2011 wiki writes \"See article\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "deserttreasure_mummy_3_on_fire-anims"
@@ -444,21 +596,40 @@ section = "animations"
 claim = "bas bas_244"
 sources = ["c-deserttreasure_mummy_3_on_fire"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1286; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1286; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1286 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "deserttreasure_mummy_3_on_fire-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1286; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1286; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1286 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "deserttreasure_mummy_3_on_fire-spawns"
 section = "spawns"
-claim = "no spawn of deserttreasure_mummy_3_on_fire in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-deserttreasure_mummy_3_on_fire"]
-status = "settled"
+claim = "Where deserttreasure_mummy_3_on_fire spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of deserttreasure_mummy_3_on_fire in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "deserttreasure_mummy_4_on_fire-identity"
 section = "identity"
-claim = "name 'Mummy'; examine 'A victim of poor first aid.'; ops: 2=Attack; size 1"
+claim = "name 'Mummy'; ops: 2=Attack; size 1"
 sources = ["c-deserttreasure_mummy_4_on_fire"]
 status = "settled"
+
+[[facts]]
+id = "deserttreasure_mummy_4_on_fire-examine"
+section = "identity"
+claim = "Examine text \"See article\"."
+sources = ["wiki-mummy"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A victim of poor first aid.\"; the 2011 wiki writes \"See article\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "deserttreasure_mummy_4_on_fire-anims"
@@ -466,21 +637,40 @@ section = "animations"
 claim = "bas bas_244"
 sources = ["c-deserttreasure_mummy_4_on_fire"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1286; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1286; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1286 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "deserttreasure_mummy_4_on_fire-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1286; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1286; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1286 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "deserttreasure_mummy_4_on_fire-spawns"
 section = "spawns"
-claim = "no spawn of deserttreasure_mummy_4_on_fire in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-deserttreasure_mummy_4_on_fire"]
-status = "settled"
+claim = "Where deserttreasure_mummy_4_on_fire spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of deserttreasure_mummy_4_on_fire in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "deserttreasure_mummy_5_on_fire-identity"
 section = "identity"
-claim = "name 'Mummy'; examine 'But who's the daddy?'; ops: 2=Attack; size 1"
+claim = "name 'Mummy'; ops: 2=Attack; size 1"
 sources = ["c-deserttreasure_mummy_5_on_fire"]
 status = "settled"
+
+[[facts]]
+id = "deserttreasure_mummy_5_on_fire-examine"
+section = "identity"
+claim = "Examine text \"See article\"."
+sources = ["wiki-mummy"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"But who's the daddy?\"; the 2011 wiki writes \"See article\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "deserttreasure_mummy_5_on_fire-anims"
@@ -488,21 +678,40 @@ section = "animations"
 claim = "bas bas_244"
 sources = ["c-deserttreasure_mummy_5_on_fire"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1286; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1286; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1286 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "deserttreasure_mummy_5_on_fire-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1286; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1286; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1286 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "deserttreasure_mummy_5_on_fire-spawns"
 section = "spawns"
-claim = "no spawn of deserttreasure_mummy_5_on_fire in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-deserttreasure_mummy_5_on_fire"]
-status = "settled"
+claim = "Where deserttreasure_mummy_5_on_fire spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of deserttreasure_mummy_5_on_fire in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "ics_little_mummy_1-identity"
 section = "identity"
-claim = "name 'Mummy'; examine 'This mummy looks like it means business!'; ops: 2=Attack; size 1"
+claim = "name 'Mummy'; ops: 2=Attack; size 1"
 sources = ["c-ics_little_mummy_1"]
 status = "settled"
+
+[[facts]]
+id = "ics_little_mummy_1-examine"
+section = "identity"
+claim = "Examine text \"See article\"."
+sources = ["wiki-mummy"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"This mummy looks like it means business!\"; the 2011 wiki writes \"See article\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "ics_little_mummy_1-anims"
@@ -510,14 +719,24 @@ section = "animations"
 claim = "bas bas_774"
 sources = ["c-ics_little_mummy_1"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1286; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1286; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1286 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "ics_little_mummy_1-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1286; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1286; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1286 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "ics_little_mummy_1-spawns"
 section = "spawns"
-claim = "no spawn of ics_little_mummy_1 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-ics_little_mummy_1"]
-status = "settled"
+claim = "Where ics_little_mummy_1 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of ics_little_mummy_1 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "ics_little_mummy_2-identity"
@@ -527,19 +746,38 @@ sources = ["c-ics_little_mummy_2"]
 status = "settled"
 
 [[facts]]
+id = "ics_little_mummy_2-examine"
+section = "identity"
+claim = "Examine text \"See article\"."
+sources = ["wiki-mummy"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "ics_little_mummy_2-anims"
 section = "animations"
 claim = "bas bas_774"
 sources = ["c-ics_little_mummy_2"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1286; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1286; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1286 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "ics_little_mummy_2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1286; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1286; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1286 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "ics_little_mummy_2-spawns"
 section = "spawns"
-claim = "no spawn of ics_little_mummy_2 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-ics_little_mummy_2"]
-status = "settled"
+claim = "Where ics_little_mummy_2 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of ics_little_mummy_2 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "ics_little_mummy_3-identity"
@@ -549,19 +787,38 @@ sources = ["c-ics_little_mummy_3"]
 status = "settled"
 
 [[facts]]
+id = "ics_little_mummy_3-examine"
+section = "identity"
+claim = "Examine text \"See article\"."
+sources = ["wiki-mummy"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "ics_little_mummy_3-anims"
 section = "animations"
 claim = "bas bas_774"
 sources = ["c-ics_little_mummy_3"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1286; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1286; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1286 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "ics_little_mummy_3-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1286; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1286; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1286 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "ics_little_mummy_3-spawns"
 section = "spawns"
-claim = "no spawn of ics_little_mummy_3 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-ics_little_mummy_3"]
-status = "settled"
+claim = "Where ics_little_mummy_3 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of ics_little_mummy_3 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "ics_little_mummy_4-identity"
@@ -571,19 +828,38 @@ sources = ["c-ics_little_mummy_4"]
 status = "settled"
 
 [[facts]]
+id = "ics_little_mummy_4-examine"
+section = "identity"
+claim = "Examine text \"See article\"."
+sources = ["wiki-mummy"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "ics_little_mummy_4-anims"
 section = "animations"
 claim = "bas bas_774"
 sources = ["c-ics_little_mummy_4"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1286; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1286; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1286 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "ics_little_mummy_4-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1286; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1286; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1286 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "ics_little_mummy_4-spawns"
 section = "spawns"
-claim = "no spawn of ics_little_mummy_4 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-ics_little_mummy_4"]
-status = "settled"
+claim = "Where ics_little_mummy_4 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of ics_little_mummy_4 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "ics_little_mummy_5-identity"
@@ -593,19 +869,38 @@ sources = ["c-ics_little_mummy_5"]
 status = "settled"
 
 [[facts]]
+id = "ics_little_mummy_5-examine"
+section = "identity"
+claim = "Examine text \"See article\"."
+sources = ["wiki-mummy"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "ics_little_mummy_5-anims"
 section = "animations"
 claim = "bas bas_774"
 sources = ["c-ics_little_mummy_5"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1286; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1286; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1286 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "ics_little_mummy_5-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1286; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1286; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1286 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "ics_little_mummy_5-spawns"
 section = "spawns"
-claim = "no spawn of ics_little_mummy_5 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-ics_little_mummy_5"]
-status = "settled"
+claim = "Where ics_little_mummy_5 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of ics_little_mummy_5 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "scab_mummy_2-identity"
@@ -615,19 +910,38 @@ sources = ["c-scab_mummy_2"]
 status = "settled"
 
 [[facts]]
+id = "scab_mummy_2-examine"
+section = "identity"
+claim = "Examine text \"See article\"."
+sources = ["wiki-mummy"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "scab_mummy_2-anims"
 section = "animations"
 claim = "bas bas_244"
 sources = ["c-scab_mummy_2"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1286; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1286; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1286 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "scab_mummy_2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1286; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1286; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1286 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "scab_mummy_2-spawns"
 section = "spawns"
-claim = "2 spawn(s) in maps/n*.jm2 (level x,z): L1 3061,4672; L1 3381,2816"
-sources = ["c-scab_mummy_2"]
-status = "settled"
+claim = "Where scab_mummy_2 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 2 spawn(s) in our maps/n*.jm2 (level x,z): L1 3061,4672; L1 3381,2816"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "scab_mummy_3-identity"
@@ -637,19 +951,38 @@ sources = ["c-scab_mummy_3"]
 status = "settled"
 
 [[facts]]
+id = "scab_mummy_3-examine"
+section = "identity"
+claim = "Examine text \"See article\"."
+sources = ["wiki-mummy"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "scab_mummy_3-anims"
 section = "animations"
 claim = "bas bas_244"
 sources = ["c-scab_mummy_3"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1286; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1286; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1286 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "scab_mummy_3-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1286; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1286; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1286 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "scab_mummy_3-spawns"
 section = "spawns"
-claim = "2 spawn(s) in maps/n*.jm2 (level x,z): L1 3066,4680; L1 3386,2824"
-sources = ["c-scab_mummy_3"]
-status = "settled"
+claim = "Where scab_mummy_3 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 2 spawn(s) in our maps/n*.jm2 (level x,z): L1 3066,4680; L1 3386,2824"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "scab_mummy_4-identity"
@@ -659,19 +992,38 @@ sources = ["c-scab_mummy_4"]
 status = "settled"
 
 [[facts]]
+id = "scab_mummy_4-examine"
+section = "identity"
+claim = "Examine text \"See article\"."
+sources = ["wiki-mummy"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "scab_mummy_4-anims"
 section = "animations"
 claim = "bas bas_244"
 sources = ["c-scab_mummy_4"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1286; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1286; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1286 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "scab_mummy_4-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1286; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1286; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1286 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "scab_mummy_4-spawns"
 section = "spawns"
-claim = "2 spawn(s) in maps/n*.jm2 (level x,z): L1 3062,4676; L1 3382,2820"
-sources = ["c-scab_mummy_4"]
-status = "settled"
+claim = "Where scab_mummy_4 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 2 spawn(s) in our maps/n*.jm2 (level x,z): L1 3062,4676; L1 3382,2820"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "scab_mummy_5-identity"
@@ -681,19 +1033,38 @@ sources = ["c-scab_mummy_5"]
 status = "settled"
 
 [[facts]]
+id = "scab_mummy_5-examine"
+section = "identity"
+claim = "Examine text \"See article\"."
+sources = ["wiki-mummy"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "scab_mummy_5-anims"
 section = "animations"
 claim = "bas bas_244"
 sources = ["c-scab_mummy_5"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1286; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1286; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1286 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "scab_mummy_5-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1286; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1286; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1286 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "scab_mummy_5-spawns"
 section = "spawns"
-claim = "2 spawn(s) in maps/n*.jm2 (level x,z): L1 3064,4678; L1 3384,2822"
-sources = ["c-scab_mummy_5"]
-status = "settled"
+claim = "Where scab_mummy_5 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 2 spawn(s) in our maps/n*.jm2 (level x,z): L1 3064,4678; L1 3384,2822"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "scab_mummy_2_on_fire-identity"
@@ -703,19 +1074,38 @@ sources = ["c-scab_mummy_2_on_fire"]
 status = "settled"
 
 [[facts]]
+id = "scab_mummy_2_on_fire-examine"
+section = "identity"
+claim = "Examine text \"See article\"."
+sources = ["wiki-mummy"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "scab_mummy_2_on_fire-anims"
 section = "animations"
 claim = "bas bas_244"
 sources = ["c-scab_mummy_2_on_fire"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1286; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1286; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1286 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "scab_mummy_2_on_fire-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1286; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1286; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1286 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "scab_mummy_2_on_fire-spawns"
 section = "spawns"
-claim = "no spawn of scab_mummy_2_on_fire in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-scab_mummy_2_on_fire"]
-status = "settled"
+claim = "Where scab_mummy_2_on_fire spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of scab_mummy_2_on_fire in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "scab_mummy_3_on_fire-identity"
@@ -725,19 +1115,38 @@ sources = ["c-scab_mummy_3_on_fire"]
 status = "settled"
 
 [[facts]]
+id = "scab_mummy_3_on_fire-examine"
+section = "identity"
+claim = "Examine text \"See article\"."
+sources = ["wiki-mummy"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "scab_mummy_3_on_fire-anims"
 section = "animations"
 claim = "bas bas_244"
 sources = ["c-scab_mummy_3_on_fire"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1286; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1286; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1286 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "scab_mummy_3_on_fire-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1286; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1286; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1286 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "scab_mummy_3_on_fire-spawns"
 section = "spawns"
-claim = "no spawn of scab_mummy_3_on_fire in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-scab_mummy_3_on_fire"]
-status = "settled"
+claim = "Where scab_mummy_3_on_fire spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of scab_mummy_3_on_fire in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "scab_mummy_4_on_fire-identity"
@@ -747,19 +1156,38 @@ sources = ["c-scab_mummy_4_on_fire"]
 status = "settled"
 
 [[facts]]
+id = "scab_mummy_4_on_fire-examine"
+section = "identity"
+claim = "Examine text \"See article\"."
+sources = ["wiki-mummy"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "scab_mummy_4_on_fire-anims"
 section = "animations"
 claim = "bas bas_244"
 sources = ["c-scab_mummy_4_on_fire"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1286; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1286; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1286 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "scab_mummy_4_on_fire-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1286; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1286; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1286 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "scab_mummy_4_on_fire-spawns"
 section = "spawns"
-claim = "no spawn of scab_mummy_4_on_fire in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-scab_mummy_4_on_fire"]
-status = "settled"
+claim = "Where scab_mummy_4_on_fire spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of scab_mummy_4_on_fire in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "scab_mummy_5_on_fire-identity"
@@ -769,19 +1197,38 @@ sources = ["c-scab_mummy_5_on_fire"]
 status = "settled"
 
 [[facts]]
+id = "scab_mummy_5_on_fire-examine"
+section = "identity"
+claim = "Examine text \"See article\"."
+sources = ["wiki-mummy"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "scab_mummy_5_on_fire-anims"
 section = "animations"
 claim = "bas bas_244"
 sources = ["c-scab_mummy_5_on_fire"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1286; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1286; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1286 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "scab_mummy_5_on_fire-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1286; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1286; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1286 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "scab_mummy_5_on_fire-spawns"
 section = "spawns"
-claim = "22 spawn(s) in maps/n*.jm2 (level x,z): L0 3146,5476; L0 3162,5478; L0 3167,5459; L0 3201,9293; L0 3205,9303; L0 3206,9328; L0 3207,9310; L0 3211,9284; L0 3220,9289; L0 3224,9334; L0 3249,9286; L0 3251,9303; L0 3252,9327; L0 3252,9332; L0 3255,9315; L0 3261,9296; L0 3261,9306; L1 2764,4944; L1 2796,4976; L1 2798,4950; L1 2806,4939; L2 2832,4959"
-sources = ["c-scab_mummy_5_on_fire"]
-status = "settled"
+claim = "Where scab_mummy_5_on_fire spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 22 spawn(s) in our maps/n*.jm2 (level x,z): L0 3146,5476; L0 3162,5478; L0 3167,5459; L0 3201,9293; L0 3205,9303; L0 3206,9328; L0 3207,9310; L0 3211,9284; L0 3220,9289; L0 3224,9334; L0 3249,9286; L0 3251,9303; L0 3252,9327; L0 3252,9332; L0 3255,9315; L0 3261,9296; L0 3261,9306; L1 2764,4944; L1 2796,4976; L1 2798,4950; L1 2806,4939; L2 2832,4959"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "deserttreasure_mummy_1-op2"

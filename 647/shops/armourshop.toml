@@ -44,26 +44,46 @@ url = "https://web.archive.org/web/20110104001321/http://www.runescape.com/kbase
 [[facts]]
 id = "inv"
 section = "identity"
-claim = "Shop inv 'armourshop': 15 stock lines, size 15, specialist (allstock=no: buys only its own stock lines), restock=yes, scope=temp."
+claim = "Shop inv 'armourshop': size 15."
 sources = ["cache-inv-armourshop"]
 status = "settled"
 note = "cache: content/647/scripts/_unpack/all.inv:23"
 
 [[facts]]
+id = "general"
+section = "identity"
+claim = "Specialist shop: buys only what it stocks (2011 wiki infobox general=no)."
+sources = ["wiki-horviksarmourshop-537357"]
+status = "single"
+needs = "a second dated source (RuneHQ via Wayback, a 2011 recording of selling an unstocked item here)"
+note = "647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:23 allstock=no agrees."
+
+[[facts]]
+id = "restock"
+section = "identity"
+claim = "How fast the stock refills after a player buys or sells."
+status = "unknown"
+needs = "a dated 2011 recording timing a restock, or a 2011 page giving the rate"
+note = "647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:23 restock=yes."
+sources = []
+
+[[facts]]
 id = "personalised"
 section = "identity"
 claim = "Stock is personalised: each player has their own copy, and a bought or sold item changes only that player's stock (since 2 September 2009)."
-sources = ["cache-inv-armourshop", "wiki-shop-553252"]
-status = "settled"
-note = "cache content/647/scripts/_unpack/all.inv:23 block: scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
+sources = ["wiki-shop-553252"]
+status = "single"
+needs = "a second dated source (a 2011 recording of two players at one shop)"
+note = "Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\" 647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:23 scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy."
 
 [[facts]]
 id = "currency"
 section = "identity"
 claim = "Currency: coins."
-sources = ["cache-inv-armourshop"]
-status = "settled"
-note = "Ours: %shop_currency = coins (content/647/scripts/shop/scripts/shop.rs2:43); no shop here pays in another currency."
+sources = ["wiki-horviksarmourshop-537357"]
+status = "single"
+needs = "a 2011 recording of this shop's window"
+note = "The 2011 wiki page's StoreLine prices are coin values and the page names no other currency. Ours: %shop_currency = coins (content/647/scripts/shop/scripts/shop.rs2:43)."
 
 [[facts]]
 id = "wiki-identity"
@@ -76,154 +96,172 @@ needs = "a second dated source (RuneHQ via Wayback, a 2011 recording of the shop
 [[facts]]
 id = "provenance"
 section = "other"
-claim = "Where the cache stock list came from (the inv's own comments): https://classic.runescape.wiki/w/Horvik%27s_Armour_Shop | https://storage.googleapis.com/tannerdino/images/varrock10.png | 2011's: base stock from the wiki's \"Horvik's Armour Shop\" rev 537357 (2011-04-29). | 2011's shop holds 15 (the cache's inventory 2; void-634's list): | it adds bronze_med_helm, iron_med_helm, bronze_sq_shield, iron_sq_shield, bronze_platelegs, bronze_plateskirt, iron_plateskirt | and no longer stocks 289's steel_chainbody, mithril_chainbody, studded_body, studded_chaps. | 3"
-sources = ["cache-inv-armourshop"]
-status = "settled"
-note = "Comments only: a URL here is a lead, not a 2011 source. See REVIEW/shops.md for non-2011 ones."
+claim = "Where our stock list came from (the inv's own comments)."
+status = "unknown"
+needs = "a 2011 source for this shop's stock list (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): https://classic.runescape.wiki/w/Horvik%27s_Armour_Shop | https://storage.googleapis.com/tannerdino/images/varrock10.png | 2011's: base stock from the wiki's \"Horvik's Armour Shop\" rev 537357 (2011-04-29). | 2011's shop holds 15 (the cache's inventory 2; void-634's list): | it adds bronze_med_helm, iron_med_helm, bronze_sq_shield, iron_sq_shield, bronze_platelegs, bronze_plateskirt, iron_plateskirt | and no longer stocks 289's steel_chainbody, mithril_chainbody, studded_body, studded_chaps. | 3 (a URL here is a lead, not a 2011 source; see REVIEW/shops.md for non-2011 ones)"
+sources = []
 
 [[facts]]
 id = "keeper-horvik_the_armourer"
 section = "npcs"
-claim = "Shopkeeper Horvik (npc:horvik_the_armourer) opens this shop (owned_shop param); ops: op1 Talk-to; op3 Trade."
-sources = ["cache-npc-horvik_the_armourer", "cache-inv-armourshop"]
+claim = "Shopkeeper Horvik (npc:horvik_the_armourer): the 2011 wiki names Horvik as this shop's owner; cache ops: op1 Talk-to; op3 Trade."
+sources = ["cache-npc-horvik_the_armourer", "wiki-horviksarmourshop-537357"]
 status = "settled"
-note = "category=shop_keeper"
+note = "Ours: opens the shop via owned_shop param (647 server config (not a 2011 source) for the owned_shop param and category=shop_keeper)."
 
 [[facts]]
 id = "prices-horvik_the_armourer"
 section = "stock"
-claim = "Horvik: shop_sell_multiplier=1000, shop_buy_multiplier=600, shop_delta=20, title 'Horvik's Armour Shop.'."
-sources = ["cache-npc-horvik_the_armourer"]
-status = "settled"
-note = "The shop pays cost * shop_buy_multiplier / 1000 at base stock, less shop_delta/1000 of cost per unit held over base (content/647/scripts/shop/scripts/shop.rs2:285). It sells at the item's cost up to 130% as stock runs out (content/647/scripts/shop/scripts/shop.rs2:223)."
+claim = "Horvik: what the shop pays and charges relative to the item's value."
+status = "unknown"
+needs = "a 2011 source giving this shop's buy and sell rates (wiki StoreLine Buy/Sell columns, a recording)"
+note = "647 server config (not a 2011 source): npc:horvik_the_armourer shop_sell_multiplier=1000, shop_buy_multiplier=600, shop_delta=20, title 'Horvik's Armour Shop.'. Ours: the shop pays cost * shop_buy_multiplier / 1000 at base stock, less shop_delta/1000 of cost per unit held over base (content/647/scripts/shop/scripts/shop.rs2:285); it sells at the item's cost up to 130% as stock runs out (content/647/scripts/shop/scripts/shop.rs2:223)."
+sources = []
 
 [[facts]]
 id = "price-rule"
 section = "stock"
 claim = "Buying from the shop: price = item cost while the shop holds at least its base stock, rising linearly to 130% at stock 0; items with no base stock sell at cost. Selling to the shop: cost * buy multiplier, falling as the shop's stock grows past base."
-sources = ["cache-inv-armourshop"]
-status = "settled"
-note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content/647/scripts/shop/scripts/shop.rs2:238 (selling). The 130% is from 2011's clientscript 2720 (shop.rs2 comment); the cache does not hold it."
+status = "unknown"
+needs = "a 2011 source giving the numbers (a recording of prices changing as stock is bought out or sold in)"
+note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content/647/scripts/shop/scripts/shop.rs2:238 (selling). The 130% is from 2011's clientscript 2720 (shop.rs2 comment). Wiki 'Shop' rev 553252 describes it only in words: selling many of an item to a shop pays gradually less, and buying out its stock raises the price."
+sources = []
 
 [[facts]]
 id = "stock-bronze_chainbody"
 section = "stock"
-claim = "Slot 1: Bronze chainbody (obj:bronze_chainbody), base stock 10; the cache stock line's third field is 100."
-sources = ["cache-inv-armourshop", "wiki-horviksarmourshop-537357"]
-status = "settled"
-note = "Wiki StoreLine: Stock=10, Sell=60, Buy=36."
+claim = "Bronze chainbody (obj:bronze_chainbody) is stocked, base stock 10 (2011 wiki StoreLine)."
+sources = ["wiki-horviksarmourshop-537357"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=60, Buy=36. 647 server config (not a 2011 source): inv:armourshop slot 1, base stock 10, third field 100 (content/647/scripts/_unpack/all.inv:23)."
 
 [[facts]]
 id = "stock-iron_chainbody"
 section = "stock"
-claim = "Slot 2: Iron chainbody (obj:iron_chainbody), base stock 10; the cache stock line's third field is 200."
-sources = ["cache-inv-armourshop", "wiki-horviksarmourshop-537357"]
-status = "settled"
-note = "Wiki StoreLine: Stock=10, Sell=210, Buy=126."
+claim = "Iron chainbody (obj:iron_chainbody) is stocked, base stock 10 (2011 wiki StoreLine)."
+sources = ["wiki-horviksarmourshop-537357"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=210, Buy=126. 647 server config (not a 2011 source): inv:armourshop slot 2, base stock 10, third field 200 (content/647/scripts/_unpack/all.inv:23)."
 
 [[facts]]
 id = "stock-bronze_med_helm"
 section = "stock"
-claim = "Slot 3: Bronze med helm (obj:bronze_med_helm), base stock 10; the cache stock line's third field is 100."
-sources = ["cache-inv-armourshop", "wiki-horviksarmourshop-537357"]
-status = "settled"
-note = "Wiki StoreLine: Stock=10, Sell=24, Buy=14."
+claim = "Bronze med helm (obj:bronze_med_helm) is stocked, base stock 10 (2011 wiki StoreLine)."
+sources = ["wiki-horviksarmourshop-537357"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=24, Buy=14. 647 server config (not a 2011 source): inv:armourshop slot 3, base stock 10, third field 100 (content/647/scripts/_unpack/all.inv:23)."
 
 [[facts]]
 id = "stock-iron_med_helm"
 section = "stock"
-claim = "Slot 4: Iron med helm (obj:iron_med_helm), base stock 10; the cache stock line's third field is 100."
-sources = ["cache-inv-armourshop", "wiki-horviksarmourshop-537357"]
-status = "settled"
-note = "Wiki StoreLine: Stock=10, Sell=84, Buy=50."
+claim = "Iron med helm (obj:iron_med_helm) is stocked, base stock 10 (2011 wiki StoreLine)."
+sources = ["wiki-horviksarmourshop-537357"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=84, Buy=50. 647 server config (not a 2011 source): inv:armourshop slot 4, base stock 10, third field 100 (content/647/scripts/_unpack/all.inv:23)."
 
 [[facts]]
 id = "stock-bronze_platebody"
 section = "stock"
-claim = "Slot 5: Bronze platebody (obj:bronze_platebody), base stock 10; the cache stock line's third field is 100."
-sources = ["cache-inv-armourshop", "wiki-horviksarmourshop-537357"]
-status = "settled"
-note = "Wiki StoreLine: Stock=10, Sell=160, Buy=96."
+claim = "Bronze platebody (obj:bronze_platebody) is stocked, base stock 10 (2011 wiki StoreLine)."
+sources = ["wiki-horviksarmourshop-537357"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=160, Buy=96. 647 server config (not a 2011 source): inv:armourshop slot 5, base stock 10, third field 100 (content/647/scripts/_unpack/all.inv:23)."
 
 [[facts]]
 id = "stock-iron_platebody"
 section = "stock"
-claim = "Slot 6: Iron platebody (obj:iron_platebody), base stock 10; the cache stock line's third field is 200."
-sources = ["cache-inv-armourshop", "wiki-horviksarmourshop-537357"]
-status = "settled"
-note = "Wiki StoreLine: Stock=10, Sell=560, Buy=336."
+claim = "Iron platebody (obj:iron_platebody) is stocked, base stock 10 (2011 wiki StoreLine)."
+sources = ["wiki-horviksarmourshop-537357"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=560, Buy=336. 647 server config (not a 2011 source): inv:armourshop slot 6, base stock 10, third field 200 (content/647/scripts/_unpack/all.inv:23)."
 
 [[facts]]
 id = "stock-bronze_sq_shield"
 section = "stock"
-claim = "Slot 7: Bronze sq shield (obj:bronze_sq_shield), base stock 10; the cache stock line's third field is 100."
-sources = ["cache-inv-armourshop", "wiki-horviksarmourshop-537357"]
-status = "settled"
-note = "Wiki StoreLine: Stock=10, Sell=48, Buy=29."
+claim = "Bronze sq shield (obj:bronze_sq_shield) is stocked, base stock 10 (2011 wiki StoreLine)."
+sources = ["wiki-horviksarmourshop-537357"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=48, Buy=29. 647 server config (not a 2011 source): inv:armourshop slot 7, base stock 10, third field 100 (content/647/scripts/_unpack/all.inv:23)."
 
 [[facts]]
 id = "stock-iron_sq_shield"
 section = "stock"
-claim = "Slot 8: Iron sq shield (obj:iron_sq_shield), base stock 10; the cache stock line's third field is 100."
-sources = ["cache-inv-armourshop", "wiki-horviksarmourshop-537357"]
-status = "settled"
-note = "Wiki StoreLine: Stock=10, Sell=168, Buy=100."
+claim = "Iron sq shield (obj:iron_sq_shield) is stocked, base stock 10 (2011 wiki StoreLine)."
+sources = ["wiki-horviksarmourshop-537357"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=168, Buy=100. 647 server config (not a 2011 source): inv:armourshop slot 8, base stock 10, third field 100 (content/647/scripts/_unpack/all.inv:23)."
 
 [[facts]]
 id = "stock-bronze_platelegs"
 section = "stock"
-claim = "Slot 9: Bronze platelegs (obj:bronze_platelegs), base stock 10; the cache stock line's third field is 100."
-sources = ["cache-inv-armourshop", "wiki-horviksarmourshop-537357"]
-status = "settled"
-note = "Wiki StoreLine: Stock=10, Sell=80, Buy=48."
+claim = "Bronze platelegs (obj:bronze_platelegs) is stocked, base stock 10 (2011 wiki StoreLine)."
+sources = ["wiki-horviksarmourshop-537357"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=80, Buy=48. 647 server config (not a 2011 source): inv:armourshop slot 9, base stock 10, third field 100 (content/647/scripts/_unpack/all.inv:23)."
 
 [[facts]]
 id = "stock-iron_platelegs"
 section = "stock"
-claim = "Slot 10: Iron platelegs (obj:iron_platelegs), base stock 10; the cache stock line's third field is 100."
-sources = ["cache-inv-armourshop", "wiki-horviksarmourshop-537357"]
-status = "settled"
-note = "Wiki StoreLine: Stock=10, Sell=280, Buy=168."
+claim = "Iron platelegs (obj:iron_platelegs) is stocked, base stock 10 (2011 wiki StoreLine)."
+sources = ["wiki-horviksarmourshop-537357"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=280, Buy=168. 647 server config (not a 2011 source): inv:armourshop slot 10, base stock 10, third field 100 (content/647/scripts/_unpack/all.inv:23)."
 
 [[facts]]
 id = "stock-bronze_plateskirt"
 section = "stock"
-claim = "Slot 11: Bronze plateskirt (obj:bronze_plateskirt), base stock 10; the cache stock line's third field is 100."
-sources = ["cache-inv-armourshop", "wiki-horviksarmourshop-537357"]
-status = "settled"
-note = "Wiki StoreLine: Stock=10, Sell=80, Buy=48."
+claim = "Bronze plateskirt (obj:bronze_plateskirt) is stocked, base stock 10 (2011 wiki StoreLine)."
+sources = ["wiki-horviksarmourshop-537357"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=80, Buy=48. 647 server config (not a 2011 source): inv:armourshop slot 11, base stock 10, third field 100 (content/647/scripts/_unpack/all.inv:23)."
 
 [[facts]]
 id = "stock-iron_plateskirt"
 section = "stock"
-claim = "Slot 12: Iron plateskirt (obj:iron_plateskirt), base stock 10; the cache stock line's third field is 100."
-sources = ["cache-inv-armourshop", "wiki-horviksarmourshop-537357"]
-status = "settled"
-note = "Wiki StoreLine: Stock=10, Sell=280, Buy=168."
+claim = "Iron plateskirt (obj:iron_plateskirt) is stocked, base stock 10 (2011 wiki StoreLine)."
+sources = ["wiki-horviksarmourshop-537357"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=280, Buy=168. 647 server config (not a 2011 source): inv:armourshop slot 12, base stock 10, third field 100 (content/647/scripts/_unpack/all.inv:23)."
 
 [[facts]]
 id = "stock-steel_platebody"
 section = "stock"
-claim = "Slot 13: Steel platebody (obj:steel_platebody), base stock 10; the cache stock line's third field is 400."
-sources = ["cache-inv-armourshop", "wiki-horviksarmourshop-537357"]
-status = "settled"
-note = "Wiki StoreLine: Stock=10, Sell=2000, Buy=1200."
+claim = "Steel platebody (obj:steel_platebody) is stocked, base stock 10 (2011 wiki StoreLine)."
+sources = ["wiki-horviksarmourshop-537357"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=2000, Buy=1200. 647 server config (not a 2011 source): inv:armourshop slot 13, base stock 10, third field 400 (content/647/scripts/_unpack/all.inv:23)."
 
 [[facts]]
 id = "stock-black_platebody"
 section = "stock"
-claim = "Slot 14: Black platebody (obj:black_platebody), base stock 10; the cache stock line's third field is 3000."
-sources = ["cache-inv-armourshop", "wiki-horviksarmourshop-537357"]
-status = "settled"
-note = "Wiki StoreLine: Stock=10, Sell=3840, Buy=2304."
+claim = "Black platebody (obj:black_platebody) is stocked, base stock 10 (2011 wiki StoreLine)."
+sources = ["wiki-horviksarmourshop-537357"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=3840, Buy=2304. 647 server config (not a 2011 source): inv:armourshop slot 14, base stock 10, third field 3000 (content/647/scripts/_unpack/all.inv:23)."
 
 [[facts]]
 id = "stock-mithril_platebody"
 section = "stock"
-claim = "Slot 15: Mithril platebody (obj:mithril_platebody), base stock 10; the cache stock line's third field is 3000."
-sources = ["cache-inv-armourshop", "wiki-horviksarmourshop-537357"]
-status = "settled"
-note = "Wiki StoreLine: Stock=10, Sell=5200, Buy=3120."
+claim = "Mithril platebody (obj:mithril_platebody) is stocked, base stock 10 (2011 wiki StoreLine)."
+sources = ["wiki-horviksarmourshop-537357"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=5200, Buy=3120. 647 server config (not a 2011 source): inv:armourshop slot 15, base stock 10, third field 3000 (content/647/scripts/_unpack/all.inv:23)."
 
 [[interactions]]
 id = "horvik_the_armourer-op1"

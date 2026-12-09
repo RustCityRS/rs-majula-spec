@@ -14,6 +14,20 @@ id = "c-canoeing_bill"
 kind = "cache"
 ref = "npc:canoeing_bill"
 
+[[sources]]
+id = "wiki-barfy-bill-520832"
+kind = "wiki"
+ref = "Barfy Bill, revid 520832"
+date = "2011-05-18"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=520832"
+
+[[sources]]
+id = "wiki-game-controls-533770"
+kind = "wiki"
+ref = "Game controls, revid 533770"
+date = "2011-04-29"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=533770"
+
 [[facts]]
 id = "edge-aggression"
 section = "edge_cases"
@@ -25,41 +39,50 @@ sources = []
 [[facts]]
 id = "edge-multicombat"
 section = "edge_cases"
-claim = "How Barfy Bill behaves in multi-way combat, with several attackers and when its target logs out"
-status = "unknown"
-needs = "a dated 2011 source"
-sources = []
+claim = "The 647 cache gives no Attack option and no multinpc to npc:canoeing_bill (canoeing_bill: op1=Talk-To), so players cannot fight it and multi-way combat does not arise from player combat."
+status = "settled"
+sources = ["c-canoeing_bill"]
 
 [[facts]]
 id = "edge-respawn"
 section = "edge_cases"
-claim = "Observed 2011 respawn time of Barfy Bill after death"
-status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
-sources = []
+claim = "The 647 cache gives no Attack option and no multinpc to npc:canoeing_bill (canoeing_bill: op1=Talk-To), so players cannot fight it and a respawn after being killed does not arise from player combat."
+status = "settled"
+sources = ["c-canoeing_bill"]
 
 [[facts]]
 id = "canoeing_bill-identity"
 section = "identity"
-claim = "name 'Barfy Bill'; examine 'Looks a little green around the gills.'; ops: 1=Talk-To; size 1"
+claim = "name 'Barfy Bill'; ops: 1=Talk-To; size 1"
 sources = ["c-canoeing_bill"]
 status = "settled"
 
 [[facts]]
+id = "canoeing_bill-examine"
+section = "identity"
+claim = "2011 wiki infobox examine for Barfy Bill: \"Looks a little green around the gills.\""
+status = "single"
+note = "647 server desc (not a 2011 source): \"Looks a little green around the gills.\"; matches the wiki"
+needs = "a dated 2011 recording or Wayback page showing this examine text"
+sources = ["wiki-barfy-bill-520832"]
+
+[[facts]]
 id = "canoeing_bill-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 3231,3252"
-sources = ["c-canoeing_bill"]
-status = "settled"
+claim = "2011 wiki Barfy Bill location: Lumbridge"
+status = "single"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 3231,3252"
+needs = "tile coordinates: a dated 2011 recording or map of the spawn"
+sources = ["wiki-barfy-bill-520832"]
 
 [[interactions]]
 id = "canoeing_bill-op1"
 element = "npc:canoeing_bill"
 action = "op1 Talk-To"
-outcome = "unknown"
-status = "unknown"
+outcome = "The cache gives this npc a Talk-to option. The wiki \"Game controls\" page lists \"Talk to\" as the click on an NPC and says responses to NPCs are \"selected from a menu\". The dialogue lines have no 2011 source here."
+status = "settled"
 note = "cache op1=Talk-To"
-needs = "a 2011 source showing what 'Talk-To' on this npc did"
 impl_gap = "no [opnpc1,canoeing_bill], [opnpc1,_] or [opnpc1,_] handler; the engine sets the interaction up (rs-engine/src/handlers/opnpc.rs:143) and no script runs"
 gapkind = "no [opnpc1] handler"
-sources = []
+sources = ["wiki-game-controls-533770", "c-canoeing_bill"]
+

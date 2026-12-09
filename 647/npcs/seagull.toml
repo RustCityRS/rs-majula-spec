@@ -171,7 +171,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Seagull after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -188,9 +188,18 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "sarim_seagull_pier-identity"
 section = "identity"
-claim = "name 'Seagull'; examine 'A messy bird.'; ops: 2=Attack; size 1"
+claim = "name 'Seagull'; ops: 2=Attack; size 1"
 sources = ["c-sarim_seagull_pier"]
 status = "settled"
+
+[[facts]]
+id = "sarim_seagull_pier-examine"
+section = "identity"
+claim = "Examine text \"\"A messy bird.\" or \"Smells of rotten fish.\"\"."
+sources = ["wiki-seagull"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"A messy bird.\"; the 2011 wiki writes \"\"A messy bird.\" or \"Smells of rotten fish.\"\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "sarim_seagull_pier-anims"
@@ -198,21 +207,40 @@ section = "animations"
 claim = "bas bas_1404"
 sources = ["c-sarim_seagull_pier"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1539; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1539; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1539 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "sarim_seagull_pier-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1539; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1539; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1539 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "sarim_seagull_pier-spawns"
 section = "spawns"
-claim = "no spawn of sarim_seagull_pier in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-sarim_seagull_pier"]
-status = "settled"
+claim = "Where sarim_seagull_pier spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of sarim_seagull_pier in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "sarim_seagull_pier_big-identity"
 section = "identity"
-claim = "name 'Seagull'; examine 'Smells of rotten fish.'; ops: 2=Attack; size 1"
+claim = "name 'Seagull'; ops: 2=Attack; size 1"
 sources = ["c-sarim_seagull_pier_big"]
 status = "settled"
+
+[[facts]]
+id = "sarim_seagull_pier_big-examine"
+section = "identity"
+claim = "Examine text \"\"A messy bird.\" or \"Smells of rotten fish.\"\"."
+sources = ["wiki-seagull"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"Smells of rotten fish.\"; the 2011 wiki writes \"\"A messy bird.\" or \"Smells of rotten fish.\"\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "sarim_seagull_pier_big-anims"
@@ -220,14 +248,24 @@ section = "animations"
 claim = "bas bas_1404"
 sources = ["c-sarim_seagull_pier_big"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1539; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1539; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1539 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "sarim_seagull_pier_big-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1539; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1539; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1539 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "sarim_seagull_pier_big-spawns"
 section = "spawns"
-claim = "no spawn of sarim_seagull_pier_big in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-sarim_seagull_pier_big"]
-status = "settled"
+claim = "Where sarim_seagull_pier_big spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of sarim_seagull_pier_big in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[interactions]]
 id = "sarim_seagull_pier-op2"

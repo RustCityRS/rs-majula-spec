@@ -44,26 +44,46 @@ url = "https://web.archive.org/web/20110104001321/http://www.runescape.com/kbase
 [[facts]]
 id = "inv"
 section = "identity"
-claim = "Shop inv 'helmetshop': 11 stock lines, size 11, specialist (allstock=no: buys only its own stock lines), restock=yes, scope=temp."
+claim = "Shop inv 'helmetshop': size 11."
 sources = ["cache-inv-helmetshop"]
 status = "settled"
 note = "cache: content/647/scripts/_unpack/all.inv:228"
 
 [[facts]]
+id = "general"
+section = "identity"
+claim = "Specialist shop: buys only what it stocks (2011 wiki infobox general=no)."
+sources = ["wiki-peksashelmetshop-546793"]
+status = "single"
+needs = "a second dated source (RuneHQ via Wayback, a 2011 recording of selling an unstocked item here)"
+note = "647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:228 allstock=no agrees."
+
+[[facts]]
+id = "restock"
+section = "identity"
+claim = "How fast the stock refills after a player buys or sells."
+status = "unknown"
+needs = "a dated 2011 recording timing a restock, or a 2011 page giving the rate"
+note = "647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:228 restock=yes."
+sources = []
+
+[[facts]]
 id = "personalised"
 section = "identity"
 claim = "Stock is personalised: each player has their own copy, and a bought or sold item changes only that player's stock (since 2 September 2009)."
-sources = ["cache-inv-helmetshop", "wiki-shop-553252"]
-status = "settled"
-note = "cache content/647/scripts/_unpack/all.inv:228 block: scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy. Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\""
+sources = ["wiki-shop-553252"]
+status = "single"
+needs = "a second dated source (a 2011 recording of two players at one shop)"
+note = "Wiki 'Shop' rev 553252: \"Every store's stock is unique to each player.\" 647 server config (not a 2011 source): content/647/scripts/_unpack/all.inv:228 scope=temp. Engine: rs-engine/src/phases/cleanup.rs restock_invs refills the per-player copy."
 
 [[facts]]
 id = "currency"
 section = "identity"
 claim = "Currency: coins."
-sources = ["cache-inv-helmetshop"]
-status = "settled"
-note = "Ours: %shop_currency = coins (content/647/scripts/shop/scripts/shop.rs2:43); no shop here pays in another currency."
+sources = ["wiki-peksashelmetshop-546793"]
+status = "single"
+needs = "a 2011 recording of this shop's window"
+note = "The 2011 wiki page's StoreLine prices are coin values and the page names no other currency. Ours: %shop_currency = coins (content/647/scripts/shop/scripts/shop.rs2:43)."
 
 [[facts]]
 id = "wiki-identity"
@@ -76,122 +96,136 @@ needs = "a second dated source (RuneHQ via Wayback, a 2011 recording of the shop
 [[facts]]
 id = "provenance"
 section = "other"
-claim = "Where the cache stock list came from (the inv's own comments): https://classic.runescape.wiki/w/Peksa%27s_Helmet_Shop | https://web.archive.org/web/20110929202655im_/http://runehq.com/images/cityguides/rs2/barbarianvillage/PeksasHelmetShop.png | 2011's: base stock from the wiki's \"Peksa's Helmet Shop\" rev 546793 (2011-04-20). | 2011's shop holds 11 (the cache's inventory 10; void-634's list): | it adds black_full_helm | 11"
-sources = ["cache-inv-helmetshop"]
-status = "settled"
-note = "Comments only: a URL here is a lead, not a 2011 source. See REVIEW/shops.md for non-2011 ones."
+claim = "Where our stock list came from (the inv's own comments)."
+status = "unknown"
+needs = "a 2011 source for this shop's stock list (wiki StoreLine, RuneHQ via Wayback, a recording of the shop window)"
+note = "647 server config (not a 2011 source): https://classic.runescape.wiki/w/Peksa%27s_Helmet_Shop | https://web.archive.org/web/20110929202655im_/http://runehq.com/images/cityguides/rs2/barbarianvillage/PeksasHelmetShop.png | 2011's: base stock from the wiki's \"Peksa's Helmet Shop\" rev 546793 (2011-04-20). | 2011's shop holds 11 (the cache's inventory 10; void-634's list): | it adds black_full_helm | 11 (a URL here is a lead, not a 2011 source; see REVIEW/shops.md for non-2011 ones)"
+sources = []
 
 [[facts]]
 id = "keeper-peksa"
 section = "npcs"
-claim = "Shopkeeper Peksa (npc:peksa) opens this shop (owned_shop param); ops: op1 Talk-to; op3 Trade."
-sources = ["cache-npc-peksa", "cache-inv-helmetshop"]
+claim = "Shopkeeper Peksa (npc:peksa): the 2011 wiki names Peksa as this shop's owner; cache ops: op1 Talk-to; op3 Trade."
+sources = ["cache-npc-peksa", "wiki-peksashelmetshop-546793"]
 status = "settled"
-note = "category=shop_keeper"
+note = "Ours: opens the shop via owned_shop param (647 server config (not a 2011 source) for the owned_shop param and category=shop_keeper)."
 
 [[facts]]
 id = "prices-peksa"
 section = "stock"
-claim = "Peksa: shop_sell_multiplier=1000, shop_buy_multiplier=600, shop_delta=10, title 'Helmet Shop.'."
-sources = ["cache-npc-peksa"]
-status = "settled"
-note = "The shop pays cost * shop_buy_multiplier / 1000 at base stock, less shop_delta/1000 of cost per unit held over base (content/647/scripts/shop/scripts/shop.rs2:285). It sells at the item's cost up to 130% as stock runs out (content/647/scripts/shop/scripts/shop.rs2:223)."
+claim = "Peksa: what the shop pays and charges relative to the item's value."
+status = "unknown"
+needs = "a 2011 source giving this shop's buy and sell rates (wiki StoreLine Buy/Sell columns, a recording)"
+note = "647 server config (not a 2011 source): npc:peksa shop_sell_multiplier=1000, shop_buy_multiplier=600, shop_delta=10, title 'Helmet Shop.'. Ours: the shop pays cost * shop_buy_multiplier / 1000 at base stock, less shop_delta/1000 of cost per unit held over base (content/647/scripts/shop/scripts/shop.rs2:285); it sells at the item's cost up to 130% as stock runs out (content/647/scripts/shop/scripts/shop.rs2:223)."
+sources = []
 
 [[facts]]
 id = "price-rule"
 section = "stock"
 claim = "Buying from the shop: price = item cost while the shop holds at least its base stock, rising linearly to 130% at stock 0; items with no base stock sell at cost. Selling to the shop: cost * buy multiplier, falling as the shop's stock grows past base."
-sources = ["cache-inv-helmetshop"]
-status = "settled"
-note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content/647/scripts/shop/scripts/shop.rs2:238 (selling). The 130% is from 2011's clientscript 2720 (shop.rs2 comment); the cache does not hold it."
+status = "unknown"
+needs = "a 2011 source giving the numbers (a recording of prices changing as stock is bought out or sold in)"
+note = "Ours: content/647/scripts/shop/scripts/shop.rs2:223 (buying) and content/647/scripts/shop/scripts/shop.rs2:238 (selling). The 130% is from 2011's clientscript 2720 (shop.rs2 comment). Wiki 'Shop' rev 553252 describes it only in words: selling many of an item to a shop pays gradually less, and buying out its stock raises the price."
+sources = []
 
 [[facts]]
 id = "stock-bronze_med_helm"
 section = "stock"
-claim = "Slot 1: Bronze med helm (obj:bronze_med_helm), base stock 10; the cache stock line's third field is 100."
-sources = ["cache-inv-helmetshop", "wiki-peksashelmetshop-546793"]
-status = "settled"
-note = "Wiki StoreLine: Stock=10, Sell=24, Buy=14."
+claim = "Bronze med helm (obj:bronze_med_helm) is stocked, base stock 10 (2011 wiki StoreLine)."
+sources = ["wiki-peksashelmetshop-546793"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=24, Buy=14. 647 server config (not a 2011 source): inv:helmetshop slot 1, base stock 10, third field 100 (content/647/scripts/_unpack/all.inv:228)."
 
 [[facts]]
 id = "stock-iron_med_helm"
 section = "stock"
-claim = "Slot 2: Iron med helm (obj:iron_med_helm), base stock 10; the cache stock line's third field is 200."
-sources = ["cache-inv-helmetshop", "wiki-peksashelmetshop-546793"]
-status = "settled"
-note = "Wiki StoreLine: Stock=10, Sell=84, Buy=50."
+claim = "Iron med helm (obj:iron_med_helm) is stocked, base stock 10 (2011 wiki StoreLine)."
+sources = ["wiki-peksashelmetshop-546793"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=84, Buy=50. 647 server config (not a 2011 source): inv:helmetshop slot 2, base stock 10, third field 200 (content/647/scripts/_unpack/all.inv:228)."
 
 [[facts]]
 id = "stock-steel_med_helm"
 section = "stock"
-claim = "Slot 3: Steel med helm (obj:steel_med_helm), base stock 10; the cache stock line's third field is 400."
-sources = ["cache-inv-helmetshop", "wiki-peksashelmetshop-546793"]
-status = "settled"
-note = "Wiki StoreLine: Stock=10, Sell=300, Buy=180."
+claim = "Steel med helm (obj:steel_med_helm) is stocked, base stock 10 (2011 wiki StoreLine)."
+sources = ["wiki-peksashelmetshop-546793"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=300, Buy=180. 647 server config (not a 2011 source): inv:helmetshop slot 3, base stock 10, third field 400 (content/647/scripts/_unpack/all.inv:228)."
 
 [[facts]]
 id = "stock-mithril_med_helm"
 section = "stock"
-claim = "Slot 4: Mithril med helm (obj:mithril_med_helm), base stock 10; the cache stock line's third field is 3000."
-sources = ["cache-inv-helmetshop", "wiki-peksashelmetshop-546793"]
-status = "settled"
-note = "Wiki StoreLine: Stock=10, Sell=780, Buy=468."
+claim = "Mithril med helm (obj:mithril_med_helm) is stocked, base stock 10 (2011 wiki StoreLine)."
+sources = ["wiki-peksashelmetshop-546793"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=780, Buy=468. 647 server config (not a 2011 source): inv:helmetshop slot 4, base stock 10, third field 3000 (content/647/scripts/_unpack/all.inv:228)."
 
 [[facts]]
 id = "stock-adamant_med_helm"
 section = "stock"
-claim = "Slot 5: Adamant med helm (obj:adamant_med_helm), base stock 10; the cache stock line's third field is 12000."
-sources = ["cache-inv-helmetshop", "wiki-peksashelmetshop-546793"]
-status = "settled"
-note = "Wiki StoreLine: Stock=10, Sell=1,920, Buy=1,152."
+claim = "Adamant med helm (obj:adamant_med_helm) is stocked, base stock 10 (2011 wiki StoreLine)."
+sources = ["wiki-peksashelmetshop-546793"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=1,920, Buy=1,152. 647 server config (not a 2011 source): inv:helmetshop slot 5, base stock 10, third field 12000 (content/647/scripts/_unpack/all.inv:228)."
 
 [[facts]]
 id = "stock-bronze_full_helm"
 section = "stock"
-claim = "Slot 6: Bronze full helm (obj:bronze_full_helm), base stock 10; the cache stock line's third field is 100."
-sources = ["cache-inv-helmetshop", "wiki-peksashelmetshop-546793"]
-status = "settled"
-note = "Wiki StoreLine: Stock=10, Sell=44, Buy=26."
+claim = "Bronze full helm (obj:bronze_full_helm) is stocked, base stock 10 (2011 wiki StoreLine)."
+sources = ["wiki-peksashelmetshop-546793"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=44, Buy=26. 647 server config (not a 2011 source): inv:helmetshop slot 6, base stock 10, third field 100 (content/647/scripts/_unpack/all.inv:228)."
 
 [[facts]]
 id = "stock-iron_full_helm"
 section = "stock"
-claim = "Slot 7: Iron full helm (obj:iron_full_helm), base stock 10; the cache stock line's third field is 200."
-sources = ["cache-inv-helmetshop", "wiki-peksashelmetshop-546793"]
-status = "settled"
-note = "Wiki StoreLine: Stock=10, Sell=154, Buy=92."
+claim = "Iron full helm (obj:iron_full_helm) is stocked, base stock 10 (2011 wiki StoreLine)."
+sources = ["wiki-peksashelmetshop-546793"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=154, Buy=92. 647 server config (not a 2011 source): inv:helmetshop slot 7, base stock 10, third field 200 (content/647/scripts/_unpack/all.inv:228)."
 
 [[facts]]
 id = "stock-steel_full_helm"
 section = "stock"
-claim = "Slot 8: Steel full helm (obj:steel_full_helm), base stock 10; the cache stock line's third field is 400."
-sources = ["cache-inv-helmetshop", "wiki-peksashelmetshop-546793"]
-status = "settled"
-note = "Wiki StoreLine: Stock=10, Sell=550, Buy=330."
+claim = "Steel full helm (obj:steel_full_helm) is stocked, base stock 10 (2011 wiki StoreLine)."
+sources = ["wiki-peksashelmetshop-546793"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=550, Buy=330. 647 server config (not a 2011 source): inv:helmetshop slot 8, base stock 10, third field 400 (content/647/scripts/_unpack/all.inv:228)."
 
 [[facts]]
 id = "stock-black_full_helm"
 section = "stock"
-claim = "Slot 9: Black full helm (obj:black_full_helm), base stock 10; the cache stock line's third field is 100."
-sources = ["cache-inv-helmetshop", "wiki-peksashelmetshop-546793"]
-status = "settled"
-note = "Wiki StoreLine: Stock=10, Sell=1372, Buy=823."
+claim = "Black full helm (obj:black_full_helm) is stocked, base stock 10 (2011 wiki StoreLine)."
+sources = ["wiki-peksashelmetshop-546793"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=1372, Buy=823. 647 server config (not a 2011 source): inv:helmetshop slot 9, base stock 10, third field 100 (content/647/scripts/_unpack/all.inv:228)."
 
 [[facts]]
 id = "stock-mithril_full_helm"
 section = "stock"
-claim = "Slot 10: Mithril full helm (obj:mithril_full_helm), base stock 10; the cache stock line's third field is 3000."
-sources = ["cache-inv-helmetshop", "wiki-peksashelmetshop-546793"]
-status = "settled"
-note = "Wiki StoreLine: Stock=10, Sell=1,430, Buy=858."
+claim = "Mithril full helm (obj:mithril_full_helm) is stocked, base stock 10 (2011 wiki StoreLine)."
+sources = ["wiki-peksashelmetshop-546793"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=1,430, Buy=858. 647 server config (not a 2011 source): inv:helmetshop slot 10, base stock 10, third field 3000 (content/647/scripts/_unpack/all.inv:228)."
 
 [[facts]]
 id = "stock-adamant_full_helm"
 section = "stock"
-claim = "Slot 11: Adamant full helm (obj:adamant_full_helm), base stock 10; the cache stock line's third field is 12000."
-sources = ["cache-inv-helmetshop", "wiki-peksashelmetshop-546793"]
-status = "settled"
-note = "Wiki StoreLine: Stock=10, Sell=3,520, Buy=2,112."
+claim = "Adamant full helm (obj:adamant_full_helm) is stocked, base stock 10 (2011 wiki StoreLine)."
+sources = ["wiki-peksashelmetshop-546793"]
+status = "single"
+needs = "a second dated source (a 2011 recording of the shop window, RuneHQ via Wayback)"
+note = "Wiki StoreLine: Stock=10, Sell=3,520, Buy=2,112. 647 server config (not a 2011 source): inv:helmetshop slot 11, base stock 10, third field 12000 (content/647/scripts/_unpack/all.inv:228)."
 
 [[interactions]]
 id = "peksa-op1"

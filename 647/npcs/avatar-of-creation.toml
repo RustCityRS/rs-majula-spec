@@ -160,15 +160,23 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Avatar of Creation after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "snp_blue_boss-identity"
 section = "identity"
-claim = "name 'Avatar of Creation'; examine 'A being of unsurpassed vitality.'; ops: 2=Attack; size 5"
+claim = "name 'Avatar of Creation'; ops: 2=Attack; size 5"
 sources = ["c-snp_blue_boss"]
 status = "settled"
+
+[[facts]]
+id = "snp_blue_boss-examine"
+section = "identity"
+claim = "Examine text \"A being of unsurpassed vitality.\"."
+sources = ["wiki-avatar-of-creation"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "snp_blue_boss-anims"
@@ -176,14 +184,24 @@ section = "animations"
 claim = "bas bas_1435"
 sources = ["c-snp_blue_boss"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2436; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2436; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2436 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "snp_blue_boss-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2436; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2436; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2436 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "snp_blue_boss-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 1805,3208"
-sources = ["c-snp_blue_boss"]
-status = "settled"
+claim = "Where snp_blue_boss spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 1805,3208"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "snp_blue_boss-op2"

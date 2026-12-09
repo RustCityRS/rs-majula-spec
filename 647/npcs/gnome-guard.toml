@@ -163,7 +163,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Gnome guard after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -180,58 +180,150 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "gnomekingsguard-identity"
 section = "identity"
-claim = "name 'Gnome guard'; examine 'A tree gnome guard.'; ops: 2=Attack; size 1; respawn 60 ticks"
+claim = "name 'Gnome guard'; ops: 2=Attack; size 1"
 sources = ["c-gnomekingsguard"]
 status = "settled"
+
+[[facts]]
+id = "gnomekingsguard-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): respawn 60 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "gnomekingsguard-examine"
+section = "identity"
+claim = "Examine text \"A tree gnome guard.\"."
+sources = ["wiki-gnome-guard"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "gnomekingsguard-combat"
 section = "combat"
-claim = "level 23; hitpoints 310; attack 17; defence 17; strength 17; attackbonus 8; strengthbonus 13; damagetype ^slash_style; attackrate 6"
+claim = "level 23; attackbonus 8; strengthbonus 13"
 sources = ["c-gnomekingsguard"]
 status = "settled"
+
+[[facts]]
+id = "gnomekingsguard-lp"
+section = "combat"
+claim = "Life points 310."
+sources = ["wiki-gnome-guard"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 310"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "gnomekingsguard-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 17; defence 17; strength 17; damagetype ^slash_style; attackrate 6"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "gnomekingsguard-anims"
 section = "animations"
-claim = "bas bas_108; attack_anim seq_192; defend_anim seq_193; death_anim midget_death; attack_sound gnome_attack; defend_sound scythe_slash; death_sound gnome_death"
+claim = "bas bas_108"
 sources = ["c-gnomekingsguard"]
 status = "settled"
+
+[[facts]]
+id = "gnomekingsguard-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim seq_192; defend_anim seq_193; death_anim midget_death; attack_sound gnome_attack; defend_sound scythe_slash; death_sound gnome_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "gnomekingsguard-spawns"
 section = "spawns"
-claim = "38 spawn(s) in maps/n*.jm2 (level x,z): L0 2392,3454; L0 2394,3436; L0 2408,3452; L0 2421,3413; L0 2443,3489; L0 2450,3485; L0 2451,3414; L0 2451,3507; L0 2459,3385; L0 2459,3395; L0 2459,3438; L0 2461,3509; L0 2461,9895; L0 2462,3395; L0 2463,3385; L0 2464,3465; L0 2464,3468; L0 2465,9894; L0 2465,9899; L0 2468,3465; L0 2468,3468; L0 2472,3484; L0 2475,3502; L0 2477,3489; L0 2477,3512; L0 2481,3485; L0 2482,3499; L1 2409,3470; L1 2416,3466; L1 2420,3466; L1 2446,3431; L1 2467,3495; L1 2473,3495; L2 2448,3497; L2 2463,3480; L2 2465,3497; L2 2465,3510; L2 2466,3480"
-sources = ["c-gnomekingsguard"]
-status = "settled"
+claim = "Where gnomekingsguard spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 38 spawn(s) in our maps/n*.jm2 (level x,z): L0 2392,3454; L0 2394,3436; L0 2408,3452; L0 2421,3413; L0 2443,3489; L0 2450,3485; L0 2451,3414; L0 2451,3507; L0 2459,3385; L0 2459,3395; L0 2459,3438; L0 2461,3509; L0 2461,9895; L0 2462,3395; L0 2463,3385; L0 2464,3465; L0 2464,3468; L0 2465,9894; L0 2465,9899; L0 2468,3465; L0 2468,3468; L0 2472,3484; L0 2475,3502; L0 2477,3489; L0 2477,3512; L0 2481,3485; L0 2482,3499; L1 2409,3470; L1 2416,3466; L1 2420,3466; L1 2446,3431; L1 2467,3495; L1 2473,3495; L2 2448,3497; L2 2463,3480; L2 2465,3497; L2 2465,3510; L2 2466,3480"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "gnomekingsguard2-identity"
 section = "identity"
-claim = "name 'Gnome guard'; examine 'A tree gnome guard.'; ops: 2=Attack; size 1; respawn 60 ticks"
+claim = "name 'Gnome guard'; ops: 2=Attack; size 1"
 sources = ["c-gnomekingsguard2"]
 status = "settled"
+
+[[facts]]
+id = "gnomekingsguard2-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): respawn 60 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "gnomekingsguard2-examine"
+section = "identity"
+claim = "Examine text \"A tree gnome guard.\"."
+sources = ["wiki-gnome-guard"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "gnomekingsguard2-combat"
 section = "combat"
-claim = "level 23; hitpoints 310; attack 18; defence 18; strength 18; attackbonus 6; strengthbonus 7; stabdefence 8; slashdefence 9; crushdefence 7; rangedefence 8; damagetype ^slash_style"
+claim = "level 23; attackbonus 6; strengthbonus 7; stabdefence 8; slashdefence 9; crushdefence 7; rangedefence 8"
 sources = ["c-gnomekingsguard2"]
 status = "settled"
+
+[[facts]]
+id = "gnomekingsguard2-lp"
+section = "combat"
+claim = "Life points 310."
+sources = ["wiki-gnome-guard"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 310"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "gnomekingsguard2-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 18; defence 18; strength 18; damagetype ^slash_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "gnomekingsguard2-anims"
 section = "animations"
-claim = "bas bas_108; attack_anim seq_192; defend_anim seq_193; death_anim midget_death; attack_sound hacksword_slash; defend_sound brassclash; death_sound gnome_death"
+claim = "bas bas_108"
 sources = ["c-gnomekingsguard2"]
 status = "settled"
 
 [[facts]]
+id = "gnomekingsguard2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim seq_192; defend_anim seq_193; death_anim midget_death; attack_sound hacksword_slash; defend_sound brassclash; death_sound gnome_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
+
+[[facts]]
 id = "gnomekingsguard2-spawns"
 section = "spawns"
-claim = "23 spawn(s) in maps/n*.jm2 (level x,z): L0 2410,3416; L0 2420,3435; L0 2420,3447; L0 2427,3410; L0 2441,3497; L0 2447,3510; L0 2459,3392; L0 2460,3382; L0 2460,3487; L0 2461,3422; L0 2462,3382; L0 2462,3392; L0 2464,3472; L0 2468,3472; L0 2478,3497; L1 2464,3496; L2 2448,3495; L2 2460,3486; L2 2467,3494; L2 2467,3510; L2 2471,3496; L2 2483,3495; L2 2483,3497"
-sources = ["c-gnomekingsguard2"]
-status = "settled"
+claim = "Where gnomekingsguard2 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 23 spawn(s) in our maps/n*.jm2 (level x,z): L0 2410,3416; L0 2420,3435; L0 2420,3447; L0 2427,3410; L0 2441,3497; L0 2447,3510; L0 2459,3392; L0 2460,3382; L0 2460,3487; L0 2461,3422; L0 2462,3382; L0 2462,3392; L0 2464,3472; L0 2468,3472; L0 2478,3497; L1 2464,3496; L2 2448,3495; L2 2460,3486; L2 2467,3494; L2 2467,3510; L2 2471,3496; L2 2483,3495; L2 2483,3497"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "gnomekingsguard-op2"

@@ -146,36 +146,82 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Pirate Guard after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "pirate_guard-identity"
 section = "identity"
-claim = "name 'Pirate Guard'; examine 'A morally ambiguous guard.'; ops: 1=Talk-to, 2=Attack; size 1; wander 1; max range 3; respawn 100 ticks"
+claim = "name 'Pirate Guard'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-pirate_guard"]
 status = "settled"
+
+[[facts]]
+id = "pirate_guard-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 1; max range 3; respawn 100 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "pirate_guard-examine"
+section = "identity"
+claim = "Examine text \"A morally ambiguous guard.\"."
+sources = ["wiki-pirate-guard"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "pirate_guard-combat"
 section = "combat"
-claim = "level 19; hitpoints 250; attack 18; defence 10; strength 16; attackbonus 20; strengthbonus 16; stabdefence 30; slashdefence 39; crushdefence 30; damagetype ^slash_style"
+claim = "level 19; attackbonus 20; strengthbonus 16; stabdefence 30; slashdefence 39; crushdefence 30"
 sources = ["c-pirate_guard"]
 status = "settled"
+
+[[facts]]
+id = "pirate_guard-lp"
+section = "combat"
+claim = "Life points 250."
+sources = ["wiki-pirate-guard"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 250"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "pirate_guard-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 18; defence 10; strength 16; damagetype ^slash_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "pirate_guard-anims"
 section = "animations"
-claim = "bas bas_4; attack_anim human_sword_slash; defend_anim human_sword_def; attack_sound armed_skeleton; defend_sound big_bar_mail"
+claim = "bas bas_4"
 sources = ["c-pirate_guard"]
 status = "settled"
 
 [[facts]]
+id = "pirate_guard-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_sword_slash; defend_anim human_sword_def; attack_sound armed_skeleton; defend_sound big_bar_mail"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
+
+[[facts]]
 id = "pirate_guard-spawns"
 section = "spawns"
-claim = "no spawn of pirate_guard in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-pirate_guard"]
-status = "settled"
+claim = "Where pirate_guard spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of pirate_guard in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[interactions]]
 id = "pirate_guard-op1"

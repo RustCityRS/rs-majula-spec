@@ -35,22 +35,33 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Dr Harlow after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "dr_harlow-identity"
 section = "identity"
-claim = "name 'Dr Harlow'; examine 'A retired vampyre hunter.'; ops: 1=Talk-to; size 1"
+claim = "name 'Dr Harlow'; ops: 1=Talk-to; size 1"
 sources = ["c-dr_harlow"]
 status = "settled"
 
 [[facts]]
+id = "dr_harlow-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A retired vampyre hunter.\""
+needs = "a 2011 source for the examine text"
+sources = []
+
+[[facts]]
 id = "dr_harlow-spawns"
 section = "spawns"
-claim = "2 spawn(s) in maps/n*.jm2 (level x,z): L0 1898,5515; L0 3222,3397"
-sources = ["c-dr_harlow"]
-status = "settled"
+claim = "Where dr_harlow spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 2 spawn(s) in our maps/n*.jm2 (level x,z): L0 1898,5515; L0 3222,3397; rs-pack also packs the n group of square(s) 50_53 into the client maps archive (listed in pack/map.pack), and those group ids come from the 2011 cache index, but the text was committed in the 647 import and is not checked against the 2011 data"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "dr_harlow-op1"

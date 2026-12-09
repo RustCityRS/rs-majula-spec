@@ -14,6 +14,20 @@ id = "c-gillie_the_milkmaid"
 kind = "cache"
 ref = "npc:gillie_the_milkmaid"
 
+[[sources]]
+id = "wiki-gillie-groats-534253"
+kind = "wiki"
+ref = "Gillie Groats, revid 534253"
+date = "2011-05-22"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=534253"
+
+[[sources]]
+id = "wiki-game-controls-533770"
+kind = "wiki"
+ref = "Game controls, revid 533770"
+date = "2011-04-29"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=533770"
+
 [[facts]]
 id = "edge-aggression"
 section = "edge_cases"
@@ -25,40 +39,49 @@ sources = []
 [[facts]]
 id = "edge-multicombat"
 section = "edge_cases"
-claim = "How Gillie Groats behaves in multi-way combat, with several attackers and when its target logs out"
-status = "unknown"
-needs = "a dated 2011 source"
-sources = []
+claim = "The 647 cache gives no Attack option and no multinpc to npc:gillie_the_milkmaid (gillie_the_milkmaid: op1=Talk-to), so players cannot fight it and multi-way combat does not arise from player combat."
+status = "settled"
+sources = ["c-gillie_the_milkmaid"]
 
 [[facts]]
 id = "edge-respawn"
 section = "edge_cases"
-claim = "Observed 2011 respawn time of Gillie Groats after death"
-status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
-sources = []
+claim = "The 647 cache gives no Attack option and no multinpc to npc:gillie_the_milkmaid (gillie_the_milkmaid: op1=Talk-to), so players cannot fight it and a respawn after being killed does not arise from player combat."
+status = "settled"
+sources = ["c-gillie_the_milkmaid"]
 
 [[facts]]
 id = "gillie_the_milkmaid-identity"
 section = "identity"
-claim = "name 'Gillie Groats'; examine 'Gillie milks cows and she's udderly fantastic at it.'; ops: 1=Talk-to; size 1"
+claim = "name 'Gillie Groats'; ops: 1=Talk-to; size 1"
 sources = ["c-gillie_the_milkmaid"]
 status = "settled"
 
 [[facts]]
+id = "gillie_the_milkmaid-examine"
+section = "identity"
+claim = "2011 wiki infobox examine for Gillie Groats: \"Gillie the Milkmaid milks cows. She's udderly fantastic at it.\""
+status = "single"
+note = "647 server desc (not a 2011 source): \"Gillie milks cows and she's udderly fantastic at it.\"; IMPL MISMATCH: differs from the wiki"
+needs = "a dated 2011 recording or Wayback page showing this examine text"
+sources = ["wiki-gillie-groats-534253"]
+
+[[facts]]
 id = "gillie_the_milkmaid-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 3254,3274"
-sources = ["c-gillie_the_milkmaid"]
-status = "settled"
+claim = "2011 wiki Gillie Groats location: Lumbridge cow pen, near Al-Kharid Toll Gate."
+status = "single"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 3254,3274; rs-pack also packs the n group of square(s) 50_51 into the client maps archive (listed in pack/map.pack), and those group ids come from the 2011 cache index, but the text was committed in the 647 import and is not checked against the 2011 data"
+needs = "tile coordinates: a dated 2011 recording or map of the spawn"
+sources = ["wiki-gillie-groats-534253"]
 
 [[interactions]]
 id = "gillie_the_milkmaid-op1"
 element = "npc:gillie_the_milkmaid"
 action = "op1 Talk-to"
-outcome = "unknown"
-status = "unknown"
+outcome = "The cache gives this npc a Talk-to option. The wiki \"Game controls\" page lists \"Talk to\" as the click on an NPC and says responses to NPCs are \"selected from a menu\". The dialogue lines have no 2011 source here."
+status = "settled"
 note = "cache op1=Talk-to; our handler [opnpc1,gillie_the_milkmaid]"
-needs = "a 2011 source showing what 'Talk-to' on this npc did"
 impl = "content/647/scripts/quests/quest_cook/scripts/cook_2011.rs2:6"
-sources = []
+sources = ["wiki-game-controls-533770", "c-gillie_the_milkmaid"]
+

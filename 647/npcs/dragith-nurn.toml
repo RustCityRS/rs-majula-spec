@@ -151,7 +151,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Dragith Nurn after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -168,9 +168,18 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "lumbcat_dragith_nurn-identity"
 section = "identity"
-claim = "name 'Dragith Nurn'; examine 'He proved less than useful.'; ops: 2=Attack; size 1"
+claim = "name 'Dragith Nurn'; ops: 2=Attack; size 1"
 sources = ["c-lumbcat_dragith_nurn"]
 status = "settled"
+
+[[facts]]
+id = "lumbcat_dragith_nurn-examine"
+section = "identity"
+claim = "Examine text \"The mindless husk of a long-dead necromancer.\"."
+sources = ["wiki-dragith-nurn"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"He proved less than useful.\"; the 2011 wiki writes \"The mindless husk of a long-dead necromancer.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "lumbcat_dragith_nurn-anims"
@@ -178,14 +187,24 @@ section = "animations"
 claim = "bas bas_1705"
 sources = ["c-lumbcat_dragith_nurn"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2733; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2733; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2733 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "lumbcat_dragith_nurn-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2733; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2733; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2733 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "lumbcat_dragith_nurn-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 3995,5463"
-sources = ["c-lumbcat_dragith_nurn"]
-status = "settled"
+claim = "Where lumbcat_dragith_nurn spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 3995,5463"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "lumbcat_dragith_nurn_specific-identity"
@@ -195,19 +214,38 @@ sources = ["c-lumbcat_dragith_nurn_specific"]
 status = "settled"
 
 [[facts]]
+id = "lumbcat_dragith_nurn_specific-examine"
+section = "identity"
+claim = "Examine text \"The mindless husk of a long-dead necromancer.\"."
+sources = ["wiki-dragith-nurn"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "lumbcat_dragith_nurn_specific-anims"
 section = "animations"
 claim = "bas bas_1705"
 sources = ["c-lumbcat_dragith_nurn_specific"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2733; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2733; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2733 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "lumbcat_dragith_nurn_specific-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2733; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2733; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2733 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "lumbcat_dragith_nurn_specific-spawns"
 section = "spawns"
-claim = "no spawn of lumbcat_dragith_nurn_specific in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-lumbcat_dragith_nurn_specific"]
-status = "settled"
+claim = "Where lumbcat_dragith_nurn_specific spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of lumbcat_dragith_nurn_specific in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[interactions]]
 id = "lumbcat_dragith_nurn-op2"

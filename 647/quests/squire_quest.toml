@@ -12,6 +12,14 @@ debugname = "squire_quest"
 code = ["content/647/scripts/areas/area_falador/scripts", "content/647/scripts/areas/area_port_sarim/scripts", "content/647/scripts/areas/area_varrock/scripts", "content/647/scripts/general_use/scripts", "content/647/scripts/quests/quest_squire/scripts"]
 
 [[sources]]
+id = "wiki-f2p-quest-list"
+kind = "wiki"
+ref = "List of quests/Free-to-play, revid 540834"
+date = "2011-04-16"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=540834"
+note = "Sets the members flag above: this quest is on the free-to-play list (cache quest configs carry no members flag)."
+
+[[sources]]
 id = "cache-quest"
 kind = "cache"
 ref = "quest:squire_quest"
@@ -217,7 +225,7 @@ impl = "content/647/scripts/general_use/scripts/cupboards.rs2:23"
 id = "req-members"
 section = "requirements"
 claim = "Free-to-play quest."
-sources = ["wiki-quest"]
+sources = ["wiki-quest", "wiki-f2p-quest-list"]
 status = "single"
 needs = "A second dated source (RuneHQ or Jagex KB on Wayback, or a recording on a free world); the cache quest has no members flag."
 
@@ -1820,3 +1828,344 @@ impl = "content/647/scripts/quests/quest_squire/scripts/quest_squire.rs2:251"
 sources = []
 status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
+
+# ---------- click table: every non-dialogue click and its permutations ----------
+
+[[sources]]
+id = "wiki-portrait"
+kind = "wiki"
+ref = "Portrait, revid 547805"
+date = "2011-03-25"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=547805"
+
+[[sources]]
+id = "wiki-blurite-ore"
+kind = "wiki"
+ref = "Blurite ore, revid 522645"
+date = "2011-05-09"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=522645"
+
+[[sources]]
+id = "wiki-blurite-sword"
+kind = "wiki"
+ref = "Blurite sword, revid 522648"
+date = "2011-05-22"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=522648"
+
+[[sources]]
+id = "wiki-iron-bar"
+kind = "wiki"
+ref = "Iron bar, revid 538157"
+date = "2011-04-18"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=538157"
+
+[[sources]]
+id = "wiki-vyvin"
+kind = "wiki"
+ref = "Sir Vyvin, revid 553570"
+date = "2011-05-18"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=553570"
+
+[[sources]]
+id = "cache-obj-knights_portrait"
+kind = "cache"
+ref = "obj:knights_portrait"
+
+[[sources]]
+id = "cache-obj-blurite_ore"
+kind = "cache"
+ref = "obj:blurite_ore"
+
+[[sources]]
+id = "cache-obj-faladian_sword"
+kind = "cache"
+ref = "obj:faladian_sword"
+
+[[interactions]]
+id = "click-vyvin-cupboard-open"
+element = "Sir Vyvin's cupboard (loc)"
+action = "Open (op1) the closed cupboard"
+when = "any stage"
+outcome = "The cupboard opens (the guide player says \"Open cupboard and search\")."
+status = "settled"
+sources = ["rec-R2eCnEPg-ng", "wiki-quest", "cache-loc-cupboardopen"]
+impl = "content/647/scripts/general_use/scripts/cupboards.rs2:1"
+
+[[interactions]]
+id = "click-vyvin-cupboard-stopped"
+element = "Sir Vyvin's cupboard (loc)"
+action = "Search (op2) the open cupboard with Sir Vyvin nearby"
+when = "quest stage 5 or later (portrait asked for), Vyvin close to the cupboard"
+outcome = "Sir Vyvin shouts \"Hey! Just what do you think you are doing??? Stay out of my cupboard!\" and a box says \"Maybe you need to get Sir Vyvin further away from his cupboard...\""
+status = "settled"
+sources = ["rec-1UnmFBDs0mc", "rec-lM6IxO8W1kg", "wiki-quest", "wiki-vyvin"]
+impl = "content/647/scripts/quests/quest_squire/scripts/quest_squire.rs2:233"
+
+[[interactions]]
+id = "click-vyvin-cupboard-portrait"
+element = "Sir Vyvin's cupboard (loc)"
+action = "Search (op2) the open cupboard with Vyvin away"
+when = "stage 5 or later, Vyvin away, no portrait held"
+outcome = "\"You find a small portrait in here which you take.\" and a portrait is added."
+status = "settled"
+sources = ["rec-R2eCnEPg-ng", "wiki-quest"]
+impl = "content/647/scripts/general_use/scripts/cupboards.rs2:29"
+
+[[interactions]]
+id = "click-vyvin-cupboard-held"
+element = "Sir Vyvin's cupboard (loc)"
+action = "Search again with the portrait already held"
+when = "stage 5 or later, portrait in pack or bank"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/general_use/scripts/cupboards.rs2:41"
+note = "Ours falls through to the junk line; the portrait check also looks in the bank."
+needs = "2011 recording or wiki text of a second search; our text is \"There is just a load of junk in here.\""
+
+[[interactions]]
+id = "click-vyvin-cupboard-early"
+element = "Sir Vyvin's cupboard (loc)"
+action = "Search before the squire has asked for a portrait"
+when = "stage before 5"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/general_use/scripts/cupboards.rs2:41"
+needs = "2011 recording or wiki text; our text is \"There is just a load of junk in here.\""
+
+[[interactions]]
+id = "click-vyvin-cupboard-full"
+element = "Sir Vyvin's cupboard (loc)"
+action = "Search for the portrait with a full pack"
+when = "stage 5 or later, pack full"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/general_use/scripts/cupboards.rs2:37"
+note = "Ours adds the portrait with inv_add and no space check."
+needs = "2011 recording or wiki text of the full-pack message"
+
+[[interactions]]
+id = "click-vyvin-cupboard-close"
+element = "Sir Vyvin's cupboard (loc)"
+action = "Close (op3) the open cupboard"
+when = "cupboard open"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/general_use/scripts/cupboards.rs2:3"
+needs = "2011 recording or wiki text; our text is \"You close the cupboard.\" only if the cupboard use message is on"
+
+[[interactions]]
+id = "click-portrait-examine"
+element = "Portrait (item)"
+action = "Examine"
+when = "portrait held"
+outcome = "\"Picture of a posing Paladin.\""
+status = "settled"
+sources = ["wiki-portrait", "cache-obj-knights_portrait"]
+impl = "content/647/scripts/_unpack/all.obj"
+
+[[interactions]]
+id = "click-portrait-destroy"
+element = "Portrait (item)"
+action = "Destroy (iop5) or drop"
+when = "portrait held"
+outcome = "The wiki lists the destroy option as Drop."
+status = "single"
+sources = ["wiki-portrait"]
+impl = "content/647/scripts/player/scripts/drop.rs2:41"
+needs = "a recording of dropping the portrait; the wiki says Drop only"
+
+[[interactions]]
+id = "click-portrait-use-thurgo"
+element = "Portrait (item)"
+action = "Use the portrait on Thurgo"
+when = "stage 6, portrait held"
+outcome = "Opens Thurgo's talk; he takes it only through the \"About that sword...\" dialogue (\"You give the portrait to Thurgo. Thurgo studies the portrait.\")."
+status = "settled"
+sources = ["rec-R2eCnEPg-ng", "wiki-quest"]
+impl_gap = "No opnpcu handler; the portrait is handed over only by talking."
+
+[[interactions]]
+id = "click-blurite-mine"
+element = "Blurite rock (loc)"
+action = "Mine (op1) with a pickaxe and Mining level 10"
+when = "Mining 10 or more, pickaxe held"
+outcome = "\"You swing your pick at the rock.\" then \"You manage to mine some blurite.\""
+status = "settled"
+sources = ["rec-1UnmFBDs0mc", "rec-R2eCnEPg-ng", "rec-fB1XS6KVKUY", "rec-lM6IxO8W1kg", "wiki-blurite-ore"]
+impl = "content/647/scripts/skill_mining/scripts/mining.rs2:15"
+
+[[interactions]]
+id = "click-blurite-empty"
+element = "Blurite rock (loc)"
+action = "Mine (op1) an exhausted rock"
+when = "rock depleted"
+outcome = "\"There is no ore currently available in this rock.\""
+status = "settled"
+sources = ["rec-1UnmFBDs0mc"]
+impl = "content/647/scripts/skill_mining/scripts/mining.rs2:23"
+
+[[interactions]]
+id = "click-blurite-low"
+element = "Blurite rock (loc)"
+action = "Mine (op1) below Mining level 10"
+when = "Mining below 10"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/skill_mining/scripts/mining.rs2:60"
+note = "Ours uses the shared line \"You need a Mining level of N to mine this rock.\""
+needs = "2011 recording or wiki text of the low-level line for a blurite rock"
+
+[[interactions]]
+id = "click-blurite-nopick"
+element = "Blurite rock (loc)"
+action = "Mine (op1) without a pickaxe"
+when = "no pickaxe"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/skill_mining/scripts/mining.rs2:75"
+needs = "2011 recording or wiki text; ours is \"You need a Pickaxe to mine this rock. ...\""
+
+[[interactions]]
+id = "click-blurite-full"
+element = "Blurite rock (loc)"
+action = "Mine (op1) with a full pack"
+when = "pack full"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/skill_mining/scripts/mining.rs2:15"
+note = "Not checked against the shared mining code."
+needs = "2011 recording or wiki text of the full-pack line"
+
+[[interactions]]
+id = "click-blurite-examine"
+element = "Blurite ore (item)"
+action = "Examine"
+when = "ore held"
+outcome = "\"Definitely blue.\""
+status = "settled"
+sources = ["wiki-blurite-ore", "cache-obj-blurite_ore"]
+impl = "content/647/scripts/_unpack/all.obj"
+
+[[interactions]]
+id = "click-blurite-destroy"
+element = "Blurite ore (item)"
+action = "Destroy (iop5) or drop"
+when = "ore held"
+outcome = "The wiki lists the destroy option as Drop."
+status = "single"
+sources = ["wiki-blurite-ore"]
+impl = "content/647/scripts/player/scripts/drop.rs2:41"
+needs = "a recording of dropping the ore"
+
+[[interactions]]
+id = "click-blurite-use-thurgo"
+element = "Blurite ore (item)"
+action = "Use blurite ore or iron bars on Thurgo"
+when = "stage 7"
+outcome = "Thurgo takes them only in the \"About that sword...\" dialogue (\"You give the blurite ore and two iron bars to Thurgo. Thurgo starts to make the sword. Thurgo hands you a sword.\")."
+status = "settled"
+sources = ["rec-1UnmFBDs0mc", "rec-lM6IxO8W1kg", "wiki-quest"]
+impl_gap = "No opnpcu handler for the ore or the bars."
+
+[[interactions]]
+id = "click-ironbar-examine"
+element = "Iron bar (item)"
+action = "Examine"
+when = "any"
+outcome = "\"It's a bar of iron.\""
+status = "single"
+sources = ["wiki-iron-bar"]
+impl = "content/647/scripts/_unpack/all.obj"
+needs = "a recording of the examine"
+
+[[interactions]]
+id = "click-thurgo-low-stock"
+element = "Thurgo (npc)"
+action = "Talk to Thurgo with one iron bar only, or with the ore only"
+when = "stage 7, partial items"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_squire/scripts/quest_squire.rs2:216"
+needs = "2011 recording of the partial-materials dialogue; ours is \"I don't have any blurite ore yet...\" and \"Better go get some then, huh?\""
+
+[[interactions]]
+id = "click-thurgo-pie"
+element = "Thurgo (npc)"
+action = "Talk to Thurgo with a redberry pie held"
+when = "stage 4, pie held"
+outcome = "A menu with \"Hello. Are you an Imcando dwarf?\" and \"Would you like some redberry pie?\"; the pie is handed over and eaten."
+status = "settled"
+sources = ["rec-R2eCnEPg-ng", "rec-1UnmFBDs0mc", "rec-lM6IxO8W1kg", "wiki-quest"]
+impl = "content/647/scripts/quests/quest_squire/scripts/quest_squire.rs2:141"
+
+[[interactions]]
+id = "click-thurgo-nopie"
+element = "Thurgo (npc)"
+action = "Talk to Thurgo without a redberry pie, stage 4"
+when = "stage 4, no pie"
+outcome = "\"Maybe. Who wants to know?\" then \"No, I don't do that anymore. I'm getting old.\""
+status = "settled"
+sources = ["rec-R2eCnEPg-ng", "rec-1UnmFBDs0mc", "wiki-quest"]
+impl = "content/647/scripts/quests/quest_squire/scripts/quest_squire.rs2:153"
+
+[[interactions]]
+id = "click-sword-examine"
+element = "Blurite sword (item)"
+action = "Examine the Faladian sword"
+when = "sword held"
+outcome = "\"A Faladian Knight's sword.\""
+status = "settled"
+sources = ["wiki-blurite-sword", "cache-obj-faladian_sword"]
+impl = "content/647/scripts/_unpack/all.obj"
+
+[[interactions]]
+id = "click-sword-destroy"
+element = "Faladian sword (item)"
+action = "Destroy (iop5) or drop"
+when = "sword held"
+outcome = "The wiki lists the destroy option as Drop."
+status = "single"
+sources = ["wiki-blurite-sword"]
+impl = "content/647/scripts/player/scripts/drop.rs2:41"
+needs = "a recording of dropping the sword"
+
+[[interactions]]
+id = "click-sword-lost"
+element = "Faladian sword (item)"
+action = "Lose the sword and talk to the squire again"
+when = "stage 7, sword dropped or banked"
+outcome = "The squire accepts the sword only while it is in the pack."
+status = "single"
+sources = ["wiki-quest"]
+impl = "content/647/scripts/areas/area_falador/scripts/squire.rs2:10"
+note = "Dialogue text; listed as the only click case where the sword is not held."
+needs = "a recording of the squire dialogue after losing the sword"
+
+[[interactions]]
+id = "click-complete-scroll"
+element = "Quest complete scroll"
+action = "Hand the sword to the squire"
+when = "stage 7, sword held"
+outcome = "Message \"You give the sword to the squire.\" then the scroll \"Congratulations! Quest complete!\" with Smithing level-up, 12,725 Smithing experience and the Faladian Knight's sword shown."
+status = "settled"
+sources = ["rec-6o9Mlo72dVM", "rec-fB1XS6KVKUY", "rec-lM6IxO8W1kg", "wiki-quest"]
+impl = "content/647/scripts/quests/quest_squire/scripts/quest_squire.rs2:243"
+
+[[interactions]]
+id = "click-journal"
+element = "Quest journal entry"
+action = "Open The Knight's Sword in the quest list"
+when = "every stage"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl_gap = "Journal text not checked against any 2011 source."
+needs = "2011 recording of the journal in each stage"

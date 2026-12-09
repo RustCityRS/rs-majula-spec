@@ -341,10 +341,10 @@ needs = "spawn coordinates for each place named (map recordings)"
 [[facts]]
 id = "edge-aggression"
 section = "edge_cases"
-claim = "Whether Giant rat is aggressive, how long its tolerance lasts and when it stops chasing"
-status = "unknown"
-needs = "a dated 2011 recording or wiki statement of aggression/tolerance for this npc"
-sources = []
+claim = "Whether Giant rat is aggressive: the 2011 wiki Infobox Monster gives 'Yes except level 2 or 3, always aggressive in Wilderness'"
+sources = ["wiki-giant-rat"]
+status = "single"
+needs = "a second dated 2011 source; tolerance length and when it stops chasing are not on the wiki page"
 
 [[facts]]
 id = "edge-multicombat"
@@ -359,7 +359,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Giant rat after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -387,304 +387,722 @@ gapkind = "wiki drop item missing from our table"
 [[facts]]
 id = "giantrat-identity"
 section = "identity"
-claim = "name 'Giant rat'; examine 'Overgrown vermin.'; ops: 2=Attack; size 2; category giantrat; wander 15; max range 17; respawn 140 ticks; defaultmode wander"
+claim = "name 'Giant rat'; ops: 2=Attack; size 2"
 sources = ["c-giantrat"]
 status = "settled"
+
+[[facts]]
+id = "giantrat-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category giantrat; wander 15; max range 17; respawn 140 ticks; defaultmode wander"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "giantrat-examine"
+section = "identity"
+claim = "Examine text \"Overgrown vermin.\"."
+sources = ["wiki-giant-rat"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "giantrat-combat"
 section = "combat"
-claim = "level 2; hitpoints 50; attack 2; defence 2; strength 3; damagetype ^stab_style"
+claim = "level 2"
 sources = ["c-giantrat"]
 status = "settled"
+
+[[facts]]
+id = "giantrat-lp"
+section = "combat"
+claim = "Life points: one of 40, 50, 100, 260, 811 (the wiki page covers several variants)."
+sources = ["wiki-giant-rat"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 50"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "giantrat-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 2; defence 2; strength 3; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "giantrat-anims"
 section = "animations"
-claim = "bas bas_1900; attack_anim giantrat_attack; defend_anim giantrat_block; death_anim giantrat_death; attack_sound rat_attack; defend_sound rat_hit; death_sound rat_death"
+claim = "bas bas_1900"
 sources = ["c-giantrat"]
 status = "settled"
+
+[[facts]]
+id = "giantrat-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim giantrat_attack; defend_anim giantrat_block; death_anim giantrat_death; attack_sound rat_attack; defend_sound rat_hit; death_sound rat_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "giantrat-spawns"
 section = "spawns"
-claim = "38 spawn(s) in maps/n*.jm2 (level x,z): L0 2456,9910; L0 2483,9888; L0 2488,9912; L0 2517,3184; L0 2631,9695; L0 2647,9701; L0 2647,9716; L0 2721,5102; L0 2967,3694; L0 2973,3694; L0 2977,3700; L0 3049,3691; L0 3091,9897; L0 3102,9880; L0 3121,9893; L0 3154,3186; L0 3157,3198; L0 3161,3188; L0 3163,3173; L0 3168,3165; L0 3176,3161; L0 3189,3159; L0 3192,3203; L0 3192,3208; L0 3192,3211; L0 3193,3203; L0 3194,3201; L0 3194,3211; L0 3195,3205; L0 3196,3166; L0 3197,3162; L0 3197,3202; L0 3207,3187; L0 3479,9832; L0 3480,9830; L0 3484,9824; L0 3495,9812; L0 3502,9806"
-sources = ["c-giantrat"]
-status = "settled"
+claim = "Where giantrat spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 38 spawn(s) in our maps/n*.jm2 (level x,z): L0 2456,9910; L0 2483,9888; L0 2488,9912; L0 2517,3184; L0 2631,9695; L0 2647,9701; L0 2647,9716; L0 2721,5102; L0 2967,3694; L0 2973,3694; L0 2977,3700; L0 3049,3691; L0 3091,9897; L0 3102,9880; L0 3121,9893; L0 3154,3186; L0 3157,3198; L0 3161,3188; L0 3163,3173; L0 3168,3165; L0 3176,3161; L0 3189,3159; L0 3192,3203; L0 3192,3208; L0 3192,3211; L0 3193,3203; L0 3194,3201; L0 3194,3211; L0 3195,3205; L0 3196,3166; L0 3197,3162; L0 3197,3202; L0 3207,3187; L0 3479,9832; L0 3480,9830; L0 3484,9824; L0 3495,9812; L0 3502,9806"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "giantrat1-identity"
 section = "identity"
-claim = "name 'Giant rat'; examine 'Overgrown vermin.'; ops: 2=Attack; size 2; category giantrat; wander 6; max range 8; respawn 60 ticks; defaultmode wander; huntmode cowardly; huntrange 1"
+claim = "name 'Giant rat'; ops: 2=Attack; size 2"
 sources = ["c-giantrat1"]
 status = "settled"
+
+[[facts]]
+id = "giantrat1-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category giantrat; wander 6; max range 8; respawn 60 ticks; defaultmode wander; huntmode cowardly; huntrange 1"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "giantrat1-examine"
+section = "identity"
+claim = "Examine text \"Overgrown vermin.\"."
+sources = ["wiki-giant-rat"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "giantrat1-combat"
 section = "combat"
-claim = "level 6; hitpoints 100; attack 6; defence 2; strength 5; damagetype ^stab_style"
+claim = "level 6"
 sources = ["c-giantrat1"]
 status = "settled"
+
+[[facts]]
+id = "giantrat1-lp"
+section = "combat"
+claim = "Life points: one of 40, 50, 100, 260, 811 (the wiki page covers several variants)."
+sources = ["wiki-giant-rat"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 100"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "giantrat1-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 6; defence 2; strength 5; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "giantrat1-anims"
 section = "animations"
-claim = "bas bas_1900; attack_anim giantrat_attack; defend_anim giantrat_block; death_anim giantrat_death; attack_sound rat_attack; defend_sound rat_hit; death_sound rat_death"
+claim = "bas bas_1900"
 sources = ["c-giantrat1"]
 status = "settled"
+
+[[facts]]
+id = "giantrat1-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim giantrat_attack; defend_anim giantrat_block; death_anim giantrat_death; attack_sound rat_attack; defend_sound rat_hit; death_sound rat_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "giantrat1-spawns"
 section = "spawns"
-claim = "no spawn of giantrat1 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-giantrat1"]
-status = "settled"
+claim = "Where giantrat1 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of giantrat1 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "giant_rat_446-identity"
 section = "identity"
-claim = "name 'Giant rat'; examine 'It's only useful for firewood now.'; ops: 2=Attack; size 2; wander 15; max range 17; respawn 140 ticks; defaultmode wander"
+claim = "name 'Giant rat'; ops: 2=Attack; size 2"
 sources = ["c-giant_rat_446"]
 status = "settled"
+
+[[facts]]
+id = "giant_rat_446-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 15; max range 17; respawn 140 ticks; defaultmode wander"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "giant_rat_446-examine"
+section = "identity"
+claim = "Examine text \"Overgrown vermin.\"."
+sources = ["wiki-giant-rat"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"It's only useful for firewood now.\"; the 2011 wiki writes \"Overgrown vermin.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "giant_rat_446-anims"
 section = "animations"
-claim = "bas bas_1900; attack_anim giantrat_attack; defend_anim giantrat_block; death_anim giantrat_death; attack_sound rat_attack; defend_sound rat_hit; death_sound rat_death"
+claim = "bas bas_1900"
 sources = ["c-giant_rat_446"]
 status = "settled"
+
+[[facts]]
+id = "giant_rat_446-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim giantrat_attack; defend_anim giantrat_block; death_anim giantrat_death; attack_sound rat_attack; defend_sound rat_hit; death_sound rat_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "giant_rat_446-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 2994,3192"
-sources = ["c-giant_rat_446"]
-status = "settled"
+claim = "Where giant_rat_446 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 2994,3192; rs-pack also packs the n group of square(s) 46_49 into the client maps archive (listed in pack/map.pack), and those group ids come from the 2011 cache index, but the text was committed in the 647 import and is not checked against the 2011 data"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "newbiegiantrat-identity"
 section = "identity"
-claim = "name 'Giant rat'; examine 'Overgrown vermin.'; ops: 2=Attack; size 2; wander 6; respawn 60 ticks"
+claim = "name 'Giant rat'; ops: 2=Attack; size 2"
 sources = ["c-newbiegiantrat"]
 status = "settled"
+
+[[facts]]
+id = "newbiegiantrat-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 6; respawn 60 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "newbiegiantrat-examine"
+section = "identity"
+claim = "Examine text \"Overgrown vermin.\"."
+sources = ["wiki-giant-rat"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "newbiegiantrat-combat"
 section = "combat"
-claim = "level 3; hitpoints 30; attack 3; defence 3; strength 3; damagetype ^stab_style"
+claim = "level 3"
 sources = ["c-newbiegiantrat"]
 status = "settled"
 
 [[facts]]
-id = "newbiegiantrat-lp-conflict"
+id = "newbiegiantrat-lp"
 section = "combat"
-claim = "life points of newbiegiantrat"
-status = "conflict"
+claim = "Life points: one of 40, 50, 100, 260, 811 (the wiki page covers several variants)."
+sources = ["wiki-giant-rat"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 30; the 2011 wiki Giant rat lists LP 40, 50, 100, 260, 811."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "newbiegiantrat-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 3; defence 3; strength 3; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 30"
-sources = ["c-newbiegiantrat"]
-[[facts.alternatives]]
-claim = "2011 wiki Giant rat lists LP 40, 50, 100, 260, 811"
-sources = ["wiki-giant-rat"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 30"
-sources = ["c-newbiegiantrat"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Giant rat lists LP 40, 50, 100, 260, 811"
-sources = ["wiki-giant-rat"]
 
 [[facts]]
 id = "newbiegiantrat-anims"
 section = "animations"
-claim = "bas bas_1900; attack_anim giantrat_attack; defend_anim giantrat_block; death_anim giantrat_death; attack_sound rat_attack; defend_sound rat_hit; death_sound rat_death"
+claim = "bas bas_1900"
 sources = ["c-newbiegiantrat"]
 status = "settled"
+
+[[facts]]
+id = "newbiegiantrat-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim giantrat_attack; defend_anim giantrat_block; death_anim giantrat_death; attack_sound rat_attack; defend_sound rat_hit; death_sound rat_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "newbiegiantrat-spawns"
 section = "spawns"
-claim = "13 spawn(s) in maps/n*.jm2 (level x,z): L0 3098,9519; L0 3099,9514; L0 3100,9517; L0 3100,9521; L0 3102,9513; L0 3103,9518; L0 3103,9521; L0 3104,9512; L0 3105,9514; L0 3105,9518; L0 3107,9516; L0 3107,9521; L0 3109,9518"
-sources = ["c-newbiegiantrat"]
-status = "settled"
+claim = "Where newbiegiantrat spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 13 spawn(s) in our maps/n*.jm2 (level x,z): L0 3098,9519; L0 3099,9514; L0 3100,9517; L0 3100,9521; L0 3102,9513; L0 3103,9518; L0 3103,9521; L0 3104,9512; L0 3105,9514; L0 3105,9518; L0 3107,9516; L0 3107,9521; L0 3109,9518"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "giant_rat_2091-identity"
 section = "identity"
-claim = "name 'Giant rat'; examine 'Overgrown vermin.'; ops: 2=Attack; size 2; wander 15; max range 17; respawn 140 ticks; defaultmode wander"
+claim = "name 'Giant rat'; ops: 2=Attack; size 2"
 sources = ["c-giant_rat_2091"]
 status = "settled"
+
+[[facts]]
+id = "giant_rat_2091-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 15; max range 17; respawn 140 ticks; defaultmode wander"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "giant_rat_2091-examine"
+section = "identity"
+claim = "Examine text \"Overgrown vermin.\"."
+sources = ["wiki-giant-rat"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "giant_rat_2091-combat"
 section = "combat"
-claim = "level 6; hitpoints 100; attack 6; defence 2; strength 5; damagetype ^stab_style"
+claim = "level 6"
 sources = ["c-giant_rat_2091"]
 status = "settled"
+
+[[facts]]
+id = "giant_rat_2091-lp"
+section = "combat"
+claim = "Life points: one of 40, 50, 100, 260, 811 (the wiki page covers several variants)."
+sources = ["wiki-giant-rat"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 100"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "giant_rat_2091-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 6; defence 2; strength 5; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "giant_rat_2091-anims"
 section = "animations"
-claim = "bas bas_1900; attack_anim giantrat_attack; defend_anim giantrat_block; death_anim giantrat_death; attack_sound rat_attack; defend_sound rat_hit; death_sound rat_death"
+claim = "bas bas_1900"
 sources = ["c-giant_rat_2091"]
 status = "settled"
+
+[[facts]]
+id = "giant_rat_2091-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim giantrat_attack; defend_anim giantrat_block; death_anim giantrat_death; attack_sound rat_attack; defend_sound rat_hit; death_sound rat_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "giant_rat_2091-spawns"
 section = "spawns"
-claim = "no spawn of giant_rat_2091 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-giant_rat_2091"]
-status = "settled"
+claim = "Where giant_rat_2091 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of giant_rat_2091 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "sos_fam_giantrat-identity"
 section = "identity"
-claim = "name 'Giant rat'; ops: 2=Attack; size 2; wander 15; max range 17; respawn 140 ticks; defaultmode wander"
+claim = "name 'Giant rat'; ops: 2=Attack; size 2"
 sources = ["c-sos_fam_giantrat"]
 status = "settled"
+
+[[facts]]
+id = "sos_fam_giantrat-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 15; max range 17; respawn 140 ticks; defaultmode wander"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "sos_fam_giantrat-examine"
+section = "identity"
+claim = "Examine text \"Overgrown vermin.\"."
+sources = ["wiki-giant-rat"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "sos_fam_giantrat-anims"
 section = "animations"
-claim = "bas bas_1900; attack_anim giantrat_attack; defend_anim giantrat_block; death_anim giantrat_death; attack_sound rat_attack; defend_sound rat_hit; death_sound rat_death"
+claim = "bas bas_1900"
 sources = ["c-sos_fam_giantrat"]
 status = "settled"
+
+[[facts]]
+id = "sos_fam_giantrat-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim giantrat_attack; defend_anim giantrat_block; death_anim giantrat_death; attack_sound rat_attack; defend_sound rat_hit; death_sound rat_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "sos_fam_giantrat-spawns"
 section = "spawns"
-claim = "4 spawn(s) in maps/n*.jm2 (level x,z): L0 1988,5189; L0 1989,5192; L0 2015,5236; L0 2037,5211"
-sources = ["c-sos_fam_giantrat"]
-status = "settled"
+claim = "Where sos_fam_giantrat spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 4 spawn(s) in our maps/n*.jm2 (level x,z): L0 1988,5189; L0 1989,5192; L0 2015,5236; L0 2037,5211"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "giant_rat_4922-identity"
 section = "identity"
-claim = "name 'Giant rat'; ops: 2=Attack; size 2; wander 15; max range 17; respawn 140 ticks; defaultmode wander"
+claim = "name 'Giant rat'; ops: 2=Attack; size 2"
 sources = ["c-giant_rat_4922"]
 status = "settled"
+
+[[facts]]
+id = "giant_rat_4922-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 15; max range 17; respawn 140 ticks; defaultmode wander"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "giant_rat_4922-examine"
+section = "identity"
+claim = "Examine text \"Overgrown vermin.\"."
+sources = ["wiki-giant-rat"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "giant_rat_4922-anims"
 section = "animations"
-claim = "bas bas_1900; attack_anim giantrat_attack; defend_anim giantrat_block; death_anim giantrat_death; attack_sound rat_attack; defend_sound rat_hit; death_sound rat_death"
+claim = "bas bas_1900"
 sources = ["c-giant_rat_4922"]
 status = "settled"
+
+[[facts]]
+id = "giant_rat_4922-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim giantrat_attack; defend_anim giantrat_block; death_anim giantrat_death; attack_sound rat_attack; defend_sound rat_hit; death_sound rat_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "giant_rat_4922-spawns"
 section = "spawns"
-claim = "3 spawn(s) in maps/n*.jm2 (level x,z): L0 2636,9697; L0 2644,9708; L0 2651,9700"
-sources = ["c-giant_rat_4922"]
-status = "settled"
+claim = "Where giant_rat_4922 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 3 spawn(s) in our maps/n*.jm2 (level x,z): L0 2636,9697; L0 2644,9708; L0 2651,9700"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "giant_rat_4923-identity"
 section = "identity"
-claim = "name 'Giant rat'; ops: 2=Attack; size 2; wander 15; max range 17; respawn 140 ticks; defaultmode wander"
+claim = "name 'Giant rat'; ops: 2=Attack; size 2"
 sources = ["c-giant_rat_4923"]
 status = "settled"
+
+[[facts]]
+id = "giant_rat_4923-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 15; max range 17; respawn 140 ticks; defaultmode wander"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "giant_rat_4923-examine"
+section = "identity"
+claim = "Examine text \"Overgrown vermin.\"."
+sources = ["wiki-giant-rat"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "giant_rat_4923-anims"
 section = "animations"
-claim = "bas bas_1900; attack_anim giantrat_attack; defend_anim giantrat_block; death_anim giantrat_death; attack_sound rat_attack; defend_sound rat_hit; death_sound rat_death"
+claim = "bas bas_1900"
 sources = ["c-giant_rat_4923"]
 status = "settled"
+
+[[facts]]
+id = "giant_rat_4923-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim giantrat_attack; defend_anim giantrat_block; death_anim giantrat_death; attack_sound rat_attack; defend_sound rat_hit; death_sound rat_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "giant_rat_4923-spawns"
 section = "spawns"
-claim = "2 spawn(s) in maps/n*.jm2 (level x,z): L0 2642,9712; L0 2644,9696"
-sources = ["c-giant_rat_4923"]
-status = "settled"
+claim = "Where giant_rat_4923 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 2 spawn(s) in our maps/n*.jm2 (level x,z): L0 2642,9712; L0 2644,9696"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "giant_rat_4924-identity"
 section = "identity"
-claim = "name 'Giant rat'; ops: 2=Attack; size 2; wander 15; max range 17; respawn 140 ticks; defaultmode wander"
+claim = "name 'Giant rat'; ops: 2=Attack; size 2"
 sources = ["c-giant_rat_4924"]
 status = "settled"
+
+[[facts]]
+id = "giant_rat_4924-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 15; max range 17; respawn 140 ticks; defaultmode wander"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "giant_rat_4924-examine"
+section = "identity"
+claim = "Examine text \"Overgrown vermin.\"."
+sources = ["wiki-giant-rat"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "giant_rat_4924-anims"
 section = "animations"
-claim = "bas bas_1900; attack_anim giantrat_attack; defend_anim giantrat_block; death_anim giantrat_death; attack_sound rat_attack; defend_sound rat_hit; death_sound rat_death"
+claim = "bas bas_1900"
 sources = ["c-giant_rat_4924"]
 status = "settled"
+
+[[facts]]
+id = "giant_rat_4924-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim giantrat_attack; defend_anim giantrat_block; death_anim giantrat_death; attack_sound rat_attack; defend_sound rat_hit; death_sound rat_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "giant_rat_4924-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 2997,3192"
-sources = ["c-giant_rat_4924"]
-status = "settled"
+claim = "Where giant_rat_4924 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 2997,3192; rs-pack also packs the n group of square(s) 46_49 into the client maps archive (listed in pack/map.pack), and those group ids come from the 2011 cache index, but the text was committed in the 647 import and is not checked against the 2011 data"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "giant_rat_4926-identity"
 section = "identity"
-claim = "name 'Giant rat'; ops: 2=Attack; size 2; category giantrat; wander 6; max range 8; respawn 60 ticks; defaultmode wander; huntmode cowardly; huntrange 1"
+claim = "name 'Giant rat'; ops: 2=Attack; size 2"
 sources = ["c-giant_rat_4926"]
 status = "settled"
+
+[[facts]]
+id = "giant_rat_4926-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category giantrat; wander 6; max range 8; respawn 60 ticks; defaultmode wander; huntmode cowardly; huntrange 1"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "giant_rat_4926-examine"
+section = "identity"
+claim = "Examine text \"Overgrown vermin.\"."
+sources = ["wiki-giant-rat"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "giant_rat_4926-combat"
 section = "combat"
-claim = "level 6; hitpoints 100; attack 6; defence 2; strength 5; damagetype ^stab_style"
+claim = "level 6"
 sources = ["c-giant_rat_4926"]
 status = "settled"
+
+[[facts]]
+id = "giant_rat_4926-lp"
+section = "combat"
+claim = "Life points: one of 40, 50, 100, 260, 811 (the wiki page covers several variants)."
+sources = ["wiki-giant-rat"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 100"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "giant_rat_4926-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 6; defence 2; strength 5; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "giant_rat_4926-anims"
 section = "animations"
-claim = "bas bas_1900; attack_anim giantrat_attack; defend_anim giantrat_block; death_anim giantrat_death; attack_sound rat_attack; defend_sound rat_hit; death_sound rat_death"
+claim = "bas bas_1900"
 sources = ["c-giant_rat_4926"]
 status = "settled"
+
+[[facts]]
+id = "giant_rat_4926-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim giantrat_attack; defend_anim giantrat_block; death_anim giantrat_death; attack_sound rat_attack; defend_sound rat_hit; death_sound rat_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "giant_rat_4926-spawns"
 section = "spawns"
-claim = "9 spawn(s) in maps/n*.jm2 (level x,z): L0 2450,9912; L0 2464,9908; L0 2477,9896; L0 2520,3187; L0 3089,9895; L0 3122,9889; L0 3227,3547; L0 3251,3528; L0 3463,9813"
-sources = ["c-giant_rat_4926"]
-status = "settled"
+claim = "Where giant_rat_4926 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 9 spawn(s) in our maps/n*.jm2 (level x,z): L0 2450,9912; L0 2464,9908; L0 2477,9896; L0 2520,3187; L0 3089,9895; L0 3122,9889; L0 3227,3547; L0 3251,3528; L0 3463,9813"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "giant_rat_4927-identity"
 section = "identity"
-claim = "name 'Giant rat'; examine 'Overgrown vermin.'; ops: 2=Attack; size 2; wander 15; max range 17; respawn 140 ticks; defaultmode wander"
+claim = "name 'Giant rat'; ops: 2=Attack; size 2"
 sources = ["c-giant_rat_4927"]
 status = "settled"
+
+[[facts]]
+id = "giant_rat_4927-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 15; max range 17; respawn 140 ticks; defaultmode wander"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "giant_rat_4927-examine"
+section = "identity"
+claim = "Examine text \"Overgrown vermin.\"."
+sources = ["wiki-giant-rat"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "giant_rat_4927-combat"
 section = "combat"
-claim = "level 6; hitpoints 100; attack 6; defence 2; strength 5; damagetype ^stab_style"
+claim = "level 6"
 sources = ["c-giant_rat_4927"]
 status = "settled"
+
+[[facts]]
+id = "giant_rat_4927-lp"
+section = "combat"
+claim = "Life points: one of 40, 50, 100, 260, 811 (the wiki page covers several variants)."
+sources = ["wiki-giant-rat"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 100"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "giant_rat_4927-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 6; defence 2; strength 5; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "giant_rat_4927-anims"
 section = "animations"
-claim = "bas bas_1900; attack_anim giantrat_attack; defend_anim giantrat_block; death_anim giantrat_death; attack_sound rat_attack; defend_sound rat_hit; death_sound rat_death"
+claim = "bas bas_1900"
 sources = ["c-giant_rat_4927"]
 status = "settled"
+
+[[facts]]
+id = "giant_rat_4927-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim giantrat_attack; defend_anim giantrat_block; death_anim giantrat_death; attack_sound rat_attack; defend_sound rat_hit; death_sound rat_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "giant_rat_4927-spawns"
 section = "spawns"
-claim = "no spawn of giant_rat_4927 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-giant_rat_4927"]
-status = "settled"
+claim = "Where giant_rat_4927 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of giant_rat_4927 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "newbiegiantrat2-identity"
 section = "identity"
-claim = "name 'Giant rat'; ops: 2=Attack; size 2; wander 15; max range 17; respawn 140 ticks; defaultmode wander"
+claim = "name 'Giant rat'; ops: 2=Attack; size 2"
 sources = ["c-newbiegiantrat2"]
 status = "settled"
+
+[[facts]]
+id = "newbiegiantrat2-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 15; max range 17; respawn 140 ticks; defaultmode wander"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "newbiegiantrat2-examine"
+section = "identity"
+claim = "Examine text \"Overgrown vermin.\"."
+sources = ["wiki-giant-rat"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "newbiegiantrat2-anims"
@@ -692,21 +1110,49 @@ section = "animations"
 claim = "bas bas_1900"
 sources = ["c-newbiegiantrat2"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 3023; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 3023; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 3023 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "newbiegiantrat2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 3023; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 3023; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 3023 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "newbiegiantrat2-spawns"
 section = "spawns"
-claim = "no spawn of newbiegiantrat2 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-newbiegiantrat2"]
-status = "settled"
+claim = "Where newbiegiantrat2 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of newbiegiantrat2 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "newbiegiantrat3-identity"
 section = "identity"
-claim = "name 'Giant rat'; ops: 2=Attack; size 2; wander 15; max range 17; respawn 140 ticks; defaultmode wander"
+claim = "name 'Giant rat'; ops: 2=Attack; size 2"
 sources = ["c-newbiegiantrat3"]
 status = "settled"
+
+[[facts]]
+id = "newbiegiantrat3-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 15; max range 17; respawn 140 ticks; defaultmode wander"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "newbiegiantrat3-examine"
+section = "identity"
+claim = "Examine text \"Overgrown vermin.\"."
+sources = ["wiki-giant-rat"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "newbiegiantrat3-anims"
@@ -714,119 +1160,297 @@ section = "animations"
 claim = "bas bas_1900"
 sources = ["c-newbiegiantrat3"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 3023; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 3023; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 3023 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "newbiegiantrat3-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 3023; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 3023; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 3023 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "newbiegiantrat3-spawns"
 section = "spawns"
-claim = "no spawn of newbiegiantrat3 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-newbiegiantrat3"]
-status = "settled"
+claim = "Where newbiegiantrat3 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of newbiegiantrat3 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "sos_fam_giantrat2-identity"
 section = "identity"
-claim = "name 'Giant rat'; examine 'Overgrown vermin.'; ops: 2=Attack; size 2; wander 15; max range 17; respawn 140 ticks; defaultmode wander"
+claim = "name 'Giant rat'; ops: 2=Attack; size 2"
 sources = ["c-sos_fam_giantrat2"]
 status = "settled"
+
+[[facts]]
+id = "sos_fam_giantrat2-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 15; max range 17; respawn 140 ticks; defaultmode wander"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "sos_fam_giantrat2-examine"
+section = "identity"
+claim = "Examine text \"Overgrown vermin.\"."
+sources = ["wiki-giant-rat"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "sos_fam_giantrat2-anims"
 section = "animations"
-claim = "bas bas_1900; attack_anim giantrat_attack; defend_anim giantrat_block; death_anim giantrat_death; attack_sound rat_attack; defend_sound rat_hit; death_sound rat_death"
+claim = "bas bas_1900"
 sources = ["c-sos_fam_giantrat2"]
 status = "settled"
+
+[[facts]]
+id = "sos_fam_giantrat2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim giantrat_attack; defend_anim giantrat_block; death_anim giantrat_death; attack_sound rat_attack; defend_sound rat_hit; death_sound rat_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "sos_fam_giantrat2-spawns"
 section = "spawns"
-claim = "4 spawn(s) in maps/n*.jm2 (level x,z): L0 1990,5190; L0 1992,5188; L0 2019,5235; L0 2040,5215"
-sources = ["c-sos_fam_giantrat2"]
-status = "settled"
+claim = "Where sos_fam_giantrat2 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 4 spawn(s) in our maps/n*.jm2 (level x,z): L0 1990,5190; L0 1992,5188; L0 2019,5235; L0 2040,5215"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "sos_fam_giantrat3-identity"
 section = "identity"
-claim = "name 'Giant rat'; ops: 2=Attack; size 2; wander 15; max range 17; respawn 140 ticks; defaultmode wander"
+claim = "name 'Giant rat'; ops: 2=Attack; size 2"
 sources = ["c-sos_fam_giantrat3"]
 status = "settled"
+
+[[facts]]
+id = "sos_fam_giantrat3-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 15; max range 17; respawn 140 ticks; defaultmode wander"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "sos_fam_giantrat3-examine"
+section = "identity"
+claim = "Examine text \"Overgrown vermin.\"."
+sources = ["wiki-giant-rat"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "sos_fam_giantrat3-anims"
 section = "animations"
-claim = "bas bas_1900; attack_anim giantrat_attack; defend_anim giantrat_block; death_anim giantrat_death; attack_sound rat_attack; defend_sound rat_hit; death_sound rat_death"
+claim = "bas bas_1900"
 sources = ["c-sos_fam_giantrat3"]
 status = "settled"
+
+[[facts]]
+id = "sos_fam_giantrat3-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim giantrat_attack; defend_anim giantrat_block; death_anim giantrat_death; attack_sound rat_attack; defend_sound rat_hit; death_sound rat_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "sos_fam_giantrat3-spawns"
 section = "spawns"
-claim = "2 spawn(s) in maps/n*.jm2 (level x,z): L0 1995,5190; L0 2019,5238"
-sources = ["c-sos_fam_giantrat3"]
-status = "settled"
+claim = "Where sos_fam_giantrat3 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 2 spawn(s) in our maps/n*.jm2 (level x,z): L0 1995,5190; L0 2019,5238"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "giant_rat_8828-identity"
 section = "identity"
-claim = "name 'Giant rat'; examine 'Overgrown vermin.'; ops: 2=Attack; size 2; category giantrat; wander 6; max range 8; respawn 60 ticks; defaultmode wander; huntmode cowardly; huntrange 1"
+claim = "name 'Giant rat'; ops: 2=Attack; size 2"
 sources = ["c-giant_rat_8828"]
 status = "settled"
+
+[[facts]]
+id = "giant_rat_8828-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category giantrat; wander 6; max range 8; respawn 60 ticks; defaultmode wander; huntmode cowardly; huntrange 1"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "giant_rat_8828-examine"
+section = "identity"
+claim = "Examine text \"Overgrown vermin.\"."
+sources = ["wiki-giant-rat"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "giant_rat_8828-combat"
 section = "combat"
-claim = "level 6; hitpoints 100; attack 6; defence 2; strength 5; damagetype ^stab_style"
+claim = "level 6"
 sources = ["c-giant_rat_8828"]
 status = "settled"
+
+[[facts]]
+id = "giant_rat_8828-lp"
+section = "combat"
+claim = "Life points: one of 40, 50, 100, 260, 811 (the wiki page covers several variants)."
+sources = ["wiki-giant-rat"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 100"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "giant_rat_8828-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 6; defence 2; strength 5; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "giant_rat_8828-anims"
 section = "animations"
-claim = "bas bas_1900; attack_anim giantrat_attack; defend_anim giantrat_block; death_anim giantrat_death; attack_sound rat_attack; defend_sound rat_hit; death_sound rat_death"
+claim = "bas bas_1900"
 sources = ["c-giant_rat_8828"]
 status = "settled"
+
+[[facts]]
+id = "giant_rat_8828-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim giantrat_attack; defend_anim giantrat_block; death_anim giantrat_death; attack_sound rat_attack; defend_sound rat_hit; death_sound rat_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "giant_rat_8828-spawns"
 section = "spawns"
-claim = "12 spawn(s) in maps/n*.jm2 (level x,z): L0 2969,3686; L0 3201,3174; L0 3211,3187; L0 3211,3195; L0 3212,3152; L0 3215,3177; L0 3223,3161; L0 3227,3193; L0 3232,3170; L0 3234,3187; L0 3239,9864; L0 3279,9894"
-sources = ["c-giant_rat_8828"]
-status = "settled"
+claim = "Where giant_rat_8828 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 12 spawn(s) in our maps/n*.jm2 (level x,z): L0 2969,3686; L0 3201,3174; L0 3211,3187; L0 3211,3195; L0 3212,3152; L0 3215,3177; L0 3223,3161; L0 3227,3193; L0 3232,3170; L0 3234,3187; L0 3239,9864; L0 3279,9894"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "giant_rat_8829-identity"
 section = "identity"
-claim = "name 'Giant rat'; ops: 2=Attack; size 2; category giantrat; wander 15; max range 17; respawn 140 ticks; defaultmode wander; huntmode cowardly; huntrange 1"
+claim = "name 'Giant rat'; ops: 2=Attack; size 2"
 sources = ["c-giant_rat_8829"]
 status = "settled"
+
+[[facts]]
+id = "giant_rat_8829-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category giantrat; wander 15; max range 17; respawn 140 ticks; defaultmode wander; huntmode cowardly; huntrange 1"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "giant_rat_8829-examine"
+section = "identity"
+claim = "Examine text \"Overgrown vermin.\"."
+sources = ["wiki-giant-rat"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "giant_rat_8829-combat"
 section = "combat"
-claim = "level 6; hitpoints 100; attack 6; defence 2; strength 5; damagetype ^stab_style"
+claim = "level 6"
 sources = ["c-giant_rat_8829"]
 status = "settled"
+
+[[facts]]
+id = "giant_rat_8829-lp"
+section = "combat"
+claim = "Life points: one of 40, 50, 100, 260, 811 (the wiki page covers several variants)."
+sources = ["wiki-giant-rat"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 100"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "giant_rat_8829-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 6; defence 2; strength 5; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "giant_rat_8829-anims"
 section = "animations"
-claim = "bas bas_1900; attack_anim giantrat_attack; defend_anim giantrat_block; death_anim giantrat_death; attack_sound rat_attack; defend_sound rat_hit; death_sound rat_death"
+claim = "bas bas_1900"
 sources = ["c-giant_rat_8829"]
 status = "settled"
+
+[[facts]]
+id = "giant_rat_8829-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim giantrat_attack; defend_anim giantrat_block; death_anim giantrat_death; attack_sound rat_attack; defend_sound rat_hit; death_sound rat_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "giant_rat_8829-spawns"
 section = "spawns"
-claim = "15 spawn(s) in maps/n*.jm2 (level x,z): L0 2962,3689; L0 2971,3690; L0 3169,3196; L0 3178,3176; L0 3201,3189; L0 3202,3161; L0 3204,3196; L0 3214,3181; L0 3215,3172; L0 3223,9860; L0 3229,3188; L0 3233,3161; L0 3237,3180; L0 3237,3549; L0 3266,3381"
-sources = ["c-giant_rat_8829"]
-status = "settled"
+claim = "Where giant_rat_8829 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 15 spawn(s) in our maps/n*.jm2 (level x,z): L0 2962,3689; L0 2971,3690; L0 3169,3196; L0 3178,3176; L0 3201,3189; L0 3202,3161; L0 3204,3196; L0 3214,3181; L0 3215,3172; L0 3223,9860; L0 3229,3188; L0 3233,3161; L0 3237,3180; L0 3237,3549; L0 3266,3381"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "rand_giant_rat_1-identity"
 section = "identity"
-claim = "name 'Giant rat'; ops: 2=Attack, 3=Mark; size 2; wander 15; max range 17; respawn 140 ticks; defaultmode wander"
+claim = "name 'Giant rat'; ops: 2=Attack, 3=Mark; size 2"
 sources = ["c-rand_giant_rat_1"]
 status = "settled"
+
+[[facts]]
+id = "rand_giant_rat_1-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 15; max range 17; respawn 140 ticks; defaultmode wander"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "rand_giant_rat_1-examine"
+section = "identity"
+claim = "Examine text \"Overgrown vermin.\"."
+sources = ["wiki-giant-rat"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "rand_giant_rat_1-void"
@@ -842,21 +1466,49 @@ section = "animations"
 claim = "bas bas_1900"
 sources = ["c-rand_giant_rat_1"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 3023; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 3023; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 3023 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_giant_rat_1-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 3023; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 3023; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 3023 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_giant_rat_1-spawns"
 section = "spawns"
-claim = "no spawn of rand_giant_rat_1 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-rand_giant_rat_1"]
-status = "settled"
+claim = "Where rand_giant_rat_1 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of rand_giant_rat_1 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "rand_giant_rat_2-identity"
 section = "identity"
-claim = "name 'Giant rat'; ops: 2=Attack, 3=Mark; size 2; wander 15; max range 17; respawn 140 ticks; defaultmode wander"
+claim = "name 'Giant rat'; ops: 2=Attack, 3=Mark; size 2"
 sources = ["c-rand_giant_rat_2"]
 status = "settled"
+
+[[facts]]
+id = "rand_giant_rat_2-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 15; max range 17; respawn 140 ticks; defaultmode wander"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "rand_giant_rat_2-examine"
+section = "identity"
+claim = "Examine text \"Overgrown vermin.\"."
+sources = ["wiki-giant-rat"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "rand_giant_rat_2-void"
@@ -872,21 +1524,49 @@ section = "animations"
 claim = "bas bas_1900"
 sources = ["c-rand_giant_rat_2"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 3023; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 3023; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 3023 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_giant_rat_2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 3023; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 3023; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 3023 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_giant_rat_2-spawns"
 section = "spawns"
-claim = "no spawn of rand_giant_rat_2 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-rand_giant_rat_2"]
-status = "settled"
+claim = "Where rand_giant_rat_2 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of rand_giant_rat_2 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "rand_giant_rat_3-identity"
 section = "identity"
-claim = "name 'Giant rat'; ops: 2=Attack, 3=Mark; size 2; wander 15; max range 17; respawn 140 ticks; defaultmode wander"
+claim = "name 'Giant rat'; ops: 2=Attack, 3=Mark; size 2"
 sources = ["c-rand_giant_rat_3"]
 status = "settled"
+
+[[facts]]
+id = "rand_giant_rat_3-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 15; max range 17; respawn 140 ticks; defaultmode wander"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "rand_giant_rat_3-examine"
+section = "identity"
+claim = "Examine text \"Overgrown vermin.\"."
+sources = ["wiki-giant-rat"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "rand_giant_rat_3-void"
@@ -902,21 +1582,49 @@ section = "animations"
 claim = "bas bas_1900"
 sources = ["c-rand_giant_rat_3"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 3023; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 3023; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 3023 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_giant_rat_3-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 3023; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 3023; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 3023 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_giant_rat_3-spawns"
 section = "spawns"
-claim = "no spawn of rand_giant_rat_3 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-rand_giant_rat_3"]
-status = "settled"
+claim = "Where rand_giant_rat_3 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of rand_giant_rat_3 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "rand_giant_rat_4-identity"
 section = "identity"
-claim = "name 'Giant rat'; ops: 2=Attack, 3=Mark; size 2; wander 15; max range 17; respawn 140 ticks; defaultmode wander"
+claim = "name 'Giant rat'; ops: 2=Attack, 3=Mark; size 2"
 sources = ["c-rand_giant_rat_4"]
 status = "settled"
+
+[[facts]]
+id = "rand_giant_rat_4-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 15; max range 17; respawn 140 ticks; defaultmode wander"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "rand_giant_rat_4-examine"
+section = "identity"
+claim = "Examine text \"Overgrown vermin.\"."
+sources = ["wiki-giant-rat"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "rand_giant_rat_4-void"
@@ -932,21 +1640,49 @@ section = "animations"
 claim = "bas bas_1900"
 sources = ["c-rand_giant_rat_4"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 3023; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 3023; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 3023 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_giant_rat_4-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 3023; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 3023; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 3023 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_giant_rat_4-spawns"
 section = "spawns"
-claim = "no spawn of rand_giant_rat_4 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-rand_giant_rat_4"]
-status = "settled"
+claim = "Where rand_giant_rat_4 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of rand_giant_rat_4 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "rand_giant_rat_5-identity"
 section = "identity"
-claim = "name 'Giant rat'; ops: 2=Attack, 3=Mark; size 2; wander 15; max range 17; respawn 140 ticks; defaultmode wander"
+claim = "name 'Giant rat'; ops: 2=Attack, 3=Mark; size 2"
 sources = ["c-rand_giant_rat_5"]
 status = "settled"
+
+[[facts]]
+id = "rand_giant_rat_5-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 15; max range 17; respawn 140 ticks; defaultmode wander"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "rand_giant_rat_5-examine"
+section = "identity"
+claim = "Examine text \"Overgrown vermin.\"."
+sources = ["wiki-giant-rat"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "rand_giant_rat_5-void"
@@ -962,21 +1698,49 @@ section = "animations"
 claim = "bas bas_1900"
 sources = ["c-rand_giant_rat_5"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 3023; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 3023; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 3023 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_giant_rat_5-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 3023; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 3023; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 3023 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_giant_rat_5-spawns"
 section = "spawns"
-claim = "no spawn of rand_giant_rat_5 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-rand_giant_rat_5"]
-status = "settled"
+claim = "Where rand_giant_rat_5 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of rand_giant_rat_5 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "rand_giant_rat_6-identity"
 section = "identity"
-claim = "name 'Giant rat'; ops: 2=Attack, 3=Mark; size 2; wander 15; max range 17; respawn 140 ticks; defaultmode wander"
+claim = "name 'Giant rat'; ops: 2=Attack, 3=Mark; size 2"
 sources = ["c-rand_giant_rat_6"]
 status = "settled"
+
+[[facts]]
+id = "rand_giant_rat_6-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 15; max range 17; respawn 140 ticks; defaultmode wander"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "rand_giant_rat_6-examine"
+section = "identity"
+claim = "Examine text \"Overgrown vermin.\"."
+sources = ["wiki-giant-rat"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "rand_giant_rat_6-void"
@@ -992,21 +1756,49 @@ section = "animations"
 claim = "bas bas_1900"
 sources = ["c-rand_giant_rat_6"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 3023; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 3023; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 3023 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_giant_rat_6-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 3023; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 3023; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 3023 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_giant_rat_6-spawns"
 section = "spawns"
-claim = "no spawn of rand_giant_rat_6 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-rand_giant_rat_6"]
-status = "settled"
+claim = "Where rand_giant_rat_6 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of rand_giant_rat_6 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "rand_giant_rat_7-identity"
 section = "identity"
-claim = "name 'Giant rat'; ops: 2=Attack, 3=Mark; size 2; wander 15; max range 17; respawn 140 ticks; defaultmode wander"
+claim = "name 'Giant rat'; ops: 2=Attack, 3=Mark; size 2"
 sources = ["c-rand_giant_rat_7"]
 status = "settled"
+
+[[facts]]
+id = "rand_giant_rat_7-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 15; max range 17; respawn 140 ticks; defaultmode wander"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "rand_giant_rat_7-examine"
+section = "identity"
+claim = "Examine text \"Overgrown vermin.\"."
+sources = ["wiki-giant-rat"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "rand_giant_rat_7-void"
@@ -1022,105 +1814,248 @@ section = "animations"
 claim = "bas bas_1900"
 sources = ["c-rand_giant_rat_7"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 3023; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 3023; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 3023 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_giant_rat_7-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 3023; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 3023; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 3023 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_giant_rat_7-spawns"
 section = "spawns"
-claim = "no spawn of rand_giant_rat_7 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-rand_giant_rat_7"]
-status = "settled"
+claim = "Where rand_giant_rat_7 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of rand_giant_rat_7 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "giant_rat_12348-identity"
 section = "identity"
-claim = "name 'Giant rat'; examine 'Overgrown vermin.'; ops: 2=Attack; size 2; wander 15; max range 17; respawn 140 ticks; defaultmode wander"
+claim = "name 'Giant rat'; ops: 2=Attack; size 2"
 sources = ["c-giant_rat_12348"]
 status = "settled"
+
+[[facts]]
+id = "giant_rat_12348-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 15; max range 17; respawn 140 ticks; defaultmode wander"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "giant_rat_12348-examine"
+section = "identity"
+claim = "Examine text \"Overgrown vermin.\"."
+sources = ["wiki-giant-rat"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "giant_rat_12348-anims"
 section = "animations"
-claim = "bas bas_1900; attack_anim giantrat_attack; defend_anim giantrat_block; death_anim giantrat_death; attack_sound rat_attack; defend_sound rat_hit; death_sound rat_death"
+claim = "bas bas_1900"
 sources = ["c-giant_rat_12348"]
 status = "settled"
+
+[[facts]]
+id = "giant_rat_12348-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim giantrat_attack; defend_anim giantrat_block; death_anim giantrat_death; attack_sound rat_attack; defend_sound rat_hit; death_sound rat_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "giant_rat_12348-spawns"
 section = "spawns"
-claim = "25 spawn(s) in maps/n*.jm2 (level x,z): L0 3220,9863; L0 3221,3195; L0 3233,9866; L0 3235,3172; L0 3254,3347; L0 3254,3352; L0 3256,3350; L0 3256,3355; L0 3258,3346; L0 3259,3352; L0 3261,3345; L0 3261,3349; L0 3261,3356; L0 3265,3348; L0 3265,3353; L0 3265,3358; L0 3268,3347; L0 3268,3351; L0 3268,3356; L0 3268,3359; L0 3271,3349; L0 3271,3354; L0 3271,3358; L0 3274,3351; L0 3276,3348"
-sources = ["c-giant_rat_12348"]
-status = "settled"
+claim = "Where giant_rat_12348 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 25 spawn(s) in our maps/n*.jm2 (level x,z): L0 3220,9863; L0 3221,3195; L0 3233,9866; L0 3235,3172; L0 3254,3347; L0 3254,3352; L0 3256,3350; L0 3256,3355; L0 3258,3346; L0 3259,3352; L0 3261,3345; L0 3261,3349; L0 3261,3356; L0 3265,3348; L0 3265,3353; L0 3265,3358; L0 3268,3347; L0 3268,3351; L0 3268,3356; L0 3268,3359; L0 3271,3349; L0 3271,3354; L0 3271,3358; L0 3274,3351; L0 3276,3348; rs-pack also packs the n group of square(s) 50_52 into the client maps archive (listed in pack/map.pack), and those group ids come from the 2011 cache index, but the text was committed in the 647 import and is not checked against the 2011 data"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "giant_rat_12349-identity"
 section = "identity"
-claim = "name 'Giant rat'; ops: 2=Attack; size 2; wander 15; max range 17; respawn 140 ticks; defaultmode wander"
+claim = "name 'Giant rat'; ops: 2=Attack; size 2"
 sources = ["c-giant_rat_12349"]
 status = "settled"
+
+[[facts]]
+id = "giant_rat_12349-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 15; max range 17; respawn 140 ticks; defaultmode wander"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "giant_rat_12349-examine"
+section = "identity"
+claim = "Examine text \"Overgrown vermin.\"."
+sources = ["wiki-giant-rat"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "giant_rat_12349-anims"
 section = "animations"
-claim = "bas bas_1900; attack_anim giantrat_attack; defend_anim giantrat_block; death_anim giantrat_death; attack_sound rat_attack; defend_sound rat_hit; death_sound rat_death"
+claim = "bas bas_1900"
 sources = ["c-giant_rat_12349"]
 status = "settled"
+
+[[facts]]
+id = "giant_rat_12349-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim giantrat_attack; defend_anim giantrat_block; death_anim giantrat_death; attack_sound rat_attack; defend_sound rat_hit; death_sound rat_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "giant_rat_12349-spawns"
 section = "spawns"
-claim = "no spawn of giant_rat_12349 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-giant_rat_12349"]
-status = "settled"
+claim = "Where giant_rat_12349 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of giant_rat_12349 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "giant_rat_12350-identity"
 section = "identity"
-claim = "name 'Giant rat'; ops: 2=Attack; size 2; wander 15; max range 17; respawn 140 ticks; defaultmode wander"
+claim = "name 'Giant rat'; ops: 2=Attack; size 2"
 sources = ["c-giant_rat_12350"]
 status = "settled"
+
+[[facts]]
+id = "giant_rat_12350-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 15; max range 17; respawn 140 ticks; defaultmode wander"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "giant_rat_12350-examine"
+section = "identity"
+claim = "Examine text \"Overgrown vermin.\"."
+sources = ["wiki-giant-rat"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "giant_rat_12350-anims"
 section = "animations"
-claim = "bas bas_1900; attack_anim giantrat_attack; defend_anim giantrat_block; death_anim giantrat_death; attack_sound rat_attack; defend_sound rat_hit; death_sound rat_death"
+claim = "bas bas_1900"
 sources = ["c-giant_rat_12350"]
 status = "settled"
+
+[[facts]]
+id = "giant_rat_12350-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim giantrat_attack; defend_anim giantrat_block; death_anim giantrat_death; attack_sound rat_attack; defend_sound rat_hit; death_sound rat_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "giant_rat_12350-spawns"
 section = "spawns"
-claim = "no spawn of giant_rat_12350 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-giant_rat_12350"]
-status = "settled"
+claim = "Where giant_rat_12350 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of giant_rat_12350 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "giant_rat_12351-identity"
 section = "identity"
-claim = "name 'Giant rat'; ops: 2=Attack; size 2; wander 15; max range 17; respawn 140 ticks; defaultmode wander"
+claim = "name 'Giant rat'; ops: 2=Attack; size 2"
 sources = ["c-giant_rat_12351"]
 status = "settled"
+
+[[facts]]
+id = "giant_rat_12351-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 15; max range 17; respawn 140 ticks; defaultmode wander"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "giant_rat_12351-examine"
+section = "identity"
+claim = "Examine text \"Overgrown vermin.\"."
+sources = ["wiki-giant-rat"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "giant_rat_12351-anims"
 section = "animations"
-claim = "bas bas_1900; attack_anim giantrat_attack; defend_anim giantrat_block; death_anim giantrat_death; attack_sound rat_attack; defend_sound rat_hit; death_sound rat_death"
+claim = "bas bas_1900"
 sources = ["c-giant_rat_12351"]
 status = "settled"
+
+[[facts]]
+id = "giant_rat_12351-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim giantrat_attack; defend_anim giantrat_block; death_anim giantrat_death; attack_sound rat_attack; defend_sound rat_hit; death_sound rat_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "giant_rat_12351-spawns"
 section = "spawns"
-claim = "no spawn of giant_rat_12351 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-giant_rat_12351"]
-status = "settled"
+claim = "Where giant_rat_12351 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of giant_rat_12351 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "rand_warped_giant_rat_1-identity"
 section = "identity"
-claim = "name 'Giant rat'; ops: 2=Attack, 3=Mark; size 2; wander 15; max range 17; respawn 140 ticks; defaultmode wander"
+claim = "name 'Giant rat'; ops: 2=Attack, 3=Mark; size 2"
 sources = ["c-rand_warped_giant_rat_1"]
 status = "settled"
+
+[[facts]]
+id = "rand_warped_giant_rat_1-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 15; max range 17; respawn 140 ticks; defaultmode wander"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "rand_warped_giant_rat_1-examine"
+section = "identity"
+claim = "Examine text \"Overgrown vermin.\"."
+sources = ["wiki-giant-rat"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "rand_warped_giant_rat_1-anims"
@@ -1128,21 +2063,49 @@ section = "animations"
 claim = "bas bas_1900"
 sources = ["c-rand_warped_giant_rat_1"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 3023; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 3023; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 3023 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_warped_giant_rat_1-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 3023; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 3023; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 3023 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_warped_giant_rat_1-spawns"
 section = "spawns"
-claim = "no spawn of rand_warped_giant_rat_1 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-rand_warped_giant_rat_1"]
-status = "settled"
+claim = "Where rand_warped_giant_rat_1 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of rand_warped_giant_rat_1 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "rand_warped_giant_rat_2-identity"
 section = "identity"
-claim = "name 'Giant rat'; ops: 2=Attack, 3=Mark; size 2; wander 15; max range 17; respawn 140 ticks; defaultmode wander"
+claim = "name 'Giant rat'; ops: 2=Attack, 3=Mark; size 2"
 sources = ["c-rand_warped_giant_rat_2"]
 status = "settled"
+
+[[facts]]
+id = "rand_warped_giant_rat_2-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 15; max range 17; respawn 140 ticks; defaultmode wander"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "rand_warped_giant_rat_2-examine"
+section = "identity"
+claim = "Examine text \"Overgrown vermin.\"."
+sources = ["wiki-giant-rat"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "rand_warped_giant_rat_2-anims"
@@ -1150,21 +2113,49 @@ section = "animations"
 claim = "bas bas_1900"
 sources = ["c-rand_warped_giant_rat_2"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 3023; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 3023; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 3023 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_warped_giant_rat_2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 3023; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 3023; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 3023 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_warped_giant_rat_2-spawns"
 section = "spawns"
-claim = "no spawn of rand_warped_giant_rat_2 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-rand_warped_giant_rat_2"]
-status = "settled"
+claim = "Where rand_warped_giant_rat_2 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of rand_warped_giant_rat_2 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "rand_warped_giant_rat_3-identity"
 section = "identity"
-claim = "name 'Giant rat'; ops: 2=Attack, 3=Mark; size 2; wander 15; max range 17; respawn 140 ticks; defaultmode wander"
+claim = "name 'Giant rat'; ops: 2=Attack, 3=Mark; size 2"
 sources = ["c-rand_warped_giant_rat_3"]
 status = "settled"
+
+[[facts]]
+id = "rand_warped_giant_rat_3-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 15; max range 17; respawn 140 ticks; defaultmode wander"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "rand_warped_giant_rat_3-examine"
+section = "identity"
+claim = "Examine text \"Overgrown vermin.\"."
+sources = ["wiki-giant-rat"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "rand_warped_giant_rat_3-anims"
@@ -1172,21 +2163,49 @@ section = "animations"
 claim = "bas bas_1900"
 sources = ["c-rand_warped_giant_rat_3"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 3023; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 3023; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 3023 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_warped_giant_rat_3-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 3023; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 3023; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 3023 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_warped_giant_rat_3-spawns"
 section = "spawns"
-claim = "no spawn of rand_warped_giant_rat_3 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-rand_warped_giant_rat_3"]
-status = "settled"
+claim = "Where rand_warped_giant_rat_3 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of rand_warped_giant_rat_3 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "rand_warped_giant_rat_4-identity"
 section = "identity"
-claim = "name 'Giant rat'; ops: 2=Attack, 3=Mark; size 2; wander 15; max range 17; respawn 140 ticks; defaultmode wander"
+claim = "name 'Giant rat'; ops: 2=Attack, 3=Mark; size 2"
 sources = ["c-rand_warped_giant_rat_4"]
 status = "settled"
+
+[[facts]]
+id = "rand_warped_giant_rat_4-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 15; max range 17; respawn 140 ticks; defaultmode wander"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "rand_warped_giant_rat_4-examine"
+section = "identity"
+claim = "Examine text \"Overgrown vermin.\"."
+sources = ["wiki-giant-rat"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "rand_warped_giant_rat_4-anims"
@@ -1194,21 +2213,49 @@ section = "animations"
 claim = "bas bas_1900"
 sources = ["c-rand_warped_giant_rat_4"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 3023; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 3023; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 3023 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_warped_giant_rat_4-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 3023; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 3023; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 3023 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_warped_giant_rat_4-spawns"
 section = "spawns"
-claim = "no spawn of rand_warped_giant_rat_4 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-rand_warped_giant_rat_4"]
-status = "settled"
+claim = "Where rand_warped_giant_rat_4 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of rand_warped_giant_rat_4 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "rand_warped_giant_rat_5-identity"
 section = "identity"
-claim = "name 'Giant rat'; ops: 2=Attack, 3=Mark; size 2; wander 15; max range 17; respawn 140 ticks; defaultmode wander"
+claim = "name 'Giant rat'; ops: 2=Attack, 3=Mark; size 2"
 sources = ["c-rand_warped_giant_rat_5"]
 status = "settled"
+
+[[facts]]
+id = "rand_warped_giant_rat_5-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 15; max range 17; respawn 140 ticks; defaultmode wander"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "rand_warped_giant_rat_5-examine"
+section = "identity"
+claim = "Examine text \"Overgrown vermin.\"."
+sources = ["wiki-giant-rat"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "rand_warped_giant_rat_5-anims"
@@ -1216,21 +2263,49 @@ section = "animations"
 claim = "bas bas_1900"
 sources = ["c-rand_warped_giant_rat_5"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 3023; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 3023; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 3023 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_warped_giant_rat_5-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 3023; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 3023; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 3023 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_warped_giant_rat_5-spawns"
 section = "spawns"
-claim = "no spawn of rand_warped_giant_rat_5 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-rand_warped_giant_rat_5"]
-status = "settled"
+claim = "Where rand_warped_giant_rat_5 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of rand_warped_giant_rat_5 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "rand_warped_giant_rat_6-identity"
 section = "identity"
-claim = "name 'Giant rat'; ops: 2=Attack, 3=Mark; size 2; wander 15; max range 17; respawn 140 ticks; defaultmode wander"
+claim = "name 'Giant rat'; ops: 2=Attack, 3=Mark; size 2"
 sources = ["c-rand_warped_giant_rat_6"]
 status = "settled"
+
+[[facts]]
+id = "rand_warped_giant_rat_6-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 15; max range 17; respawn 140 ticks; defaultmode wander"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "rand_warped_giant_rat_6-examine"
+section = "identity"
+claim = "Examine text \"Overgrown vermin.\"."
+sources = ["wiki-giant-rat"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "rand_warped_giant_rat_6-anims"
@@ -1238,21 +2313,49 @@ section = "animations"
 claim = "bas bas_1900"
 sources = ["c-rand_warped_giant_rat_6"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 3023; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 3023; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 3023 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_warped_giant_rat_6-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 3023; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 3023; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 3023 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_warped_giant_rat_6-spawns"
 section = "spawns"
-claim = "no spawn of rand_warped_giant_rat_6 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-rand_warped_giant_rat_6"]
-status = "settled"
+claim = "Where rand_warped_giant_rat_6 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of rand_warped_giant_rat_6 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "rand_warped_giant_rat_7-identity"
 section = "identity"
-claim = "name 'Giant rat'; ops: 2=Attack, 3=Mark; size 2; wander 15; max range 17; respawn 140 ticks; defaultmode wander"
+claim = "name 'Giant rat'; ops: 2=Attack, 3=Mark; size 2"
 sources = ["c-rand_warped_giant_rat_7"]
 status = "settled"
+
+[[facts]]
+id = "rand_warped_giant_rat_7-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 15; max range 17; respawn 140 ticks; defaultmode wander"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "rand_warped_giant_rat_7-examine"
+section = "identity"
+claim = "Examine text \"Overgrown vermin.\"."
+sources = ["wiki-giant-rat"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "rand_warped_giant_rat_7-anims"
@@ -1260,14 +2363,24 @@ section = "animations"
 claim = "bas bas_1900"
 sources = ["c-rand_warped_giant_rat_7"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 3023; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 3023; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 3023 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "rand_warped_giant_rat_7-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 3023; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 3023; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 3023 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "rand_warped_giant_rat_7-spawns"
 section = "spawns"
-claim = "no spawn of rand_warped_giant_rat_7 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-rand_warped_giant_rat_7"]
-status = "settled"
+claim = "Where rand_warped_giant_rat_7 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of rand_warped_giant_rat_7 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[interactions]]
 id = "giantrat-op2"

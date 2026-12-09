@@ -171,7 +171,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Fortress guard after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -188,16 +188,51 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "fortress_guard-identity"
 section = "identity"
-claim = "name 'Fortress guard'; examine 'A generic evil henchman.'; ops: 1=Talk-to, 2=Attack; size 1; respawn 50 ticks"
+claim = "name 'Fortress guard'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-fortress_guard"]
 status = "settled"
 
 [[facts]]
+id = "fortress_guard-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): respawn 50 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "fortress_guard-examine"
+section = "identity"
+claim = "Examine text \"A generic evil henchman.\"."
+sources = ["wiki-fortress-guard"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "fortress_guard-combat"
 section = "combat"
-claim = "level 20; hitpoints 220; attack 18; defence 15; strength 18; attackbonus 5; strengthbonus 6; stabdefence 14; slashdefence 18; crushdefence 15; magicdefence -4; damagetype ^stab_style; attackrate 6"
+claim = "level 20; attackbonus 5; strengthbonus 6; stabdefence 14; slashdefence 18; crushdefence 15; magicdefence -4"
 sources = ["c-fortress_guard"]
 status = "settled"
+
+[[facts]]
+id = "fortress_guard-lp"
+section = "combat"
+claim = "Life points 220."
+sources = ["wiki-fortress-guard"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 220"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "fortress_guard-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 18; defence 15; strength 18; damagetype ^stab_style; attackrate 6"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "fortress_guard-void"
@@ -210,128 +245,327 @@ needs = "a May 2011 source; Void is 634"
 [[facts]]
 id = "fortress_guard-anims"
 section = "animations"
-claim = "bas bas_29; attack_anim human_spear_spike; defend_anim human_spear_block; death_anim human_death; attack_sound staff_stab"
+claim = "bas bas_29"
 sources = ["c-fortress_guard"]
 status = "settled"
+
+[[facts]]
+id = "fortress_guard-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_spear_spike; defend_anim human_spear_block; death_anim human_death; attack_sound staff_stab"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "fortress_guard-spawns"
 section = "spawns"
-claim = "6 spawn(s) in maps/n*.jm2 (level x,z): L0 3008,3517; L0 3013,3515; L0 3015,3514; L0 3016,3513; L0 3017,3514; L0 3018,3516"
-sources = ["c-fortress_guard"]
-status = "settled"
+claim = "Where fortress_guard spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 6 spawn(s) in our maps/n*.jm2 (level x,z): L0 3008,3517; L0 3013,3515; L0 3015,3514; L0 3016,3513; L0 3017,3514; L0 3018,3516"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "fortress_guard_4603-identity"
 section = "identity"
-claim = "name 'Fortress guard'; ops: 1=Talk-to, 2=Attack; size 1; respawn 50 ticks"
+claim = "name 'Fortress guard'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-fortress_guard_4603"]
 status = "settled"
+
+[[facts]]
+id = "fortress_guard_4603-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): respawn 50 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "fortress_guard_4603-examine"
+section = "identity"
+claim = "Examine text \"A generic evil henchman.\"."
+sources = ["wiki-fortress-guard"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "fortress_guard_4603-combat"
 section = "combat"
-claim = "level 20; hitpoints 220; attack 18; defence 15; strength 18; attackbonus 5; strengthbonus 6; stabdefence 14; slashdefence 18; crushdefence 15; magicdefence -4; damagetype ^stab_style; attackrate 6"
+claim = "level 20; attackbonus 5; strengthbonus 6; stabdefence 14; slashdefence 18; crushdefence 15; magicdefence -4"
 sources = ["c-fortress_guard_4603"]
 status = "settled"
+
+[[facts]]
+id = "fortress_guard_4603-lp"
+section = "combat"
+claim = "Life points 220."
+sources = ["wiki-fortress-guard"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 220"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "fortress_guard_4603-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 18; defence 15; strength 18; damagetype ^stab_style; attackrate 6"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "fortress_guard_4603-anims"
 section = "animations"
-claim = "bas bas_4; attack_anim human_sword_slash; defend_anim human_sword_def; death_anim human_death; attack_sound staff_stab"
+claim = "bas bas_4"
 sources = ["c-fortress_guard_4603"]
 status = "settled"
+
+[[facts]]
+id = "fortress_guard_4603-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_sword_slash; defend_anim human_sword_def; death_anim human_death; attack_sound staff_stab"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "fortress_guard_4603-spawns"
 section = "spawns"
-claim = "no spawn of fortress_guard_4603 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-fortress_guard_4603"]
-status = "settled"
+claim = "Where fortress_guard_4603 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of fortress_guard_4603 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "fortress_guard_4604-identity"
 section = "identity"
-claim = "name 'Fortress guard'; ops: 1=Talk-to, 2=Attack; size 1; respawn 50 ticks"
+claim = "name 'Fortress guard'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-fortress_guard_4604"]
 status = "settled"
+
+[[facts]]
+id = "fortress_guard_4604-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): respawn 50 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "fortress_guard_4604-examine"
+section = "identity"
+claim = "Examine text \"A generic evil henchman.\"."
+sources = ["wiki-fortress-guard"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "fortress_guard_4604-combat"
 section = "combat"
-claim = "level 20; hitpoints 220; attack 18; defence 15; strength 18; attackbonus 5; strengthbonus 6; stabdefence 14; slashdefence 18; crushdefence 15; magicdefence -4; damagetype ^stab_style; attackrate 6"
+claim = "level 20; attackbonus 5; strengthbonus 6; stabdefence 14; slashdefence 18; crushdefence 15; magicdefence -4"
 sources = ["c-fortress_guard_4604"]
 status = "settled"
+
+[[facts]]
+id = "fortress_guard_4604-lp"
+section = "combat"
+claim = "Life points 220."
+sources = ["wiki-fortress-guard"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 220"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "fortress_guard_4604-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 18; defence 15; strength 18; damagetype ^stab_style; attackrate 6"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "fortress_guard_4604-anims"
 section = "animations"
-claim = "bas bas_29; attack_anim human_spear_spike; defend_anim human_spear_block; death_anim human_death; attack_sound staff_stab"
+claim = "bas bas_29"
 sources = ["c-fortress_guard_4604"]
 status = "settled"
+
+[[facts]]
+id = "fortress_guard_4604-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_spear_spike; defend_anim human_spear_block; death_anim human_death; attack_sound staff_stab"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "fortress_guard_4604-spawns"
 section = "spawns"
-claim = "no spawn of fortress_guard_4604 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-fortress_guard_4604"]
-status = "settled"
+claim = "Where fortress_guard_4604 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of fortress_guard_4604 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "fortress_guard_4605-identity"
 section = "identity"
-claim = "name 'Fortress guard'; ops: 1=Talk-to, 2=Attack; size 1; respawn 50 ticks"
+claim = "name 'Fortress guard'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-fortress_guard_4605"]
 status = "settled"
+
+[[facts]]
+id = "fortress_guard_4605-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): respawn 50 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "fortress_guard_4605-examine"
+section = "identity"
+claim = "Examine text \"A generic evil henchman.\"."
+sources = ["wiki-fortress-guard"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "fortress_guard_4605-combat"
 section = "combat"
-claim = "level 20; hitpoints 220; attack 18; defence 15; strength 18; attackbonus 5; strengthbonus 6; stabdefence 14; slashdefence 18; crushdefence 15; magicdefence -4; damagetype ^stab_style; attackrate 6"
+claim = "level 20; attackbonus 5; strengthbonus 6; stabdefence 14; slashdefence 18; crushdefence 15; magicdefence -4"
 sources = ["c-fortress_guard_4605"]
 status = "settled"
+
+[[facts]]
+id = "fortress_guard_4605-lp"
+section = "combat"
+claim = "Life points 220."
+sources = ["wiki-fortress-guard"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 220"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "fortress_guard_4605-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 18; defence 15; strength 18; damagetype ^stab_style; attackrate 6"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "fortress_guard_4605-anims"
 section = "animations"
-claim = "bas bas_29; attack_anim human_spear_spike; defend_anim human_spear_block; death_anim human_death; attack_sound staff_stab"
+claim = "bas bas_29"
 sources = ["c-fortress_guard_4605"]
 status = "settled"
+
+[[facts]]
+id = "fortress_guard_4605-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_spear_spike; defend_anim human_spear_block; death_anim human_death; attack_sound staff_stab"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "fortress_guard_4605-spawns"
 section = "spawns"
-claim = "no spawn of fortress_guard_4605 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-fortress_guard_4605"]
-status = "settled"
+claim = "Where fortress_guard_4605 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of fortress_guard_4605 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "fortress_guard_4606-identity"
 section = "identity"
-claim = "name 'Fortress guard'; ops: 1=Talk-to, 2=Attack; size 1; respawn 50 ticks"
+claim = "name 'Fortress guard'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-fortress_guard_4606"]
 status = "settled"
+
+[[facts]]
+id = "fortress_guard_4606-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): respawn 50 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "fortress_guard_4606-examine"
+section = "identity"
+claim = "Examine text \"A generic evil henchman.\"."
+sources = ["wiki-fortress-guard"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "fortress_guard_4606-combat"
 section = "combat"
-claim = "level 20; hitpoints 220; attack 18; defence 15; strength 18; attackbonus 5; strengthbonus 6; stabdefence 14; slashdefence 18; crushdefence 15; magicdefence -4; damagetype ^stab_style; attackrate 6"
+claim = "level 20; attackbonus 5; strengthbonus 6; stabdefence 14; slashdefence 18; crushdefence 15; magicdefence -4"
 sources = ["c-fortress_guard_4606"]
 status = "settled"
+
+[[facts]]
+id = "fortress_guard_4606-lp"
+section = "combat"
+claim = "Life points 220."
+sources = ["wiki-fortress-guard"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 220"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "fortress_guard_4606-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 18; defence 15; strength 18; damagetype ^stab_style; attackrate 6"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "fortress_guard_4606-anims"
 section = "animations"
-claim = "bas bas_4; attack_anim human_sword_slash; defend_anim human_sword_def; death_anim human_death; attack_sound staff_stab"
+claim = "bas bas_4"
 sources = ["c-fortress_guard_4606"]
 status = "settled"
 
 [[facts]]
+id = "fortress_guard_4606-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_sword_slash; defend_anim human_sword_def; death_anim human_death; attack_sound staff_stab"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
+
+[[facts]]
 id = "fortress_guard_4606-spawns"
 section = "spawns"
-claim = "no spawn of fortress_guard_4606 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-fortress_guard_4606"]
-status = "settled"
+claim = "Where fortress_guard_4606 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of fortress_guard_4606 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[interactions]]
 id = "fortress_guard-op1"

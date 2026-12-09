@@ -184,7 +184,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Basilisk after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -201,9 +201,17 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "basilisk-identity"
 section = "identity"
-claim = "name 'Basilisk'; examine 'The eyes of evil.'; ops: 2=Attack; size 2"
+claim = "name 'Basilisk'; ops: 2=Attack; size 2"
 sources = ["c-basilisk"]
 status = "settled"
+
+[[facts]]
+id = "basilisk-examine"
+section = "identity"
+claim = "Examine text \"The eyes of evil.\"."
+sources = ["wiki-basilisk"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "basilisk-void"
@@ -219,21 +227,39 @@ section = "animations"
 claim = "bas bas_621"
 sources = ["c-basilisk"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2094; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2094; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2094 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "basilisk-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2094; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2094; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2094 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "basilisk-spawns"
 section = "spawns"
-claim = "20 spawn(s) in maps/n*.jm2 (level x,z): L0 2738,10008; L0 2740,10003; L0 2740,10014; L0 2742,10008; L0 2743,10018; L0 2745,10002; L0 2745,10006; L0 2746,10015; L0 3295,4293; L0 3299,4295; L0 3306,4296; L0 3306,4302; L0 3308,4307; L0 3310,4291; L0 3312,4330; L0 3314,4321; L0 3318,4305; L0 3319,4295; L0 3322,4292; L0 3324,4302"
-sources = ["c-basilisk"]
-status = "settled"
+claim = "Where basilisk spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 20 spawn(s) in our maps/n*.jm2 (level x,z): L0 2738,10008; L0 2740,10003; L0 2740,10014; L0 2742,10008; L0 2743,10018; L0 2745,10002; L0 2745,10006; L0 2746,10015; L0 3295,4293; L0 3299,4295; L0 3306,4296; L0 3306,4302; L0 3308,4307; L0 3310,4291; L0 3312,4330; L0 3314,4321; L0 3318,4305; L0 3319,4295; L0 3322,4292; L0 3324,4302"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "basilisk_1617-identity"
 section = "identity"
-claim = "name 'Basilisk'; examine 'The eyes of evil.'; ops: 2=Attack; size 2"
+claim = "name 'Basilisk'; ops: 2=Attack; size 2"
 sources = ["c-basilisk_1617"]
 status = "settled"
+
+[[facts]]
+id = "basilisk_1617-examine"
+section = "identity"
+claim = "Examine text \"The eyes of evil.\"."
+sources = ["wiki-basilisk"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "basilisk_1617-anims"
@@ -241,14 +267,24 @@ section = "animations"
 claim = "bas bas_622"
 sources = ["c-basilisk_1617"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2094; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2094; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2094 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "basilisk_1617-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2094; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2094; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2094 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "basilisk_1617-spawns"
 section = "spawns"
-claim = "7 spawn(s) in maps/n*.jm2 (level x,z): L0 3302,4318; L0 3302,4325; L0 3306,4329; L0 3308,4324; L0 3311,4303; L0 3311,4314; L0 3317,4320"
-sources = ["c-basilisk_1617"]
-status = "settled"
+claim = "Where basilisk_1617 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 7 spawn(s) in our maps/n*.jm2 (level x,z): L0 3302,4318; L0 3302,4325; L0 3306,4329; L0 3308,4324; L0 3311,4303; L0 3311,4314; L0 3317,4320"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "basilisk-op2"

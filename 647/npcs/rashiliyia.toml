@@ -35,37 +35,74 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Rashiliyia after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "zqzombiequeen-identity"
 section = "identity"
-claim = "name 'Rashiliyia'; examine 'The animated spirit of Rashiliyia the Zombie Queen.'; ops: 1=Talk-to; size 1; wander 3"
+claim = "name 'Rashiliyia'; ops: 1=Talk-to; size 1"
 sources = ["c-zqzombiequeen"]
 status = "settled"
+
+[[facts]]
+id = "zqzombiequeen-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 3"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "zqzombiequeen-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"The animated spirit of Rashiliyia the Zombie Queen.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "zqzombiequeen-combat"
 section = "combat"
-claim = "level 0; damagetype ^slash_style; undead ^true"
+claim = "level 0"
 sources = ["c-zqzombiequeen"]
 status = "settled"
+
+[[facts]]
+id = "zqzombiequeen-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): damagetype ^slash_style; undead ^true"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "zqzombiequeen-anims"
 section = "animations"
-claim = "bas bas_74; death_anim ghost_death; death_sound ghost_death"
+claim = "bas bas_74"
 sources = ["c-zqzombiequeen"]
 status = "settled"
-note = "IMPL BUG: death_anim ghost_death is on skeleton base 301; the npc model is base 1289 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "zqzombiequeen-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: death_anim ghost_death is on skeleton base 301; the npc model is base 1289 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): death_anim ghost_death; death_sound ghost_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "zqzombiequeen-spawns"
 section = "spawns"
-claim = "no spawn of zqzombiequeen in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-zqzombiequeen"]
-status = "settled"
+claim = "Where zqzombiequeen spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of zqzombiequeen in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[interactions]]
 id = "zqzombiequeen-op1"

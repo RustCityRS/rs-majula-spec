@@ -151,15 +151,23 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Scabaras mage after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "scab_insectoid_mage-identity"
 section = "identity"
-claim = "name 'Scabaras mage'; examine 'Part scarab, part man.'; ops: 2=Attack; size 1"
+claim = "name 'Scabaras mage'; ops: 2=Attack; size 1"
 sources = ["c-scab_insectoid_mage"]
 status = "settled"
+
+[[facts]]
+id = "scab_insectoid_mage-examine"
+section = "identity"
+claim = "Examine text \"Part scarab, part man.\"."
+sources = ["wiki-scabaras-mage"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "scab_insectoid_mage-anims"
@@ -167,14 +175,24 @@ section = "animations"
 claim = "bas bas_245"
 sources = ["c-scab_insectoid_mage"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1761; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1761; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1761 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "scab_insectoid_mage-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1761; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1761; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1761 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "scab_insectoid_mage-spawns"
 section = "spawns"
-claim = "3 spawn(s) in maps/n*.jm2 (level x,z): L1 3366,9254; L1 3398,9232; L1 3409,9230"
-sources = ["c-scab_insectoid_mage"]
-status = "settled"
+claim = "Where scab_insectoid_mage spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 3 spawn(s) in our maps/n*.jm2 (level x,z): L1 3366,9254; L1 3398,9232; L1 3409,9230"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "scab_insectoid_mage_b-identity"
@@ -184,19 +202,38 @@ sources = ["c-scab_insectoid_mage_b"]
 status = "settled"
 
 [[facts]]
+id = "scab_insectoid_mage_b-examine"
+section = "identity"
+claim = "Examine text \"Part scarab, part man.\"."
+sources = ["wiki-scabaras-mage"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "scab_insectoid_mage_b-anims"
 section = "animations"
 claim = "bas bas_245"
 sources = ["c-scab_insectoid_mage_b"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1761; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1761; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1761 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "scab_insectoid_mage_b-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1761; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1761; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1761 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "scab_insectoid_mage_b-spawns"
 section = "spawns"
-claim = "5 spawn(s) in maps/n*.jm2 (level x,z): L1 3363,9231; L1 3369,9254; L1 3370,9226; L1 3397,9225; L1 3408,9226"
-sources = ["c-scab_insectoid_mage_b"]
-status = "settled"
+claim = "Where scab_insectoid_mage_b spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 5 spawn(s) in our maps/n*.jm2 (level x,z): L1 3363,9231; L1 3369,9254; L1 3370,9226; L1 3397,9225; L1 3408,9226"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "scab_insectoid_mage-op2"

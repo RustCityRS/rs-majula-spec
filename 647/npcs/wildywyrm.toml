@@ -156,7 +156,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of WildyWyrm after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -178,19 +178,38 @@ sources = ["c-wildywyrm"]
 status = "settled"
 
 [[facts]]
+id = "wildywyrm-examine"
+section = "identity"
+claim = "Examine text \"It's made of pure fire.\"."
+sources = ["wiki-wildywyrm"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "wildywyrm-anims"
 section = "animations"
 claim = "bas bas_1696"
 sources = ["c-wildywyrm"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2716; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2716; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2716 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "wildywyrm-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2716; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2716; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2716 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "wildywyrm-spawns"
 section = "spawns"
-claim = "no spawn of wildywyrm in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-wildywyrm"]
-status = "settled"
+claim = "Where wildywyrm spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of wildywyrm in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[interactions]]
 id = "wildywyrm-op2"

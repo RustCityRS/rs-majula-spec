@@ -14,6 +14,20 @@ id = "c-favour_seth_groats"
 kind = "cache"
 ref = "npc:favour_seth_groats"
 
+[[sources]]
+id = "wiki-seth-groats-552992"
+kind = "wiki"
+ref = "Seth Groats, revid 552992"
+date = "2011-05-18"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=552992"
+
+[[sources]]
+id = "wiki-game-controls-533770"
+kind = "wiki"
+ref = "Game controls, revid 533770"
+date = "2011-04-29"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=533770"
+
 [[facts]]
 id = "edge-aggression"
 section = "edge_cases"
@@ -25,41 +39,50 @@ sources = []
 [[facts]]
 id = "edge-multicombat"
 section = "edge_cases"
-claim = "How Seth Groats behaves in multi-way combat, with several attackers and when its target logs out"
-status = "unknown"
-needs = "a dated 2011 source"
-sources = []
+claim = "The 647 cache gives no Attack option and no multinpc to npc:favour_seth_groats (favour_seth_groats: op1=Talk-to), so players cannot fight it and multi-way combat does not arise from player combat."
+status = "settled"
+sources = ["c-favour_seth_groats"]
 
 [[facts]]
 id = "edge-respawn"
 section = "edge_cases"
-claim = "Observed 2011 respawn time of Seth Groats after death"
-status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
-sources = []
+claim = "The 647 cache gives no Attack option and no multinpc to npc:favour_seth_groats (favour_seth_groats: op1=Talk-to), so players cannot fight it and a respawn after being killed does not arise from player combat."
+status = "settled"
+sources = ["c-favour_seth_groats"]
 
 [[facts]]
 id = "favour_seth_groats-identity"
 section = "identity"
-claim = "name 'Seth Groats'; examine 'A large, well built farmer.'; ops: 1=Talk-to; size 1"
+claim = "name 'Seth Groats'; ops: 1=Talk-to; size 1"
 sources = ["c-favour_seth_groats"]
 status = "settled"
 
 [[facts]]
+id = "favour_seth_groats-examine"
+section = "identity"
+claim = "2011 wiki infobox examine for Seth Groats: \"A large well built farmer.\""
+status = "single"
+note = "647 server desc (not a 2011 source): \"A large, well built farmer.\"; IMPL MISMATCH: differs from the wiki"
+needs = "a dated 2011 recording or Wayback page showing this examine text"
+sources = ["wiki-seth-groats-552992"]
+
+[[facts]]
 id = "favour_seth_groats-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 3223,3293"
-sources = ["c-favour_seth_groats"]
-status = "settled"
+claim = "2011 wiki Seth Groats location: Lumbridge"
+status = "single"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 3223,3293; rs-pack also packs the n group of square(s) 50_51 into the client maps archive (listed in pack/map.pack), and those group ids come from the 2011 cache index, but the text was committed in the 647 import and is not checked against the 2011 data"
+needs = "tile coordinates: a dated 2011 recording or map of the spawn"
+sources = ["wiki-seth-groats-552992"]
 
 [[interactions]]
 id = "favour_seth_groats-op1"
 element = "npc:favour_seth_groats"
 action = "op1 Talk-to"
-outcome = "unknown"
-status = "unknown"
+outcome = "The cache gives this npc a Talk-to option. The wiki \"Game controls\" page lists \"Talk to\" as the click on an NPC and says responses to NPCs are \"selected from a menu\". The dialogue lines have no 2011 source here."
+status = "settled"
 note = "cache op1=Talk-to"
-needs = "a 2011 source showing what 'Talk-to' on this npc did"
 impl_gap = "no [opnpc1,favour_seth_groats], [opnpc1,_] or [opnpc1,_] handler; the engine sets the interaction up (rs-engine/src/handlers/opnpc.rs:143) and no script runs"
 gapkind = "no [opnpc1] handler"
-sources = []
+sources = ["wiki-game-controls-533770", "c-favour_seth_groats"]
+

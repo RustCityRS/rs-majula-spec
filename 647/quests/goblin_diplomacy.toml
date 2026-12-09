@@ -12,6 +12,14 @@ debugname = "goblin_diplomacy"
 code = ["content/647/scripts/quests/quest_gobdip/scripts"]
 
 [[sources]]
+id = "wiki-f2p-quest-list"
+kind = "wiki"
+ref = "List of quests/Free-to-play, revid 540834"
+date = "2011-04-16"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=540834"
+note = "Sets the members flag above: this quest is on the free-to-play list (cache quest configs carry no members flag)."
+
+[[sources]]
 id = "cache-quest"
 kind = "cache"
 ref = "quest:goblin_diplomacy"
@@ -140,7 +148,7 @@ impl = "content/647/scripts/quests/quest_gobdip/scripts/gobdip_crates.rs2:12"
 id = "req-members"
 section = "requirements"
 claim = "Free-to-play quest."
-sources = ["wiki-quest"]
+sources = ["wiki-quest", "wiki-f2p-quest-list"]
 status = "single"
 needs = "A second dated source (RuneHQ or Jagex KB on Wayback, or a recording on a free world); the cache quest has no members flag."
 
@@ -1055,3 +1063,178 @@ impl = "content/647/scripts/quests/quest_gobdip/scripts/quest_gobdip.rs2:195"
 sources = []
 status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
+
+[[interactions]]
+id = "gobdip-click-1"
+element = "loc:goblin_outpost_large_crate_armour1"
+action = "op1 Search"
+when = "any quest stage, free inventory slot; the crate behind the generals' hut (46_54, level 0)"
+outcome = "An item box shows goblin mail: \"You find some goblin armour.\" and one goblin armour is added to the inventory."
+status = "settled"
+note = "Wiki: take the armour from three crates (behind the generals' hut, next to the western hut, up a ladder near the entrance). rec-tGRhFleSjhA @230s shows the item box line."
+impl = "content/647/scripts/quests/quest_gobdip/scripts/gobdip_crates.rs2:6"
+sources = ["wiki-quest", "rec-tGRhFleSjhA"]
+
+[[interactions]]
+id = "gobdip-click-2"
+element = "loc:goblin_outpost_large_crate_armour2"
+action = "op1 Search"
+when = "any quest stage, free inventory slot; the crate next to the western hut (level 0)"
+outcome = "An item box shows goblin mail: \"You find some goblin armour.\" and one goblin armour is added to the inventory."
+status = "settled"
+note = "Wiki: take the armour from three crates (behind the generals' hut, next to the western hut, up a ladder near the entrance). rec-tGRhFleSjhA @230s shows the item box line."
+impl = "content/647/scripts/quests/quest_gobdip/scripts/gobdip_crates.rs2:7"
+sources = ["wiki-quest", "rec-tGRhFleSjhA"]
+
+[[interactions]]
+id = "gobdip-click-3"
+element = "loc:goblin_outpost_large_crate_armour3"
+action = "op1 Search"
+when = "any quest stage, free inventory slot; the crate up a ladder near the entrance (level 2)"
+outcome = "An item box shows goblin mail: \"You find some goblin armour.\" and one goblin armour is added to the inventory."
+status = "settled"
+note = "Wiki: take the armour from three crates (behind the generals' hut, next to the western hut, up a ladder near the entrance). rec-tGRhFleSjhA @230s shows the item box line."
+impl = "content/647/scripts/quests/quest_gobdip/scripts/gobdip_crates.rs2:8"
+sources = ["wiki-quest", "rec-tGRhFleSjhA"]
+
+[[interactions]]
+id = "gobdip-click-4"
+element = "loc:goblin_outpost_large_crate_armour1"
+action = "op1 Search (crates 1-3)"
+when = "inventory full"
+outcome = "unknown"
+status = "unknown"
+note = "Our code shows the usual full-inventory message (^dm_invspace) and gives nothing."
+needs = "a 2011 recording of searching a crate with a full inventory"
+impl = "content/647/scripts/quests/quest_gobdip/scripts/gobdip_crates.rs2:11"
+
+[[interactions]]
+id = "gobdip-click-5"
+element = "loc:goblin_outpost_large_crate_armour1"
+action = "op1 Search (crates 1-3)"
+when = "searched again (already holding or having handed in armour; the player has searched before)"
+outcome = "unknown"
+status = "unknown"
+note = "Wiki says crates give armour but not whether each search always succeeds. Our code always gives one armour every search."
+needs = "a 2011 source showing a repeat search (message or empty-crate text)"
+impl = "content/647/scripts/quests/quest_gobdip/scripts/gobdip_crates.rs2:11"
+
+[[interactions]]
+id = "gobdip-click-6"
+element = "obj:goblin_armour->obj:orangedye"
+action = "use orange dye on goblin armour (either order)"
+when = "holding goblin armour and orange dye"
+outcome = "Message \"You dye the goblin armour orange.\"; one goblin armour and one orange dye are replaced by orange goblin armour."
+status = "settled"
+note = "rec-MmuQ3ml4C3g @412s and rec-tGRhFleSjhA @199s show the message; wiki: dye one goblin mail orange."
+impl = "content/647/scripts/quests/quest_gobdip/scripts/goblin_mail.rs2:4"
+sources = ["wiki-quest", "rec-MmuQ3ml4C3g", "rec-tGRhFleSjhA"]
+
+[[interactions]]
+id = "gobdip-click-7"
+element = "obj:goblin_armour->obj:bluedye"
+action = "use blue dye on goblin armour (either order)"
+when = "holding goblin armour and blue dye"
+outcome = "Message \"You dye the goblin armour blue.\"; goblin armour and blue dye replaced by blue goblin armour."
+status = "settled"
+note = "rec-MmuQ3ml4C3g @509s and rec-tGRhFleSjhA @199s show the message; wiki: one blue. (289 said 'dark blue'; 2011 says 'blue'; our code matches.)"
+impl = "content/647/scripts/skill_crafting/scripts/dye_cape/dye_cape.rs2:20"
+sources = ["wiki-quest", "rec-MmuQ3ml4C3g", "rec-tGRhFleSjhA"]
+
+[[interactions]]
+id = "gobdip-click-8"
+element = "obj:reddye->obj:yellowdye"
+action = "use red dye on yellow dye"
+when = "holding both"
+outcome = "Message \"You mix the two dyes and make an orange one.\"; the two dyes become one orange dye."
+status = "settled"
+note = "rec-MmuQ3ml4C3g @342s; wiki: use the red dye with the yellow dye to make orange dye."
+impl = "content/647/scripts/skill_crafting/scripts/dye_cape/dye_cape.rs2:145"
+sources = ["wiki-quest", "rec-MmuQ3ml4C3g", "rec-tGRhFleSjhA"]
+
+[[interactions]]
+id = "gobdip-click-9"
+element = "obj:goblin_armour->obj:*"
+action = "use goblin armour on any other dye or item"
+when = "holding the item"
+outcome = "unknown"
+status = "unknown"
+note = "Our code answers ~displaymessage(^dm_default) for any use not listed."
+needs = "a 2011 source showing the response for a wrong item used on goblin armour"
+impl = "content/647/scripts/quests/quest_gobdip/scripts/goblin_mail.rs2:8"
+
+[[interactions]]
+id = "gobdip-click-10"
+element = "npc:general_wartface_green"
+action = "hand over a coloured goblin armour (dialogue option 'I have some <colour> armour here')"
+when = "gobdip_main = will bring armour / gave orange / gave blue, holding the armour of the asked colour"
+outcome = "The armour is taken from the inventory and Grubfoot tries it on in the changing room; the generals reject orange and blue, accept brown."
+status = "single"
+note = "Wiki: give the orange goblin mail, then blue, then brown; Grubfoot tries each on. The armour being taken is implied by the wiki, not stated. Changing-room screen is a dialogue/scene, see [[dialogue]]."
+needs = "a 2011 recording of the hand-over (the refs recordings are the older dye-first version)"
+impl = "content/647/scripts/quests/quest_gobdip/scripts/quest_gobdip.rs2:140"
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "gobdip-click-11"
+element = "npc:general_wartface_green"
+action = "choose the 'I have some <colour> armour here' option without that armour"
+when = "holding no armour of the asked colour"
+outcome = "unknown"
+status = "unknown"
+note = "Our lines are 289's: 'Have you got some <colour> goblin armour yet?' / 'Come back when you have some.' (unverified)."
+needs = "a 2011 recording of choosing the option without the armour"
+impl = "content/647/scripts/quests/quest_gobdip/scripts/quest_gobdip.rs2:143"
+
+[[interactions]]
+id = "gobdip-click-12"
+element = "scroll"
+action = "quest-complete scroll"
+when = "brown armour handed in; %gobdip_main -> complete"
+outcome = "Scroll lists 5 Quest Points, 200 Crafting XP and a gold bar; the gold bar is added to the inventory and 200 Crafting xp granted."
+status = "single"
+note = "Wiki reward list. The scroll title text 'You have completed the Goblin Diplomacy Quest!' is from our script, not a source. stat_advance(crafting, 2000) is tenths of xp = 200 xp."
+needs = "a 2011 recording of the scroll interface (rec-98J_Cz6WwoU @366s is the chat line only)"
+impl = "content/647/scripts/quests/quest_gobdip/scripts/quest_gobdip.rs2:185"
+sources = ["wiki-quest"]
+
+[[interactions]]
+id = "gobdip-click-13"
+element = "scroll"
+action = "quest-complete chat line and Crafting level-up"
+when = "quest completed"
+outcome = "Chat message \"Congratulations! Quest complete!\"; \"You've just advanced a Crafting level!\" when the 200 xp passes a level."
+status = "settled"
+note = "rec-98J_Cz6WwoU @366s, rec-tGRhFleSjhA @318s, rec-MmuQ3ml4C3g @514s all show both lines."
+impl = "content/647/scripts/general/scripts/quests.rs2:56"
+sources = ["rec-98J_Cz6WwoU", "rec-tGRhFleSjhA", "rec-MmuQ3ml4C3g"]
+
+[[interactions]]
+id = "gobdip-click-14"
+element = "scroll"
+action = "quest-complete: gold bar with a full inventory"
+when = "inventory full at completion"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source showing the gold bar reward with a full inventory"
+impl = "content/647/scripts/quests/quest_gobdip/scripts/quest_gobdip.rs2:185"
+
+[[interactions]]
+id = "gobdip-click-15"
+element = "journal"
+action = "quest list: Goblin Diplomacy"
+when = "not started, in progress (each stage), complete"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 recording of the journal text at each stage"
+impl_gap = "no questlist_gobdip journal label under content/647/scripts; the quest list click runs no handler for this quest"
+
+[[interactions]]
+id = "gobdip-click-16"
+element = "npc:general_wartface_green"
+action = "op1 Talk-to when quest complete"
+when = "gobdip_main = complete"
+outcome = "see [[dialogue]] entries for the completed-state lines"
+status = "unknown"
+needs = "a 2011 recording of talking to a general after the quest"
+impl = "content/647/scripts/quests/quest_gobdip/scripts/quest_gobdip.rs2:38"

@@ -146,7 +146,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Fire elemental after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -163,30 +163,76 @@ gapkind = "wiki drop item missing from our table"
 [[facts]]
 id = "elemental_fire-identity"
 section = "identity"
-claim = "name 'Fire elemental'; examine 'A fire elemental.'; ops: 2=Attack; size 1; respawn 100 ticks"
+claim = "name 'Fire elemental'; ops: 2=Attack; size 1"
 sources = ["c-elemental_fire"]
 status = "settled"
+
+[[facts]]
+id = "elemental_fire-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): respawn 100 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "elemental_fire-examine"
+section = "identity"
+claim = "Examine text \"A fire elemental.\"."
+sources = ["wiki-fire-elemental"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "elemental_fire-combat"
 section = "combat"
-claim = "level 35; hitpoints 300; attack 35; defence 20; strength 35; magic 20; ranged 20; damagetype ^slash_style"
+claim = "level 35"
 sources = ["c-elemental_fire"]
 status = "settled"
+
+[[facts]]
+id = "elemental_fire-lp"
+section = "combat"
+claim = "Life points: one of 300, 310 (the wiki page covers several variants)."
+sources = ["wiki-fire-elemental"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 300"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "elemental_fire-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 35; defence 20; strength 35; magic 20; ranged 20; damagetype ^slash_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "elemental_fire-anims"
 section = "animations"
-claim = "bas bas_1177; attack_anim elemental_fire_attack; defend_anim elemental_fire_defend; death_anim elemental_fire_death; attack_sound fire_elemental_attack; defend_sound fire_elemental_hit; death_sound fire_elemental_death"
+claim = "bas bas_1177"
 sources = ["c-elemental_fire"]
 status = "settled"
 
 [[facts]]
+id = "elemental_fire-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim elemental_fire_attack; defend_anim elemental_fire_defend; death_anim elemental_fire_death; attack_sound fire_elemental_attack; defend_sound fire_elemental_hit; death_sound fire_elemental_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
+
+[[facts]]
 id = "elemental_fire-spawns"
 section = "spawns"
-claim = "42 spawn(s) in maps/n*.jm2 (level x,z): L0 2711,9877; L0 2714,9875; L0 2716,9878; L0 2717,9874; L0 2719,9878; L0 2720,9875; L0 2723,9877; L0 2724,9879; L0 3182,5555; L0 3185,5561; L0 3187,5556; L0 3188,5563; L0 3190,5555; L0 3191,5562; L0 3192,5555; L0 3192,5558; L0 3205,9348; L0 3206,9361; L0 3206,9396; L0 3209,9376; L0 3209,9394; L0 3212,9350; L0 3212,9379; L0 3230,9355; L0 3230,9373; L0 3231,9358; L0 3250,9402; L0 3257,9349; L0 3259,9390; L0 3270,9356; L0 3270,9364; L0 3270,9383; L0 3281,9350; L0 3285,9401; L0 3287,9359; L0 3288,9360; L0 3302,9400; L0 3306,9403; L0 3319,9352; L0 3320,9401; L0 3321,9354; L0 3322,9398"
-sources = ["c-elemental_fire"]
-status = "settled"
+claim = "Where elemental_fire spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 42 spawn(s) in our maps/n*.jm2 (level x,z): L0 2711,9877; L0 2714,9875; L0 2716,9878; L0 2717,9874; L0 2719,9878; L0 2720,9875; L0 2723,9877; L0 2724,9879; L0 3182,5555; L0 3185,5561; L0 3187,5556; L0 3188,5563; L0 3190,5555; L0 3191,5562; L0 3192,5555; L0 3192,5558; L0 3205,9348; L0 3206,9361; L0 3206,9396; L0 3209,9376; L0 3209,9394; L0 3212,9350; L0 3212,9379; L0 3230,9355; L0 3230,9373; L0 3231,9358; L0 3250,9402; L0 3257,9349; L0 3259,9390; L0 3270,9356; L0 3270,9364; L0 3270,9383; L0 3281,9350; L0 3285,9401; L0 3287,9359; L0 3288,9360; L0 3302,9400; L0 3306,9403; L0 3319,9352; L0 3320,9401; L0 3321,9354; L0 3322,9398"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "elemental_fire-op2"

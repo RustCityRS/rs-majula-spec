@@ -166,7 +166,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Market Guard after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -182,88 +182,109 @@ sources = []
 [[facts]]
 id = "viking_guard-identity"
 section = "identity"
-claim = "name 'Market Guard'; examine 'Keeps the stalls secure.'; ops: 2=Attack; size 1; wander 12; max range 14; respawn 60 ticks; moverestrict outdoors; params market_guard=1"
+claim = "name 'Market Guard'; ops: 2=Attack; size 1"
 sources = ["c-viking_guard"]
 status = "settled"
 
 [[facts]]
+id = "viking_guard-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 12; max range 14; respawn 60 ticks; moverestrict outdoors; params market_guard=1"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "viking_guard-examine"
+section = "identity"
+claim = "Examine text \"He guards the Draynor Market stalls from thieves.\"."
+sources = ["wiki-market-guard"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"Keeps the stalls secure.\"; the 2011 wiki writes \"He guards the Draynor Market stalls from thieves.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "viking_guard-combat"
 section = "combat"
-claim = "level 48; hitpoints 500; attack 40; defence 40; strength 40; attackbonus 40; strengthbonus 40; stabdefence 50; slashdefence 50; crushdefence 50; magicdefence 50; rangedefence 50; damagetype ^crush_style; attackrate 3"
+claim = "level 48; attackbonus 40; strengthbonus 40; stabdefence 50; slashdefence 50; crushdefence 50; magicdefence 50; rangedefence 50"
 sources = ["c-viking_guard"]
 status = "settled"
 
 [[facts]]
 id = "viking_guard-level-conflict"
 section = "combat"
-claim = "combat level of viking_guard"
-status = "conflict"
-needs = "a dated 2011 recording showing this npc's level; the wiki page lists variants, so this may be a different npc"
-sources = []
-[[facts.alternatives]]
-claim = "cache vislevel 48"
+claim = "Combat level 48 (cache vislevel, which the 2011 client shows)."
 sources = ["c-viking_guard"]
-[[facts.alternatives]]
-claim = "2011 wiki Market Guard lists levels 20"
-sources = ["wiki-market-guard"]
-
-[[facts.alternatives]]
-claim = "cache vislevel 48"
-sources = ["c-viking_guard"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Market Guard lists levels 20"
-sources = ["wiki-market-guard"]
+status = "settled"
+note = "The 2011 wiki Market Guard lists levels 20; that page covers a group, so those may be other variants. Not a conflict with the cache."
 
 [[facts]]
-id = "viking_guard-lp-conflict"
+id = "viking_guard-lp"
 section = "combat"
-claim = "life points of viking_guard"
-status = "conflict"
+claim = "Life points 230."
+sources = ["wiki-market-guard"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 500; the 2011 wiki Market Guard lists LP 230."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "viking_guard-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 40; defence 40; strength 40; damagetype ^crush_style; attackrate 3"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 500"
-sources = ["c-viking_guard"]
-[[facts.alternatives]]
-claim = "2011 wiki Market Guard lists LP 230"
-sources = ["wiki-market-guard"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 500"
-sources = ["c-viking_guard"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Market Guard lists LP 230"
-sources = ["wiki-market-guard"]
 
 [[facts]]
 id = "viking_guard-anims"
 section = "animations"
-claim = "bas bas_119; attack_anim human_sword_slash; defend_anim human_sword_def; attack_sound hacksword_slash; defend_sound blade5"
+claim = "bas bas_119"
 sources = ["c-viking_guard"]
 status = "settled"
+
+[[facts]]
+id = "viking_guard-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_sword_slash; defend_anim human_sword_def; attack_sound hacksword_slash; defend_sound blade5"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "viking_guard-spawns"
 section = "spawns"
-claim = "5 spawn(s) in maps/n*.jm2 (level x,z): L0 2635,3676; L0 2644,3670; L0 2644,3677; L0 2644,3683; L0 2650,3676"
-sources = ["c-viking_guard"]
-status = "settled"
+claim = "Where viking_guard spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 5 spawn(s) in our maps/n*.jm2 (level x,z): L0 2635,3676; L0 2644,3670; L0 2644,3677; L0 2644,3683; L0 2650,3676"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "market_guard_2236-identity"
 section = "identity"
-claim = "name 'Market Guard'; examine 'He guards the Draynor Market stalls from thieves.'; ops: 2=Attack; size 1"
+claim = "name 'Market Guard'; ops: 2=Attack; size 1"
 sources = ["c-market_guard_2236"]
 status = "settled"
 
 [[facts]]
+id = "market_guard_2236-examine"
+section = "identity"
+claim = "Examine text \"He guards the Draynor Market stalls from thieves.\"."
+sources = ["wiki-market-guard"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "market_guard_2236-spawns"
 section = "spawns"
-claim = "4 spawn(s) in maps/n*.jm2 (level x,z): L0 2123,4911; L0 2123,4917; L0 3083,3247; L0 3083,3253"
-sources = ["c-market_guard_2236"]
-status = "settled"
+claim = "Where market_guard_2236 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 4 spawn(s) in our maps/n*.jm2 (level x,z): L0 2123,4911; L0 2123,4917; L0 3083,3247; L0 3083,3253"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "market_guard_2571-identity"
@@ -273,39 +294,81 @@ sources = ["c-market_guard_2571"]
 status = "settled"
 
 [[facts]]
+id = "market_guard_2571-examine"
+section = "identity"
+claim = "Examine text \"He guards the Draynor Market stalls from thieves.\"."
+sources = ["wiki-market-guard"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "market_guard_2571-spawns"
 section = "spawns"
-claim = "no spawn of market_guard_2571 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-market_guard_2571"]
-status = "settled"
+claim = "Where market_guard_2571 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of market_guard_2571 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "evq_battle_guard-identity"
 section = "identity"
-claim = "name 'Market guard'; examine 'Fighting to the death for his home and his family.'; ops: none; size 1"
+claim = "name 'Market guard'; ops: none; size 1"
 sources = ["c-evq_battle_guard"]
 status = "settled"
+
+[[facts]]
+id = "evq_battle_guard-examine"
+section = "identity"
+claim = "Examine text \"He guards the Draynor Market stalls from thieves.\"."
+sources = ["wiki-market-guard"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"Fighting to the death for his home and his family.\"; the 2011 wiki writes \"He guards the Draynor Market stalls from thieves.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "evq_battle_guard-spawns"
 section = "spawns"
-claim = "7 spawn(s) in maps/n*.jm2 (level x,z): L0 4502,5918; L0 4503,5910; L0 4509,5909; L0 4510,5915; L0 4517,5909; L0 4519,5913; L0 4520,5924"
-sources = ["c-evq_battle_guard"]
-status = "settled"
+claim = "Where evq_battle_guard spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 7 spawn(s) in our maps/n*.jm2 (level x,z): L0 4502,5918; L0 4503,5910; L0 4509,5909; L0 4510,5915; L0 4517,5909; L0 4519,5913; L0 4520,5924"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "market_guard_11269-identity"
 section = "identity"
-claim = "name 'Market guard'; examine 'On guard for thieves and ne'erdowells.'; ops: 1=Talk-to; size 1; wander 0"
+claim = "name 'Market guard'; ops: 1=Talk-to; size 1"
 sources = ["c-market_guard_11269"]
 status = "settled"
 
 [[facts]]
+id = "market_guard_11269-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "market_guard_11269-examine"
+section = "identity"
+claim = "Examine text \"He guards the Draynor Market stalls from thieves.\"."
+sources = ["wiki-market-guard"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"On guard for thieves and ne'erdowells.\"; the 2011 wiki writes \"He guards the Draynor Market stalls from thieves.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "market_guard_11269-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 3214,3425"
-sources = ["c-market_guard_11269"]
-status = "settled"
+claim = "Where market_guard_11269 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 3214,3425; rs-pack also packs the n group of square(s) 50_53 into the client maps archive (listed in pack/map.pack), and those group ids come from the 2011 cache index, but the text was committed in the 647 import and is not checked against the 2011 data"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "viking_guard-op2"

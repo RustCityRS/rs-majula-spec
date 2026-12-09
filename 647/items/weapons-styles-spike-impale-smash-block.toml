@@ -469,7 +469,7 @@ ref = "obj:rand_pickaxe_6_b"
 [[facts]]
 id = "rand_pickaxe_7-id"
 section = "identity"
-claim = "name \"Argonite pickaxe\"; examine \"A pickaxe for mining.\"; members; cost 4450."
+claim = "name \"Argonite pickaxe\"; members; cost 4450."
 sources = ["c.rand_pickaxe_7"]
 status = "settled"
 ref = "obj:rand_pickaxe_7"
@@ -484,18 +484,11 @@ status = "settled"
 [[facts]]
 id = "rand_pickaxe_7-examine"
 section = "identity"
-claim = "Examine text."
-status = "conflict"
-needs = "a dated recording of the examine text"
-sources = []
-
-[[facts.alternatives]]
-claim = "\"A pickaxe for mining.\" (cache desc)"
-sources = ["c.rand_pickaxe_7"]
-
-[[facts.alternatives]]
-claim = "\"A pickaxe for mining. (Tier 7)\""
+claim = "Examine text \"A pickaxe for mining.\"."
 sources = ["w.rand_pickaxe_7"]
+status = "single"
+note = "The 2011 wiki writes \"A pickaxe for mining. (Tier 7)\"; the bracketed end is the wiki's own annotation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "rand_pickaxe_7-ops"
@@ -514,9 +507,11 @@ status = "settled"
 [[facts]]
 id = "rand_pickaxe_7-wear"
 section = "items"
-claim = "Worn in wearpos righthand."
-sources = ["c.rand_pickaxe_7"]
-status = "settled"
+claim = "Equipment slot: weapon."
+sources = ["wb.rand_pickaxe_7"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos righthand"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "rand_pickaxe_7-req"
@@ -529,40 +524,69 @@ note = "IMPL GAP: no levelrequire tier handler for [opheld2,rand_pickaxe_7]; the
 [[facts]]
 id = "rand_pickaxe_7-bonus"
 section = "bonuses"
-claim = "Equipment bonuses."
-status = "conflict"
-needs = "a dated recording of the equipment screen, or the 2011 examine/stats on RuneHQ"
-sources = []
-
-[[facts.alternatives]]
-claim = "Bonuses: none. (cache params; attackrate in ticks)"
-sources = ["c.rand_pickaxe_7"]
-
-[[facts.alternatives]]
-claim = "Wiki bonuses differ: stabattack wiki 45 vs cache 0; slashattack wiki -2 vs cache 0; crushattack wiki 43 vs cache 0; slashdefence wiki 1 vs cache 0; strengthbonus wiki 44 vs cache 0; attackrate (default 4) wiki 5 (attack speed aspeed 5) vs cache 4"
+claim = "Bonuses (2011 wiki Infobox Bonuses): stabattack +45, slashattack -2, crushattack +43, slashdefence +1, strengthbonus +44; all others 0. Attack speed (aspeed) 5."
 sources = ["wb.rand_pickaxe_7"]
+status = "single"
+note = "IMPL BUG: 647 gives no bonuses; the 2011 cache holds none for this item (the 2011 server held them). attackrate (default 4) 647 4 ticks, wiki aspeed 5."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
 id = "rand_pickaxe_7-weapon"
 section = "combat"
-claim = "Weapon: styles Spike (Accurate / Stab / Attack XP); Impale (Aggressive / Stab / Strength XP); Smash (Aggressive / Crush / Strength XP); Block (Defensive / Stab / Defence XP); attack rate: param default (4 ticks)."
+claim = "Weapon: styles Spike (Accurate / Stab / Attack XP); Impale (Aggressive / Stab / Strength XP); Smash (Aggressive / Crush / Strength XP); Block (Defensive / Stab / Defence XP)."
 sources = ["c.rand_pickaxe_7"]
 status = "settled"
+
+[[facts]]
+id = "rand_pickaxe_7-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate: param default (4 ticks)"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
 
 [[facts]]
 id = "rand_pickaxe_7-anim"
 section = "animations"
-claim = "render_emote bas_1381; param_0 equip_baxe."
+claim = "render_emote bas_1381."
 sources = ["c.rand_pickaxe_7"]
 status = "settled"
 
 [[facts]]
+id = "rand_pickaxe_7-anim-config"
+section = "animations"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): param_0 equip_baxe"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
+
+[[facts]]
 id = "rand_pickaxe_7_b-id"
 section = "identity"
-claim = "name \"Argonite pickaxe (b)\"; examine \"A pickaxe for mining.\"; members; cost 0; tradeable no."
+claim = "name \"Argonite pickaxe (b)\"; members; cost 0."
 sources = ["c.rand_pickaxe_7_b"]
 status = "settled"
 ref = "obj:rand_pickaxe_7_b"
+
+[[facts]]
+id = "rand_pickaxe_7_b-examine-text"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A pickaxe for mining.\""
+needs = "a 2011 source for the examine text"
+sources = []
+
+[[facts]]
+id = "rand_pickaxe_7_b-tradeable"
+section = "identity"
+claim = "Tradeable or not."
+status = "unknown"
+note = "647 server config (not a 2011 source): tradeable no"
+needs = "a 2011 source for whether the item is tradeable"
+sources = []
 
 [[facts]]
 id = "rand_pickaxe_7_b-ops"
@@ -574,9 +598,11 @@ status = "settled"
 [[facts]]
 id = "rand_pickaxe_7_b-wear"
 section = "items"
-claim = "Worn in wearpos righthand."
-sources = ["c.rand_pickaxe_7_b"]
-status = "settled"
+claim = "Equipment slot."
+status = "unknown"
+note = "647 server config (not a 2011 source): wearpos righthand"
+needs = "a 2011 source for the equipment slot"
+sources = []
 
 [[facts]]
 id = "rand_pickaxe_7_b-req"
@@ -589,21 +615,39 @@ note = "IMPL GAP: no levelrequire tier handler for [opheld2,rand_pickaxe_7_b]; t
 [[facts]]
 id = "rand_pickaxe_7_b-weapon"
 section = "combat"
-claim = "Weapon: styles Spike (Accurate / Stab / Attack XP); Impale (Aggressive / Stab / Strength XP); Smash (Aggressive / Crush / Strength XP); Block (Defensive / Stab / Defence XP); attack rate: param default (4 ticks)."
+claim = "Weapon: styles Spike (Accurate / Stab / Attack XP); Impale (Aggressive / Stab / Strength XP); Smash (Aggressive / Crush / Strength XP); Block (Defensive / Stab / Defence XP)."
 sources = ["c.rand_pickaxe_7_b"]
 status = "settled"
+
+[[facts]]
+id = "rand_pickaxe_7_b-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate: param default (4 ticks)"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
 
 [[facts]]
 id = "rand_pickaxe_7_b-anim"
 section = "animations"
-claim = "render_emote bas_1381; param_0 equip_baxe."
+claim = "render_emote bas_1381."
 sources = ["c.rand_pickaxe_7_b"]
 status = "settled"
 
 [[facts]]
+id = "rand_pickaxe_7_b-anim-config"
+section = "animations"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): param_0 equip_baxe"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
+
+[[facts]]
 id = "rand_pickaxe_2-id"
 section = "identity"
-claim = "name \"Bathus pickaxe\"; examine \"A pickaxe for mining.\"; free-to-play; cost 850."
+claim = "name \"Bathus pickaxe\"; free-to-play; cost 850."
 sources = ["c.rand_pickaxe_2"]
 status = "settled"
 ref = "obj:rand_pickaxe_2"
@@ -618,18 +662,11 @@ status = "settled"
 [[facts]]
 id = "rand_pickaxe_2-examine"
 section = "identity"
-claim = "Examine text."
-status = "conflict"
-needs = "a dated recording of the examine text"
-sources = []
-
-[[facts.alternatives]]
-claim = "\"A pickaxe for mining.\" (cache desc)"
-sources = ["c.rand_pickaxe_2"]
-
-[[facts.alternatives]]
-claim = "\"A pickaxe for mining. (Tier 2)\""
+claim = "Examine text \"A pickaxe for mining.\"."
 sources = ["w.rand_pickaxe_2"]
+status = "single"
+note = "The 2011 wiki writes \"A pickaxe for mining. (Tier 2)\"; the bracketed end is the wiki's own annotation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "rand_pickaxe_2-ops"
@@ -648,9 +685,11 @@ status = "settled"
 [[facts]]
 id = "rand_pickaxe_2-wear"
 section = "items"
-claim = "Worn in wearpos righthand."
-sources = ["c.rand_pickaxe_2"]
-status = "settled"
+claim = "Equipment slot: weapon."
+sources = ["wb.rand_pickaxe_2"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos righthand"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "rand_pickaxe_2-req"
@@ -663,40 +702,69 @@ note = "IMPL GAP: no levelrequire tier handler for [opheld2,rand_pickaxe_2]; the
 [[facts]]
 id = "rand_pickaxe_2-bonus"
 section = "bonuses"
-claim = "Equipment bonuses."
-status = "conflict"
-needs = "a dated recording of the equipment screen, or the 2011 examine/stats on RuneHQ"
-sources = []
-
-[[facts.alternatives]]
-claim = "Bonuses: none. (cache params; attackrate in ticks)"
-sources = ["c.rand_pickaxe_2"]
-
-[[facts.alternatives]]
-claim = "Wiki bonuses differ: stabattack wiki 10 vs cache 0; slashattack wiki -2 vs cache 0; crushattack wiki 8 vs cache 0; slashdefence wiki 1 vs cache 0; strengthbonus wiki 7 vs cache 0; attackrate (default 4) wiki 5 (attack speed aspeed 5) vs cache 4"
+claim = "Bonuses (2011 wiki Infobox Bonuses): stabattack +10, slashattack -2, crushattack +8, slashdefence +1, strengthbonus +7; all others 0. Attack speed (aspeed) 5."
 sources = ["wb.rand_pickaxe_2"]
+status = "single"
+note = "IMPL BUG: 647 gives no bonuses; the 2011 cache holds none for this item (the 2011 server held them). attackrate (default 4) 647 4 ticks, wiki aspeed 5."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
 id = "rand_pickaxe_2-weapon"
 section = "combat"
-claim = "Weapon: styles Spike (Accurate / Stab / Attack XP); Impale (Aggressive / Stab / Strength XP); Smash (Aggressive / Crush / Strength XP); Block (Defensive / Stab / Defence XP); attack rate: param default (4 ticks)."
+claim = "Weapon: styles Spike (Accurate / Stab / Attack XP); Impale (Aggressive / Stab / Strength XP); Smash (Aggressive / Crush / Strength XP); Block (Defensive / Stab / Defence XP)."
 sources = ["c.rand_pickaxe_2"]
 status = "settled"
+
+[[facts]]
+id = "rand_pickaxe_2-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate: param default (4 ticks)"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
 
 [[facts]]
 id = "rand_pickaxe_2-anim"
 section = "animations"
-claim = "render_emote bas_1381; param_0 equip_baxe."
+claim = "render_emote bas_1381."
 sources = ["c.rand_pickaxe_2"]
 status = "settled"
 
 [[facts]]
+id = "rand_pickaxe_2-anim-config"
+section = "animations"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): param_0 equip_baxe"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
+
+[[facts]]
 id = "rand_pickaxe_2_b-id"
 section = "identity"
-claim = "name \"Bathus pickaxe (b)\"; examine \"A pickaxe for mining.\"; free-to-play; cost 0; tradeable no."
+claim = "name \"Bathus pickaxe (b)\"; free-to-play; cost 0."
 sources = ["c.rand_pickaxe_2_b"]
 status = "settled"
 ref = "obj:rand_pickaxe_2_b"
+
+[[facts]]
+id = "rand_pickaxe_2_b-examine-text"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A pickaxe for mining.\""
+needs = "a 2011 source for the examine text"
+sources = []
+
+[[facts]]
+id = "rand_pickaxe_2_b-tradeable"
+section = "identity"
+claim = "Tradeable or not."
+status = "unknown"
+note = "647 server config (not a 2011 source): tradeable no"
+needs = "a 2011 source for whether the item is tradeable"
+sources = []
 
 [[facts]]
 id = "rand_pickaxe_2_b-ops"
@@ -708,9 +776,11 @@ status = "settled"
 [[facts]]
 id = "rand_pickaxe_2_b-wear"
 section = "items"
-claim = "Worn in wearpos righthand."
-sources = ["c.rand_pickaxe_2_b"]
-status = "settled"
+claim = "Equipment slot."
+status = "unknown"
+note = "647 server config (not a 2011 source): wearpos righthand"
+needs = "a 2011 source for the equipment slot"
+sources = []
 
 [[facts]]
 id = "rand_pickaxe_2_b-req"
@@ -723,21 +793,39 @@ note = "IMPL GAP: no levelrequire tier handler for [opheld2,rand_pickaxe_2_b]; t
 [[facts]]
 id = "rand_pickaxe_2_b-weapon"
 section = "combat"
-claim = "Weapon: styles Spike (Accurate / Stab / Attack XP); Impale (Aggressive / Stab / Strength XP); Smash (Aggressive / Crush / Strength XP); Block (Defensive / Stab / Defence XP); attack rate: param default (4 ticks)."
+claim = "Weapon: styles Spike (Accurate / Stab / Attack XP); Impale (Aggressive / Stab / Strength XP); Smash (Aggressive / Crush / Strength XP); Block (Defensive / Stab / Defence XP)."
 sources = ["c.rand_pickaxe_2_b"]
 status = "settled"
+
+[[facts]]
+id = "rand_pickaxe_2_b-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate: param default (4 ticks)"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
 
 [[facts]]
 id = "rand_pickaxe_2_b-anim"
 section = "animations"
-claim = "render_emote bas_1381; param_0 equip_baxe."
+claim = "render_emote bas_1381."
 sources = ["c.rand_pickaxe_2_b"]
 status = "settled"
 
 [[facts]]
+id = "rand_pickaxe_2_b-anim-config"
+section = "animations"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): param_0 equip_baxe"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
+
+[[facts]]
 id = "dragon_pickaxe-id"
 section = "identity"
-claim = "name \"Dragon pickaxe\"; examine \"Used for mining.\"; members; cost 125000; stockmarket yes."
+claim = "name \"Dragon pickaxe\"; members; cost 125000; stockmarket yes."
 sources = ["c.dragon_pickaxe"]
 status = "settled"
 ref = "obj:dragon_pickaxe"
@@ -753,8 +841,9 @@ status = "settled"
 id = "dragon_pickaxe-examine"
 section = "identity"
 claim = "Examine text \"Used for mining.\"."
-sources = ["c.dragon_pickaxe", "w.dragon_pickaxe"]
-status = "settled"
+sources = ["w.dragon_pickaxe"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "dragon_pickaxe-ops"
@@ -773,9 +862,11 @@ status = "settled"
 [[facts]]
 id = "dragon_pickaxe-wear"
 section = "items"
-claim = "Worn in wearpos righthand."
-sources = ["c.dragon_pickaxe"]
-status = "settled"
+claim = "Equipment slot: weapon."
+sources = ["wb.dragon_pickaxe"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos righthand"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "dragon_pickaxe-req"
@@ -788,23 +879,36 @@ note = "IMPL GAP: no levelrequire tier handler for [opheld2,dragon_pickaxe]; the
 [[facts]]
 id = "dragon_pickaxe-bonus"
 section = "bonuses"
-claim = "Bonuses: stabattack 38, slashattack -2, crushattack 32, strengthbonus 42, slashdefence 1. Matches the 2011 wiki Infobox Bonuses for these fields."
-sources = ["c.dragon_pickaxe", "wb.dragon_pickaxe"]
-status = "settled"
+claim = "Bonuses (2011 wiki Infobox Bonuses): stabattack +38, slashattack -2, crushattack +32, slashdefence +1, strengthbonus +42; all others 0. Attack speed (aspeed) 5."
+sources = ["wb.dragon_pickaxe"]
+status = "single"
+note = "647 server config (not a 2011 source): stabattack 38, slashattack -2, crushattack 32, strengthbonus 42, slashdefence 1 (matches the wiki)."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
 id = "dragon_pickaxe-weapon"
 section = "combat"
-claim = "Weapon: styles Spike (Accurate / Stab / Attack XP); Impale (Aggressive / Stab / Strength XP); Smash (Aggressive / Crush / Strength XP); Block (Defensive / Stab / Defence XP); attack rate 5 ticks."
+claim = "Weapon: styles Spike (Accurate / Stab / Attack XP); Impale (Aggressive / Stab / Strength XP); Smash (Aggressive / Crush / Strength XP); Block (Defensive / Stab / Defence XP)."
 sources = ["c.dragon_pickaxe"]
 status = "settled"
 
 [[facts]]
-id = "dragon_pickaxe-anim"
+id = "dragon_pickaxe-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate 5 ticks"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
+
+[[facts]]
+id = "dragon_pickaxe-anim-config"
 section = "animations"
-claim = "param_0 equip_baxe."
-sources = ["c.dragon_pickaxe"]
-status = "settled"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): param_0 equip_baxe"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
 
 [[facts]]
 id = "dragon_pickaxe-anim-gap"
@@ -825,7 +929,7 @@ status = "settled"
 [[facts]]
 id = "rand_pickaxe_5-id"
 section = "identity"
-claim = "name \"Fractite pickaxe\"; examine \"A pickaxe for mining.\"; free-to-play; cost 3050."
+claim = "name \"Fractite pickaxe\"; free-to-play; cost 3050."
 sources = ["c.rand_pickaxe_5"]
 status = "settled"
 ref = "obj:rand_pickaxe_5"
@@ -840,18 +944,11 @@ status = "settled"
 [[facts]]
 id = "rand_pickaxe_5-examine"
 section = "identity"
-claim = "Examine text."
-status = "conflict"
-needs = "a dated recording of the examine text"
-sources = []
-
-[[facts.alternatives]]
-claim = "\"A pickaxe for mining.\" (cache desc)"
-sources = ["c.rand_pickaxe_5"]
-
-[[facts.alternatives]]
-claim = "\"A pickaxe for mining. (Tier 5)\""
+claim = "Examine text \"A pickaxe for mining.\"."
 sources = ["w.rand_pickaxe_5"]
+status = "single"
+note = "The 2011 wiki writes \"A pickaxe for mining. (Tier 5)\"; the bracketed end is the wiki's own annotation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "rand_pickaxe_5-ops"
@@ -870,9 +967,11 @@ status = "settled"
 [[facts]]
 id = "rand_pickaxe_5-wear"
 section = "items"
-claim = "Worn in wearpos righthand."
-sources = ["c.rand_pickaxe_5"]
-status = "settled"
+claim = "Equipment slot: weapon."
+sources = ["wb.rand_pickaxe_5"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos righthand"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "rand_pickaxe_5-req"
@@ -885,40 +984,69 @@ note = "IMPL GAP: no levelrequire tier handler for [opheld2,rand_pickaxe_5]; the
 [[facts]]
 id = "rand_pickaxe_5-bonus"
 section = "bonuses"
-claim = "Equipment bonuses."
-status = "conflict"
-needs = "a dated recording of the equipment screen, or the 2011 examine/stats on RuneHQ"
-sources = []
-
-[[facts.alternatives]]
-claim = "Bonuses: none. (cache params; attackrate in ticks)"
-sources = ["c.rand_pickaxe_5"]
-
-[[facts.alternatives]]
-claim = "Wiki bonuses differ: stabattack wiki 33 vs cache 0; slashattack wiki -2 vs cache 0; crushattack wiki 31 vs cache 0; slashdefence wiki 1 vs cache 0; strengthbonus wiki 22 vs cache 0; attackrate (default 4) wiki 5 (attack speed aspeed 5) vs cache 4"
+claim = "Bonuses (2011 wiki Infobox Bonuses): stabattack +33, slashattack -2, crushattack +31, slashdefence +1, strengthbonus +22; all others 0. Attack speed (aspeed) 5."
 sources = ["wb.rand_pickaxe_5"]
+status = "single"
+note = "IMPL BUG: 647 gives no bonuses; the 2011 cache holds none for this item (the 2011 server held them). attackrate (default 4) 647 4 ticks, wiki aspeed 5."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
 id = "rand_pickaxe_5-weapon"
 section = "combat"
-claim = "Weapon: styles Spike (Accurate / Stab / Attack XP); Impale (Aggressive / Stab / Strength XP); Smash (Aggressive / Crush / Strength XP); Block (Defensive / Stab / Defence XP); attack rate: param default (4 ticks)."
+claim = "Weapon: styles Spike (Accurate / Stab / Attack XP); Impale (Aggressive / Stab / Strength XP); Smash (Aggressive / Crush / Strength XP); Block (Defensive / Stab / Defence XP)."
 sources = ["c.rand_pickaxe_5"]
 status = "settled"
+
+[[facts]]
+id = "rand_pickaxe_5-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate: param default (4 ticks)"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
 
 [[facts]]
 id = "rand_pickaxe_5-anim"
 section = "animations"
-claim = "render_emote bas_1381; param_0 equip_baxe."
+claim = "render_emote bas_1381."
 sources = ["c.rand_pickaxe_5"]
 status = "settled"
 
 [[facts]]
+id = "rand_pickaxe_5-anim-config"
+section = "animations"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): param_0 equip_baxe"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
+
+[[facts]]
 id = "rand_pickaxe_5_b-id"
 section = "identity"
-claim = "name \"Fractite pickaxe (b)\"; examine \"A pickaxe for mining.\"; free-to-play; cost 0; tradeable no."
+claim = "name \"Fractite pickaxe (b)\"; free-to-play; cost 0."
 sources = ["c.rand_pickaxe_5_b"]
 status = "settled"
 ref = "obj:rand_pickaxe_5_b"
+
+[[facts]]
+id = "rand_pickaxe_5_b-examine-text"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A pickaxe for mining.\""
+needs = "a 2011 source for the examine text"
+sources = []
+
+[[facts]]
+id = "rand_pickaxe_5_b-tradeable"
+section = "identity"
+claim = "Tradeable or not."
+status = "unknown"
+note = "647 server config (not a 2011 source): tradeable no"
+needs = "a 2011 source for whether the item is tradeable"
+sources = []
 
 [[facts]]
 id = "rand_pickaxe_5_b-ops"
@@ -930,9 +1058,11 @@ status = "settled"
 [[facts]]
 id = "rand_pickaxe_5_b-wear"
 section = "items"
-claim = "Worn in wearpos righthand."
-sources = ["c.rand_pickaxe_5_b"]
-status = "settled"
+claim = "Equipment slot."
+status = "unknown"
+note = "647 server config (not a 2011 source): wearpos righthand"
+needs = "a 2011 source for the equipment slot"
+sources = []
 
 [[facts]]
 id = "rand_pickaxe_5_b-req"
@@ -945,21 +1075,39 @@ note = "IMPL GAP: no levelrequire tier handler for [opheld2,rand_pickaxe_5_b]; t
 [[facts]]
 id = "rand_pickaxe_5_b-weapon"
 section = "combat"
-claim = "Weapon: styles Spike (Accurate / Stab / Attack XP); Impale (Aggressive / Stab / Strength XP); Smash (Aggressive / Crush / Strength XP); Block (Defensive / Stab / Defence XP); attack rate: param default (4 ticks)."
+claim = "Weapon: styles Spike (Accurate / Stab / Attack XP); Impale (Aggressive / Stab / Strength XP); Smash (Aggressive / Crush / Strength XP); Block (Defensive / Stab / Defence XP)."
 sources = ["c.rand_pickaxe_5_b"]
 status = "settled"
+
+[[facts]]
+id = "rand_pickaxe_5_b-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate: param default (4 ticks)"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
 
 [[facts]]
 id = "rand_pickaxe_5_b-anim"
 section = "animations"
-claim = "render_emote bas_1381; param_0 equip_baxe."
+claim = "render_emote bas_1381."
 sources = ["c.rand_pickaxe_5_b"]
 status = "settled"
 
 [[facts]]
+id = "rand_pickaxe_5_b-anim-config"
+section = "animations"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): param_0 equip_baxe"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
+
+[[facts]]
 id = "rand_pickaxe_9-id"
 section = "identity"
-claim = "name \"Gorgonite pickaxe\"; examine \"A pickaxe for mining.\"; members; cost 5750."
+claim = "name \"Gorgonite pickaxe\"; members; cost 5750."
 sources = ["c.rand_pickaxe_9"]
 status = "settled"
 ref = "obj:rand_pickaxe_9"
@@ -974,18 +1122,11 @@ status = "settled"
 [[facts]]
 id = "rand_pickaxe_9-examine"
 section = "identity"
-claim = "Examine text."
-status = "conflict"
-needs = "a dated recording of the examine text"
-sources = []
-
-[[facts.alternatives]]
-claim = "\"A pickaxe for mining.\" (cache desc)"
-sources = ["c.rand_pickaxe_9"]
-
-[[facts.alternatives]]
-claim = "\"A pickaxe for mining. (Tier 9)\""
+claim = "Examine text \"A pickaxe for mining.\"."
 sources = ["w.rand_pickaxe_9"]
+status = "single"
+note = "The 2011 wiki writes \"A pickaxe for mining. (Tier 9)\"; the bracketed end is the wiki's own annotation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "rand_pickaxe_9-ops"
@@ -1004,9 +1145,11 @@ status = "settled"
 [[facts]]
 id = "rand_pickaxe_9-wear"
 section = "items"
-claim = "Worn in wearpos righthand."
-sources = ["c.rand_pickaxe_9"]
-status = "settled"
+claim = "Equipment slot: weapon."
+sources = ["wb.rand_pickaxe_9"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos righthand"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "rand_pickaxe_9-req"
@@ -1019,40 +1162,69 @@ note = "IMPL GAP: no levelrequire tier handler for [opheld2,rand_pickaxe_9]; the
 [[facts]]
 id = "rand_pickaxe_9-bonus"
 section = "bonuses"
-claim = "Equipment bonuses."
-status = "conflict"
-needs = "a dated recording of the equipment screen, or the 2011 examine/stats on RuneHQ"
-sources = []
-
-[[facts.alternatives]]
-claim = "Bonuses: none. (cache params; attackrate in ticks)"
-sources = ["c.rand_pickaxe_9"]
-
-[[facts.alternatives]]
-claim = "Wiki bonuses differ: stabattack wiki 58 vs cache 0; slashattack wiki -2 vs cache 0; crushattack wiki 55 vs cache 0; slashdefence wiki 1 vs cache 0; strengthbonus wiki 74 vs cache 0; attackrate (default 4) wiki 5 (attack speed aspeed 5) vs cache 4"
+claim = "Bonuses (2011 wiki Infobox Bonuses): stabattack +58, slashattack -2, crushattack +55, slashdefence +1, strengthbonus +74; all others 0. Attack speed (aspeed) 5."
 sources = ["wb.rand_pickaxe_9"]
+status = "single"
+note = "IMPL BUG: 647 gives no bonuses; the 2011 cache holds none for this item (the 2011 server held them). attackrate (default 4) 647 4 ticks, wiki aspeed 5."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
 id = "rand_pickaxe_9-weapon"
 section = "combat"
-claim = "Weapon: styles Spike (Accurate / Stab / Attack XP); Impale (Aggressive / Stab / Strength XP); Smash (Aggressive / Crush / Strength XP); Block (Defensive / Stab / Defence XP); attack rate: param default (4 ticks)."
+claim = "Weapon: styles Spike (Accurate / Stab / Attack XP); Impale (Aggressive / Stab / Strength XP); Smash (Aggressive / Crush / Strength XP); Block (Defensive / Stab / Defence XP)."
 sources = ["c.rand_pickaxe_9"]
 status = "settled"
+
+[[facts]]
+id = "rand_pickaxe_9-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate: param default (4 ticks)"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
 
 [[facts]]
 id = "rand_pickaxe_9-anim"
 section = "animations"
-claim = "render_emote bas_1381; param_0 equip_baxe."
+claim = "render_emote bas_1381."
 sources = ["c.rand_pickaxe_9"]
 status = "settled"
 
 [[facts]]
+id = "rand_pickaxe_9-anim-config"
+section = "animations"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): param_0 equip_baxe"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
+
+[[facts]]
 id = "rand_pickaxe_9_b-id"
 section = "identity"
-claim = "name \"Gorgonite pickaxe (b)\"; examine \"A pickaxe for mining.\"; members; cost 0; tradeable no."
+claim = "name \"Gorgonite pickaxe (b)\"; members; cost 0."
 sources = ["c.rand_pickaxe_9_b"]
 status = "settled"
 ref = "obj:rand_pickaxe_9_b"
+
+[[facts]]
+id = "rand_pickaxe_9_b-examine-text"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A pickaxe for mining.\""
+needs = "a 2011 source for the examine text"
+sources = []
+
+[[facts]]
+id = "rand_pickaxe_9_b-tradeable"
+section = "identity"
+claim = "Tradeable or not."
+status = "unknown"
+note = "647 server config (not a 2011 source): tradeable no"
+needs = "a 2011 source for whether the item is tradeable"
+sources = []
 
 [[facts]]
 id = "rand_pickaxe_9_b-ops"
@@ -1064,9 +1236,11 @@ status = "settled"
 [[facts]]
 id = "rand_pickaxe_9_b-wear"
 section = "items"
-claim = "Worn in wearpos righthand."
-sources = ["c.rand_pickaxe_9_b"]
-status = "settled"
+claim = "Equipment slot."
+status = "unknown"
+note = "647 server config (not a 2011 source): wearpos righthand"
+needs = "a 2011 source for the equipment slot"
+sources = []
 
 [[facts]]
 id = "rand_pickaxe_9_b-req"
@@ -1079,21 +1253,39 @@ note = "IMPL GAP: no levelrequire tier handler for [opheld2,rand_pickaxe_9_b]; t
 [[facts]]
 id = "rand_pickaxe_9_b-weapon"
 section = "combat"
-claim = "Weapon: styles Spike (Accurate / Stab / Attack XP); Impale (Aggressive / Stab / Strength XP); Smash (Aggressive / Crush / Strength XP); Block (Defensive / Stab / Defence XP); attack rate: param default (4 ticks)."
+claim = "Weapon: styles Spike (Accurate / Stab / Attack XP); Impale (Aggressive / Stab / Strength XP); Smash (Aggressive / Crush / Strength XP); Block (Defensive / Stab / Defence XP)."
 sources = ["c.rand_pickaxe_9_b"]
 status = "settled"
+
+[[facts]]
+id = "rand_pickaxe_9_b-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate: param default (4 ticks)"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
 
 [[facts]]
 id = "rand_pickaxe_9_b-anim"
 section = "animations"
-claim = "render_emote bas_1381; param_0 equip_baxe."
+claim = "render_emote bas_1381."
 sources = ["c.rand_pickaxe_9_b"]
 status = "settled"
 
 [[facts]]
+id = "rand_pickaxe_9_b-anim-config"
+section = "animations"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): param_0 equip_baxe"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
+
+[[facts]]
 id = "rand_pickaxe_8-id"
 section = "identity"
-claim = "name \"Katagon pickaxe\"; examine \"A pickaxe for mining.\"; members; cost 5050."
+claim = "name \"Katagon pickaxe\"; members; cost 5050."
 sources = ["c.rand_pickaxe_8"]
 status = "settled"
 ref = "obj:rand_pickaxe_8"
@@ -1108,18 +1300,11 @@ status = "settled"
 [[facts]]
 id = "rand_pickaxe_8-examine"
 section = "identity"
-claim = "Examine text."
-status = "conflict"
-needs = "a dated recording of the examine text"
-sources = []
-
-[[facts.alternatives]]
-claim = "\"A pickaxe for mining.\" (cache desc)"
-sources = ["c.rand_pickaxe_8"]
-
-[[facts.alternatives]]
-claim = "\"A pickaxe for mining. (Tier 8)\""
+claim = "Examine text \"A pickaxe for mining.\"."
 sources = ["w.rand_pickaxe_8"]
+status = "single"
+note = "The 2011 wiki writes \"A pickaxe for mining. (Tier 8)\"; the bracketed end is the wiki's own annotation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "rand_pickaxe_8-ops"
@@ -1138,9 +1323,11 @@ status = "settled"
 [[facts]]
 id = "rand_pickaxe_8-wear"
 section = "items"
-claim = "Worn in wearpos righthand."
-sources = ["c.rand_pickaxe_8"]
-status = "settled"
+claim = "Equipment slot: weapon."
+sources = ["wb.rand_pickaxe_8"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos righthand"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "rand_pickaxe_8-req"
@@ -1153,40 +1340,69 @@ note = "IMPL GAP: no levelrequire tier handler for [opheld2,rand_pickaxe_8]; the
 [[facts]]
 id = "rand_pickaxe_8-bonus"
 section = "bonuses"
-claim = "Equipment bonuses."
-status = "conflict"
-needs = "a dated recording of the equipment screen, or the 2011 examine/stats on RuneHQ"
-sources = []
-
-[[facts.alternatives]]
-claim = "Bonuses: none. (cache params; attackrate in ticks)"
-sources = ["c.rand_pickaxe_8"]
-
-[[facts.alternatives]]
-claim = "Wiki bonuses differ: stabattack wiki 50 vs cache 0; slashattack wiki -2 vs cache 0; crushattack wiki 48 vs cache 0; slashdefence wiki 1 vs cache 0; strengthbonus wiki 57 vs cache 0; attackrate (default 4) wiki 5 (attack speed aspeed 5) vs cache 4"
+claim = "Bonuses (2011 wiki Infobox Bonuses): stabattack +50, slashattack -2, crushattack +48, slashdefence +1, strengthbonus +57; all others 0. Attack speed (aspeed) 5."
 sources = ["wb.rand_pickaxe_8"]
+status = "single"
+note = "IMPL BUG: 647 gives no bonuses; the 2011 cache holds none for this item (the 2011 server held them). attackrate (default 4) 647 4 ticks, wiki aspeed 5."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
 id = "rand_pickaxe_8-weapon"
 section = "combat"
-claim = "Weapon: styles Spike (Accurate / Stab / Attack XP); Impale (Aggressive / Stab / Strength XP); Smash (Aggressive / Crush / Strength XP); Block (Defensive / Stab / Defence XP); attack rate: param default (4 ticks)."
+claim = "Weapon: styles Spike (Accurate / Stab / Attack XP); Impale (Aggressive / Stab / Strength XP); Smash (Aggressive / Crush / Strength XP); Block (Defensive / Stab / Defence XP)."
 sources = ["c.rand_pickaxe_8"]
 status = "settled"
+
+[[facts]]
+id = "rand_pickaxe_8-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate: param default (4 ticks)"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
 
 [[facts]]
 id = "rand_pickaxe_8-anim"
 section = "animations"
-claim = "render_emote bas_1381; param_0 equip_baxe."
+claim = "render_emote bas_1381."
 sources = ["c.rand_pickaxe_8"]
 status = "settled"
 
 [[facts]]
+id = "rand_pickaxe_8-anim-config"
+section = "animations"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): param_0 equip_baxe"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
+
+[[facts]]
 id = "rand_pickaxe_8_b-id"
 section = "identity"
-claim = "name \"Katagon pickaxe (b)\"; examine \"A pickaxe for mining.\"; members; cost 0; tradeable no."
+claim = "name \"Katagon pickaxe (b)\"; members; cost 0."
 sources = ["c.rand_pickaxe_8_b"]
 status = "settled"
 ref = "obj:rand_pickaxe_8_b"
+
+[[facts]]
+id = "rand_pickaxe_8_b-examine-text"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A pickaxe for mining.\""
+needs = "a 2011 source for the examine text"
+sources = []
+
+[[facts]]
+id = "rand_pickaxe_8_b-tradeable"
+section = "identity"
+claim = "Tradeable or not."
+status = "unknown"
+note = "647 server config (not a 2011 source): tradeable no"
+needs = "a 2011 source for whether the item is tradeable"
+sources = []
 
 [[facts]]
 id = "rand_pickaxe_8_b-ops"
@@ -1198,9 +1414,11 @@ status = "settled"
 [[facts]]
 id = "rand_pickaxe_8_b-wear"
 section = "items"
-claim = "Worn in wearpos righthand."
-sources = ["c.rand_pickaxe_8_b"]
-status = "settled"
+claim = "Equipment slot."
+status = "unknown"
+note = "647 server config (not a 2011 source): wearpos righthand"
+needs = "a 2011 source for the equipment slot"
+sources = []
 
 [[facts]]
 id = "rand_pickaxe_8_b-req"
@@ -1213,21 +1431,39 @@ note = "IMPL GAP: no levelrequire tier handler for [opheld2,rand_pickaxe_8_b]; t
 [[facts]]
 id = "rand_pickaxe_8_b-weapon"
 section = "combat"
-claim = "Weapon: styles Spike (Accurate / Stab / Attack XP); Impale (Aggressive / Stab / Strength XP); Smash (Aggressive / Crush / Strength XP); Block (Defensive / Stab / Defence XP); attack rate: param default (4 ticks)."
+claim = "Weapon: styles Spike (Accurate / Stab / Attack XP); Impale (Aggressive / Stab / Strength XP); Smash (Aggressive / Crush / Strength XP); Block (Defensive / Stab / Defence XP)."
 sources = ["c.rand_pickaxe_8_b"]
 status = "settled"
+
+[[facts]]
+id = "rand_pickaxe_8_b-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate: param default (4 ticks)"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
 
 [[facts]]
 id = "rand_pickaxe_8_b-anim"
 section = "animations"
-claim = "render_emote bas_1381; param_0 equip_baxe."
+claim = "render_emote bas_1381."
 sources = ["c.rand_pickaxe_8_b"]
 status = "settled"
 
 [[facts]]
+id = "rand_pickaxe_8_b-anim-config"
+section = "animations"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): param_0 equip_baxe"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
+
+[[facts]]
 id = "rand_pickaxe_4-id"
 section = "identity"
-claim = "name \"Kratonite pickaxe\"; examine \"A pickaxe for mining.\"; free-to-play; cost 2200."
+claim = "name \"Kratonite pickaxe\"; free-to-play; cost 2200."
 sources = ["c.rand_pickaxe_4"]
 status = "settled"
 ref = "obj:rand_pickaxe_4"
@@ -1242,18 +1478,11 @@ status = "settled"
 [[facts]]
 id = "rand_pickaxe_4-examine"
 section = "identity"
-claim = "Examine text."
-status = "conflict"
-needs = "a dated recording of the examine text"
-sources = []
-
-[[facts.alternatives]]
-claim = "\"A pickaxe for mining.\" (cache desc)"
-sources = ["c.rand_pickaxe_4"]
-
-[[facts.alternatives]]
-claim = "\"A pickaxe for mining. (Tier 4)\""
+claim = "Examine text \"A pickaxe for mining.\"."
 sources = ["w.rand_pickaxe_4"]
+status = "single"
+note = "The 2011 wiki writes \"A pickaxe for mining. (Tier 4)\"; the bracketed end is the wiki's own annotation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "rand_pickaxe_4-ops"
@@ -1272,9 +1501,11 @@ status = "settled"
 [[facts]]
 id = "rand_pickaxe_4-wear"
 section = "items"
-claim = "Worn in wearpos righthand."
-sources = ["c.rand_pickaxe_4"]
-status = "settled"
+claim = "Equipment slot: weapon."
+sources = ["wb.rand_pickaxe_4"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos righthand"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "rand_pickaxe_4-req"
@@ -1287,40 +1518,69 @@ note = "IMPL GAP: no levelrequire tier handler for [opheld2,rand_pickaxe_4]; the
 [[facts]]
 id = "rand_pickaxe_4-bonus"
 section = "bonuses"
-claim = "Equipment bonuses."
-status = "conflict"
-needs = "a dated recording of the equipment screen, or the 2011 examine/stats on RuneHQ"
-sources = []
-
-[[facts.alternatives]]
-claim = "Bonuses: none. (cache params; attackrate in ticks)"
-sources = ["c.rand_pickaxe_4"]
-
-[[facts.alternatives]]
-claim = "Wiki bonuses differ: stabattack wiki 25 vs cache 0; slashattack wiki -2 vs cache 0; crushattack wiki 23 vs cache 0; slashdefence wiki 1 vs cache 0; strengthbonus wiki 16 vs cache 0; attackrate (default 4) wiki 5 (attack speed aspeed 5) vs cache 4"
+claim = "Bonuses (2011 wiki Infobox Bonuses): stabattack +25, slashattack -2, crushattack +23, slashdefence +1, strengthbonus +16; all others 0. Attack speed (aspeed) 5."
 sources = ["wb.rand_pickaxe_4"]
+status = "single"
+note = "IMPL BUG: 647 gives no bonuses; the 2011 cache holds none for this item (the 2011 server held them). attackrate (default 4) 647 4 ticks, wiki aspeed 5."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
 id = "rand_pickaxe_4-weapon"
 section = "combat"
-claim = "Weapon: styles Spike (Accurate / Stab / Attack XP); Impale (Aggressive / Stab / Strength XP); Smash (Aggressive / Crush / Strength XP); Block (Defensive / Stab / Defence XP); attack rate: param default (4 ticks)."
+claim = "Weapon: styles Spike (Accurate / Stab / Attack XP); Impale (Aggressive / Stab / Strength XP); Smash (Aggressive / Crush / Strength XP); Block (Defensive / Stab / Defence XP)."
 sources = ["c.rand_pickaxe_4"]
 status = "settled"
+
+[[facts]]
+id = "rand_pickaxe_4-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate: param default (4 ticks)"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
 
 [[facts]]
 id = "rand_pickaxe_4-anim"
 section = "animations"
-claim = "render_emote bas_1381; param_0 equip_baxe."
+claim = "render_emote bas_1381."
 sources = ["c.rand_pickaxe_4"]
 status = "settled"
 
 [[facts]]
+id = "rand_pickaxe_4-anim-config"
+section = "animations"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): param_0 equip_baxe"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
+
+[[facts]]
 id = "rand_pickaxe_4_b-id"
 section = "identity"
-claim = "name \"Kratonite pickaxe (b)\"; examine \"A pickaxe for mining.\"; free-to-play; cost 0; tradeable no."
+claim = "name \"Kratonite pickaxe (b)\"; free-to-play; cost 0."
 sources = ["c.rand_pickaxe_4_b"]
 status = "settled"
 ref = "obj:rand_pickaxe_4_b"
+
+[[facts]]
+id = "rand_pickaxe_4_b-examine-text"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A pickaxe for mining.\""
+needs = "a 2011 source for the examine text"
+sources = []
+
+[[facts]]
+id = "rand_pickaxe_4_b-tradeable"
+section = "identity"
+claim = "Tradeable or not."
+status = "unknown"
+note = "647 server config (not a 2011 source): tradeable no"
+needs = "a 2011 source for whether the item is tradeable"
+sources = []
 
 [[facts]]
 id = "rand_pickaxe_4_b-ops"
@@ -1332,9 +1592,11 @@ status = "settled"
 [[facts]]
 id = "rand_pickaxe_4_b-wear"
 section = "items"
-claim = "Worn in wearpos righthand."
-sources = ["c.rand_pickaxe_4_b"]
-status = "settled"
+claim = "Equipment slot."
+status = "unknown"
+note = "647 server config (not a 2011 source): wearpos righthand"
+needs = "a 2011 source for the equipment slot"
+sources = []
 
 [[facts]]
 id = "rand_pickaxe_4_b-req"
@@ -1347,21 +1609,39 @@ note = "IMPL GAP: no levelrequire tier handler for [opheld2,rand_pickaxe_4_b]; t
 [[facts]]
 id = "rand_pickaxe_4_b-weapon"
 section = "combat"
-claim = "Weapon: styles Spike (Accurate / Stab / Attack XP); Impale (Aggressive / Stab / Strength XP); Smash (Aggressive / Crush / Strength XP); Block (Defensive / Stab / Defence XP); attack rate: param default (4 ticks)."
+claim = "Weapon: styles Spike (Accurate / Stab / Attack XP); Impale (Aggressive / Stab / Strength XP); Smash (Aggressive / Crush / Strength XP); Block (Defensive / Stab / Defence XP)."
 sources = ["c.rand_pickaxe_4_b"]
 status = "settled"
+
+[[facts]]
+id = "rand_pickaxe_4_b-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate: param default (4 ticks)"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
 
 [[facts]]
 id = "rand_pickaxe_4_b-anim"
 section = "animations"
-claim = "render_emote bas_1381; param_0 equip_baxe."
+claim = "render_emote bas_1381."
 sources = ["c.rand_pickaxe_4_b"]
 status = "settled"
 
 [[facts]]
+id = "rand_pickaxe_4_b-anim-config"
+section = "animations"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): param_0 equip_baxe"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
+
+[[facts]]
 id = "rand_pickaxe_3-id"
 section = "identity"
-claim = "name \"Marmaros pickaxe\"; examine \"A pickaxe for mining.\"; free-to-play; cost 1600."
+claim = "name \"Marmaros pickaxe\"; free-to-play; cost 1600."
 sources = ["c.rand_pickaxe_3"]
 status = "settled"
 ref = "obj:rand_pickaxe_3"
@@ -1376,18 +1656,11 @@ status = "settled"
 [[facts]]
 id = "rand_pickaxe_3-examine"
 section = "identity"
-claim = "Examine text."
-status = "conflict"
-needs = "a dated recording of the examine text"
-sources = []
-
-[[facts.alternatives]]
-claim = "\"A pickaxe for mining.\" (cache desc)"
-sources = ["c.rand_pickaxe_3"]
-
-[[facts.alternatives]]
-claim = "\"A pickaxe for mining. (Tier 3)\""
+claim = "Examine text \"A pickaxe for mining.\"."
 sources = ["w.rand_pickaxe_3"]
+status = "single"
+note = "The 2011 wiki writes \"A pickaxe for mining. (Tier 3)\"; the bracketed end is the wiki's own annotation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "rand_pickaxe_3-ops"
@@ -1406,9 +1679,11 @@ status = "settled"
 [[facts]]
 id = "rand_pickaxe_3-wear"
 section = "items"
-claim = "Worn in wearpos righthand."
-sources = ["c.rand_pickaxe_3"]
-status = "settled"
+claim = "Equipment slot: weapon."
+sources = ["wb.rand_pickaxe_3"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos righthand"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "rand_pickaxe_3-req"
@@ -1421,40 +1696,69 @@ note = "IMPL GAP: no levelrequire tier handler for [opheld2,rand_pickaxe_3]; the
 [[facts]]
 id = "rand_pickaxe_3-bonus"
 section = "bonuses"
-claim = "Equipment bonuses."
-status = "conflict"
-needs = "a dated recording of the equipment screen, or the 2011 examine/stats on RuneHQ"
-sources = []
-
-[[facts.alternatives]]
-claim = "Bonuses: none. (cache params; attackrate in ticks)"
-sources = ["c.rand_pickaxe_3"]
-
-[[facts.alternatives]]
-claim = "Wiki bonuses differ: stabattack wiki 17 vs cache 0; slashattack wiki -2 vs cache 0; crushattack wiki 15 vs cache 0; slashdefence wiki 1 vs cache 0; strengthbonus wiki 13 vs cache 0; attackrate (default 4) wiki 5 (attack speed aspeed 5) vs cache 4"
+claim = "Bonuses (2011 wiki Infobox Bonuses): stabattack +17, slashattack -2, crushattack +15, slashdefence +1, strengthbonus +13; all others 0. Attack speed (aspeed) 5."
 sources = ["wb.rand_pickaxe_3"]
+status = "single"
+note = "IMPL BUG: 647 gives no bonuses; the 2011 cache holds none for this item (the 2011 server held them). attackrate (default 4) 647 4 ticks, wiki aspeed 5."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
 id = "rand_pickaxe_3-weapon"
 section = "combat"
-claim = "Weapon: styles Spike (Accurate / Stab / Attack XP); Impale (Aggressive / Stab / Strength XP); Smash (Aggressive / Crush / Strength XP); Block (Defensive / Stab / Defence XP); attack rate: param default (4 ticks)."
+claim = "Weapon: styles Spike (Accurate / Stab / Attack XP); Impale (Aggressive / Stab / Strength XP); Smash (Aggressive / Crush / Strength XP); Block (Defensive / Stab / Defence XP)."
 sources = ["c.rand_pickaxe_3"]
 status = "settled"
+
+[[facts]]
+id = "rand_pickaxe_3-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate: param default (4 ticks)"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
 
 [[facts]]
 id = "rand_pickaxe_3-anim"
 section = "animations"
-claim = "render_emote bas_1381; param_0 equip_baxe."
+claim = "render_emote bas_1381."
 sources = ["c.rand_pickaxe_3"]
 status = "settled"
 
 [[facts]]
+id = "rand_pickaxe_3-anim-config"
+section = "animations"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): param_0 equip_baxe"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
+
+[[facts]]
 id = "rand_pickaxe_3_b-id"
 section = "identity"
-claim = "name \"Marmaros pickaxe (b)\"; examine \"A pickaxe for mining.\"; free-to-play; cost 0; tradeable no."
+claim = "name \"Marmaros pickaxe (b)\"; free-to-play; cost 0."
 sources = ["c.rand_pickaxe_3_b"]
 status = "settled"
 ref = "obj:rand_pickaxe_3_b"
+
+[[facts]]
+id = "rand_pickaxe_3_b-examine-text"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A pickaxe for mining.\""
+needs = "a 2011 source for the examine text"
+sources = []
+
+[[facts]]
+id = "rand_pickaxe_3_b-tradeable"
+section = "identity"
+claim = "Tradeable or not."
+status = "unknown"
+note = "647 server config (not a 2011 source): tradeable no"
+needs = "a 2011 source for whether the item is tradeable"
+sources = []
 
 [[facts]]
 id = "rand_pickaxe_3_b-ops"
@@ -1466,9 +1770,11 @@ status = "settled"
 [[facts]]
 id = "rand_pickaxe_3_b-wear"
 section = "items"
-claim = "Worn in wearpos righthand."
-sources = ["c.rand_pickaxe_3_b"]
-status = "settled"
+claim = "Equipment slot."
+status = "unknown"
+note = "647 server config (not a 2011 source): wearpos righthand"
+needs = "a 2011 source for the equipment slot"
+sources = []
 
 [[facts]]
 id = "rand_pickaxe_3_b-req"
@@ -1481,21 +1787,39 @@ note = "IMPL GAP: no levelrequire tier handler for [opheld2,rand_pickaxe_3_b]; t
 [[facts]]
 id = "rand_pickaxe_3_b-weapon"
 section = "combat"
-claim = "Weapon: styles Spike (Accurate / Stab / Attack XP); Impale (Aggressive / Stab / Strength XP); Smash (Aggressive / Crush / Strength XP); Block (Defensive / Stab / Defence XP); attack rate: param default (4 ticks)."
+claim = "Weapon: styles Spike (Accurate / Stab / Attack XP); Impale (Aggressive / Stab / Strength XP); Smash (Aggressive / Crush / Strength XP); Block (Defensive / Stab / Defence XP)."
 sources = ["c.rand_pickaxe_3_b"]
 status = "settled"
+
+[[facts]]
+id = "rand_pickaxe_3_b-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate: param default (4 ticks)"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
 
 [[facts]]
 id = "rand_pickaxe_3_b-anim"
 section = "animations"
-claim = "render_emote bas_1381; param_0 equip_baxe."
+claim = "render_emote bas_1381."
 sources = ["c.rand_pickaxe_3_b"]
 status = "settled"
 
 [[facts]]
+id = "rand_pickaxe_3_b-anim-config"
+section = "animations"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): param_0 equip_baxe"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
+
+[[facts]]
 id = "rand_pickaxe_1-id"
 section = "identity"
-claim = "name \"Novite pickaxe\"; examine \"A pickaxe for mining.\"; free-to-play; cost 350."
+claim = "name \"Novite pickaxe\"; free-to-play; cost 350."
 sources = ["c.rand_pickaxe_1"]
 status = "settled"
 ref = "obj:rand_pickaxe_1"
@@ -1510,18 +1834,11 @@ status = "settled"
 [[facts]]
 id = "rand_pickaxe_1-examine"
 section = "identity"
-claim = "Examine text."
-status = "conflict"
-needs = "a dated recording of the examine text"
-sources = []
-
-[[facts.alternatives]]
-claim = "\"A pickaxe for mining.\" (cache desc)"
-sources = ["c.rand_pickaxe_1"]
-
-[[facts.alternatives]]
-claim = "\"A pickaxe for mining. (Tier 1)\""
+claim = "Examine text \"A pickaxe for mining.\"."
 sources = ["w.rand_pickaxe_1"]
+status = "single"
+note = "The 2011 wiki writes \"A pickaxe for mining. (Tier 1)\"; the bracketed end is the wiki's own annotation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "rand_pickaxe_1-ops"
@@ -1540,9 +1857,11 @@ status = "settled"
 [[facts]]
 id = "rand_pickaxe_1-wear"
 section = "items"
-claim = "Worn in wearpos righthand."
-sources = ["c.rand_pickaxe_1"]
-status = "settled"
+claim = "Equipment slot: weapon."
+sources = ["wb.rand_pickaxe_1"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos righthand"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "rand_pickaxe_1-req"
@@ -1555,40 +1874,69 @@ note = "IMPL GAP: no levelrequire tier handler for [opheld2,rand_pickaxe_1]; the
 [[facts]]
 id = "rand_pickaxe_1-bonus"
 section = "bonuses"
-claim = "Equipment bonuses."
-status = "conflict"
-needs = "a dated recording of the equipment screen, or the 2011 examine/stats on RuneHQ"
-sources = []
-
-[[facts.alternatives]]
-claim = "Bonuses: none. (cache params; attackrate in ticks)"
-sources = ["c.rand_pickaxe_1"]
-
-[[facts.alternatives]]
-claim = "Wiki bonuses differ: stabattack wiki 5 vs cache 0; slashattack wiki -2 vs cache 0; crushattack wiki 3 vs cache 0; slashdefence wiki 1 vs cache 0; strengthbonus wiki 3 vs cache 0; attackrate (default 4) wiki 5 (attack speed aspeed 5) vs cache 4"
+claim = "Bonuses (2011 wiki Infobox Bonuses): stabattack +5, slashattack -2, crushattack +3, slashdefence +1, strengthbonus +3; all others 0. Attack speed (aspeed) 5."
 sources = ["wb.rand_pickaxe_1"]
+status = "single"
+note = "IMPL BUG: 647 gives no bonuses; the 2011 cache holds none for this item (the 2011 server held them). attackrate (default 4) 647 4 ticks, wiki aspeed 5."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
 id = "rand_pickaxe_1-weapon"
 section = "combat"
-claim = "Weapon: styles Spike (Accurate / Stab / Attack XP); Impale (Aggressive / Stab / Strength XP); Smash (Aggressive / Crush / Strength XP); Block (Defensive / Stab / Defence XP); attack rate: param default (4 ticks)."
+claim = "Weapon: styles Spike (Accurate / Stab / Attack XP); Impale (Aggressive / Stab / Strength XP); Smash (Aggressive / Crush / Strength XP); Block (Defensive / Stab / Defence XP)."
 sources = ["c.rand_pickaxe_1"]
 status = "settled"
+
+[[facts]]
+id = "rand_pickaxe_1-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate: param default (4 ticks)"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
 
 [[facts]]
 id = "rand_pickaxe_1-anim"
 section = "animations"
-claim = "render_emote bas_1381; param_0 equip_baxe."
+claim = "render_emote bas_1381."
 sources = ["c.rand_pickaxe_1"]
 status = "settled"
 
 [[facts]]
+id = "rand_pickaxe_1-anim-config"
+section = "animations"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): param_0 equip_baxe"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
+
+[[facts]]
 id = "rand_pickaxe_1_b-id"
 section = "identity"
-claim = "name \"Novite pickaxe (b)\"; examine \"A pickaxe for mining.\"; free-to-play; cost 0; tradeable no."
+claim = "name \"Novite pickaxe (b)\"; free-to-play; cost 0."
 sources = ["c.rand_pickaxe_1_b"]
 status = "settled"
 ref = "obj:rand_pickaxe_1_b"
+
+[[facts]]
+id = "rand_pickaxe_1_b-examine-text"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A pickaxe for mining.\""
+needs = "a 2011 source for the examine text"
+sources = []
+
+[[facts]]
+id = "rand_pickaxe_1_b-tradeable"
+section = "identity"
+claim = "Tradeable or not."
+status = "unknown"
+note = "647 server config (not a 2011 source): tradeable no"
+needs = "a 2011 source for whether the item is tradeable"
+sources = []
 
 [[facts]]
 id = "rand_pickaxe_1_b-ops"
@@ -1600,9 +1948,11 @@ status = "settled"
 [[facts]]
 id = "rand_pickaxe_1_b-wear"
 section = "items"
-claim = "Worn in wearpos righthand."
-sources = ["c.rand_pickaxe_1_b"]
-status = "settled"
+claim = "Equipment slot."
+status = "unknown"
+note = "647 server config (not a 2011 source): wearpos righthand"
+needs = "a 2011 source for the equipment slot"
+sources = []
 
 [[facts]]
 id = "rand_pickaxe_1_b-req"
@@ -1615,21 +1965,39 @@ note = "IMPL GAP: no levelrequire tier handler for [opheld2,rand_pickaxe_1_b]; t
 [[facts]]
 id = "rand_pickaxe_1_b-weapon"
 section = "combat"
-claim = "Weapon: styles Spike (Accurate / Stab / Attack XP); Impale (Aggressive / Stab / Strength XP); Smash (Aggressive / Crush / Strength XP); Block (Defensive / Stab / Defence XP); attack rate: param default (4 ticks)."
+claim = "Weapon: styles Spike (Accurate / Stab / Attack XP); Impale (Aggressive / Stab / Strength XP); Smash (Aggressive / Crush / Strength XP); Block (Defensive / Stab / Defence XP)."
 sources = ["c.rand_pickaxe_1_b"]
 status = "settled"
+
+[[facts]]
+id = "rand_pickaxe_1_b-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate: param default (4 ticks)"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
 
 [[facts]]
 id = "rand_pickaxe_1_b-anim"
 section = "animations"
-claim = "render_emote bas_1381; param_0 equip_baxe."
+claim = "render_emote bas_1381."
 sources = ["c.rand_pickaxe_1_b"]
 status = "settled"
 
 [[facts]]
+id = "rand_pickaxe_1_b-anim-config"
+section = "animations"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): param_0 equip_baxe"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
+
+[[facts]]
 id = "sc_pickaxe_1-id"
 section = "identity"
-claim = "name \"Pickaxe (class 1)\"; examine \"The sacred clay has become hard enough to chip stone.\"; members; cost 30."
+claim = "name \"Pickaxe (class 1)\"; members; cost 30."
 sources = ["c.sc_pickaxe_1"]
 status = "settled"
 ref = "obj:sc_pickaxe_1"
@@ -1645,8 +2013,9 @@ status = "settled"
 id = "sc_pickaxe_1-examine"
 section = "identity"
 claim = "Examine text \"The sacred clay has become hard enough to chip stone.\"."
-sources = ["c.sc_pickaxe_1", "w.sc_pickaxe_1"]
-status = "settled"
+sources = ["w.sc_pickaxe_1"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "sc_pickaxe_1-ops"
@@ -1665,44 +2034,50 @@ status = "settled"
 [[facts]]
 id = "sc_pickaxe_1-wear"
 section = "items"
-claim = "Worn in wearpos righthand."
-sources = ["c.sc_pickaxe_1"]
-status = "settled"
+claim = "Equipment slot: weapon."
+sources = ["wb.sc_pickaxe_1"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos righthand"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "sc_pickaxe_1-bonus"
 section = "bonuses"
-claim = "Equipment bonuses."
-status = "conflict"
-needs = "a dated recording of the equipment screen, or the 2011 examine/stats on RuneHQ"
-sources = []
-
-[[facts.alternatives]]
-claim = "Bonuses: none. (cache params; attackrate in ticks)"
-sources = ["c.sc_pickaxe_1"]
-
-[[facts.alternatives]]
-claim = "Wiki bonuses differ: stabattack wiki 10 vs cache 0"
+claim = "Bonuses (2011 wiki Infobox Bonuses): stabattack +10; all others 0."
 sources = ["wb.sc_pickaxe_1"]
+status = "single"
+note = "IMPL BUG: 647 gives no bonuses; the 2011 cache holds none for this item (the 2011 server held them)."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
 id = "sc_pickaxe_1-weapon"
 section = "combat"
-claim = "Weapon: styles Spike (Accurate / Stab / Attack XP); Impale (Aggressive / Stab / Strength XP); Smash (Aggressive / Crush / Strength XP); Block (Defensive / Stab / Defence XP); attack rate: param default (4 ticks)."
+claim = "Weapon: styles Spike (Accurate / Stab / Attack XP); Impale (Aggressive / Stab / Strength XP); Smash (Aggressive / Crush / Strength XP); Block (Defensive / Stab / Defence XP)."
 sources = ["c.sc_pickaxe_1"]
 status = "settled"
 
 [[facts]]
-id = "sc_pickaxe_1-anim"
+id = "sc_pickaxe_1-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate: param default (4 ticks)"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
+
+[[facts]]
+id = "sc_pickaxe_1-anim-config"
 section = "animations"
-claim = "param_0 equip_baxe."
-sources = ["c.sc_pickaxe_1"]
-status = "settled"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): param_0 equip_baxe"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
 
 [[facts]]
 id = "sc_pickaxe_2-id"
 section = "identity"
-claim = "name \"Pickaxe (class 2)\"; examine \"The sacred clay has become hard enough to chip stone.\"; members; cost 60."
+claim = "name \"Pickaxe (class 2)\"; members; cost 60."
 sources = ["c.sc_pickaxe_2"]
 status = "settled"
 ref = "obj:sc_pickaxe_2"
@@ -1718,8 +2093,9 @@ status = "settled"
 id = "sc_pickaxe_2-examine"
 section = "identity"
 claim = "Examine text \"The sacred clay has become hard enough to chip stone.\"."
-sources = ["c.sc_pickaxe_2", "w.sc_pickaxe_2"]
-status = "settled"
+sources = ["w.sc_pickaxe_2"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "sc_pickaxe_2-ops"
@@ -1738,44 +2114,50 @@ status = "settled"
 [[facts]]
 id = "sc_pickaxe_2-wear"
 section = "items"
-claim = "Worn in wearpos righthand."
-sources = ["c.sc_pickaxe_2"]
-status = "settled"
+claim = "Equipment slot: weapon."
+sources = ["wb.sc_pickaxe_2"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos righthand"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "sc_pickaxe_2-bonus"
 section = "bonuses"
-claim = "Equipment bonuses."
-status = "conflict"
-needs = "a dated recording of the equipment screen, or the 2011 examine/stats on RuneHQ"
-sources = []
-
-[[facts.alternatives]]
-claim = "Bonuses: none. (cache params; attackrate in ticks)"
-sources = ["c.sc_pickaxe_2"]
-
-[[facts.alternatives]]
-claim = "Wiki bonuses differ: stabattack wiki 15 vs cache 0"
+claim = "Bonuses (2011 wiki Infobox Bonuses): stabattack +15; all others 0."
 sources = ["wb.sc_pickaxe_2"]
+status = "single"
+note = "IMPL BUG: 647 gives no bonuses; the 2011 cache holds none for this item (the 2011 server held them)."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
 id = "sc_pickaxe_2-weapon"
 section = "combat"
-claim = "Weapon: styles Spike (Accurate / Stab / Attack XP); Impale (Aggressive / Stab / Strength XP); Smash (Aggressive / Crush / Strength XP); Block (Defensive / Stab / Defence XP); attack rate: param default (4 ticks)."
+claim = "Weapon: styles Spike (Accurate / Stab / Attack XP); Impale (Aggressive / Stab / Strength XP); Smash (Aggressive / Crush / Strength XP); Block (Defensive / Stab / Defence XP)."
 sources = ["c.sc_pickaxe_2"]
 status = "settled"
 
 [[facts]]
-id = "sc_pickaxe_2-anim"
+id = "sc_pickaxe_2-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate: param default (4 ticks)"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
+
+[[facts]]
+id = "sc_pickaxe_2-anim-config"
 section = "animations"
-claim = "param_0 equip_baxe."
-sources = ["c.sc_pickaxe_2"]
-status = "settled"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): param_0 equip_baxe"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
 
 [[facts]]
 id = "sc_pickaxe_3-id"
 section = "identity"
-claim = "name \"Pickaxe (class 3)\"; examine \"The sacred clay has become hard enough to chip stone.\"; members; cost 90."
+claim = "name \"Pickaxe (class 3)\"; members; cost 90."
 sources = ["c.sc_pickaxe_3"]
 status = "settled"
 ref = "obj:sc_pickaxe_3"
@@ -1791,8 +2173,9 @@ status = "settled"
 id = "sc_pickaxe_3-examine"
 section = "identity"
 claim = "Examine text \"The sacred clay has become hard enough to chip stone.\"."
-sources = ["c.sc_pickaxe_3", "w.sc_pickaxe_3"]
-status = "settled"
+sources = ["w.sc_pickaxe_3"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "sc_pickaxe_3-ops"
@@ -1811,44 +2194,50 @@ status = "settled"
 [[facts]]
 id = "sc_pickaxe_3-wear"
 section = "items"
-claim = "Worn in wearpos righthand."
-sources = ["c.sc_pickaxe_3"]
-status = "settled"
+claim = "Equipment slot: weapon."
+sources = ["wb.sc_pickaxe_3"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos righthand"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "sc_pickaxe_3-bonus"
 section = "bonuses"
-claim = "Equipment bonuses."
-status = "conflict"
-needs = "a dated recording of the equipment screen, or the 2011 examine/stats on RuneHQ"
-sources = []
-
-[[facts.alternatives]]
-claim = "Bonuses: none. (cache params; attackrate in ticks)"
-sources = ["c.sc_pickaxe_3"]
-
-[[facts.alternatives]]
-claim = "Wiki bonuses differ: stabattack wiki 20 vs cache 0"
+claim = "Bonuses (2011 wiki Infobox Bonuses): stabattack +20; all others 0."
 sources = ["wb.sc_pickaxe_3"]
+status = "single"
+note = "IMPL BUG: 647 gives no bonuses; the 2011 cache holds none for this item (the 2011 server held them)."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
 id = "sc_pickaxe_3-weapon"
 section = "combat"
-claim = "Weapon: styles Spike (Accurate / Stab / Attack XP); Impale (Aggressive / Stab / Strength XP); Smash (Aggressive / Crush / Strength XP); Block (Defensive / Stab / Defence XP); attack rate: param default (4 ticks)."
+claim = "Weapon: styles Spike (Accurate / Stab / Attack XP); Impale (Aggressive / Stab / Strength XP); Smash (Aggressive / Crush / Strength XP); Block (Defensive / Stab / Defence XP)."
 sources = ["c.sc_pickaxe_3"]
 status = "settled"
 
 [[facts]]
-id = "sc_pickaxe_3-anim"
+id = "sc_pickaxe_3-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate: param default (4 ticks)"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
+
+[[facts]]
+id = "sc_pickaxe_3-anim-config"
 section = "animations"
-claim = "param_0 equip_baxe."
-sources = ["c.sc_pickaxe_3"]
-status = "settled"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): param_0 equip_baxe"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
 
 [[facts]]
 id = "sc_pickaxe_4-id"
 section = "identity"
-claim = "name \"Pickaxe (class 4)\"; examine \"The sacred clay has become hard enough to chip stone.\"; members; cost 120."
+claim = "name \"Pickaxe (class 4)\"; members; cost 120."
 sources = ["c.sc_pickaxe_4"]
 status = "settled"
 ref = "obj:sc_pickaxe_4"
@@ -1864,8 +2253,9 @@ status = "settled"
 id = "sc_pickaxe_4-examine"
 section = "identity"
 claim = "Examine text \"The sacred clay has become hard enough to chip stone.\"."
-sources = ["c.sc_pickaxe_4", "w.sc_pickaxe_4"]
-status = "settled"
+sources = ["w.sc_pickaxe_4"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "sc_pickaxe_4-ops"
@@ -1884,44 +2274,50 @@ status = "settled"
 [[facts]]
 id = "sc_pickaxe_4-wear"
 section = "items"
-claim = "Worn in wearpos righthand."
-sources = ["c.sc_pickaxe_4"]
-status = "settled"
+claim = "Equipment slot: weapon."
+sources = ["wb.sc_pickaxe_4"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos righthand"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "sc_pickaxe_4-bonus"
 section = "bonuses"
-claim = "Equipment bonuses."
-status = "conflict"
-needs = "a dated recording of the equipment screen, or the 2011 examine/stats on RuneHQ"
-sources = []
-
-[[facts.alternatives]]
-claim = "Bonuses: none. (cache params; attackrate in ticks)"
-sources = ["c.sc_pickaxe_4"]
-
-[[facts.alternatives]]
-claim = "Wiki bonuses differ: stabattack wiki 25 vs cache 0"
+claim = "Bonuses (2011 wiki Infobox Bonuses): stabattack +25; all others 0."
 sources = ["wb.sc_pickaxe_4"]
+status = "single"
+note = "IMPL BUG: 647 gives no bonuses; the 2011 cache holds none for this item (the 2011 server held them)."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
 id = "sc_pickaxe_4-weapon"
 section = "combat"
-claim = "Weapon: styles Spike (Accurate / Stab / Attack XP); Impale (Aggressive / Stab / Strength XP); Smash (Aggressive / Crush / Strength XP); Block (Defensive / Stab / Defence XP); attack rate: param default (4 ticks)."
+claim = "Weapon: styles Spike (Accurate / Stab / Attack XP); Impale (Aggressive / Stab / Strength XP); Smash (Aggressive / Crush / Strength XP); Block (Defensive / Stab / Defence XP)."
 sources = ["c.sc_pickaxe_4"]
 status = "settled"
 
 [[facts]]
-id = "sc_pickaxe_4-anim"
+id = "sc_pickaxe_4-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate: param default (4 ticks)"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
+
+[[facts]]
+id = "sc_pickaxe_4-anim-config"
 section = "animations"
-claim = "param_0 equip_baxe."
-sources = ["c.sc_pickaxe_4"]
-status = "settled"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): param_0 equip_baxe"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
 
 [[facts]]
 id = "sc_pickaxe_5-id"
 section = "identity"
-claim = "name \"Pickaxe (class 5)\"; examine \"The sacred clay has become hard enough to chip stone.\"; members; cost 150."
+claim = "name \"Pickaxe (class 5)\"; members; cost 150."
 sources = ["c.sc_pickaxe_5"]
 status = "settled"
 ref = "obj:sc_pickaxe_5"
@@ -1937,8 +2333,9 @@ status = "settled"
 id = "sc_pickaxe_5-examine"
 section = "identity"
 claim = "Examine text \"The sacred clay has become hard enough to chip stone.\"."
-sources = ["c.sc_pickaxe_5", "w.sc_pickaxe_5"]
-status = "settled"
+sources = ["w.sc_pickaxe_5"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "sc_pickaxe_5-ops"
@@ -1957,44 +2354,50 @@ status = "settled"
 [[facts]]
 id = "sc_pickaxe_5-wear"
 section = "items"
-claim = "Worn in wearpos righthand."
-sources = ["c.sc_pickaxe_5"]
-status = "settled"
+claim = "Equipment slot: weapon."
+sources = ["wb.sc_pickaxe_5"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos righthand"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "sc_pickaxe_5-bonus"
 section = "bonuses"
-claim = "Equipment bonuses."
-status = "conflict"
-needs = "a dated recording of the equipment screen, or the 2011 examine/stats on RuneHQ"
-sources = []
-
-[[facts.alternatives]]
-claim = "Bonuses: none. (cache params; attackrate in ticks)"
-sources = ["c.sc_pickaxe_5"]
-
-[[facts.alternatives]]
-claim = "Wiki bonuses differ: stabattack wiki 30 vs cache 0"
+claim = "Bonuses (2011 wiki Infobox Bonuses): stabattack +30; all others 0."
 sources = ["wb.sc_pickaxe_5"]
+status = "single"
+note = "IMPL BUG: 647 gives no bonuses; the 2011 cache holds none for this item (the 2011 server held them)."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
 id = "sc_pickaxe_5-weapon"
 section = "combat"
-claim = "Weapon: styles Spike (Accurate / Stab / Attack XP); Impale (Aggressive / Stab / Strength XP); Smash (Aggressive / Crush / Strength XP); Block (Defensive / Stab / Defence XP); attack rate: param default (4 ticks)."
+claim = "Weapon: styles Spike (Accurate / Stab / Attack XP); Impale (Aggressive / Stab / Strength XP); Smash (Aggressive / Crush / Strength XP); Block (Defensive / Stab / Defence XP)."
 sources = ["c.sc_pickaxe_5"]
 status = "settled"
 
 [[facts]]
-id = "sc_pickaxe_5-anim"
+id = "sc_pickaxe_5-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate: param default (4 ticks)"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
+
+[[facts]]
+id = "sc_pickaxe_5-anim-config"
 section = "animations"
-claim = "param_0 equip_baxe."
-sources = ["c.sc_pickaxe_5"]
-status = "settled"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): param_0 equip_baxe"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
 
 [[facts]]
 id = "rand_pickaxe_11-id"
 section = "identity"
-claim = "name \"Primal pickaxe\"; examine \"A pickaxe for mining.\"; members; cost 100000."
+claim = "name \"Primal pickaxe\"; members; cost 100000."
 sources = ["c.rand_pickaxe_11"]
 status = "settled"
 ref = "obj:rand_pickaxe_11"
@@ -2009,18 +2412,11 @@ status = "settled"
 [[facts]]
 id = "rand_pickaxe_11-examine"
 section = "identity"
-claim = "Examine text."
-status = "conflict"
-needs = "a dated recording of the examine text"
-sources = []
-
-[[facts.alternatives]]
-claim = "\"A pickaxe for mining.\" (cache desc)"
-sources = ["c.rand_pickaxe_11"]
-
-[[facts.alternatives]]
-claim = "\"A pickaxe for mining. (Tier 11)\""
+claim = "Examine text \"A pickaxe for mining.\"."
 sources = ["w.rand_pickaxe_11"]
+status = "single"
+note = "The 2011 wiki writes \"A pickaxe for mining. (Tier 11)\"; the bracketed end is the wiki's own annotation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "rand_pickaxe_11-ops"
@@ -2039,9 +2435,11 @@ status = "settled"
 [[facts]]
 id = "rand_pickaxe_11-wear"
 section = "items"
-claim = "Worn in wearpos righthand."
-sources = ["c.rand_pickaxe_11"]
-status = "settled"
+claim = "Equipment slot: weapon."
+sources = ["wb.rand_pickaxe_11"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos righthand"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "rand_pickaxe_11-req"
@@ -2054,40 +2452,69 @@ note = "IMPL GAP: no levelrequire tier handler for [opheld2,rand_pickaxe_11]; th
 [[facts]]
 id = "rand_pickaxe_11-bonus"
 section = "bonuses"
-claim = "Equipment bonuses."
-status = "conflict"
-needs = "a dated recording of the equipment screen, or the 2011 examine/stats on RuneHQ"
-sources = []
-
-[[facts.alternatives]]
-claim = "Bonuses: none. (cache params; attackrate in ticks)"
-sources = ["c.rand_pickaxe_11"]
-
-[[facts.alternatives]]
-claim = "Wiki bonuses differ: stabattack wiki 72 vs cache 0; slashattack wiki -2 vs cache 0; crushattack wiki 69 vs cache 0; slashdefence wiki 1 vs cache 0; strengthbonus wiki 92 vs cache 0; attackrate (default 4) wiki 5 (attack speed aspeed 5) vs cache 4"
+claim = "Bonuses (2011 wiki Infobox Bonuses): stabattack +72, slashattack -2, crushattack +69, slashdefence +1, strengthbonus +92; all others 0. Attack speed (aspeed) 5."
 sources = ["wb.rand_pickaxe_11"]
+status = "single"
+note = "IMPL BUG: 647 gives no bonuses; the 2011 cache holds none for this item (the 2011 server held them). attackrate (default 4) 647 4 ticks, wiki aspeed 5."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
 id = "rand_pickaxe_11-weapon"
 section = "combat"
-claim = "Weapon: styles Spike (Accurate / Stab / Attack XP); Impale (Aggressive / Stab / Strength XP); Smash (Aggressive / Crush / Strength XP); Block (Defensive / Stab / Defence XP); attack rate: param default (4 ticks)."
+claim = "Weapon: styles Spike (Accurate / Stab / Attack XP); Impale (Aggressive / Stab / Strength XP); Smash (Aggressive / Crush / Strength XP); Block (Defensive / Stab / Defence XP)."
 sources = ["c.rand_pickaxe_11"]
 status = "settled"
+
+[[facts]]
+id = "rand_pickaxe_11-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate: param default (4 ticks)"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
 
 [[facts]]
 id = "rand_pickaxe_11-anim"
 section = "animations"
-claim = "render_emote bas_1381; param_0 equip_baxe."
+claim = "render_emote bas_1381."
 sources = ["c.rand_pickaxe_11"]
 status = "settled"
 
 [[facts]]
+id = "rand_pickaxe_11-anim-config"
+section = "animations"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): param_0 equip_baxe"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
+
+[[facts]]
 id = "rand_pickaxe_11_b-id"
 section = "identity"
-claim = "name \"Primal pickaxe (b)\"; examine \"A pickaxe for mining.\"; members; cost 0; tradeable no."
+claim = "name \"Primal pickaxe (b)\"; members; cost 0."
 sources = ["c.rand_pickaxe_11_b"]
 status = "settled"
 ref = "obj:rand_pickaxe_11_b"
+
+[[facts]]
+id = "rand_pickaxe_11_b-examine-text"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A pickaxe for mining.\""
+needs = "a 2011 source for the examine text"
+sources = []
+
+[[facts]]
+id = "rand_pickaxe_11_b-tradeable"
+section = "identity"
+claim = "Tradeable or not."
+status = "unknown"
+note = "647 server config (not a 2011 source): tradeable no"
+needs = "a 2011 source for whether the item is tradeable"
+sources = []
 
 [[facts]]
 id = "rand_pickaxe_11_b-ops"
@@ -2099,9 +2526,11 @@ status = "settled"
 [[facts]]
 id = "rand_pickaxe_11_b-wear"
 section = "items"
-claim = "Worn in wearpos righthand."
-sources = ["c.rand_pickaxe_11_b"]
-status = "settled"
+claim = "Equipment slot."
+status = "unknown"
+note = "647 server config (not a 2011 source): wearpos righthand"
+needs = "a 2011 source for the equipment slot"
+sources = []
 
 [[facts]]
 id = "rand_pickaxe_11_b-req"
@@ -2114,21 +2543,39 @@ note = "IMPL GAP: no levelrequire tier handler for [opheld2,rand_pickaxe_11_b]; 
 [[facts]]
 id = "rand_pickaxe_11_b-weapon"
 section = "combat"
-claim = "Weapon: styles Spike (Accurate / Stab / Attack XP); Impale (Aggressive / Stab / Strength XP); Smash (Aggressive / Crush / Strength XP); Block (Defensive / Stab / Defence XP); attack rate: param default (4 ticks)."
+claim = "Weapon: styles Spike (Accurate / Stab / Attack XP); Impale (Aggressive / Stab / Strength XP); Smash (Aggressive / Crush / Strength XP); Block (Defensive / Stab / Defence XP)."
 sources = ["c.rand_pickaxe_11_b"]
 status = "settled"
+
+[[facts]]
+id = "rand_pickaxe_11_b-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate: param default (4 ticks)"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
 
 [[facts]]
 id = "rand_pickaxe_11_b-anim"
 section = "animations"
-claim = "render_emote bas_1381; param_0 equip_baxe."
+claim = "render_emote bas_1381."
 sources = ["c.rand_pickaxe_11_b"]
 status = "settled"
 
 [[facts]]
+id = "rand_pickaxe_11_b-anim-config"
+section = "animations"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): param_0 equip_baxe"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
+
+[[facts]]
 id = "rand_pickaxe_10-id"
 section = "identity"
-claim = "name \"Promethium pickaxe\"; examine \"A pickaxe for mining.\"; members; cost 6800."
+claim = "name \"Promethium pickaxe\"; members; cost 6800."
 sources = ["c.rand_pickaxe_10"]
 status = "settled"
 ref = "obj:rand_pickaxe_10"
@@ -2143,18 +2590,11 @@ status = "settled"
 [[facts]]
 id = "rand_pickaxe_10-examine"
 section = "identity"
-claim = "Examine text."
-status = "conflict"
-needs = "a dated recording of the examine text"
-sources = []
-
-[[facts.alternatives]]
-claim = "\"A pickaxe for mining.\" (cache desc)"
-sources = ["c.rand_pickaxe_10"]
-
-[[facts.alternatives]]
-claim = "\"A pickaxe for mining. (Tier 10)\""
+claim = "Examine text \"A pickaxe for mining.\"."
 sources = ["w.rand_pickaxe_10"]
+status = "single"
+note = "The 2011 wiki writes \"A pickaxe for mining. (Tier 10)\"; the bracketed end is the wiki's own annotation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "rand_pickaxe_10-ops"
@@ -2173,9 +2613,11 @@ status = "settled"
 [[facts]]
 id = "rand_pickaxe_10-wear"
 section = "items"
-claim = "Worn in wearpos righthand."
-sources = ["c.rand_pickaxe_10"]
-status = "settled"
+claim = "Equipment slot: weapon."
+sources = ["wb.rand_pickaxe_10"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos righthand"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "rand_pickaxe_10-req"
@@ -2188,40 +2630,69 @@ note = "IMPL GAP: no levelrequire tier handler for [opheld2,rand_pickaxe_10]; th
 [[facts]]
 id = "rand_pickaxe_10-bonus"
 section = "bonuses"
-claim = "Equipment bonuses."
-status = "conflict"
-needs = "a dated recording of the equipment screen, or the 2011 examine/stats on RuneHQ"
-sources = []
-
-[[facts.alternatives]]
-claim = "Bonuses: none. (cache params; attackrate in ticks)"
-sources = ["c.rand_pickaxe_10"]
-
-[[facts.alternatives]]
-claim = "Wiki bonuses differ: stabattack wiki 66 vs cache 0; slashattack wiki -2 vs cache 0; crushattack wiki 64 vs cache 0; slashdefence wiki 1 vs cache 0; strengthbonus wiki 87 vs cache 0; attackrate (default 4) wiki 5 (attack speed aspeed 5) vs cache 4"
+claim = "Bonuses (2011 wiki Infobox Bonuses): stabattack +66, slashattack -2, crushattack +64, slashdefence +1, strengthbonus +87; all others 0. Attack speed (aspeed) 5."
 sources = ["wb.rand_pickaxe_10"]
+status = "single"
+note = "IMPL BUG: 647 gives no bonuses; the 2011 cache holds none for this item (the 2011 server held them). attackrate (default 4) 647 4 ticks, wiki aspeed 5."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
 id = "rand_pickaxe_10-weapon"
 section = "combat"
-claim = "Weapon: styles Spike (Accurate / Stab / Attack XP); Impale (Aggressive / Stab / Strength XP); Smash (Aggressive / Crush / Strength XP); Block (Defensive / Stab / Defence XP); attack rate: param default (4 ticks)."
+claim = "Weapon: styles Spike (Accurate / Stab / Attack XP); Impale (Aggressive / Stab / Strength XP); Smash (Aggressive / Crush / Strength XP); Block (Defensive / Stab / Defence XP)."
 sources = ["c.rand_pickaxe_10"]
 status = "settled"
+
+[[facts]]
+id = "rand_pickaxe_10-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate: param default (4 ticks)"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
 
 [[facts]]
 id = "rand_pickaxe_10-anim"
 section = "animations"
-claim = "render_emote bas_1381; param_0 equip_baxe."
+claim = "render_emote bas_1381."
 sources = ["c.rand_pickaxe_10"]
 status = "settled"
 
 [[facts]]
+id = "rand_pickaxe_10-anim-config"
+section = "animations"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): param_0 equip_baxe"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
+
+[[facts]]
 id = "rand_pickaxe_10_b-id"
 section = "identity"
-claim = "name \"Promethium pickaxe (b)\"; examine \"A pickaxe for mining.\"; members; cost 0; tradeable no."
+claim = "name \"Promethium pickaxe (b)\"; members; cost 0."
 sources = ["c.rand_pickaxe_10_b"]
 status = "settled"
 ref = "obj:rand_pickaxe_10_b"
+
+[[facts]]
+id = "rand_pickaxe_10_b-examine-text"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A pickaxe for mining.\""
+needs = "a 2011 source for the examine text"
+sources = []
+
+[[facts]]
+id = "rand_pickaxe_10_b-tradeable"
+section = "identity"
+claim = "Tradeable or not."
+status = "unknown"
+note = "647 server config (not a 2011 source): tradeable no"
+needs = "a 2011 source for whether the item is tradeable"
+sources = []
 
 [[facts]]
 id = "rand_pickaxe_10_b-ops"
@@ -2233,9 +2704,11 @@ status = "settled"
 [[facts]]
 id = "rand_pickaxe_10_b-wear"
 section = "items"
-claim = "Worn in wearpos righthand."
-sources = ["c.rand_pickaxe_10_b"]
-status = "settled"
+claim = "Equipment slot."
+status = "unknown"
+note = "647 server config (not a 2011 source): wearpos righthand"
+needs = "a 2011 source for the equipment slot"
+sources = []
 
 [[facts]]
 id = "rand_pickaxe_10_b-req"
@@ -2248,21 +2721,39 @@ note = "IMPL GAP: no levelrequire tier handler for [opheld2,rand_pickaxe_10_b]; 
 [[facts]]
 id = "rand_pickaxe_10_b-weapon"
 section = "combat"
-claim = "Weapon: styles Spike (Accurate / Stab / Attack XP); Impale (Aggressive / Stab / Strength XP); Smash (Aggressive / Crush / Strength XP); Block (Defensive / Stab / Defence XP); attack rate: param default (4 ticks)."
+claim = "Weapon: styles Spike (Accurate / Stab / Attack XP); Impale (Aggressive / Stab / Strength XP); Smash (Aggressive / Crush / Strength XP); Block (Defensive / Stab / Defence XP)."
 sources = ["c.rand_pickaxe_10_b"]
 status = "settled"
+
+[[facts]]
+id = "rand_pickaxe_10_b-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate: param default (4 ticks)"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
 
 [[facts]]
 id = "rand_pickaxe_10_b-anim"
 section = "animations"
-claim = "render_emote bas_1381; param_0 equip_baxe."
+claim = "render_emote bas_1381."
 sources = ["c.rand_pickaxe_10_b"]
 status = "settled"
 
 [[facts]]
+id = "rand_pickaxe_10_b-anim-config"
+section = "animations"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): param_0 equip_baxe"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
+
+[[facts]]
 id = "sc_reward_pickaxe-id"
 section = "identity"
-claim = "name \"Sacred clay pickaxe\"; examine \"Your sacred clay tool has transformed into a pickaxe.\"; members; cost 21333."
+claim = "name \"Sacred clay pickaxe\"; members; cost 21333."
 sources = ["c.sc_reward_pickaxe"]
 status = "settled"
 ref = "obj:sc_reward_pickaxe"
@@ -2278,8 +2769,9 @@ status = "settled"
 id = "sc_reward_pickaxe-examine"
 section = "identity"
 claim = "Examine text \"Your sacred clay tool has transformed into a pickaxe.\"."
-sources = ["c.sc_reward_pickaxe", "w.sc_reward_pickaxe"]
-status = "settled"
+sources = ["w.sc_reward_pickaxe"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "sc_reward_pickaxe-ops"
@@ -2291,44 +2783,50 @@ status = "settled"
 [[facts]]
 id = "sc_reward_pickaxe-wear"
 section = "items"
-claim = "Worn in wearpos righthand."
-sources = ["c.sc_reward_pickaxe"]
-status = "settled"
+claim = "Equipment slot: weapon."
+sources = ["wb.sc_reward_pickaxe"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos righthand"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "sc_reward_pickaxe-bonus"
 section = "bonuses"
-claim = "Equipment bonuses."
-status = "conflict"
-needs = "a dated recording of the equipment screen, or the 2011 examine/stats on RuneHQ"
-sources = []
-
-[[facts.alternatives]]
-claim = "Bonuses: none. (cache params; attackrate in ticks)"
-sources = ["c.sc_reward_pickaxe"]
-
-[[facts.alternatives]]
-claim = "Wiki bonuses differ: stabattack wiki 4 vs cache 0; slashattack wiki -2 vs cache 0; crushattack wiki 2 vs cache 0; slashdefence wiki 1 vs cache 0; strengthbonus wiki 5 vs cache 0; attackrate (default 4) wiki 5 (attack speed aspeed 5) vs cache 4"
+claim = "Bonuses (2011 wiki Infobox Bonuses): stabattack +4, slashattack -2, crushattack +2, slashdefence +1, strengthbonus +5; all others 0. Attack speed (aspeed) 5."
 sources = ["wb.sc_reward_pickaxe"]
+status = "single"
+note = "IMPL BUG: 647 gives no bonuses; the 2011 cache holds none for this item (the 2011 server held them). attackrate (default 4) 647 4 ticks, wiki aspeed 5."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
 id = "sc_reward_pickaxe-weapon"
 section = "combat"
-claim = "Weapon: styles Spike (Accurate / Stab / Attack XP); Impale (Aggressive / Stab / Strength XP); Smash (Aggressive / Crush / Strength XP); Block (Defensive / Stab / Defence XP); attack rate: param default (4 ticks)."
+claim = "Weapon: styles Spike (Accurate / Stab / Attack XP); Impale (Aggressive / Stab / Strength XP); Smash (Aggressive / Crush / Strength XP); Block (Defensive / Stab / Defence XP)."
 sources = ["c.sc_reward_pickaxe"]
 status = "settled"
 
 [[facts]]
-id = "sc_reward_pickaxe-anim"
+id = "sc_reward_pickaxe-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate: param default (4 ticks)"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
+
+[[facts]]
+id = "sc_reward_pickaxe-anim-config"
 section = "animations"
-claim = "param_0 equip_baxe."
-sources = ["c.sc_reward_pickaxe"]
-status = "settled"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): param_0 equip_baxe"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
 
 [[facts]]
 id = "sc_reward_volatile_pickaxe-id"
 section = "identity"
-claim = "name \"Volatile clay pickaxe\"; examine \"Your volatile tool wants to mine some rocks.\"; members; cost 21333."
+claim = "name \"Volatile clay pickaxe\"; members; cost 21333."
 sources = ["c.sc_reward_volatile_pickaxe"]
 status = "settled"
 ref = "obj:sc_reward_volatile_pickaxe"
@@ -2344,8 +2842,9 @@ status = "settled"
 id = "sc_reward_volatile_pickaxe-examine"
 section = "identity"
 claim = "Examine text \"Your volatile tool wants to mine some rocks.\"."
-sources = ["c.sc_reward_volatile_pickaxe", "w.sc_reward_volatile_pickaxe"]
-status = "settled"
+sources = ["w.sc_reward_volatile_pickaxe"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "sc_reward_volatile_pickaxe-ops"
@@ -2357,44 +2856,50 @@ status = "settled"
 [[facts]]
 id = "sc_reward_volatile_pickaxe-wear"
 section = "items"
-claim = "Worn in wearpos righthand."
-sources = ["c.sc_reward_volatile_pickaxe"]
-status = "settled"
+claim = "Equipment slot: weapon."
+sources = ["wb.sc_reward_volatile_pickaxe"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos righthand"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "sc_reward_volatile_pickaxe-bonus"
 section = "bonuses"
-claim = "Equipment bonuses."
-status = "conflict"
-needs = "a dated recording of the equipment screen, or the 2011 examine/stats on RuneHQ"
-sources = []
-
-[[facts.alternatives]]
-claim = "Bonuses: none. (cache params; attackrate in ticks)"
-sources = ["c.sc_reward_volatile_pickaxe"]
-
-[[facts.alternatives]]
-claim = "Wiki bonuses differ: stabattack wiki 4 vs cache 0; slashattack wiki -2 vs cache 0; crushattack wiki 2 vs cache 0; slashdefence wiki 1 vs cache 0; strengthbonus wiki 5 vs cache 0; attackrate (default 4) wiki 5 (attack speed aspeed 5) vs cache 4"
+claim = "Bonuses (2011 wiki Infobox Bonuses): stabattack +4, slashattack -2, crushattack +2, slashdefence +1, strengthbonus +5; all others 0. Attack speed (aspeed) 5."
 sources = ["wb.sc_reward_volatile_pickaxe"]
+status = "single"
+note = "IMPL BUG: 647 gives no bonuses; the 2011 cache holds none for this item (the 2011 server held them). attackrate (default 4) 647 4 ticks, wiki aspeed 5."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
 id = "sc_reward_volatile_pickaxe-weapon"
 section = "combat"
-claim = "Weapon: styles Spike (Accurate / Stab / Attack XP); Impale (Aggressive / Stab / Strength XP); Smash (Aggressive / Crush / Strength XP); Block (Defensive / Stab / Defence XP); attack rate: param default (4 ticks)."
+claim = "Weapon: styles Spike (Accurate / Stab / Attack XP); Impale (Aggressive / Stab / Strength XP); Smash (Aggressive / Crush / Strength XP); Block (Defensive / Stab / Defence XP)."
 sources = ["c.sc_reward_volatile_pickaxe"]
 status = "settled"
 
 [[facts]]
-id = "sc_reward_volatile_pickaxe-anim"
+id = "sc_reward_volatile_pickaxe-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate: param default (4 ticks)"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
+
+[[facts]]
+id = "sc_reward_volatile_pickaxe-anim-config"
 section = "animations"
-claim = "param_0 equip_baxe."
-sources = ["c.sc_reward_volatile_pickaxe"]
-status = "settled"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): param_0 equip_baxe"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
 
 [[facts]]
 id = "rand_pickaxe_6-id"
 section = "identity"
-claim = "name \"Zephyrium pickaxe\"; examine \"A pickaxe for mining.\"; members; cost 3550."
+claim = "name \"Zephyrium pickaxe\"; members; cost 3550."
 sources = ["c.rand_pickaxe_6"]
 status = "settled"
 ref = "obj:rand_pickaxe_6"
@@ -2409,18 +2914,11 @@ status = "settled"
 [[facts]]
 id = "rand_pickaxe_6-examine"
 section = "identity"
-claim = "Examine text."
-status = "conflict"
-needs = "a dated recording of the examine text"
-sources = []
-
-[[facts.alternatives]]
-claim = "\"A pickaxe for mining.\" (cache desc)"
-sources = ["c.rand_pickaxe_6"]
-
-[[facts.alternatives]]
-claim = "\"A pickaxe for mining. (Tier 6)\""
+claim = "Examine text \"A pickaxe for mining.\"."
 sources = ["w.rand_pickaxe_6"]
+status = "single"
+note = "The 2011 wiki writes \"A pickaxe for mining. (Tier 6)\"; the bracketed end is the wiki's own annotation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "rand_pickaxe_6-ops"
@@ -2439,9 +2937,11 @@ status = "settled"
 [[facts]]
 id = "rand_pickaxe_6-wear"
 section = "items"
-claim = "Worn in wearpos righthand."
-sources = ["c.rand_pickaxe_6"]
-status = "settled"
+claim = "Equipment slot: weapon."
+sources = ["wb.rand_pickaxe_6"]
+status = "single"
+note = "647 server config (not a 2011 source): wearpos righthand"
+needs = "a second 2011 source for the equipment slot (dated recording)"
 
 [[facts]]
 id = "rand_pickaxe_6-req"
@@ -2454,40 +2954,69 @@ note = "IMPL GAP: no levelrequire tier handler for [opheld2,rand_pickaxe_6]; the
 [[facts]]
 id = "rand_pickaxe_6-bonus"
 section = "bonuses"
-claim = "Equipment bonuses."
-status = "conflict"
-needs = "a dated recording of the equipment screen, or the 2011 examine/stats on RuneHQ"
-sources = []
-
-[[facts.alternatives]]
-claim = "Bonuses: none. (cache params; attackrate in ticks)"
-sources = ["c.rand_pickaxe_6"]
-
-[[facts.alternatives]]
-claim = "Wiki bonuses differ: stabattack wiki 40 vs cache 0; slashattack wiki -2 vs cache 0; crushattack wiki 37 vs cache 0; slashdefence wiki 1 vs cache 0; strengthbonus wiki 32 vs cache 0; attackrate (default 4) wiki 5 (attack speed aspeed 5) vs cache 4"
+claim = "Bonuses (2011 wiki Infobox Bonuses): stabattack +40, slashattack -2, crushattack +37, slashdefence +1, strengthbonus +32; all others 0. Attack speed (aspeed) 5."
 sources = ["wb.rand_pickaxe_6"]
+status = "single"
+note = "IMPL BUG: 647 gives no bonuses; the 2011 cache holds none for this item (the 2011 server held them). attackrate (default 4) 647 4 ticks, wiki aspeed 5."
+needs = "a second 2011 source for the bonuses (dated recording of the equipment screen, RuneHQ)"
 
 [[facts]]
 id = "rand_pickaxe_6-weapon"
 section = "combat"
-claim = "Weapon: styles Spike (Accurate / Stab / Attack XP); Impale (Aggressive / Stab / Strength XP); Smash (Aggressive / Crush / Strength XP); Block (Defensive / Stab / Defence XP); attack rate: param default (4 ticks)."
+claim = "Weapon: styles Spike (Accurate / Stab / Attack XP); Impale (Aggressive / Stab / Strength XP); Smash (Aggressive / Crush / Strength XP); Block (Defensive / Stab / Defence XP)."
 sources = ["c.rand_pickaxe_6"]
 status = "settled"
+
+[[facts]]
+id = "rand_pickaxe_6-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate: param default (4 ticks)"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
 
 [[facts]]
 id = "rand_pickaxe_6-anim"
 section = "animations"
-claim = "render_emote bas_1381; param_0 equip_baxe."
+claim = "render_emote bas_1381."
 sources = ["c.rand_pickaxe_6"]
 status = "settled"
 
 [[facts]]
+id = "rand_pickaxe_6-anim-config"
+section = "animations"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): param_0 equip_baxe"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
+
+[[facts]]
 id = "rand_pickaxe_6_b-id"
 section = "identity"
-claim = "name \"Zephyrium pickaxe (b)\"; examine \"A pickaxe for mining.\"; members; cost 0; tradeable no."
+claim = "name \"Zephyrium pickaxe (b)\"; members; cost 0."
 sources = ["c.rand_pickaxe_6_b"]
 status = "settled"
 ref = "obj:rand_pickaxe_6_b"
+
+[[facts]]
+id = "rand_pickaxe_6_b-examine-text"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A pickaxe for mining.\""
+needs = "a 2011 source for the examine text"
+sources = []
+
+[[facts]]
+id = "rand_pickaxe_6_b-tradeable"
+section = "identity"
+claim = "Tradeable or not."
+status = "unknown"
+note = "647 server config (not a 2011 source): tradeable no"
+needs = "a 2011 source for whether the item is tradeable"
+sources = []
 
 [[facts]]
 id = "rand_pickaxe_6_b-ops"
@@ -2499,9 +3028,11 @@ status = "settled"
 [[facts]]
 id = "rand_pickaxe_6_b-wear"
 section = "items"
-claim = "Worn in wearpos righthand."
-sources = ["c.rand_pickaxe_6_b"]
-status = "settled"
+claim = "Equipment slot."
+status = "unknown"
+note = "647 server config (not a 2011 source): wearpos righthand"
+needs = "a 2011 source for the equipment slot"
+sources = []
 
 [[facts]]
 id = "rand_pickaxe_6_b-req"
@@ -2514,16 +3045,34 @@ note = "IMPL GAP: no levelrequire tier handler for [opheld2,rand_pickaxe_6_b]; t
 [[facts]]
 id = "rand_pickaxe_6_b-weapon"
 section = "combat"
-claim = "Weapon: styles Spike (Accurate / Stab / Attack XP); Impale (Aggressive / Stab / Strength XP); Smash (Aggressive / Crush / Strength XP); Block (Defensive / Stab / Defence XP); attack rate: param default (4 ticks)."
+claim = "Weapon: styles Spike (Accurate / Stab / Attack XP); Impale (Aggressive / Stab / Strength XP); Smash (Aggressive / Crush / Strength XP); Block (Defensive / Stab / Defence XP)."
 sources = ["c.rand_pickaxe_6_b"]
 status = "settled"
 
 [[facts]]
+id = "rand_pickaxe_6_b-weapon-config"
+section = "combat"
+claim = "Attack rate, attack range and special attack."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack rate: param default (4 ticks)"
+needs = "a 2011 source for the attack speed, range and special attack (wiki Infobox Bonuses aspeed is compared in the bonus fact)"
+sources = []
+
+[[facts]]
 id = "rand_pickaxe_6_b-anim"
 section = "animations"
-claim = "render_emote bas_1381; param_0 equip_baxe."
+claim = "render_emote bas_1381."
 sources = ["c.rand_pickaxe_6_b"]
 status = "settled"
+
+[[facts]]
+id = "rand_pickaxe_6_b-anim-config"
+section = "animations"
+claim = "Attack, block and sound animations."
+status = "unknown"
+note = "647 server config (not a 2011 source): param_0 equip_baxe"
+needs = "a 2011 source (dated recording) for the attack and block animations and sounds"
+sources = []
 
 [[interactions]]
 id = "rand_pickaxe_7-opheld2"
@@ -2542,8 +3091,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -2553,8 +3102,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -2564,8 +3113,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -2574,8 +3123,8 @@ element = "obj:rand_pickaxe_7"
 action = "opheld3 Bind"
 outcome = "unknown"
 status = "unknown"
-impl_gap = "no [opheld3,rand_pickaxe_7] or [opheld3,_category] handler; the client shows 'Bind' and the engine does nothing (rs-engine/src/handlers/opheld.rs:228)"
 needs = "a 2011 source for this outcome"
+impl_gap = "no [opheld3,rand_pickaxe_7] or [opheld3,_category] handler; the client shows 'Bind' and the engine does nothing (rs-engine/src/handlers/opheld.rs:228)"
 sources = []
 
 [[interactions]]
@@ -2583,8 +3132,9 @@ id = "rand_pickaxe_7-examine-2"
 element = "obj:rand_pickaxe_7"
 action = "Examine (held, option 10)"
 outcome = "Shows the examine text \"A pickaxe for mining.\"."
-sources = ["c.rand_pickaxe_7"]
-status = "settled"
+sources = ["w.rand_pickaxe_7"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -2601,8 +3151,9 @@ id = "rand_pickaxe_7-gexamine"
 element = "obj:rand_pickaxe_7"
 action = "Examine (ground)"
 outcome = "Shows the examine text \"A pickaxe for mining.\"."
-sources = ["c.rand_pickaxe_7"]
-status = "settled"
+sources = ["w.rand_pickaxe_7"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -2619,8 +3170,9 @@ id = "rand_pickaxe_7-worn-10"
 element = "obj:rand_pickaxe_7"
 action = "worn Examine (equipment tab, righthand)"
 outcome = "Shows the examine text \"A pickaxe for mining.\"."
-sources = ["c.rand_pickaxe_7"]
-status = "settled"
+sources = ["w.rand_pickaxe_7"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]
@@ -2650,8 +3202,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -2661,8 +3213,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -2672,8 +3224,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -2703,18 +3255,19 @@ action = "opheld5 Destroy, confirm No"
 outcome = "unknown"
 status = "unknown"
 note = "ours: interface closes, item kept"
-impl = "content/647/scripts/player/scripts/drop.rs2:41"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/drop.rs2:41"
 sources = []
 
 [[interactions]]
 id = "rand_pickaxe_7_b-examine"
 element = "obj:rand_pickaxe_7_b"
 action = "Examine (held, option 10)"
-outcome = "Shows the examine text \"A pickaxe for mining.\"."
-sources = ["c.rand_pickaxe_7_b"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
+sources = []
 
 [[interactions]]
 id = "rand_pickaxe_7_b-take"
@@ -2729,10 +3282,11 @@ impl = "content/647/scripts/player/scripts/pickup.rs2:6"
 id = "rand_pickaxe_7_b-gexamine"
 element = "obj:rand_pickaxe_7_b"
 action = "Examine (ground)"
-outcome = "Shows the examine text \"A pickaxe for mining.\"."
-sources = ["c.rand_pickaxe_7_b"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "rs-engine/src/handlers/opobj.rs:97"
+sources = []
 
 [[interactions]]
 id = "rand_pickaxe_7_b-worn-1"
@@ -2747,10 +3301,11 @@ impl = "content/647/scripts/player/scripts/equip.rs2:40"
 id = "rand_pickaxe_7_b-worn-10"
 element = "obj:rand_pickaxe_7_b"
 action = "worn Examine (equipment tab, righthand)"
-outcome = "Shows the examine text \"A pickaxe for mining.\"."
-sources = ["c.rand_pickaxe_7_b"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
+sources = []
 
 [[interactions]]
 id = "rand_pickaxe_7_b-use-default"
@@ -2779,8 +3334,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -2790,8 +3345,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -2801,8 +3356,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -2811,8 +3366,8 @@ element = "obj:rand_pickaxe_2"
 action = "opheld3 Bind"
 outcome = "unknown"
 status = "unknown"
-impl_gap = "no [opheld3,rand_pickaxe_2] or [opheld3,_category] handler; the client shows 'Bind' and the engine does nothing (rs-engine/src/handlers/opheld.rs:228)"
 needs = "a 2011 source for this outcome"
+impl_gap = "no [opheld3,rand_pickaxe_2] or [opheld3,_category] handler; the client shows 'Bind' and the engine does nothing (rs-engine/src/handlers/opheld.rs:228)"
 sources = []
 
 [[interactions]]
@@ -2820,8 +3375,9 @@ id = "rand_pickaxe_2-examine-2"
 element = "obj:rand_pickaxe_2"
 action = "Examine (held, option 10)"
 outcome = "Shows the examine text \"A pickaxe for mining.\"."
-sources = ["c.rand_pickaxe_2"]
-status = "settled"
+sources = ["w.rand_pickaxe_2"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -2838,8 +3394,9 @@ id = "rand_pickaxe_2-gexamine"
 element = "obj:rand_pickaxe_2"
 action = "Examine (ground)"
 outcome = "Shows the examine text \"A pickaxe for mining.\"."
-sources = ["c.rand_pickaxe_2"]
-status = "settled"
+sources = ["w.rand_pickaxe_2"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -2856,8 +3413,9 @@ id = "rand_pickaxe_2-worn-10"
 element = "obj:rand_pickaxe_2"
 action = "worn Examine (equipment tab, righthand)"
 outcome = "Shows the examine text \"A pickaxe for mining.\"."
-sources = ["c.rand_pickaxe_2"]
-status = "settled"
+sources = ["w.rand_pickaxe_2"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]
@@ -2887,8 +3445,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -2898,8 +3456,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -2909,8 +3467,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -2940,18 +3498,19 @@ action = "opheld5 Destroy, confirm No"
 outcome = "unknown"
 status = "unknown"
 note = "ours: interface closes, item kept"
-impl = "content/647/scripts/player/scripts/drop.rs2:41"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/drop.rs2:41"
 sources = []
 
 [[interactions]]
 id = "rand_pickaxe_2_b-examine"
 element = "obj:rand_pickaxe_2_b"
 action = "Examine (held, option 10)"
-outcome = "Shows the examine text \"A pickaxe for mining.\"."
-sources = ["c.rand_pickaxe_2_b"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
+sources = []
 
 [[interactions]]
 id = "rand_pickaxe_2_b-take"
@@ -2966,10 +3525,11 @@ impl = "content/647/scripts/player/scripts/pickup.rs2:6"
 id = "rand_pickaxe_2_b-gexamine"
 element = "obj:rand_pickaxe_2_b"
 action = "Examine (ground)"
-outcome = "Shows the examine text \"A pickaxe for mining.\"."
-sources = ["c.rand_pickaxe_2_b"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "rs-engine/src/handlers/opobj.rs:97"
+sources = []
 
 [[interactions]]
 id = "rand_pickaxe_2_b-worn-1"
@@ -2984,10 +3544,11 @@ impl = "content/647/scripts/player/scripts/equip.rs2:40"
 id = "rand_pickaxe_2_b-worn-10"
 element = "obj:rand_pickaxe_2_b"
 action = "worn Examine (equipment tab, righthand)"
-outcome = "Shows the examine text \"A pickaxe for mining.\"."
-sources = ["c.rand_pickaxe_2_b"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
+sources = []
 
 [[interactions]]
 id = "rand_pickaxe_2_b-use-default"
@@ -3016,8 +3577,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -3027,8 +3588,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -3038,8 +3599,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -3047,8 +3608,9 @@ id = "dragon_pickaxe-examine-2"
 element = "obj:dragon_pickaxe"
 action = "Examine (held, option 10)"
 outcome = "Shows the examine text \"Used for mining.\"."
-sources = ["c.dragon_pickaxe"]
-status = "settled"
+sources = ["w.dragon_pickaxe"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -3065,8 +3627,9 @@ id = "dragon_pickaxe-gexamine"
 element = "obj:dragon_pickaxe"
 action = "Examine (ground)"
 outcome = "Shows the examine text \"Used for mining.\"."
-sources = ["c.dragon_pickaxe"]
-status = "settled"
+sources = ["w.dragon_pickaxe"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -3083,8 +3646,9 @@ id = "dragon_pickaxe-worn-10"
 element = "obj:dragon_pickaxe"
 action = "worn Examine (equipment tab, righthand)"
 outcome = "Shows the examine text \"Used for mining.\"."
-sources = ["c.dragon_pickaxe"]
-status = "settled"
+sources = ["w.dragon_pickaxe"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]
@@ -3114,8 +3678,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -3125,8 +3689,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -3136,8 +3700,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -3146,8 +3710,8 @@ element = "obj:rand_pickaxe_5"
 action = "opheld3 Bind"
 outcome = "unknown"
 status = "unknown"
-impl_gap = "no [opheld3,rand_pickaxe_5] or [opheld3,_category] handler; the client shows 'Bind' and the engine does nothing (rs-engine/src/handlers/opheld.rs:228)"
 needs = "a 2011 source for this outcome"
+impl_gap = "no [opheld3,rand_pickaxe_5] or [opheld3,_category] handler; the client shows 'Bind' and the engine does nothing (rs-engine/src/handlers/opheld.rs:228)"
 sources = []
 
 [[interactions]]
@@ -3155,8 +3719,9 @@ id = "rand_pickaxe_5-examine-2"
 element = "obj:rand_pickaxe_5"
 action = "Examine (held, option 10)"
 outcome = "Shows the examine text \"A pickaxe for mining.\"."
-sources = ["c.rand_pickaxe_5"]
-status = "settled"
+sources = ["w.rand_pickaxe_5"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -3173,8 +3738,9 @@ id = "rand_pickaxe_5-gexamine"
 element = "obj:rand_pickaxe_5"
 action = "Examine (ground)"
 outcome = "Shows the examine text \"A pickaxe for mining.\"."
-sources = ["c.rand_pickaxe_5"]
-status = "settled"
+sources = ["w.rand_pickaxe_5"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -3191,8 +3757,9 @@ id = "rand_pickaxe_5-worn-10"
 element = "obj:rand_pickaxe_5"
 action = "worn Examine (equipment tab, righthand)"
 outcome = "Shows the examine text \"A pickaxe for mining.\"."
-sources = ["c.rand_pickaxe_5"]
-status = "settled"
+sources = ["w.rand_pickaxe_5"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]
@@ -3222,8 +3789,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -3233,8 +3800,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -3244,8 +3811,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -3275,18 +3842,19 @@ action = "opheld5 Destroy, confirm No"
 outcome = "unknown"
 status = "unknown"
 note = "ours: interface closes, item kept"
-impl = "content/647/scripts/player/scripts/drop.rs2:41"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/drop.rs2:41"
 sources = []
 
 [[interactions]]
 id = "rand_pickaxe_5_b-examine"
 element = "obj:rand_pickaxe_5_b"
 action = "Examine (held, option 10)"
-outcome = "Shows the examine text \"A pickaxe for mining.\"."
-sources = ["c.rand_pickaxe_5_b"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
+sources = []
 
 [[interactions]]
 id = "rand_pickaxe_5_b-take"
@@ -3301,10 +3869,11 @@ impl = "content/647/scripts/player/scripts/pickup.rs2:6"
 id = "rand_pickaxe_5_b-gexamine"
 element = "obj:rand_pickaxe_5_b"
 action = "Examine (ground)"
-outcome = "Shows the examine text \"A pickaxe for mining.\"."
-sources = ["c.rand_pickaxe_5_b"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "rs-engine/src/handlers/opobj.rs:97"
+sources = []
 
 [[interactions]]
 id = "rand_pickaxe_5_b-worn-1"
@@ -3319,10 +3888,11 @@ impl = "content/647/scripts/player/scripts/equip.rs2:40"
 id = "rand_pickaxe_5_b-worn-10"
 element = "obj:rand_pickaxe_5_b"
 action = "worn Examine (equipment tab, righthand)"
-outcome = "Shows the examine text \"A pickaxe for mining.\"."
-sources = ["c.rand_pickaxe_5_b"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
+sources = []
 
 [[interactions]]
 id = "rand_pickaxe_5_b-use-default"
@@ -3351,8 +3921,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -3362,8 +3932,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -3373,8 +3943,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -3383,8 +3953,8 @@ element = "obj:rand_pickaxe_9"
 action = "opheld3 Bind"
 outcome = "unknown"
 status = "unknown"
-impl_gap = "no [opheld3,rand_pickaxe_9] or [opheld3,_category] handler; the client shows 'Bind' and the engine does nothing (rs-engine/src/handlers/opheld.rs:228)"
 needs = "a 2011 source for this outcome"
+impl_gap = "no [opheld3,rand_pickaxe_9] or [opheld3,_category] handler; the client shows 'Bind' and the engine does nothing (rs-engine/src/handlers/opheld.rs:228)"
 sources = []
 
 [[interactions]]
@@ -3392,8 +3962,9 @@ id = "rand_pickaxe_9-examine-2"
 element = "obj:rand_pickaxe_9"
 action = "Examine (held, option 10)"
 outcome = "Shows the examine text \"A pickaxe for mining.\"."
-sources = ["c.rand_pickaxe_9"]
-status = "settled"
+sources = ["w.rand_pickaxe_9"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -3410,8 +3981,9 @@ id = "rand_pickaxe_9-gexamine"
 element = "obj:rand_pickaxe_9"
 action = "Examine (ground)"
 outcome = "Shows the examine text \"A pickaxe for mining.\"."
-sources = ["c.rand_pickaxe_9"]
-status = "settled"
+sources = ["w.rand_pickaxe_9"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -3428,8 +4000,9 @@ id = "rand_pickaxe_9-worn-10"
 element = "obj:rand_pickaxe_9"
 action = "worn Examine (equipment tab, righthand)"
 outcome = "Shows the examine text \"A pickaxe for mining.\"."
-sources = ["c.rand_pickaxe_9"]
-status = "settled"
+sources = ["w.rand_pickaxe_9"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]
@@ -3459,8 +4032,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -3470,8 +4043,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -3481,8 +4054,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -3512,18 +4085,19 @@ action = "opheld5 Destroy, confirm No"
 outcome = "unknown"
 status = "unknown"
 note = "ours: interface closes, item kept"
-impl = "content/647/scripts/player/scripts/drop.rs2:41"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/drop.rs2:41"
 sources = []
 
 [[interactions]]
 id = "rand_pickaxe_9_b-examine"
 element = "obj:rand_pickaxe_9_b"
 action = "Examine (held, option 10)"
-outcome = "Shows the examine text \"A pickaxe for mining.\"."
-sources = ["c.rand_pickaxe_9_b"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
+sources = []
 
 [[interactions]]
 id = "rand_pickaxe_9_b-take"
@@ -3538,10 +4112,11 @@ impl = "content/647/scripts/player/scripts/pickup.rs2:6"
 id = "rand_pickaxe_9_b-gexamine"
 element = "obj:rand_pickaxe_9_b"
 action = "Examine (ground)"
-outcome = "Shows the examine text \"A pickaxe for mining.\"."
-sources = ["c.rand_pickaxe_9_b"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "rs-engine/src/handlers/opobj.rs:97"
+sources = []
 
 [[interactions]]
 id = "rand_pickaxe_9_b-worn-1"
@@ -3556,10 +4131,11 @@ impl = "content/647/scripts/player/scripts/equip.rs2:40"
 id = "rand_pickaxe_9_b-worn-10"
 element = "obj:rand_pickaxe_9_b"
 action = "worn Examine (equipment tab, righthand)"
-outcome = "Shows the examine text \"A pickaxe for mining.\"."
-sources = ["c.rand_pickaxe_9_b"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
+sources = []
 
 [[interactions]]
 id = "rand_pickaxe_9_b-use-default"
@@ -3588,8 +4164,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -3599,8 +4175,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -3610,8 +4186,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -3620,8 +4196,8 @@ element = "obj:rand_pickaxe_8"
 action = "opheld3 Bind"
 outcome = "unknown"
 status = "unknown"
-impl_gap = "no [opheld3,rand_pickaxe_8] or [opheld3,_category] handler; the client shows 'Bind' and the engine does nothing (rs-engine/src/handlers/opheld.rs:228)"
 needs = "a 2011 source for this outcome"
+impl_gap = "no [opheld3,rand_pickaxe_8] or [opheld3,_category] handler; the client shows 'Bind' and the engine does nothing (rs-engine/src/handlers/opheld.rs:228)"
 sources = []
 
 [[interactions]]
@@ -3629,8 +4205,9 @@ id = "rand_pickaxe_8-examine-2"
 element = "obj:rand_pickaxe_8"
 action = "Examine (held, option 10)"
 outcome = "Shows the examine text \"A pickaxe for mining.\"."
-sources = ["c.rand_pickaxe_8"]
-status = "settled"
+sources = ["w.rand_pickaxe_8"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -3647,8 +4224,9 @@ id = "rand_pickaxe_8-gexamine"
 element = "obj:rand_pickaxe_8"
 action = "Examine (ground)"
 outcome = "Shows the examine text \"A pickaxe for mining.\"."
-sources = ["c.rand_pickaxe_8"]
-status = "settled"
+sources = ["w.rand_pickaxe_8"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -3665,8 +4243,9 @@ id = "rand_pickaxe_8-worn-10"
 element = "obj:rand_pickaxe_8"
 action = "worn Examine (equipment tab, righthand)"
 outcome = "Shows the examine text \"A pickaxe for mining.\"."
-sources = ["c.rand_pickaxe_8"]
-status = "settled"
+sources = ["w.rand_pickaxe_8"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]
@@ -3696,8 +4275,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -3707,8 +4286,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -3718,8 +4297,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -3749,18 +4328,19 @@ action = "opheld5 Destroy, confirm No"
 outcome = "unknown"
 status = "unknown"
 note = "ours: interface closes, item kept"
-impl = "content/647/scripts/player/scripts/drop.rs2:41"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/drop.rs2:41"
 sources = []
 
 [[interactions]]
 id = "rand_pickaxe_8_b-examine"
 element = "obj:rand_pickaxe_8_b"
 action = "Examine (held, option 10)"
-outcome = "Shows the examine text \"A pickaxe for mining.\"."
-sources = ["c.rand_pickaxe_8_b"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
+sources = []
 
 [[interactions]]
 id = "rand_pickaxe_8_b-take"
@@ -3775,10 +4355,11 @@ impl = "content/647/scripts/player/scripts/pickup.rs2:6"
 id = "rand_pickaxe_8_b-gexamine"
 element = "obj:rand_pickaxe_8_b"
 action = "Examine (ground)"
-outcome = "Shows the examine text \"A pickaxe for mining.\"."
-sources = ["c.rand_pickaxe_8_b"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "rs-engine/src/handlers/opobj.rs:97"
+sources = []
 
 [[interactions]]
 id = "rand_pickaxe_8_b-worn-1"
@@ -3793,10 +4374,11 @@ impl = "content/647/scripts/player/scripts/equip.rs2:40"
 id = "rand_pickaxe_8_b-worn-10"
 element = "obj:rand_pickaxe_8_b"
 action = "worn Examine (equipment tab, righthand)"
-outcome = "Shows the examine text \"A pickaxe for mining.\"."
-sources = ["c.rand_pickaxe_8_b"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
+sources = []
 
 [[interactions]]
 id = "rand_pickaxe_8_b-use-default"
@@ -3825,8 +4407,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -3836,8 +4418,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -3847,8 +4429,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -3857,8 +4439,8 @@ element = "obj:rand_pickaxe_4"
 action = "opheld3 Bind"
 outcome = "unknown"
 status = "unknown"
-impl_gap = "no [opheld3,rand_pickaxe_4] or [opheld3,_category] handler; the client shows 'Bind' and the engine does nothing (rs-engine/src/handlers/opheld.rs:228)"
 needs = "a 2011 source for this outcome"
+impl_gap = "no [opheld3,rand_pickaxe_4] or [opheld3,_category] handler; the client shows 'Bind' and the engine does nothing (rs-engine/src/handlers/opheld.rs:228)"
 sources = []
 
 [[interactions]]
@@ -3866,8 +4448,9 @@ id = "rand_pickaxe_4-examine-2"
 element = "obj:rand_pickaxe_4"
 action = "Examine (held, option 10)"
 outcome = "Shows the examine text \"A pickaxe for mining.\"."
-sources = ["c.rand_pickaxe_4"]
-status = "settled"
+sources = ["w.rand_pickaxe_4"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -3884,8 +4467,9 @@ id = "rand_pickaxe_4-gexamine"
 element = "obj:rand_pickaxe_4"
 action = "Examine (ground)"
 outcome = "Shows the examine text \"A pickaxe for mining.\"."
-sources = ["c.rand_pickaxe_4"]
-status = "settled"
+sources = ["w.rand_pickaxe_4"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -3902,8 +4486,9 @@ id = "rand_pickaxe_4-worn-10"
 element = "obj:rand_pickaxe_4"
 action = "worn Examine (equipment tab, righthand)"
 outcome = "Shows the examine text \"A pickaxe for mining.\"."
-sources = ["c.rand_pickaxe_4"]
-status = "settled"
+sources = ["w.rand_pickaxe_4"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]
@@ -3933,8 +4518,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -3944,8 +4529,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -3955,8 +4540,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -3986,18 +4571,19 @@ action = "opheld5 Destroy, confirm No"
 outcome = "unknown"
 status = "unknown"
 note = "ours: interface closes, item kept"
-impl = "content/647/scripts/player/scripts/drop.rs2:41"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/drop.rs2:41"
 sources = []
 
 [[interactions]]
 id = "rand_pickaxe_4_b-examine"
 element = "obj:rand_pickaxe_4_b"
 action = "Examine (held, option 10)"
-outcome = "Shows the examine text \"A pickaxe for mining.\"."
-sources = ["c.rand_pickaxe_4_b"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
+sources = []
 
 [[interactions]]
 id = "rand_pickaxe_4_b-take"
@@ -4012,10 +4598,11 @@ impl = "content/647/scripts/player/scripts/pickup.rs2:6"
 id = "rand_pickaxe_4_b-gexamine"
 element = "obj:rand_pickaxe_4_b"
 action = "Examine (ground)"
-outcome = "Shows the examine text \"A pickaxe for mining.\"."
-sources = ["c.rand_pickaxe_4_b"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "rs-engine/src/handlers/opobj.rs:97"
+sources = []
 
 [[interactions]]
 id = "rand_pickaxe_4_b-worn-1"
@@ -4030,10 +4617,11 @@ impl = "content/647/scripts/player/scripts/equip.rs2:40"
 id = "rand_pickaxe_4_b-worn-10"
 element = "obj:rand_pickaxe_4_b"
 action = "worn Examine (equipment tab, righthand)"
-outcome = "Shows the examine text \"A pickaxe for mining.\"."
-sources = ["c.rand_pickaxe_4_b"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
+sources = []
 
 [[interactions]]
 id = "rand_pickaxe_4_b-use-default"
@@ -4062,8 +4650,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -4073,8 +4661,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -4084,8 +4672,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -4094,8 +4682,8 @@ element = "obj:rand_pickaxe_3"
 action = "opheld3 Bind"
 outcome = "unknown"
 status = "unknown"
-impl_gap = "no [opheld3,rand_pickaxe_3] or [opheld3,_category] handler; the client shows 'Bind' and the engine does nothing (rs-engine/src/handlers/opheld.rs:228)"
 needs = "a 2011 source for this outcome"
+impl_gap = "no [opheld3,rand_pickaxe_3] or [opheld3,_category] handler; the client shows 'Bind' and the engine does nothing (rs-engine/src/handlers/opheld.rs:228)"
 sources = []
 
 [[interactions]]
@@ -4103,8 +4691,9 @@ id = "rand_pickaxe_3-examine-2"
 element = "obj:rand_pickaxe_3"
 action = "Examine (held, option 10)"
 outcome = "Shows the examine text \"A pickaxe for mining.\"."
-sources = ["c.rand_pickaxe_3"]
-status = "settled"
+sources = ["w.rand_pickaxe_3"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -4121,8 +4710,9 @@ id = "rand_pickaxe_3-gexamine"
 element = "obj:rand_pickaxe_3"
 action = "Examine (ground)"
 outcome = "Shows the examine text \"A pickaxe for mining.\"."
-sources = ["c.rand_pickaxe_3"]
-status = "settled"
+sources = ["w.rand_pickaxe_3"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -4139,8 +4729,9 @@ id = "rand_pickaxe_3-worn-10"
 element = "obj:rand_pickaxe_3"
 action = "worn Examine (equipment tab, righthand)"
 outcome = "Shows the examine text \"A pickaxe for mining.\"."
-sources = ["c.rand_pickaxe_3"]
-status = "settled"
+sources = ["w.rand_pickaxe_3"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]
@@ -4170,8 +4761,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -4181,8 +4772,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -4192,8 +4783,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -4223,18 +4814,19 @@ action = "opheld5 Destroy, confirm No"
 outcome = "unknown"
 status = "unknown"
 note = "ours: interface closes, item kept"
-impl = "content/647/scripts/player/scripts/drop.rs2:41"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/drop.rs2:41"
 sources = []
 
 [[interactions]]
 id = "rand_pickaxe_3_b-examine"
 element = "obj:rand_pickaxe_3_b"
 action = "Examine (held, option 10)"
-outcome = "Shows the examine text \"A pickaxe for mining.\"."
-sources = ["c.rand_pickaxe_3_b"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
+sources = []
 
 [[interactions]]
 id = "rand_pickaxe_3_b-take"
@@ -4249,10 +4841,11 @@ impl = "content/647/scripts/player/scripts/pickup.rs2:6"
 id = "rand_pickaxe_3_b-gexamine"
 element = "obj:rand_pickaxe_3_b"
 action = "Examine (ground)"
-outcome = "Shows the examine text \"A pickaxe for mining.\"."
-sources = ["c.rand_pickaxe_3_b"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "rs-engine/src/handlers/opobj.rs:97"
+sources = []
 
 [[interactions]]
 id = "rand_pickaxe_3_b-worn-1"
@@ -4267,10 +4860,11 @@ impl = "content/647/scripts/player/scripts/equip.rs2:40"
 id = "rand_pickaxe_3_b-worn-10"
 element = "obj:rand_pickaxe_3_b"
 action = "worn Examine (equipment tab, righthand)"
-outcome = "Shows the examine text \"A pickaxe for mining.\"."
-sources = ["c.rand_pickaxe_3_b"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
+sources = []
 
 [[interactions]]
 id = "rand_pickaxe_3_b-use-default"
@@ -4299,8 +4893,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -4310,8 +4904,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -4321,8 +4915,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -4331,8 +4925,8 @@ element = "obj:rand_pickaxe_1"
 action = "opheld3 Bind"
 outcome = "unknown"
 status = "unknown"
-impl_gap = "no [opheld3,rand_pickaxe_1] or [opheld3,_category] handler; the client shows 'Bind' and the engine does nothing (rs-engine/src/handlers/opheld.rs:228)"
 needs = "a 2011 source for this outcome"
+impl_gap = "no [opheld3,rand_pickaxe_1] or [opheld3,_category] handler; the client shows 'Bind' and the engine does nothing (rs-engine/src/handlers/opheld.rs:228)"
 sources = []
 
 [[interactions]]
@@ -4340,8 +4934,9 @@ id = "rand_pickaxe_1-examine-2"
 element = "obj:rand_pickaxe_1"
 action = "Examine (held, option 10)"
 outcome = "Shows the examine text \"A pickaxe for mining.\"."
-sources = ["c.rand_pickaxe_1"]
-status = "settled"
+sources = ["w.rand_pickaxe_1"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -4358,8 +4953,9 @@ id = "rand_pickaxe_1-gexamine"
 element = "obj:rand_pickaxe_1"
 action = "Examine (ground)"
 outcome = "Shows the examine text \"A pickaxe for mining.\"."
-sources = ["c.rand_pickaxe_1"]
-status = "settled"
+sources = ["w.rand_pickaxe_1"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -4376,8 +4972,9 @@ id = "rand_pickaxe_1-worn-10"
 element = "obj:rand_pickaxe_1"
 action = "worn Examine (equipment tab, righthand)"
 outcome = "Shows the examine text \"A pickaxe for mining.\"."
-sources = ["c.rand_pickaxe_1"]
-status = "settled"
+sources = ["w.rand_pickaxe_1"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]
@@ -4407,8 +5004,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -4418,8 +5015,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -4429,8 +5026,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -4460,18 +5057,19 @@ action = "opheld5 Destroy, confirm No"
 outcome = "unknown"
 status = "unknown"
 note = "ours: interface closes, item kept"
-impl = "content/647/scripts/player/scripts/drop.rs2:41"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/drop.rs2:41"
 sources = []
 
 [[interactions]]
 id = "rand_pickaxe_1_b-examine"
 element = "obj:rand_pickaxe_1_b"
 action = "Examine (held, option 10)"
-outcome = "Shows the examine text \"A pickaxe for mining.\"."
-sources = ["c.rand_pickaxe_1_b"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
+sources = []
 
 [[interactions]]
 id = "rand_pickaxe_1_b-take"
@@ -4486,10 +5084,11 @@ impl = "content/647/scripts/player/scripts/pickup.rs2:6"
 id = "rand_pickaxe_1_b-gexamine"
 element = "obj:rand_pickaxe_1_b"
 action = "Examine (ground)"
-outcome = "Shows the examine text \"A pickaxe for mining.\"."
-sources = ["c.rand_pickaxe_1_b"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "rs-engine/src/handlers/opobj.rs:97"
+sources = []
 
 [[interactions]]
 id = "rand_pickaxe_1_b-worn-1"
@@ -4504,10 +5103,11 @@ impl = "content/647/scripts/player/scripts/equip.rs2:40"
 id = "rand_pickaxe_1_b-worn-10"
 element = "obj:rand_pickaxe_1_b"
 action = "worn Examine (equipment tab, righthand)"
-outcome = "Shows the examine text \"A pickaxe for mining.\"."
-sources = ["c.rand_pickaxe_1_b"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
+sources = []
 
 [[interactions]]
 id = "rand_pickaxe_1_b-use-default"
@@ -4536,8 +5136,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -4547,8 +5147,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -4558,8 +5158,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -4567,8 +5167,9 @@ id = "sc_pickaxe_1-examine-2"
 element = "obj:sc_pickaxe_1"
 action = "Examine (held, option 10)"
 outcome = "Shows the examine text \"The sacred clay has become hard enough to chip stone.\"."
-sources = ["c.sc_pickaxe_1"]
-status = "settled"
+sources = ["w.sc_pickaxe_1"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -4585,8 +5186,9 @@ id = "sc_pickaxe_1-gexamine"
 element = "obj:sc_pickaxe_1"
 action = "Examine (ground)"
 outcome = "Shows the examine text \"The sacred clay has become hard enough to chip stone.\"."
-sources = ["c.sc_pickaxe_1"]
-status = "settled"
+sources = ["w.sc_pickaxe_1"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -4603,8 +5205,9 @@ id = "sc_pickaxe_1-worn-10"
 element = "obj:sc_pickaxe_1"
 action = "worn Examine (equipment tab, righthand)"
 outcome = "Shows the examine text \"The sacred clay has become hard enough to chip stone.\"."
-sources = ["c.sc_pickaxe_1"]
-status = "settled"
+sources = ["w.sc_pickaxe_1"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]
@@ -4634,8 +5237,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -4645,8 +5248,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -4656,8 +5259,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -4665,8 +5268,9 @@ id = "sc_pickaxe_2-examine-2"
 element = "obj:sc_pickaxe_2"
 action = "Examine (held, option 10)"
 outcome = "Shows the examine text \"The sacred clay has become hard enough to chip stone.\"."
-sources = ["c.sc_pickaxe_2"]
-status = "settled"
+sources = ["w.sc_pickaxe_2"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -4683,8 +5287,9 @@ id = "sc_pickaxe_2-gexamine"
 element = "obj:sc_pickaxe_2"
 action = "Examine (ground)"
 outcome = "Shows the examine text \"The sacred clay has become hard enough to chip stone.\"."
-sources = ["c.sc_pickaxe_2"]
-status = "settled"
+sources = ["w.sc_pickaxe_2"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -4701,8 +5306,9 @@ id = "sc_pickaxe_2-worn-10"
 element = "obj:sc_pickaxe_2"
 action = "worn Examine (equipment tab, righthand)"
 outcome = "Shows the examine text \"The sacred clay has become hard enough to chip stone.\"."
-sources = ["c.sc_pickaxe_2"]
-status = "settled"
+sources = ["w.sc_pickaxe_2"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]
@@ -4732,8 +5338,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -4743,8 +5349,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -4754,8 +5360,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -4763,8 +5369,9 @@ id = "sc_pickaxe_3-examine-2"
 element = "obj:sc_pickaxe_3"
 action = "Examine (held, option 10)"
 outcome = "Shows the examine text \"The sacred clay has become hard enough to chip stone.\"."
-sources = ["c.sc_pickaxe_3"]
-status = "settled"
+sources = ["w.sc_pickaxe_3"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -4781,8 +5388,9 @@ id = "sc_pickaxe_3-gexamine"
 element = "obj:sc_pickaxe_3"
 action = "Examine (ground)"
 outcome = "Shows the examine text \"The sacred clay has become hard enough to chip stone.\"."
-sources = ["c.sc_pickaxe_3"]
-status = "settled"
+sources = ["w.sc_pickaxe_3"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -4799,8 +5407,9 @@ id = "sc_pickaxe_3-worn-10"
 element = "obj:sc_pickaxe_3"
 action = "worn Examine (equipment tab, righthand)"
 outcome = "Shows the examine text \"The sacred clay has become hard enough to chip stone.\"."
-sources = ["c.sc_pickaxe_3"]
-status = "settled"
+sources = ["w.sc_pickaxe_3"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]
@@ -4830,8 +5439,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -4841,8 +5450,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -4852,8 +5461,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -4861,8 +5470,9 @@ id = "sc_pickaxe_4-examine-2"
 element = "obj:sc_pickaxe_4"
 action = "Examine (held, option 10)"
 outcome = "Shows the examine text \"The sacred clay has become hard enough to chip stone.\"."
-sources = ["c.sc_pickaxe_4"]
-status = "settled"
+sources = ["w.sc_pickaxe_4"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -4879,8 +5489,9 @@ id = "sc_pickaxe_4-gexamine"
 element = "obj:sc_pickaxe_4"
 action = "Examine (ground)"
 outcome = "Shows the examine text \"The sacred clay has become hard enough to chip stone.\"."
-sources = ["c.sc_pickaxe_4"]
-status = "settled"
+sources = ["w.sc_pickaxe_4"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -4897,8 +5508,9 @@ id = "sc_pickaxe_4-worn-10"
 element = "obj:sc_pickaxe_4"
 action = "worn Examine (equipment tab, righthand)"
 outcome = "Shows the examine text \"The sacred clay has become hard enough to chip stone.\"."
-sources = ["c.sc_pickaxe_4"]
-status = "settled"
+sources = ["w.sc_pickaxe_4"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]
@@ -4928,8 +5540,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -4939,8 +5551,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -4950,8 +5562,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -4959,8 +5571,9 @@ id = "sc_pickaxe_5-examine-2"
 element = "obj:sc_pickaxe_5"
 action = "Examine (held, option 10)"
 outcome = "Shows the examine text \"The sacred clay has become hard enough to chip stone.\"."
-sources = ["c.sc_pickaxe_5"]
-status = "settled"
+sources = ["w.sc_pickaxe_5"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -4977,8 +5590,9 @@ id = "sc_pickaxe_5-gexamine"
 element = "obj:sc_pickaxe_5"
 action = "Examine (ground)"
 outcome = "Shows the examine text \"The sacred clay has become hard enough to chip stone.\"."
-sources = ["c.sc_pickaxe_5"]
-status = "settled"
+sources = ["w.sc_pickaxe_5"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -4995,8 +5609,9 @@ id = "sc_pickaxe_5-worn-10"
 element = "obj:sc_pickaxe_5"
 action = "worn Examine (equipment tab, righthand)"
 outcome = "Shows the examine text \"The sacred clay has become hard enough to chip stone.\"."
-sources = ["c.sc_pickaxe_5"]
-status = "settled"
+sources = ["w.sc_pickaxe_5"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]
@@ -5026,8 +5641,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -5037,8 +5652,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -5048,8 +5663,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -5058,8 +5673,8 @@ element = "obj:rand_pickaxe_11"
 action = "opheld3 Bind"
 outcome = "unknown"
 status = "unknown"
-impl_gap = "no [opheld3,rand_pickaxe_11] or [opheld3,_category] handler; the client shows 'Bind' and the engine does nothing (rs-engine/src/handlers/opheld.rs:228)"
 needs = "a 2011 source for this outcome"
+impl_gap = "no [opheld3,rand_pickaxe_11] or [opheld3,_category] handler; the client shows 'Bind' and the engine does nothing (rs-engine/src/handlers/opheld.rs:228)"
 sources = []
 
 [[interactions]]
@@ -5067,8 +5682,9 @@ id = "rand_pickaxe_11-examine-2"
 element = "obj:rand_pickaxe_11"
 action = "Examine (held, option 10)"
 outcome = "Shows the examine text \"A pickaxe for mining.\"."
-sources = ["c.rand_pickaxe_11"]
-status = "settled"
+sources = ["w.rand_pickaxe_11"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -5085,8 +5701,9 @@ id = "rand_pickaxe_11-gexamine"
 element = "obj:rand_pickaxe_11"
 action = "Examine (ground)"
 outcome = "Shows the examine text \"A pickaxe for mining.\"."
-sources = ["c.rand_pickaxe_11"]
-status = "settled"
+sources = ["w.rand_pickaxe_11"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -5103,8 +5720,9 @@ id = "rand_pickaxe_11-worn-10"
 element = "obj:rand_pickaxe_11"
 action = "worn Examine (equipment tab, righthand)"
 outcome = "Shows the examine text \"A pickaxe for mining.\"."
-sources = ["c.rand_pickaxe_11"]
-status = "settled"
+sources = ["w.rand_pickaxe_11"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]
@@ -5134,8 +5752,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -5145,8 +5763,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -5156,8 +5774,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -5187,18 +5805,19 @@ action = "opheld5 Destroy, confirm No"
 outcome = "unknown"
 status = "unknown"
 note = "ours: interface closes, item kept"
-impl = "content/647/scripts/player/scripts/drop.rs2:41"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/drop.rs2:41"
 sources = []
 
 [[interactions]]
 id = "rand_pickaxe_11_b-examine"
 element = "obj:rand_pickaxe_11_b"
 action = "Examine (held, option 10)"
-outcome = "Shows the examine text \"A pickaxe for mining.\"."
-sources = ["c.rand_pickaxe_11_b"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
+sources = []
 
 [[interactions]]
 id = "rand_pickaxe_11_b-take"
@@ -5213,10 +5832,11 @@ impl = "content/647/scripts/player/scripts/pickup.rs2:6"
 id = "rand_pickaxe_11_b-gexamine"
 element = "obj:rand_pickaxe_11_b"
 action = "Examine (ground)"
-outcome = "Shows the examine text \"A pickaxe for mining.\"."
-sources = ["c.rand_pickaxe_11_b"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "rs-engine/src/handlers/opobj.rs:97"
+sources = []
 
 [[interactions]]
 id = "rand_pickaxe_11_b-worn-1"
@@ -5231,10 +5851,11 @@ impl = "content/647/scripts/player/scripts/equip.rs2:40"
 id = "rand_pickaxe_11_b-worn-10"
 element = "obj:rand_pickaxe_11_b"
 action = "worn Examine (equipment tab, righthand)"
-outcome = "Shows the examine text \"A pickaxe for mining.\"."
-sources = ["c.rand_pickaxe_11_b"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
+sources = []
 
 [[interactions]]
 id = "rand_pickaxe_11_b-use-default"
@@ -5263,8 +5884,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -5274,8 +5895,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -5285,8 +5906,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -5295,8 +5916,8 @@ element = "obj:rand_pickaxe_10"
 action = "opheld3 Bind"
 outcome = "unknown"
 status = "unknown"
-impl_gap = "no [opheld3,rand_pickaxe_10] or [opheld3,_category] handler; the client shows 'Bind' and the engine does nothing (rs-engine/src/handlers/opheld.rs:228)"
 needs = "a 2011 source for this outcome"
+impl_gap = "no [opheld3,rand_pickaxe_10] or [opheld3,_category] handler; the client shows 'Bind' and the engine does nothing (rs-engine/src/handlers/opheld.rs:228)"
 sources = []
 
 [[interactions]]
@@ -5304,8 +5925,9 @@ id = "rand_pickaxe_10-examine-2"
 element = "obj:rand_pickaxe_10"
 action = "Examine (held, option 10)"
 outcome = "Shows the examine text \"A pickaxe for mining.\"."
-sources = ["c.rand_pickaxe_10"]
-status = "settled"
+sources = ["w.rand_pickaxe_10"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -5322,8 +5944,9 @@ id = "rand_pickaxe_10-gexamine"
 element = "obj:rand_pickaxe_10"
 action = "Examine (ground)"
 outcome = "Shows the examine text \"A pickaxe for mining.\"."
-sources = ["c.rand_pickaxe_10"]
-status = "settled"
+sources = ["w.rand_pickaxe_10"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -5340,8 +5963,9 @@ id = "rand_pickaxe_10-worn-10"
 element = "obj:rand_pickaxe_10"
 action = "worn Examine (equipment tab, righthand)"
 outcome = "Shows the examine text \"A pickaxe for mining.\"."
-sources = ["c.rand_pickaxe_10"]
-status = "settled"
+sources = ["w.rand_pickaxe_10"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]
@@ -5371,8 +5995,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -5382,8 +6006,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -5393,8 +6017,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -5424,18 +6048,19 @@ action = "opheld5 Destroy, confirm No"
 outcome = "unknown"
 status = "unknown"
 note = "ours: interface closes, item kept"
-impl = "content/647/scripts/player/scripts/drop.rs2:41"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/drop.rs2:41"
 sources = []
 
 [[interactions]]
 id = "rand_pickaxe_10_b-examine"
 element = "obj:rand_pickaxe_10_b"
 action = "Examine (held, option 10)"
-outcome = "Shows the examine text \"A pickaxe for mining.\"."
-sources = ["c.rand_pickaxe_10_b"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
+sources = []
 
 [[interactions]]
 id = "rand_pickaxe_10_b-take"
@@ -5450,10 +6075,11 @@ impl = "content/647/scripts/player/scripts/pickup.rs2:6"
 id = "rand_pickaxe_10_b-gexamine"
 element = "obj:rand_pickaxe_10_b"
 action = "Examine (ground)"
-outcome = "Shows the examine text \"A pickaxe for mining.\"."
-sources = ["c.rand_pickaxe_10_b"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "rs-engine/src/handlers/opobj.rs:97"
+sources = []
 
 [[interactions]]
 id = "rand_pickaxe_10_b-worn-1"
@@ -5468,10 +6094,11 @@ impl = "content/647/scripts/player/scripts/equip.rs2:40"
 id = "rand_pickaxe_10_b-worn-10"
 element = "obj:rand_pickaxe_10_b"
 action = "worn Examine (equipment tab, righthand)"
-outcome = "Shows the examine text \"A pickaxe for mining.\"."
-sources = ["c.rand_pickaxe_10_b"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
+sources = []
 
 [[interactions]]
 id = "rand_pickaxe_10_b-use-default"
@@ -5500,8 +6127,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -5511,8 +6138,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -5522,8 +6149,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -5532,8 +6159,8 @@ element = "obj:sc_reward_pickaxe"
 action = "opheld3 Count-charges"
 outcome = "unknown"
 status = "unknown"
-impl_gap = "no [opheld3,sc_reward_pickaxe] or [opheld3,_category] handler; the client shows 'Count-charges' and the engine does nothing (rs-engine/src/handlers/opheld.rs:228)"
 needs = "a 2011 source for this outcome"
+impl_gap = "no [opheld3,sc_reward_pickaxe] or [opheld3,_category] handler; the client shows 'Count-charges' and the engine does nothing (rs-engine/src/handlers/opheld.rs:228)"
 sources = []
 
 [[interactions]]
@@ -5542,8 +6169,8 @@ element = "obj:sc_reward_pickaxe"
 action = "opheld4 Revert"
 outcome = "unknown"
 status = "unknown"
-impl_gap = "no [opheld4,sc_reward_pickaxe] or [opheld4,_category] handler; the client shows 'Revert' and the engine does nothing (rs-engine/src/handlers/opheld.rs:228)"
 needs = "a 2011 source for this outcome"
+impl_gap = "no [opheld4,sc_reward_pickaxe] or [opheld4,_category] handler; the client shows 'Revert' and the engine does nothing (rs-engine/src/handlers/opheld.rs:228)"
 sources = []
 
 [[interactions]]
@@ -5551,8 +6178,9 @@ id = "sc_reward_pickaxe-examine-2"
 element = "obj:sc_reward_pickaxe"
 action = "Examine (held, option 10)"
 outcome = "Shows the examine text \"Your sacred clay tool has transformed into a pickaxe.\"."
-sources = ["c.sc_reward_pickaxe"]
-status = "settled"
+sources = ["w.sc_reward_pickaxe"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -5569,8 +6197,9 @@ id = "sc_reward_pickaxe-gexamine"
 element = "obj:sc_reward_pickaxe"
 action = "Examine (ground)"
 outcome = "Shows the examine text \"Your sacred clay tool has transformed into a pickaxe.\"."
-sources = ["c.sc_reward_pickaxe"]
-status = "settled"
+sources = ["w.sc_reward_pickaxe"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -5587,8 +6216,9 @@ id = "sc_reward_pickaxe-worn-10"
 element = "obj:sc_reward_pickaxe"
 action = "worn Examine (equipment tab, righthand)"
 outcome = "Shows the examine text \"Your sacred clay tool has transformed into a pickaxe.\"."
-sources = ["c.sc_reward_pickaxe"]
-status = "settled"
+sources = ["w.sc_reward_pickaxe"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]
@@ -5618,8 +6248,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -5629,8 +6259,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -5640,8 +6270,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -5650,8 +6280,8 @@ element = "obj:sc_reward_volatile_pickaxe"
 action = "opheld3 Count-charges"
 outcome = "unknown"
 status = "unknown"
-impl_gap = "no [opheld3,sc_reward_volatile_pickaxe] or [opheld3,_category] handler; the client shows 'Count-charges' and the engine does nothing (rs-engine/src/handlers/opheld.rs:228)"
 needs = "a 2011 source for this outcome"
+impl_gap = "no [opheld3,sc_reward_volatile_pickaxe] or [opheld3,_category] handler; the client shows 'Count-charges' and the engine does nothing (rs-engine/src/handlers/opheld.rs:228)"
 sources = []
 
 [[interactions]]
@@ -5660,8 +6290,8 @@ element = "obj:sc_reward_volatile_pickaxe"
 action = "opheld4 Revert"
 outcome = "unknown"
 status = "unknown"
-impl_gap = "no [opheld4,sc_reward_volatile_pickaxe] or [opheld4,_category] handler; the client shows 'Revert' and the engine does nothing (rs-engine/src/handlers/opheld.rs:228)"
 needs = "a 2011 source for this outcome"
+impl_gap = "no [opheld4,sc_reward_volatile_pickaxe] or [opheld4,_category] handler; the client shows 'Revert' and the engine does nothing (rs-engine/src/handlers/opheld.rs:228)"
 sources = []
 
 [[interactions]]
@@ -5669,8 +6299,9 @@ id = "sc_reward_volatile_pickaxe-examine-2"
 element = "obj:sc_reward_volatile_pickaxe"
 action = "Examine (held, option 10)"
 outcome = "Shows the examine text \"Your volatile tool wants to mine some rocks.\"."
-sources = ["c.sc_reward_volatile_pickaxe"]
-status = "settled"
+sources = ["w.sc_reward_volatile_pickaxe"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -5687,8 +6318,9 @@ id = "sc_reward_volatile_pickaxe-gexamine"
 element = "obj:sc_reward_volatile_pickaxe"
 action = "Examine (ground)"
 outcome = "Shows the examine text \"Your volatile tool wants to mine some rocks.\"."
-sources = ["c.sc_reward_volatile_pickaxe"]
-status = "settled"
+sources = ["w.sc_reward_volatile_pickaxe"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -5705,8 +6337,9 @@ id = "sc_reward_volatile_pickaxe-worn-10"
 element = "obj:sc_reward_volatile_pickaxe"
 action = "worn Examine (equipment tab, righthand)"
 outcome = "Shows the examine text \"Your volatile tool wants to mine some rocks.\"."
-sources = ["c.sc_reward_volatile_pickaxe"]
-status = "settled"
+sources = ["w.sc_reward_volatile_pickaxe"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]
@@ -5736,8 +6369,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -5747,8 +6380,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -5758,8 +6391,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -5768,8 +6401,8 @@ element = "obj:rand_pickaxe_6"
 action = "opheld3 Bind"
 outcome = "unknown"
 status = "unknown"
-impl_gap = "no [opheld3,rand_pickaxe_6] or [opheld3,_category] handler; the client shows 'Bind' and the engine does nothing (rs-engine/src/handlers/opheld.rs:228)"
 needs = "a 2011 source for this outcome"
+impl_gap = "no [opheld3,rand_pickaxe_6] or [opheld3,_category] handler; the client shows 'Bind' and the engine does nothing (rs-engine/src/handlers/opheld.rs:228)"
 sources = []
 
 [[interactions]]
@@ -5777,8 +6410,9 @@ id = "rand_pickaxe_6-examine-2"
 element = "obj:rand_pickaxe_6"
 action = "Examine (held, option 10)"
 outcome = "Shows the examine text \"A pickaxe for mining.\"."
-sources = ["c.rand_pickaxe_6"]
-status = "settled"
+sources = ["w.rand_pickaxe_6"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
 
 [[interactions]]
@@ -5795,8 +6429,9 @@ id = "rand_pickaxe_6-gexamine"
 element = "obj:rand_pickaxe_6"
 action = "Examine (ground)"
 outcome = "Shows the examine text \"A pickaxe for mining.\"."
-sources = ["c.rand_pickaxe_6"]
-status = "settled"
+sources = ["w.rand_pickaxe_6"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "rs-engine/src/handlers/opobj.rs:97"
 
 [[interactions]]
@@ -5813,8 +6448,9 @@ id = "rand_pickaxe_6-worn-10"
 element = "obj:rand_pickaxe_6"
 action = "worn Examine (equipment tab, righthand)"
 outcome = "Shows the examine text \"A pickaxe for mining.\"."
-sources = ["c.rand_pickaxe_6"]
-status = "settled"
+sources = ["w.rand_pickaxe_6"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
 
 [[interactions]]
@@ -5844,8 +6480,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You feel it would be cheating to hold anything other than a gnomeball on the\""
-impl = "content/647/scripts/player/scripts/equip.rs2:81"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:81"
 sources = []
 
 [[interactions]]
@@ -5855,8 +6491,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & (oc_wearpos($obj) = ^wearpo
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"gnomeball pitch\""
-impl = "content/647/scripts/player/scripts/equip.rs2:82"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:82"
 sources = []
 
 [[interactions]]
@@ -5866,8 +6502,8 @@ action = "opheld2 Wield when p_finduid(uid) = true & ~try_equip($slot) = false"
 outcome = "unknown"
 status = "unknown"
 note = "ours: mes \"You don't have enough free space to do that.\""
-impl = "content/647/scripts/player/scripts/equip.rs2:92"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/equip.rs2:92"
 sources = []
 
 [[interactions]]
@@ -5897,18 +6533,19 @@ action = "opheld5 Destroy, confirm No"
 outcome = "unknown"
 status = "unknown"
 note = "ours: interface closes, item kept"
-impl = "content/647/scripts/player/scripts/drop.rs2:41"
 needs = "a 2011 source for this outcome"
+impl = "content/647/scripts/player/scripts/drop.rs2:41"
 sources = []
 
 [[interactions]]
 id = "rand_pickaxe_6_b-examine"
 element = "obj:rand_pickaxe_6_b"
 action = "Examine (held, option 10)"
-outcome = "Shows the examine text \"A pickaxe for mining.\"."
-sources = ["c.rand_pickaxe_6_b"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "content/647/scripts/player/scripts/inventory.rs2:18"
+sources = []
 
 [[interactions]]
 id = "rand_pickaxe_6_b-take"
@@ -5923,10 +6560,11 @@ impl = "content/647/scripts/player/scripts/pickup.rs2:6"
 id = "rand_pickaxe_6_b-gexamine"
 element = "obj:rand_pickaxe_6_b"
 action = "Examine (ground)"
-outcome = "Shows the examine text \"A pickaxe for mining.\"."
-sources = ["c.rand_pickaxe_6_b"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "rs-engine/src/handlers/opobj.rs:97"
+sources = []
 
 [[interactions]]
 id = "rand_pickaxe_6_b-worn-1"
@@ -5941,10 +6579,11 @@ impl = "content/647/scripts/player/scripts/equip.rs2:40"
 id = "rand_pickaxe_6_b-worn-10"
 element = "obj:rand_pickaxe_6_b"
 action = "worn Examine (equipment tab, righthand)"
-outcome = "Shows the examine text \"A pickaxe for mining.\"."
-sources = ["c.rand_pickaxe_6_b"]
-status = "settled"
+outcome = "unknown"
+status = "unknown"
+needs = "a 2011 source for this outcome"
 impl = "content/647/scripts/player/scripts/equip.rs2:41"
+sources = []
 
 [[interactions]]
 id = "rand_pickaxe_6_b-use-default"

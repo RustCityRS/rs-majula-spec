@@ -143,72 +143,106 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Renegade Knight after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "renegade_knight-identity"
 section = "identity"
-claim = "name 'Renegade Knight'; examine 'He isn't very friendly.'; ops: 2=Attack; size 1; respawn 500 ticks; huntmode cowardly; huntrange 1"
+claim = "name 'Renegade Knight'; ops: 2=Attack; size 1"
 sources = ["c-renegade_knight"]
 status = "settled"
+
+[[facts]]
+id = "renegade_knight-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): respawn 500 ticks; huntmode cowardly; huntrange 1"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "renegade_knight-examine"
+section = "identity"
+claim = "Examine text \"He isn't very friendly.\"."
+sources = ["wiki-renegade-knight"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "renegade_knight-combat"
 section = "combat"
-claim = "level 37; hitpoints 470; attack 28; defence 28; strength 28; attackbonus 20; strengthbonus 16; stabdefence 99; slashdefence 82; crushdefence 62; damagetype ^slash_style"
+claim = "level 37; attackbonus 20; strengthbonus 16; stabdefence 99; slashdefence 82; crushdefence 62"
 sources = ["c-renegade_knight"]
 status = "settled"
 
 [[facts]]
-id = "renegade_knight-lp-conflict"
+id = "renegade_knight-lp"
 section = "combat"
-claim = "life points of renegade_knight"
-status = "conflict"
+claim = "Life points 490."
+sources = ["wiki-renegade-knight"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 470; the 2011 wiki Renegade Knight lists LP 490."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "renegade_knight-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 28; defence 28; strength 28; damagetype ^slash_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 470"
-sources = ["c-renegade_knight"]
-[[facts.alternatives]]
-claim = "2011 wiki Renegade Knight lists LP 490"
-sources = ["wiki-renegade-knight"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 470"
-sources = ["c-renegade_knight"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Renegade Knight lists LP 490"
-sources = ["wiki-renegade-knight"]
 
 [[facts]]
 id = "renegade_knight-anims"
 section = "animations"
-claim = "bas bas_237; attack_anim human_unarmedpunch; defend_anim human_sword_def; attack_sound farmersfork_stab; defend_sound blade4"
+claim = "bas bas_237"
 sources = ["c-renegade_knight"]
 status = "settled"
+
+[[facts]]
+id = "renegade_knight-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_unarmedpunch; defend_anim human_sword_def; attack_sound farmersfork_stab; defend_sound blade4"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "renegade_knight-spawns"
 section = "spawns"
-claim = "no spawn of renegade_knight in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-renegade_knight"]
-status = "settled"
+claim = "Where renegade_knight spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of renegade_knight in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "kr_keep_knight-identity"
 section = "identity"
-claim = "name 'Renegade knight'; examine 'He isn't very friendly.'; ops: none; size 1"
+claim = "name 'Renegade knight'; ops: none; size 1"
 sources = ["c-kr_keep_knight"]
 status = "settled"
 
 [[facts]]
+id = "kr_keep_knight-examine"
+section = "identity"
+claim = "Examine text \"He isn't very friendly.\"."
+sources = ["wiki-renegade-knight"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "kr_keep_knight-spawns"
 section = "spawns"
-claim = "18 spawn(s) in maps/n*.jm2 (level x,z): L0 1692,4252; L0 1693,4254; L0 1699,4254; L0 1901,4271; L0 1909,4271; L0 2766,3397; L0 2767,3399; L0 2773,3399; L1 1692,4261; L1 1693,4255; L1 1696,4251; L1 1697,4257; L1 1700,4260; L1 2766,3406; L1 2767,3400; L1 2770,3396; L1 2771,3402; L1 2774,3405"
-sources = ["c-kr_keep_knight"]
-status = "settled"
+claim = "Where kr_keep_knight spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 18 spawn(s) in our maps/n*.jm2 (level x,z): L0 1692,4252; L0 1693,4254; L0 1699,4254; L0 1901,4271; L0 1909,4271; L0 2766,3397; L0 2767,3399; L0 2773,3399; L1 1692,4261; L1 1693,4255; L1 1696,4251; L1 1697,4257; L1 1700,4260; L1 2766,3406; L1 2767,3400; L1 2770,3396; L1 2771,3402; L1 2774,3405; rs-pack also packs the n group of square(s) 29_66 into the client maps archive (listed in pack/map.pack), and those group ids come from the 2011 cache index, but the text was committed in the 647 import and is not checked against the 2011 data"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "renegade_knight-op2"

@@ -217,7 +217,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Jelly after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -234,9 +234,18 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "jelly-identity"
 section = "identity"
-claim = "name 'Jelly'; examine 'Looks scared to see me.'; ops: 2=Attack; size 1"
+claim = "name 'Jelly'; ops: 2=Attack; size 1"
 sources = ["c-jelly"]
 status = "settled"
+
+[[facts]]
+id = "jelly-examine"
+section = "identity"
+claim = "Examine text \"Needs cream..... Wibbly. Wobbly... There's always room for jelly. Doesn't look so tough... Looks scared to see me.\"."
+sources = ["wiki-jelly"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"Looks scared to see me.\"; the 2011 wiki writes \"Needs cream..... Wibbly. Wobbly... There's always room for jelly. Doesn't look so tough... Looks scared to see me.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "jelly-void"
@@ -252,21 +261,40 @@ section = "animations"
 claim = "bas bas_12"
 sources = ["c-jelly"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1903; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1903; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1903 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "jelly-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1903; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1903; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1903 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "jelly-spawns"
 section = "spawns"
-claim = "9 spawn(s) in maps/n*.jm2 (level x,z): L0 2699,10029; L0 3269,5529; L0 3270,5536; L0 3272,5511; L0 3273,5454; L0 3278,5444; L0 3278,5518; L0 3278,5536; L0 3281,5449"
-sources = ["c-jelly"]
-status = "settled"
+claim = "Where jelly spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 9 spawn(s) in our maps/n*.jm2 (level x,z): L0 2699,10029; L0 3269,5529; L0 3270,5536; L0 3272,5511; L0 3273,5454; L0 3278,5444; L0 3278,5518; L0 3278,5536; L0 3281,5449"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "jelly_1638-identity"
 section = "identity"
-claim = "name 'Jelly'; examine 'Doesn't look so tough...'; ops: 2=Attack; size 1"
+claim = "name 'Jelly'; ops: 2=Attack; size 1"
 sources = ["c-jelly_1638"]
 status = "settled"
+
+[[facts]]
+id = "jelly_1638-examine"
+section = "identity"
+claim = "Examine text \"Needs cream..... Wibbly. Wobbly... There's always room for jelly. Doesn't look so tough... Looks scared to see me.\"."
+sources = ["wiki-jelly"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"Doesn't look so tough...\"; the 2011 wiki writes \"Needs cream..... Wibbly. Wobbly... There's always room for jelly. Doesn't look so tough... Looks scared to see me.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "jelly_1638-anims"
@@ -274,21 +302,40 @@ section = "animations"
 claim = "bas bas_12"
 sources = ["c-jelly_1638"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1903; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1903; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1903 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "jelly_1638-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1903; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1903; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1903 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "jelly_1638-spawns"
 section = "spawns"
-claim = "8 spawn(s) in maps/n*.jm2 (level x,z): L0 2701,10023; L0 2703,10031; L0 3273,5528; L0 3275,5514; L0 3278,5523; L0 3279,5453; L0 3279,5533; L0 3281,5461"
-sources = ["c-jelly_1638"]
-status = "settled"
+claim = "Where jelly_1638 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 8 spawn(s) in our maps/n*.jm2 (level x,z): L0 2701,10023; L0 2703,10031; L0 3273,5528; L0 3275,5514; L0 3278,5523; L0 3279,5453; L0 3279,5533; L0 3281,5461"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "jelly_1639-identity"
 section = "identity"
-claim = "name 'Jelly'; examine 'Wibbly.'; ops: 2=Attack; size 1"
+claim = "name 'Jelly'; ops: 2=Attack; size 1"
 sources = ["c-jelly_1639"]
 status = "settled"
+
+[[facts]]
+id = "jelly_1639-examine"
+section = "identity"
+claim = "Examine text \"Needs cream..... Wibbly. Wobbly... There's always room for jelly. Doesn't look so tough... Looks scared to see me.\"."
+sources = ["wiki-jelly"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"Wibbly.\"; the 2011 wiki writes \"Needs cream..... Wibbly. Wobbly... There's always room for jelly. Doesn't look so tough... Looks scared to see me.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "jelly_1639-anims"
@@ -296,21 +343,40 @@ section = "animations"
 claim = "bas bas_12"
 sources = ["c-jelly_1639"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1903; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1903; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1903 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "jelly_1639-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1903; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1903; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1903 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "jelly_1639-spawns"
 section = "spawns"
-claim = "8 spawn(s) in maps/n*.jm2 (level x,z): L0 2706,10029; L0 3267,5447; L0 3272,5444; L0 3275,5520; L0 3280,5456; L0 3280,5528; L0 3283,5454; L0 3283,5458"
-sources = ["c-jelly_1639"]
-status = "settled"
+claim = "Where jelly_1639 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 8 spawn(s) in our maps/n*.jm2 (level x,z): L0 2706,10029; L0 3267,5447; L0 3272,5444; L0 3275,5520; L0 3280,5456; L0 3280,5528; L0 3283,5454; L0 3283,5458"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "jelly_1640-identity"
 section = "identity"
-claim = "name 'Jelly'; examine 'There's always room for jelly.'; ops: 2=Attack; size 1"
+claim = "name 'Jelly'; ops: 2=Attack; size 1"
 sources = ["c-jelly_1640"]
 status = "settled"
+
+[[facts]]
+id = "jelly_1640-examine"
+section = "identity"
+claim = "Examine text \"Needs cream..... Wibbly. Wobbly... There's always room for jelly. Doesn't look so tough... Looks scared to see me.\"."
+sources = ["wiki-jelly"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"There's always room for jelly.\"; the 2011 wiki writes \"Needs cream..... Wibbly. Wobbly... There's always room for jelly. Doesn't look so tough... Looks scared to see me.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "jelly_1640-anims"
@@ -318,14 +384,24 @@ section = "animations"
 claim = "bas bas_12"
 sources = ["c-jelly_1640"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1903; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1903; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1903 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "jelly_1640-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1903; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1903; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1903 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "jelly_1640-spawns"
 section = "spawns"
-claim = "3 spawn(s) in maps/n*.jm2 (level x,z): L0 2708,10027; L0 2711,10029; L0 3270,5446"
-sources = ["c-jelly_1640"]
-status = "settled"
+claim = "Where jelly_1640 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 3 spawn(s) in our maps/n*.jm2 (level x,z): L0 2708,10027; L0 2711,10029; L0 3270,5446"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "slayer_jelly_5-identity"
@@ -335,19 +411,38 @@ sources = ["c-slayer_jelly_5"]
 status = "settled"
 
 [[facts]]
+id = "slayer_jelly_5-examine"
+section = "identity"
+claim = "Examine text \"Needs cream..... Wibbly. Wobbly... There's always room for jelly. Doesn't look so tough... Looks scared to see me.\"."
+sources = ["wiki-jelly"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "slayer_jelly_5-anims"
 section = "animations"
 claim = "bas bas_12"
 sources = ["c-slayer_jelly_5"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1903; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1903; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1903 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "slayer_jelly_5-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1903; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1903; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1903 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "slayer_jelly_5-spawns"
 section = "spawns"
-claim = "2 spawn(s) in maps/n*.jm2 (level x,z): L0 2701,10027; L0 2708,10024"
-sources = ["c-slayer_jelly_5"]
-status = "settled"
+claim = "Where slayer_jelly_5 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 2 spawn(s) in our maps/n*.jm2 (level x,z): L0 2701,10027; L0 2708,10024"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "slayer_jelly_6-identity"
@@ -357,19 +452,38 @@ sources = ["c-slayer_jelly_6"]
 status = "settled"
 
 [[facts]]
+id = "slayer_jelly_6-examine"
+section = "identity"
+claim = "Examine text \"Needs cream..... Wibbly. Wobbly... There's always room for jelly. Doesn't look so tough... Looks scared to see me.\"."
+sources = ["wiki-jelly"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "slayer_jelly_6-anims"
 section = "animations"
 claim = "bas bas_12"
 sources = ["c-slayer_jelly_6"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1903; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1903; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1903 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "slayer_jelly_6-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1903; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1903; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1903 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "slayer_jelly_6-spawns"
 section = "spawns"
-claim = "2 spawn(s) in maps/n*.jm2 (level x,z): L0 2703,10025; L0 2704,10028"
-sources = ["c-slayer_jelly_6"]
-status = "settled"
+claim = "Where slayer_jelly_6 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 2 spawn(s) in our maps/n*.jm2 (level x,z): L0 2703,10025; L0 2704,10028"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "jelly_7459-identity"
@@ -379,19 +493,38 @@ sources = ["c-jelly_7459"]
 status = "settled"
 
 [[facts]]
+id = "jelly_7459-examine"
+section = "identity"
+claim = "Examine text \"Needs cream..... Wibbly. Wobbly... There's always room for jelly. Doesn't look so tough... Looks scared to see me.\"."
+sources = ["wiki-jelly"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "jelly_7459-anims"
 section = "animations"
 claim = "bas bas_12"
 sources = ["c-jelly_7459"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1903; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1903; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1903 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "jelly_7459-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1903; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1903; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1903 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "jelly_7459-spawns"
 section = "spawns"
-claim = "6 spawn(s) in maps/n*.jm2 (level x,z): L0 2833,10342; L0 2837,10337; L0 2841,10315; L0 2843,10314; L0 2866,10323; L0 2870,10325"
-sources = ["c-jelly_7459"]
-status = "settled"
+claim = "Where jelly_7459 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 6 spawn(s) in our maps/n*.jm2 (level x,z): L0 2833,10342; L0 2837,10337; L0 2841,10315; L0 2843,10314; L0 2866,10323; L0 2870,10325"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "jelly_7460-identity"
@@ -401,19 +534,38 @@ sources = ["c-jelly_7460"]
 status = "settled"
 
 [[facts]]
+id = "jelly_7460-examine"
+section = "identity"
+claim = "Examine text \"Needs cream..... Wibbly. Wobbly... There's always room for jelly. Doesn't look so tough... Looks scared to see me.\"."
+sources = ["wiki-jelly"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "jelly_7460-anims"
 section = "animations"
 claim = "bas bas_12"
 sources = ["c-jelly_7460"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1903; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1903; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1903 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "jelly_7460-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1903; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1903; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1903 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "jelly_7460-spawns"
 section = "spawns"
-claim = "3 spawn(s) in maps/n*.jm2 (level x,z): L0 2835,10338; L0 2836,10341; L0 2867,10321"
-sources = ["c-jelly_7460"]
-status = "settled"
+claim = "Where jelly_7460 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 3 spawn(s) in our maps/n*.jm2 (level x,z): L0 2835,10338; L0 2836,10341; L0 2867,10321"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "jelly_8599-identity"
@@ -423,19 +575,38 @@ sources = ["c-jelly_8599"]
 status = "settled"
 
 [[facts]]
+id = "jelly_8599-examine"
+section = "identity"
+claim = "Examine text \"Needs cream..... Wibbly. Wobbly... There's always room for jelly. Doesn't look so tough... Looks scared to see me.\"."
+sources = ["wiki-jelly"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "jelly_8599-anims"
 section = "animations"
 claim = "bas bas_12"
 sources = ["c-jelly_8599"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1903; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1903; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1903 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "jelly_8599-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1903; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1903; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1903 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "jelly_8599-spawns"
 section = "spawns"
-claim = "24 spawn(s) in maps/n*.jm2 (level x,z): L0 1875,3207; L0 1878,3210; L0 1880,3206; L0 1882,3208; L0 1886,3207; L0 1891,3208; L0 1891,3251; L0 1892,3254; L0 1896,3250; L0 1897,3253; L0 1903,3250; L0 1903,3254; L0 3603,5383; L0 3606,5386; L0 3608,5382; L0 3610,5384; L0 3614,5383; L0 3619,5384; L0 3619,5427; L0 3620,5430; L0 3624,5426; L0 3625,5429; L0 3631,5426; L0 3631,5430"
-sources = ["c-jelly_8599"]
-status = "settled"
+claim = "Where jelly_8599 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 24 spawn(s) in our maps/n*.jm2 (level x,z): L0 1875,3207; L0 1878,3210; L0 1880,3206; L0 1882,3208; L0 1886,3207; L0 1891,3208; L0 1891,3251; L0 1892,3254; L0 1896,3250; L0 1897,3253; L0 1903,3250; L0 1903,3254; L0 3603,5383; L0 3606,5386; L0 3608,5382; L0 3610,5384; L0 3614,5383; L0 3619,5384; L0 3619,5427; L0 3620,5430; L0 3624,5426; L0 3625,5429; L0 3631,5426; L0 3631,5430; rs-pack also packs the n group of square(s) 29_50 into the client maps archive (listed in pack/map.pack), and those group ids come from the 2011 cache index, but the text was committed in the 647 import and is not checked against the 2011 data"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "jelly_8617-identity"
@@ -445,19 +616,38 @@ sources = ["c-jelly_8617"]
 status = "settled"
 
 [[facts]]
+id = "jelly_8617-examine"
+section = "identity"
+claim = "Examine text \"Needs cream..... Wibbly. Wobbly... There's always room for jelly. Doesn't look so tough... Looks scared to see me.\"."
+sources = ["wiki-jelly"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "jelly_8617-anims"
 section = "animations"
 claim = "bas bas_12"
 sources = ["c-jelly_8617"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1903; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1903; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1903 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "jelly_8617-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1903; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1903; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1903 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "jelly_8617-spawns"
 section = "spawns"
-claim = "no spawn of jelly_8617 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-jelly_8617"]
-status = "settled"
+claim = "Where jelly_8617 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of jelly_8617 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "jelly_10699-identity"
@@ -467,19 +657,38 @@ sources = ["c-jelly_10699"]
 status = "settled"
 
 [[facts]]
+id = "jelly_10699-examine"
+section = "identity"
+claim = "Examine text \"Needs cream..... Wibbly. Wobbly... There's always room for jelly. Doesn't look so tough... Looks scared to see me.\"."
+sources = ["wiki-jelly"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "jelly_10699-anims"
 section = "animations"
 claim = "bas bas_12"
 sources = ["c-jelly_10699"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1903; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1903; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1903 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "jelly_10699-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1903; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1903; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1903 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "jelly_10699-spawns"
 section = "spawns"
-claim = "no spawn of jelly_10699 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-jelly_10699"]
-status = "settled"
+claim = "Where jelly_10699 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of jelly_10699 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[interactions]]
 id = "jelly-op2"

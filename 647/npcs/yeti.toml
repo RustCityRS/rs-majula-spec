@@ -168,7 +168,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Yeti after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -185,52 +185,68 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "glomem_yeti_small_nvp-identity"
 section = "identity"
-claim = "name 'Yeti'; examine 'Aww, aren't the little ones cute?'; ops: 2=Attack; size 1"
+claim = "name 'Yeti'; ops: 2=Attack; size 1"
 sources = ["c-glomem_yeti_small_nvp"]
 status = "settled"
+
+[[facts]]
+id = "glomem_yeti_small_nvp-examine"
+section = "identity"
+claim = "Examine text \"Aww, aren't the littlest ones cute?\"."
+sources = ["wiki-yeti"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"Aww, aren't the little ones cute?\"; the 2011 wiki writes \"Aww, aren't the littlest ones cute?\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "glomem_yeti_small_nvp-combat"
 section = "combat"
-claim = "level 93; hitpoints 550; attack 48; defence 39; strength 60; damagetype ^crush_style"
+claim = "level 93"
 sources = ["c-glomem_yeti_small_nvp"]
 status = "settled"
 
 [[facts]]
-id = "glomem_yeti_small_nvp-lp-conflict"
+id = "glomem_yeti_small_nvp-lp"
 section = "combat"
-claim = "life points of glomem_yeti_small_nvp"
-status = "conflict"
+claim = "Life points 1200."
+sources = ["wiki-yeti"]
+status = "single"
+note = "IMPL BUG: 647 server config hitpoints is 550; the 2011 wiki Yeti lists LP 1200."
 needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "glomem_yeti_small_nvp-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 48; defence 39; strength 60; damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
 sources = []
-[[facts.alternatives]]
-claim = "cache hitpoints 550"
-sources = ["c-glomem_yeti_small_nvp"]
-[[facts.alternatives]]
-claim = "2011 wiki Yeti lists LP 1200"
-sources = ["wiki-yeti"]
-
-[[facts.alternatives]]
-claim = "cache hitpoints 550"
-sources = ["c-glomem_yeti_small_nvp"]
-
-[[facts.alternatives]]
-claim = "2011 wiki Yeti lists LP 1200"
-sources = ["wiki-yeti"]
 
 [[facts]]
 id = "glomem_yeti_small_nvp-anims"
 section = "animations"
-claim = "bas bas_402; attack_anim yeti_attack; defend_anim yeti_block; death_anim yeti_death; attack_sound giant_attack; defend_sound giant_hit; death_sound giant_death"
+claim = "bas bas_402"
 sources = ["c-glomem_yeti_small_nvp"]
 status = "settled"
 
 [[facts]]
+id = "glomem_yeti_small_nvp-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim yeti_attack; defend_anim yeti_block; death_anim yeti_death; attack_sound giant_attack; defend_sound giant_hit; death_sound giant_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
+
+[[facts]]
 id = "glomem_yeti_small_nvp-spawns"
 section = "spawns"
-claim = "5 spawn(s) in maps/n*.jm2 (level x,z): L0 3415,4394; L0 3425,4390; L0 3425,4403; L0 3436,4382; L0 3441,4397"
-sources = ["c-glomem_yeti_small_nvp"]
-status = "settled"
+claim = "Where glomem_yeti_small_nvp spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 5 spawn(s) in our maps/n*.jm2 (level x,z): L0 3415,4394; L0 3425,4390; L0 3425,4403; L0 3436,4382; L0 3441,4397"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "glomem_yeti_small_nvn-identity"
@@ -240,33 +256,72 @@ sources = ["c-glomem_yeti_small_nvn"]
 status = "settled"
 
 [[facts]]
+id = "glomem_yeti_small_nvn-examine"
+section = "identity"
+claim = "Examine text \"Aww, aren't the littlest ones cute?\"."
+sources = ["wiki-yeti"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "glomem_yeti_small_nvn-anims"
 section = "animations"
 claim = "bas bas_402"
 sources = ["c-glomem_yeti_small_nvn"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2416; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2416; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2416 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "glomem_yeti_small_nvn-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2416; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2416; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2416 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "glomem_yeti_small_nvn-spawns"
 section = "spawns"
-claim = "5 spawn(s) in maps/n*.jm2 (level x,z): L0 3419,4398; L0 3425,4382; L0 3432,4391; L0 3434,4402; L0 3441,4387"
-sources = ["c-glomem_yeti_small_nvn"]
-status = "settled"
+claim = "Where glomem_yeti_small_nvn spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 5 spawn(s) in our maps/n*.jm2 (level x,z): L0 3419,4398; L0 3425,4382; L0 3432,4391; L0 3434,4402; L0 3441,4387"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "motwl_yeti-identity"
 section = "identity"
-claim = "name 'Yeti'; ops: none; size 3; wander 0"
+claim = "name 'Yeti'; ops: none; size 3"
 sources = ["c-motwl_yeti"]
 status = "settled"
 
 [[facts]]
+id = "motwl_yeti-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "motwl_yeti-examine"
+section = "identity"
+claim = "Examine text \"Aww, aren't the littlest ones cute?\"."
+sources = ["wiki-yeti"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "motwl_yeti-spawns"
 section = "spawns"
-claim = "2 spawn(s) in maps/n*.jm2 (level x,z): L0 2023,5718; L0 2039,5718"
-sources = ["c-motwl_yeti"]
-status = "settled"
+claim = "Where motwl_yeti spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 2 spawn(s) in our maps/n*.jm2 (level x,z): L0 2023,5718; L0 2039,5718"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "glomem_yeti_small_nvp-op2"

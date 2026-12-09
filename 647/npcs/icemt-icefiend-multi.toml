@@ -42,15 +42,24 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of icemt icefiend multi after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "icemt_icefiend_multi-identity"
 section = "identity"
-claim = "unnamed (debugname icemt_icefiend_multi); examine 'A small ice demon.'; ops: 2=Attack; size 1; multinpc 0,icefiend_7714; multivar icemt_quest"
+claim = "unnamed (debugname icemt_icefiend_multi); ops: 2=Attack; size 1; multinpc 0,icefiend_7714; multivar icemt_quest"
 sources = ["c-icemt_icefiend_multi"]
 status = "settled"
+
+[[facts]]
+id = "icemt_icefiend_multi-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A small ice demon.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "icemt_icefiend_multi-anims"
@@ -58,14 +67,24 @@ section = "animations"
 claim = "bas bas_8"
 sources = ["c-icemt_icefiend_multi"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1727; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1727; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1727 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "icemt_icefiend_multi-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1727; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1727; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1727 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "icemt_icefiend_multi-spawns"
 section = "spawns"
-claim = "11 spawn(s) in maps/n*.jm2 (level x,z): L0 2995,3468; L0 2999,3473; L0 3001,3470; L0 3003,3483; L0 3003,3502; L0 3004,3496; L0 3005,3473; L0 3005,3480; L0 3005,3485; L0 3006,3468; L0 3006,3490"
-sources = ["c-icemt_icefiend_multi"]
-status = "settled"
+claim = "Where icemt_icefiend_multi spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 11 spawn(s) in our maps/n*.jm2 (level x,z): L0 2995,3468; L0 2999,3473; L0 3001,3470; L0 3003,3483; L0 3003,3502; L0 3004,3496; L0 3005,3473; L0 3005,3480; L0 3005,3485; L0 3006,3468; L0 3006,3490"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "icemt_icefiend_multi-op2"

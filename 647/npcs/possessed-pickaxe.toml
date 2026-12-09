@@ -161,7 +161,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Possessed pickaxe after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -178,9 +178,18 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "npc_842-identity"
 section = "identity"
-claim = "name 'Possessed pickaxe'; examine 'He looks a bit aggressive and rowdy.'; ops: 2=Attack; size 1"
+claim = "name 'Possessed pickaxe'; ops: 2=Attack; size 1"
 sources = ["c-npc_842"]
 status = "settled"
+
+[[facts]]
+id = "npc_842-examine"
+section = "identity"
+claim = "Examine text \"How does it move of its own accord?\"."
+sources = ["wiki-possessed-pickaxe"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"He looks a bit aggressive and rowdy.\"; the 2011 wiki writes \"How does it move of its own accord?\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "npc_842-anims"
@@ -188,21 +197,39 @@ section = "animations"
 claim = "bas bas_112"
 sources = ["c-npc_842"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 317; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 317; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 317 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "npc_842-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 317; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 317; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 317 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "npc_842-spawns"
 section = "spawns"
-claim = "no spawn of npc_842 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-npc_842"]
-status = "settled"
+claim = "Where npc_842 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of npc_842 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "possessed_pickaxe-identity"
 section = "identity"
-claim = "name 'Possessed pickaxe'; examine 'How does it move of its own accord?'; ops: 2=Attack; size 1"
+claim = "name 'Possessed pickaxe'; ops: 2=Attack; size 1"
 sources = ["c-possessed_pickaxe"]
 status = "settled"
+
+[[facts]]
+id = "possessed_pickaxe-examine"
+section = "identity"
+claim = "Examine text \"How does it move of its own accord?\"."
+sources = ["wiki-possessed-pickaxe"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "possessed_pickaxe-void"
@@ -218,21 +245,39 @@ section = "animations"
 claim = "bas bas_112"
 sources = ["c-possessed_pickaxe"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 317; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 317; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 317 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "possessed_pickaxe-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 317; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 317; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 317 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "possessed_pickaxe-spawns"
 section = "spawns"
-claim = "no spawn of possessed_pickaxe in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-possessed_pickaxe"]
-status = "settled"
+claim = "Where possessed_pickaxe spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of possessed_pickaxe in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "lotr_possessed_pickaxe-identity"
 section = "identity"
-claim = "name 'Possessed pickaxe'; examine 'How does it move of its own accord?'; ops: 2=Attack; size 1"
+claim = "name 'Possessed pickaxe'; ops: 2=Attack; size 1"
 sources = ["c-lotr_possessed_pickaxe"]
 status = "settled"
+
+[[facts]]
+id = "lotr_possessed_pickaxe-examine"
+section = "identity"
+claim = "Examine text \"How does it move of its own accord?\"."
+sources = ["wiki-possessed-pickaxe"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "lotr_possessed_pickaxe-anims"
@@ -240,14 +285,24 @@ section = "animations"
 claim = "bas bas_486"
 sources = ["c-lotr_possessed_pickaxe"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1300; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1300; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1300 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "lotr_possessed_pickaxe-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1300; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1300; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1300 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "lotr_possessed_pickaxe-spawns"
 section = "spawns"
-claim = "8 spawn(s) in maps/n*.jm2 (level x,z): L0 3174,5454; L0 3177,5452; L0 3177,5456; L0 3178,5450; L0 3186,5450; L0 3186,5456; L0 3187,5457; L0 3423,9658"
-sources = ["c-lotr_possessed_pickaxe"]
-status = "settled"
+claim = "Where lotr_possessed_pickaxe spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 8 spawn(s) in our maps/n*.jm2 (level x,z): L0 3174,5454; L0 3177,5452; L0 3177,5456; L0 3178,5450; L0 3186,5450; L0 3186,5456; L0 3187,5457; L0 3423,9658"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "npc_842-op2"

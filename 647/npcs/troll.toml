@@ -99,36 +99,83 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Troll after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "troll-identity"
 section = "identity"
-claim = "name 'Troll'; examine 'A hideously deformed creature.'; ops: 2=Attack; size 2; huntmode cowardly; huntrange 1"
+claim = "name 'Troll'; ops: 2=Attack; size 2"
 sources = ["c-troll"]
 status = "settled"
+
+[[facts]]
+id = "troll-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): huntmode cowardly; huntrange 1"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "troll-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A hideously deformed creature.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "troll-combat"
 section = "combat"
-claim = "level 69; hitpoints 900; attack 40; defence 40; strength 75; magic 0; ranged 0; attackbonus 20; strengthbonus 20; crushdefence 10; magicdefence 200; rangedefence 200; damagetype ^crush_style; attackrate 6"
+claim = "level 69; attackbonus 20; strengthbonus 20; crushdefence 10; magicdefence 200; rangedefence 200"
 sources = ["c-troll"]
 status = "settled"
+
+[[facts]]
+id = "troll-lp"
+section = "combat"
+claim = "Life points."
+status = "unknown"
+note = "647 server config (not a 2011 source): hitpoints 900"
+needs = "a 2011 source for this npc's life points"
+sources = []
+
+[[facts]]
+id = "troll-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 40; defence 40; strength 75; magic 0; ranged 0; damagetype ^crush_style; attackrate 6"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "troll-anims"
 section = "animations"
-claim = "bas bas_1717; attack_anim seq_13790; defend_anim seq_13787; death_anim seq_13785; attack_sound troll_attack; defend_sound troll_hit; death_sound troll_death"
+claim = "bas bas_1717"
 sources = ["c-troll"]
 status = "settled"
 
 [[facts]]
+id = "troll-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim seq_13790; defend_anim seq_13787; death_anim seq_13785; attack_sound troll_attack; defend_sound troll_hit; death_sound troll_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
+
+[[facts]]
 id = "troll-spawns"
 section = "spawns"
-claim = "no spawn of troll in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-troll"]
-status = "settled"
+claim = "Where troll spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of troll in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "poh_troll-identity"
@@ -143,126 +190,224 @@ section = "animations"
 claim = "bas bas_1717"
 sources = ["c-poh_troll"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2400; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2400; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2400 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "poh_troll-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2400; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2400; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2400 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "poh_troll-spawns"
 section = "spawns"
-claim = "no spawn of poh_troll in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-poh_troll"]
-status = "settled"
+claim = "Where poh_troll spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of poh_troll in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "ra4_troll_1-identity"
 section = "identity"
-claim = "name 'Troll'; examine 'Trollish.'; ops: none; size 2"
+claim = "name 'Troll'; ops: none; size 2"
 sources = ["c-ra4_troll_1"]
 status = "settled"
+
+[[facts]]
+id = "ra4_troll_1-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"Trollish.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "ra4_troll_1-spawns"
 section = "spawns"
-claim = "2 spawn(s) in maps/n*.jm2 (level x,z): L0 1547,5857; L0 1572,5857"
-sources = ["c-ra4_troll_1"]
-status = "settled"
+claim = "Where ra4_troll_1 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 2 spawn(s) in our maps/n*.jm2 (level x,z): L0 1547,5857; L0 1572,5857"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "ra4_troll_2-identity"
 section = "identity"
-claim = "name 'Troll'; examine 'Trollish.'; ops: none; size 2"
+claim = "name 'Troll'; ops: none; size 2"
 sources = ["c-ra4_troll_2"]
 status = "settled"
+
+[[facts]]
+id = "ra4_troll_2-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"Trollish.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "ra4_troll_2-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 1549,5854"
-sources = ["c-ra4_troll_2"]
-status = "settled"
+claim = "Where ra4_troll_2 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 1549,5854"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "ra4_troll_3-identity"
 section = "identity"
-claim = "name 'Troll'; examine 'Trollish.'; ops: none; size 2"
+claim = "name 'Troll'; ops: none; size 2"
 sources = ["c-ra4_troll_3"]
 status = "settled"
+
+[[facts]]
+id = "ra4_troll_3-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"Trollish.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "ra4_troll_3-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 1561,5861"
-sources = ["c-ra4_troll_3"]
-status = "settled"
+claim = "Where ra4_troll_3 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 1561,5861"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "ra4_troll_4-identity"
 section = "identity"
-claim = "name 'Troll'; examine 'Trollish.'; ops: none; size 2"
+claim = "name 'Troll'; ops: none; size 2"
 sources = ["c-ra4_troll_4"]
 status = "settled"
+
+[[facts]]
+id = "ra4_troll_4-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"Trollish.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "ra4_troll_4-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 1586,5855"
-sources = ["c-ra4_troll_4"]
-status = "settled"
+claim = "Where ra4_troll_4 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 1586,5855"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "ra4_troll_5-identity"
 section = "identity"
-claim = "name 'Troll'; examine 'Trollish.'; ops: none; size 2"
+claim = "name 'Troll'; ops: none; size 2"
 sources = ["c-ra4_troll_5"]
 status = "settled"
+
+[[facts]]
+id = "ra4_troll_5-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"Trollish.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "ra4_troll_5-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 1577,5834"
-sources = ["c-ra4_troll_5"]
-status = "settled"
+claim = "Where ra4_troll_5 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 1577,5834"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "ra4_troll_6-identity"
 section = "identity"
-claim = "name 'Troll'; examine 'Trollish.'; ops: none; size 2"
+claim = "name 'Troll'; ops: none; size 2"
 sources = ["c-ra4_troll_6"]
 status = "settled"
+
+[[facts]]
+id = "ra4_troll_6-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"Trollish.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "ra4_troll_6-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 1570,5848"
-sources = ["c-ra4_troll_6"]
-status = "settled"
+claim = "Where ra4_troll_6 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 1570,5848"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "ra4_troll_7-identity"
 section = "identity"
-claim = "name 'Troll'; examine 'Trollish.'; ops: none; size 2"
+claim = "name 'Troll'; ops: none; size 2"
 sources = ["c-ra4_troll_7"]
 status = "settled"
+
+[[facts]]
+id = "ra4_troll_7-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"Trollish.\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "ra4_troll_7-spawns"
 section = "spawns"
-claim = "2 spawn(s) in maps/n*.jm2 (level x,z): L0 1566,5835; L0 1587,5863"
-sources = ["c-ra4_troll_7"]
-status = "settled"
+claim = "Where ra4_troll_7 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 2 spawn(s) in our maps/n*.jm2 (level x,z): L0 1566,5835; L0 1587,5863"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "ra4_troll_chef-identity"
 section = "identity"
-claim = "name 'Troll'; examine 'Trollish.'; ops: none; size 2"
+claim = "name 'Troll'; ops: none; size 2"
 sources = ["c-ra4_troll_chef"]
 status = "settled"
 
 [[facts]]
+id = "ra4_troll_chef-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"Trollish.\""
+needs = "a 2011 source for the examine text"
+sources = []
+
+[[facts]]
 id = "ra4_troll_chef-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 1583,5867"
-sources = ["c-ra4_troll_chef"]
-status = "settled"
+claim = "Where ra4_troll_chef spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 1583,5867"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "troll-op2"

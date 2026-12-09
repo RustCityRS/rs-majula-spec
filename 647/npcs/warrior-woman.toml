@@ -159,7 +159,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Warrior woman after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -176,16 +176,52 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "warrior_woman-identity"
 section = "identity"
-claim = "name 'Warrior woman'; examine 'A woman, who is a warrior.'; ops: 2=Attack; size 1; respawn 100 ticks"
+claim = "name 'Warrior woman'; ops: 2=Attack; size 1"
 sources = ["c-warrior_woman"]
 status = "settled"
 
 [[facts]]
+id = "warrior_woman-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): respawn 100 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "warrior_woman-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A woman, who is a warrior.\"; the 2011 wiki Warrior woman lists 1 examine texts and none is this one: \"Not very fashion conscious./She's not so brave now!\""
+needs = "a 2011 source for the examine text"
+sources = []
+
+[[facts]]
 id = "warrior_woman-combat"
 section = "combat"
-claim = "level 24; hitpoints 200; attack 22; defence 22; strength 22; attackbonus 6; strengthbonus 7; stabdefence 40; slashdefence 41; crushdefence 37; magicdefence -10; rangedefence 38; damagetype ^stab_style"
+claim = "level 24; attackbonus 6; strengthbonus 7; stabdefence 40; slashdefence 41; crushdefence 37; magicdefence -10; rangedefence 38"
 sources = ["c-warrior_woman"]
 status = "settled"
+
+[[facts]]
+id = "warrior_woman-lp"
+section = "combat"
+claim = "Life points 200."
+sources = ["wiki-warrior-woman"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 200"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "warrior_woman-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 22; defence 22; strength 22; damagetype ^stab_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "warrior_woman-void"
@@ -198,16 +234,27 @@ needs = "a May 2011 source; Void is 634"
 [[facts]]
 id = "warrior_woman-anims"
 section = "animations"
-claim = "bas bas_4; attack_anim human_sword_stab; defend_anim human_sword_def; attack_sound hacksword_stab; defend_sound steel; death_sound female_death"
+claim = "bas bas_4"
 sources = ["c-warrior_woman"]
 status = "settled"
 
 [[facts]]
+id = "warrior_woman-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_sword_stab; defend_anim human_sword_def; attack_sound hacksword_stab; defend_sound steel; death_sound female_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
+
+[[facts]]
 id = "warrior_woman-spawns"
 section = "spawns"
-claim = "11 spawn(s) in maps/n*.jm2 (level x,z): L0 2569,3387; L0 2572,3383; L0 2572,3388; L0 2575,3384; L0 2584,3305; L0 2585,3289; L0 2587,3291; L0 2629,3295; L0 2632,3299; L0 3202,3487; L0 3205,3487"
-sources = ["c-warrior_woman"]
-status = "settled"
+claim = "Where warrior_woman spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 11 spawn(s) in our maps/n*.jm2 (level x,z): L0 2569,3387; L0 2572,3383; L0 2572,3388; L0 2575,3384; L0 2584,3305; L0 2585,3289; L0 2587,3291; L0 2629,3295; L0 2632,3299; L0 3202,3487; L0 3205,3487; rs-pack also packs the n group of square(s) 40_51, 41_51 into the client maps archive (listed in pack/map.pack), and those group ids come from the 2011 cache index, but the text was committed in the 647 import and is not checked against the 2011 data"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "warrior_woman-op2"

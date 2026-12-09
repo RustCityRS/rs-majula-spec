@@ -388,7 +388,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Pirate after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -405,352 +405,702 @@ gapkind = "wiki drop item missing from our table"
 [[facts]]
 id = "pirate1-identity"
 section = "identity"
-claim = "name 'Pirate'; examine 'Yar! Shiver me timbers!'; ops: 1=Talk-to, 2=Attack; size 1; category pirate; respawn 50 ticks"
+claim = "name 'Pirate'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-pirate1"]
 status = "settled"
+
+[[facts]]
+id = "pirate1-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category pirate; respawn 50 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "pirate1-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"Yar! Shiver me timbers!\"; the 2011 wiki Pirate lists 4 examine texts and none is this one: \"This one's had too much to drink! (level 23)\" | \"Avast ye scurvy land lubbers! (level 26)\" | \"An enemy pirate. (level 57)\" | \"A pirate from Mos Le'Harmless. (NPC)\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "pirate1-combat"
 section = "combat"
-claim = "level 23; hitpoints 200; attack 20; defence 20; strength 20; attackbonus 10; strengthbonus 9; slashdefence 1; damagetype ^slash_style"
+claim = "level 23; attackbonus 10; strengthbonus 9; slashdefence 1"
 sources = ["c-pirate1"]
 status = "settled"
+
+[[facts]]
+id = "pirate1-lp"
+section = "combat"
+claim = "Life points: one of 200, 230, 520 (the wiki page covers several variants)."
+sources = ["wiki-pirate"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 200"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "pirate1-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 20; defence 20; strength 20; damagetype ^slash_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "pirate1-anims"
 section = "animations"
-claim = "bas bas_35; attack_anim human_unarmedpunch; defend_anim human_sword_def; attack_sound hacksword_slash"
+claim = "bas bas_35"
 sources = ["c-pirate1"]
 status = "settled"
+
+[[facts]]
+id = "pirate1-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_unarmedpunch; defend_anim human_sword_def; attack_sound hacksword_slash"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "pirate1-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 2194,3806"
-sources = ["c-pirate1"]
-status = "settled"
+claim = "Where pirate1 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 2194,3806"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "pirate2-identity"
 section = "identity"
-claim = "name 'Pirate'; examine 'Avast ye scurvy land lubbers!'; ops: 1=Talk-to, 2=Attack; size 1; category pirate; respawn 50 ticks"
+claim = "name 'Pirate'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-pirate2"]
 status = "settled"
+
+[[facts]]
+id = "pirate2-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category pirate; respawn 50 ticks"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "pirate2-examine"
+section = "identity"
+claim = "Examine text \"Avast ye scurvy land lubbers!\"."
+sources = ["wiki-pirate"]
+status = "single"
+note = "The 2011 wiki writes \"Avast ye scurvy land lubbers! (level 26)\"; the bracketed end is the wiki's own annotation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "pirate2-combat"
 section = "combat"
-claim = "level 23; hitpoints 200; attack 21; defence 21; strength 21; attackbonus 8; strengthbonus 10; stabdefence 3; slashdefence 2; damagetype ^slash_style; attackrate 5"
+claim = "level 23; attackbonus 8; strengthbonus 10; stabdefence 3; slashdefence 2"
 sources = ["c-pirate2"]
 status = "settled"
+
+[[facts]]
+id = "pirate2-lp"
+section = "combat"
+claim = "Life points: one of 200, 230, 520 (the wiki page covers several variants)."
+sources = ["wiki-pirate"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 200"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "pirate2-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 21; defence 21; strength 21; damagetype ^slash_style; attackrate 5"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "pirate2-anims"
 section = "animations"
-claim = "bas bas_35; attack_anim human_sword_slash; defend_anim human_sword_def; attack_sound hacksword_slash"
+claim = "bas bas_35"
 sources = ["c-pirate2"]
 status = "settled"
+
+[[facts]]
+id = "pirate2-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_sword_slash; defend_anim human_sword_def; attack_sound hacksword_slash"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "pirate2-spawns"
 section = "spawns"
-claim = "6 spawn(s) in maps/n*.jm2 (level x,z): L0 2205,3814; L0 2791,3187; L0 2793,3167; L0 2802,3164; L0 2806,3185; L0 2811,3198"
-sources = ["c-pirate2"]
-status = "settled"
+claim = "Where pirate2 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 6 spawn(s) in our maps/n*.jm2 (level x,z): L0 2205,3814; L0 2791,3187; L0 2793,3167; L0 2802,3164; L0 2806,3185; L0 2811,3198"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "pirate_aggressive-identity"
 section = "identity"
-claim = "name 'Pirate'; examine 'This one's had too much to drink!'; ops: 2=Attack; size 1; category pirate; respawn 50 ticks; huntmode cowardly; huntrange 1"
+claim = "name 'Pirate'; ops: 2=Attack; size 1"
 sources = ["c-pirate_aggressive"]
 status = "settled"
+
+[[facts]]
+id = "pirate_aggressive-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): category pirate; respawn 50 ticks; huntmode cowardly; huntrange 1"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "pirate_aggressive-examine"
+section = "identity"
+claim = "Examine text \"This one's had too much to drink!\"."
+sources = ["wiki-pirate"]
+status = "single"
+note = "The 2011 wiki writes \"This one's had too much to drink! (level 23)\"; the bracketed end is the wiki's own annotation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "pirate_aggressive-combat"
 section = "combat"
-claim = "level 26; hitpoints 230; attack 23; defence 23; strength 23; attackbonus 8; strengthbonus 10; stabdefence 3; slashdefence 2; damagetype ^slash_style; attackrate 5"
+claim = "level 26; attackbonus 8; strengthbonus 10; stabdefence 3; slashdefence 2"
 sources = ["c-pirate_aggressive"]
 status = "settled"
+
+[[facts]]
+id = "pirate_aggressive-lp"
+section = "combat"
+claim = "Life points: one of 200, 230, 520 (the wiki page covers several variants)."
+sources = ["wiki-pirate"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 230"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "pirate_aggressive-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 23; defence 23; strength 23; damagetype ^slash_style; attackrate 5"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "pirate_aggressive-anims"
 section = "animations"
-claim = "bas bas_35; attack_anim human_sword_slash; defend_anim human_sword_def; attack_sound hacksword_slash"
+claim = "bas bas_35"
 sources = ["c-pirate_aggressive"]
 status = "settled"
+
+[[facts]]
+id = "pirate_aggressive-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim human_sword_slash; defend_anim human_sword_def; attack_sound hacksword_slash"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "pirate_aggressive-spawns"
 section = "spawns"
-claim = "no spawn of pirate_aggressive in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-pirate_aggressive"]
-status = "settled"
+claim = "Where pirate_aggressive spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of pirate_aggressive in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "pirate_2695-identity"
 section = "identity"
-claim = "name 'Pirate'; examine 'Yar! Shiver me timbers!'; ops: 2=Attack; size 1"
+claim = "name 'Pirate'; ops: 2=Attack; size 1"
 sources = ["c-pirate_2695"]
 status = "settled"
+
+[[facts]]
+id = "pirate_2695-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"Yar! Shiver me timbers!\"; the 2011 wiki Pirate lists 4 examine texts and none is this one: \"This one's had too much to drink! (level 23)\" | \"Avast ye scurvy land lubbers! (level 26)\" | \"An enemy pirate. (level 57)\" | \"A pirate from Mos Le'Harmless. (NPC)\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "pirate_2695-spawns"
 section = "spawns"
-claim = "no spawn of pirate_2695 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-pirate_2695"]
-status = "settled"
+claim = "Where pirate_2695 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of pirate_2695 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "fever_pirate_island_01-identity"
 section = "identity"
-claim = "name 'Pirate'; examine 'A pirate of Mos Le'Harmless.'; ops: 1=Talk-to; size 1"
+claim = "name 'Pirate'; ops: 1=Talk-to; size 1"
 sources = ["c-fever_pirate_island_01"]
 status = "settled"
+
+[[facts]]
+id = "fever_pirate_island_01-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A pirate of Mos Le'Harmless.\"; the 2011 wiki Pirate lists 4 examine texts and none is this one: \"This one's had too much to drink! (level 23)\" | \"Avast ye scurvy land lubbers! (level 26)\" | \"An enemy pirate. (level 57)\" | \"A pirate from Mos Le'Harmless. (NPC)\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "fever_pirate_island_01-spawns"
 section = "spawns"
-claim = "6 spawn(s) in maps/n*.jm2 (level x,z): L0 3658,2952; L0 3664,2995; L0 3672,2967; L0 3675,2954; L0 3695,2950; L0 3695,2969"
-sources = ["c-fever_pirate_island_01"]
-status = "settled"
+claim = "Where fever_pirate_island_01 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 6 spawn(s) in our maps/n*.jm2 (level x,z): L0 3658,2952; L0 3664,2995; L0 3672,2967; L0 3675,2954; L0 3695,2950; L0 3695,2969"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "fever_pirate_island_02-identity"
 section = "identity"
-claim = "name 'Pirate'; examine 'A pirate of Mos Le'Harmless.'; ops: 1=Talk-to; size 1"
+claim = "name 'Pirate'; ops: 1=Talk-to; size 1"
 sources = ["c-fever_pirate_island_02"]
 status = "settled"
+
+[[facts]]
+id = "fever_pirate_island_02-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A pirate of Mos Le'Harmless.\"; the 2011 wiki Pirate lists 4 examine texts and none is this one: \"This one's had too much to drink! (level 23)\" | \"Avast ye scurvy land lubbers! (level 26)\" | \"An enemy pirate. (level 57)\" | \"A pirate from Mos Le'Harmless. (NPC)\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "fever_pirate_island_02-spawns"
 section = "spawns"
-claim = "5 spawn(s) in maps/n*.jm2 (level x,z): L0 3668,2994; L0 3678,2957; L0 3690,2979; L0 3691,2984; L1 3670,2979"
-sources = ["c-fever_pirate_island_02"]
-status = "settled"
+claim = "Where fever_pirate_island_02 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 5 spawn(s) in our maps/n*.jm2 (level x,z): L0 3668,2994; L0 3678,2957; L0 3690,2979; L0 3691,2984; L1 3670,2979"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "fever_pirate_island_03-identity"
 section = "identity"
-claim = "name 'Pirate'; examine 'A pirate of Mos Le'Harmless.'; ops: 1=Talk-to; size 1"
+claim = "name 'Pirate'; ops: 1=Talk-to; size 1"
 sources = ["c-fever_pirate_island_03"]
 status = "settled"
+
+[[facts]]
+id = "fever_pirate_island_03-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A pirate of Mos Le'Harmless.\"; the 2011 wiki Pirate lists 4 examine texts and none is this one: \"This one's had too much to drink! (level 23)\" | \"Avast ye scurvy land lubbers! (level 26)\" | \"An enemy pirate. (level 57)\" | \"A pirate from Mos Le'Harmless. (NPC)\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "fever_pirate_island_03-spawns"
 section = "spawns"
-claim = "3 spawn(s) in maps/n*.jm2 (level x,z): L0 3666,2983; L0 3691,2977; L1 3665,2983"
-sources = ["c-fever_pirate_island_03"]
-status = "settled"
+claim = "Where fever_pirate_island_03 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 3 spawn(s) in our maps/n*.jm2 (level x,z): L0 3666,2983; L0 3691,2977; L1 3665,2983"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "fever_pirate_island_04-identity"
 section = "identity"
-claim = "name 'Pirate'; examine 'A pirate of Mos Le'Harmless.'; ops: 1=Talk-to; size 1"
+claim = "name 'Pirate'; ops: 1=Talk-to; size 1"
 sources = ["c-fever_pirate_island_04"]
 status = "settled"
+
+[[facts]]
+id = "fever_pirate_island_04-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A pirate of Mos Le'Harmless.\"; the 2011 wiki Pirate lists 4 examine texts and none is this one: \"This one's had too much to drink! (level 23)\" | \"Avast ye scurvy land lubbers! (level 26)\" | \"An enemy pirate. (level 57)\" | \"A pirate from Mos Le'Harmless. (NPC)\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "fever_pirate_island_04-spawns"
 section = "spawns"
-claim = "3 spawn(s) in maps/n*.jm2 (level x,z): L0 3655,2973; L0 3670,2983; L1 3663,2978"
-sources = ["c-fever_pirate_island_04"]
-status = "settled"
+claim = "Where fever_pirate_island_04 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 3 spawn(s) in our maps/n*.jm2 (level x,z): L0 3655,2973; L0 3670,2983; L1 3663,2978"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "fever_pirate_island_05-identity"
 section = "identity"
-claim = "name 'Pirate'; examine 'A pirate of Mos Le'Harmless.'; ops: 1=Talk-to; size 1"
+claim = "name 'Pirate'; ops: 1=Talk-to; size 1"
 sources = ["c-fever_pirate_island_05"]
 status = "settled"
+
+[[facts]]
+id = "fever_pirate_island_05-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A pirate of Mos Le'Harmless.\"; the 2011 wiki Pirate lists 4 examine texts and none is this one: \"This one's had too much to drink! (level 23)\" | \"Avast ye scurvy land lubbers! (level 26)\" | \"An enemy pirate. (level 57)\" | \"A pirate from Mos Le'Harmless. (NPC)\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "fever_pirate_island_05-spawns"
 section = "spawns"
-claim = "5 spawn(s) in maps/n*.jm2 (level x,z): L0 3667,2993; L0 3676,2991; L0 3683,2954; L0 3697,2990; L1 3684,2949"
-sources = ["c-fever_pirate_island_05"]
-status = "settled"
+claim = "Where fever_pirate_island_05 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 5 spawn(s) in our maps/n*.jm2 (level x,z): L0 3667,2993; L0 3676,2991; L0 3683,2954; L0 3697,2990; L1 3684,2949"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "fever_pirate_island_06-identity"
 section = "identity"
-claim = "name 'Pirate'; examine 'A pirate of Mos Le'Harmless.'; ops: 1=Talk-to; size 1"
+claim = "name 'Pirate'; ops: 1=Talk-to; size 1"
 sources = ["c-fever_pirate_island_06"]
 status = "settled"
+
+[[facts]]
+id = "fever_pirate_island_06-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A pirate of Mos Le'Harmless.\"; the 2011 wiki Pirate lists 4 examine texts and none is this one: \"This one's had too much to drink! (level 23)\" | \"Avast ye scurvy land lubbers! (level 26)\" | \"An enemy pirate. (level 57)\" | \"A pirate from Mos Le'Harmless. (NPC)\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "fever_pirate_island_06-spawns"
 section = "spawns"
-claim = "5 spawn(s) in maps/n*.jm2 (level x,z): L0 3656,2960; L0 3666,2977; L1 3656,2992; L1 3666,2976; L1 3682,2947"
-sources = ["c-fever_pirate_island_06"]
-status = "settled"
+claim = "Where fever_pirate_island_06 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 5 spawn(s) in our maps/n*.jm2 (level x,z): L0 3656,2960; L0 3666,2977; L1 3656,2992; L1 3666,2976; L1 3682,2947"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "fever_pirate_island_07-identity"
 section = "identity"
-claim = "name 'Pirate'; examine 'A pirate of Mos Le'Harmless.'; ops: 1=Talk-to; size 1"
+claim = "name 'Pirate'; ops: 1=Talk-to; size 1"
 sources = ["c-fever_pirate_island_07"]
 status = "settled"
+
+[[facts]]
+id = "fever_pirate_island_07-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A pirate of Mos Le'Harmless.\"; the 2011 wiki Pirate lists 4 examine texts and none is this one: \"This one's had too much to drink! (level 23)\" | \"Avast ye scurvy land lubbers! (level 26)\" | \"An enemy pirate. (level 57)\" | \"A pirate from Mos Le'Harmless. (NPC)\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "fever_pirate_island_07-spawns"
 section = "spawns"
-claim = "3 spawn(s) in maps/n*.jm2 (level x,z): L1 3665,2995; L1 3679,2950; L1 3698,2997"
-sources = ["c-fever_pirate_island_07"]
-status = "settled"
+claim = "Where fever_pirate_island_07 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 3 spawn(s) in our maps/n*.jm2 (level x,z): L1 3665,2995; L1 3679,2950; L1 3698,2997"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "fever_pirate_island_08-identity"
 section = "identity"
-claim = "name 'Pirate'; examine 'A pirate of Mos Le'Harmless.'; ops: 1=Talk-to; size 1"
+claim = "name 'Pirate'; ops: 1=Talk-to; size 1"
 sources = ["c-fever_pirate_island_08"]
 status = "settled"
+
+[[facts]]
+id = "fever_pirate_island_08-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A pirate of Mos Le'Harmless.\"; the 2011 wiki Pirate lists 4 examine texts and none is this one: \"This one's had too much to drink! (level 23)\" | \"Avast ye scurvy land lubbers! (level 26)\" | \"An enemy pirate. (level 57)\" | \"A pirate from Mos Le'Harmless. (NPC)\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "fever_pirate_island_08-spawns"
 section = "spawns"
-claim = "3 spawn(s) in maps/n*.jm2 (level x,z): L0 3671,2978; L0 3675,2988; L1 3670,2983"
-sources = ["c-fever_pirate_island_08"]
-status = "settled"
+claim = "Where fever_pirate_island_08 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 3 spawn(s) in our maps/n*.jm2 (level x,z): L0 3671,2978; L0 3675,2988; L1 3670,2983"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "fever_pirate_island_09-identity"
 section = "identity"
-claim = "name 'Pirate'; examine 'A pirate of Mos Le'Harmless.'; ops: 1=Talk-to; size 1"
+claim = "name 'Pirate'; ops: 1=Talk-to; size 1"
 sources = ["c-fever_pirate_island_09"]
 status = "settled"
+
+[[facts]]
+id = "fever_pirate_island_09-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A pirate of Mos Le'Harmless.\"; the 2011 wiki Pirate lists 4 examine texts and none is this one: \"This one's had too much to drink! (level 23)\" | \"Avast ye scurvy land lubbers! (level 26)\" | \"An enemy pirate. (level 57)\" | \"A pirate from Mos Le'Harmless. (NPC)\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "fever_pirate_island_09-spawns"
 section = "spawns"
-claim = "4 spawn(s) in maps/n*.jm2 (level x,z): L0 3678,3003; L0 3683,2971; L1 3664,2992; L1 3676,2949"
-sources = ["c-fever_pirate_island_09"]
-status = "settled"
+claim = "Where fever_pirate_island_09 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 4 spawn(s) in our maps/n*.jm2 (level x,z): L0 3678,3003; L0 3683,2971; L1 3664,2992; L1 3676,2949"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "fever_pirate_island_10-identity"
 section = "identity"
-claim = "name 'Pirate'; examine 'A pirate of Mos Le'Harmless.'; ops: 1=Talk-to; size 1"
+claim = "name 'Pirate'; ops: 1=Talk-to; size 1"
 sources = ["c-fever_pirate_island_10"]
 status = "settled"
+
+[[facts]]
+id = "fever_pirate_island_10-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A pirate of Mos Le'Harmless.\"; the 2011 wiki Pirate lists 4 examine texts and none is this one: \"This one's had too much to drink! (level 23)\" | \"Avast ye scurvy land lubbers! (level 26)\" | \"An enemy pirate. (level 57)\" | \"A pirate from Mos Le'Harmless. (NPC)\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "fever_pirate_island_10-spawns"
 section = "spawns"
-claim = "3 spawn(s) in maps/n*.jm2 (level x,z): L0 3667,2963; L0 3686,2955; L1 3665,2990"
-sources = ["c-fever_pirate_island_10"]
-status = "settled"
+claim = "Where fever_pirate_island_10 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 3 spawn(s) in our maps/n*.jm2 (level x,z): L0 3667,2963; L0 3686,2955; L1 3665,2990"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "fever_pirate_millitia_01-identity"
 section = "identity"
-claim = "name 'Pirate'; examine 'A pirate of Mos Le'Harmless.'; ops: 1=Talk-to; size 1"
+claim = "name 'Pirate'; ops: 1=Talk-to; size 1"
 sources = ["c-fever_pirate_millitia_01"]
 status = "settled"
+
+[[facts]]
+id = "fever_pirate_millitia_01-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A pirate of Mos Le'Harmless.\"; the 2011 wiki Pirate lists 4 examine texts and none is this one: \"This one's had too much to drink! (level 23)\" | \"Avast ye scurvy land lubbers! (level 26)\" | \"An enemy pirate. (level 57)\" | \"A pirate from Mos Le'Harmless. (NPC)\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "fever_pirate_millitia_01-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 3649,3004"
-sources = ["c-fever_pirate_millitia_01"]
-status = "settled"
+claim = "Where fever_pirate_millitia_01 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 3649,3004"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "fever_pirate_millitia_02-identity"
 section = "identity"
-claim = "name 'Pirate'; examine 'A pirate of Mos Le'Harmless.'; ops: 1=Talk-to; size 1"
+claim = "name 'Pirate'; ops: 1=Talk-to; size 1"
 sources = ["c-fever_pirate_millitia_02"]
 status = "settled"
+
+[[facts]]
+id = "fever_pirate_millitia_02-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A pirate of Mos Le'Harmless.\"; the 2011 wiki Pirate lists 4 examine texts and none is this one: \"This one's had too much to drink! (level 23)\" | \"Avast ye scurvy land lubbers! (level 26)\" | \"An enemy pirate. (level 57)\" | \"A pirate from Mos Le'Harmless. (NPC)\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "fever_pirate_millitia_02-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 3653,3006"
-sources = ["c-fever_pirate_millitia_02"]
-status = "settled"
+claim = "Where fever_pirate_millitia_02 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 3653,3006"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "fever_pirate_millitia_03-identity"
 section = "identity"
-claim = "name 'Pirate'; examine 'A pirate of Mos Le'Harmless.'; ops: 1=Talk-to; size 1"
+claim = "name 'Pirate'; ops: 1=Talk-to; size 1"
 sources = ["c-fever_pirate_millitia_03"]
 status = "settled"
+
+[[facts]]
+id = "fever_pirate_millitia_03-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A pirate of Mos Le'Harmless.\"; the 2011 wiki Pirate lists 4 examine texts and none is this one: \"This one's had too much to drink! (level 23)\" | \"Avast ye scurvy land lubbers! (level 26)\" | \"An enemy pirate. (level 57)\" | \"A pirate from Mos Le'Harmless. (NPC)\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "fever_pirate_millitia_03-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 3660,3005"
-sources = ["c-fever_pirate_millitia_03"]
-status = "settled"
+claim = "Where fever_pirate_millitia_03 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 3660,3005"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "fever_pirate_millitia_04-identity"
 section = "identity"
-claim = "name 'Pirate'; examine 'A pirate of Mos Le'Harmless.'; ops: 1=Talk-to; size 1"
+claim = "name 'Pirate'; ops: 1=Talk-to; size 1"
 sources = ["c-fever_pirate_millitia_04"]
 status = "settled"
+
+[[facts]]
+id = "fever_pirate_millitia_04-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A pirate of Mos Le'Harmless.\"; the 2011 wiki Pirate lists 4 examine texts and none is this one: \"This one's had too much to drink! (level 23)\" | \"Avast ye scurvy land lubbers! (level 26)\" | \"An enemy pirate. (level 57)\" | \"A pirate from Mos Le'Harmless. (NPC)\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "fever_pirate_millitia_04-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 3665,3006"
-sources = ["c-fever_pirate_millitia_04"]
-status = "settled"
+claim = "Where fever_pirate_millitia_04 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 3665,3006"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "fever_pirate_millitia_05-identity"
 section = "identity"
-claim = "name 'Pirate'; examine 'A pirate of Mos Le'Harmless.'; ops: 1=Talk-to; size 1"
+claim = "name 'Pirate'; ops: 1=Talk-to; size 1"
 sources = ["c-fever_pirate_millitia_05"]
 status = "settled"
+
+[[facts]]
+id = "fever_pirate_millitia_05-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A pirate of Mos Le'Harmless.\"; the 2011 wiki Pirate lists 4 examine texts and none is this one: \"This one's had too much to drink! (level 23)\" | \"Avast ye scurvy land lubbers! (level 26)\" | \"An enemy pirate. (level 57)\" | \"A pirate from Mos Le'Harmless. (NPC)\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "fever_pirate_millitia_05-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 3673,3006"
-sources = ["c-fever_pirate_millitia_05"]
-status = "settled"
+claim = "Where fever_pirate_millitia_05 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 3673,3006"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "fever_pirate_millitia_06-identity"
 section = "identity"
-claim = "name 'Pirate'; examine 'A pirate of Mos Le'Harmless.'; ops: 1=Talk-to; size 1"
+claim = "name 'Pirate'; ops: 1=Talk-to; size 1"
 sources = ["c-fever_pirate_millitia_06"]
 status = "settled"
+
+[[facts]]
+id = "fever_pirate_millitia_06-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A pirate of Mos Le'Harmless.\"; the 2011 wiki Pirate lists 4 examine texts and none is this one: \"This one's had too much to drink! (level 23)\" | \"Avast ye scurvy land lubbers! (level 26)\" | \"An enemy pirate. (level 57)\" | \"A pirate from Mos Le'Harmless. (NPC)\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "fever_pirate_millitia_06-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 3682,3006"
-sources = ["c-fever_pirate_millitia_06"]
-status = "settled"
+claim = "Where fever_pirate_millitia_06 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 3682,3006"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "fever_pirate_millitia_07-identity"
 section = "identity"
-claim = "name 'Pirate'; examine 'A pirate of Mos Le'Harmless.'; ops: 1=Talk-to; size 1"
+claim = "name 'Pirate'; ops: 1=Talk-to; size 1"
 sources = ["c-fever_pirate_millitia_07"]
 status = "settled"
+
+[[facts]]
+id = "fever_pirate_millitia_07-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A pirate of Mos Le'Harmless.\"; the 2011 wiki Pirate lists 4 examine texts and none is this one: \"This one's had too much to drink! (level 23)\" | \"Avast ye scurvy land lubbers! (level 26)\" | \"An enemy pirate. (level 57)\" | \"A pirate from Mos Le'Harmless. (NPC)\""
+needs = "a 2011 source for the examine text"
+sources = []
 
 [[facts]]
 id = "fever_pirate_millitia_07-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 3688,3006"
-sources = ["c-fever_pirate_millitia_07"]
-status = "settled"
+claim = "Where fever_pirate_millitia_07 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 3688,3006"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "fever_pirate_millitia_08-identity"
 section = "identity"
-claim = "name 'Pirate'; examine 'A pirate of Mos Le'Harmless.'; ops: 1=Talk-to; size 1"
+claim = "name 'Pirate'; ops: 1=Talk-to; size 1"
 sources = ["c-fever_pirate_millitia_08"]
 status = "settled"
 
 [[facts]]
+id = "fever_pirate_millitia_08-examine"
+section = "identity"
+claim = "Examine text."
+status = "unknown"
+note = "647 server desc (not a 2011 source): \"A pirate of Mos Le'Harmless.\"; the 2011 wiki Pirate lists 4 examine texts and none is this one: \"This one's had too much to drink! (level 23)\" | \"Avast ye scurvy land lubbers! (level 26)\" | \"An enemy pirate. (level 57)\" | \"A pirate from Mos Le'Harmless. (NPC)\""
+needs = "a 2011 source for the examine text"
+sources = []
+
+[[facts]]
 id = "fever_pirate_millitia_08-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 3692,3005"
-sources = ["c-fever_pirate_millitia_08"]
-status = "settled"
+claim = "Where fever_pirate_millitia_08 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 3692,3005"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "fever_pirate_millitia_09-identity"
@@ -762,9 +1112,11 @@ status = "settled"
 [[facts]]
 id = "fever_pirate_millitia_09-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 3701,3006"
-sources = ["c-fever_pirate_millitia_09"]
-status = "settled"
+claim = "Where fever_pirate_millitia_09 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 3701,3006"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "fever_pirate_millitia_10-identity"
@@ -776,9 +1128,11 @@ status = "settled"
 [[facts]]
 id = "fever_pirate_millitia_10-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 3710,3004"
-sources = ["c-fever_pirate_millitia_10"]
-status = "settled"
+claim = "Where fever_pirate_millitia_10 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 3710,3004"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "fever_pirate_enemy_01-identity"
@@ -790,23 +1144,36 @@ status = "settled"
 [[facts]]
 id = "fever_pirate_enemy_01-spawns"
 section = "spawns"
-claim = "no spawn of fever_pirate_enemy_01 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-fever_pirate_enemy_01"]
-status = "settled"
+claim = "Where fever_pirate_enemy_01 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of fever_pirate_enemy_01 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "fever_pirate_enemy_02-identity"
 section = "identity"
-claim = "name 'Pirate'; examine 'An enemy pirate.'; ops: 1=Talk-to, 2=Attack; size 1"
+claim = "name 'Pirate'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-fever_pirate_enemy_02"]
 status = "settled"
 
 [[facts]]
+id = "fever_pirate_enemy_02-examine"
+section = "identity"
+claim = "Examine text \"An enemy pirate.\"."
+sources = ["wiki-pirate"]
+status = "single"
+note = "The 2011 wiki writes \"An enemy pirate. (level 57)\"; the bracketed end is the wiki's own annotation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "fever_pirate_enemy_02-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 1823,4831"
-sources = ["c-fever_pirate_enemy_02"]
-status = "settled"
+claim = "Where fever_pirate_enemy_02 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 1823,4831"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "fever_pirate_enemy_03-identity"
@@ -818,9 +1185,11 @@ status = "settled"
 [[facts]]
 id = "fever_pirate_enemy_03-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 1824,4834"
-sources = ["c-fever_pirate_enemy_03"]
-status = "settled"
+claim = "Where fever_pirate_enemy_03 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 1824,4834"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "fever_pirate_enemy_04-identity"
@@ -832,9 +1201,11 @@ status = "settled"
 [[facts]]
 id = "fever_pirate_enemy_04-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 1825,4836"
-sources = ["c-fever_pirate_enemy_04"]
-status = "settled"
+claim = "Where fever_pirate_enemy_04 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 1825,4836"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "fever_pirate_enemy_05-identity"
@@ -846,9 +1217,11 @@ status = "settled"
 [[facts]]
 id = "fever_pirate_enemy_05-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L1 1823,4833"
-sources = ["c-fever_pirate_enemy_05"]
-status = "settled"
+claim = "Where fever_pirate_enemy_05 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L1 1823,4833"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "fever_pirate_enemy_06-identity"
@@ -860,9 +1233,11 @@ status = "settled"
 [[facts]]
 id = "fever_pirate_enemy_06-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L1 1825,4830"
-sources = ["c-fever_pirate_enemy_06"]
-status = "settled"
+claim = "Where fever_pirate_enemy_06 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L1 1825,4830"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "fever_pirate_enemy_07-identity"
@@ -874,9 +1249,11 @@ status = "settled"
 [[facts]]
 id = "fever_pirate_enemy_07-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L1 1823,4827"
-sources = ["c-fever_pirate_enemy_07"]
-status = "settled"
+claim = "Where fever_pirate_enemy_07 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L1 1823,4827"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "fever_pirate_enemy_08-identity"
@@ -888,9 +1265,11 @@ status = "settled"
 [[facts]]
 id = "fever_pirate_enemy_08-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L1 1825,4827"
-sources = ["c-fever_pirate_enemy_08"]
-status = "settled"
+claim = "Where fever_pirate_enemy_08 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L1 1825,4827"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "fever_pirate_enemy_09-identity"
@@ -902,9 +1281,11 @@ status = "settled"
 [[facts]]
 id = "fever_pirate_enemy_09-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L1 1822,4835"
-sources = ["c-fever_pirate_enemy_09"]
-status = "settled"
+claim = "Where fever_pirate_enemy_09 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L1 1822,4835"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "fever_pirate_enemy_10-identity"
@@ -916,135 +1297,236 @@ status = "settled"
 [[facts]]
 id = "fever_pirate_enemy_10-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L1 1825,4836"
-sources = ["c-fever_pirate_enemy_10"]
-status = "settled"
+claim = "Where fever_pirate_enemy_10 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L1 1825,4836"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "pirate3-identity"
 section = "identity"
-claim = "name 'Pirate'; examine 'Avast ye scurvy land lubbers!'; ops: 1=Talk-to, 2=Attack; size 1"
+claim = "name 'Pirate'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-pirate3"]
 status = "settled"
+
+[[facts]]
+id = "pirate3-examine"
+section = "identity"
+claim = "Examine text \"Avast ye scurvy land lubbers!\"."
+sources = ["wiki-pirate"]
+status = "single"
+note = "The 2011 wiki writes \"Avast ye scurvy land lubbers! (level 26)\"; the bracketed end is the wiki's own annotation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "pirate3-spawns"
 section = "spawns"
-claim = "no spawn of pirate3 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-pirate3"]
-status = "settled"
+claim = "Where pirate3 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of pirate3 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "pirate4-identity"
 section = "identity"
-claim = "name 'Pirate'; examine 'Avast ye scurvy land lubbers!'; ops: 1=Talk-to, 2=Attack; size 1"
+claim = "name 'Pirate'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-pirate4"]
 status = "settled"
+
+[[facts]]
+id = "pirate4-examine"
+section = "identity"
+claim = "Examine text \"Avast ye scurvy land lubbers!\"."
+sources = ["wiki-pirate"]
+status = "single"
+note = "The 2011 wiki writes \"Avast ye scurvy land lubbers! (level 26)\"; the bracketed end is the wiki's own annotation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "pirate4-spawns"
 section = "spawns"
-claim = "no spawn of pirate4 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-pirate4"]
-status = "settled"
+claim = "Where pirate4 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of pirate4 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "pirate5-identity"
 section = "identity"
-claim = "name 'Pirate'; examine 'Avast ye scurvy land lubbers!'; ops: 1=Talk-to, 2=Attack; size 1"
+claim = "name 'Pirate'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-pirate5"]
 status = "settled"
+
+[[facts]]
+id = "pirate5-examine"
+section = "identity"
+claim = "Examine text \"Avast ye scurvy land lubbers!\"."
+sources = ["wiki-pirate"]
+status = "single"
+note = "The 2011 wiki writes \"Avast ye scurvy land lubbers! (level 26)\"; the bracketed end is the wiki's own annotation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "pirate5-spawns"
 section = "spawns"
-claim = "no spawn of pirate5 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-pirate5"]
-status = "settled"
+claim = "Where pirate5 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of pirate5 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "pirate6-identity"
 section = "identity"
-claim = "name 'Pirate'; examine 'Avast ye scurvy land lubbers!'; ops: 1=Talk-to, 2=Attack; size 1"
+claim = "name 'Pirate'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-pirate6"]
 status = "settled"
+
+[[facts]]
+id = "pirate6-examine"
+section = "identity"
+claim = "Examine text \"Avast ye scurvy land lubbers!\"."
+sources = ["wiki-pirate"]
+status = "single"
+note = "The 2011 wiki writes \"Avast ye scurvy land lubbers! (level 26)\"; the bracketed end is the wiki's own annotation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "pirate6-spawns"
 section = "spawns"
-claim = "no spawn of pirate6 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-pirate6"]
-status = "settled"
+claim = "Where pirate6 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of pirate6 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "pirate7-identity"
 section = "identity"
-claim = "name 'Pirate'; examine 'Avast ye scurvy land lubbers!'; ops: 1=Talk-to, 2=Attack; size 1"
+claim = "name 'Pirate'; ops: 1=Talk-to, 2=Attack; size 1"
 sources = ["c-pirate7"]
 status = "settled"
+
+[[facts]]
+id = "pirate7-examine"
+section = "identity"
+claim = "Examine text \"Avast ye scurvy land lubbers!\"."
+sources = ["wiki-pirate"]
+status = "single"
+note = "The 2011 wiki writes \"Avast ye scurvy land lubbers! (level 26)\"; the bracketed end is the wiki's own annotation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "pirate7-spawns"
 section = "spawns"
-claim = "no spawn of pirate7 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-pirate7"]
-status = "settled"
+claim = "Where pirate7 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of pirate7 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "pirate_aggressive2-identity"
 section = "identity"
-claim = "name 'Pirate'; examine 'This one's had too much to drink!'; ops: 2=Attack; size 1"
+claim = "name 'Pirate'; ops: 2=Attack; size 1"
 sources = ["c-pirate_aggressive2"]
 status = "settled"
+
+[[facts]]
+id = "pirate_aggressive2-examine"
+section = "identity"
+claim = "Examine text \"This one's had too much to drink!\"."
+sources = ["wiki-pirate"]
+status = "single"
+note = "The 2011 wiki writes \"This one's had too much to drink! (level 23)\"; the bracketed end is the wiki's own annotation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "pirate_aggressive2-spawns"
 section = "spawns"
-claim = "no spawn of pirate_aggressive2 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-pirate_aggressive2"]
-status = "settled"
+claim = "Where pirate_aggressive2 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of pirate_aggressive2 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "pirate_aggressive3-identity"
 section = "identity"
-claim = "name 'Pirate'; examine 'This one's had too much to drink!'; ops: 2=Attack; size 1"
+claim = "name 'Pirate'; ops: 2=Attack; size 1"
 sources = ["c-pirate_aggressive3"]
 status = "settled"
+
+[[facts]]
+id = "pirate_aggressive3-examine"
+section = "identity"
+claim = "Examine text \"This one's had too much to drink!\"."
+sources = ["wiki-pirate"]
+status = "single"
+note = "The 2011 wiki writes \"This one's had too much to drink! (level 23)\"; the bracketed end is the wiki's own annotation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "pirate_aggressive3-spawns"
 section = "spawns"
-claim = "no spawn of pirate_aggressive3 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-pirate_aggressive3"]
-status = "settled"
+claim = "Where pirate_aggressive3 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of pirate_aggressive3 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "pirate_aggressive4-identity"
 section = "identity"
-claim = "name 'Pirate'; examine 'This one's had too much to drink!'; ops: 2=Attack; size 1"
+claim = "name 'Pirate'; ops: 2=Attack; size 1"
 sources = ["c-pirate_aggressive4"]
 status = "settled"
+
+[[facts]]
+id = "pirate_aggressive4-examine"
+section = "identity"
+claim = "Examine text \"This one's had too much to drink!\"."
+sources = ["wiki-pirate"]
+status = "single"
+note = "The 2011 wiki writes \"This one's had too much to drink! (level 23)\"; the bracketed end is the wiki's own annotation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "pirate_aggressive4-spawns"
 section = "spawns"
-claim = "no spawn of pirate_aggressive4 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-pirate_aggressive4"]
-status = "settled"
+claim = "Where pirate_aggressive4 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of pirate_aggressive4 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "pirate_aggressive5-identity"
 section = "identity"
-claim = "name 'Pirate'; examine 'This one's had too much to drink!'; ops: 2=Attack; size 1"
+claim = "name 'Pirate'; ops: 2=Attack; size 1"
 sources = ["c-pirate_aggressive5"]
 status = "settled"
 
 [[facts]]
+id = "pirate_aggressive5-examine"
+section = "identity"
+claim = "Examine text \"This one's had too much to drink!\"."
+sources = ["wiki-pirate"]
+status = "single"
+note = "The 2011 wiki writes \"This one's had too much to drink! (level 23)\"; the bracketed end is the wiki's own annotation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "pirate_aggressive5-spawns"
 section = "spawns"
-claim = "no spawn of pirate_aggressive5 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-pirate_aggressive5"]
-status = "settled"
+claim = "Where pirate_aggressive5 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of pirate_aggressive5 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "pirate_aggressive6-identity"
@@ -1056,23 +1538,36 @@ status = "settled"
 [[facts]]
 id = "pirate_aggressive6-spawns"
 section = "spawns"
-claim = "no spawn of pirate_aggressive6 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-pirate_aggressive6"]
-status = "settled"
+claim = "Where pirate_aggressive6 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of pirate_aggressive6 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "pirate_aggressive7-identity"
 section = "identity"
-claim = "name 'Pirate'; examine 'This one's had too much to drink!'; ops: 2=Attack; size 1"
+claim = "name 'Pirate'; ops: 2=Attack; size 1"
 sources = ["c-pirate_aggressive7"]
 status = "settled"
 
 [[facts]]
+id = "pirate_aggressive7-examine"
+section = "identity"
+claim = "Examine text \"This one's had too much to drink!\"."
+sources = ["wiki-pirate"]
+status = "single"
+note = "The 2011 wiki writes \"This one's had too much to drink! (level 23)\"; the bracketed end is the wiki's own annotation."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "pirate_aggressive7-spawns"
 section = "spawns"
-claim = "no spawn of pirate_aggressive7 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-pirate_aggressive7"]
-status = "settled"
+claim = "Where pirate_aggressive7 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of pirate_aggressive7 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "rocko_albatross_pirate_2-identity"
@@ -1084,9 +1579,11 @@ status = "settled"
 [[facts]]
 id = "rocko_albatross_pirate_2-spawns"
 section = "spawns"
-claim = "no spawn of rocko_albatross_pirate_2 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-rocko_albatross_pirate_2"]
-status = "settled"
+claim = "Where rocko_albatross_pirate_2 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of rocko_albatross_pirate_2 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "rocko_pirate_1-identity"
@@ -1098,9 +1595,11 @@ status = "settled"
 [[facts]]
 id = "rocko_pirate_1-spawns"
 section = "spawns"
-claim = "no spawn of rocko_pirate_1 in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-rocko_pirate_1"]
-status = "settled"
+claim = "Where rocko_pirate_1 spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of rocko_pirate_1 in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[interactions]]
 id = "pirate1-op1"

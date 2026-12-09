@@ -163,7 +163,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Zombie swab after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -180,9 +180,17 @@ needs = "a second dated 2011 source for the drop table"
 [[facts]]
 id = "deal_pirate_a-identity"
 section = "identity"
-claim = "name 'Zombie swab'; examine 'He talks a good fight.'; ops: 1=Talk-to, 2=Attack, 3=Intimidate; size 1"
+claim = "name 'Zombie swab'; ops: 1=Talk-to, 2=Attack, 3=Intimidate; size 1"
 sources = ["c-deal_pirate_a"]
 status = "settled"
+
+[[facts]]
+id = "deal_pirate_a-examine"
+section = "identity"
+claim = "Examine text \"He talks a good fight.\"."
+sources = ["wiki-zombie-swab"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "deal_pirate_a-anims"
@@ -190,14 +198,24 @@ section = "animations"
 claim = "bas bas_262"
 sources = ["c-deal_pirate_a"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1304; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1304; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1304 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "deal_pirate_a-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1304; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1304; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1304 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "deal_pirate_a-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 2152,5073"
-sources = ["c-deal_pirate_a"]
-status = "settled"
+claim = "Where deal_pirate_a spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 2152,5073"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "deal_pirate_b-identity"
@@ -207,19 +225,38 @@ sources = ["c-deal_pirate_b"]
 status = "settled"
 
 [[facts]]
+id = "deal_pirate_b-examine"
+section = "identity"
+claim = "Examine text \"He talks a good fight.\"."
+sources = ["wiki-zombie-swab"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "deal_pirate_b-anims"
 section = "animations"
 claim = "bas bas_262"
 sources = ["c-deal_pirate_b"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1304; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1304; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1304 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "deal_pirate_b-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1304; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1304; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1304 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "deal_pirate_b-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 2147,5071"
-sources = ["c-deal_pirate_b"]
-status = "settled"
+claim = "Where deal_pirate_b spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 2147,5071"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "deal_pirate_c-identity"
@@ -229,19 +266,38 @@ sources = ["c-deal_pirate_c"]
 status = "settled"
 
 [[facts]]
+id = "deal_pirate_c-examine"
+section = "identity"
+claim = "Examine text \"He talks a good fight.\"."
+sources = ["wiki-zombie-swab"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "deal_pirate_c-anims"
 section = "animations"
 claim = "bas bas_263"
 sources = ["c-deal_pirate_c"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1304; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1304; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1304 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "deal_pirate_c-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1304; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1304; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1304 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "deal_pirate_c-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 2153,5071"
-sources = ["c-deal_pirate_c"]
-status = "settled"
+claim = "Where deal_pirate_c spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 2153,5071"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "deal_pirate_d-identity"
@@ -251,19 +307,38 @@ sources = ["c-deal_pirate_d"]
 status = "settled"
 
 [[facts]]
+id = "deal_pirate_d-examine"
+section = "identity"
+claim = "Examine text \"He talks a good fight.\"."
+sources = ["wiki-zombie-swab"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "deal_pirate_d-anims"
 section = "animations"
 claim = "bas bas_263"
 sources = ["c-deal_pirate_d"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1304; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1304; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1304 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "deal_pirate_d-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1304; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1304; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1304 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "deal_pirate_d-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 2158,5071"
-sources = ["c-deal_pirate_d"]
-status = "settled"
+claim = "Where deal_pirate_d spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 2158,5071"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "deal_pirate_e-identity"
@@ -273,19 +348,38 @@ sources = ["c-deal_pirate_e"]
 status = "settled"
 
 [[facts]]
+id = "deal_pirate_e-examine"
+section = "identity"
+claim = "Examine text \"He talks a good fight.\"."
+sources = ["wiki-zombie-swab"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "deal_pirate_e-anims"
 section = "animations"
 claim = "bas bas_262"
 sources = ["c-deal_pirate_e"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1304; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1304; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1304 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "deal_pirate_e-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1304; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1304; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1304 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "deal_pirate_e-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 2144,5071"
-sources = ["c-deal_pirate_e"]
-status = "settled"
+claim = "Where deal_pirate_e spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 2144,5071"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[facts]]
 id = "deal_pirate_f-identity"
@@ -295,19 +389,38 @@ sources = ["c-deal_pirate_f"]
 status = "settled"
 
 [[facts]]
+id = "deal_pirate_f-examine"
+section = "identity"
+claim = "Examine text \"He talks a good fight.\"."
+sources = ["wiki-zombie-swab"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "deal_pirate_f-anims"
 section = "animations"
 claim = "bas bas_262"
 sources = ["c-deal_pirate_f"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1304; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1304; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1304 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "deal_pirate_f-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1304; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1304; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1304 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "deal_pirate_f-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 2161,5071"
-sources = ["c-deal_pirate_f"]
-status = "settled"
+claim = "Where deal_pirate_f spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 2161,5071"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "deal_pirate_a-op1"

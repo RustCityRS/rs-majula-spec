@@ -12,6 +12,14 @@ debugname = "pirates_treasure"
 code = ["content/647/scripts/areas/area_karamja/scripts", "content/647/scripts/areas/area_port_sarim/scripts", "content/647/scripts/quests/quest_hunt/scripts"]
 
 [[sources]]
+id = "wiki-f2p-quest-list"
+kind = "wiki"
+ref = "List of quests/Free-to-play, revid 540834"
+date = "2011-04-16"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=540834"
+note = "Sets the members flag above: this quest is on the free-to-play list (cache quest configs carry no members flag)."
+
+[[sources]]
 id = "cache-quest"
 kind = "cache"
 ref = "quest:pirates_treasure"
@@ -240,7 +248,7 @@ impl = "content/647/scripts/quests/quest_hunt/scripts/food_store.rs2:6"
 id = "req-members"
 section = "requirements"
 claim = "Free-to-play quest."
-sources = ["wiki-quest"]
+sources = ["wiki-quest", "wiki-f2p-quest-list"]
 status = "single"
 needs = "A second dated source (RuneHQ or Jagex KB on Wayback, or a recording on a free world); the cache quest has no members flag."
 
@@ -1672,3 +1680,733 @@ impl = "content/647/scripts/quests/quest_hunt/scripts/redbeard_frank.rs2:109"
 sources = []
 status = "unknown"
 needs = "Line not found in Void or a recording: find its origin or a recording."
+
+# ---------- click tables (quest-clicks brief) ----------
+
+[[sources]]
+id = "cache-obj-white_apron"
+kind = "cache"
+ref = "obj:white_apron"
+
+[[sources]]
+id = "cache-obj-pirate_casket"
+kind = "cache"
+ref = "obj:pirate_casket"
+
+[[sources]]
+id = "cache-obj-chest_key"
+kind = "cache"
+ref = "obj:chest_key"
+
+[[interactions]]
+id = "piratestreasure-click-apron-take"
+element = "apron in Gerrant's fishing shop (Port Sarim)"
+action = "take the white apron"
+when = "quest started; any stage"
+outcome = "Message \"You take an apron. It feels freshly starched and smells of laundry.\"; the white apron is added."
+status = "settled"
+sources = ["rec-xiYIrh4FXcU", "rec-S7J1GsveMgI", "cache-obj-white_apron"]
+impl_gap = "No script gives this message. Our apron is only referenced by the wear checks (wydin.rs2:41, food_store.rs2:14); the click that gives it was not found in the scripts or the loc dump (no loc named apron)."
+note = "rec:xiYIrh4FXcU@321.8-345.9 (2010-09-27) and rec:S7J1GsveMgI@249.3 (2010-10-26). The OCR crops show the chat line only, not what was clicked. 2010 recordings; the 2011-04-26 video does not show the pick-up."
+
+[[interactions]]
+id = "piratestreasure-click-banana-tree-pick"
+element = "loc:banana tree (plantation)"
+action = "op1 Pick"
+when = "free inventory slot"
+outcome = "Message \"You pick a banana.\"; a banana is added; the tree is empty for a while."
+status = "settled"
+sources = ["rec-xiYIrh4FXcU", "rec-S7J1GsveMgI", "rec-BpNGmqPhYuA"]
+impl = "content/647/scripts/areas/area_karamja/scripts/banana_tree.rs2:9"
+note = "rec:xiYIrh4FXcU@251.5 (2010-09-27), rec:BpNGmqPhYuA@176.8 (2010-06-07), rec:S7J1GsveMgI@193.6 (2010-10-26). The OCR reads \"Pick\" with a capital P in many frames; the clean frames (e.g. xiYIrh4FXcU@233) read \"pick\"."
+
+[[interactions]]
+id = "piratestreasure-click-banana-tree-pick-full-inv"
+element = "loc:banana tree (plantation)"
+action = "op1 Pick"
+when = "inventory full"
+outcome = "Message \"You don't have enough room in your inventory.\"; nothing is added."
+status = "settled"
+sources = ["rec-S7J1GsveMgI"]
+impl = "content/647/scripts/areas/area_karamja/scripts/banana_tree.rs2:2"
+note = "rec:S7J1GsveMgI@193.6 and @195 (2010-10-26): the line follows a run of \"You pick a banana.\" lines."
+
+[[interactions]]
+id = "piratestreasure-click-banana-tree-empty"
+element = "loc:banana tree (emptied)"
+action = "op1 Pick"
+when = "tree already picked"
+outcome = "Message \"There are no bananas left on the tree.\""
+status = "settled"
+sources = ["rec-TeHwfc5RYbI", "rec-GTgKzVezVDo"]
+impl = "content/647/scripts/areas/area_karamja/scripts/banana_tree.rs2:32"
+note = "rec:TeHwfc5RYbI@233.0 (2010-03-14), rec:GTgKzVezVDo@253.4 (2011-04-26)."
+
+[[interactions]]
+id = "piratestreasure-click-luthas-pay"
+element = "npc:luthas (dialogue result)"
+action = "\"I've filled a crate with bananas.\""
+when = "crate holds 10 bananas"
+outcome = "Message \"Luthas hands you 30 coins.\"; 30 coins added; the crate is emptied (and a hidden rum is marked shipped)."
+status = "settled"
+sources = ["rec-TeHwfc5RYbI", "rec-9sheZFKGBEE", "rec-xiYIrh4FXcU", "rec-S7J1GsveMgI"]
+impl = "content/647/scripts/quests/quest_hunt/scripts/luthas.rs2:17"
+note = "rec:TeHwfc5RYbI@308 (2010-03-14), rec:9sheZFKGBEE@315 (2010-04-03), rec:xiYIrh4FXcU@298 (2010-09-27), rec:S7J1GsveMgI@155 (2010-10-26). What happens to the crate and the rum is read from the dialogue and the journal, not from a frame."
+
+[[interactions]]
+id = "piratestreasure-click-luthas-pay-full-inv"
+element = "npc:luthas (dialogue result)"
+action = "\"I've filled a crate with bananas.\""
+when = "crate full, inventory full and no coins held"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_hunt/scripts/luthas.rs2:23"
+needs = "a 2011 source for the full-inventory case (ours adds the coins with no free-slot check)"
+
+[[interactions]]
+id = "piratestreasure-click-luthas-clue"
+element = "npc:luthas"
+action = "Talk-to"
+when = "members world, carrying the anagram clue scroll"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_hunt/scripts/luthas.rs2:67"
+needs = "a 2011 recording of the clue hand-over (ours: \"Congratulations.\" and the next scroll; the line itself is d056 in this spec)"
+
+[[interactions]]
+id = "piratestreasure-click-crate-search-empty"
+element = "loc:bananacrate"
+action = "op1 Search"
+when = "no bananas, no rum"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_hunt/scripts/banana_crate.rs2:6"
+needs = "a 2011 recording of the Search text (ours: \"The crate is completely empty.\")"
+
+[[interactions]]
+id = "piratestreasure-click-crate-search-rum-only"
+element = "loc:bananacrate"
+action = "op1 Search"
+when = "rum stashed, no bananas"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_hunt/scripts/banana_crate.rs2:8"
+needs = "a 2011 recording of the Search text (ours: \"There is some rum in here, although with no bananas to cover it.\" then \"It is a little obvious.\")"
+
+[[interactions]]
+id = "piratestreasure-click-crate-search-count"
+element = "loc:bananacrate"
+action = "op1 Search"
+when = "1 to 9 bananas, rum or not"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_hunt/scripts/banana_crate.rs2:15"
+note = "The rum line (BC:19) is the same gap."
+needs = "a 2011 recording of the Search text (ours: \"The crate has N banana(s) inside.\", plus \"There is also some rum stashed in here too.\" when the rum is in)"
+
+[[interactions]]
+id = "piratestreasure-click-crate-search-full"
+element = "loc:bananacrate"
+action = "op1 Search"
+when = "10 bananas"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_hunt/scripts/banana_crate.rs2:12"
+needs = "a 2011 recording of the Search text (ours: \"The crate is full of bananas.\")"
+
+[[interactions]]
+id = "piratestreasure-click-crate-fill"
+element = "loc:bananacrate"
+action = "op2 Fill"
+when = "10 bananas held (wiki), employed by Luthas"
+outcome = "The crate takes the bananas."
+status = "single"
+sources = ["wiki-quest"]
+impl_gap = "No [oploc2,bananacrate] handler: the cache gives the loc op2 Fill (cache-loc-bananacrate) and the 2011 wiki says to \"right click on the crate and choose Fill Crate\", but ours only handles Search and use-item-on-loc."
+note = "Wiki (revid 547320, 2011-04-17): \"fill the crate with your 10 bananas (right click on the crate and choose Fill Crate)\". None of the recordings uses it: they all use the item-on-crate route."
+needs = "a 2011 recording of choosing Fill and what it prints (also what happens with fewer than 10 bananas, with none, and when not employed)"
+
+[[interactions]]
+id = "piratestreasure-click-crate-use-banana"
+element = "obj:banana->loc:bananacrate"
+action = "use item on loc"
+when = "employed by Luthas, crate not full"
+outcome = "Item box \"You pack a banana into the crate.\"; one banana removed; crate count +1."
+status = "settled"
+sources = ["rec-TeHwfc5RYbI", "rec-GTgKzVezVDo", "rec-xiYIrh4FXcU"]
+impl = "content/647/scripts/quests/quest_hunt/scripts/banana_crate.rs2:54"
+note = "rec:TeHwfc5RYbI@233.3 (2010-03-14), rec:GTgKzVezVDo@221.1 and @226.4 (2011-04-26), rec:xiYIrh4FXcU@271 (2010-09-27, with the chat tip to use the rum on the crate)."
+
+[[interactions]]
+id = "piratestreasure-click-crate-use-banana-full"
+element = "obj:banana->loc:bananacrate"
+action = "use item on loc"
+when = "crate already has 10 bananas"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_hunt/scripts/banana_crate.rs2:44"
+needs = "a 2011 recording of the message (ours: \"The crate is already full.\")"
+
+[[interactions]]
+id = "piratestreasure-click-crate-use-banana-unemployed"
+element = "obj:banana->loc:bananacrate"
+action = "use item on loc"
+when = "not employed by Luthas"
+outcome = "Message \"Why would I want to do that?\""
+status = "settled"
+sources = ["rec-BpNGmqPhYuA"]
+impl = "content/647/scripts/quests/quest_hunt/scripts/banana_crate.rs2:30"
+note = "rec:BpNGmqPhYuA@130.9 (2010-06-07): the player uses an item on the crate first and gets \"Why would I want to do that?\", then picks bananas. 2010 recording; the message is not in the 2011-04-26 video."
+
+[[interactions]]
+id = "piratestreasure-click-crate-use-rum"
+element = "obj:karamja_rum->loc:bananacrate"
+action = "use item on loc"
+when = "stage 1, employed, crate has no rum"
+outcome = "Item box \"You stash the rum in the crate.\"; rum removed; crate marked as holding rum."
+status = "settled"
+sources = ["rec-TeHwfc5RYbI", "rec-GTgKzVezVDo", "rec-xiYIrh4FXcU"]
+impl = "content/647/scripts/quests/quest_hunt/scripts/banana_crate.rs2:70"
+note = "rec:TeHwfc5RYbI@228 (2010-03-14), rec:GTgKzVezVDo@243.2 (2011-04-26), rec:xiYIrh4FXcU@271 (2010-09-27 chat tip)."
+
+[[interactions]]
+id = "piratestreasure-click-crate-use-rum-again"
+element = "obj:karamja_rum->loc:bananacrate"
+action = "use item on loc"
+when = "rum already in the crate"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_hunt/scripts/banana_crate.rs2:62"
+needs = "a 2011 recording of the message (ours: \"There's already some rum in here...\")"
+
+[[interactions]]
+id = "piratestreasure-click-crate-use-rum-shipped"
+element = "obj:karamja_rum->loc:bananacrate"
+action = "use item on loc"
+when = "previous rum already shipped to Wydin"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_hunt/scripts/banana_crate.rs2:60"
+needs = "a 2011 recording of the message (ours: \"There is already some rum in Wydin's store, I should go and get that first.\")"
+
+[[interactions]]
+id = "piratestreasure-click-crate-use-rum-wrong-stage"
+element = "obj:karamja_rum->loc:bananacrate"
+action = "use item on loc"
+when = "quest not at stage 1 (not started, or later)"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_hunt/scripts/banana_crate.rs2:58"
+needs = "a 2011 recording of the message (ours: \"I see no reason to do that.\")"
+
+[[interactions]]
+id = "piratestreasure-click-crate-use-sliced-banana"
+element = "obj:tbwt_sliced_banana_in_karamja_rum->loc:bananacrate"
+action = "use item on loc"
+when = "employed by Luthas"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_hunt/scripts/banana_crate.rs2:39"
+needs = "a 2011 source for the message (ours: \"Pirate's don't usually take sliced banana with their Karamjan rum.\")"
+
+[[interactions]]
+id = "piratestreasure-click-crate-use-other"
+element = "obj:any->loc:bananacrate"
+action = "use item on loc"
+when = "any other item"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_hunt/scripts/banana_crate.rs2:24"
+needs = "a 2011 recording of using another item on the crate (ours: the default nothing-interesting message)"
+
+[[interactions]]
+id = "piratestreasure-click-grocerycrate-search"
+element = "loc:grocerycrate (Wydin's back room)"
+action = "op1 Search"
+when = "any stage"
+outcome = "Message \"There are a lot of bananas in the crate.\""
+status = "settled"
+sources = ["rec-BpNGmqPhYuA", "rec-S7J1GsveMgI", "rec-froUMeAW7Tk", "rec-GTgKzVezVDo", "cache-loc-grocerycrate"]
+impl = "content/647/scripts/quests/quest_hunt/scripts/food_store.rs2:39"
+note = "rec:BpNGmqPhYuA@232 (2010-06-07), rec:S7J1GsveMgI@249 (2010-10-26), rec:froUMeAW7Tk@212 (2011-03-02), rec:GTgKzVezVDo@492.9 (2011-04-26)."
+
+[[interactions]]
+id = "piratestreasure-click-grocerycrate-find-rum"
+element = "loc:grocerycrate (Wydin's back room)"
+action = "op1 Search"
+when = "rum shipped to Wydin"
+outcome = "Message \"You find your bottle of rum in amongst the bananas.\"; rum added."
+status = "settled"
+sources = ["rec-BpNGmqPhYuA", "rec-S7J1GsveMgI", "rec-froUMeAW7Tk", "rec-GTgKzVezVDo"]
+impl = "content/647/scripts/quests/quest_hunt/scripts/food_store.rs2:43"
+note = "Same frames as the previous entry, the second chat line: rec:BpNGmqPhYuA@234, rec:S7J1GsveMgI@266, rec:froUMeAW7Tk@212 (2011-03-02), rec:GTgKzVezVDo@492.9 (2011-04-26)."
+
+[[interactions]]
+id = "piratestreasure-click-grocerycrate-find-rum-full-inv"
+element = "loc:grocerycrate (Wydin's back room)"
+action = "op1 Search"
+when = "rum shipped, inventory full"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_hunt/scripts/food_store.rs2:47"
+needs = "a 2011 source for the full-inventory case (ours adds the rum with no free-slot check)"
+
+[[interactions]]
+id = "piratestreasure-click-grocerycrate-take-banana-menu"
+element = "loc:grocerycrate (Wydin's back room)"
+action = "menu \"Do you want to take a banana?\""
+when = "after the Search text"
+outcome = "Menu with \"Yes.\" and \"No.\""
+status = "settled"
+sources = ["rec-xiYIrh4FXcU", "rec-TeHwfc5RYbI"]
+impl = "content/647/scripts/quests/quest_hunt/scripts/food_store.rs2:53"
+note = "rec:xiYIrh4FXcU@351.1 (2010-09-27) and rec:TeHwfc5RYbI@306.3 (2010-03-14). Wiki: \"If you wait for a few seconds after searching a crate, the game will ask you if you want to take whatever is in the crate.\""
+
+[[interactions]]
+id = "piratestreasure-click-grocerycrate-take-banana-yes"
+element = "loc:grocerycrate (Wydin's back room)"
+action = "menu Yes"
+when = "banana offered"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_hunt/scripts/food_store.rs2:55"
+note = "The \"You pick a banana.\" frames that follow in rec:xiYIrh4FXcU are the plantation trees."
+needs = "a 2011 recording of the result (ours: \"You take a banana.\" and a banana is added)"
+
+[[interactions]]
+id = "piratestreasure-click-grocerycrate-take-banana-full-inv"
+element = "loc:grocerycrate (Wydin's back room)"
+action = "menu Yes"
+when = "inventory full"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_hunt/scripts/food_store.rs2:59"
+needs = "a 2011 source for the full-inventory case (ours adds the banana with no free-slot check)"
+
+[[interactions]]
+id = "piratestreasure-click-grocerycrate-take-banana-no"
+element = "loc:grocerycrate (Wydin's back room)"
+action = "menu No"
+when = "banana offered"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_hunt/scripts/food_store.rs2:54"
+needs = "a 2011 recording of choosing No (ours: nothing happens)"
+
+[[interactions]]
+id = "piratestreasure-click-wydindoor-blocked"
+element = "loc:wydindoor"
+action = "op1 Open"
+when = "stage 1, not employed at Wydin's"
+outcome = "Wydin says \"Hey, you can't go in there. Only employees of the grocery store can go in.\" with the menu \"Well, can I get a job here?\" / \"Sorry, I didn't realise.\""
+status = "settled"
+sources = ["rec-TeHwfc5RYbI", "rec-GTgKzVezVDo", "cache-loc-wydindoor"]
+impl = "content/647/scripts/quests/quest_hunt/scripts/food_store.rs2:23"
+note = "rec:TeHwfc5RYbI@288-291 (2010-03-14); the line and menu are also in four more recordings. rec:GTgKzVezVDo@288 (2011-04-26) has the 2011 job offer behind the first option."
+
+[[interactions]]
+id = "piratestreasure-click-wydindoor-no-apron"
+element = "loc:wydindoor"
+action = "op1 Open"
+when = "employed at Wydin's, apron not worn"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_hunt/scripts/food_store.rs2:35"
+needs = "a 2011 recording of Wydin's line (ours: \"Can you put your apron on before going in there, please?\"; line d054 has no source)"
+
+[[interactions]]
+id = "piratestreasure-click-wydindoor-enter"
+element = "loc:wydindoor"
+action = "op1 Open"
+when = "employed at Wydin's, apron worn"
+outcome = "The door opens and the player walks through to the back room."
+status = "settled"
+sources = ["cache-loc-wydindoor", "rec-TeHwfc5RYbI"]
+impl = "content/647/scripts/quests/quest_hunt/scripts/food_store.rs2:21"
+note = "Cache op1 Open. rec:TeHwfc5RYbI@294 (2010-03-14): Wydin says \"...You're hired. Go through to the back and tidy up for me, please.\" The recordings that follow go straight to the back-room crate."
+
+[[interactions]]
+id = "piratestreasure-click-wydindoor-other-stage"
+element = "loc:wydindoor"
+action = "op1 Open"
+when = "stage not 1 (not started, or after the rum), no Wydin in sight"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_hunt/scripts/food_store.rs2:9"
+needs = "a 2011 recording of the door at other stages (ours: opens freely when Wydin is not within 10 tiles, otherwise the same checks)"
+
+[[interactions]]
+id = "piratestreasure-click-redbeard-give-rum"
+element = "npc:redbeard_frank (dialogue)"
+action = "\"Yes, I've got some.\""
+when = "stage 1, rum in inventory"
+outcome = "Item box \"Frank happily takes the rum... ... and hands you a key.\"; rum removed; chest key added; stage 2."
+status = "settled"
+sources = ["rec-TeHwfc5RYbI", "rec-9sheZFKGBEE", "rec-xiYIrh4FXcU", "cache-obj-chest_key"]
+impl = "content/647/scripts/quests/quest_hunt/scripts/redbeard_frank.rs2:53"
+note = "rec:TeHwfc5RYbI@329 (2010-03-14), rec:9sheZFKGBEE@342.9 (2010-04-03), rec:xiYIrh4FXcU@393.2 (2010-09-27). The 2011-04-26 video's crops do not show this box. The hand-over by using the rum on Frank is the next unknown entries."
+
+[[interactions]]
+id = "piratestreasure-click-redbeard-give-rum-full-inv"
+element = "npc:redbeard_frank"
+action = "hand over the rum"
+when = "stage 1, inventory full"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_hunt/scripts/redbeard_frank.rs2:50"
+needs = "a 2011 source for the full-inventory case (ours removes the rum then adds the key with no check; a held rum frees its slot)"
+
+[[interactions]]
+id = "piratestreasure-click-redbeard-use-rum-wrong-stage"
+element = "obj:karamja_rum->npc:redbeard_frank"
+action = "use item on npc"
+when = "stage not 1"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_hunt/scripts/redbeard_frank.rs2:109"
+needs = "a 2011 recording of the response (ours: \"Thanks fer the thought, but I still have to finish this bottle.\"; line d125 has no source)"
+
+[[interactions]]
+id = "piratestreasure-click-redbeard-use-rum"
+element = "obj:karamja_rum->npc:redbeard_frank"
+action = "use item on npc"
+when = "stage 1"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_hunt/scripts/redbeard_frank.rs2:106"
+needs = "a 2011 recording of using the rum on Frank (ours: \"Frank, I have some Karamja Rum.\" then the hand-over; line d124 has no source)"
+
+[[interactions]]
+id = "piratestreasure-click-redbeard-use-other"
+element = "obj:any->npc:redbeard_frank"
+action = "use item on npc"
+when = "any other item"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_hunt/scripts/redbeard_frank.rs2:98"
+needs = "a 2011 recording of using another item on Frank"
+
+[[interactions]]
+id = "piratestreasure-click-redbeard-lost-key"
+element = "npc:redbeard_frank"
+action = "Talk-to"
+when = "stage 2, chest key lost"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_hunt/scripts/redbeard_frank.rs2:18"
+note = "Full inventory is the same gap (RF:19)."
+needs = "a 2011 recording of the replacement key (ours: item box \"Frank hands you a chest key\")"
+
+[[interactions]]
+id = "piratestreasure-click-customs-pay"
+element = "npc:customs_officer (dialogue result)"
+action = "\"Ok.\" to the boarding charge"
+when = "30 coins held, no rum"
+outcome = "Message \"You pay 30 coins and board the ship.\"; 30 coins removed; the ship sails to Port Sarim."
+status = "settled"
+sources = ["rec-TeHwfc5RYbI", "rec-BpNGmqPhYuA", "rec-xiYIrh4FXcU", "rec-S7J1GsveMgI", "rec-GTgKzVezVDo"]
+impl = "content/647/scripts/areas/area_karamja/scripts/customs_officer.rs2:72"
+note = "rec:TeHwfc5RYbI@269 (2010-03-14), rec:BpNGmqPhYuA@190-196 (2010-06-07), rec:S7J1GsveMgI@87 (2010-10-26), rec:GTgKzVezVDo@224 and @279.8 (2011-04-26). The arrival line \"The ship arrives at Port Sarim.\" is at rec:BpNGmqPhYuA@196.8."
+
+[[interactions]]
+id = "piratestreasure-click-customs-pay-poor"
+element = "npc:customs_officer (dialogue result)"
+action = "\"Ok.\" to the boarding charge"
+when = "fewer than 30 coins"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/areas/area_karamja/scripts/customs_officer.rs2:73"
+needs = "a 2011 recording of the response (ours: the player says \"Oh dear, I don't actually seem to have enough money.\"; line d022 has no source)"
+
+[[interactions]]
+id = "piratestreasure-click-customs-decline"
+element = "npc:customs_officer (dialogue result)"
+action = "\"Oh, I'll not bother then.\""
+when = "after the search"
+outcome = "The player says the line and the talk ends; no coins are taken."
+status = "settled"
+sources = ["rec-S7J1GsveMgI"]
+impl = "content/647/scripts/areas/area_karamja/scripts/customs_officer.rs2:68"
+note = "rec:S7J1GsveMgI@150 (2010-10-26), line d020."
+
+[[interactions]]
+id = "piratestreasure-click-customs-confiscate"
+element = "npc:customs_officer (dialogue result)"
+action = "\"Search away, I have nothing to hide.\""
+when = "carrying Karamja rum or sliced banana in rum"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/areas/area_karamja/scripts/customs_officer.rs2:47"
+note = "Rum is removed from all 28 slots. The 2011 wiki confirms only that the officer \"will take your rum away\"."
+needs = "a 2011 recording of the confiscation (ours: \"Aha, trying to smuggle rum are we?\", the player's excuse, then messages \"The customs officer confiscates your rum.\" and \"You will need to find some way to smuggle it off the island...\")"
+
+[[interactions]]
+id = "piratestreasure-click-customs-plantation-worker"
+element = "npc:customs_officer"
+action = "Talk-to, \"Can I journey on this ship?\""
+when = "stage 2 or later (hunt >= 2)"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/areas/area_karamja/scripts/customs_officer.rs2:13"
+needs = "a 2011 recording of the plantation-worker line and the flat 30-coin charge (ours: lines d005, d006; with rum on the player the spot inspection runs first)"
+
+[[interactions]]
+id = "piratestreasure-click-customs-pay-fare"
+element = "npc:customs_officer"
+action = "op3 Pay-Fare"
+when = "after the quest"
+outcome = "Pays 30 coins and sails without the dialogue."
+status = "settled"
+sources = ["wiki-quest", "cache-npc-customs_officer"]
+impl_gap = "No [opnpc3,customs_officer] handler: the cache gives the npc op3 Pay-Fare, the 2011 wiki's reward line is \"Ability to use the payfare option to go to and from Karamja\", but ours only has opnpc1."
+needs = "a 2011 recording of Pay-Fare (the charge, the message, and what it does before the quest is complete)"
+
+[[interactions]]
+id = "piratestreasure-click-chest-locked"
+element = "loc:piratechest"
+action = "op1 Open"
+when = "no key used"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_hunt/scripts/pirate_message.rs2:6"
+note = "Cache op1 Open (cache-loc-piratechest); the message is 289's."
+needs = "a 2011 recording of the click without the key (ours: \"The chest is locked.\" and the lock sound)"
+
+[[interactions]]
+id = "piratestreasure-click-chest-unlock"
+element = "obj:chest_key->loc:piratechest"
+action = "use item on loc"
+when = "stage 2, key in inventory"
+outcome = "Messages \"You unlock the chest.\" and \"All that's in the chest is a message...\"; then \"You take the message from the chest.\"; key removed; pirate message added."
+status = "settled"
+sources = ["rec-GTgKzVezVDo", "rec-BpNGmqPhYuA", "rec-S7J1GsveMgI", "rec-9sheZFKGBEE", "cache-loc-piratechest"]
+impl = "content/647/scripts/quests/quest_hunt/scripts/pirate_message.rs2:20"
+note = "rec:GTgKzVezVDo@450.9-456.9 and @498.9 (2011-04-26), rec:BpNGmqPhYuA@307-321 (2010-06-07), rec:S7J1GsveMgI@317-322 (2010-10-26). The key is consumed in ours; the recordings do not show whether it stays."
+
+[[interactions]]
+id = "piratestreasure-click-chest-unlock-full-inv"
+element = "obj:chest_key->loc:piratechest"
+action = "use item on loc"
+when = "inventory full (the key frees a slot)"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_hunt/scripts/pirate_message.rs2:25"
+needs = "a 2011 source for the case; the key slot is freed first in ours so nothing overflows"
+
+[[interactions]]
+id = "piratestreasure-click-chest-use-other"
+element = "obj:any->loc:piratechest"
+action = "use item on loc"
+when = "any other item"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_hunt/scripts/pirate_message.rs2:10"
+needs = "a 2011 recording of using another item on the chest"
+
+[[interactions]]
+id = "piratestreasure-click-chest-after-open"
+element = "loc:piratechestopen"
+action = "any click while open"
+when = "10 ticks after unlocking"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_hunt/scripts/pirate_message.rs2:17"
+needs = "a 2011 recording of clicking the open chest (cache loc piratechestopen has no ops)"
+
+[[interactions]]
+id = "piratestreasure-click-message-read"
+element = "obj:piratemessage"
+action = "iop1 Read"
+when = "any stage"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_hunt/scripts/pirate_message.rs2:28"
+note = "Reading it at stage 2 moves the quest to stage 3 (the note is read); the journal then quotes the same text."
+needs = "a 2011 recording of the scroll text (ours: \"Visit the city of the White Knights. In the park, Saradomin points to the X which marks the spot.\", from 289; the recordings' crops show only the chat box)"
+
+[[interactions]]
+id = "piratestreasure-click-dig-wrong-stage"
+element = "obj:spade (dig in Falador park)"
+action = "dig on the marked tile"
+when = "stage other than 3"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_hunt/scripts/dig.rs2:14"
+needs = "a 2011 recording of the message (ours: \"It seems a shame to dig up these nice flowers for no reason.\")"
+
+[[interactions]]
+id = "piratestreasure-click-dig-after-complete"
+element = "obj:spade (dig in Falador park)"
+action = "dig on the marked tile"
+when = "quest complete"
+outcome = "Message \"You have already completed this quest.\""
+status = "settled"
+sources = ["rec-BpNGmqPhYuA"]
+impl = "content/647/scripts/quests/quest_hunt/scripts/dig.rs2:14"
+note = "rec:BpNGmqPhYuA@376-394 (2010-06-07): after \"and find a little chest of treasure. / Congratulations! Quest complete!\" the next chat line, shown for 18 seconds, is \"You have already completed this quest.\" (the player's friend then tells them they can open the casket). IMPL BUG candidate: ours prints \"It seems a shame...\" at stage 4 because it only tests stage 3. The frame is from 2010; the 2011-04-26 video does not repeat the dig."
+
+[[interactions]]
+id = "piratestreasure-click-dig-gardener-attacking"
+element = "obj:spade (dig in Falador park)"
+action = "dig on the marked tile"
+when = "stage 3, the gardener is attacking"
+outcome = "Message \"I can't dig up anything with him attacking me!\""
+status = "settled"
+sources = ["rec-GTgKzVezVDo"]
+impl = "content/647/scripts/quests/quest_hunt/scripts/dig.rs2:20"
+note = "rec:GTgKzVezVDo@498.9 and @502.5 (2011-04-26)."
+
+[[interactions]]
+id = "piratestreasure-click-dig-gardener-shout"
+element = "obj:spade (dig in Falador park)"
+action = "dig on the marked tile"
+when = "stage 3, a gardener within 10 tiles, not yet attacking"
+outcome = "The gardener says \"First moles, now this! Take this, vandal!\", gets a hint arrow and attacks."
+status = "single"
+sources = ["wiki-quest"]
+impl = "content/647/scripts/quests/quest_hunt/scripts/dig.rs2:42"
+note = "Wiki (revid 547320): the gardener shouts \"First moles, now this! Take this, vandal!\" and the dig is retried after leaving the park."
+needs = "a recording of the shout (the OCR crops of rec:GTgKzVezVDo@484-503 do not show the overhead text)"
+
+[[interactions]]
+id = "piratestreasure-click-dig-treasure"
+element = "obj:spade (dig in Falador park)"
+action = "dig on the marked tile"
+when = "stage 3, no gardener nearby or after leaving"
+outcome = "Messages \"You dig a hole in the ground...\" and \"and find a little chest of treasure.\"; the casket is added; quest complete."
+status = "settled"
+sources = ["rec-GTgKzVezVDo", "rec-xiYIrh4FXcU", "rec-BpNGmqPhYuA"]
+impl = "content/647/scripts/quests/quest_hunt/scripts/dig.rs2:28"
+note = "rec:GTgKzVezVDo@498.9-502.5 (2011-04-26), rec:xiYIrh4FXcU@558-583 (2010-09-27), rec:BpNGmqPhYuA@376-385 (2010-06-07). The OCR reads \"find a little chest of treasure.\" with the full stop in the later frames."
+
+[[interactions]]
+id = "piratestreasure-click-dig-treasure-full-inv"
+element = "obj:spade (dig in Falador park)"
+action = "dig on the marked tile"
+when = "stage 3, inventory full"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_hunt/scripts/dig.rs2:35"
+needs = "a 2011 source for the full-inventory case (ours adds the casket with no free-slot check, then sets the quest complete)"
+
+[[interactions]]
+id = "piratestreasure-click-casket-open"
+element = "obj:pirate_casket"
+action = "iop1 Open"
+when = "casket in inventory"
+outcome = "Message \"You open the casket, and find One-Eyed Hector's treasure.\"; casket removed; 450 coins, a cut emerald and a gold ring added."
+status = "settled"
+sources = ["rec-xiYIrh4FXcU", "wiki-quest", "cache-obj-pirate_casket"]
+impl = "content/647/scripts/quests/quest_hunt/scripts/casket.rs2:10"
+note = "Message at rec:xiYIrh4FXcU@588.2 and @592.4 (2010-09-27). Contents: the wiki reward line (revid 547320). The casket's op in the cache is iop1 Open."
+
+[[interactions]]
+id = "piratestreasure-click-casket-open-full-inv"
+element = "obj:pirate_casket"
+action = "iop1 Open"
+when = "not enough free slots (the casket frees one; three items are added)"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_hunt/scripts/casket.rs2:8"
+needs = "a 2011 source for the case (ours adds the coins, emerald and ring with no free-slot check)"
+
+[[interactions]]
+id = "piratestreasure-click-journal-not-started"
+element = "journal"
+action = "quest list click"
+when = "stage 0"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_hunt/scripts/hunt_journal.rs2:5"
+needs = "a 2011 recording of the Pirate's Treasure journal at this stage (the script says it is unverified: nothing in the OCR shows journal text)"
+
+[[interactions]]
+id = "piratestreasure-click-journal-fetch-rum"
+element = "journal"
+action = "quest list click"
+when = "stage 1 (the many sub-states by rum / crate / employment are in the same script)"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_hunt/scripts/hunt_journal.rs2:5"
+needs = "a 2011 recording of the Pirate's Treasure journal at this stage (the script says it is unverified: nothing in the OCR shows journal text)"
+
+[[interactions]]
+id = "piratestreasure-click-journal-received-key"
+element = "journal"
+action = "quest list click"
+when = "stage 2"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_hunt/scripts/hunt_journal.rs2:5"
+needs = "a 2011 recording of the Pirate's Treasure journal at this stage (the script says it is unverified: nothing in the OCR shows journal text)"
+
+[[interactions]]
+id = "piratestreasure-click-journal-read-note"
+element = "journal"
+action = "quest list click"
+when = "stage 3"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_hunt/scripts/hunt_journal.rs2:5"
+needs = "a 2011 recording of the Pirate's Treasure journal at this stage (the script says it is unverified: nothing in the OCR shows journal text)"
+
+[[interactions]]
+id = "piratestreasure-click-journal-complete"
+element = "journal"
+action = "quest list click"
+when = "complete"
+outcome = "unknown"
+status = "unknown"
+sources = []
+impl = "content/647/scripts/quests/quest_hunt/scripts/hunt_journal.rs2:5"
+needs = "a 2011 recording of the Pirate's Treasure journal at this stage (the script says it is unverified: nothing in the OCR shows journal text)"
+
+[[interactions]]
+id = "piratestreasure-click-complete-scroll"
+element = "scroll"
+action = "quest complete"
+when = "after the casket is found"
+outcome = "Scroll titled \"You have completed the Pirate's Treasure Quest!\" with 2 Quest Points, One-Eyed Hector's Treasure Chest and the pay-fare line."
+status = "single"
+sources = ["wiki-quest"]
+impl = "content/647/scripts/quests/quest_hunt/scripts/dig.rs2:38"
+note = "Wiki reward list: 2 quest points; the casket with 450 coins, a cut emerald and a gold ring; the payfare option."
+needs = "a recording of the quest-complete scroll (the OCR crops show only the chat box; the chat line \"Congratulations! Quest complete!\" is at rec:GTgKzVezVDo@502+ and rec:xiYIrh4FXcU@575)"

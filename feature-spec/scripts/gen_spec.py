@@ -494,6 +494,19 @@ def load_matches(stem, by_speaker=False):
     return m
 
 
+# Quests whose cache questpoints=0 differs from the wiki for a known reason (checked by hand).
+QP_SETTLED = {
+    "romcom": ("5 quest points, awarded only if the player has not completed Romeo & Juliet (whose 5 points this quest replaced); "
+               "the completion scroll always says 5. The cache quest entry holds questpoints=0 because the server awards the points conditionally.",
+               "Not a conflict: the wiki (revid 535977) says the 5 QP are given only if Romeo & Juliet was not done and that the scroll still shows 5; "
+               "questpoints=0 in the cache fits a server-side conditional award."),
+    "romeo_and_juliet": ("Removed from the game in September 2010 and replaced by Gunnar's Ground; not startable in May 2011. "
+                         "Players who completed it keep its 5 quest points. The cache quest entry's questpoints=0 is a leftover of the removal.",
+                         "Not a conflict: the wiki (revid 550541) gives 5 QP for the quest as it was before removal; "
+                         "the 2011 cache holds 0 because the quest can no longer be done."),
+}
+
+
 def gen_quest(debugname, C):
     rec_matches = load_matches(debugname, by_speaker=True)
     qb = C["quest"].get(debugname)
@@ -637,6 +650,10 @@ def gen_quest(debugname, C):
                         kw = {"note": code_qp} if code_qp else {}
                         if qp is None:
                             S.fact("reward-qp", "rewards", b, [w], needs="A second dated source; the cache quest has no questpoints field.", **kw)
+                        elif debugname in QP_SETTLED:
+                            # hand-checked against the wiki: cache 0 is not a conflict
+                            c_, n_ = QP_SETTLED[debugname]
+                            S.fact("reward-qp", "rewards", c_, [cq, w], note=n_)
                         elif m_qp.group(1) != qp:
                             S.conflict("reward-qp", "rewards", "Quest points.",
                                        [{"claim": f"{qp} quest points (questpoints={qp} in the cache quest).", "sources": [cq]},

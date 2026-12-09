@@ -13,6 +13,14 @@ code = []
 impl = "IMPL GAP: no scripts for this quest (no file reads its master varp)."
 
 [[sources]]
+id = "wiki-f2p-quest-list"
+kind = "wiki"
+ref = "List of quests/Free-to-play, revid 540834"
+date = "2011-04-16"
+url = "https://wiki.runescape.tylertelis.com/index.php?oldid=540834"
+note = "Sets the members flag above: this quest is on the free-to-play list (cache quest configs carry no members flag)."
+
+[[sources]]
 id = "cache-quest"
 kind = "cache"
 ref = "quest:myths_of_the_white_lands"
@@ -58,7 +66,7 @@ status = "settled"
 id = "req-members"
 section = "requirements"
 claim = "Free-to-play quest."
-sources = ["wiki-quest"]
+sources = ["wiki-quest", "wiki-f2p-quest-list"]
 status = "single"
 needs = "A second dated source (RuneHQ or Jagex KB on Wayback, or a recording on a free world); the cache quest has no members flag."
 
@@ -253,3 +261,352 @@ claim = "Message or line quoted by the wiki: \"Tell the truth about what the sto
 sources = ["wiki-quest"]
 status = "single"
 needs = "A dated recording, or a second dated source of a different kind."
+
+[[sources]]
+id = "cache-npc-atlum_explorer_jack"
+kind = "cache"
+ref = "npc:atlum_explorer_jack"
+
+[[sources]]
+id = "cache-npc-motwl_isidor"
+kind = "cache"
+ref = "npc:motwl_isidor"
+
+[[sources]]
+id = "cache-npc-motwl_imp_1"
+kind = "cache"
+ref = "npc:motwl_imp_1"
+
+[[sources]]
+id = "cache-npc-motwl_stone"
+kind = "cache"
+ref = "npc:motwl_stone"
+
+[[sources]]
+id = "cache-loc-motwl_crevice_entrance"
+kind = "cache"
+ref = "loc:motwl_crevice_entrance"
+
+[[sources]]
+id = "cache-loc-motwl_crevice_56"
+kind = "cache"
+ref = "loc:motwl_crevice_56"
+
+[[sources]]
+id = "cache-loc-motwl_archway"
+kind = "cache"
+ref = "loc:motwl_archway"
+
+[[sources]]
+id = "cache-loc-motwl_painting_woodcutting_roots"
+kind = "cache"
+ref = "loc:motwl_painting_woodcutting_roots"
+
+[[sources]]
+id = "cache-loc-motwl_painting_crafting_icicle"
+kind = "cache"
+ref = "loc:motwl_painting_crafting_icicle"
+
+[[sources]]
+id = "cache-loc-motwl_painting_instruction"
+kind = "cache"
+ref = "loc:motwl_painting_instruction"
+
+[[sources]]
+id = "cache-loc-motwl_megaphone_examine"
+kind = "cache"
+ref = "loc:motwl_megaphone_examine"
+
+[[sources]]
+id = "cache-loc-motwl_exit_portal"
+kind = "cache"
+ref = "loc:motwl_exit_portal"
+
+[[sources]]
+id = "cache-loc-motwl_yeti_droppings"
+kind = "cache"
+ref = "loc:motwl_yeti_droppings"
+
+[[interactions]]
+id = "motwl-click-1"
+element = "npc:atlum_explorer_jack"
+action = "op1 Talk-to"
+when = "quest not started"
+outcome = "Jack tells of the snow imp's tale of riches in the Land of Snow; asking how to get there shows the phrase 'Ectosum Glissendo' (same for everyone); the quest starts (varp 0 to 5)."
+status = "settled"
+note = "Wiki gives the phrase, not the full dialogue."
+impl_gap = "IMPL GAP: no script for this click (no file reads motwl_main)"
+sources = ["wiki-quest", "cache-npc-atlum_explorer_jack"]
+
+[[interactions]]
+id = "motwl-click-2"
+element = "npc:atlum_explorer_jack"
+action = "op1 Talk-to"
+when = "quest started, not yet been to the Land of Snow"
+outcome = "unknown"
+status = "unknown"
+needs = "Jack's lines mid-quest"
+impl_gap = "IMPL GAP: no script for this click (no file reads motwl_main)"
+sources = []
+
+[[interactions]]
+id = "motwl-click-3"
+element = "npc:atlum_explorer_jack"
+action = "op1 Talk-to (hand in)"
+when = "back from the caves with the enchanted stones"
+outcome = "Choose 'Carry on with the imps' prank' or 'Tell the truth about what the stones are'; both give the same result, only the conversation differs. The quest completes."
+status = "settled"
+impl_gap = "IMPL GAP: no script for this click (no file reads motwl_main)"
+sources = ["wiki-quest", "cache-npc-atlum_explorer_jack"]
+
+[[interactions]]
+id = "motwl-click-4"
+element = "npc:atlum_explorer_jack"
+action = "op1 Talk-to / op3 Claim-rewards"
+when = "quest complete, 5 minutes passed or after logging out"
+outcome = "Jack gives 5,000 coins, your share of selling the yeti dung to a witch, and says 'Sliding is great fun. You should go back there sometime.'"
+status = "settled"
+note = "Claim-rewards is the cache op3 on his NPC; the wiki names only talking to him."
+impl_gap = "IMPL GAP: no script for this click (no file reads motwl_main)"
+sources = ["wiki-quest", "cache-npc-atlum_explorer_jack"]
+
+[[interactions]]
+id = "motwl-click-5"
+element = "npc:atlum_explorer_jack"
+action = "op1 Talk-to / op3 Claim-rewards"
+when = "quest complete, less than 5 minutes passed"
+outcome = "unknown"
+status = "unknown"
+needs = "what Jack says before the 5,000 coins are ready"
+impl_gap = "IMPL GAP: no script for this click (no file reads motwl_main)"
+sources = []
+
+[[interactions]]
+id = "motwl-click-6"
+element = "npc:atlum_explorer_jack"
+action = "op1 Talk-to"
+when = "quest complete, 5,000 coins already taken"
+outcome = "unknown"
+status = "unknown"
+needs = "Jack's lines after the coins were claimed"
+impl_gap = "IMPL GAP: no script for this click (no file reads motwl_main)"
+sources = []
+
+[[interactions]]
+id = "motwl-click-7"
+element = "npc:atlum_explorer_jack"
+action = "op1 Talk-to / claim"
+when = "reward with a full inventory"
+outcome = "unknown"
+status = "unknown"
+needs = "the full-inventory outcome for the coins or lamp"
+impl_gap = "IMPL GAP: no script for this click (no file reads motwl_main)"
+sources = []
+
+[[interactions]]
+id = "motwl-click-8"
+element = "npc:motwl_isidor"
+action = "op1 Talk-to"
+when = "quest started, at the Wizard's Tower lower level"
+outcome = "Isidor teleports you to the Land of Snow. Players may not teleport with their own snow imp."
+status = "settled"
+impl_gap = "IMPL GAP: no script for this click (no file reads motwl_main)"
+sources = ["wiki-quest", "cache-npc-motwl_isidor"]
+
+[[interactions]]
+id = "motwl-click-9"
+element = "loc:motwl_crevice_entrance"
+action = "op1 Squeeze-through (cave entrance)"
+when = "Land of Snow, after the entrance ice puzzle"
+outcome = "You enter the first cavern of the sliding-ice maze (a series of ice puzzles)."
+status = "settled"
+impl_gap = "IMPL GAP: no script for this click (no file reads motwl_main)"
+sources = ["wiki-quest", "cache-loc-motwl_crevice_entrance"]
+
+[[interactions]]
+id = "motwl-click-10"
+element = "loc:motwl_crevice_56"
+action = "op1 Squeeze-through (crevice between caverns 5, 6 and 7)"
+when = "after the blocks are in place in the sixth room"
+outcome = "You squeeze through the crevice and walk east across the walkway; the crevice on the other side leads on."
+status = "settled"
+impl_gap = "IMPL GAP: no script for this click (no file reads motwl_main)"
+sources = ["wiki-quest", "cache-loc-motwl_crevice_56"]
+
+[[interactions]]
+id = "motwl-click-11"
+element = "npc:motwl_stone"
+action = "op1 Push (stone block, sixth cavern)"
+when = "after the yeti's scream loosens the blocks"
+outcome = "The block slides in the pushed direction; two blocks go into the niches in the ledge along the north wall. The blocks cannot be moved before the scream; from the third try, players are prompted to push them."
+status = "settled"
+impl_gap = "IMPL GAP: no script for this click (no file reads motwl_main)"
+sources = ["wiki-quest", "cache-npc-motwl_stone"]
+
+[[interactions]]
+id = "motwl-click-12"
+element = "npc:motwl_stone"
+action = "op1 Push"
+when = "before the yeti's scream, or block against an obstacle"
+outcome = "unknown"
+status = "unknown"
+needs = "what is said or whether anything moves"
+impl_gap = "IMPL GAP: no script for this click (no file reads motwl_main)"
+sources = []
+
+[[interactions]]
+id = "motwl-click-13"
+element = "loc:motwl_painting_crafting_icicle"
+action = "op1 Clear (etching on the ramp, second cavern)"
+when = "Crafting 30, hammer and chisel in the pack"
+outcome = "The etching is cleared; Studying the cleared wall then gives 2,000 Crafting experience."
+status = "settled"
+impl_gap = "IMPL GAP: no script for this click (no file reads motwl_main)"
+sources = ["wiki-quest", "cache-loc-motwl_painting_crafting_icicle"]
+
+[[interactions]]
+id = "motwl-click-14"
+element = "loc:motwl_painting_crafting_icicle"
+action = "op1 Clear"
+when = "Crafting below 30, or no hammer/chisel"
+outcome = "unknown"
+status = "unknown"
+needs = "the failure message"
+impl_gap = "IMPL GAP: no script for this click (no file reads motwl_main)"
+sources = []
+
+[[interactions]]
+id = "motwl-click-15"
+element = "loc:motwl_painting_woodcutting_roots"
+action = "op1 Clear (roots by the eastern crevice)"
+when = "Woodcutting 80, hatchet in the pack"
+outcome = "The roots are cleared; Studying the wall gives 20,000 Woodcutting experience."
+status = "settled"
+impl_gap = "IMPL GAP: no script for this click (no file reads motwl_main)"
+sources = ["wiki-quest", "cache-loc-motwl_painting_woodcutting_roots"]
+
+[[interactions]]
+id = "motwl-click-16"
+element = "loc:motwl_painting_woodcutting_roots"
+action = "op1 Clear"
+when = "Woodcutting below 80, or no hatchet"
+outcome = "unknown"
+status = "unknown"
+needs = "the failure message"
+impl_gap = "IMPL GAP: no script for this click (no file reads motwl_main)"
+sources = []
+
+[[interactions]]
+id = "motwl-click-17"
+element = "loc:motwl_painting_instruction"
+action = "op1 Study"
+when = "seventh cavern, nearby wall"
+outcome = "The wall is studied; the option on the pipe on the railing now says 'Shout-in'."
+status = "settled"
+impl_gap = "IMPL GAP: no script for this click (no file reads motwl_main)"
+sources = ["wiki-quest", "cache-loc-motwl_painting_instruction"]
+
+[[interactions]]
+id = "motwl-click-18"
+element = "loc:motwl_megaphone_examine"
+action = "op1 Shout-in"
+when = "wall studied"
+outcome = "You shout down the pipe and the yeti faints."
+status = "settled"
+impl_gap = "IMPL GAP: no script for this click (no file reads motwl_main)"
+sources = ["wiki-quest", "cache-loc-motwl_megaphone_examine"]
+
+[[interactions]]
+id = "motwl-click-19"
+element = "loc:motwl_yeti_droppings"
+action = "op1 Pick-up (Stones)"
+when = "yeti fainted"
+outcome = "You pick up the stones (extremely stinky yeti dung)."
+status = "settled"
+impl_gap = "IMPL GAP: no script for this click (no file reads motwl_main)"
+sources = ["wiki-quest", "cache-loc-motwl_yeti_droppings"]
+
+[[interactions]]
+id = "motwl-click-20"
+element = "loc:motwl_yeti_droppings"
+action = "op1 Pick-up"
+when = "inventory full"
+outcome = "unknown"
+status = "unknown"
+needs = "the full-inventory message"
+impl_gap = "IMPL GAP: no script for this click (no file reads motwl_main)"
+sources = []
+
+[[interactions]]
+id = "motwl-click-21"
+element = "loc:motwl_archway"
+action = "op1 Exit-room / op2 Exit-cave"
+when = "inside the cave maze"
+outcome = "Exit-cave on an archway in any room takes you out of the caves; Exit-room is the other cache option."
+status = "settled"
+note = "The wiki names only Exit-cave."
+impl_gap = "IMPL GAP: no script for this click (no file reads motwl_main)"
+sources = ["wiki-quest", "cache-loc-motwl_archway"]
+
+[[interactions]]
+id = "motwl-click-22"
+element = "npc:motwl_imp_1"
+action = "op1 Talk-to (Marvin, Marius, Benny)"
+when = "stones in the pack"
+outcome = "The three funny ice imps enchant the stones into enchanted stones; do not teleport before they finish."
+status = "settled"
+impl_gap = "IMPL GAP: no script for this click (no file reads motwl_main)"
+sources = ["wiki-quest", "cache-npc-motwl_imp_1"]
+
+[[interactions]]
+id = "motwl-click-23"
+element = "loc:motwl_exit_portal"
+action = "op1 Exit (portal in the Wizard's Tower)"
+when = "back from the Land of Snow"
+outcome = "You return to the Wizard's Tower; Home Teleport is the alternative."
+status = "settled"
+impl_gap = "IMPL GAP: no script for this click (no file reads motwl_main)"
+sources = ["wiki-quest", "cache-loc-motwl_exit_portal"]
+
+[[interactions]]
+id = "motwl-click-24"
+element = "scroll"
+action = "quest complete scroll"
+when = "quest finished"
+outcome = "Reward lines: 1 or 2 Quest Points (depending on Sheep Shearer and Witch's Potion), antique lamp (500 experience), 5,000 coins after logging out or on a later talk to Jack."
+status = "settled"
+impl_gap = "IMPL GAP: no script for this click (no file reads motwl_main)"
+sources = ["wiki-quest", "cache-quest"]
+
+[[interactions]]
+id = "motwl-click-25"
+element = "journal"
+action = "quest list click"
+when = "not started (varp 0)"
+outcome = "unknown"
+status = "unknown"
+needs = "a dated recording of the journal before starting"
+impl_gap = "IMPL GAP: no script for this click (no file reads motwl_main)"
+sources = []
+
+[[interactions]]
+id = "motwl-click-26"
+element = "journal"
+action = "quest list click"
+when = "started (varp 5)"
+outcome = "unknown"
+status = "unknown"
+needs = "a dated recording of the journal mid-quest"
+impl_gap = "IMPL GAP: no script for this click (no file reads motwl_main)"
+sources = []
+
+[[interactions]]
+id = "motwl-click-27"
+element = "journal"
+action = "quest list click"
+when = "complete (varp 60)"
+outcome = "unknown"
+status = "unknown"
+needs = "a dated recording of the completed journal"
+impl_gap = "IMPL GAP: no script for this click (no file reads motwl_main)"
+sources = []

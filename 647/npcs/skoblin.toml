@@ -151,7 +151,7 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Skoblin after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
@@ -173,26 +173,54 @@ sources = ["c-lotg_goblin_skeleton"]
 status = "settled"
 
 [[facts]]
+id = "lotg_goblin_skeleton-examine"
+section = "identity"
+claim = "Examine text \"A skeletal goblin. It looks like the necromancer didn't animate only human bones.\"."
+sources = ["wiki-skoblin"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "lotg_goblin_skeleton-anims"
 section = "animations"
 claim = "bas bas_86"
 sources = ["c-lotg_goblin_skeleton"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1415; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1415; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1415 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "lotg_goblin_skeleton-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1415; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1415; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1415 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "lotg_goblin_skeleton-spawns"
 section = "spawns"
-claim = "no spawn of lotg_goblin_skeleton in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-lotg_goblin_skeleton"]
-status = "settled"
+claim = "Where lotg_goblin_skeleton spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of lotg_goblin_skeleton in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "lumbcat_skeleton_goblin-identity"
 section = "identity"
-claim = "name 'Skoblin'; examine 'Could do with gaining a few pounds.'; ops: 2=Attack; size 1"
+claim = "name 'Skoblin'; ops: 2=Attack; size 1"
 sources = ["c-lumbcat_skeleton_goblin"]
 status = "settled"
+
+[[facts]]
+id = "lumbcat_skeleton_goblin-examine"
+section = "identity"
+claim = "Examine text \"A skeletal goblin. It looks like the necromancer didn't animate only human bones.\"."
+sources = ["wiki-skoblin"]
+status = "single"
+note = "IMPL BUG: 647 server desc is \"Could do with gaining a few pounds.\"; the 2011 wiki writes \"A skeletal goblin. It looks like the necromancer didn't animate only human bones.\"."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "lumbcat_skeleton_goblin-anims"
@@ -200,14 +228,24 @@ section = "animations"
 claim = "bas bas_86"
 sources = ["c-lumbcat_skeleton_goblin"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1415; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1415; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1415 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "lumbcat_skeleton_goblin-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 1415; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 1415; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 1415 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "lumbcat_skeleton_goblin-spawns"
 section = "spawns"
-claim = "13 spawn(s) in maps/n*.jm2 (level x,z): L0 3993,5493; L0 3993,5497; L0 3994,5495; L0 3996,5497; L0 3998,5493; L0 3999,5495; L0 4000,5497; L0 4001,5493; L0 4003,5495; L0 4003,5498; L0 4005,5493; L0 4005,5498; L0 4006,5496"
-sources = ["c-lumbcat_skeleton_goblin"]
-status = "settled"
+claim = "Where lumbcat_skeleton_goblin spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 13 spawn(s) in our maps/n*.jm2 (level x,z): L0 3993,5493; L0 3993,5497; L0 3994,5495; L0 3996,5497; L0 3998,5493; L0 3999,5495; L0 4000,5497; L0 4001,5493; L0 4003,5495; L0 4003,5498; L0 4005,5493; L0 4005,5498; L0 4006,5496"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []
 
 [[interactions]]
 id = "lotg_goblin_skeleton-op2"

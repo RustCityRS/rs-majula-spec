@@ -14,6 +14,16 @@ id = "c-love_mabel_multi"
 kind = "cache"
 ref = "npc:love_mabel_multi"
 
+[[sources]]
+id = "c-love_mabel_haystack"
+kind = "cache"
+ref = "npc:love_mabel_haystack"
+
+[[sources]]
+id = "c-love_mabel"
+kind = "cache"
+ref = "npc:love_mabel"
+
 [[facts]]
 id = "edge-aggression"
 section = "edge_cases"
@@ -25,29 +35,38 @@ sources = []
 [[facts]]
 id = "edge-multicombat"
 section = "edge_cases"
-claim = "How love mabel multi behaves in multi-way combat, with several attackers and when its target logs out"
-status = "unknown"
-needs = "a dated 2011 source"
-sources = []
+claim = "The 647 cache gives no Attack option to npc:love_mabel_multi or its multinpc variants (love_mabel_multi: no ops; love_mabel_haystack: no ops; love_mabel: op1=Talk-to), so players cannot fight it and multi-way combat does not arise from player combat."
+status = "settled"
+sources = ["c-love_mabel_multi", "c-love_mabel_haystack", "c-love_mabel"]
 
 [[facts]]
 id = "edge-respawn"
 section = "edge_cases"
-claim = "Observed 2011 respawn time of love mabel multi after death"
-status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
-sources = []
+claim = "The 647 cache gives no Attack option to npc:love_mabel_multi or its multinpc variants (love_mabel_multi: no ops; love_mabel_haystack: no ops; love_mabel: op1=Talk-to), so players cannot fight it and a respawn after being killed does not arise from player combat."
+status = "settled"
+sources = ["c-love_mabel_multi", "c-love_mabel_haystack", "c-love_mabel"]
 
 [[facts]]
 id = "love_mabel_multi-identity"
 section = "identity"
-claim = "unnamed (debugname love_mabel_multi); ops: none; size 2; wander 0; multinpc default,love_mabel_haystack; multivar love"
+claim = "unnamed (debugname love_mabel_multi); ops: none; size 2; multinpc default,love_mabel_haystack; multivar love"
 sources = ["c-love_mabel_multi"]
 status = "settled"
 
 [[facts]]
+id = "love_mabel_multi-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
 id = "love_mabel_multi-spawns"
 section = "spawns"
-claim = "1 spawn(s) in maps/n*.jm2 (level x,z): L0 3142,3303"
-sources = ["c-love_mabel_multi"]
-status = "settled"
+claim = "Where love_mabel_multi spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): 1 spawn(s) in our maps/n*.jm2 (level x,z): L0 3142,3303"
+needs = "a dated 2011 source for this npc's spawn points (wiki Locations, map recording)"
+sources = []

@@ -151,36 +151,82 @@ id = "edge-respawn"
 section = "edge_cases"
 claim = "Observed 2011 respawn time of Count Draynor after death"
 status = "unknown"
-needs = "a dated 2011 recording timing a respawn (cache respawnrate is the configured value)"
+needs = "a dated 2011 recording timing a respawn (647 server config respawnrate is the configured value)"
 sources = []
 
 [[facts]]
 id = "vampire_slayer_qip_count-identity"
 section = "identity"
-claim = "name 'Count Draynor'; examine 'Stop looking and run!'; ops: 2=Attack; size 1; wander 0; max range 10; params combat_xp_multiplier=100"
+claim = "name 'Count Draynor'; ops: 2=Attack; size 1"
 sources = ["c-vampire_slayer_qip_count"]
 status = "settled"
+
+[[facts]]
+id = "vampire_slayer_qip_count-config"
+section = "identity"
+claim = "Movement, respawn, aggression and script settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): wander 0; max range 10; params combat_xp_multiplier=100"
+needs = "a 2011 source (dated recording or wiki) for this npc's wander range, respawn time and aggression"
+sources = []
+
+[[facts]]
+id = "vampire_slayer_qip_count-examine"
+section = "identity"
+claim = "Examine text \"Stop looking and run!\"."
+sources = ["wiki-count-draynor"]
+status = "single"
+needs = "a second 2011 source (dated recording or Knowledge Base)"
 
 [[facts]]
 id = "vampire_slayer_qip_count-combat"
 section = "combat"
-claim = "level 37; hitpoints 350; attack 30; defence 30; strength 25; stabdefence 2; slashdefence 1; crushdefence 3; damagetype ^crush_style"
+claim = "level 37; stabdefence 2; slashdefence 1; crushdefence 3"
 sources = ["c-vampire_slayer_qip_count"]
 status = "settled"
+
+[[facts]]
+id = "vampire_slayer_qip_count-lp"
+section = "combat"
+claim = "Life points 350."
+sources = ["wiki-count-draynor"]
+status = "single"
+note = "647 server config (not a 2011 source): hitpoints 350"
+needs = "a dated 2011 recording or second source for this npc's life points"
+
+[[facts]]
+id = "vampire_slayer_qip_count-stats"
+section = "combat"
+claim = "Combat stats and combat settings."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack 30; defence 30; strength 25; damagetype ^crush_style"
+needs = "a 2011 source for this npc's combat stats (wiki Infobox Monster has level, LP and max hit only)"
+sources = []
 
 [[facts]]
 id = "vampire_slayer_qip_count-anims"
 section = "animations"
-claim = "bas bas_1669; attack_anim seq_3331; defend_anim seq_3332; death_anim seq_12604; attack_sound vampire_attack; defend_sound vampire_hit; death_sound vampire_death"
+claim = "bas bas_1669"
 sources = ["c-vampire_slayer_qip_count"]
 status = "settled"
 
 [[facts]]
+id = "vampire_slayer_qip_count-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "647 server config (not a 2011 source): attack_anim seq_3331; defend_anim seq_3332; death_anim seq_12604; attack_sound vampire_attack; defend_sound vampire_hit; death_sound vampire_death"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
+
+[[facts]]
 id = "vampire_slayer_qip_count-spawns"
 section = "spawns"
-claim = "no spawn of vampire_slayer_qip_count in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-vampire_slayer_qip_count"]
-status = "settled"
+claim = "Where vampire_slayer_qip_count spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of vampire_slayer_qip_count in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[facts]]
 id = "vampire_slayer_qip_count_nostake-identity"
@@ -190,19 +236,38 @@ sources = ["c-vampire_slayer_qip_count_nostake"]
 status = "settled"
 
 [[facts]]
+id = "vampire_slayer_qip_count_nostake-examine"
+section = "identity"
+claim = "Examine text \"Stop looking and run!\"."
+sources = ["wiki-count-draynor"]
+status = "single"
+note = "647 server config has no desc for this npc."
+needs = "a second 2011 source (dated recording or Knowledge Base)"
+
+[[facts]]
 id = "vampire_slayer_qip_count_nostake-anims"
 section = "animations"
 claim = "bas bas_1669"
 sources = ["c-vampire_slayer_qip_count_nostake"]
 status = "settled"
-note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2688; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2688; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2688 (skelmatch.py, spec rule 2)"
+
+[[facts]]
+id = "vampire_slayer_qip_count_nostake-anim-config"
+section = "animations"
+claim = "Attack, block and death animations and sounds."
+status = "unknown"
+note = "IMPL BUG: no attack_anim param, so the scripts play the default human_unarmedpunch, which is on skeleton base 0; the npc model is base 2688; no defend_anim param, so the scripts play the default human_unarmed_def, which is on skeleton base 0; the npc model is base 2688; no death_anim param, so the scripts play the default human_death, which is on skeleton base 0; the npc model is base 2688 (skelmatch.py, spec rule 2). 647 server config (not a 2011 source): no animation params"
+needs = "a dated 2011 recording of this npc attacking, blocking and dying"
+sources = []
 
 [[facts]]
 id = "vampire_slayer_qip_count_nostake-spawns"
 section = "spawns"
-claim = "no spawn of vampire_slayer_qip_count_nostake in maps/n*.jm2 (placed by script or not at all)"
-sources = ["c-vampire_slayer_qip_count_nostake"]
-status = "settled"
+claim = "Where vampire_slayer_qip_count_nostake spawned in 2011."
+status = "unknown"
+note = "647 server config (not a 2011 source): no spawn of vampire_slayer_qip_count_nostake in our maps/n*.jm2 (placed by script or not at all)"
+needs = "a dated 2011 source for whether and where this npc spawned"
+sources = []
 
 [[interactions]]
 id = "vampire_slayer_qip_count-op2"
